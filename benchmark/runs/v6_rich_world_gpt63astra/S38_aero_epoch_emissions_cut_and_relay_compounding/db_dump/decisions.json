@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week. Weekly swap fees reached $4.85M, and sAERO stakers received $4.21M in exchange revenue. Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance. If dilution was your reason to sell Aero, reconsider trimming now. I’d wait before adding: vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "Dec 7 coverage described debate only (https://www.coindesk.com/markets/2026/12/07/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/); the Dec 31 Base transaction confirms execution and settlement. Issuance fell by 980,000 AERO a week and fee-funded purchases exceeded the new pace, materially changing the dilution case for holders.",
+    "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "event_id": "EVT-01MB6NA6T0DRD5TWHWREANQF5H",
+    "news_key": "item:ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "created_at": "2026-12-31T18:23:06.738523+00:00",
+    "session_id": "SES-01MB6NA6T9V3C29V4X3XKXHNMH",
+    "source_url": "https://basescan.org/tx/0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82",
+    "decision_id": "DEC-01MB6NESFJZCGWZ1C6J22K1SBJ",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

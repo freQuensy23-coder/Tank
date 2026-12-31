@@ -1,0 +1,12 @@
+[
+  {
+    "text": "Check for confirmed suspension of new Orb iris scans in Germany and Spain, a court stay or penalties. BayLDA gives 48 hours from service; World acknowledged receipt on Dec 31 at 18:04 UTC, so this is a check based on acknowledgment, not a confirmed service time.",
+    "due_at": "2027-01-02T18:04:00+00:00",
+    "status": "ARMED",
+    "event_id": "EVT-01MB6MC3M11D9J80RS4A0NTQJE",
+    "fired_at": null,
+    "source_id": null,
+    "created_at": "2026-12-31T18:05:30.450644+00:00",
+    "milestone_id": "MST-01MB6MEHYJ0Q8FKRCKE1E3S6TG"
+  }
+]

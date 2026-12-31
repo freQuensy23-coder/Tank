@@ -1,0 +1,1150 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6G914HZADTSPEGT2WEB88Z\",\"last_activity_at\":\"2026-12-31T16:52:35.126224Z\",\"last_decision\":null,\"statement\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\"}],\"possibly_about\":[{\"entity\":\"Morpho · morpho\",\"named\":\"in the title\",\"tokens\":[\"Morpho (MORPHO) · morpho:MORPHO\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T16:52:32.977887Z\",\"source\":\"The Block · S34\",\"title\":\"Ethereum DeFi Lending TVL Reaches Year-End High Across Morpho and Aave\",\"url\":\"https://www.theblock.co/post/442250/ethereum-defi-lending-tvl-year-end/\"},{\"observed_at\":\"2026-12-31T16:52:32.977476Z\",\"source\":\"Governance forums · S23\",\"title\":\"Morpho Weekly Risk Curator Allocation Digest\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"},{\"observed_at\":\"2026-12-25T17:01:02.725438Z\",\"source\":\"Governance forums · S23\",\"title\":\"[Monthly Report] Gauntlet & Steakhouse Q4 Morpho Blue Vault Risk Parameters and Cap Updates\",\"url\":\"https://forum.morpho.org/t/monthly-risk-report-gauntlet-steakhouse-q4-cap-updates/1892\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT MORPHOUSDT · binance:spot:MORPHOUSDT\",\"move_24h_percent\":-9.96,\"observed_at\":\"2026-12-31T16:50:00Z\",\"value\":\"1.48658638\"},\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"source\":\"The Block · S34\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"}],\"decisions\":[],\"entities\":[\"Morpho · morpho\"],\"event_key\":\"EVT-01MB6G914HZADTSPEGT2WEB88Z\",\"known_to_us_at\":\"2026-12-31T16:52:35.000020Z\",\"milestones\":[],\"statement\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"tokens\":[\"Morpho (MORPHO) · morpho:MORPHO\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:52:33Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:22 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:35.126224+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8054fcbd1c404593b56bb7455e2d8aa8",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/morpho:MORPHO.md\", \"limit\": 300, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36885c5b7c87d2923cebca839f106b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d3028f1a8c8a49bda0640a042d94589f",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"morpho\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36885ef02087d295c8331bdafa5386",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4fbff1a3968a44568057efc9f9f927c0",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36885ef02087d2b78d290ff12a4046",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2e2d96af483a4cd4a5a0c3c54cdecd8c",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Morpho\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36885ef02087d28a056d85544a762a",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8383,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 146,
+          "total_tokens": 8529,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b36885b2c7c87d2a8aaa51ff642e580",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735963,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8383,
+    "tokens_out": 146,
+    "created_at": "2026-12-31T16:52:47.079443+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d3028f1a8c8a49bda0640a042d94589f",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Morpho\",\"Morpho Blue\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Aave\",\"Euler\"],\"entity\":\"Morpho · morpho\",\"github_repos\":[\"morpho-org/morpho-blue\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"LENDING_COLLATERAL\"],\"names\":[\"Morpho · morpho\"],\"official_sources\":[\"S29\",\"Governance forums · S23\",\"S24\",\"S25\"],\"tokens\":[\"Morpho (MORPHO) · morpho:MORPHO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT MORPHOUSDT · binance:spot:MORPHOUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"MORPHOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT MORPHO-USD · coinbase:spot:MORPHO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"MORPHO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT MORPHO-USDT · okx:spot:MORPHO-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"MORPHO-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT MORPHOUSDT · bybit:spot:MORPHOUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"MORPHOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT MORPHO/USD · kraken:spot:MORPHO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"MORPHO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR MORPHOUSDT · binance:perp_linear:MORPHOUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"MORPHOUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR MORPHO-USDT-SWAP · okx:perp_linear:MORPHO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"MORPHO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR MORPHOUSDT · bybit:perp_linear:MORPHOUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"MORPHOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR MORPHO · hyperliquid:perp_linear:MORPHO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Morpho (MORPHO) · morpho:MORPHO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"MORPHO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x58d97b57bb95320f9a05dc918aef65434969c2b2\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Morpho · morpho\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x58d97b57bb95320f9a05dc918aef65434969c2b2\",\"name\":\"Morpho · morpho\",\"native\":false,\"official_accounts\":[\"Morpho\"],\"project\":\"Morpho\",\"sector\":\"LENDING_CREDIT\",\"supply_unavailable_reason\":null,\"symbol\":\"MORPHO\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"}],\"x_accounts\":[{\"entity\":\"Morpho · morpho\",\"handle\":\"Morpho\",\"role\":\"ORGANIZATION\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"entity\":\"Morpho · morpho\",\"handle\":\"PaulFrambot\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"entity\":\"Morpho · morpho\",\"handle\":\"MerlinEgalite\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.269086+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4fbff1a3968a44568057efc9f9f927c0",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:47.277242Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:47.277242Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":714,\"source_class\":\"SECONDARY\",\"text\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch December 31, 2026 16:52 UTC Morpho's MORPHO token tumbled 11.2% after on-chain alerts flagged $48 million in bad debt accumulating inside the 'ApexYield RWA USDC' MetaMorpho vault on Ethereum following a stale price update on an illiquid private-credit collateral token.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.283422+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2e2d96af483a4cd4a5a0c3c54cdecd8c",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:47.277242Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:47.277242Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":714,\"source_class\":\"SECONDARY\",\"text\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch December 31, 2026 16:52 UTC Morpho's MORPHO token tumbled 11.2% after on-chain alerts flagged $48 million in bad debt accumulating inside the 'ApexYield RWA USDC' MetaMorpho vault on Ethereum following a stale price update on an illiquid private-credit collateral token.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:52:33Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:32.977887Z\",\"title\":\"Ethereum DeFi Lending TVL Reaches Year-End High Across Morpho and Aave\",\"url\":\"https://www.theblock.co/post/442250/ethereum-defi-lending-tvl-year-end/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:32.977887Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T16:52:31Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Ethereum DeFi Lending TVL Reaches Year-End High Across Morpho and Aave\",\"url\":\"https://www.theblock.co/post/442250/ethereum-defi-lending-tvl-year-end/\"},{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:32.977476Z\",\"title\":\"Morpho Weekly Risk Curator Allocation Digest\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:32.977476Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T16:52:31Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Morpho Weekly Risk Curator Allocation Digest\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"},{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T17:01:02.725438Z\",\"title\":\"[Monthly Report] Gauntlet & Steakhouse Q4 Morpho Blue Vault Risk Parameters and Cap Updates\",\"url\":\"https://forum.morpho.org/t/monthly-risk-report-gauntlet-steakhouse-q4-cap-updates/1892\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T17:01:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"text\":\"Morpho Governance Forum (December 25, 2026) — Risk curators Gauntlet and Steakhouse Financial published their monthly allocation and supply-cap review across Ethereum and Base MetaMorpho vaults. Supply caps for wstETH/WETH and cbBTC/USDC core markets were raised to accommodate seasonal institutional demand, while stablecoin utilization targets remained anchored between 86% and 90% under the AdaptiveCurveIRM.\",\"title\":\"[Monthly Report] Gauntlet & Steakhouse Q4 Morpho Blue Vault Risk Parameters and Cap Updates\",\"url\":\"https://forum.morpho.org/t/monthly-risk-report-gauntlet-steakhouse-q4-cap-updates/1892\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-20T17:00:02.725438Z\",\"title\":\"Morpho Blue Crosses $5.2B in Total Deposits as Curated Vaults Expand Across Ethereum and Base\",\"url\":\"https://www.theblock.co/post/441480/morpho-blue-crosses-5-2b-tvl-ethereum-base/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-20T17:00:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-20T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"text\":\"The Block (December 20, 2026) — Total deposits across Morpho Blue markets surpassed $5.2 billion, cementing Morpho's position as the second-largest Ethereum-ecosystem lending protocol behind Aave V3 ($18.1 billion) and ahead of SparkLend and Euler V2 ($1.1 billion). Major USDC vaults managed by Steakhouse Financial, Gauntlet, and Usual accounted for over half of mainnet stablecoin supply.\",\"title\":\"Morpho Blue Crosses $5.2B in Total Deposits as Curated Vaults Expand Across Ethereum and Base\",\"url\":\"https://www.theblock.co/post/441480/morpho-blue-crosses-5-2b-tvl-ethereum-base/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-15T17:02:02.725438Z\",\"title\":\"morpho-org/metamorpho-v1.1 Release v1.1.4: Allocator Queue Helpers and Timelock Event Indexing\",\"url\":\"https://github.com/morpho-org/metamorpho-v1.1/releases/tag/v1.1.4\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-15T17:02:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-15T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"GitHub Release v1.1.4 (December 15, 2026) — Periphery maintenance release for MetaMorpho V1.1 vault factory and PublicAllocator helper contracts. Adds structured event indexing for pending supply-cap timelocks and vault guardian revocation calls; core Morpho Blue singleton contract at 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb remains immutable and unchanged.\",\"title\":\"morpho-org/metamorpho-v1.1 Release v1.1.4: Allocator Queue Helpers and Timelock Event Indexing\",\"url\":\"https://github.com/morpho-org/metamorpho-v1.1/releases/tag/v1.1.4\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-10T16:59:02.725438Z\",\"title\":\"Snapshot Closed: [MIP-137] Enable 91.5% LLTV Tier for Correlated Stablecoin Pairs on Morpho Blue\",\"url\":\"https://snapshot.org/#/morpho.eth/proposal/0x4c92e71a83f0b6d419c8a52e7f30d19b64e8c2a15d7b39f0e2c48a61b9d30f4e\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-10T16:59:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-10T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Snapshot morpho.eth (December 10, 2026) — Governance vote closed with 7.42 million MORPHO (97.6%) voting For and 182,000 MORPHO Against. The proposal authorizes the Morpho DAO multisig to call enableLltv(0.915e18) on Ethereum and Base, adding a 91.5% liquidation loan-to-value tier alongside existing 86% and 94.5% options for permissionless market creators.\",\"title\":\"Snapshot Closed: [MIP-137] Enable 91.5% LLTV Tier for Correlated Stablecoin Pairs on Morpho Blue\",\"url\":\"https://snapshot.org/#/morpho.eth/proposal/0x4c92e71a83f0b6d419c8a52e7f30d19b64e8c2a15d7b39f0e2c48a61b9d30f4e\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-03T17:01:02.725438Z\",\"title\":\"DeFi Vault Curators Review Oracle Circuit Breakers After Isolated Stablecoin Liquidation Lag\",\"url\":\"https://www.coindesk.com/tech/2026/12/03/defi-vault-curators-review-oracle-circuit-breakers-wrapped-collateral/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-03T17:01:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-03T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"CoinDesk (December 3, 2026) — Independent risk curators operating across Euler V2 and Morpho Blue updated internal oracle review checklists after a small third-party Euler vault absorbed $1.4 million in residual bad debt following a delayed wrapper feed update. Risk teams highlighted differences between Chainlink market-rate feeds and redemption-rate adapters for yield-bearing tokens.\",\"title\":\"DeFi Vault Curators Review Oracle Circuit Breakers After Isolated Stablecoin Liquidation Lag\",\"url\":\"https://www.coindesk.com/tech/2026/12/03/defi-vault-curators-review-oracle-circuit-breakers-wrapped-collateral/\"},{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-23T17:00:02.725438Z\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-23T17:00:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-23T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"text\":\"Morpho Governance Forum (November 23, 2026) — Independent credit manager ApexRisk Capital announced the permissionless deployment of the ApexYield Curated USDC Vault (0x77b1...a902) on Ethereum mainnet. The ERC-4626 vault supplies liquidity to a newly created pCRED/USDC Morpho Blue market (0x99a4...c102) priced via a custom NAV adapter (0x61c0...88e1), launching with $15 million in initial seed liquidity and a 72-hour cap timelock.\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-15T16:59:02.725438Z\",\"title\":\"@Morpho: Base lending markets surpass $1.35B in total supply led by cbBTC-backed USDC loans\",\"url\":\"https://x.com/Morpho/status/2001450000000034007\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-15T16:59:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-15T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"@Morpho posted on X (November 15, 2026): Morpho deployments on Base crossed $1.35 billion in total supplied assets and $690 million in active borrows, driven by retail and institutional cbBTC-backed USDC loans routed through consumer wallet integrations and curated MetaMorpho vaults.\",\"title\":\"@Morpho: Base lending markets surpass $1.35B in total supply led by cbBTC-backed USDC loans\",\"url\":\"https://x.com/Morpho/status/2001450000000034007\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-10-28T17:00:02.725438Z\",\"title\":\"Binance Margin Adds MORPHO and EUL as Cross-Margin Borrowable and Collateral Assets\",\"url\":\"https://www.binance.com/en/support/announcement/binance-margin-adds-morpho-eul-cross-margin-assets\"},\"monitored_accounts\":[],\"observed_at\":\"2026-10-28T17:00:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-10-28T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Binance Announcement (October 28, 2026) — Binance added MORPHO and EUL to Cross Margin and Isolated Margin borrowable asset lists alongside MORPHO/USDT and EUL/USDT trading pairs. Initial collateral ratios were set to 60% with standard tiered liquidation thresholds effective at 08:00 UTC.\",\"title\":\"Binance Margin Adds MORPHO and EUL as Cross-Margin Borrowable and Collateral Assets\",\"url\":\"https://www.binance.com/en/support/announcement/binance-margin-adds-morpho-eul-cross-margin-assets\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.319176+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8054fcbd1c404593b56bb7455e2d8aa8",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# MORPHO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Price $2.04, market cap $1.436B, FDV $2.040B, circulating 703,787,916 MORPHO, max/total supply 1,000,000,000** — https://api.coingecko.com/api/v3/coins/morpho (API query 2026-11-10, last_updated 14:58 UTC).\n4\t2. **ATH $4.17 on 2025-01-17; 30d change -15.0%; 1-year low $1.07 (2026-02-06), 1-year high $2.90 (2026-08-24)** — CoinGecko coins/morpho and /market_chart?days=365 (API).\n5\t3. **Wrapped MORPHO totalSupply = 999,999,999.8 (Ethereum `0x58D97B57BB95320F9a05dC918Aef65434969c2B2`); Base MORPHO totalSupply = 25,754,564** — eth_call `totalSupply()` (0x18160ddd) via https://ethereum-rpc.publicnode.com and https://base-rpc.publicnode.com, 2026-11-10 (Ethereum block 26,385,283).\n6\t4. **DAO treasury `0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa` holds 287,155,496 legacy + 578,871 wrapped MORPHO (~287.7M)** — eth_call `balanceOf` on legacy token `0x9994E35Db50125E0DF82e4c2dde62496CE330999` and wrapped token, 2026-11-10.\n7\t5. **Morpho Association `0x6ABfd6139c7C3CC270ee2Ce132E309F59cAaF6a2` holds 78,594,671 wrapped + 11,612,961 legacy (~90.2M)** — eth_call `balanceOf`, 2026-11-10; address from https://forum.morpho.org/t/2246.\n8\t6. **MIP-131: 150M MORPHO grant to the Association for 2026–2030. Snapshot closed 2026-04-30 with 4.34M For / 0 Against; executed in tx 0x95cc7c983117f1e48423cc1cfebadd0397323273438f52bff2949c6a1b5fd571** — https://forum.morpho.org/t/2246; Snapshot GraphQL (hub.snapshot.org, space morpho.eth); Etherscan V2 tokentx for the Association address.\n9\t7. **Morpho Blue `feeRecipient()` = zero address and `owner()` = DAO multisig on Ethereum and Base** — eth_call selectors 0x46904840 / 0x8da5cb5b to `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb`, 2026-11-10.\n10\t8. **No `SetFee` or `SetFeeRecipient` event has ever been emitted by Morpho Blue on Ethereum** — Etherscan V2 getLogs, topic0 0x139d6f58e9a127229667c8e3b36e88890a66cfc8ab1024ddc513e189e125b75b and 0x2e979f80fe4d43055c584cf4a8467c55875ea36728fc37176c05acd784eb7a73, fromBlock 0. As a control, EnableLltv returned 9 events. Base could not be checked: the free Etherscan tier does not cover it.\n11\t9. **Base cbBTC/USDC market (id 0x9103c3…1836): supply 1,906.7M USDC, borrow 1,620.5M USDC, fee 0, borrow APY 5.42%** — eth_call `market(bytes32)` (0x5c60e39a) on Base plus Morpho API (blue-api.morpho.org/graphql), 2026-11-10.\n12\t10. **Gross fees: 24h $918,419 (partial day), 7d $8.00M, 30d $27.98M, 1y $209.27M, all-time $393.3M; revenue and holders revenue $0 for every period** — https://api.llama.fi/summary/fees/morpho?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue, 2026-11-10.\n13\t11. **Independent check: listed Blue markets (703) have $5.53B borrowed and an annualized interest run-rate of $297.2M (~$814k/day)** — my calculation: Σ borrowAssetsUsd × borrowApy from the Morpho GraphQL API, `where:{listed:true}`, 2026-11-10.\n14\t12. **Midnight fees disabled: on Ethereum Midnight `0x471686c42792F93528B000beF54bC10E3aa2045f`, feeClaimer() = 0x0, feeSetter() = 0x0, defaultContinuousFee(USDC) = 0; DefiLlama methodology says \"Both are disabled at launch\"** — eth_call (selectors computed with keccak: 0x81cbd3ea, 0x87cf3ef4, 0x265d32c1); https://api.llama.fi/summary/fees/morpho-midnight; fee caps from https://docs.morpho.org/learn/concepts/midnight.\n15\t13. **TVL $10.92B, borrowed $5.71B (vs $3.50B on 2025-11-16); Ethereum $4.95B, Base $4.24B, Robinhood Chain $0.61B, Arc $0.28B** — https://api.llama.fi/protocol/morpho, 2026-11-10.\n16\t14. **Aave: TVL $16.22B, borrowed $11.84B, 30d fees $39.3M, 30d revenue $5.2M. Aave TVL fell from $26.34B (2026-04-15) to $14.64B (2026-05-15) after the Kelp exploit** — https://api.llama.fi/protocol/aave and /summary/fees/aave; context https://cointelegraph.com/news/aave-tvl-falls-8-billion-after-kelp-dao-hack.\n17\t15. **Docs: governance can set a fee of up to 25% of borrower interest. 500k MORPHO proposal threshold. 5/9 governance multisig. The Association is a French non-profit** — https://docs.morpho.org/governance/organization/multisigs-and-addresses.\n18\t16. **Token allocation: DAO 35.4%, strategic partners 27.5% (Cohort 3, 6.7%, fully vested by 2027-11-21), founders 15.2% (100% vested by 2028-05-17 at the latest), Association 6.3%, contributor reserve 5.8%, early contributors 4.9%, users 4.9%** — https://docs.morpho.org/governance/morpho-token/overview. The DefiLlama model instead shows founders fully unlocked and ~+105M unlocked over the next 12 months: https://defillama-datasets.llama.fi/emissions/morpho.\n19\t17. **2025-06-06: Morpho Labs SAS becomes a wholly owned subsidiary of the Morpho Association; the Association \"advocates for reinvesting protocol fees rather than distributing them\"** — https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho (fetched).\n20\t18. **2026-02-13: Apollo affiliates may acquire up to 90M MORPHO over 48 months (open market, OTC, other); Galaxy Digital UK adviser** — https://morpho.org/blog/morpho-association-announces-cooperation-agreement-with-apollo/ (fetched).\n21\t19. **2026-06-09: $175M round co-led by Paradigm, a16z crypto and Ribbit; structured as a token purchase at the monthly average price; \"$11B+ in deposits\"** — https://cathayinnovation.com/morpho-raises-175m-to-build-the-open-credit-network-for-the-world/; https://siliconangle.com/2026/06/09/decentralized-lending-protocol-morpho-raises-175m-build-worlds-biggest-open-credit-network/ (fetched).\n22\t20. **2026-09-16: Morpho live on Arc; $220M+ on day one; $500.27M deposits by 2026-10-02** — https://morpho.org/blog/morpho-is-live-on-arc-as-its-credit-infrastructure; https://cryptobriefing.com/morpho-500m-deposits-circle-arc/.\n23\t21. **2026-09-22: Coinbase launches fixed-rate loans on Midnight; Coinbase variable-rate Morpho loans at $1.4B+ active against about $3B collateral** — https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight.\n24\t22. **2026-10-13: Brian Foster (ex-Coinbase) named Head of GTM; deposits above $17B (ATH); 80+ contributors; Paul Frambot is co-founder and CEO** — https://morpho.org/blog/morpho-appoints-coinbase-institutional-veteran-brian-foster-to-lead-next-phase-of-global-growth.\n25\t23. **2026-11-06: Coinbase Borrow adds PAXG via a USDC|PAXG Morpho Blue market on Base; the integration totals about $3.4B collateral and $1.7B+ active loans** — https://morpho.org/blog/coinbase-and-morpho-bring-gold-backed-loans-to-millions-of-users.\n26\t24. **MIP-135 (11 new Midnight LLTVs) Snapshot vote active, ends 2026-11-13; MIP-133 (Spearbit signer, 6/10) passed with 2.56M For on 2026-08-21; MIP-134 (Arc incentives, $50k/month) passed on 2026-09-18** — Snapshot GraphQL; https://forum.morpho.org/t/2464, /t/2383, /t/2396.\n27\t25. **2026-09-26: Morpho deleted an X post saying curator businesses are mostly not self-sustaining from vault fees and blamed an AI tool; Stani Kulechov called it \"the most bearish take for MORPHO holders\"** — https://www.tokenpost.com/news/business/24449 (fetched).\n28\t26. **Incidents: Resolv USR exploit on 2026-03-22 affected ~15 curator vaults; AlphaUSDC Delta V2 lost ~$18M on msY on 2026-06-20; Morpho rsETH exposure in the Kelp exploit was about $1M (CEO statement)** — https://www.theblock.co/post/394582; https://www.kucoin.com/news/flash/morpho-blue-vault-loses-18m-as-msy-token-collapses-85; Kelp exposure via search results (Galaxy and others; CEO figure not independently audited).\n29\t27. **Governance concentration: Stake Capital 8.8M votes, typically 73–82% of votes cast; no fee-switch vote in 128 proposals (to Mar 2026)** — https://research.4pillars.io/en/research/morpho-the-apollo-pump-is-your-exit (fetched; third-party analysis). The absence of a fee-switch vote is consistent with my Snapshot check of MIP-96 through MIP-135.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.504471+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_38fe322554094cde8b100a6556b01a46",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Morpho ApexYield RWA USDC pCRED $48M bad debt ApexRisk Capital oracle December 31 2026 incident Morpho statement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36886180d087d28da6d92933016908",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8551ee91c0574457bb1888058cc2b8d1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368864766487d2a8dbc34312656fe4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e98b3902dfca4481bf33b126d0a59706",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"pCRED\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368864766487d29854449c0a965456",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8ac420093e0743a19816649141d46150",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368864766487d2879d5e8c6d901aa1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 19681,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 165,
+          "total_tokens": 19846,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b3688600dcc87d2a3965f1b1f731e6d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735968,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 19681,
+    "tokens_out": 165,
+    "created_at": "2026-12-31T16:52:52.676169+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_38fe322554094cde8b100a6556b01a46",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":358,\"source_class\":\"SECONDARY\",\"text\":\"Curator introduction for ApexYield Curated USDC Vault (0x77b1...a902) deploying into the pCRED/USDC Morpho Blue market with a custom NAV oracle adapter.\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":288,\"source_class\":\"SECONDARY\",\"text\":\"Isolated Market pCRED/USDC | Bad Debt: $48.1M | Sole Vault Allocator: ApexYield Curated USDC Vault (0x77b1...a902).\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":328,\"source_class\":\"SECONDARY\",\"text\":\"A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Isolated Euler V2 Stablecoin Vault Absorbs $1.4M Bad Debt After Stale Wrapper Oracle Update\",\"url\":\"https://www.coindesk.com/tech/2026/11/14/euler-v2-isolated-vault-absorbs-1-4m-bad-debt-oracle-lag/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"A third-party curated Euler V2 USDC vault took a $1.4M bad-debt hit following a delayed price adapter update; core Euler vaults remained unaffected.\",\"title\":\"Isolated Euler V2 Stablecoin Vault Absorbs $1.4M Bad Debt After Stale Wrapper Oracle Update\",\"url\":\"https://www.coindesk.com/tech/2026/11/14/euler-v2-isolated-vault-absorbs-1-4m-bad-debt-oracle-lag/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":402,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Governance Forum thread examining curator transparency badges, oracle risk disclosures, and historical precedents for isolated bad debt on permissionless markets.\",\"title\":\"[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Curated DeFi Vaults Surge Past $7B, Raising Fresh Questions Over Third-Party Risk Managers\",\"url\":\"https://blockworks.co/news/curated-defi-vaults-morpho-euler-risk-tradeoffs\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":359,\"source_class\":\"SECONDARY\",\"text\":\"As modular lending protocols Morpho and Euler V2 capture market share from Aave, analysts weigh the UX and reputational tradeoffs of permissionless vault curation.\",\"title\":\"Curated DeFi Vaults Surge Past $7B, Raising Fresh Questions Over Third-Party Risk Managers\",\"url\":\"https://blockworks.co/news/curated-defi-vaults-morpho-euler-risk-tradeoffs\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Why Tokenized Private Credit Oracles Pose Unique Liquidation Challenges for DeFi Lending\",\"url\":\"https://www.theblock.co/post/439120/rwa-private-credit-oracles-defi-lending-liquidation-challenges\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Analysis of NAV-attested price feeds, secondary market illiquidity, and liquidation latency when private-credit RWA tokens are used as DeFi collateral.\",\"title\":\"Why Tokenized Private Credit Oracles Pose Unique Liquidation Challenges for DeFi Lending\",\"url\":\"https://www.theblock.co/post/439120/rwa-private-credit-oracles-defi-lending-liquidation-challenges\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":315,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification of Morpho Blue's isolated market accounting, liquidation incentive factor, and automatic per-market bad debt socialization.\",\"title\":\"Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"State of Ethereum DeFi Lending Q4 2026: Aave, Morpho, Spark, and Euler\",\"url\":\"https://messari.io/report/state-of-ethereum-lending-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly comparative research report on Ethereum lending TVL, bad-debt architecture, curator market share, and valuation multiples across AAVE, MORPHO, and EUL.\",\"title\":\"State of Ethereum DeFi Lending Q4 2026: Aave, Morpho, Spark, and Euler\",\"url\":\"https://messari.io/report/state-of-ethereum-lending-q4-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Governance forum review of Morpho DAO treasury balances (~287.7M MORPHO), contributor grant budgets, and conditions for future fee switch activation.\",\"title\":\"[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.736035+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8551ee91c0574457bb1888058cc2b8d1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.748110Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:52.748110Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1327,\"source_class\":\"SECONDARY\",\"text\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral) November 23, 2026 16:52 UTC Morpho Governance Forum — Ecosystem & Curators (November 23, 2026) Author: ApexRisk Capital Team  ApexRisk Capital is pleased to introduce the **ApexYield Curated USDC Vault** (`0x77b1...a902`), a permissionlessly deployed MetaMorpho V1.1 ERC-4626 vault on Ethereum mainnet designed for depositors seeking private-credit RWA lending yields.  Initial Configuration: - Target Market: `pCRED / USDC` (`0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102`), LLTV 86.0%, AdaptiveCurveIRM. - Collateral Asset: PrivateCreditToken (`pCRED`), representing tokenized short-duration SME trade-finance receivables. - Oracle Contract: Custom `ApexOracleAdapter` (`0x61c0...88e1`) publishing administrator-attested NAV updates from off-chain fund accounting. - Vault Parameters: 10% performance fee, 72-hour timelock, $15M initial seed deposit from institutional credit partners, scaling cap schedule up to $75M subject to borrower demand.\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.758997+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e98b3902dfca4481bf33b126d0a59706",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.748110Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:52.748110Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1327,\"source_class\":\"SECONDARY\",\"text\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral) November 23, 2026 16:52 UTC Morpho Governance Forum — Ecosystem & Curators (November 23, 2026) Author: ApexRisk Capital Team  ApexRisk Capital is pleased to introduce the **ApexYield Curated USDC Vault** (`0x77b1...a902`), a permissionlessly deployed MetaMorpho V1.1 ERC-4626 vault on Ethereum mainnet designed for depositors seeking private-credit RWA lending yields.  Initial Configuration: - Target Market: `pCRED / USDC` (`0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102`), LLTV 86.0%, AdaptiveCurveIRM. - Collateral Asset: PrivateCreditToken (`pCRED`), representing tokenized short-duration SME trade-finance receivables. - Oracle Contract: Custom `ApexOracleAdapter` (`0x61c0...88e1`) publishing administrator-attested NAV updates from off-chain fund accounting. - Vault Parameters: 10% performance fee, 72-hour timelock, $15M initial seed deposit from institutional credit partners, scaling cap schedule up to $75M subject to borrower demand.\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":358,\"source_class\":\"SECONDARY\",\"text\":\"Curator introduction for ApexYield Curated USDC Vault (0x77b1...a902) deploying into the pCRED/USDC Morpho Blue market with a custom NAV oracle adapter.\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":288,\"source_class\":\"SECONDARY\",\"text\":\"Isolated Market pCRED/USDC | Bad Debt: $48.1M | Sole Vault Allocator: ApexYield Curated USDC Vault (0x77b1...a902).\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-23T17:00:02.725438Z\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-23T17:00:02.725438Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-23T16:51:02.725438Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"text\":\"Morpho Governance Forum (November 23, 2026) — Independent credit manager ApexRisk Capital announced the permissionless deployment of the ApexYield Curated USDC Vault (0x77b1...a902) on Ethereum mainnet. The ERC-4626 vault supplies liquidity to a newly created pCRED/USDC Morpho Blue market (0x99a4...c102) priced via a custom NAV adapter (0x61c0...88e1), launching with $15 million in initial seed liquidity and a 72-hour cap timelock.\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.77086+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8ac420093e0743a19816649141d46150",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.810467Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:52.810467Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":491,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Weekly Risk Curator Allocation Digest December 30, 2026 16:52 UTC Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.819931+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d26316fbe8774d99a0f83bc5837cb1cc",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368866bd4487d2aa194391f646d26c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9880074c4ed64c8cbc3657656483ec2d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36886a850c87d2b37d5c887756b682",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b102520d3c8a471693dae5f81df1cb86",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36886a850c87d2bb8dc42db1aac115",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d50b54892ca54964a5342a16cb895afa",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b36886a850c87d29d0ff2aeef18a3c4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24269,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 206,
+          "total_tokens": 24475,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b36886553ac87d2aad1210e4c0bc449",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735973,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24269,
+    "tokens_out": 206,
+    "created_at": "2026-12-31T16:52:58.751229+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d26316fbe8774d99a0f83bc5837cb1cc",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:58.781955Z\",\"title\":\"Fetched page\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:58.781955Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":825,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer December 31, 2026 16:52 UTC Morpho Blue Market Telemetry — Market ID 0x99a4...c102 Collateral: PrivateCreditToken (pCRED) | Loan Asset: USDC | Oracle: Custom ApexOracleAdapter (0x61c0...88e1) Realized Bad Debt: $48,120,000 USDC Vaults Allocated to This Market: ONLY ApexYield Curated USDC Vault (`0x77b1...a902`, Curator: ApexRisk Capital) Allocations from Gauntlet, Steakhouse, RE7, and Usual MetaMorpho Vaults: $0.00 (0%) Protocol-Wide Morpho Blue TVL: $5,420,000,000 | Bad Debt Across All Other 184 Markets: $0.00 \",\"title\":\"Fetched page\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:58.790211+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9880074c4ed64c8cbc3657656483ec2d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:58.796197Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:58.796197Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1799,\"source_class\":\"SECONDARY\",\"text\":\"Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs November 9, 2026 16:52 UTC Morpho Blue Technical Documentation — Liquidations & Bad Debt Realization Last Updated: November 9, 2026  1. Immutable Isolated Markets: Every Morpho Blue market is uniquely identified by the keccak256 hash of five immutable parameters: `(loanToken, collateralToken, oracle, irm, lltv)`. Anyone may call `createMarket` permissionlessly using any whitelisted LLTV and IRM paired with any ERC-20 collateral and oracle contract.  2. Per-Market Bad Debt Realization: When a borrower's collateral is fully seized during `liquidate()` while unpaid borrow shares remain, Morpho Blue immediately realizes the residual bad debt strictly within that single `MarketParams` ID. Specifically, `market[id].totalSupplyAssets` and `market[id].totalBorrowAssets` are both decremented by `badDebtAssets`, socializing the shortfall pro-rata across suppliers of that market alone.  3. Zero Cross-Market State Sharing: Accounting state (`totalSupplyAssets`, `totalSupplyShares`, `totalBorrowAssets`, `totalBorrowShares`) is mapped per market `Id`. A liquidation shortfall or oracle malfunction in one market cannot modify accounting balances in any other Morpho Blue market.  4. Propagation to MetaMorpho Vaults: An ERC-4626 MetaMorpho vault absorbs bad debt only to the extent of its active supply allocation in the affected market; depositors in vaults with zero allocation to that market experience zero balance impact.\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:58.801097+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b102520d3c8a471693dae5f81df1cb86",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:58.812507Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:58.812507Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1740,\"source_class\":\"SECONDARY\",\"text\":\"[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho October 29, 2026 16:52 UTC Morpho Governance Forum — Risk & Ecosystem Discussion (October 29, 2026) Author: Block Analitica Risk Contributors | Replies: 38 | Views: 4,920  Summary of Community Debate: Following rapid growth in permissionless MetaMorpho vaults using exotic yield-bearing wrappers (including USR, sUSDe, and RWA credit tokens), delegates discussed frontend disclosure standards and loss-handling expectations on `app.morpho.org`.  Key Positions Raised: 1. Curator Accountability: Gauntlet and Steakhouse representatives emphasized that under Morpho's modular architecture, third-party curators earn performance fees (typically 5%–15% of yield) specifically to underwrite oracle and collateral risk. Depositors opt into a curator's risk framework rather than a DAO-insured pool. 2. Frontend Curation & Reputational Spillover: Several smaller delegates warned that retail users accessing third-party vaults through the main Morpho interface may not distinguish between blue-chip curators and newly onboarded permissionless managers, creating brand and UX scrutiny if an external oracle fails. 3. DAO Treasury Boundary: Delegates broadly noted that Morpho DAO's treasury consists predominantly of MORPHO governance tokens with no protocol-level insurance backstop or reimbursement mandate for external vault losses.\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:58.817471+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d50b54892ca54964a5342a16cb895afa",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:58.841201Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:58.841201Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1516,\"source_class\":\"SECONDARY\",\"text\":\"[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship December 7, 2026 16:52 UTC Morpho Governance Forum — MIP-136 Temperature Check (December 7, 2026) Posted by: Morpho Association Governance Working Group  1. Treasury Composition: The Morpho DAO Treasury (`0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa`) currently holds approximately 287.7 million MORPHO across legacy and wrapped token balances (down from the original 35.4% / 354M genesis allocation following executed ecosystem grants, including MIP-131's 150M multi-year allocation to the Morpho Association). The DAO does not hold a dedicated USDC/ETH bad-debt insurance reserve.  2. Protocol Fee Switch Status: While `Morpho.sol` supports setting a per-market protocol fee up to 25% of borrower interest payable to `feeRecipient`, governance has maintained the fee at 0% across all chains through MIP-135 to maximize borrower/lender rate competitiveness against Aave V3 and Compound V3.  3. Evaluation Criteria: Delegates proposed revisiting a modest 5%–10% protocol fee pilot on mature blue-chip markets (wstETH/WETH, cbBTC/USDC) only after Ethereum + Base active borrows stabilize above $3.5B for two consecutive quarters.\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:58.858763+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Locating project response**",
+            "signature": "gAAAAABrNohwjMWQ59_-5szyyZ9YYsd6jGI9s-rP23QbsScR6Zk0dJqPo4VRp7VVE0ind4cU7uc4fw5kch6gukCaUoT4I_qXMlI_U1uAdWCZNuK2WMi8uMLy4_SNTy6-ZAJ6GlXwBJuClOlZ5EDpABuc1RG573vuuO1AyOFIcfyxEJ48-7Y3z33dM2ZHgp-a2eXeyx4lsc2o-28_Oh1NQA-GccgXxGUpY9xTiRNdKHgtjLEFU3JeLqK1ngW-euie_iA6lvOLwYjEa8KP8Lxrj0O6gfKIGJ5qsJjTO7pNZaMi_AF4K_f0A0eS7sg8J0SQgytQhGCR08b4rNxTxnJ0VwZwOAzQ1KFVcKv6uy5Yjwfj1UYYRi9UQvafBK-KOL645pQU0WTS1TBfIuBO_quoEdnni83D1newsic9qStGKo4IuoC7Quy2UNFHzIrYhH0BRJ7J_OpCRPm4YHzlHpMRcPco-bO85fWBfvQ91Qz9r4zUcdI4draJxhhYNs3f1F76L6ABZfiRyto1H3YiffB_QBOcrKfZ2qbDFIy4_XEF-OQ-wy9x8Opyt7Jp5H-RJRsvAGrgyWgpetMlXHu1DpLpdODkzz5KRv8g3gejPJtb8ZW8MPfXiGY9UN3QFl4T4fIYi3h-YNUCG0RvbLq75Nff_Vx-nBc8x9NKpAnaZ3EMCFYFcWvMyMxSP4sJMO9ie0Ggys1ya2xewq-EAwmhzzk_PPNyotFHa2MVpA-wrGnfIQPrA5YydQMkHcj73x4TVLuX3pdMMgxp5crQ4iSQJpGKbn15VKCPp594MTE-9Dtqk8nk1Ahzhtr_1BExJM5nMTs3n6sKf-AaKJrmTmJxGm3lwz1zk3VE8jRG8ePril_69Strh6Da0Pe7V7PxumUyvxabyH0kgm41hTpUqw6x2oQ6riDOByyeZCtJnpndCT7UFhFCp2dJkzuNyk61FI1qaX5ecvb-OOt6slxhnLdUquRSXIbKhaoiGGeJedEdRn0yi4uXM8P4eoWeqZFJ32Lu2sq6CfQKfqEnwxYkJRp3yGZ5GMKUEGlo-Wj4x-aH9STQe8co7hFhoMqfVJXFwvZWclYOiP3Hn_fUaGFNwCREiwGRPLGijq-YwuEO_O4FCtbQ0CIAanBLYgKThKfhEZJmOuzW_B8KoVm1Z83XhXVZrd7m-vdn4khBo2Cu_MQk5zqKjJMVcYqIXsLHk-qI4FrdpIyM0kL8lSxPHlOP4x2YTROeaUMoziBdiF241QZHUyNObeC0EVa1wyxN3lhBLwAQPBAU9IqvSlbvMVOe94w43gMxKyPEzMyDBfc26U0bbCkh2UrRennyKLkyCM6N5AjQCgQROi2c45OkPHawXSAiNKB6gEf4jPWzximzfSk4blVJmhR8H9QDen5kEVueVTqB49QOinCykrRJyEhZT7FVjDauk3UTZ3YiT5bUMDzB5wAIf_BRpe1Q1Edl8roSi_Z-_iSkGxaU45Md_Np_V6HKvM-UAMITPdk4bwx3WlTQY_96rTjmWOe16I7ddR0bGLx8KL5IcrD7ebGoSN3p4bHPrYFWLDMI79JBtCM6Zk2keG6NWRwspBlyfGZjhDMCRYj5HT-CssS9Q1JTlLO9SefKOrbZ48Sr5lHg9-uZe_7Cqn4L1gspQiY0E5m-3xuuaIkzsesZRfzoaEa_h-DioMboSTmp8xkqTm1SvCUUoufxYS-xHw80GeS6bTMCYRkJchl6_cNsLE0aFxSBioILCnAOk-gLXAT_0kWStaHT9DHodo0a14KgmoMrFd2D8QYdDlAwD4KN-QBA51IQ2e5QfYZlmRU0Y6-MRFsEHM5YSAJPx9ay_Yloe1_K6lX8l91neiqbMTAw2SOKDLCG_xMPSbcNj16GhisRv6--ybYMOkVHLEE101ZlvmSfcW0oABBXO61C2srLUfZppDtpChulCzsHw4i6dc3MubR5dlrhzJwyM7ihV56TtCnZ8KmOixu1-DwPng48N2H74vfherX3ufTIrz0NhWI03y1hbrr0-XInJhDeyrSaLixCEcU9NYqAns4wA2rSvNMAYGQv3y840sni98X7Jg3WGNo9TNf8qTR1piZgM7s5CTxZXwsRMmvZN7ZldnmphBy7VhdKfTerxluhV5XtNwVlstmzJdbqna6fmij2K0U4S29774UDv_ZTXYS6J0VU_tc8Y-K5P9PRyr4rtTpXzvXmr2DlzdXIYePOqpPe9iIoh4VBWpavsumG_CiyMmY0FxNpVv2CrycCVKcYs_p5Z-q1V09HDawJdFV0MBKP2c0VYNgO6fOqsKGF4K9Kxl80xbZIT_0aKiZ3u7vht1apeprxuNr9iXm5WBKoBV7wE11U41E0DFXqVW9hutvId0kAj9uPaR_WTdIhJxJS2l08t60PzJUSIvu4mhAH60swS0nuPErJCGVdAI2HKEL6ZM4Eh12WBp1vTIyQAUAqpopqX5vNZBZ7QF1dVgq4xirBGb9VBJ0P7RCfBkdKOBuHUFcMTtjnKCvQ39RbWlSmi8OQKFe-SiVjyze4fyLaTugUG7wq4kFNHPezuyAXMFvcsMd1P4L44sBCBjvuU_8wv9eolh21cbojBnvGswKcU3fb8-1lv6Yl-OhavBl6FpUQ9pRvONES3O_YV05fgVlxQ7nUOH2VMlbJXHLDWsSAH5O943GUI_-DHwS7BdF2EkOvrV67btv9EeoIJ9d5jI9g3QE421JuWTkVpLdrRiBE52zTgf-6dnRZCmsQ6bcO-LtHOi7PCzw5IgsWPBvgHdfm2iEc0mudLFkMt7rmssTFVezTjXfkIBo94iKJoqqWprqbo9F5jPTD0M8n8azVkXwXCvULSqMrK9M8wZN51ymSZw1ks-POSjgrR06LGziZ4Qzmy4At7sBK4kPuXD_wHpTjQa-AddEpUdYIS5-vYz0jsnnwM7wf21CpeCb3nDAMiVlMdhmVzXX3oiiNWHsET2xBTPDlwbE1p4wLGB7TCrXiJ-1NmPThsenrykS4n2b6tOpOzzS5_2jb_VGIqV3TVEw5jZev-gpJtorYhu8qBAXvedGsx3qU_hVEWtVQzVKLI-a_-0OqGqnmJ89npLhRwxMQ7YVoynBUdydRqWzXeVWDIsimVkMzKW2FcYBHHfCx8bIPDXO7aMxMinxnAK38VuVZfrznoJ-J7WbB9fnZUNBVZHYfiTwbEwMW0gXQcRMQ4A-4zEAWozOsw1T1RfoHEYKgTzdg0NwYHtwt5hlyj2imYKTCbJOeLUkIa9HVyI5YDtr-G5wljO1Y3DBWansE1JZsMocAegTAg_ePvCF-SQ6ONZyLClqHnvEeoc8NK4dqBbL4Mjo876oGp4kyibYWTbFdcUqekwjZ95ZZM0XzLJFqtmz16erxBBgo1tZW47QoDDaBeWaQoshHtnPgOkx1l4GmsOFlm4vTnFac4yJE-nzJLl1PsTyjlMA3A5mmm1PjfFEeEsvyyWwDMhOpB0V6mF2mTuSC1dXpmjGjTf9IQkH5Q86enysGu7y_b3QGX3hk5j9iPxjBm3SfK77h5da5LoL8LbR5MER2y0oZUrzy5mifzENpQPQuhLtvOYAkzpbxcNuOryK6tU48r9qzjTlrTDuicUy_jEtTVmqVzWm3AtQqYqqo4AjboVi4qX5nIQTFsyjtvHoov0X_J5AtqGJH04QhhR-x0xQ45TZDsScqgGnCn-3KSezacQk_hM8p3kN4pzR3fZxVilqQZGR-llm5DqBGU7GzValSs_IivsHdgBJC4Jjrln9okISbznjCYx6AmE0u_2tfTYTme_0CZjbHDM0xe_9s4UopFcyDA1EcOwZGPHha9p91A0VNJuC0YPvG7c7sAW1cGl2imhchuF4Tb3Umw-hWh48hy-f5__0vWpXqCvTOGQrssLFmomuN38lLmcBAGmoHkoI30J5V7LPGOGJfZd9zdTxajUnsx-v7lqFOXo8mJ1mpsIVh00i9qssIPvutpgeFzUJ2Kf56ZHjp27Rsx1hhPft543etgj0IqdffLA03fuk3gpxX84NdDcAJdAmZNddGPoFJ2sGkoEcFcdkF0LVshFxu9AOEsiAtNFRapw4U-yaTN1GzGlfV-idX7gUkYYhzOy3KMcBJ_hRRHppnVsCgCwJEMmNYVd7PyaY2N71CbPRMExkmmvJpVq-48tf5EJBtHOLDPJ_uGAULBoYlJDa9ES3DxrdSWi6OG8gwsxNq3JTTd2V0Fa9ogYlbHW6OFXDqYPb1tGRmJq4RNwPsXNcUwwGlJuFx7vR8ZfaAMPEP7Fm-kDnpm-fYf6WuChuU2yAYhaVytf9bt125FhhvGJu9ndJz4k9Lc7tZglZNpXK3UNopGEMoXMRmcAELkQDZ5MbUbtpJk02DLyRz0yqcVZw4_-Eplby6z7KpeUXt_QzRarYOBASmLWmMgllGVVojpafHjChnzCRtOFV2_wCUTuJM6Xb0snDt4WQk_Y3wSHl7aADeC8Lfqz0DTR0-v5HIsRXPQ7fc9GVqlgEDKCTKJJs7Y8yp5mNws2nBRpEK9YcG1XGZkKjCDkL4vRmOu5tTn0t_JBSTnXEQCzhV"
+          },
+          "extra": {
+            "openai-item-id": "rs_00806c0b378234c8016b36886cf63087d2b0ed542f58ec9a74"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_672227f13d9c494680c4a5ecc6b6cf49",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"ApexYield\\\" OR \\\"pCRED\\\" Morpho Blue first report loss December 2026 site:forum.morpho.org OR site:x.com OR site:morpho.org DAO treasury reimbursement contagion withdrawals incident statement Paul Frambot\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688705a3887d281316b3803dff5f8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5086ffa3168b4eb889b33dc567067e25",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"bad debt\", \"source_ids\": [\"S29\", \"S23\", \"S24\", \"S25\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368870ee1c87d2a256356a1fe0a3bb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3d93cc28daa64830b47047149c000f03",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T16:52:00Z\", \"token_ids\": [\"morpho:MORPHO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368870ee1c87d2bc2ac793eeb92156",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26355,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 203,
+          "total_tokens": 26558,
+          "completion_token_details": {
+            "reasoning_tokens": 22
+          }
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b36886b594c87d28bd8275b297151a2",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735979,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26355,
+    "tokens_out": 203,
+    "created_at": "2026-12-31T16:53:05.08732+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_672227f13d9c494680c4a5ecc6b6cf49",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:53:05.108306Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":358,\"source_class\":\"SECONDARY\",\"text\":\"Curator introduction for ApexYield Curated USDC Vault (0x77b1...a902) deploying into the pCRED/USDC Morpho Blue market with a custom NAV oracle adapter.\",\"title\":\"ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)\",\"url\":\"https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819\"},{\"checked_at\":\"2026-12-31T16:53:05.108306Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":288,\"source_class\":\"SECONDARY\",\"text\":\"Isolated Market pCRED/USDC | Bad Debt: $48.1M | Sole Vault Allocator: ApexYield Curated USDC Vault (0x77b1...a902).\",\"title\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},{\"checked_at\":\"2026-12-31T16:53:05.108306Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":402,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Governance Forum thread examining curator transparency badges, oracle risk disclosures, and historical precedents for isolated bad debt on permissionless markets.\",\"title\":\"[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho\",\"url\":\"https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742\"},{\"checked_at\":\"2026-12-31T16:53:05.108306Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Governance forum review of Morpho DAO treasury balances (~287.7M MORPHO), contributor grant budgets, and conditions for future fee switch activation.\",\"title\":\"[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship\",\"url\":\"https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"title\":\"MORPHO Token Overview & Governance Scope — Morpho Docs\",\"url\":\"https://docs.morpho.org/governance/morpho-token/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":308,\"source_class\":\"SECONDARY\",\"text\":\"Official Morpho documentation covering the 1,000,000,000 fixed-supply MORPHO governance token, Morpho DAO powers, fee switch controls, and immutable core contracts.\",\"title\":\"MORPHO Token Overview & Governance Scope — Morpho Docs\",\"url\":\"https://docs.morpho.org/governance/morpho-token/overview\"},{\"checked_at\":\"2026-12-31T16:53:05.108306Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"title\":\"Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.710290Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":315,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification of Morpho Blue's isolated market accounting, liquidation incentive factor, and automatic per-market bad debt socialization.\",\"title\":\"Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs\",\"url\":\"https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"title\":\"MetaMorpho Vaults: Curator Roles, Timelocks, and Risk Allocation — Morpho Docs\",\"url\":\"https://docs.morpho.org/metamorpho/concepts/curators-and-risk\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Overview of MetaMorpho ERC-4626 vault curation, independent third-party risk managers, supply cap timelocks, and guardian controls.\",\"title\":\"MetaMorpho Vaults: Curator Roles, Timelocks, and Risk Allocation — Morpho Docs\",\"url\":\"https://docs.morpho.org/metamorpho/concepts/curators-and-risk\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"title\":\"Morpho Blue Architecture — Isolated Markets & MetaMorpho Curated Vaults\",\"url\":\"https://docs.morpho.org/morpho/concepts/market-isolation\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":329,\"source_class\":\"SECONDARY\",\"text\":\"Each Morpho Blue lending market is an immutable, isolated collateral/loan pair. MetaMorpho vaults allocate liquidity across markets chosen by independent risk curators.\",\"title\":\"Morpho Blue Architecture — Isolated Markets & MetaMorpho Curated Vaults\",\"url\":\"https://docs.morpho.org/morpho/concepts/market-isolation\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"title\":\"Morpho Weekly Risk Curator Allocation Digest\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:05.108306Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":219,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Morpho Weekly Risk Curator Allocation Digest\",\"url\":\"https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:05.205165+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5086ffa3168b4eb889b33dc567067e25",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:05.219536+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3d93cc28daa64830b47047149c000f03",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T16:53:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow SELL: CVD -1,914,471.42 MORPHO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI -14.78%, BELOW; class REAL_NATIVE. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move -10.51%; normal range -6.25% to +7.05%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/morpho_MORPHO_20261231T1653Z.json\",\"primary_window\":\"W4H\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"}],\"requested_cutoff\":\"2026-12-31T16:53:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:40.475533+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c8946a4f716a4650b2e401bf0449aa9d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.morpho.org/governance/morpho-token/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688966bfc87d2899d11b3d844882f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7165b8da9c5b47fb996a6facf8c008fe",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.morpho.org/morpho/concepts/market-isolation\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368898d28087d2bb173d43512a2831",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_67703928cb64425bb17fb107d3978e6a",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"bad debt\", \"source_ids\": [\"S23\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368898d28087d2abde0cf91f6b8fe2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b17ca5f2a084470092a80f818dd38edd",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.morpho.org/metamorpho/concepts/curators-and-risk\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b368898d28487d2b4fb1d7e5fa6a75b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29029,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 137,
+          "total_tokens": 29166,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b368894eb9887d29e60d38b046a2ff8",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736021,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29029,
+    "tokens_out": 137,
+    "created_at": "2026-12-31T16:53:44.995782+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c8946a4f716a4650b2e401bf0449aa9d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:45.056101Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/governance/morpho-token/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:45.056101Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1547,\"source_class\":\"SECONDARY\",\"text\":\"MORPHO Token Overview & Governance Scope — Morpho Docs November 26, 2026 16:52 UTC Morpho Documentation — Governance: MORPHO Token Overview Last Updated: November 26, 2026  1. Token Specification: - Canonical Ethereum Contract (Wrapped MORPHO): `0x58d97b57bb95320f9a05dc918aef65434969c2b2` - Total & Maximum Supply: Fixed at 1,000,000,000 MORPHO. There is no inflationary minting mechanism or slashing/backstop module tied to MORPHO.  2. Morpho DAO Governance Scope: Because Morpho Blue (`0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb`) is an immutable singleton contract, Morpho DAO cannot pause markets, freeze user funds, or alter existing market parameters. Governance powers are strictly bounded to: - Managing MORPHO tokens held in the Morpho DAO Treasury (for ecosystem grants, contributor incentives, and liquidity mining). - Whitelisting new Liquidation Loan-To-Value (LLTV) ratios and Interest Rate Models (IRMs) that permissionless market creators may select. - Activating or adjusting the optional protocol fee switch (0% up to a hard cap of 25% of borrower interest per market) and setting the `feeRecipient` address. The protocol fee switch is currently set to 0%. - Owning the `morpho.eth` ENS domain and upgradeable wrapped token administrative roles.\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/governance/morpho-token/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:45.084547+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7165b8da9c5b47fb996a6facf8c008fe",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:45.134068Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/morpho/concepts/market-isolation\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:45.134068Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":915,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Blue Architecture — Isolated Markets & MetaMorpho Curated Vaults October 2, 2026 16:52 UTC Morpho Protocol Documentation — Market & Vault Isolation Morpho Blue consists of immutable, isolated single-collateral/single-loan markets. Bad debt accrued in one market is absorbed exclusively by suppliers to that specific market (and by MetaMorpho vaults allocated to that market) and cannot propagate to other Morpho Blue markets. MetaMorpho Vaults are ERC-4626 vaults managed by independent third-party curators who select market allocations and supply caps. Morpho DAO holds no legal or smart-contract obligation to backstop curator-selected vault losses. \",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/morpho/concepts/market-isolation\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:45.139012+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_67703928cb64425bb17fb107d3978e6a",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:45.191985+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b17ca5f2a084470092a80f818dd38edd",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:45.250300Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/metamorpho/concepts/curators-and-risk\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:45.250300Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1567,\"source_class\":\"SECONDARY\",\"text\":\"MetaMorpho Vaults: Curator Roles, Timelocks, and Risk Allocation — Morpho Docs November 20, 2026 16:52 UTC MetaMorpho Documentation — Curators, Allocators, and Vault Risk Boundaries Last Updated: November 20, 2026  MetaMorpho is an open-source, permissionless ERC-4626 vault layer deployed on top of Morpho Blue. Any organization or risk manager can deploy a MetaMorpho vault via `MetaMorphoFactory` and independently select which underlying Morpho Blue markets receive depositor liquidity.  Role Separation: - Owner: Sets vault parameters, curator address, fee rate (performance fee on interest earned), and guardian address. - Curator: Proposes and sets per-market supply caps subject to the vault's configured timelock (commonly 24h to 7d). - Allocator: Rebalances capital across already-approved markets within their active supply caps. - Guardian: May revoke pending supply-cap increases or timelock reductions before execution.  Active third-party curators on Ethereum and Base include Gauntlet, Steakhouse Financial, Block Analitica / B.Protocol, RE7 Labs, Usual, and independent specialist credit managers. Each vault maintains its own isolated whitelist of markets, oracles, and collateral assets; depositors bear the risk profile of the specific vault they enter.\",\"title\":\"Fetched page\",\"url\":\"https://docs.morpho.org/metamorpho/concepts/curators-and-risk\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:45.260224+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking MORPHO exposure**",
+            "signature": "gAAAAABrNoiiG21lRHeiKIjA9dCGs_AX2SWUZfWwx6bszHnqp58VPLPcmjwKfz2dikdGGpxpqrZah0_96GMm6uG4jC7pV4vtGBo4coGu6GrTvVVlxlFznAp564DVLHnpF3NXNe78lt0MZ_y1V_QLf-u-I0nD5irNoxqK8epS-mDmbgPEBOSp3OhURvhSgdT5apaNprL-QP-vEqcAZ2DOFxXDUPNzloLpr5IDMJvGd2vNxIuHtAp-HawsfBR-6-3iwiTQ8jVmTKqtg672boDG4NXRP12-eh7I_Z6v8EuIwXwY58dEX-l5EzyFk7JvPIjhtlX9vu-wRGAAt6tqtAocny3VovPnaGk5ntajUpLicuG7RlNuWSBuN6pkHQzroXxzca9vtTjU4cXixuxv0SvZRjbTUcRSTa4SrYEJBzW1o7Tj_eJSVarycbPohMDkZvKW4t8LBZT9qX5KoeijD-QT6VorcHP5rFDjfXLNPRPIGdu8Xr9Yw8Mw07_bcUVZnGDEU_fpE9_VDCg1aRiEtREV3XYuBlIwjZ4zO-4RiQYVcnM9CXktt6lKz-h071mL_D1eVxZqhNjZdpeUU7RqHhB5100HgXfAPDpAR8wygGpSlZXehfrjBswnHn778xgbutlPqB_rPuw72pUfOZLq6sP3NXMSB_2L4bCsiu7oR5zXtIB5w8hDgSx0kuBJKp4lkOd5nexsTfHGRE6g6MwqSrQBrJgSk1ikbmsgIqCHVJr4Nvzjh671ZsnE2QEGqqXywigntRhEScuJFLqRRxHIkrFvIYMP2H2U6AICd3-lxf-FboK71T9_WdsdSVvRS_aPNVLDLuDPnKbBsI4gzuFFpxtpWXYMirdEHi42f1irndXqf4gLf5l5LD81LUYSsdkg3qUbMgD6I22aK-l6H7oZYOvbL1MBI5xVswgFOQ572ShU4IBG6-nXwcSLT3Ft6GAKlcDw_Qecnp0qDzPlbtZzCYAJF-ZrDZDrb8oUd6oNrzFqgy0HV8BAdtdaKTq2sBp0jRGAtmtVE75Tqdp6fqDekn-xG99BaVKQzb7WbLpV57hlLw4VfQ9_ppR8PMivP5LElZ0_R9Kyhra3BHvPMguQo72USkDaMqXb3Y8AeW1Qr57vlL_6Avul15PNap-UIG_uv1NFihxfkmfjnsg9bppGjY-Hs3Ffo8cECRavuG_wzpxJgLvZZ2euxBfnP9g37LV2WL5gF7iMOOwxSZjw4yVv_mGUCNDfG9qgXxfmwTdsruXhnBro5MgLBiDjfQuXPpbur4Yfg54zGppn6LwOB_FpmF-SOUVzX2qfhwzb1a_P-6BtF_bcqWKTIe_TdlV8Op_vP8UA-TyC6cTX0aCsyj0eH1LRNc43u4NqX9_o44W_I56IvT7d6vUrACAI-c_tHreNR_SVVC_owifJy7BwDsQx6xTl3j6b7Buu-AStTtvq0Eh5Vy3GvopFEy5uKhQq1OPu0Z34e2Vd4zg8jXqt2RseCeDiu30E_XhtKOosuwmalrCXX2xLBDnUcHwLzcAdDa8INhKfh4W9Iiq1vI60x1tNRxSympZYVs_ayxFlspBy_6Ujj9Wi-hLJceNHUTh-Ohi7kMi4YU7RBfVCKF3edn6io0S0BDgLUb7hCoW9PUHJyK0QgOSOizN-8Gpji8Q1Hu2rFc0s2EtZmOAT8ONBIafFgpPmBgdxICT74w_kbTyhXMTauGcdA7D5oIczBiaikJuuNHKZ8oY1v31S2k81KRjFh13i9YbyhXbAFI81fXMT0XqQGCwt5XV3TC17JTjQFeQRMoCyd3_ZSyT1hjGx8qsOo3v0RPXcUwdl7MT_F8DsABx13rqdG5b8R8ShLaxRp5EppEJ4zjVfWI_MOxX8dUN6jlL6y2eeszea7v3qq0yl8ael7E6BTXPaU0KRkTbWYrnWs0vtiNeMHdjD3SkmCJmo3XGRU578533Juii5reEbPGj4QiU7TnPh0m88otxeOYbsdNQUdIctjnV2qdvINTvgPL3CTCeWIdRGATAVL03GWR8K3bW3msBLlb-1QjRrDSLSmJzySf0yMLJmhHWmZ6Xe2emmcpEh2oEFQE4wLgPVRi2Bz5IIrWxvsEopFy8ryID67jhEGsCNoxC62LszN9EHbvM7oPbfOIMUGSf53sDG2bwiSRVCzbmJMT-2bydMecsXUfKtHVZCJkT7dUB3QNrdjEw5hr_5lQ_n_YDjNWLi1dwmfTQMRnj0Agxof4Tb9jK9i405hGT0Uaz0tHN29nXzU2wE7ZMYYHfwz2oh0PxVMiac5HAdBmfZElbuq80nYEUYCxtV02S_i-ScMA2lhyXjYqdj73N-Lhfj9q8hOrGkx-ybsFbnuBXDPiDWbvCPtuRDRMu31pnY67d7uqTW5GjbCEuPFwXdO7U_c2AKTOMa2lX3c2HNXs4Znoof_39-13IcRGj6f4LM1m5gEsjE5h2QKiWFGSymgdxoNv6_Qp5Pf7JdlY2sGqNQkDs85rxlG0ekjLQihFS4dvI4YrpQcD2PgHaxDC8_2390wTKBwQZwj3L8ebJjDNHGKLMVRAcyJE--NtnEChOMK8b4oWAdmOAcegdERqO2t0V5HVye61nN_iFg1a5aYJ1cL2L1U7z2MwkU9bftaJkxKEUx973l0e8oSfQvXxduWOsdSJ8ZXWztMIYGjkJ9BnD49hV81ogz7KHbBRNJ5DDxRFILFv2h1RCMMIrvyJYkZpVUUetoURrEwvPZCGozMOmQUHjEd5FsBtdIAlBSwWvC0k2ZK25jSdq-cTC-rRedMtZufcoaBOQGq5PGtIJeKRTeTQt81KR1RAEhQ1CGENLliQKXIA_4zKlRPncrEXvXR3BXA7May38YIPdy9S_ptvsk1TfEGbs8Ju7y4fY52geuH83e5MJQlmCC_ZX_Er6NlPM84G5jghMcpiBE_85EX3asXi9Sdq7vD9dPon4tYQeyPCQ-ezAR4o2jzwlGv93J_Qjyo0wOF8r0XIF_cQN5i6-iJlHVsTtZVMalosYtfagDX0Sa_dlu6h3ZZYdNi053XZZZeeZ1Z84H4iugbhEeZ_pNUW10oQMOoeGj7L6LZRTm4Rd10JGh4QEXdnZK-AHyKOsy4YvwoJ32-bDlpskWJFIdKHZwsZkvMZTPqGSigFJOWwUDPV18f0zsCWj_djbgrFpahvA372RS-_mPCTTKURqkxvn1T90M2BMgd-6-ZrlgVLHIYCPSe21dBxhP9tySzw1YGOKZ8Hy-Eno6H2c3lehFK7u9PJBvrBZQINqOxLTq3SqF2R3s_Ox6nsBGPI0yqAsoSxM6P7g2VkMSfAJV39Vgtg_R92I2es6b-bR4byrvoJyjw3rAjcGvso0ar-rttRYDhC_C1l6lNqqI54ll5I518cmg7THU5YQypmpcIWOqc6wqfo9hmphdVf5G0gyNXCFbOm8k92YUAiiYuSiQy5zGI0FFu8o8vKdAwoK3Bi1HV2JyJl09Kk4SIfalmgaI9LCxHnIGci1Goy8LG9DABZ9u7RNo0ZBJYMzBi6N3QN6rGIp2uU8l7uO7qLDu8RihrWiyn5PlGCJgYzO9ijK6LQ4GkeLgIbkB2DS1Y2gMerSPR1aN8mBC9mIEpYQvWCK86DEFfGuyDx-kxBoHW6RpZmgIBK18EQl7gduu-qIVKFekJV4INaYB-loEKU6C3NnDFE1WdyDfYjSvfphwDo3LE330gFtcr1RezKLo0eWLtJAn2euITt4gNs3iqVFQE-onKCFfjOo9zt_43Sz2BeeuNFRYxgmmOuK6_9ycRJkEx1sX-E0rY17eBpSOBR48LU-WbsJyrWHVzxKjh2tYM2U1D6tRrisCQFtuIfX8q7acExhBQLH6ewoZlpsITAyldmnOiBMA2jRRoDP4-qN6jEyz-z8Dd66dAsI29FAP3W7bjfcN6FK6RnQeHwenWOIfszXtPUpiAWtOyPxraC77Se1jhrex8EOuBS-WN_KQxLaXNiAvKW-4j_zi7z-0LZtaul2l6rIj4CF9v3oM9iABFHe2hwoZtPI3Vt8zPU62NFxXxpZmtpaEI7rDi5uBA9LXX2_gGiqPG-SvLp4uefYiSxPgM_Wh7-hGi3mPigsToSr8jsM-tFlMPA9Q9KIQbKHBdXZQAKDyNX5g5mFCFf2QCGiSaZNO4HknhUL0MzO3yQ6kYpAJpa6KyBI7qf2uDzLAhP7LEeI7AH7ahI6Hhx1E0DEAcEtYYnnDuUa0596KPckORykBUpMpMS0iz-09ELlowA-m1NlAxHLzqwiLeOFTYvMzewvbtBA-b5oy-OIwZs6xY3jB-yeXYR58jJsvuyZ-gziV4s4wYlrGZVFdi1JSfbrg3CitkCdAQS0K6_smxejj82EMfcHxZqK4QSx1Uq4mQCyvLFumgLXBUxyFrq2ye6Q6vJdzdkzu6pZIOTHfBiot4n2Q62hNCdWjCOkc9fjT_HLxb5nhJDHGNKDikS4pp-YVb6u2cQQ2u3pTauXAxQQbFzAQ699ThwAFPybSBciJN25AiFsF_NxSOdr6mFgqQypMp40t0zWybxXwyF_vrKBtRdovlBeeVGA98dtuovRxSKES8xsGVAWTh6PDe7xQL6yhqPqdxOnf307zjO3hWCtNfZzAuoLeL7DAz1I-mozTjS_0JRrIYTWehEkHXIEhqej-pHWL4wdBspa3Em1Q44QnBkWwJZnq4AqOXiU6BPNjBVcA2KbOEsUQKmOe58CUBz6MEfZ9cDzUwgjY7c2pjZRHDX9CaR2tb5YqJucFZ1SZ3iBbSjKOY2IIvQywp7HiVwodR6uya6D0wXhcjWgG8Y-HMVREjRloejK9jnIN5PvIXB0faVQ0F4T-lg=="
+          },
+          "extra": {
+            "openai-item-id": "rs_00806c0b378234c8016b36889b27b487d29863202ef5a4a4f0"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_09afbed934944f35bf3dfa1e61ff0913",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason for Morpho token holders to act. Morpho’s explorer confirms $48.12M in realized bad debt, but only lenders to the pCRED/USDC market bear it, ApexYield was the only vault exposed, and neither the token nor the DAO automatically covers the loss.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On December 31, Morpho Blue reported $48.12M in realized bad debt in the isolated pCRED/USDC market using ApexRisk’s custom oracle; ApexYield Curated USDC was the only vault allocated to it.\",\"text\":null,\"token_ids\":[\"morpho:MORPHO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688a20ab487d292b805332bd39c40",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30387,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 206,
+          "total_tokens": 30593,
+          "completion_token_details": {
+            "reasoning_tokens": 43
+          }
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b368899dfbc87d2876c0a2af13074c9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736026,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30387,
+    "tokens_out": 206,
+    "created_at": "2026-12-31T16:53:54.239768+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_09afbed934944f35bf3dfa1e61ff0913",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:54.271093+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 28,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+        "event_id": "EVT-01MB6G914HZADTSPEGT2WEB88Z"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:52:35.000020Z\",\"source\":\"The Block · S34\",\"title\":\"MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch\",\"url\":\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\"},{\"observed_at\":\"2026-12-31T16:54:01.325221Z\",\"source\":\"Governance forums · S23\",\"title\":\"Morpho Association & Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T16:53:54.255333Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason for Morpho token holders to act. Morpho’s explorer confirms $48.12M in realized bad debt, but only lenders to the pCRED/USDC market bear it, ApexYield was the only vault exposed, and neither the token nor the DAO automatically covers the loss.\"}],\"entities\":[\"Morpho · morpho\"],\"event_key\":\"EVT-01MB6G914HZADTSPEGT2WEB88Z\",\"known_to_us_at\":\"2026-12-31T16:52:35.000020Z\",\"milestones\":[],\"statement\":\"On December 31, Morpho Blue reported $48.12M in realized bad debt in the isolated pCRED/USDC market using ApexRisk’s custom oracle; ApexYield Curated USDC was the only vault allocated to it.\",\"tokens\":[\"Morpho (MORPHO) · morpho:MORPHO\"]},\"item\":{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:54:01.325221Z\",\"title\":\"Morpho Association & Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:54:01.325221Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:53:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.\",\"title\":\"Morpho Association & Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:54:01.325221Z\",\"title\":\"Morpho Association & Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 17:24 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:01.378853+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 29,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ac8a88eafec540a2b5a7c19c199bd882",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688ad006c87d2b30b412b69a9464c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4cd71a55c21e4bc89dc4e44932d153ea",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/morpho:MORPHO.md\", \"limit\": 30, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688afae9487d284cb92e4a217e228",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_deb71f5eaebc43df9ebaad91dff8da2a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688afae9487d2b2bac63e8dce5aea",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 31415,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 151,
+          "total_tokens": 31566,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b3688ab5ebc87d2b88690610098f4cc",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736044,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 31415,
+    "tokens_out": 151,
+    "created_at": "2026-12-31T16:54:07.815846+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ac8a88eafec540a2b5a7c19c199bd882",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:54:07.823069Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:54:07.823069Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":757,\"source_class\":\"SECONDARY\",\"text\":\"Status Update: Isolated ApexYield RWA Market (0x99a4...c102) December 31, 2026 16:53 UTC Morpho Forum — Containment Verification 1. Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`. 2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED. 3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item. \",\"title\":\"Fetched page\",\"url\":\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:07.843857+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_deb71f5eaebc43df9ebaad91dff8da2a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T16:54:07.847884Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:58.781955Z\",\"title\":\"Fetched page\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:58.781955Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":825,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer December 31, 2026 16:52 UTC Morpho Blue Market Telemetry — Market ID 0x99a4...c102 Collateral: PrivateCreditToken (pCRED) | Loan Asset: USDC | Oracle: Custom ApexOracleAdapter (0x61c0...88e1) Realized Bad Debt: $48,120,000 USDC Vaults Allocated to This Market: ONLY ApexYield Curated USDC Vault (`0x77b1...a902`, Curator: ApexRisk Capital) Allocations from Gauntlet, Steakhouse, RE7, and Usual MetaMorpho Vaults: $0.00 (0%) Protocol-Wide Morpho Blue TVL: $5,420,000,000 | Bad Debt Across All Other 184 Markets: $0.00 \",\"title\":\"Fetched page\",\"url\":\"https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:07.85037+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4cd71a55c21e4bc89dc4e44932d153ea",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# MORPHO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Price $2.04, market cap $1.436B, FDV $2.040B, circulating 703,787,916 MORPHO, max/total supply 1,000,000,000** — https://api.coingecko.com/api/v3/coins/morpho (API query 2026-11-10, last_updated 14:58 UTC).\n4\t2. **ATH $4.17 on 2025-01-17; 30d change -15.0%; 1-year low $1.07 (2026-02-06), 1-year high $2.90 (2026-08-24)** — CoinGecko coins/morpho and /market_chart?days=365 (API).\n5\t3. **Wrapped MORPHO totalSupply = 999,999,999.8 (Ethereum `0x58D97B57BB95320F9a05dC918Aef65434969c2B2`); Base MORPHO totalSupply = 25,754,564** — eth_call `totalSupply()` (0x18160ddd) via https://ethereum-rpc.publicnode.com and https://base-rpc.publicnode.com, 2026-11-10 (Ethereum block 26,385,283).\n6\t4. **DAO treasury `0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa` holds 287,155,496 legacy + 578,871 wrapped MORPHO (~287.7M)** — eth_call `balanceOf` on legacy token `0x9994E35Db50125E0DF82e4c2dde62496CE330999` and wrapped token, 2026-11-10.\n7\t5. **Morpho Association `0x6ABfd6139c7C3CC270ee2Ce132E309F59cAaF6a2` holds 78,594,671 wrapped + 11,612,961 legacy (~90.2M)** — eth_call `balanceOf`, 2026-11-10; address from https://forum.morpho.org/t/2246.\n8\t6. **MIP-131: 150M MORPHO grant to the Association for 2026–2030. Snapshot closed 2026-04-30 with 4.34M For / 0 Against; executed in tx 0x95cc7c983117f1e48423cc1cfebadd0397323273438f52bff2949c6a1b5fd571** — https://forum.morpho.org/t/2246; Snapshot GraphQL (hub.snapshot.org, space morpho.eth); Etherscan V2 tokentx for the Association address.\n9\t7. **Morpho Blue `feeRecipient()` = zero address and `owner()` = DAO multisig on Ethereum and Base** — eth_call selectors 0x46904840 / 0x8da5cb5b to `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb`, 2026-11-10.\n10\t8. **No `SetFee` or `SetFeeRecipient` event has ever been emitted by Morpho Blue on Ethereum** — Etherscan V2 getLogs, topic0 0x139d6f58e9a127229667c8e3b36e88890a66cfc8ab1024ddc513e189e125b75b and 0x2e979f80fe4d43055c584cf4a8467c55875ea36728fc37176c05acd784eb7a73, fromBlock 0. As a control, EnableLltv returned 9 events. Base could not be checked: the free Etherscan tier does not cover it.\n11\t9. **Base cbBTC/USDC market (id 0x9103c3…1836): supply 1,906.7M USDC, borrow 1,620.5M USDC, fee 0, borrow APY 5.42%** — eth_call `market(bytes32)` (0x5c60e39a) on Base plus Morpho API (blue-api.morpho.org/graphql), 2026-11-10.\n12\t10. **Gross fees: 24h $918,419 (partial day), 7d $8.00M, 30d $27.98M, 1y $209.27M, all-time $393.3M; revenue and holders revenue $0 for every period** — https://api.llama.fi/summary/fees/morpho?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue, 2026-11-10.\n13\t11. **Independent check: listed Blue markets (703) have $5.53B borrowed and an annualized interest run-rate of $297.2M (~$814k/day)** — my calculation: Σ borrowAssetsUsd × borrowApy from the Morpho GraphQL API, `where:{listed:true}`, 2026-11-10.\n14\t12. **Midnight fees disabled: on Ethereum Midnight `0x471686c42792F93528B000beF54bC10E3aa2045f`, feeClaimer() = 0x0, feeSetter() = 0x0, defaultContinuousFee(USDC) = 0; DefiLlama methodology says \"Both are disabled at launch\"** — eth_call (selectors computed with keccak: 0x81cbd3ea, 0x87cf3ef4, 0x265d32c1); https://api.llama.fi/summary/fees/morpho-midnight; fee caps from https://docs.morpho.org/learn/concepts/midnight.\n15\t13. **TVL $10.92B, borrowed $5.71B (vs $3.50B on 2025-11-16); Ethereum $4.95B, Base $4.24B, Robinhood Chain $0.61B, Arc $0.28B** — https://api.llama.fi/protocol/morpho, 2026-11-10.\n16\t14. **Aave: TVL $16.22B, borrowed $11.84B, 30d fees $39.3M, 30d revenue $5.2M. Aave TVL fell from $26.34B (2026-04-15) to $14.64B (2026-05-15) after the Kelp exploit** — https://api.llama.fi/protocol/aave and /summary/fees/aave; context https://cointelegraph.com/news/aave-tvl-falls-8-billion-after-kelp-dao-hack.\n17\t15. **Docs: governance can set a fee of up to 25% of borrower interest. 500k MORPHO proposal threshold. 5/9 governance multisig. The Association is a French non-profit** — https://docs.morpho.org/governance/organization/multisigs-and-addresses.\n18\t16. **Token allocation: DAO 35.4%, strategic partners 27.5% (Cohort 3, 6.7%, fully vested by 2027-11-21), founders 15.2% (100% vested by 2028-05-17 at the latest), Association 6.3%, contributor reserve 5.8%, early contributors 4.9%, users 4.9%** — https://docs.morpho.org/governance/morpho-token/overview. The DefiLlama model instead shows founders fully unlocked and ~+105M unlocked over the next 12 months: https://defillama-datasets.llama.fi/emissions/morpho.\n19\t17. **2025-06-06: Morpho Labs SAS becomes a wholly owned subsidiary of the Morpho Association; the Association \"advocates for reinvesting protocol fees rather than distributing them\"** — https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho (fetched).\n20\t18. **2026-02-13: Apollo affiliates may acquire up to 90M MORPHO over 48 months (open market, OTC, other); Galaxy Digital UK adviser** — https://morpho.org/blog/morpho-association-announces-cooperation-agreement-with-apollo/ (fetched).\n21\t19. **2026-06-09: $175M round co-led by Paradigm, a16z crypto and Ribbit; structured as a token purchase at the monthly average price; \"$11B+ in deposits\"** — https://cathayinnovation.com/morpho-raises-175m-to-build-the-open-credit-network-for-the-world/; https://siliconangle.com/2026/06/09/decentralized-lending-protocol-morpho-raises-175m-build-worlds-biggest-open-credit-network/ (fetched).\n22\t20. **2026-09-16: Morpho live on Arc; $220M+ on day one; $500.27M deposits by 2026-10-02** — https://morpho.org/blog/morpho-is-live-on-arc-as-its-credit-infrastructure; https://cryptobriefing.com/morpho-500m-deposits-circle-arc/.\n23\t21. **2026-09-22: Coinbase launches fixed-rate loans on Midnight; Coinbase variable-rate Morpho loans at $1.4B+ active against about $3B collateral** — https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight.\n24\t22. **2026-10-13: Brian Foster (ex-Coinbase) named Head of GTM; deposits above $17B (ATH); 80+ contributors; Paul Frambot is co-founder and CEO** — https://morpho.org/blog/morpho-appoints-coinbase-institutional-veteran-brian-foster-to-lead-next-phase-of-global-growth.\n25\t23. **2026-11-06: Coinbase Borrow adds PAXG via a USDC|PAXG Morpho Blue market on Base; the integration totals about $3.4B collateral and $1.7B+ active loans** — https://morpho.org/blog/coinbase-and-morpho-bring-gold-backed-loans-to-millions-of-users.\n26\t24. **MIP-135 (11 new Midnight LLTVs) Snapshot vote active, ends 2026-11-13; MIP-133 (Spearbit signer, 6/10) passed with 2.56M For on 2026-08-21; MIP-134 (Arc incentives, $50k/month) passed on 2026-09-18** — Snapshot GraphQL; https://forum.morpho.org/t/2464, /t/2383, /t/2396.\n27\t25. **2026-09-26: Morpho deleted an X post saying curator businesses are mostly not self-sustaining from vault fees and blamed an AI tool; Stani Kulechov called it \"the most bearish take for MORPHO holders\"** — https://www.tokenpost.com/news/business/24449 (fetched).\n28\t26. **Incidents: Resolv USR exploit on 2026-03-22 affected ~15 curator vaults; AlphaUSDC Delta V2 lost ~$18M on msY on 2026-06-20; Morpho rsETH exposure in the Kelp exploit was about $1M (CEO statement)** — https://www.theblock.co/post/394582; https://www.kucoin.com/news/flash/morpho-blue-vault-loses-18m-as-msy-token-collapses-85; Kelp exposure via search results (Galaxy and others; CEO figure not independently audited).\n29\t27. **Governance concentration: Stake Capital 8.8M votes, typically 73–82% of votes cast; no fee-switch vote in 128 proposals (to Mar 2026)** — https://research.4pillars.io/en/research/morpho-the-apollo-pump-is-your-exit (fetched; third-party analysis). The absence of a fee-switch vote is consistent with my Snapshot check of MIP-96 through MIP-135.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:08.103141+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 33,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Confirming containment**",
+            "signature": "gAAAAABrNoi3EkMrVkJseqi7zFuZW_RjpnoDnDBFspe2mrQG0Ve_nxtd7vYWSBdIlwcIESu57cCM44RqNj8PYgfkViASAQSJluHX8Atr6jzw-rPRf2RREfX8BsUatVoCneiAjZqALR64wbj_c3tGZggkixO1YSwXbdQjgYnP9EHY6wA6TM7A42RoAgifGyMkBBgKTyMO_-dkPRjVmH4uJXW5MsoWo6Z8VdwSTWN1v8I2jX5R3_WzF-CHCn4CmGRv4Cz9XGZHxwtneq1-mlfS_hdqNd1WLNL7eGSXmFo7r4yEMf8OaqmSTb9-63A7laeL8VI6O30LgYOuAsvGB2l9iYOM7kJq8lQwR7Vjoh4aE0MrA_gBWd-FmCKYHQMl_q5b4BfE7Z0GPstW6yv6LH8uzAPWUODxgNQpU6q3i0BDZliazbqzWsi119L73JSVs3mLB7_ttkybdgQQkbd-z1RGLVEI_1zEtadPpVmN30CLzDHfEilEKC91aAqfvbQyQN9DLmwZTXXGsGsgl0XdIwUbyvJCvRcuuvwIlJIx0Uqsq0H_cyX9zt0FXFcyK3JwaDdGivFZPcNyVB0Nr4Jk1CUnx8_XSfT_TrAwlZh0Q0iGoH-wroiM8hGNv4LF4LdsQONNdalcSeZfs7gXQTKNBcDSYOi2HDGisqFtkAfCo79dLYqBFv-VOi7oI6zHVVYYB7pOtN5ofZpO3K6Bpq5Bdum8J8nnDe9UYgXr8mR3y8CB--EzhWGUVkNTqBIKHSE3ThWLvd3H3XfJXbJXEyTMJRUEq3kMlaBv19x5oQQV4KfkeY2fmKHOgzLYBcYSBCN5XS0udnYy9xzCkoclT9X0JctxCgSQnQwOmlJEjldjIcoeEhFT0skoApnO8qMneUpd947-hmoFIcMeIAkqIXoWsaJr-Y_NvPvUi2TG30ZO2R06xhyF36iYRbwt06FVyAOgmlWO6pd59TcwuH_CfBrGZplBTdJ0VaWic3FSxiCTVw7RRIIjnbNK0lm5hoSpio7a8YAX2U_cYKmq3P9RIR0Ikdc6SFf4H6npCl5t-qnDWvQP2BXk5z7EhuDbLjWDM0bh_FjoBu6mOsSDabM3C-TJZx3DOVDZ9Xs0n_TIOKxZ4-WiRMkxYXE1LuqhCJwIGVNxacewgWrSNjZl9GsJ5PCzAH1rY7NQn5q-ztHi4TWtVxERQSy-fVveFnDTJJhud_qEXHaBAcmPFfRPjuggigDwdoIZHHhYV5cZbPgOgz27apfb8CajbciVt6AWG8NPaCBma4-OXD7bRg0SpdRysJ_3tXoZTrt0W8zYVOHbbfpk_kuydBkJDRMYgbMZXFLQxvoT1t8YgRigz6iSiQdOmTtJIukxsGNGZsGTHpJrXERiSYMNVVW9Dn1Y-2cy-g5HTmZEJBjdjSymJ7nnzXKdqHN6zFSiw56pJQmOtRb4tnlZO30jUxpJP3Wd0-dJk0X9NCpU0WT5pjVflvmgSuw2MTsSZh3LwSKf8LyGPqkcZDGu_Ykp8Ole5raSHA1hzzxTe89u3y5rPlLTj55rHak3lswbnOJ4FgqRjb0BP3fjRYPLKEqdKbYrp5s0DJmAoo2gWNfbYYH3-OFIUQqIvCs-I7yOJN_D_GCkqXoZRSPknFYY3QiS5Y_V6tdeTBYp67HlFkXKdizeZoQENS4o1QvXoFzoHp41mpyenMm9ItY73K6I9mgTAykLIxo8m3i916Ca6PMlHOkKWLTIm1Od0aCb0IeFLDN5nXfjgZyt1vF4oCbMUWvdneFOmBC3LHzxPtMcnA_cA19GjldNG2jaZV181Uznsp7MR7ODSfelfAj2R04qMwDogaqCrbLA6d-St7CVqbsff1NCIHONMoNREsquFWfvAw2dMoQRzHEfap8ffHg7y-_pQXt0H28yWBm9L1ZR6kaW4WFthfi-TF-8wh13qS7NqA8oarXXg4YOAXqScIrDZ5hv4_mRTDggHYShzEcB3C7_ODDs55TbNcVXkikELMup69WDJ_98OxqZ7ITn7CWZ4bPMQ12XG1OJHqJPPyvSyy5z_vkMtjRscVavD5otA96ijv1Ehc37ZaXdix2IZBUgVoYYg3c6PqeHGLCke6YVn6j3jCpLpK3nclF0rC6DObrKP0405B3S_FFQgNY229UiwOoLNsKmUlW5UqIelkBZsD3-CFDjUJwTooUCWvcqjZzA17_9oyiMlCfAKq_q3Yc9Cqb3pPaEgygXaLz-6UrERt7SsIq8KG1-Y4xzYwgKGD-yiOaJlBtqYkOMM4bIXUZoQ5lRAE9yaQxQUStaebYFhC4lWlWiw2RfKbDgzWJR5Ic3EHGWxQpJGKpEJqL3yYVh_BrF3jLToWLv9LNMmLNL3HCUo6IWYlnwfbznTbopoEQe2DyiYHvDhASnjW45gvxlwCv8jd9UKCOU1QKvDkfgBtdowsLS1P8jgPmqIPuNHkR3FS_f1abQH2RcUaM6nKbthoQfViJD1o4M7-2mxACVwvULlPhI597vTDOn9aZMOo91YyJ5xJY8qpJg2dl0goQq2aGtIyt83HhDxvaEokT6eoaYo0tUIbgGJZ1uEeaqEoYH2Yq5LgrcR3b65e55TerftdJjrB3I__jcLfgqvDKk9Jn_RzpaCSuSZPdCxXx8Yx0cmwEkd4l9izxO6R6S7l_IieNKg3s0WSkH-iBx-yLAAyLjxrc7K3b8eKW7ENmOzhUGDcwC0Kg-akxexogqNc8Ru6cWGKNp-Bg14CtTndeDNcops4V9r7_H6ZmDnS0I2ukbI_HbVHOroX_ECW5_q8brrpngRDPU6fw9MM5z-h_MG5WAsYRBbkkekpNW3GkWSgc2eJyhSMpoqZ2h6gzwFTZXcOBUNKe1ZeYfbW60Ia38CrfKQr6zeBLOMdk2ZDUT5RwASLeSodqMD7iNABrEjAjocDeHSnpO7cbYFHs7hyH0jKh9Gi1By_ZwBkwSOGzrWr1ctnvnsvzdjvrWwlxsLiPvpTfL8kv4bo9UXc8sT7nbkC6876DUz6TIHaV9SvHKj63zw6LW5a7TrqaPJvuytFQjt3km83p4iZb9DTJcsfZVHhSRhJrapclC01ZZE2TH7Tr8cF7-EO3_2nfPrjpsx1AMiIlnf2m7Qh8qw8cXTuAauFH-V5tCxLZMeiswLaN3ONcPnjqxnVbXBq5OS7sW1ajopPYT6xmkGArdKYSogM98nSXUZBCrOZFLq45gP6foXC1y3-448PwaJJcgL3bQ7pPh5ZeeokJe7iPl9Yaaejb0ujS5hSMn89cy3K08X0EJyP3beqOZBoBlNAz7h2hRbGV8-zFo48Zlh0dZkYWjP9YxBwvDuXt6iktK_pjOxHrWdhF13udA8qIBxaMbArEgitALFdTVpYXKJ7cNwSbty6KoM5s9MRkrJLHOiWACx3SmjZRA6hMme6mCjaENGibEOONtSudaM_aGsj1-0QCK2Mgsl7U1ImuB2cgkg7cJ-llNgHvf-EGiBRcbgZXM4XZK3iBc-UrhQCseXHmKW5NV6vriR9-bi1wwZ33Vr5L1xfyQJPRhvXcbHcbp9A9mHBHXcy1hspUwzxG0iaMAcK_oHTg-O9J1RPmIZTpsKapAm1xb0Ow9IkMpfu2qrUhzLMgWb16yPe8_nh5TGHkJs_qIM_nGoKMqi6d8qEbIOTKr4k66CHqntA4bvBGrZPbrS9OJ_uY-FXxAFqRmjt2YZUSyeY5dZL7YQfWNkORcmStI9DJbHhpFHgzL_phOyJE14_uUBDlucWapDSnhDkh7uznJO5OJWIKbo2MqE1370J52n536dfppeOVJxyjLy4aSoN4RpVY0MEY8eDU8qYjzrkTyPwzKK2Wta6w3JfE5W6vcKbLD5lYD-fzoYP4x-0EdUEYIIDULgesQE7onCYckASbRUBNEKQozHI1j3eDPxJFVdykKjKDa1k0hY_IbndfWmvZsQJTmuLwC7XZaQg2Y_tXCw1Ls1_1CYtWZBZUp917fpqbMYcRFf-ct4YYH5Xp59pfq2MgH_OO2Z8IEopWgpGG9vUVUOhrG3zjKQokb20IEa8E_rqeyz23ijcGGXToTqjyeVZU3eeMVorRk7pmdjngXmpMK5ySExld_wMvaDaqtyjlZR7-DW1RFo5FiV4rSNR9UeSfE1r9N2c1cDPrdd13sy0U99QkmHVgIwHDyaYkuBOBYY4yvOwltUfwyaeG6J3Khg_fLy2yT0acCubW9bNsgAZE="
+          },
+          "extra": {
+            "openai-item-id": "rs_00806c0b378234c8016b3688b20bd087d2ab5fc769878b741a"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fbc558e75d4247ca9860d089e813c6c0",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Morpho’s explorer already showed the $48.12M loss was confined to the pCRED/USDC market on December 31, 2026 at 16:52 UTC: https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102. The forum confirms the DAO need not issue tokens or reimburse lenders, giving Morpho token holders no new reason to act.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Morpho confirmed the $48.12M loss stayed within the pCRED/USDC market, where ApexYield was the only vault exposed, and the DAO has no obligation to cover it.\",\"text\":null,\"token_ids\":[\"morpho:MORPHO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00806c0b378234c8016b3688b7687887d28c2df41d60f1ad7e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35023,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 219,
+          "total_tokens": 35242,
+          "completion_token_details": {
+            "reasoning_tokens": 11
+          }
+        },
+        "openai_extension": {
+          "id": "resp_00806c0b378234c8016b3688b0890887d295d0cb77fd9d3991",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736048,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35023,
+    "tokens_out": 219,
+    "created_at": "2026-12-31T16:54:15.661917+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "seq": 34,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fbc558e75d4247ca9860d089e813c6c0",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:15.674882+00:00"
+  }
+]

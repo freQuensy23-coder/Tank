@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T16:31:17+00:00",
+    "event_id": "EVT-01MB6F5RRAR4G8A6ZR69QBB7H0",
+    "priority": 1,
+    "token_id": "lighter:LIT",
+    "expires_at": "2027-01-03T16:31:17+00:00",
+    "active_from": "2026-12-31T16:34:12.381869+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

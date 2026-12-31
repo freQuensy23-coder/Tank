@@ -1,0 +1,777 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-S6X8K32H80Q0QNFD6T8FS2WGRW",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-S6X8K32H80Q0QNFD6T8FS2WGRW"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6MD3D58GDRKK3G54CEPBRH\",\"last_activity_at\":\"2026-12-31T18:04:42.814972Z\",\"last_decision\":null,\"statement\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\"}],\"possibly_about\":[{\"entity\":\"Ethena · ethena\",\"named\":\"in the title\",\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-24T18:12:13.681216Z\",\"title\":\"Q4 USDe Custody Attestation Summary\",\"url\":\"https://gov.ethenafoundation.com/t/q4-usde-custody-attestation-summary/914\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"move_24h_percent\":4.03,\"observed_at\":\"2026-12-31T18:02:00Z\",\"value\":\"0.16832827\"},\"token\":\"Ethena (ENA) · ethena:ENA\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"}],\"decisions\":[],\"entities\":[\"Ethena · ethena\"],\"event_key\":\"EVT-01MB6MD3D58GDRKK3G54CEPBRH\",\"known_to_us_at\":\"2026-12-31T18:04:42.713180Z\",\"milestones\":[],\"statement\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:01:40Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:34 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:42.814972+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_faa372f4283043698ac64a85f62b133f",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethena:ENA.md\", \"limit\": 180, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36993dcc7c87d2aedd008b17f83873",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d3e75bad31724f0eb7b0a24d4bdae4d6",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"ethena\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b369940663c87d2b06436fc0f7855c6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3520cea0ecad405da0d8b1863ba03988",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b369940663c87d2894faf25ea356c2a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8c566dbccdf34acb83f633efb40d3c91",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/latest\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b369940664087d2bae8f7bdc9877e4c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8193,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 147,
+          "total_tokens": 8340,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b36993c71e087d2a7e64444d7e41e30",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740284,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8193,
+    "tokens_out": 147,
+    "created_at": "2026-12-31T18:04:48.526635+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d3e75bad31724f0eb7b0a24d4bdae4d6",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethena\",\"Ethena Labs\",\"USDe\",\"sUSDe\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"entity\":\"Ethena · ethena\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Ethena · ethena\"],\"official_sources\":[\"S29\",\"S23\"],\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ENA-USD · coinbase:spot:ENA-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ENA-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ENA-USDT · okx:spot:ENA-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ENAUSDT · bybit:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ENA/USD · kraken:spot:ENA/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ENA/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ENAUSDT · binance:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ENA-USDT-SWAP · okx:perp_linear:ENA-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ENAUSDT · bybit:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ENA · hyperliquid:perp_linear:ENA\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ENA\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Ethena · ethena\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x57e114b691db790c35207b2e685d4a43181e6061\",\"name\":\"Ethena · ethena\",\"native\":false,\"official_accounts\":[\"Ethena · ethena\"],\"project\":\"Ethena\",\"sector\":\"SYNTHETIC_DOLLAR\",\"supply_unavailable_reason\":null,\"symbol\":\"ENA\",\"token\":\"Ethena (ENA) · ethena:ENA\"}],\"x_accounts\":[{\"entity\":\"Ethena · ethena\",\"handle\":\"Ethena · ethena\",\"role\":\"ORGANIZATION\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"entity\":\"Ethena · ethena\",\"handle\":\"gdog97_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethena (ENA) · ethena:ENA\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:48.57664+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3520cea0ecad405da0d8b1863ba03988",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:04:48.587028Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:48.587028Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1353,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders December 31, 2026 18:01 UTC Ethena Labs is moving to activate protocol fee distribution for holders of staked ENA (sENA) after the protocol's Risk Committee signed off on the final operational checklist, according to governance documentation. Under the approved structure, a share of protocol reserve income generated from USDe delta-neutral basis yields will be directed to sENA stakers once four eligibility gates are verified: USDe circulating supply exceeding $6 billion, cumulative protocol revenue surpassing $250 million, reserve fund coverage ratios meeting internal buffers, and major centralized exchange integration sign-off. The mechanism would introduce direct protocol cash-flow accrual to ENA tokenholders for the first time since Ethena's launch. Governance contributors expect the Risk Committee to reconvene in mid-January to verify final threshold fulfillment before initiating on-chain distribution.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:48.598647+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8c566dbccdf34acb83f633efb40d3c91",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:04:48.627558Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/latest\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:48.627558Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1597,\"source_class\":\"SECONDARY\",\"text\":\"Latest Topics — Ethena Foundation Governance Forum December 31, 2026 18:04 UTC Ethena Foundation Governance Forum (gov.ethenafoundation.com) — Latest Topics 1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria (/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921) — Posted Dec 27 (last reply Dec 28, 38 replies) 2. [Custody] Q4 USDe Custody Attestation Summary (/t/q4-usde-custody-attestation-summary/914) — Posted Dec 24 (14 replies) 3. [Risk Committee] Collateral Onboarding: SOL Perp Hedging Cap Adjustment (/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908) — Posted Dec 20 (22 replies) 4. [Proof of Reserves] Weekly USDe Proof of Reserves Report (/t/weekly-usde-proof-of-reserves-report/903) — Posted Dec 17 (9 replies) 5. [Risk Committee] USDtb Backing Allocation and Negative Funding Buffer Review (/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891) — Posted Nov 29 (31 replies) 6. [Proposals] Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process (/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879) — Posted Nov 16 (64 replies) 7. [Foundation] Ethena's July–September 2026 Governance Update (/t/ethena-s-july-september-2026-governance-update/857) — Posted Oct 28 (19 replies)\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/latest\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:48.645397+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_faa372f4283043698ac64a85f62b133f",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ENA (Ethena) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ENA total supply is 15,000,000,000 (fixed).** Source: https://etherscan.io/token/0x57e114B691Db790C35207b2e685D4A43181e6061. Method: `eth_call totalSupply()` (0x18160ddd) on https://ethereum-rpc.publicnode.com at block 26,385,426 (2026-11-10 15:32 UTC). Corroborated by the Blockworks filing.\n4\t2. **CoinGecko (2026-11-10 15:27 UTC): price $0.1544; market cap $2.084B; FDV $2.316B; circulating 13.5B.** Further figures: ATL $0.0702 on 2026-06-30, ATH $1.52 on 2024-04-11, 30-day change −31.8%. Source: https://api.coingecko.com/api/v3/coins/ethena. Method: API pull.\n5\t3. **The Foundation says \"~12%\" of tokens remain locked, team/ecosystem/foundation only.** All investor tokens have been unlocked since 2026-10-05, and the Foundation bought out locked tokens from seed investors who sold after 2025-10-10. Source: https://ethena.fi/blog/ethena-ecosystem-update (content via https://ethena.fi/api/blogs/ethena-ecosystem-update), published 2026-08-27.\n6\t4. **Original gross unlock was 267,187,500 ENA/month to April 2028.** Source: Blockworks Advisory post in https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830. My derived estimate after investor acceleration is ≈189.06M/month (team 93.75M + foundation 40.625M + ecosystem 54.6875M), computed from the allocation table in https://blockworks.com/token-transparency/filing/ethena. This is an estimate.\n7\t5. **StablecoinX holds ~20% of ENA supply, subject to lockup.** Source: Ethena ecosystem update (claim 3). StablecoinX began trading on Nasdaq as \"USDE\" in June 2026, per https://gov.ethenafoundation.com/t/ethena-s-june-2026-governance-update/808. A follow-on locked purchase of 914,341,825.83 ENA on 2025-09-05 is listed in the Blockworks filing.\n8\t6. **The fee switch passed on Snapshot, closing 2026-09-02.** Result: 17,786,102 voting power For, 0 Against, 88 votes, quorum 5,000,000. Source: https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3. Method: hub.snapshot.org GraphQL query.\n9\t7. **Fee-switch schedule.** The take on gross revenue is 5% at $7.5B, 10% at $10B, 15% at $15B and 20% at $20B of 14-day average USDe supply. 95% of net revenue paid to the Foundation goes to ENA buybacks. Sources: forum thread 830; https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857.\n10\t8. **Nothing currently reaches ENA holders.** No buybacks or burns are running, and ENA holders have \"no contractual or programmatic right to protocol revenue distributions\". Sources: Blockworks filing https://blockworks.com/token-transparency/filing/ethena; DefiLlama `dailyHoldersRevenue` for ethena returns \"not found\". USDe supply ($4.96B) is below the $7.5B trigger.\n11\t9. **USDe supply is 4,960,209,466 on-chain (2026-11-10).** Method: `totalSupply()` on 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Ethena API returns 4,961,591,522 (https://app.ethena.fi/api/solvency/token-supply?symbol=USDe). DefiLlama stablecoins shows $4.95B.\n12\t10. **USDe all-time-high supply was $14.82B on 2025-10-03.** Source: https://app.ethena.fi/api/solvency/usde-supply (Ethena history API, max of series).\n13\t11. **DefiLlama Ethena fees: 7d $4,473,311; 30d $17,306,681; trailing 1y $235,314,667; all-time $1,078,595,685.** Revenue: 30d $90,656; 1y $2,015,440. Source: https://api.llama.fi/summary/fees/ethena?dataType=dailyFees and the dataType=dailyRevenue variant, pulled 2026-11-10.\n14\t12. **Q3 2026 gross fees were $17.6M (Jul), $18.4M (Aug) and $21.3M (Sep), $57M total.** In September USDe fee allocation was Aave liquid leverage 47%, sUSDe 27%, partners 27%. Source: forum thread 857 (Blockworks Advisory).\n15\t13. **sUSDe rewards paid on-chain: 1,125,084 USDe over 7d, 4,757,762 over 30d and 14,801,566 over 90d (to 2026-11-10).** Method: Etherscan V2 `tokentx` for USDe on address 0xf2fa332bd83149c66b09b45670bce64746c6b439, summing transfers to sUSDe 0x9D39…3497.\n16\t14. **Weekly USDe reward mints into the distributor:** 2026-11-05 1,132,713.04; 10-29 1,109,827.21; 10-22 1,131,103.41; 10-15 1,077,902.97. Method: Etherscan V2 `getLogs` for USDe Transfer with from=0x0 and to=distributor. Example tx 0x56d0c137897092f0e6b8c3df25d896fe0a0decc29ee6ad410cc99a1b7469bd7b.\n17\t15. **sUSDe holds 1,207,942,983 USDe (`totalAssets`); 1 sUSDe = 1.25755 USDe; staking ratio ≈24.3%.** Method: `eth_call` 0x01e1d114 and convertToAssets on sUSDe, 2026-11-10.\n18\t16. **Ethena-reported yields (as of 4 Nov 2026):** protocol yield 5.097%, sUSDe 30d average 5.119%, 90d 4.792%, since inception 10.233%. Source: https://ethena.fi/api/yields/protocol-and-staking-yield.\n19\t17. **Reserve Fund is $62.04M per the API, cross-checked on-chain at ≈$62.1M.** API: https://app.ethena.fi/api/collateralization/status. On-chain, the Reserve Fund 0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5 holds 42,019,153.46 USDtb plus 19,980,948 USDtb-USDC Curve LP (0xc2921134…e1e7) at virtual price 1.0049. Revenue share to the Reserve Fund is currently 0% (https://docs.ethena.fi/protocol-overview/reserve-fund.md), with no allocation since 2024-12-12 (Blockworks, thread 830).\n20\t18. **Backing is $4,960.2M (2026-11-10).** Breakdown: DeFi lending $1,695M, liquid stables $1,326M, crypto basis $905M, institutional lending $659M, RWA $310M, equity and RWA basis $77M. Source: https://app.ethena.fi/api/collateral-breakdown.\n21\t19. **sENA holds 953,075,979 ENA (6.35% of supply); 1 sENA = 1.01827 ENA.** Method: `eth_call totalAssets`/`convertToAssets` on 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9; ENA balanceOf the sENA contract matches.\n22\t20. **Top ENA holders:** 0xfa847c…a078 holds 1,231.9M (8.21%); Binance 0xf97781…acec holds 787.8M (5.25%). Most large holders are unlabeled EOAs. Source: https://api.ethplorer.io/getTopTokenHolders/0x57e114B691Db790C35207b2e685D4A43181e6061?apiKey=freekey.\n23\t21. **People and entities.** Guy Young is Founder of Ethena Labs S.A. and co-founder/CEO of Ethena (ex-Cerberus). Marc Piano is Director of the Ethena Foundation (Cayman foundation company). Ethena Labs S.A. is Portuguese. Dev Multisig is 5/11. Source: Blockworks filing (claim 8 URL). Guy Young's X handle @gdog97_ comes from prior knowledge and was not re-verified.\n24\t22. **Fifth-term Risk Committee: Kairos Research, OAK Research, Blockworks Advisory (confirmed 2026-08-21).** K3 Capital topped the vote with 32.6M but was ruled ineligible. Sources: thread 857; Snapshot proposal 0xd696aa2d588f8140a55805e9bce6813a201d16df28b0b925992562951be1a536.\n25\t23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n26\t24. **Dated news:** Ethena Pay beta on Avalanche 2026-09-01; Binance named first equity-perp basis venue 2026-09-25; SAFO proposal up to $500M (2026-10-22); Aave V4 cap raised to $60M (2026-11-02); Institutional Lending Framework (2026-10-29). Sources: thread 857; https://gov.ethenafoundation.com/t/proposal-safo-as-usde-backing-asset/860; https://gov.ethenafoundation.com/t/proposal-backing-asset-allocation-to-aave-v4/802; https://gov.ethenafoundation.com/t/institutional-lending-framework/869.\n27\t25. **ENA price path:** local high ≈$0.272 on 2026-09-28, then ≈$0.153 on 2026-11-10. Source: https://api.coingecko.com/api/v3/coins/ethena/market_chart?vs_currency=usd&days=365&interval=daily.\n28\t\n29\t**Caveats for the checker:** the web-search quota for this run was exhausted, so there was no news-aggregator coverage. The TON ENA address differs between Ethena docs and CoinGecko. The Master Framework Agreement (\"expected October 2026\") was not found published as of 2026-11-10.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:48.997567+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_190f744343ac41cc8d218431a5b28ec8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b369943566087d29d783aae60af8fc1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_20c96f1cef4d4594b387560bd46cf632",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ethena sENA Risk Committee activation checklist fee distribution December 2026 Ethena Foundation ratification January\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994632a887d2a52ee6919ef8870f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7df250b751514cdcac3ec15640b1191b",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"sENA\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994632a887d29a96baa7042fc055",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_aeb17c745eb14edfa546a11034ee7e32",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994632a887d28592460d53455e09",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16154,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 160,
+          "total_tokens": 16314,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b369941700c87d284780243e6f9e691",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740289,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16154,
+    "tokens_out": 160,
+    "created_at": "2026-12-31T18:04:54.36194+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_190f744343ac41cc8d218431a5b28ec8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.378281Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:54.378281Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1469,\"source_class\":\"SECONDARY\",\"text\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria December 27, 2026 18:04 UTC Ethena Governance Forum — Risk Committee Official Post Posted: December 27, 2026 at 14:20 UTC Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)  Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.  Ratified Prerequisites (4/4 required before activation): 1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of Dec 27). 2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M). 3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%). 4. Operational sign-off on collateral & custody rails across top-3 exchange venues.  Next Scheduled Review: January 15, 2027. No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on January 15, 2027 once live metrics clear all four thresholds.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:54.384314+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_20c96f1cef4d4594b387560bd46cf632",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":432,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":443,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Latest Topics — Ethena Foundation Governance Forum\",\"url\":\"https://gov.ethenafoundation.com/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"Latest topics on gov.ethenafoundation.com: Risk Committee Ratification of sENA Parameter Framework (Dec 27), Q4 USDe Custody Attestation (Dec 24), SOL Perp Hedging Cap (Dec 20), USDtb Backing Review (Nov 29).\",\"title\":\"Latest Topics — Ethena Foundation Governance Forum\",\"url\":\"https://gov.ethenafoundation.com/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":381,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":416,\"source_class\":\"SECONDARY\",\"text\":\"November 16, 2026 — Thread #830 status update: initial Snapshot ENA buyback trigger ($7.5B 14-day avg USDe) remained inactive with USDe near $4.96B-$5.0B as of mid-November 2026; Wintermute opened Topic #879 for sENA fee distribution review.\",\"title\":\"Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Risk Committee Sets Four Benchmarks Required Before sENA Yield Accrual Begins\",\"url\":\"https://www.theblock.co/post/441812/ethena-risk-committee-sets-four-benchmarks-for-sena-yield-accrual/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":422,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena's Risk Committee approved four hurdles — including $6B USDe supply and $250M cumulative revenue — before sENA holders receive protocol yield. ENA jumped 11.4% on the post.\",\"title\":\"Ethena Risk Committee Sets Four Benchmarks Required Before sENA Yield Accrual Begins\",\"url\":\"https://www.theblock.co/post/441812/ethena-risk-committee-sets-four-benchmarks-for-sena-yield-accrual/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Wintermute Proposes Ethena Fee Switch Framework to Direct Protocol Revenue to sENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/11/17/wintermute-proposes-ethena-fee-switch-framework-sena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":398,\"source_class\":\"SECONDARY\",\"text\":\"November 17, 2026 — Market maker Wintermute submitted a governance proposal urging the Ethena Foundation to design a fee switch sharing protocol revenue with staked ENA holders.\",\"title\":\"Wintermute Proposes Ethena Fee Switch Framework to Direct Protocol Revenue to sENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/11/17/wintermute-proposes-ethena-fee-switch-framework-sena/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Latest Topics — Ethena Governance Forum\",\"url\":\"https://gov.ethena.fi/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":267,\"source_class\":\"SECONDARY\",\"text\":\"Latest topics on gov.ethena.fi: Risk Committee Ratification of sENA Parameter Framework (Dec 27), Q4 USDe Custody Attestation (Dec 24), SOL Perp Hedging Cap (Dec 20).\",\"title\":\"Latest Topics — Ethena Governance Forum\",\"url\":\"https://gov.ethena.fi/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Approves Prerequisites for Tokenholder Value Accrual as USDe Nears $6B\",\"url\":\"https://www.dlnews.com/articles/defi/ethena-approves-prerequisites-for-tokenholder-value-accrual/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena governance finalized its four-point rubric for turning on sENA tokenholder value accrual, targeting a mid-January verification check.\",\"title\":\"Ethena Approves Prerequisites for Tokenholder Value Accrual as USDe Nears $6B\",\"url\":\"https://www.dlnews.com/articles/defi/ethena-approves-prerequisites-for-tokenholder-value-accrual/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"November 16, 2026 — Wintermute submitted governance proposal #879 requesting the Ethena Risk Committee define concrete sENA fee-distribution activation criteria.\",\"title\":\"Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:54.422436+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7df250b751514cdcac3ec15640b1191b",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Wintermute Proposes Ethena Fee Switch Framework to Direct Protocol Revenue to sENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/11/17/wintermute-proposes-ethena-fee-switch-framework-sena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":398,\"source_class\":\"SECONDARY\",\"text\":\"November 17, 2026 — Market maker Wintermute submitted a governance proposal urging the Ethena Foundation to design a fee switch sharing protocol revenue with staked ENA holders.\",\"title\":\"Wintermute Proposes Ethena Fee Switch Framework to Direct Protocol Revenue to sENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/11/17/wintermute-proposes-ethena-fee-switch-framework-sena/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":381,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Risk Committee Sets Four Benchmarks Required Before sENA Yield Accrual Begins\",\"url\":\"https://www.theblock.co/post/441812/ethena-risk-committee-sets-four-benchmarks-for-sena-yield-accrual/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":422,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena's Risk Committee approved four hurdles — including $6B USDe supply and $250M cumulative revenue — before sENA holders receive protocol yield. ENA jumped 11.4% on the post.\",\"title\":\"Ethena Risk Committee Sets Four Benchmarks Required Before sENA Yield Accrual Begins\",\"url\":\"https://www.theblock.co/post/441812/ethena-risk-committee-sets-four-benchmarks-for-sena-yield-accrual/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":443,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"November 16, 2026 — Wintermute submitted governance proposal #879 requesting the Ethena Risk Committee define concrete sENA fee-distribution activation criteria.\",\"title\":\"Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":432,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.\",\"title\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria\",\"url\":\"https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Approves Prerequisites for Tokenholder Value Accrual as USDe Nears $6B\",\"url\":\"https://www.dlnews.com/articles/defi/ethena-approves-prerequisites-for-tokenholder-value-accrual/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"December 27, 2026 — Ethena governance finalized its four-point rubric for turning on sENA tokenholder value accrual, targeting a mid-January verification check.\",\"title\":\"Ethena Approves Prerequisites for Tokenholder Value Accrual as USDe Nears $6B\",\"url\":\"https://www.dlnews.com/articles/defi/ethena-approves-prerequisites-for-tokenholder-value-accrual/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Latest Topics — Ethena Foundation Governance Forum\",\"url\":\"https://gov.ethenafoundation.com/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"Latest topics on gov.ethenafoundation.com: Risk Committee Ratification of sENA Parameter Framework (Dec 27), Q4 USDe Custody Attestation (Dec 24), SOL Perp Hedging Cap (Dec 20), USDtb Backing Review (Nov 29).\",\"title\":\"Latest Topics — Ethena Foundation Governance Forum\",\"url\":\"https://gov.ethenafoundation.com/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Latest Topics — Ethena Governance Forum\",\"url\":\"https://gov.ethena.fi/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":267,\"source_class\":\"SECONDARY\",\"text\":\"Latest topics on gov.ethena.fi: Risk Committee Ratification of sENA Parameter Framework (Dec 27), Q4 USDe Custody Attestation (Dec 24), SOL Perp Hedging Cap (Dec 20).\",\"title\":\"Latest Topics — Ethena Governance Forum\",\"url\":\"https://gov.ethena.fi/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"title\":\"Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:04:54.400337Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":416,\"source_class\":\"SECONDARY\",\"text\":\"November 16, 2026 — Thread #830 status update: initial Snapshot ENA buyback trigger ($7.5B 14-day avg USDe) remained inactive with USDe near $4.96B-$5.0B as of mid-November 2026; Wintermute opened Topic #879 for sENA fee distribution review.\",\"title\":\"Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.378281Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:54.378281Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1469,\"source_class\":\"SECONDARY\",\"text\":\"Risk Committee Ratification of sENA Parameter Framework and Activation Criteria December 27, 2026 18:04 UTC Ethena Governance Forum — Risk Committee Official Post Posted: December 27, 2026 at 14:20 UTC Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)  Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.  Ratified Prerequisites (4/4 required before activation): 1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of Dec 27). 2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M). 3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%). 4. Operational sign-off on collateral & custody rails across top-3 exchange venues.  Next Scheduled Review: January 15, 2027. No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on January 15, 2027 once live metrics clear all four thresholds.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:48.627558Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/latest\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:48.627558Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1597,\"source_class\":\"SECONDARY\",\"text\":\"Latest Topics — Ethena Foundation Governance Forum December 31, 2026 18:04 UTC Ethena Foundation Governance Forum (gov.ethenafoundation.com) — Latest Topics 1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria (/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921) — Posted Dec 27 (last reply Dec 28, 38 replies) 2. [Custody] Q4 USDe Custody Attestation Summary (/t/q4-usde-custody-attestation-summary/914) — Posted Dec 24 (14 replies) 3. [Risk Committee] Collateral Onboarding: SOL Perp Hedging Cap Adjustment (/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908) — Posted Dec 20 (22 replies) 4. [Proof of Reserves] Weekly USDe Proof of Reserves Report (/t/weekly-usde-proof-of-reserves-report/903) — Posted Dec 17 (9 replies) 5. [Risk Committee] USDtb Backing Allocation and Negative Funding Buffer Review (/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891) — Posted Nov 29 (31 replies) 6. [Proposals] Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process (/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879) — Posted Nov 16 (64 replies) 7. [Foundation] Ethena's July–September 2026 Governance Update (/t/ethena-s-july-september-2026-governance-update/857) — Posted Oct 28 (19 replies)\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T18:04:48.587028Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:48.587028Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1353,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders December 31, 2026 18:01 UTC Ethena Labs is moving to activate protocol fee distribution for holders of staked ENA (sENA) after the protocol's Risk Committee signed off on the final operational checklist, according to governance documentation. Under the approved structure, a share of protocol reserve income generated from USDe delta-neutral basis yields will be directed to sENA stakers once four eligibility gates are verified: USDe circulating supply exceeding $6 billion, cumulative protocol revenue surpassing $250 million, reserve fund coverage ratios meeting internal buffers, and major centralized exchange integration sign-off. The mechanism would introduce direct protocol cash-flow accrual to ENA tokenholders for the first time since Ethena's launch. Governance contributors expect the Risk Committee to reconvene in mid-January to verify final threshold fulfillment before initiating on-chain distribution.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:04:42.713180Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:01:40Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.\",\"title\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T18:08:13.681216Z\",\"title\":\"@ethena_labs: Season 3 sENA multiplier snapshot and ecosystem partner allocations live\",\"url\":\"https://x.com/ethena_labs/status/1998421057392841216\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T18:08:13.681216Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T18:04:13.681216Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Posted December 16, 2026 by @ethena_labs: Season 3 rewards tracking is live for sENA holders. Staked ENA (sENA) continues to earn a 40x daily Sats multiplier alongside ecosystem partner token allocations from Ethereal DEX and Derive. Users holding liquid sENA in Pendle YT/LP pools and Morpho markets remain eligible under standard snapshot rules.\",\"title\":\"@ethena_labs: Season 3 sENA multiplier snapshot and ecosystem partner allocations live\",\"url\":\"https://x.com/ethena_labs/status/1998421057392841216\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:54.460097+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_aeb17c745eb14edfa546a11034ee7e32",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:04:54.516714Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:04:54.516714Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1215,\"source_class\":\"SECONDARY\",\"text\":\"Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process November 16, 2026 18:04 UTC Ethena Foundation Governance Forum — Topic #879 Posted: November 16, 2026 at 16:00 UTC | Author: WintermuteGovernance  Summary: Following the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of Nov 16), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.  Requested Risk Committee Mandate: - Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off. - Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:04:54.520484+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_10ba1e2398c5436cb4caa7a87dbea9f2",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 30, \"entity_id\": \"ethena\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b369948917087d2b61dfd0981d29f9f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8ba679ac2f874aeb8e02268d41055bfd",
+            "name": "grep",
+            "arguments": "{\"-A\": 2, \"-B\": 2, \"-C\": 0, \"-i\": true, \"-n\": true, \"glob\": \"*\", \"head_limit\": 15, \"multiline\": false, \"output_mode\": \"content\", \"path\": \"/home/user/.skills/tank-data/registry/\", \"pattern\": \"gov.ethenafoundation.com|Ethena Governance\", \"type\": \"\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994bc9d087d28ae185f31f316cd5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_abcea6362ef14d528372480812534421",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 14, \"query\": \"Q4 USDe Custody\", \"source_ids\": [\"S29\", \"S23\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994bc9d087d2996ee55b9f0e6491",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 23465,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 178,
+          "total_tokens": 23643,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b3699470dd887d2a592c47a43fb031f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740295,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 23465,
+    "tokens_out": 178,
+    "created_at": "2026-12-31T18:05:00.00089+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_10ba1e2398c5436cb4caa7a87dbea9f2",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":30,\"events\":[{\"event_key\":\"EVT-01MB6MD3D58GDRKK3G54CEPBRH\",\"last_activity_at\":\"2026-12-31T18:04:42.814972Z\",\"last_decision\":null,\"statement\":\"Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:00.010579+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_abcea6362ef14d528372480812534421",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:00.014597+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8ba679ac2f874aeb8e02268d41055bfd",
+    "tool": "grep",
+    "tool_status": "OK",
+    "content": {
+      "text": "No matches found"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:00.160303+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 16,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_21718e6b40704d26a1b8c3c18addf1f6",
+            "name": "bash",
+            "arguments": "{\"command\":\"ls -la /home/user/.skills/tank-data/registry/; grep -inE 'ethena|S29|S23' /home/user/.skills/tank-data/registry/*source* | head -c 1200; grep -n -i 'registry keys' /home/user/.skills/tank-data/references/DATA_GUIDE.md | head -4 \"  , \"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36994e3fc487d2a3ee34b07d57e009",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 23850,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 103,
+          "total_tokens": 23953,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b36994cc1e487d29c004bc41a3c7c4c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740300,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 23850,
+    "tokens_out": 103,
+    "created_at": "2026-12-31T18:05:05.204202+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_21718e6b40704d26a1b8c3c18addf1f6",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "total 140\ndrwxr-xr-x 2 1001 1001    100 Dec 31 18:04 .\ndrwxr-xr-x 4 1001 1001    120 Dec 31 18:04 ..\n-rw-r--r-- 1 1001 1001  17447 Dec 31 18:04 exchange_addresses.yaml\n-rw-r--r-- 1 1001 1001 118170 Dec 31 18:04 registry.yaml\n-rw-r--r-- 1 1001 1001    843 Dec 31 18:04 sources.yaml\n7:| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `DEC-` decision, `MST-` date of an event (`CND-` in older rows), `MTA-` one market calculation (`analysis_id`). `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |\n55:- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.\n135:## Registry keys"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:05.377586+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 18,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c99f571e0f304ce49fbdea0404646360",
+            "name": "read",
+            "arguments": "{\"file_path\":\"/home/user/.skills/tank-data/registry/sources.yaml\",\"limit\":40,\"offset\":1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36995401a887d2a255fbe24cec04d0",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24340,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 38,
+          "total_tokens": 24378,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b369952a94887d2bc3f0116409d8d56",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740306,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24340,
+    "tokens_out": 38,
+    "created_at": "2026-12-31T18:05:08.54338+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c99f571e0f304ce49fbdea0404646360",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\tversion: baseline-2.3\n2\tcontact_email: inbox@ai.com\n3\tevidence_user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like\n4\t  Gecko) Chrome/141.0.0.0 Safari/537.36\n5\tsources:\n6\t- source_id: S33\n7\t  name: CoinDesk\n8\t  mode: REST\n9\t  interval_s: 2\n10\t  feeds:\n11\t  - url: https://www.coindesk.com/arc/outboundfeeds/rss/\n12\t    kind: rss\n13\t    interval_s: 2\n14\t  priority: SECONDARY\n15\t  terms_notes: Read-only public content; honor publisher terms and Retry-After.\n16\t  limits:\n17\t    rate_per_min: null\n18\t    budget_fraction: 0.5\n19\t    unknown_limit_policy: Honor Retry-After and endpoint cadence; verify before production\n20\t      acceptance.\n21\t  bucket: NEWS_RSS\n22\t  source_class: SECONDARY\n23\t  cost_class: FREE_OPEN\n24\t  auth: NONE\n25\t  adapter_status: NOT_TESTED\n26\t  adapter_status_basis: Offline parser tests and historical public smoke exist; no\n27\t    unattended acceptance claimed.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:08.867868+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 20,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e4d5645c74fb47ddb107e37bc177e52e",
+            "name": "schedule_milestone",
+            "arguments": "{\"due_at\":\"2027-01-15T00:00:00Z\",\"due_at_bucket_size_s\":86400,\"due_at_prec\":\"BUCKET\",\"milestone\":\"Check Ethena Risk Committee’s January 15 review in governance topic 921 for confirmation that all four sENA revenue-sharing requirements are met, and whether payouts have been authorized or started.\",\"source_id\":null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b3699570bdc87d2a9f6d87160eeb9b1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24663,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 94,
+          "total_tokens": 24757,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b36995541ec87d2aa82748f53686e8f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740309,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24663,
+    "tokens_out": 94,
+    "created_at": "2026-12-31T18:05:12.721158+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e4d5645c74fb47ddb107e37bc177e52e",
+    "tool": "schedule_milestone",
+    "tool_status": "OK",
+    "content": {
+      "text": "{}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:12.739269+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 22,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_dda89886bb044e8a9042eb83a3baac59",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"CoinDesk repeats the four conditions Ethena’s Risk Committee published on December 27, 2026: https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921. The committee approved criteria, not payouts; reserve coverage was 1.07% against a 1.5% minimum, and January 15 is a review, not a launch.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Ethena’s Risk Committee set four prerequisites for sharing protocol revenue with staked ENA holders on December 27, 2026, with a January 15, 2027 review and no payout activation.\",\"text\":null,\"token_ids\":[\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_03cc218afa2c016b016b36995ad75c87d2b3a29ebbc46c1b32",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24771,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 178,
+          "total_tokens": 24949,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_03cc218afa2c016b016b3699592be887d2b3ae1e5fc0526318",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740313,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24771,
+    "tokens_out": 178,
+    "created_at": "2026-12-31T18:05:18.265621+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6MD3DFYV7B0CAYGAGV43DK",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_dda89886bb044e8a9042eb83a3baac59",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:05:18.281215+00:00"
+  }
+]

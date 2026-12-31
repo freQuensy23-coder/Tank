@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "EVT-01MB6FAMEW4B36GWZYKD8DCW4S",
+    "statement": "On Dec 31, 2026, CoreWeave launched an option for autonomous AI agents to pay for GPU inference jobs through NEAR Intents and Chain Signatures, with settlement on NEAR mainnet.",
+    "token_ids": [
+      "near:NEAR"
+    ],
+    "entities": [
+      {
+        "name": "NEAR Protocol",
+        "role": "SUBJECT",
+        "entity_id": "near"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T16:35:59.048601+00:00",
+    "last_news_at": "2026-12-31T16:35:59.068578+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

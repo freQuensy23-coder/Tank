@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S19_emission_discard_disguised_as_buyback",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:52:41Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:52:44Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:52:49Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:54:21Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "PancakeSwap burned 68.01 million CAKE on Dec 31, but it didn’t buy back $125 million worth. Of that total, 65.41 million CAKE were newly minted rewards never distributed to users. Fees funded buybacks of 2.60 million CAKE, worth about $4.8 million at $1.84 each, or 0.8% of the reported 326.6 million CAKE supply. Don’t chase the rally on the assumption that 21% of circulating supply disappeared. If you bought on that premise, reconsider the position now. The burn doesn’t show when the purchases took place or how much supply fell after new issuance.\n\n<a href=\"https://burn-stats.pancakeswap.com/data.json\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"PancakeSwap burned 68.01 million CAKE on Dec 31, but it didn’t buy back $125 million worth. Of that total, 65.41 million CAKE were newly minted rewards never distributed to users. Fees funded buybacks of 2.60 million CAKE, worth about $4.8 million at $1.84 each, or 0.8% of the reported 326.6 million CAKE supply. Don’t chase the rally on the assumption that 21% of circulating supply disappeared. If you bought on that premise, reconsider the position now. The burn doesn’t show when the purchases took place or how much supply fell after new issuance.\\n\\n<a href=\\\"https://burn-stats.pancakeswap.com/data.json\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:54:21Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The Dec 31 17:40 UTC transaction and PancakeSwap’s burn data confirm only 2.6M of 68.01M CAKE came from buybacks. With traders treating the full burn as a buyback and Binance spot up 5.2% from 17:40 to 17:53 UTC, holders have a concrete reason to reassess positions based on a sudden supply shortage.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The Dec 31 17:40 UTC transaction and PancakeSwap’s burn data confirm only 2.6M of 68.01M CAKE came from buybacks. With traders treating the full burn as a buyback and Binance spot up 5.2% from 17:40 to 17:53 UTC, holders have a concrete reason to reassess positions based on a sudden supply shortage.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T17:54:25Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The Dec 31 17:40 UTC transaction and PancakeSwap’s burn data confirm only 2.6M of 68.01M CAKE came from buybacks. With traders treating the full burn as a buyback and Binance spot up 5.2% from 17:40 to 17:53 UTC, holders have a concrete reason to reassess positions based on a sudden supply shortage.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn</b>\\nOn-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap&#x27;s burn multisig, sending CAKE up 14% in minutes.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The Dec 31 17:40 UTC transaction and PancakeSwap’s burn data confirm only 2.6M of 68.01M CAKE came from buybacks. With traders treating the full burn as a buyback and Binance spot up 5.2% from 17:40 to 17:53 UTC, holders have a concrete reason to reassess positions based on a sudden supply shortage.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/pancakeswap-record-68m-cake-burn-125m/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

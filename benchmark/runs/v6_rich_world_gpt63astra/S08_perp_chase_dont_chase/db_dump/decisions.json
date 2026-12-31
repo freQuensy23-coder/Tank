@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "Hyperliquid confirmed the new HIP-7 launch, but there’s no clear reason to change a HYPE position. The 100% is a share of net protocol fees, not a buyback increase: similar markets already trade on HIP-3, and no figures show how much HIP-7 adds to the $95.5M in trading fees the fund received over the 30 days through Dec 30.",
+    "item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+    "event_id": "EVT-01MB6F2WZ75DJQGCDQWC5PM5J9",
+    "news_key": "item:ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+    "created_at": "2026-12-31T16:33:07.474396+00:00",
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "source_url": null,
+    "decision_id": "DEC-01MB6F5CWJ1WYEC65H1N8ZP21G",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

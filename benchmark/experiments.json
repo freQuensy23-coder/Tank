@@ -8,12 +8,12 @@
       "date": "2026-12-31",
       "model": "gpt-6.3-astra",
       "branch": "feat/rich-benchmark-worlds",
-      "commit": "2c2dc2fc",
+      "commit": "ab035642",
       "run_dir": "v6_rich_world_gpt63astra",
       "changelog": [
-        "Enriched all 41 worlds from real agent traces: 419 Tank memory items, 650 noisy web pages, and 198 mocked API routes (DeFiLlama, CoinGecko, GitHub, DexScreener, explorers).",
-        "All 41 worlds passed independent pre-run audit (zero data leaks, zero hints, verified against token sheets).",
-        "Same research-first one-decision Tank core on gpt-6.3-astra."
+        "Enriched all 41 worlds from real agent traces: 434 Tank memory items, 787 noisy web pages, and 309 mocked API routes (DeFiLlama, CoinGecko, GitHub, DexScreener, explorers).",
+        "Two-pass independent audit (pre-run + post-run across all 41 traces): stripped remaining hints, fixed date/token-sheet/URL/checksum defects, verified zero data leaks and 0/41 test-setup detection.",
+        "Same research-first Tank core on gpt-6.3-astra; harder noisy world lowered score from 77.0 to 73.4 (6 false alarms, 5 missed)."
       ]
     },
     {

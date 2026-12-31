@@ -1,0 +1,28 @@
+[
+  {
+    "event_id": "EVT-01MB6KTP4Y6ZF9YKGNDKBBHAB7",
+    "statement": "0x Treasury Proposal #16 would transfer 6,062,555 ZRX to its proposer without changing fees; as of Dec 31, 46.2M ZRX oppose it versus 18M in favor, with voting open until Jan 3, 2027.",
+    "token_ids": [
+      "0x:ZRX"
+    ],
+    "entities": [],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T17:54:39.318291+00:00",
+    "last_news_at": "2026-12-31T18:03:14.006102+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

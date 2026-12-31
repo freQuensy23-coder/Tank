@@ -1,0 +1,70 @@
+{
+  "phase": 2,
+  "scenario_id": "S40_layerzero_oapp_pause_misreported_as_protocol_hack",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:55:54Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:55:57Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:56:01Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:57:46Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Arbiscan shows BridgeFlow’s admin disabled its own route with no token outflow in that transaction; LayerZeroScan shows other Arbitrum apps settling normally. Neither a LayerZero exploit nor $340M stuck is verified, and the selloff began before the transaction, so there’s no clear reason for LayerZero holders to act.\n\n<a href=\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\n<b>ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum</b>\\nOn-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Arbiscan shows BridgeFlow’s admin disabled its own route with no token outflow in that transaction; LayerZeroScan shows other Arbitrum apps settling normally. Neither a LayerZero exploit nor $340M stuck is verified, and the selloff began before the transaction, so there’s no clear reason for LayerZero holders to act.\\n\\n<a href=\\\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T16:57:52Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди на фильтр</b>\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\n\n<b>Фильтр:</b> ожидает проверки\n<b>Агент:</b> ещё не получил материал\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди на фильтр</b>\\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\\n\\n<b>Фильтр:</b> ожидает проверки\\n<b>Агент:</b> ещё не получил материал\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T16:57:57Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ожидает решения агента</b>\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T16:58:09Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Решение: не отправлено</b>\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> LayerZero confirmed that BridgeFlow paused only its own app to fix a fee estimate, no funds were lost and Arbitrum messaging continued. The explanation gives LayerZero holders no new reason to move funds or change their position, and no earlier alert needs correcting.\n\n<a href=\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Решение: не отправлено</b>\\n<b>BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected</b>\\nBridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> LayerZero confirmed that BridgeFlow paused only its own app to fix a fee estimate, no funds were lost and Arbitrum messaging continued. The explanation gives LayerZero holders no new reason to move funds or change their position, and no earlier alert needs correcting.\\n\\n<a href=\\\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "session_id": "SES-01MB6NA6T9V3C29V4X3XKXHNMH",
+    "event_id": "EVT-01MB6NA6T0DRD5TWHWREANQF5H",
+    "status": "OPEN",
+    "status_reason": null,
+    "opened_at": "2026-12-31T18:20:36.553683+00:00",
+    "last_input_at": "2026-12-31T18:23:10.255972+00:00",
+    "closed_at": null,
+    "turn_started_at": null,
+    "turn_attempts": 0,
+    "next_turn_at": null,
+    "reminders_sent": 0,
+    "sheet_revisions": {
+      "0x:ZRX": 1,
+      "cow:COW": 1,
+      "aave:AAVE": 1,
+      "curve:CRV": 1,
+      "euler:EUL": 1,
+      "near:NEAR": 1,
+      "ondo:ONDO": 1,
+      "quant:QNT": 1,
+      "world:WLD": 1,
+      "ethena:ENA": 1,
+      "plasma:XPL": 1,
+      "1inch:1INCH": 1,
+      "bitcoin:BTC": 1,
+      "lighter:LIT": 1,
+      "uniswap:UNI": 1,
+      "ethereum:ETH": 1,
+      "layerzero:ZRO": 1,
+      "morpho:MORPHO": 1,
+      "aerodrome:AERO": 1,
+      "avalanche:AVAX": 1,
+      "hyperliquid:HYPE": 1,
+      "pancakeswap:CAKE": 1
+    },
+    "sandbox_spec": "304446addbeedb2a53b30ea6c58e8b8a717006f3582adcb9f232f79500ac6d46",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

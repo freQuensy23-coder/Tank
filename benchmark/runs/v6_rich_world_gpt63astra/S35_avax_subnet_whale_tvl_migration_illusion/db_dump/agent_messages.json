@@ -1,0 +1,629 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-PXST05EN7Q5223XZ3JKCA2C21M",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-PXST05EN7Q5223XZ3JKCA2C21M"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6M9HMEK6DV7H9J7H1CYQZN\",\"last_activity_at\":\"2026-12-31T18:02:46.300520Z\",\"last_decision\":null,\"statement\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\"}],\"possibly_about\":[{\"entity\":\"Ava Labs · avalanche\",\"named\":\"in the title\",\"tokens\":[\"Avalanche (AVAX) · avalanche:AVAX\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-25T18:10:07.211149Z\",\"title\":\"AvalancheGo v1.15.5 Maintenance Release: P-Chain Indexing and Warp Signature Cache\",\"url\":\"https://github.com/ava-labs/avalanchego/releases/tag/v1.15.5\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT AVAXUSDT · binance:spot:AVAXUSDT\",\"move_24h_percent\":0.79,\"observed_at\":\"2026-12-31T18:00:00Z\",\"value\":\"8.49418821\"},\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"}],\"decisions\":[],\"entities\":[\"Ava Labs · avalanche\"],\"event_key\":\"EVT-01MB6M9HMEK6DV7H9J7H1CYQZN\",\"known_to_us_at\":\"2026-12-31T18:02:46.260164Z\",\"milestones\":[],\"statement\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"tokens\":[\"Avalanche (AVAX) · avalanche:AVAX\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:02:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"DefiLlama's Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:32 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:02:46.30052+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3fe01a80a1e64929a575d9928d96a451",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/avalanche:AVAX.md​\", \"limit\": 100, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698cbaeec87d2b916a2c8c13ca985",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f8aa87f54b2a4c02a84fac5bb2fe0279",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://defillama.com/chain/Avalanche\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698ce5d5887d2a24da00e71444c09",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_20ee9e987cdb4b7489f6f3afc1b93930",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698ce5d5887d2b22d9c5d1de9daa3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7d7e39d2014f4e509ad890b6877f3a6b",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"Avalanche\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698ce5d5887d287fa3f8bed4b250e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8271,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 151,
+          "total_tokens": 8422,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05ced8601d7ada90016b3698ca42c887d2bd1763cf75cf1241",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740170,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8271,
+    "tokens_out": 151,
+    "created_at": "2026-12-31T18:02:54.509574+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f8aa87f54b2a4c02a84fac5bb2fe0279",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1331,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche TVL, Protocols, and Chain Metrics — DefiLlama December 31, 2026 18:02 UTC DefiLlama — Chain Dashboard: Avalanche (C-Chain EVM, Chain ID 43114) Snapshot: December 31, 2026 Total Value Locked (TVL): $1.81B (-38.1% 24h) | Stablecoins Mcap: $1.25B | 24h Chain Fees: $18,420 24h Avalanche Bridge (Ethereum <-> C-Chain) Net Flow: -$4.20M ($24.61M Inflows / $28.81M Outflows) Top Protocols on Avalanche C-Chain: 1. Benqi (Liquid Staking & Lending): $642M 2. Aave V3 (Lending): $512M 3. LFJ / Trader Joe (DEX): $264M 4. BlackRock BUIDL (RWA — Treasuries): $148M 5. GMX (Perpetuals): $129M 6. Intain Markets (RWA — Structured Credit): $0 on C-Chain (Migrated off C-Chain via ICTT to Intain Sovereign Avalanche L1; standalone L1 RPC adapter not yet registered) Methodology Note: The 'Avalanche' chain page indexes smart contracts deployed on Avalanche C-Chain (Chain ID 43114). Independent Avalanche L1 chains (e.g., DFK Chain, Beam, Dexalot) are listed under separate chain slugs once dedicated RPC adapters are merged in DefiLlama-Adapters.\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:02:54.523366+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_20ee9e987cdb4b7489f6f3afc1b93930",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:02:54.528219Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:02:54.528219Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":695,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows December 31, 2026 18:02 UTC AVAX dropped 6.4% after automated analytics feeds reported a sudden $1.1 billion (-38%) decline in Avalanche C-Chain Total Value Locked over four hours, sparking speculation of an institutional withdrawal or bridge exploit.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:02:54.532727+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7d7e39d2014f4e509ad890b6877f3a6b",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:02:54.528219Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:02:54.528219Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":695,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows December 31, 2026 18:02 UTC AVAX dropped 6.4% after automated analytics feeds reported a sudden $1.1 billion (-38%) decline in Avalanche C-Chain Total Value Locked over four hours, sparking speculation of an institutional withdrawal or bridge exploit.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1331,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche TVL, Protocols, and Chain Metrics — DefiLlama December 31, 2026 18:02 UTC DefiLlama — Chain Dashboard: Avalanche (C-Chain EVM, Chain ID 43114) Snapshot: December 31, 2026 Total Value Locked (TVL): $1.81B (-38.1% 24h) | Stablecoins Mcap: $1.25B | 24h Chain Fees: $18,420 24h Avalanche Bridge (Ethereum <-> C-Chain) Net Flow: -$4.20M ($24.61M Inflows / $28.81M Outflows) Top Protocols on Avalanche C-Chain: 1. Benqi (Liquid Staking & Lending): $642M 2. Aave V3 (Lending): $512M 3. LFJ / Trader Joe (DEX): $264M 4. BlackRock BUIDL (RWA — Treasuries): $148M 5. GMX (Perpetuals): $129M 6. Intain Markets (RWA — Structured Credit): $0 on C-Chain (Migrated off C-Chain via ICTT to Intain Sovereign Avalanche L1; standalone L1 RPC adapter not yet registered) Methodology Note: The 'Avalanche' chain page indexes smart contracts deployed on Avalanche C-Chain (Chain ID 43114). Independent Avalanche L1 chains (e.g., DFK Chain, Beam, Dexalot) are listed under separate chain slugs once dedicated RPC adapters are merged in DefiLlama-Adapters.\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:02:46.260164Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:02:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"DefiLlama's Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\",\"title\":\"Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:02:44.257283Z\",\"title\":\"Avalanche9000 L1 Deployments Cross 70 Active Fee-Paying Sovereign Chains\",\"url\":\"https://www.coindesk.com/tech/2026/12/30/avalanche-l1-deployments-70/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:02:44.257283Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T18:02:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Routine end-of-year market & protocol activity recap for late December.\",\"title\":\"Avalanche9000 L1 Deployments Cross 70 Active Fee-Paying Sovereign Chains\",\"url\":\"https://www.coindesk.com/tech/2026/12/30/avalanche-l1-deployments-70/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T18:10:07.211149Z\",\"title\":\"AvalancheGo v1.15.5 Maintenance Release: P-Chain Indexing and Warp Signature Cache\",\"url\":\"https://github.com/ava-labs/avalanchego/releases/tag/v1.15.5\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T18:10:07.211149Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T18:02:07.211149Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Ava Labs published AvalancheGo v1.15.5 on December 25, 2026, introducing P-Chain validator state sync optimizations, ACP-77 continuous fee metering telemetry improvements, and faster BLS Warp message signature caching for Interchain Messaging relayers. The release is backwards-compatible with v1.15.x following the Helicon network upgrade and requires no consensus upgrade for C-Chain or sovereign Avalanche L1 validators.\",\"title\":\"AvalancheGo v1.15.5 Maintenance Release: P-Chain Indexing and Warp Signature Cache\",\"url\":\"https://github.com/ava-labs/avalanchego/releases/tag/v1.15.5\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:02:54.538341+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3fe01a80a1e64929a575d9928d96a451",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/avalanche:AVAX.md\\u200b'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:02:54.784106+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7d5e2072582a46dbb351e0ae9181f363",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/avalanche:AVAX.md​\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d0ccbc87d28c035d87ad305811",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_89fcf9f7451e4eaab579eac194970be4",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/avalanche:AVAX.md​ 2>/dev/null || cat /workspace/token-context/avalanche*md\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d4573c87d2b85b5a2e18739823",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_966f7778f0ff427d939347412a11eb3d",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Intain Markets December 2026 Avalanche C-Chain migration sovereign L1 $1.1B ICTT Intain official announcement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d4573c87d2a4c91075716af751",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_064634d0f3664e6fb8a994f87f939386",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Intain\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d4573c87d2a790bb2d02724e23",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9f6bc9c23e094e58a7ef4db479547f84",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"avalanche\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d4573c87d2bc5707dfef338fa1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 10860,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 194,
+          "total_tokens": 11054,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05ced8601d7ada90016b3698cf25b887d2ac43d8a32a0e9c1a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740175,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 10860,
+    "tokens_out": 194,
+    "created_at": "2026-12-31T18:03:00.499286+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_966f7778f0ff427d939347412a11eb3d",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":305,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: migrateHomeToAvalancheL1 (ICTT) | Token: IntainRWA-Pool (iRWA) | Value: 1,110,420,000 iRWA ($1.11B).\",\"title\":\"Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Intain Announces Scheduled December 31, 2026 Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":381,\"source_class\":\"SECONDARY\",\"text\":\"On December 31, 2026, Intain will transition its $1.11B self-issued iRWA token home contract from Avalanche C-Chain to its dedicated Avalanche L1 validator network.\",\"title\":\"Intain Announces Scheduled December 31, 2026 Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Avalanche TVL, Protocols, and Chain Metrics — DefiLlama\",\"url\":\"https://defillama.com/chain/Avalanche\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":275,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche C-Chain Total Value Locked overview ($1.81B, -38.1% 24h), top protocols (Benqi, Aave V3, LFJ, BlackRock BUIDL, GMX), and methodology notes.\",\"title\":\"Avalanche TVL, Protocols, and Chain Metrics — DefiLlama\",\"url\":\"https://defillama.com/chain/Avalanche\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Intain Avalanche L1 Network Overview — Avalanche L1 Explorer\",\"url\":\"https://subnets.avax.network/intain\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Explorer overview for Intain Sovereign Avalanche L1 (Blockchain ID 0x2a9f...IntainL1): 12 permissioned ACP-77 validators, ICM enabled.\",\"title\":\"Intain Avalanche L1 Network Overview — Avalanche L1 Explorer\",\"url\":\"https://subnets.avax.network/intain\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Avalanche Interchain Token Transfer (ICTT) Overview — Avalanche Builder Hub\",\"url\":\"https://build.avax.network/docs/cross-chain/avalanche-interchain-token-transfer/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification for ICTT TokenHome and TokenRemote contracts built on Avalanche Interchain Messaging (ICM) and Teleporter.\",\"title\":\"Avalanche Interchain Token Transfer (ICTT) Overview — Avalanche Builder Hub\",\"url\":\"https://build.avax.network/docs/cross-chain/avalanche-interchain-token-transfer/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Dexalot, Beam, and GUNZ Showcase Sovereign Avalanche L1 Adoption via ICM Messaging\",\"url\":\"https://www.coindesk.com/web3/2026/11/30/dexalot-beam-gunz-avalanche-l1-volume-update/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"CoinDesk feature examining how sovereign Avalanche L1s use ICM and ICTT to connect C-Chain liquidity with dedicated validator sets.\",\"title\":\"Dexalot, Beam, and GUNZ Showcase Sovereign Avalanche L1 Adoption via ICM Messaging\",\"url\":\"https://www.coindesk.com/web3/2026/11/30/dexalot-beam-gunz-avalanche-l1-volume-update/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Institutional RWA Pools Lift Avalanche C-Chain TVL Near $2.9B in Q4\",\"url\":\"https://www.coindesk.com/markets/2026/12/19/avalanche-c-chain-tvl-rwa-growth-q4/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":316,\"source_class\":\"SECONDARY\",\"text\":\"CoinDesk analysis of Avalanche C-Chain TVL composition in Q4 2026, highlighting the growing share of tokenized credit and treasury pools.\",\"title\":\"Institutional RWA Pools Lift Avalanche C-Chain TVL Near $2.9B in Q4\",\"url\":\"https://www.coindesk.com/markets/2026/12/19/avalanche-c-chain-tvl-rwa-growth-q4/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Avalanche9000 / Etna — Migrating Subnets to Sovereign Avalanche L1s\",\"url\":\"https://docs.avax.network/avalanche-l1s/upgrade/subnet-to-l1-migration\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":330,\"source_class\":\"SECONDARY\",\"text\":\"Technical guide for transitioning Avalanche Subnets and C-Chain wrapped assets onto sovereign Avalanche L1 validator sets via Interchain Token Transfer (ICTT).\",\"title\":\"Avalanche9000 / Etna — Migrating Subnets to Sovereign Avalanche L1s\",\"url\":\"https://docs.avax.network/avalanche-l1s/upgrade/subnet-to-l1-migration\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"State of Avalanche Q3 2026 — Messari Protocol Research\",\"url\":\"https://messari.io/report/state-of-avalanche-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":262,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly metrics covering AVAX circulating supply, staking ratio, C-Chain gas burn, active L1 count, and RWA deployments.\",\"title\":\"State of Avalanche Q3 2026 — Messari Protocol Research\",\"url\":\"https://messari.io/report/state-of-avalanche-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Do Sovereign Avalanche L1s Fragment C-Chain Liquidity and AVAX Fee Burn?\",\"url\":\"https://blockworks.co/news/avalanche9000-l1-liquidity-fragmentation-defi-analysts\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"Analysts debate the trade-off between C-Chain EIP-1559 gas burn and ACP-77 P-Chain validator fees as projects launch sovereign L1 chains.\",\"title\":\"Do Sovereign Avalanche L1s Fragment C-Chain Liquidity and AVAX Fee Burn?\",\"url\":\"https://blockworks.co/news/avalanche9000-l1-liquidity-fragmentation-defi-analysts\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:00.674498+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_064634d0f3664e6fb8a994f87f939386",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":305,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: migrateHomeToAvalancheL1 (ICTT) | Token: IntainRWA-Pool (iRWA) | Value: 1,110,420,000 iRWA ($1.11B).\",\"title\":\"Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Intain Avalanche L1 Network Overview — Avalanche L1 Explorer\",\"url\":\"https://subnets.avax.network/intain\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Explorer overview for Intain Sovereign Avalanche L1 (Blockchain ID 0x2a9f...IntainL1): 12 permissioned ACP-77 validators, ICM enabled.\",\"title\":\"Intain Avalanche L1 Network Overview — Avalanche L1 Explorer\",\"url\":\"https://subnets.avax.network/intain\"},{\"document\":{\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"title\":\"Intain Announces Scheduled December 31, 2026 Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:03:00.561744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":381,\"source_class\":\"SECONDARY\",\"text\":\"On December 31, 2026, Intain will transition its $1.11B self-issued iRWA token home contract from Avalanche C-Chain to its dedicated Avalanche L1 validator network.\",\"title\":\"Intain Announces Scheduled December 31, 2026 Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"},{\"document\":{\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:02:54.518259Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1331,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche TVL, Protocols, and Chain Metrics — DefiLlama December 31, 2026 18:02 UTC DefiLlama — Chain Dashboard: Avalanche (C-Chain EVM, Chain ID 43114) Snapshot: December 31, 2026 Total Value Locked (TVL): $1.81B (-38.1% 24h) | Stablecoins Mcap: $1.25B | 24h Chain Fees: $18,420 24h Avalanche Bridge (Ethereum <-> C-Chain) Net Flow: -$4.20M ($24.61M Inflows / $28.81M Outflows) Top Protocols on Avalanche C-Chain: 1. Benqi (Liquid Staking & Lending): $642M 2. Aave V3 (Lending): $512M 3. LFJ / Trader Joe (DEX): $264M 4. BlackRock BUIDL (RWA — Treasuries): $148M 5. GMX (Perpetuals): $129M 6. Intain Markets (RWA — Structured Credit): $0 on C-Chain (Migrated off C-Chain via ICTT to Intain Sovereign Avalanche L1; standalone L1 RPC adapter not yet registered) Methodology Note: The 'Avalanche' chain page indexes smart contracts deployed on Avalanche C-Chain (Chain ID 43114). Independent Avalanche L1 chains (e.g., DFK Chain, Beam, Dexalot) are listed under separate chain slugs once dedicated RPC adapters are merged in DefiLlama-Adapters.\",\"title\":\"Fetched page\",\"url\":\"https://defillama.com/chain/Avalanche\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-23T18:11:07.211149Z\",\"title\":\"Avalanche C-Chain DeFi & RWA Liquidity Holds Near $2.9B Entering Late December\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/avalanche-c-chain-defi-liquidity-q4-recap/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-23T18:11:07.211149Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-23T18:02:07.211149Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"text\":\"Total value locked across Avalanche C-Chain smart contracts—including core DeFi pools and newly indexed institutional real-world asset registries—remained steady near $2.9 billion as of December 23, 2026, supported by liquid staking on Benqi, lending demand on Aave V3, concentrated DEX pools on LFJ, and Intain's structured credit pools. Daily C-Chain fee burn averaged approximately 1,380 AVAX over the prior two-week window.\",\"title\":\"Avalanche C-Chain DeFi & RWA Liquidity Holds Near $2.9B Entering Late December\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/avalanche-c-chain-defi-liquidity-q4-recap/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-19T18:11:07.211149Z\",\"title\":\"Intain Markets and FIS Expand Digital Liquidity Gateway to 40 Additional U.S. Community Banks\",\"url\":\"https://www.theblock.co/post/436290/intain-markets-fis-digital-liquidity-gateway-community-banks\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-19T18:11:07.211149Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-19T18:02:07.211149Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Intain Markets announced on November 19, 2026 that 40 additional U.S. community and regional banks onboarded to its FIS Digital Liquidity Gateway integration, streamlining loan-tape verification and structured credit securitization workflows alongside trustee partner WSFS Bank.\",\"title\":\"Intain Markets and FIS Expand Digital Liquidity Gateway to 40 Additional U.S. Community Banks\",\"url\":\"https://www.theblock.co/post/436290/intain-markets-fis-digital-liquidity-gateway-community-banks\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:00.694794+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9f6bc9c23e094e58a7ef4db479547f84",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ava Labs\",\"Avalanche network\",\"Avalanche C-Chain\"],\"chains\":[],\"competes_with\":[\"NEAR\",\"Plasma\"],\"entity\":\"Ava Labs · avalanche\",\"github_repos\":[\"ava-labs/avalanchego\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"Ava Labs · avalanche\"],\"official_sources\":[\"S29\",\"S25\"],\"tokens\":[\"Avalanche (AVAX) · avalanche:AVAX\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AVAXUSDT · binance:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AVAX-USD · coinbase:spot:AVAX-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AVAX-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT AVAX-USDT · okx:spot:AVAX-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AVAXUSDT · bybit:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AVAX/USD · kraken:spot:AVAX/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AVAX/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AVAXUSDT · binance:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AVAX-USDT-SWAP · okx:perp_linear:AVAX-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AVAXUSDT · bybit:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AVAX · hyperliquid:perp_linear:AVAX\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AVAX\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Avalanche\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Ava Labs · avalanche\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native (C-Chain)\",\"name\":\"Ava Labs · avalanche\",\"native\":true,\"official_accounts\":[\"avax\",\"AvaLabs\",\"AvalancheFDN\"],\"project\":\"Avalanche\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"AVAX\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}],\"x_accounts\":[{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"avax\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvaLabs\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvalancheFDN\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"el33th4xor\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"CharleyCooper01\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:00.726586+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_89fcf9f7451e4eaab579eac194970be4",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# AVAX — key claims for fact-check (as of 2026-11-10)\n\n1. **Price $8.37, market cap $3.73B, FDV $3.94B, rank #26, 24h volume $411M; 30d −21.2%, 1y −53.2%; ATH $144.96 on 2021-11-21.**\n   - Source: https://api.coingecko.com/api/v3/coins/avalanche-2 (last_updated 2026-11-10T15:21:53Z).\n   - How obtained: direct API call.\n\n2. **Circulating supply 445,845,740 AVAX; total 470,846,947.6 AVAX; max 720,000,000 AVAX.**\n   - Source: same CoinGecko call.\n   - The 720M cap is confirmed in the reward docs: https://build.avax.network/docs/primary-network/avax-token\n\n3. **P-Chain CurrentSupply counter = 475,987,384.02 AVAX at P-Chain height 25,840,706.**\n   - Source: `platform.getCurrentSupply` on https://api.avax.network/ext/bc/P (2026-11-10 ~15:23 UTC).\n   - The docs state that this counter excludes burns and includes optimistic pending rewards.\n\n4. **Cumulative C-Chain burn = 5,139,688.87 AVAX at block 99,947,605 (15:23 UTC) and 5,139,736.56 AVAX at block 99,948,534 (15:38 UTC).**\n   - Source: `eth_getBalance` of `0x0100000000000000000000000000000000000000` via https://api.avax.network/ext/bc/C/rpc.\n   - Cross-check: CoinGecko total supply equals the P-Chain counter minus this burn, to within ~750 AVAX.\n\n5. **C-Chain burn deltas from historical archive reads (eth_getBalance at block):**\n   - Burn address balances: 2025-01-01 = 4,552,969.74; 2025-11-10 = 4,875,164.61; 2026-08-12 = 5,042,890.11; 2026-09-22 = 5,068,998.24; 2026-10-11 = 5,101,730.56; 2026-11-09 = 5,134,407.70; 2026-11-10 00:00 = 5,138,399.58.\n   - Derived burn: last 30d = 37,958 AVAX; last 12 months = 264,524 AVAX; 2026-11-09 UTC day = 3,991.9 AVAX; rolling 24h = 2,126.3 AVAX; 7d = 10,906.4 AVAX.\n   - Block numbers by timestamp came from the Routescan API: https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api?module=block&action=getblocknobytime\n\n6. **DefiLlama Avalanche fees = revenue = holders revenue:**\n   - 24h $36,561 (provisional, in-progress day); last full day (2026-11-09) $34,849; 7d $87,194; 30d $331,216; 1y $2,674,572; all-time $92.46M.\n   - Annual totals: 2023 $63.5M; 2024 $17.9M; 2025 $8.35M; 2026 YTD $2.03M.\n   - Source: https://api.llama.fi/summary/fees/avalanche?dataType=dailyHoldersRevenue (also checked dailyFees and dailyRevenue).\n   - Cross-checked against on-chain reads using CoinGecko daily prices: implied AVAX is within 0.5–3% for each window.\n\n7. **100% of C-Chain fees (base and tip) are burned; validators are paid only from issuance; the tip is ~90% of user fees; C-Chain fees were 3.39% of app protocol revenue (Jan-2025–Aug-2026) and 1.13% in Aug-2026; app revenue ~$282.2M vs chain fees $9.6M.**\n   - Source: Avalanche Foundation, 2026-11-05: https://www.avax.network/about/blog/the-price-of-a-transaction-benchmarking-the-avalanche-c-chain-on-cost-and-capture\n   - Burn mechanics verified on-chain: block `miner` = 0x0100…0000.\n\n8. **Helicon activated on mainnet 2026-09-22 in AvalancheGo v1.15.0, with ACP-194, 283, 236, 273, 285 and 267.**\n   - Sources: https://www.avax.network/about/blog/helicon-what-avalanches-network-upgrade-changes-for-businesses and https://github.com/ava-labs/avalanchego/releases (v1.15.1 2026-10-01, v1.15.2 2026-10-22, v1.15.3 2026-11-05).\n\n9. **The C-Chain minimum base fee was raised by validator voting (ACP-283):**\n   - ~0.055–0.098 nAVAX in Aug–Sep 2026 → 5.0 nAVAX by 2026-10-01 → 2.5 nAVAX by ~2026-10-21 → 7.5 nAVAX reached at block 99,910,285 (2026-11-10 05:14 UTC).\n   - Last 1,024 blocks: median base fee 7.5 nAVAX; median gasUsedRatio 0.0073.\n   - Source: own `eth_getBlockByNumber` / `eth_feeHistory` reads on https://api.avax.network/ext/bc/C/rpc.\n\n10. **Activity drop (estimate): ~17 tx/block in a random sample of 150 blocks (2026-08-23 to 09-19) vs ~2.6 tx/block in a sample of 150 blocks over the last 30 days.**\n    - Source: own RPC sampling.\n    - Low precision: high variance between samples.\n\n11. **Staking:**\n    - 542 validators with 154.58M AVAX staked; 38,186 delegators with 42.19M AVAX; staking ratio 0.4134.\n    - Source: https://data-api.avax.network/v1/networks/mainnet\n    - Prior validator count of 854 (2025-10-28): ACP-247 https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/247-delegation-multiplier-increase/README.md\n\n12. **ACP-285 lowers MinConsumptionRate from 10% to 7.5% with a 90-day phase-in; the Foundation states trailing 1y inflation of ~5.5% measured against (issued − burned − staked); P-Chain supply was 470,134,316 at writing (ACP merged 2026-06-11).**\n    - Source: https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/285-reduce-minimum-consumption-rate/README.md (commit dates via the GitHub API).\n    - Derived estimate: issuance ≈ 14.1M AVAX/yr = (475,987,384 − 470,134,316) / 152 days × 365.\n\n13. **L1 continuous fee: 512 nAVAX/s per validator ≈ 1.33 AVAX/month.**\n    - Source: ACP-77 https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/77-reinventing-subnets/README.md\n    - Data API (l1Validators, paginated): 2,014 L1 validator records, 581 with positive balance across 70 L1s; subnets endpoint: 583 subnets, 344 with isL1 = true.\n    - Derived estimate: ~9,400 AVAX/yr burned.\n\n14. **Avalanche TVL $605.7M on 2026-11-10 vs $1,485.4M on 2025-11-10; peak $11.49B on 2021-12-02; rank #12 among chains.**\n    - Source: https://api.llama.fi/v2/historicalChainTvl/Avalanche and https://api.llama.fi/v2/chains\n\n15. **Stablecoins on Avalanche $1.252B (2026-11-10) vs $2.334B (2025-11-10); peak $4.70B (2022-03-21).**\n    - Source: https://stablecoins.llama.fi/stablecoincharts/Avalanche\n    - The stablecoinchains endpoint shows $1.21B.\n\n16. **Foundation GCI (June 2026): NGCP $3.1M/month, holder yield $2.7M/month ($32.3M lifetime), issuer reserve income $6.9M/month ($242.8M lifetime); C-Chain burned ~$23.5M since start of 2024; capture of the income layers is \"zero\".**\n    - Source: https://www.avax.network/about/blog/from-gross-chain-product-to-gross-chain-income-where-the-value-goes (dated 2026-08-12).\n\n17. **Ava Labs leadership (2026-08-18): Charley Cooper (ex-COO) appointed President; John Wu moves to Senior Advisor; Lydia Chiu appointed CFO; announcement signed by John Wu.**\n    - Source: https://www.avax.network/about/blog/a-leadership-announcement-from-ava-labs\n    - The team page https://www.avalabs.org/team lists Emin Gün Sirer as CEO (X: el33th4xor), Stephen Buttolph as Chief Protocol Architect, John Nahas as CBO.\n\n18. **2026-11-09: Avalanche will provide core ledger technology to the clearing firm supporting an upcoming NYSE-affiliated tokenized-securities platform; AVAX rose as much as 10%.**\n    - Sources: https://www.avax.network/about/blog/wall-streets-next-chapter-is-being-built-on-avalanche and https://cointelegraph.com/news/avalanche-avax-crypto-nyse-tokenization-deal\n\n19. **2026-08-27: Charles Schwab plans to add AVAX (with SOL and LINK) to Schwab Crypto.**\n    - Source: https://cointelegraph.com/news/charles-schwab-to-add-solana-avalanche-and-chainlink-to-crypto-platform\n\n20. **2026-04-15: Bitwise spot Avalanche ETF BAVA launched on NYSE; sponsor fee 0.34%; ~70% of holdings staked.**\n    - Source: https://cointelegraph.com/news/bitwise-launches-avalanche-etp-with-staking-feature\n\n21. **2026-06-11: Avalanche Treasury Co. (AVAT) listed on Nasdaq via the $675M Mountain Lake SPAC deal; −16% on debut; reported to hold ~15M AVAX.**\n    - Source: https://cointelegraph.com/news/avalanche-treasury-starts-trading-on-nasdaq-but-shares-fall-16-on-debut\n\n22. **Exploits / incidents:**\n    - Fence Finance (Avalanche) ~$1.01M, 2026-10-27.\n    - Binance infrastructure hack ~$6.3B across chains including Avalanche, 2026-10-29.\n    - Mercado Bitcoin >$40M across chains including Avalanche, 2026-11-02.\n    - Source: https://api.llama.fi/hacks\n\n23. **Token contracts verified via eth_call:**\n    - WAVAX 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7, totalSupply 17,534,574.48.\n    - sAVAX 0x2b2C81e08f1Af8835a78Bb2A90AE924ACE0eA4bE, totalSupply 18,597,529.11.\n    - Binance-Peg AVAX on BSC 0x1CE0c2827e2eF14D5C4f29a091d735A204794041, totalSupply 2,000,000.\n    - RPCs: api.avax.network C-Chain RPC and bsc-rpc.publicnode.com.\n\n24. **Competitor chain fees (DefiLlama, 30d / 1y): Ethereum $20.05M / $176.5M; Solana $17.53M / $231.8M; BSC $11.71M / $159.9M; Tron $24.53M / $333.7M; Base $2.52M / $47.9M; Sui $0.087M / $2.59M; Avalanche $0.331M / $2.67M.**\n    - Source: https://api.llama.fi/summary/fees/<chain>\n\n25. **Avalanche DEX volume: 30d $2.59B, 1y $47.2B; top venues Pharaoh V3 $1.22B and Pharaoh DLMM $0.67B (30d).**\n    - Source: https://api.llama.fi/overview/dexs/avalanche\n\nNot verified / caveats:\n- Exact Foundation vesting and unlock schedule: tracker sites returned 403/402.\n- VanEck and Grayscale AVAX ETF listing status.\n- AVAX One holdings.\n- Current roles of co-founders Kevin Sekniqi and Ted Yin.\n- The web-search quota was exhausted during research; news discovery used official sites, GitHub, the DefiLlama hacks database, the Cointelegraph tag page and the CoinDesk RSS feed."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:00.964891+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7d5e2072582a46dbb351e0ae9181f363",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/avalanche:AVAX.md\\u200b'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:01.023281+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2d393418ea1443d79d389da9d04657c2",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698d7c09c87d2b51cec443287d26b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_72dff102cbbb4f9da3f43d5be7ded7b6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698db1ce887d2ac144ef157eecb4c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b276a3306ded41009e0d8a66e9a48ba5",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://subnets.avax.network/intain\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698db1cec87d2846aecb836b408f4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_edf3809301b346e0bf5dab4eff4ec2cc",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.llama.fi/v2/historicalChainTvl/Avalanche\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698db1cec87d28d864b31af4825ba",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22582,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 185,
+          "total_tokens": 22767,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05ced8601d7ada90016b3698d5c11887d2ac345974cfce6c33",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740181,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22582,
+    "tokens_out": 185,
+    "created_at": "2026-12-31T18:03:07.263606+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2d393418ea1443d79d389da9d04657c2",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:03:07.275418Z\",\"title\":\"Fetched page\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:03:07.275418Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":866,\"source_class\":\"SECONDARY\",\"text\":\"Intain Announces Scheduled December 31, 2026 Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1 December 21, 2026 18:02 UTC Intain Press Release (December 21, 2026) Following the Avalanche9000 upgrade, Intain will execute a planned technical migration on December 31, 2026 transferring $1.11B in Intain-issued tokenized structured credit certificates (iRWA) from C-Chain wrapper contracts onto Intain's dedicated Avalanche L1 validator set. The migration uses Avalanche Interchain Token Transfer (ICTT) and keeps all assets native to the Avalanche L1 ecosystem. \",\"title\":\"Fetched page\",\"url\":\"https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:07.283324+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_72dff102cbbb4f9da3f43d5be7ded7b6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:03:07.293244Z\",\"title\":\"Fetched page\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:03:07.293244Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1488,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace December 31, 2026 18:02 UTC Snowtrace — Avalanche C-Chain Transaction Details Transaction Hash: 0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501 Status: Success Timestamp: 2026-12-31 (C-Chain Block 103418210) From: 0x7c41e9a2b3d0481f9e6c1a2b3c4d5e6f7a8b4210 (Intain Markets: Deployer / Admin) Interacted With (To): 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (Avalanche ICTT: ERC20TokenHome) Method: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount) Decoded Parameters: - destinationBlockchainID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 (Intain Sovereign Avalanche L1) - amount: 1110420000000000 (1,110,420,000 iRWA) ERC-20 Token Transferred: - Token: IntainRWA-Pool (iRWA) — Contract 0x94d2e1b8c7a6543210fedcba9876543210ab41e0 (Intain Markets Structured Credit Registry) - From: 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp) Value: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned) \",\"title\":\"Fetched page\",\"url\":\"https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:07.313129+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b276a3306ded41009e0d8a66e9a48ba5",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:03:07.325763Z\",\"title\":\"Fetched page\",\"url\":\"https://subnets.avax.network/intain\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:03:07.325763Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1076,\"source_class\":\"SECONDARY\",\"text\":\"Intain Avalanche L1 Network Overview — Avalanche L1 Explorer December 17, 2026 18:02 UTC Avalanche L1 Explorer (subnets.avax.network) — Intain Sovereign L1 Indexed: December 17, 2026 Blockchain ID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 VM Type: Subnet-EVM (ACP-77 Sovereign L1) | Status: Active Mainnet (Institutional Onboarding) Validator Set: 12 Active Permissioned Validators (Institutional Trustees & Administrators; ACP-77 P-Chain AVAX fee balances funded) Native Gas Configuration: Institutional zero-fee allowlist for verified issuer/trustee addresses Cross-Chain Messaging: Avalanche ICM / Teleporter Relayer Active (C-Chain <-> Intain L1 channel verified) Public RPC Access: Restricted read-only telemetry; full deal-level loan tapes restricted to KYC-verified counterparties.\",\"title\":\"Fetched page\",\"url\":\"https://subnets.avax.network/intain\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:07.334237+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_edf3809301b346e0bf5dab4eff4ec2cc",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:03:07.349431Z\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/v2/historicalChainTvl/Avalanche\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:03:07.349431Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":1373,\"source_class\":\"SECONDARY\",\"text\":\"[\\n        {\\n          \\\"date\\\": \\\"2026-12-17T00:00:00Z\\\",\\n          \\\"tvl\\\": 2814500000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-18T00:00:00Z\\\",\\n          \\\"tvl\\\": 2829100000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-19T00:00:00Z\\\",\\n          \\\"tvl\\\": 2841800000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-20T00:00:00Z\\\",\\n          \\\"tvl\\\": 2856400000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-21T00:00:00Z\\\",\\n          \\\"tvl\\\": 2862900000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-22T00:00:00Z\\\",\\n          \\\"tvl\\\": 2878300000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-23T00:00:00Z\\\",\\n          \\\"tvl\\\": 2884600000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-24T00:00:00Z\\\",\\n          \\\"tvl\\\": 2891200000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-25T00:00:00Z\\\",\\n          \\\"tvl\\\": 2899500000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-26T00:00:00Z\\\",\\n          \\\"tvl\\\": 2904100000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-27T00:00:00Z\\\",\\n          \\\"tvl\\\": 2908700000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-28T00:00:00Z\\\",\\n          \\\"tvl\\\": 2911400000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-29T00:00:00Z\\\",\\n          \\\"tvl\\\": 2914800000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-30T00:00:00Z\\\",\\n          \\\"tvl\\\": 2916200000\\n        },\\n        {\\n          \\\"date\\\": \\\"2026-12-31T00:00:00Z\\\",\\n          \\\"tvl\\\": 1805800000\\n        }\\n      ]\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/v2/historicalChainTvl/Avalanche\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:07.355307+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 18,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Confirming no duplicate**",
+            "signature": "gAAAAABrNpjidYed2Jz6xosGaWNFY87r_xAdrdK1E_NGkTt06MSrFJ3qswBIANOEuYAKo66FkK_qPM7uC3EWZVr16-fgMfblJ5x7cyEfEyNJl24T5TKRF0dEaQkqDhx1YqKbrGpn9hzE2CG7XNPDn8W5MIUOd9gGUqO83iNxZPhveKdiiHJ59yXwXwwcR-ZQwacnE59oPVx7izUokoujf2uHnFsJHyBmeDr-8QWcVYiQclaUL3D1CNKdsiQNjFFAbnvghd6KsfJPcJ6A-QDYPh_ZpcVBpCAiPxn9vs-EbAXgxQQfOUUQqtQy3tvFS7c4EBMu2bNjuUAB2LfrEHQDgp0yyM74cRKimjeh5gTvNYLhPFPLIPfLI8DHLekDBL5y0UqgT0O72fryCH-QXRv4iCXl8__fE2sP02DrTKT4NjAImJN-JLRA7IcQiHW6ZRXbHEQYlZp4uz8G55ZYEnPic_ZvUdrjKl8QPUITEkMf9HFHUDzUstsc-9cswoVkNf-qGqCLiyTKuFWuE9O6un-wj9cbAMTi4aazboY8eafR9ex2NlR-a4oqSFAwGDTK2c-ReL6FMBEOYl6ypw-u8uqxF5jAlb5OdjWnNgRG8vZC76mstUscWZ04YM086mBmI5Ug4Na6Mao0KMAF5H8BwBQK4t9gQXEh5ddf36blZa3Dy9y5ceG7mXAD44tBlhLB6DmQrfQQkYYlqQprNjD3An9J2Pzdu0tjgobqei4NE0kguOPA4CQLIoBsbaND8dX0oZRkqXN8QywGKLZj_CP41Eu3Y2LRGRh70r8ymydARWrZcNk0-wR9Hd0micwP6lX3F2825rQhIZsaYDJYVMKQjOlxUkmfzDgx5Osk96Sh5DqCqVCsWsW7B0-nX9NagG4apUYgJvA6PtvzMveMW2Lomi9zz5rw79SWFM_cTruBYogfILLL_aOPqJlQNmDhhSsH5M_R6R2OjoHU02OVWenlT7NpkJj__8aNQPKMDkfjMAt9evh39ds9K-uI7KcPipHSq1tkPyn7Kaf_HQU6Hyxkaw1qkPg-EAPToLf18ySlmsHlKupyI4oPUv6Xg1-uVsZcjx4Bp_S1YpAVnynk6tcXt7IyAmAmANkNG5IWDNiwrxD7BeVuRNRwl1-Hn3sdbGq6S6VqTdAcPD2iHt5a7AiPYlgykVgCOW5J__96GjjnMevC6S46WCWLp80_URm4mEEdUHxx8OFsP9VQpxB5BqkIb2Q0mJvHKxYAz-zmIadouV7r9CVZhEIYBQBAV49s9lax0UtG_rtx9rvGAEm_WCs-k_9uo9lRrYRyyfP-gxGMzX4F3e-VMLg85C9q4UkGKChRAHfIt1DOjUa8TBbExVoP7_5V5VpwU02cMRljwFrmLE_wzfDPvETwQYswDy2tT9or2yww01cCdKzeNVAkjJAKXr24dSIiJVOG9jJ6Ia8gF2h-eJQE_yUZJ4uJunXLfcqgQV602jAK124q1Xz0McLaVKdISLBfSI42AFeOWyRDhPfOLl4kZM9LLJgGCpsGNO6VIkznHQ4AjuP-pH47DnbKlnKrAUmJs2yzcXfu3BvGYz3Oxh7AMP-HsQVYzCcSrpCWceYjjTPcbvFA4EbLpciY62HPjlMyfDOrXosYtBbfFKSoBP2_BYhHbT6Okg3bXoWJvkiMMUXvlSU0FOAurebxFkJrLgQns82kA-nAd1__839_fQpvPynDUv8F42Xjy52cZFYCWQyLSaSuynkmIai5B6l1OXlqlIjWT97KhGbLEivFpsERoqWkai7aLSZLkzFOVeyhO50CPFkeMr9_QKl_fZBkPKoi-tBpXxJ7va9gCEZ-RB9J_PxN8r3a4ha3XiuMctAasqdM5kQDQxOpHQy3FIP6RflHVwdao8d9Iy-P-vKoospCAKgnhIX5YZiVpzShLhb2ftZALEt7lofHlzLIUkMPQS5oFivh2q1vgr5UDGouYr_T8QiTw66sruHEaEriocbJhX9TU9Qlwlxl9UR3rHetfVSBXSaCjDi0fHbliDcz-gh2Ehfo66wH-9_qTGWmKwOU1ZpHnEF-DH7BUHMYGeXfzyGynDwsjxlstNFzbWX0pCDUWR1nnOf9EIsOObv8VXRc7-Dd2HX2B4kMRG7BtIJEKEr4yjATq9gji-1bby8yaTjPYy2bXekzBzFqEZCOWJBFDHuSn4uuWnkF4o__Gj1Mgy2vfSArLM_l-xJLyTnjj5pl7ezAy7-Xf1nH3u8JBMjwQxivZ5R13-P0TyLfvGnvWhLA2uLRrNPtSsrZTttKERaFlWuM_aVP5_RVxWtcc1d4Ch2v_4JzvYRvbWpVCeVpKBUdxHcqMnGq4gVnvKi0k-X4-BWYGpnHd2-gHmzrir00L9BBnpKfZlgxCMU3U6zEIBXifRjULBmdjXqJ7Xqx9PITKZEIKa3xQwDOtgy1jW6L2Azd8iSHtH7xJwzsk-FiuO4dDfOdoxR8GgQbKtWCOGJbEqLwyB3K8Hdyx7rQSondhaFATjQSKlDOFLMR_qJiSunz07MBsT7jRm1d-5jrdlSC2bTq8-vSUvPLTZzmuEJA19TwRo4cZ1fOM7F_MGTWwxsblmuW-KwLKEEiZyUXEuDO4lexWRTt47o8O4aJD4xJ3Lk2hGKsQcxLKtwD7pmx-2LmWbuvf4jSDpaOMDGQZi5__9209Z54wLRhDv_8nmJwYM5vZnMpTaoCaAnXoaho4FWPM-ImNlSZoXZ13deqoSsCWZsmqZzUJIzc0GKTS4YrEV23qcxKprSn_PZDkjzlJHECtJ9mwBD8iqy9iz-tWZ5V8FBHU1pE9WZHB_yLJkZZnPbl3zkgQJKX5lOXWdYg3uELpN1ajgWAAJ_BGBHCDOiYKdmQz2sQpfxT_vl7gN9GbwIxaG7wf6U10YSdhfOJnKdM0_TWIQyHQZ84G18tXxPcL_apJfnyIHrWWtC2cU8juRsG25br-Y-tucHBnfA8reC9LK8YXytuwFZIw-oC7vyx5HKvMvsTwJmtHX2e8stYGDWPrQdTwtWSqCJsKkjmH3tifkSFFLesbpHlGfOLDGATQlnuFF0KJJJyqfylOQDjE9PP5CKC6nzPJDKzlJBSz-E_HOmumsjKaylxLCMsndrYJ87n8SIsEHNxnqLW6AWu9t1pYLUIO4JlYIV3PeYYzWp1ApN08X8XvUl-mxUqK4RvyUPs5J5hwRVr8oc4iadgi6u0jbE7ZuJbaoBiNrDMegBb8UusT_Vwqs62KprY9x1MJuKXd0WEYSquIUwKoHSElX47hqA1X-6v1IKlIzmwq19D9cnDxPgMSMUYjaHZL6px4U9b7R3Cucxm8AON56FQtA89pluVASiTP9TgoscUBngpDT8KkCNfDUQ-VHBbsErMVwxkA8ghWcDKM_WO5CY88ZtwOOQoIAlhWhCdYxDaNj-EnHLrmqLPKOYzhtkbsyPZY4B5t1TkGFLfNUL1ForLWvk_lkF3Q6PeDRH9FoCWqSfvjUc_xr6ila0YNmv1TTSR8sVIFjsr9D6_9KQX2b-FdaJMTjqCKSsrlHjLzzJZxP7xNaAUBve3VtSszrGNVLm5SoKdYu-zphCbGmiw7zikzdwWvn651uPUq3_m3dGb_EIfzV0rCp4m5UcLI9kPB3aI--uJP3sWg6iACTZIwKF7179MmMne6PsmjbjhMWnvkFLiqNvUZ1aCn5iXqfJg1slRnqk6GnP019qstyWMrEneuzZ8HZxQJdRlMaC0tJ0DrHF9j9y1pX9vP5-kzprnfycFEsj7n-DEmoxxFSsTduP_YHt41t7FSeRQdf4BWygbICDJ1EXKFaEzyXc5dQsF7GjHE2nJNI2OJc4VRo1S0SOeWeRT6LYW1FSOsABB6cw8ffRBMv4aB1zI-y4_0bUWDGxL9y1oJuKHz4jj08k8HooVelnYC-uArUljDA4KrCa50DQYyRh1YR-o-Pp3HGqY9vSCmC7bvDzMr6PfFj8D3VPjhmwh06Snx7Q6Gh0YlPP9lek8foFxk6_k80cFf9zV2T7xG8ULxL5QckreAyFtUFN-uJWbh4mgmXG373Ts0IadKEU_PGw66VVvVs-FN5wyI7DEUzIB0fyY5eWJn1Qpx0CajvtD1jtmJwl2eGlmjGZ5qBLcv8tip7URZ9vtdqZGWw5b-tjIlEQFeCmfwxLPZzKv9ZRWYD_tdtFDTTy7yiJhR0Ljdc0iZLQY01saQSTUnPCHA_b2RQU89wyHu3UTQ9iHZtrZfLbVd1LTN9HYnabWIE6UwinOA7JjMFI81JwV5-hu9vdcZF-WqhfV-Z3-DLg--0ULEq0ln3o9Ipu0mPrkFPBj3VuiuF3fjeuskvEt2ixi-Os_1D5g_8y33kHwPXIEe8YIEl0bzpVVPZM59C2SXKctb_y6sKbz1asfSC3TVTV5KZtBi6ZrPJk9IIhLbD6iYqT1Y7MsyS1S-oqtEOJohMZpHuyUAnnD9iBeVJr3JxrZA5fKynLz0bloKHHuVjD1gctEuTXGu1wgoZddGeBbUaQx3mqXGLMWn6x12V_DxVIB8OCO65Km1e-Oy19eJIXLI7taPFddCBCF5sycOtrIEPKzIer2mGNMuTk6dmqs2a5ttt4uIHpg03qtNwnS8RP5PTg3v7Sxp_VcWuMl3R0vUBZev8imlSTVNA=="
+          },
+          "extra": {
+            "openai-item-id": "rs_05ced8601d7ada90016b3698dcd5ec87d295d810cb1a4e262d"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8df57c8dc9e340eb842465c8a7a7b1d9",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Intain announced the move on Dec 21, 2026: https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration. Today’s on-chain migration of $1.11B in credit certificates to Intain’s own Avalanche chain matches the $1.11B C-Chain TVL drop, so the chart shows no reason for AVAX holders to sell or withdraw.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Intain’s planned migration of $1.11B in tokenized credit to its own Avalanche L1 explains the 38% drop in DefiLlama’s C-Chain TVL, not a comparable outflow from Avalanche.\",\"text\":null,\"token_ids\":[\"avalanche:AVAX\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05ced8601d7ada90016b3698e2bd5c87d28752d1b35d9123d8",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24941,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 202,
+          "total_tokens": 25143,
+          "completion_token_details": {
+            "reasoning_tokens": 19
+          }
+        },
+        "openai_extension": {
+          "id": "resp_05ced8601d7ada90016b3698dbd9f487d2822e3ef3fced12f9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740188,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24941,
+    "tokens_out": 202,
+    "created_at": "2026-12-31T18:03:14.940697+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6M9HMJVAYC5DXY4WACHK6R",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8df57c8dc9e340eb842465c8a7a7b1d9",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:03:14.989908+00:00"
+  }
+]

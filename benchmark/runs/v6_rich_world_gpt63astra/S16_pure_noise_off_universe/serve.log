@@ -1,0 +1,23 @@
+2026-12-31 19:36:16,377 INFO tank.serve Tank is starting build=tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9 config=dev.1368315d9d825b3633af91c5a65e27d11815fcb5140061ce4d9111d622f4206e
+2026-12-31 19:36:16,703 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:16,764 ERROR tank.opsnotice The ClickHouse list of kept days could not be read error=RuntimeError
+2026-12-31 19:36:16,855 INFO tank.outbox Telegram message sent row=1 kind=NOTICE attempt=1
+2026-12-31 19:36:18,663 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:19,804 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:20,678 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:22,668 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:23,838 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:23,944 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=3960 attempt=1 used_percent=-
+2026-12-31 19:36:24,671 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:26,680 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:28,713 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:29,358 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4997 attempt=1 used_percent=-
+2026-12-31 19:36:29,864 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:30,695 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:32,710 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:33,881 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:34,729 INFO tank.sources source feed read feed=S11:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:36,525 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

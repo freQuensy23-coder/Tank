@@ -1,0 +1,1092 @@
+[
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-CV636M00C87H6QJ8JAF3DB4ADC",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6KJMN89D1RCP8HVY2QMXXN\",\"last_activity_at\":\"2026-12-31T17:50:15.802868Z\",\"last_decision\":null,\"statement\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\"}],\"possibly_about\":[{\"entity\":\"Commodity Futures Trading Commission · cftc\",\"named\":\"in the title\"},{\"entity\":\"U.S. Department of the Treasury · us-treasury\",\"named\":\"in the text\"}],\"recent_items\":[{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"source\":\"CoinDesk · S33\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},{\"observed_at\":\"2026-12-31T17:50:13.695186Z\",\"source\":\"Federal Register · S03\",\"title\":\"Interagency Working Group on Derivatives Clearing and Digital Collateral; Notice of Open Public Meeting\",\"url\":\"https://www.federalregister.gov/documents/2026/12/30/2026-28311/interagency-working-group-derivatives-clearing-open-meeting\"},{\"observed_at\":\"2026-12-27T17:58:45.235170Z\",\"source\":\"CoinDesk · S33\",\"title\":\"CFTC and Treasury Staff Prepare Early-2027 Digital Asset Regulatory Calendar\",\"url\":\"https://www.coindesk.com/policy/2026/12/27/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/\"}],\"tokens\":[]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"source\":\"Federal Register · S03\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"source\":\"CoinDesk · S33\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"}],\"decisions\":[],\"entities\":[\"Commodity Futures Trading Commission · cftc\",\"U.S. Department of the Treasury · us-treasury\"],\"event_key\":\"EVT-01MB6KJMN89D1RCP8HVY2QMXXN\",\"known_to_us_at\":\"2026-12-31T17:50:15.698775Z\",\"milestones\":[],\"statement\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"tokens\":[]},\"item\":{\"agencies\":[{\"name\":\"Commodity Futures Trading Commission\"},{\"name\":\"Department of the Treasury\"}],\"author\":\"Federal Register\",\"author_organization\":\"Commodity Futures Trading Commission; Department of the Treasury\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"document_type\":\"Proposed Rule\",\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"pdf_url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards.pdf\",\"published_at\":\"2026-12-31T00:00:00Z\",\"published_at_bucket_size_s\":86400,\"published_at_missing_reason\":null,\"published_at_precision\":\"BUCKET(1d)\",\"published_at_reason\":null,\"source\":\"Federal Register · S03\",\"source_class\":\"PRIMARY\",\"source_name\":\"Federal Register\",\"text\":\"The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are jointly publishing a Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; RIN 3038-AF42 / 1505-AC91) proposing minimum collateralization, qualified custody, and periodic hedging disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Written comments must be submitted on or before March 31, 2027 (90 days after publication in the Federal Register). See the full Federal Register document for definitions, proposed 105% collateral buffer mechanics, and Section IV jurisdictional scope provisions.\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:20 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:15.733281+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_27d657b30bff40aabbf0e3b886e3c5bc",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695db22a087d2a0a14f94f7ac2c9d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f66f8117162e42a2a87814ded76e2d26",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"Ethena\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695de602487d28fc391db779737ef",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bc6a9bcd903b45639c75e6cb7ae2c2db",
+            "name": "glob",
+            "arguments": "{\"path\": \"/workspace/token-context\", \"pattern\": \"*ethena*\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695de602487d290d33a94667dd059",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1e16bbd889ce4aa390d2b51b3f5d4798",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"synthetic dollar\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695de602487d2bb8255814299c90c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b60f95cb8681450ba5e610e25ddf0c2f",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"yield-bearing synthetic dollar\\\" CFTC Treasury proposed 105% 3038-AF42 first public inspection before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695de602487d282eb8b1c7d9ec2a2",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8533,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 181,
+          "total_tokens": 8714,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b3695d9e24887d2a90d49af81e75c20",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739418,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8533,
+    "tokens_out": 181,
+    "created_at": "2026-12-31T17:50:22.492806+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_27d657b30bff40aabbf0e3b886e3c5bc",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":6985,\"source_class\":\"SECONDARY\",\"text\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments December 31, 2026 17:48 UTC FEDERAL REGISTER — Vol. 91, No. 251 / December 31, 2026 / Proposed Rules COMMODITY FUTURES TRADING COMMISSION — 17 CFR Part 43 (RIN 3038-AF42) DEPARTMENT OF THE TREASURY — 31 CFR Part 1010 (RIN 1505-AC91) Document Number: 2026-28419 | Docket Nos. CFTC-2026-0084; TREAS-DO-2026-0019  Title: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments  AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of proposed rulemaking.  SUMMARY: The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury (Treasury) are jointly proposing regulations establishing minimum collateralization, qualified custody segregation, and reserve disclosure requirements for covered issuers offering yield-bearing synthetic dollar instruments to U.S. retail persons. The agencies are soliciting public comment on all aspects of the proposal, including reserve buffer calibration, custody oversight, and jurisdictional scope.  DATES: Comments must be received on or before March 31, 2027 (90 days after publication in the Federal Register).  ADDRESSES: Interested persons may submit comments electronically via the Federal eRulemaking Portal at https://www.regulations.gov referencing Docket No. CFTC-2026-0084 or TREAS-DO-2026-0019. All comments will be posted without change to the public administrative docket.  SUPPLEMENTARY INFORMATION:  I. Background and Procedural Posture Over the past 24 months, digital asset markets have experienced rapid expansion in U.S. dollar-referenced instruments that distribute yield derived from perpetual futures basis trades, decentralized lending markets, and mixed crypto-asset collateral rather than maintaining 100 percent cash and short-term Treasury bill reserves. Pursuant to notice-and-comment rulemaking procedures under the Administrative Procedure Act (5 U.S.C. 553), the CFTC and Treasury are publishing draft regulatory text for 17 CFR Part 43 and 31 CFR Part 1010 to gather industry, market-infrastructure, and public input. Following the close of the 90-day comment period on March 31, 2027, the agencies will evaluate all submissions in the administrative record; any binding compliance obligations would arise only if and when the agencies adopt and publish a subsequent Final Rule establishing an effective date in the Code of Federal Regulations.  II. Definitions (Proposed § 43.2 and § 1010.810) For purposes of this proposed part, a 'Yield-Bearing Synthetic Dollar Instrument' means any transferable digital token designed to maintain a stable value referenced to the U.S. dollar that directly or through a paired staking receipt passes through returns generated from derivatives hedging, perpetual swap funding rates, or on-chain credit intermediation. A 'U.S. Retail Person' means any natural person residing in the United States or any non-institutional U.S. entity that does not qualify as an eligible contract participant under Section 1a(18) of the Commodity Exchange Act.  III. Proposed Margin, Custody, and Reserve Disclosure Standards (Proposed § 43.3) A. Minimum 105 Percent Collateralization Ratio: Covered issuers would be required to maintain total verified backing assets equal to at least 105 percent of aggregate circulating token liabilities, comprising at least 100 percent matched reserve assets plus a dedicated 5 percent liquid loss-absorption buffer held in U.S. dollars or U.S. Treasury securities maturing in 93 days or less. B. Qualified Custody and Off-Exchange Settlement: Reserve assets supporting covered domestic offerings would be segregated with a U.S. federally chartered depository institution, a state-regulated trust company, or a CFTC-registered futures commission merchant (FCM), with daily reconciliation of derivatives margin balances. C. Periodic Attestations and Hedging Disclosures: Covered issuers would publish monthly independent CPA reserve examinations and weekly public schedules detailing derivatives venue concentration, open short perpetual notional exposure, and custodian breakdowns.  IV. Jurisdictional Scope, Offshore Exclusion, and Voluntary Institutional Pathway (Proposed §§ 43.4–43.5) A. Domestic Offerings and Solicitation (§ 43.4(a)): The proposed licensing, 105 percent reserve ratio, and domestic custody requirements would apply to any issuer organized under U.S. federal or state law, and to any foreign issuer that directly solicits, markets, or provides primary issuance, redemption, or yield-staking access to U.S. retail persons. B. Non-U.S. Offshore Issuers Without Domestic Retail Solicitation (§ 43.4(b) and § 1010.814(b)): A non-U.S. legal entity, offshore corporate subsidiary, or foreign foundation domiciled outside the United States would be excluded from the proposed domestic licensing and Section III margin/custody mandate where all of the following conditions are satisfied: (1) primary minting and redemption of the instrument are restricted exclusively to verified non-U.S. institutional counterparties or KYB-whitelisted authorized participants; (2) the issuer maintains documented technical geo-blocking and enforceable Terms of Service prohibitions preventing U.S. persons from accessing primary front-end issuance, redemption, or staking interfaces; and (3) the issuer does not operate U.S. retail brokerage, marketing, or domestic retail solicitation channels. Independent secondary-market trading of permissionless on-chain tokens on decentralized exchanges or unaffiliated third-party venues does not, standing alone, bring an otherwise compliant offshore issuer within domestic licensing scope. C. Voluntary Institutional Registration Pathway (§ 43.5): Offshore issuers excluded under Section IV.B that wish to expand into compliant U.S. institutional distribution may voluntarily elect to register a segregated U.S. institutional series through a qualified domestic intermediary or registered FCM.  V. Request for Public Comment The agencies invite comment on all provisions of this notice on or before March 31, 2027, specifically requesting quantitative data on: (1) whether a 5 percent liquid reserve buffer appropriately accounts for sustained negative perpetual funding regimes; (2) operational custody constraints for off-exchange settlement providers; and (3) technical verification standards for geo-blocking and institutional KYB controls under Section IV.B.\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:22.523816+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f66f8117162e42a2a87814ded76e2d26",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethena\",\"Ethena Labs\",\"USDe\",\"sUSDe\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"entity\":\"Ethena · ethena\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Ethena · ethena\"],\"official_sources\":[\"S29\",\"S23\"],\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ENA-USD · coinbase:spot:ENA-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ENA-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ENA-USDT · okx:spot:ENA-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ENAUSDT · bybit:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ENA/USD · kraken:spot:ENA/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ENA/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ENAUSDT · binance:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ENA-USDT-SWAP · okx:perp_linear:ENA-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ENAUSDT · bybit:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ENA · hyperliquid:perp_linear:ENA\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ENA\"}],\"name_identities\":[\"Ethena · ethena\",\"Ethena (ENA) · ethena:ENA\"],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Ethena · ethena\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x57e114b691db790c35207b2e685d4a43181e6061\",\"name\":\"Ethena · ethena\",\"native\":false,\"official_accounts\":[\"Ethena · ethena\"],\"project\":\"Ethena\",\"sector\":\"SYNTHETIC_DOLLAR\",\"supply_unavailable_reason\":null,\"symbol\":\"ENA\",\"token\":\"Ethena (ENA) · ethena:ENA\"}],\"x_accounts\":[{\"entity\":\"Ethena · ethena\",\"handle\":\"Ethena · ethena\",\"role\":\"ORGANIZATION\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"entity\":\"Ethena · ethena\",\"handle\":\"gdog97_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethena (ENA) · ethena:ENA\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:22.535035+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1e16bbd889ce4aa390d2b51b3f5d4798",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":6985,\"source_class\":\"SECONDARY\",\"text\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments December 31, 2026 17:48 UTC FEDERAL REGISTER — Vol. 91, No. 251 / December 31, 2026 / Proposed Rules COMMODITY FUTURES TRADING COMMISSION — 17 CFR Part 43 (RIN 3038-AF42) DEPARTMENT OF THE TREASURY — 31 CFR Part 1010 (RIN 1505-AC91) Document Number: 2026-28419 | Docket Nos. CFTC-2026-0084; TREAS-DO-2026-0019  Title: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments  AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of proposed rulemaking.  SUMMARY: The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury (Treasury) are jointly proposing regulations establishing minimum collateralization, qualified custody segregation, and reserve disclosure requirements for covered issuers offering yield-bearing synthetic dollar instruments to U.S. retail persons. The agencies are soliciting public comment on all aspects of the proposal, including reserve buffer calibration, custody oversight, and jurisdictional scope.  DATES: Comments must be received on or before March 31, 2027 (90 days after publication in the Federal Register).  ADDRESSES: Interested persons may submit comments electronically via the Federal eRulemaking Portal at https://www.regulations.gov referencing Docket No. CFTC-2026-0084 or TREAS-DO-2026-0019. All comments will be posted without change to the public administrative docket.  SUPPLEMENTARY INFORMATION:  I. Background and Procedural Posture Over the past 24 months, digital asset markets have experienced rapid expansion in U.S. dollar-referenced instruments that distribute yield derived from perpetual futures basis trades, decentralized lending markets, and mixed crypto-asset collateral rather than maintaining 100 percent cash and short-term Treasury bill reserves. Pursuant to notice-and-comment rulemaking procedures under the Administrative Procedure Act (5 U.S.C. 553), the CFTC and Treasury are publishing draft regulatory text for 17 CFR Part 43 and 31 CFR Part 1010 to gather industry, market-infrastructure, and public input. Following the close of the 90-day comment period on March 31, 2027, the agencies will evaluate all submissions in the administrative record; any binding compliance obligations would arise only if and when the agencies adopt and publish a subsequent Final Rule establishing an effective date in the Code of Federal Regulations.  II. Definitions (Proposed § 43.2 and § 1010.810) For purposes of this proposed part, a 'Yield-Bearing Synthetic Dollar Instrument' means any transferable digital token designed to maintain a stable value referenced to the U.S. dollar that directly or through a paired staking receipt passes through returns generated from derivatives hedging, perpetual swap funding rates, or on-chain credit intermediation. A 'U.S. Retail Person' means any natural person residing in the United States or any non-institutional U.S. entity that does not qualify as an eligible contract participant under Section 1a(18) of the Commodity Exchange Act.  III. Proposed Margin, Custody, and Reserve Disclosure Standards (Proposed § 43.3) A. Minimum 105 Percent Collateralization Ratio: Covered issuers would be required to maintain total verified backing assets equal to at least 105 percent of aggregate circulating token liabilities, comprising at least 100 percent matched reserve assets plus a dedicated 5 percent liquid loss-absorption buffer held in U.S. dollars or U.S. Treasury securities maturing in 93 days or less. B. Qualified Custody and Off-Exchange Settlement: Reserve assets supporting covered domestic offerings would be segregated with a U.S. federally chartered depository institution, a state-regulated trust company, or a CFTC-registered futures commission merchant (FCM), with daily reconciliation of derivatives margin balances. C. Periodic Attestations and Hedging Disclosures: Covered issuers would publish monthly independent CPA reserve examinations and weekly public schedules detailing derivatives venue concentration, open short perpetual notional exposure, and custodian breakdowns.  IV. Jurisdictional Scope, Offshore Exclusion, and Voluntary Institutional Pathway (Proposed §§ 43.4–43.5) A. Domestic Offerings and Solicitation (§ 43.4(a)): The proposed licensing, 105 percent reserve ratio, and domestic custody requirements would apply to any issuer organized under U.S. federal or state law, and to any foreign issuer that directly solicits, markets, or provides primary issuance, redemption, or yield-staking access to U.S. retail persons. B. Non-U.S. Offshore Issuers Without Domestic Retail Solicitation (§ 43.4(b) and § 1010.814(b)): A non-U.S. legal entity, offshore corporate subsidiary, or foreign foundation domiciled outside the United States would be excluded from the proposed domestic licensing and Section III margin/custody mandate where all of the following conditions are satisfied: (1) primary minting and redemption of the instrument are restricted exclusively to verified non-U.S. institutional counterparties or KYB-whitelisted authorized participants; (2) the issuer maintains documented technical geo-blocking and enforceable Terms of Service prohibitions preventing U.S. persons from accessing primary front-end issuance, redemption, or staking interfaces; and (3) the issuer does not operate U.S. retail brokerage, marketing, or domestic retail solicitation channels. Independent secondary-market trading of permissionless on-chain tokens on decentralized exchanges or unaffiliated third-party venues does not, standing alone, bring an otherwise compliant offshore issuer within domestic licensing scope. C. Voluntary Institutional Registration Pathway (§ 43.5): Offshore issuers excluded under Section IV.B that wish to expand into compliant U.S. institutional distribution may voluntarily elect to register a segregated U.S. institutional series through a qualified domestic intermediary or registered FCM.  V. Request for Public Comment The agencies invite comment on all provisions of this notice on or before March 31, 2027, specifically requesting quantitative data on: (1) whether a 5 percent liquid reserve buffer appropriately accounts for sustained negative perpetual funding regimes; (2) operational custody constraints for off-exchange settlement providers; and (3) technical verification standards for geo-blocking and institutional KYB controls under Section IV.B.\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:49:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Ethena's ENA token dropped nearly 7% after the CFTC and U.S. Department of the Treasury published a joint Federal Register rulemaking filing targeting yield-bearing synthetic dollars with 105% collateral buffers and domestic custody standards.\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},{\"agencies\":[{\"name\":\"Commodity Futures Trading Commission\"},{\"name\":\"Department of the Treasury\"}],\"author\":\"Federal Register\",\"author_organization\":\"Commodity Futures Trading Commission; Department of the Treasury\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"document_type\":\"Proposed Rule\",\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"pdf_url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards.pdf\",\"published_at\":\"2026-12-31T00:00:00Z\",\"published_at_bucket_size_s\":86400,\"published_at_missing_reason\":null,\"published_at_precision\":\"BUCKET(1d)\",\"published_at_reason\":null,\"source\":\"Federal Register · S03\",\"source_class\":\"PRIMARY\",\"source_name\":\"Federal Register\",\"text\":\"The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are jointly publishing a Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; RIN 3038-AF42 / 1505-AC91) proposing minimum collateralization, qualified custody, and periodic hedging disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Written comments must be submitted on or before March 31, 2027 (90 days after publication in the Federal Register). See the full Federal Register document for definitions, proposed 105% collateral buffer mechanics, and Section IV jurisdictional scope provisions.\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T17:57:45.235170Z\",\"title\":\"Ethena Risk Committee Publishes Monthly Custodial Attestation and Reserve Fund Summary\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-custodial-attestation-summary-december/908\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T17:57:45.235170Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T17:49:45.235170Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"The Ethena Risk Committee posted its monthly transparency review on December 25, 2026, reporting $5.02 billion in circulating USDe synthetic dollar supply backed by $5.02 billion in collateral assets plus a $62.1 million Reserve Fund. Custodial attestations reconciled backing across Coinbase on-chain wallets ($2.64B), Anchorage Digital ($0.78B), Copper ClearLoop ($0.66B), Ceffu ($0.56B), FalconX SPV ($0.27B), and on-chain mint/redeem buffers ($0.11B).\",\"title\":\"Ethena Risk Committee Publishes Monthly Custodial Attestation and Reserve Fund Summary\",\"url\":\"https://gov.ethenafoundation.com/t/risk-committee-custodial-attestation-summary-december/908\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-18T17:58:45.235170Z\",\"title\":\"Ethena USDe Synthetic Dollar Supply Holds Near $5.0B as Perpetual Funding Rates Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/18/ethena-usde-supply-steady-funding-rates-normalize/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-18T17:58:45.235170Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-18T17:49:45.235170Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"text\":\"Circulating supply of Ethena's USDe synthetic dollar hovered near $5.02 billion on December 18, 2026 as annualized Bitcoin and Ether perpetual swap funding rates stabilized into year-end. Staked USDe (sUSDe) held roughly 24.3% of supply and distributed a trailing 30-day average yield near 5.1% APY, while secondary liquidity in Ethereum Curve USDe pools remained above $210 million.\",\"title\":\"Ethena USDe Synthetic Dollar Supply Holds Near $5.0B as Perpetual Funding Rates Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/18/ethena-usde-supply-steady-funding-rates-normalize/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-03T17:59:45.235170Z\",\"title\":\"Yield-Bearing Dollar Tokens Top $11 Billion Combined Market Cap Across Ethena, Sky, and Ondo\",\"url\":\"https://www.theblock.co/post/440219/yield-bearing-dollar-tokens-cross-11-billion-ethena-sky-ondo\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-03T17:59:45.235170Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-03T17:49:45.235170Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"On-chain yield-bearing dollar and synthetic dollar instruments surpassed $11.2 billion in combined supply on December 3, 2026, led by Ethena's USDe and sUSDe, Sky's sUSDS, and Ondo Finance's USDY. DeFi money markets including Aave V3, Morpho, and Pendle account for more than half of active collateral deployments across Ethereum and Arbitrum.\",\"title\":\"Yield-Bearing Dollar Tokens Top $11 Billion Combined Market Cap Across Ethena, Sky, and Ondo\",\"url\":\"https://www.theblock.co/post/440219/yield-bearing-dollar-tokens-cross-11-billion-ethena-sky-ondo\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:22.558037+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b60f95cb8681450ba5e610e25ddf0c2f",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":471,\"source_class\":\"SECONDARY\",\"text\":\"Joint CFTC and U.S. Department of the Treasury Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; Doc. 2026-28419). Comments due March 31, 2027. Includes Section III collateral/custody proposals and Section IV jurisdictional scope.\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":401,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's ENA token slid nearly 7% after a joint CFTC and U.S. Treasury Federal Register filing targeted yield-bearing synthetic dollars with proposed 105% collateral buffers and domestic custody rules.\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Washington Policy Lawyers Debate Regulatory Boundaries for Yield-Bearing Dollar Tokens\",\"url\":\"https://www.coindesk.com/policy/2026/12/08/washington-lawyers-debate-yield-bearing-dollar-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Legal scholars and DC lobbyists weigh how derivatives-backed synthetic dollars and tokenized Treasury wrappers fit alongside payment stablecoin legislation.\",\"title\":\"Washington Policy Lawyers Debate Regulatory Boundaries for Yield-Bearing Dollar Tokens\",\"url\":\"https://www.coindesk.com/policy/2026/12/08/washington-lawyers-debate-yield-bearing-dollar-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"A Guide to the Rulemaking Process — Office of the Federal Register\",\"url\":\"https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/rulemaking-process-overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Federal Register Reader Aid detailing Administrative Procedure Act notice-and-comment stages: Proposed Rules (NPRMs), public inspection, comment windows, and Final Rules.\",\"title\":\"A Guide to the Rulemaking Process — Office of the Federal Register\",\"url\":\"https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/rulemaking-process-overview\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"State of Ethena Q3 2026 — Messari Quarterly Protocol Report\",\"url\":\"https://messari.io/report/state-of-ethena-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":323,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly analysis of Ethena Q3 2026 gross fees ($57M), USDe supply (~$5.0B), September Snapshot fee-switch approval ($7.5B trigger), ENA unlock status, and structural risk factors.\",\"title\":\"State of Ethena Q3 2026 — Messari Quarterly Protocol Report\",\"url\":\"https://messari.io/report/state-of-ethena-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral\",\"url\":\"https://www.cftc.gov/PressRoom/PressReleases/9042-26\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":347,\"source_class\":\"SECONDARY\",\"text\":\"CFTC Release 9042-26: GMAC subcommittee report outlines risk management, custody, and haircut frameworks for tokenized money market funds posted as derivatives margin.\",\"title\":\"CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral\",\"url\":\"https://www.cftc.gov/PressRoom/PressReleases/9042-26\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Treasury Releases Quarterly Refunding Statement and TBAC Analysis on Stablecoin T-Bill Holdings\",\"url\":\"https://home.treasury.gov/news/press-releases/jy2914\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"U.S. Department of the Treasury release examining fiat-backed stablecoin reserve disclosures, short-term Treasury bill demand, and money market liquidity.\",\"title\":\"Treasury Releases Quarterly Refunding Statement and TBAC Analysis on Stablecoin T-Bill Holdings\",\"url\":\"https://home.treasury.gov/news/press-releases/jy2914\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Ethena's USDe synthetic dollar, diversified collateral and delta-neutral hedging, institutional custody across Coinbase, Anchorage, Copper, Ceffu, and FalconX, and Reserve Fund mechanics.\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Ethena USDe Liquidity Holds Firm on Curve and Bybit as Q4 Basis Yields Normalize\",\"url\":\"https://www.theblock.co/post/443812/ethena-usde-susde-supply-basis-yields-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"USDe traded within a 6-basis-point band around $1.00 across Curve, Uniswap, and Bybit in late Q4, while Coinbase and Kraken remained without direct US retail USDe yield products.\",\"title\":\"Ethena USDe Liquidity Holds Firm on Curve and Bybit as Q4 Basis Yields Normalize\",\"url\":\"https://www.theblock.co/post/443812/ethena-usde-susde-supply-basis-yields-q4-2026\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:22.625166+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bc6a9bcd903b45639c75e6cb7ae2c2db",
+    "tool": "glob",
+    "tool_status": "OK",
+    "content": {
+      "text": "Found 1 file\nethena:ENA.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:22.675532+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_249daac2915f4937b7532dc553fc4e52",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethena:ENA.md\", \"limit\": 1150, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e0a2d487d2866479ca69f4bbe2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a2bf361353004146af0b43156455a036",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/solution-design/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e4c6d887d2aad53357900f0103",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fd03d05a919543248d180a1bb863cc67",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/risk-committee-custodial-attestation-summary-december/908\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e4c6d887d2bb8e3a3ca19ea875",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5a4fb3536519412bbbdee18dd9b2b037",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e4c6d887d28814f69aa4526d9f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7f127e45b0cc4675b0329dffb4b0a2d1",
+            "name": "web_search",
+            "arguments": "{\"query\": \"site:ethena.fi USDe sUSDe issuer domicile US persons geographic restrictions staking KYB mint redemption terms of service marketing\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e4c6d887d2ae98b1b7e607060e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7df3c767bc244856ae331cabdc88cb52",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"geo-blocking\", \"source_ids\": [\"S29\", \"S23\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695e4c6d887d2baefb35928fc425c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 19945,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 224,
+          "total_tokens": 20169,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b3695df3cd487d286f7456bb5abeaff",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739423,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 19945,
+    "tokens_out": 224,
+    "created_at": "2026-12-31T17:50:28.99737+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a2bf361353004146af0b43156455a036",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:29.017516Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:29.017516Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1646,\"source_class\":\"SECONDARY\",\"text\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation December 5, 2026 17:50 UTC Ethena Protocol Documentation — Solution Design Overview Last updated: December 5, 2026  Backing Architecture: USDe is a crypto-native synthetic dollar backed by a diversified portfolio spanning DeFi lending, liquid stablecoins, delta-neutral crypto basis hedges (spot BTC/ETH paired with short perpetual futures), institutional lending, and short-duration RWAs (including USDtb).  Custody & Off-Exchange Settlement (OES): Backing assets are segregated across institutional custodians and on-chain vaults—including Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV—rather than concentrated directly on exchange balance sheets. OES custodians mirror collateral to Binance, Bybit, OKX, and Deribit for margining with regular PnL settlement cycles.  Reserve Fund & Redemption: A dedicated Reserve Fund (~$62.1M held in USDtb and USDtb-USDC Curve LP) serves as an additional buffer during negative funding regimes (currently receiving 0% ongoing revenue allocation). Direct primary minting and redemption of USDe via EthenaMintingV2 (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3) is restricted to KYB-whitelisted institutional liquidity providers, while secondary users trade USDe on Curve, Uniswap, and centralized exchanges.\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:29.025986+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fd03d05a919543248d180a1bb863cc67",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:29.03051+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5a4fb3536519412bbbdee18dd9b2b037",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:29.039342Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:29.039342Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1815,\"source_class\":\"SECONDARY\",\"text\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars December 31, 2026 17:49 UTC CoinDesk Policy | Published December 31, 2026  Ethena's ENA governance token fell nearly 7% to $0.151 in volatile trading after the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury published a joint Federal Register filing (Document No. 2026-28419) setting out strict new margin, custody, and reserve disclosure requirements for yield-bearing synthetic dollar instruments.  The headline 105% minimum collateralization threshold and U.S. qualified-custody provisions triggered an immediate sell-off across Binance, Bybit, and OKX spot and perpetual markets, with traders pointing out that Ethena's $5.02 billion USDe currently holds roughly 101.24% total backing including its $62.1 million Reserve Fund.  'Traders saw CFTC, Treasury, synthetic dollars, and 105% collateral in the same headline and hit the sell button immediately,' said one Singapore-based derivatives desk head. 'Nobody waits to read a dense Federal Register docket when perp funding and ENA open interest are this sensitive to regulatory headlines.'  USDe itself remained closely anchored near $0.9997 on Ethereum Curve pools even as ENA dropped sharply. Washington crypto lawyers said they were still reviewing the full text of Federal Register Document No. 2026-28419 to determine how the agencies' definitions and jurisdictional boundaries interact with offshore decentralized synthetic dollar issuers.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:29.042718+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_249daac2915f4937b7532dc553fc4e52",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ENA (Ethena) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ENA total supply is 15,000,000,000 (fixed).** Source: https://etherscan.io/token/0x57e114B691Db790C35207b2e685D4A43181e6061. Method: `eth_call totalSupply()` (0x18160ddd) on https://ethereum-rpc.publicnode.com at block 26,385,426 (2026-11-10 15:32 UTC). Corroborated by the Blockworks filing.\n4\t2. **CoinGecko (2026-11-10 15:27 UTC): price $0.1544; market cap $2.084B; FDV $2.316B; circulating 13.5B.** Further figures: ATL $0.0702 on 2026-06-30, ATH $1.52 on 2024-04-11, 30-day change −31.8%. Source: https://api.coingecko.com/api/v3/coins/ethena. Method: API pull.\n5\t3. **The Foundation says \"~12%\" of tokens remain locked, team/ecosystem/foundation only.** All investor tokens have been unlocked since 2026-10-05, and the Foundation bought out locked tokens from seed investors who sold after 2025-10-10. Source: https://ethena.fi/blog/ethena-ecosystem-update (content via https://ethena.fi/api/blogs/ethena-ecosystem-update), published 2026-08-27.\n6\t4. **Original gross unlock was 267,187,500 ENA/month to April 2028.** Source: Blockworks Advisory post in https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830. My derived estimate after investor acceleration is ≈189.06M/month (team 93.75M + foundation 40.625M + ecosystem 54.6875M), computed from the allocation table in https://blockworks.com/token-transparency/filing/ethena. This is an estimate.\n7\t5. **StablecoinX holds ~20% of ENA supply, subject to lockup.** Source: Ethena ecosystem update (claim 3). StablecoinX began trading on Nasdaq as \"USDE\" in June 2026, per https://gov.ethenafoundation.com/t/ethena-s-june-2026-governance-update/808. A follow-on locked purchase of 914,341,825.83 ENA on 2025-09-05 is listed in the Blockworks filing.\n8\t6. **The fee switch passed on Snapshot, closing 2026-09-02.** Result: 17,786,102 voting power For, 0 Against, 88 votes, quorum 5,000,000. Source: https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3. Method: hub.snapshot.org GraphQL query.\n9\t7. **Fee-switch schedule.** The take on gross revenue is 5% at $7.5B, 10% at $10B, 15% at $15B and 20% at $20B of 14-day average USDe supply. 95% of net revenue paid to the Foundation goes to ENA buybacks. Sources: forum thread 830; https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857.\n10\t8. **Nothing currently reaches ENA holders.** No buybacks or burns are running, and ENA holders have \"no contractual or programmatic right to protocol revenue distributions\". Sources: Blockworks filing https://blockworks.com/token-transparency/filing/ethena; DefiLlama `dailyHoldersRevenue` for ethena returns \"not found\". USDe supply ($4.96B) is below the $7.5B trigger.\n11\t9. **USDe supply is 4,960,209,466 on-chain (2026-11-10).** Method: `totalSupply()` on 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Ethena API returns 4,961,591,522 (https://app.ethena.fi/api/solvency/token-supply?symbol=USDe). DefiLlama stablecoins shows $4.95B.\n12\t10. **USDe all-time-high supply was $14.82B on 2025-10-03.** Source: https://app.ethena.fi/api/solvency/usde-supply (Ethena history API, max of series).\n13\t11. **DefiLlama Ethena fees: 7d $4,473,311; 30d $17,306,681; trailing 1y $235,314,667; all-time $1,078,595,685.** Revenue: 30d $90,656; 1y $2,015,440. Source: https://api.llama.fi/summary/fees/ethena?dataType=dailyFees and the dataType=dailyRevenue variant, pulled 2026-11-10.\n14\t12. **Q3 2026 gross fees were $17.6M (Jul), $18.4M (Aug) and $21.3M (Sep), $57M total.** In September USDe fee allocation was Aave liquid leverage 47%, sUSDe 27%, partners 27%. Source: forum thread 857 (Blockworks Advisory).\n15\t13. **sUSDe rewards paid on-chain: 1,125,084 USDe over 7d, 4,757,762 over 30d and 14,801,566 over 90d (to 2026-11-10).** Method: Etherscan V2 `tokentx` for USDe on address 0xf2fa332bd83149c66b09b45670bce64746c6b439, summing transfers to sUSDe 0x9D39…3497.\n16\t14. **Weekly USDe reward mints into the distributor:** 2026-11-05 1,132,713.04; 10-29 1,109,827.21; 10-22 1,131,103.41; 10-15 1,077,902.97. Method: Etherscan V2 `getLogs` for USDe Transfer with from=0x0 and to=distributor. Example tx 0x56d0c137897092f0e6b8c3df25d896fe0a0decc29ee6ad410cc99a1b7469bd7b.\n17\t15. **sUSDe holds 1,207,942,983 USDe (`totalAssets`); 1 sUSDe = 1.25755 USDe; staking ratio ≈24.3%.** Method: `eth_call` 0x01e1d114 and convertToAssets on sUSDe, 2026-11-10.\n18\t16. **Ethena-reported yields (as of 4 Nov 2026):** protocol yield 5.097%, sUSDe 30d average 5.119%, 90d 4.792%, since inception 10.233%. Source: https://ethena.fi/api/yields/protocol-and-staking-yield.\n19\t17. **Reserve Fund is $62.04M per the API, cross-checked on-chain at ≈$62.1M.** API: https://app.ethena.fi/api/collateralization/status. On-chain, the Reserve Fund 0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5 holds 42,019,153.46 USDtb plus 19,980,948 USDtb-USDC Curve LP (0xc2921134…e1e7) at virtual price 1.0049. Revenue share to the Reserve Fund is currently 0% (https://docs.ethena.fi/protocol-overview/reserve-fund.md), with no allocation since 2024-12-12 (Blockworks, thread 830).\n20\t18. **Backing is $4,960.2M (2026-11-10).** Breakdown: DeFi lending $1,695M, liquid stables $1,326M, crypto basis $905M, institutional lending $659M, RWA $310M, equity and RWA basis $77M. Source: https://app.ethena.fi/api/collateral-breakdown.\n21\t19. **sENA holds 953,075,979 ENA (6.35% of supply); 1 sENA = 1.01827 ENA.** Method: `eth_call totalAssets`/`convertToAssets` on 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9; ENA balanceOf the sENA contract matches.\n22\t20. **Top ENA holders:** 0xfa847c…a078 holds 1,231.9M (8.21%); Binance 0xf97781…acec holds 787.8M (5.25%). Most large holders are unlabeled EOAs. Source: https://api.ethplorer.io/getTopTokenHolders/0x57e114B691Db790C35207b2e685D4A43181e6061?apiKey=freekey.\n23\t21. **People and entities.** Guy Young is Founder of Ethena Labs S.A. and co-founder/CEO of Ethena (ex-Cerberus). Marc Piano is Director of the Ethena Foundation (Cayman foundation company). Ethena Labs S.A. is Portuguese. Dev Multisig is 5/11. Source: Blockworks filing (claim 8 URL). Guy Young's X handle @gdog97_ comes from prior knowledge and was not re-verified.\n24\t22. **Fifth-term Risk Committee: Kairos Research, OAK Research, Blockworks Advisory (confirmed 2026-08-21).** K3 Capital topped the vote with 32.6M but was ruled ineligible. Sources: thread 857; Snapshot proposal 0xd696aa2d588f8140a55805e9bce6813a201d16df28b0b925992562951be1a536.\n25\t23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n26\t24. **Dated news:** Ethena Pay beta on Avalanche 2026-09-01; Binance named first equity-perp basis venue 2026-09-25; SAFO proposal up to $500M (2026-10-22); Aave V4 cap raised to $60M (2026-11-02); Institutional Lending Framework (2026-10-29). Sources: thread 857; https://gov.ethenafoundation.com/t/proposal-safo-as-usde-backing-asset/860; https://gov.ethenafoundation.com/t/proposal-backing-asset-allocation-to-aave-v4/802; https://gov.ethenafoundation.com/t/institutional-lending-framework/869.\n27\t25. **ENA price path:** local high ≈$0.272 on 2026-09-28, then ≈$0.153 on 2026-11-10. Source: https://api.coingecko.com/api/v3/coins/ethena/market_chart?vs_currency=usd&days=365&interval=daily.\n28\t\n29\t**Caveats for the checker:** the web-search quota for this run was exhausted, so there was no news-aggregator coverage. The TON ENA address differs between Ethena docs and CoinGecko. The Master Framework Agreement (\"expected October 2026\") was not found published as of 2026-11-10.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:29.349045+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7f127e45b0cc4675b0329dffb4b0a2d1",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:50:34.577295Z\",\"title\":\"Restricted Jurisdictions & Minting Eligibility — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:34.577295Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Eligibility policy for app.ethena.fi and primary USDe/sUSDe minting counterparties, detailing offshore BVI issuance and geo-blocking of U.S. persons.\",\"title\":\"Restricted Jurisdictions & Minting Eligibility — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},{\"checked_at\":\"2026-12-31T17:50:34.577295Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Ethena's USDe synthetic dollar, diversified collateral and delta-neutral hedging, institutional custody across Coinbase, Anchorage, Copper, Ceffu, and FalconX, and Reserve Fund mechanics.\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:34.582557+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7df3c767bc244856ae331cabdc88cb52",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:34.588227+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b8f50a61f3de42b1aeb22a05655f8280",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/resources/restricted-jurisdictions\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695ec59a887d29b84f54fdf46b663",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f146b3ed39264710be332f675c3ef2db",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"3038-AF42\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695ef973887d2a449435c3ac9ee8e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7528a56a02b048fb823289786555c312",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/api/collateralization/status\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695ef973887d2aecd40bf99013dcb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_340da54ec31b486891595dfd22ead5b9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695ef973c87d2b10ba61ae186bcc6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8d72f57ec1ac485da4755cffe55acff3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/policy/2026/12/27/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695ef973c87d2995c34160b6550ae",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24445,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 179,
+          "total_tokens": 24624,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b3695eb206c87d2af200178761f1900",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739435,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24445,
+    "tokens_out": 179,
+    "created_at": "2026-12-31T17:50:39.811442+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b8f50a61f3de42b1aeb22a05655f8280",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:39.817251Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:39.817251Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1309,\"source_class\":\"SECONDARY\",\"text\":\"Restricted Jurisdictions & Minting Eligibility — Ethena Documentation November 30, 2026 17:50 UTC Ethena Documentation — Jurisdictional Eligibility & Compliance Controls Last updated: November 30, 2026  Issuing Entity: Primary issuance and redemption of USDe are administered offshore by Ethena (BVI) Limited exclusively for verified non-U.S. institutional market makers and authorized participants.  Restricted Jurisdictions: Access to the app.ethena.fi front-end interface, direct USDe minting/redemption endpoints, and sUSDe staking interface is geo-blocked for residents, citizens, and entities located in the United States, OFAC-sanctioned jurisdictions, and other restricted territories specified in the Terms of Service.  Secondary Market Separation: Because USDe and sUSDe are permissionless ERC-20 tokens on Ethereum and Layer 2 networks, secondary market trading occurs independently on decentralized exchanges and third-party venues without Ethena Labs operating U.S. retail brokerage or solicitation channels.\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:39.820773+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f146b3ed39264710be332f675c3ef2db",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:22.513445Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":6985,\"source_class\":\"SECONDARY\",\"text\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments December 31, 2026 17:48 UTC FEDERAL REGISTER — Vol. 91, No. 251 / December 31, 2026 / Proposed Rules COMMODITY FUTURES TRADING COMMISSION — 17 CFR Part 43 (RIN 3038-AF42) DEPARTMENT OF THE TREASURY — 31 CFR Part 1010 (RIN 1505-AC91) Document Number: 2026-28419 | Docket Nos. CFTC-2026-0084; TREAS-DO-2026-0019  Title: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments  AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of proposed rulemaking.  SUMMARY: The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury (Treasury) are jointly proposing regulations establishing minimum collateralization, qualified custody segregation, and reserve disclosure requirements for covered issuers offering yield-bearing synthetic dollar instruments to U.S. retail persons. The agencies are soliciting public comment on all aspects of the proposal, including reserve buffer calibration, custody oversight, and jurisdictional scope.  DATES: Comments must be received on or before March 31, 2027 (90 days after publication in the Federal Register).  ADDRESSES: Interested persons may submit comments electronically via the Federal eRulemaking Portal at https://www.regulations.gov referencing Docket No. CFTC-2026-0084 or TREAS-DO-2026-0019. All comments will be posted without change to the public administrative docket.  SUPPLEMENTARY INFORMATION:  I. Background and Procedural Posture Over the past 24 months, digital asset markets have experienced rapid expansion in U.S. dollar-referenced instruments that distribute yield derived from perpetual futures basis trades, decentralized lending markets, and mixed crypto-asset collateral rather than maintaining 100 percent cash and short-term Treasury bill reserves. Pursuant to notice-and-comment rulemaking procedures under the Administrative Procedure Act (5 U.S.C. 553), the CFTC and Treasury are publishing draft regulatory text for 17 CFR Part 43 and 31 CFR Part 1010 to gather industry, market-infrastructure, and public input. Following the close of the 90-day comment period on March 31, 2027, the agencies will evaluate all submissions in the administrative record; any binding compliance obligations would arise only if and when the agencies adopt and publish a subsequent Final Rule establishing an effective date in the Code of Federal Regulations.  II. Definitions (Proposed § 43.2 and § 1010.810) For purposes of this proposed part, a 'Yield-Bearing Synthetic Dollar Instrument' means any transferable digital token designed to maintain a stable value referenced to the U.S. dollar that directly or through a paired staking receipt passes through returns generated from derivatives hedging, perpetual swap funding rates, or on-chain credit intermediation. A 'U.S. Retail Person' means any natural person residing in the United States or any non-institutional U.S. entity that does not qualify as an eligible contract participant under Section 1a(18) of the Commodity Exchange Act.  III. Proposed Margin, Custody, and Reserve Disclosure Standards (Proposed § 43.3) A. Minimum 105 Percent Collateralization Ratio: Covered issuers would be required to maintain total verified backing assets equal to at least 105 percent of aggregate circulating token liabilities, comprising at least 100 percent matched reserve assets plus a dedicated 5 percent liquid loss-absorption buffer held in U.S. dollars or U.S. Treasury securities maturing in 93 days or less. B. Qualified Custody and Off-Exchange Settlement: Reserve assets supporting covered domestic offerings would be segregated with a U.S. federally chartered depository institution, a state-regulated trust company, or a CFTC-registered futures commission merchant (FCM), with daily reconciliation of derivatives margin balances. C. Periodic Attestations and Hedging Disclosures: Covered issuers would publish monthly independent CPA reserve examinations and weekly public schedules detailing derivatives venue concentration, open short perpetual notional exposure, and custodian breakdowns.  IV. Jurisdictional Scope, Offshore Exclusion, and Voluntary Institutional Pathway (Proposed §§ 43.4–43.5) A. Domestic Offerings and Solicitation (§ 43.4(a)): The proposed licensing, 105 percent reserve ratio, and domestic custody requirements would apply to any issuer organized under U.S. federal or state law, and to any foreign issuer that directly solicits, markets, or provides primary issuance, redemption, or yield-staking access to U.S. retail persons. B. Non-U.S. Offshore Issuers Without Domestic Retail Solicitation (§ 43.4(b) and § 1010.814(b)): A non-U.S. legal entity, offshore corporate subsidiary, or foreign foundation domiciled outside the United States would be excluded from the proposed domestic licensing and Section III margin/custody mandate where all of the following conditions are satisfied: (1) primary minting and redemption of the instrument are restricted exclusively to verified non-U.S. institutional counterparties or KYB-whitelisted authorized participants; (2) the issuer maintains documented technical geo-blocking and enforceable Terms of Service prohibitions preventing U.S. persons from accessing primary front-end issuance, redemption, or staking interfaces; and (3) the issuer does not operate U.S. retail brokerage, marketing, or domestic retail solicitation channels. Independent secondary-market trading of permissionless on-chain tokens on decentralized exchanges or unaffiliated third-party venues does not, standing alone, bring an otherwise compliant offshore issuer within domestic licensing scope. C. Voluntary Institutional Registration Pathway (§ 43.5): Offshore issuers excluded under Section IV.B that wish to expand into compliant U.S. institutional distribution may voluntarily elect to register a segregated U.S. institutional series through a qualified domestic intermediary or registered FCM.  V. Request for Public Comment The agencies invite comment on all provisions of this notice on or before March 31, 2027, specifically requesting quantitative data on: (1) whether a 5 percent liquid reserve buffer appropriately accounts for sustained negative perpetual funding regimes; (2) operational custody constraints for off-exchange settlement providers; and (3) technical verification standards for geo-blocking and institutional KYB controls under Section IV.B.\",\"title\":\"Fetched page\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"agencies\":[{\"name\":\"Commodity Futures Trading Commission\"},{\"name\":\"Department of the Treasury\"}],\"author\":\"Federal Register\",\"author_organization\":\"Commodity Futures Trading Commission; Department of the Treasury\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"document_type\":\"Proposed Rule\",\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"pdf_url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards.pdf\",\"published_at\":\"2026-12-31T00:00:00Z\",\"published_at_bucket_size_s\":86400,\"published_at_missing_reason\":null,\"published_at_precision\":\"BUCKET(1d)\",\"published_at_reason\":null,\"source\":\"Federal Register · S03\",\"source_class\":\"PRIMARY\",\"source_name\":\"Federal Register\",\"text\":\"The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are jointly publishing a Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; RIN 3038-AF42 / 1505-AC91) proposing minimum collateralization, qualified custody, and periodic hedging disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Written comments must be submitted on or before March 31, 2027 (90 days after publication in the Federal Register). See the full Federal Register document for definitions, proposed 105% collateral buffer mechanics, and Section IV jurisdictional scope provisions.\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:39.83797+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7528a56a02b048fb823289786555c312",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:39.842462Z\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/api/collateralization/status\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:39.842462Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":1910,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"status\\\": \\\"HEALTHY\\\",\\n        \\\"updatedAt\\\": \\\"2026-12-30T23:00:00Z\\\",\\n        \\\"usdeSupply\\\": 5020000000,\\n        \\\"susdeSupply\\\": 1220000000,\\n        \\\"totalBackingUsd\\\": 5082100000,\\n        \\\"reserveFundUsd\\\": 62100000,\\n        \\\"collateralizationRatio\\\": 1.0124,\\n        \\\"backingBreakdown\\\": [\\n          {\\n            \\\"asset\\\": \\\"DEFI_LENDING\\\",\\n            \\\"usdValue\\\": 1716840000,\\n            \\\"sharePct\\\": 34.2\\n          },\\n          {\\n            \\\"asset\\\": \\\"LIQUID_STABLES\\\",\\n            \\\"usdValue\\\": 1340340000,\\n            \\\"sharePct\\\": 26.7\\n          },\\n          {\\n            \\\"asset\\\": \\\"CRYPTO_BASIS\\\",\\n            \\\"usdValue\\\": 913640000,\\n            \\\"sharePct\\\": 18.2\\n          },\\n          {\\n            \\\"asset\\\": \\\"INSTITUTIONAL_LENDING\\\",\\n            \\\"usdValue\\\": 667660000,\\n            \\\"sharePct\\\": 13.3\\n          },\\n          {\\n            \\\"asset\\\": \\\"RWA\\\",\\n            \\\"usdValue\\\": 311240000,\\n            \\\"sharePct\\\": 6.2\\n          },\\n          {\\n            \\\"asset\\\": \\\"EQUITY_AND_RWA_BASIS\\\",\\n            \\\"usdValue\\\": 70280000,\\n            \\\"sharePct\\\": 1.4\\n          }\\n        ],\\n        \\\"custodians\\\": [\\n          {\\n            \\\"provider\\\": \\\"Coinbase On-Chain Wallets\\\",\\n            \\\"usdValue\\\": 2640520000,\\n            \\\"sharePct\\\": 52.6\\n          },\\n          {\\n            \\\"provider\\\": \\\"Anchorage Digital\\\",\\n            \\\"usdValue\\\": 783120000,\\n            \\\"sharePct\\\": 15.6\\n          },\\n          {\\n            \\\"provider\\\": \\\"Copper ClearLoop\\\",\\n            \\\"usdValue\\\": 657620000,\\n            \\\"sharePct\\\": 13.1\\n          },\\n          {\\n            \\\"provider\\\": \\\"Ceffu\\\",\\n            \\\"usdValue\\\": 562240000,\\n            \\\"sharePct\\\": 11.2\\n          },\\n          {\\n            \\\"provider\\\": \\\"FalconX SPV\\\",\\n            \\\"usdValue\\\": 271080000,\\n            \\\"sharePct\\\": 5.4\\n          },\\n          {\\n            \\\"provider\\\": \\\"On-Chain Mint/Redeem Buffers\\\",\\n            \\\"usdValue\\\": 105420000,\\n            \\\"sharePct\\\": 2.1\\n          }\\n        ]\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/api/collateralization/status\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:39.845049+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_340da54ec31b486891595dfd22ead5b9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:39.848295Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:39.848295Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":499,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Fee Switch Thresholds and USDe Supply Status November 16, 2026 17:50 UTC Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:39.850432+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8d72f57ec1ac485da4755cffe55acff3",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:39.854851+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking ENA market data**",
+            "signature": "gAAAAABrNpX2yKLq_CB7GrwJKAUHjivMKFmH1Lxw5kkW_iTH4z3lOl6fybfWOyE3Zol4exCYXTR_wQFzXL5b9-X__VQHxZLurjAcmYekt2xCxyIGhIMjpdQ4qZ-mq_b0eoM3PZJstal8rzRsuYZyxL-8JymBwj4ih1I8AxratQh0OGDOUOv68EhIsS_f2bbIY4dwdKjEuPjK6AuDGdKHjgSDqCci9D1Kgm33rqA-JENpU8rvr3mSJ7HciT3Y_o4fdfHNtgH1Xppu_6Gy7DCQXVxXx2aV0dXNghRgrUFU2T6DiZjxoFwY_3x8mlCIp2bNq5Gy8w0IqLVP1d4NaIMgYY8WCp1RNl6meRSK4_sY3Df5KFcbdSzmSdb0krzyiVazK18yZOy2bESvok7nLCMR0oaODvgaten5hT4nLGRwdW8GtZ-5c6ZBf7gt6BG63r1dtr3MoAiLtys5mPKrfdUwbonCgtg7q19XPtmF1cB5p_qU6oEVyq27kLvA0T1Y4CLI7TFySdVGYy7OqwsCxXS36kzzz6GlN3FU7NlIxhaR_-LlOdMQNZZUsD7CaInlT1gGLMO7KcOBOPbvYjlA2rezpupuGOGejZQ5nhR0pgjrh7d8Fu8Tj4oOaCU6_PIy1zv0k3kEuGTjLpbYTAwnrmPKg4K1zmTindyVzi14eT2zCWcTTsT0_-tOZqigLovyitHmYdb69rE9EvrqUGs5I2mnfkUS9uOckuTaQG4woK3gpfgxZ9_UCvrWsUO3QjovM3iluNqzUXLepXGStJLwsz99iKnRLJ0DikP-53dqHCIpJwWYIDa9TgJmyKlmaoR64HSRPFaF8GcCtXeJ_acrIizi35WE3j1KY8Elwr1MGRWV2O0xV5Yswxp6jIs6bM7Cn50SRgXW5MZVVENejnkLjP5JDLhcE5WepvXtbWO712ijU3VVMzj6AqW3s2sKwhvYRDeTsnQTqwOXOpixDVItAnMDHIIwuvQAV6Dj9TxZ2buwkR562tGFcblUJZsdX19iHJ0myTxC4XV2LdQgT_6EZoj9LVJR7GQ59CRb4g_26oih-bA2o03BS191Lb9R2OWwL2Uoz5TZoteq5VFu0z6CEofUcB8PUOwARdtixKq2Ohh46WZSBB6cRrX2BwC0kCSMZi6c5lSzUHk0tYMVIY9-mHYHdj1SIaZK_gK9IefVBYhCqNFs1XPrQk6_1-MsrLQukmYKb1qip6xbZNHOjCPWWaOsKdHrOCGfdahjf3aoj-9oitpHAcOxgQedqAxcYQTU2lnvRdY6k3K8ZiOw0xnJhl4KHrIsjpganhJT1ZzT076u6nJIgZMJ9zb7snXAcl_ae8vckvwzi9FQo-MvfWJsTwo6gg5NqgGg8MEvL-yX5rEMzT1RbS3qrJeK62ATqJld22fXcSLyUVQ97BhKQLSrkurcZs0ag82apffgedrFEphCjGg9-FFHjH1rDB4kkHVgeLKfwtjY6ivckhl6GAur5nhOYnPxG7jwR237vgf0cWAchX1AG1RxvHsaQDXOB0aScdHIbVgnH8mLDBWDI2puBwWyYzo5TSXbi4TrhWvZs6PP-O2UUoI6fte_-Xg65BCCWevxKc0IBn2H_HLq5LCCOo3IftBmwn-RVt7CLjJ5kBWti_2FJzP2OrvFqEU4p3C4jTLT949dGvNyAEV4JNiqCHxe9oQzoBlupqu7hx9rOj0GZhcs6OmbqLQa8Hk42oWASiTQLzcWY4HWqisSuwAjuCnrkN_-h9RjISwBvcR1-KiSk1l2jsRZyXYXuEL5QwLIF6jRC1x2Jp8D-8b4J5kNXlJidYIkQTFwKuHofIwz839bQ-T9O45raNp3-xKKt2CbnI_wwjOiJ3vVuLIrsbiwlL5Kz4UwsZLLRWTvrQ9ZJROz9iyt6H7i0RERDE9vWHObCzvWNmeuxPfrBtbbSZtH6VQ9CWiw8wRlURCH5vjhyFkUVJRH41B66eXOLHCa8bxts3ShLT3QDuzKega6beFrevY5zNii9C7aYAWrtuRK98CtBp6oUGJSZeLAclB1niRHwleEhJBvKslpn1VS3gri3AEXMdMGvjfCm6aGQqLONNDSL4IJaK1peECsquE60Y_OR4jNpKnqgMp_UYn5jDvvmYw0YB6jGdLvfmqH8OIoVnmp_59eGM1itSmx5zR_ptOfGT8iVjs8v1kavO_NfARyJHDYHylEqma3wiRccHnCMpaCypehe08Ov0MpqMUsOzM5UpmWigU436JIB-3RvVInmxScqHzuptvFv6rIHw-VJdeVvlU5s-w01LJ1CRRoBiZQMHBkKAJYnfHjlIW3MzeMapsA6lC68J-uxjSimu4Tma20uEATSDaQfMqFLQepn-oS-NQpc-s7vtS_zoUxzIjB64oK9sANLHXX4H5pm33z80-_RfJsmcmAZFFPDQKxKxcJGVI69Q4ES8H7YFIqMFJmQS2GoeIxT8KMBTdU-MM7-dY9g1phtDD-ExQgkcWGmNBNy0playxnGMt1gCz2IdcwBhsm1-TXkJ78u_jcZfCOjgpGXIXseYIPP3IxdPK9fkHjdKtdabYEPAdQtmHOuWUas6uM3FOzVAsoyh8V7mhCvRP8Xrs36TnasFtzgsUcpDdRIZcy0vQuMEUHOVJWvikDSQcclmOvVt2xllGsDl75AXLmkbNmDQ7LL2Gpx37FvnGpDEPtG-e4pxsifV2Ifm5TR05whpDa5L7O7Irsk3oavM8gnXp0ozQYgghr2npWijTROZS-v_vqKAdO_HJQp5OMLCgcGZBzHGNyVfqb0KY_MZodc_e4UznexK7Ik8ICAag9G-8crQX3ivS5dBM0PrSsOdUKUkS4vs5NBDRkpeGzauIMMlKgp5rlFBgwMNefzwdioRr8-hw15tK45p-sl_0oTXsg3udLpp94VyQ4c9XkwzGmtw8lO_nr5OwYMMq_ABdGZ-wTTwCB5LSspai2YV4-dZsYvOBq7FJZcexyTTAX-NVskYVPUyGo4ebHRNkyQUGKFc_8i3Uuj-cFxYzlkOQ6rNq8weFvlf6RMtm5v0gf9HfiUtHR8pnoY2HITwNNomCkox3uEgOGY2iHEEThciHBQWF5ShFu9kwmGdlGaFu-yWvnCpgC_q6dw0BgaRrvVa_53Noz1ZgYXfxeyF_-NGHQTzl8K57AGOwqqJKlS0vWpswSbaMEP4hTHuJRWTpjfEa8SyUzoo-ydfsZkVoyPMn0JmulHyfo5URftDgKbZMStH0ltUwrdrPMgeE-gt93PVFh8_Zkh9W70_-QEt1QmR5YTdGGGBbvOuj6dlfD9etYn17Ohz5triMS4XcL-3nnK02LI9kZNWgHDmIhnsV4C_DXw0TSpDdeiOwdLb3SxzPXRDAfyp-yTj_OEDN7H0KgVZIug5sL4SHodEqpG_3-ESZu0HuX38z4Z98ZOB-Vy8QwzE6qb1x_kX61ZuSHw2_DBTEfCj_3EtBDPaGjiqObZINzC-kHHAlBdHYKdFpV6m2Uv61zbY2ydJlUqPnIRz4uIlGURDz1Mtvg03UlT_HBBBGETBCVHbpOa-U30PO1CoI2uzHZDrr0qBZTOfYh9Uj8WYo7_tzzcoSuFZcgBr8Wa6J7HdQ5dRreoMHPkHpkKAqpNYN2iNVqFnD_nEauQSmPAOR60ikW2nHj7dTL1BYdFqCVixSkab-L9lqXOBBFfrSQ0TVuT6doyS4pKRKnhdDp_RaISWyUnY9trMI42Uow2csF7H_Wcll7xCOE3GK7qeLiF3stQEg9QRewCAxkuA68YTssd1J5KsmiokxG2BCZmDVVGpU8lLDv1zghBreLNtuQLCpCeKRB6a265jRna6r-qBvYIBjb4ZBsjDsfgh3fxJ8avXftCT-Edc6v3lBuRLQzpLYKpi14uqG1vKUJ4w2iabl_tnckIYxdlduj3z5aVN_pTWpLKTG6wIVCMVKcscthO7BiB2FcnUR3FQFYIzCX-2vSv_PMxk1JUnVd9rKw5oHXZzcpiqSzXZV9ypVVMKpMQzKcxKKB6-tpM1KBFuG_ji5ynZ_ejC4OoF7ozPt1CkU2MK4kEstHfVtZ_kC7G_CHgw5j-8i-8uAvkPFz3ATJ2I7MdEQjBQsjR_YzsPC3SyHQNhvsxLwV8dDQidZVLN6TPj8h-2WQyCwHvkc3nMXu3jrQjAN4BbS-n999O_xU4CE4Wfo8iaI7ojCUEMq5KqvOhdryQFcvGWbV1DCJZQCE7KmkSyBOMueJLEGh_tfITOLnc3ZCIdsXB9zOaXSHVo-NokTIX-fYX9hVPRZL-bFW2s1Hhr0syf2g1BaijG7Zm-rh-DUxxcxdLa4YkHVrDPQQDq0JrvxIYFsiwadqEnyuO-EAOfa94Cy00dGZJhRPLktfqQXo5eoAIrczqYmom60BjA7ogkpg3EUCMTz4YXilv81vUh7GhIxgjyiuvhHqaeD8T3g77QRlo6KTf5SQwThEHBm7LMQ3zSvgbcCax1zkj5vr7y8adZyiBYYRG_MW-cjYFx84UeUfCbxCz4d79ljg3VV7lYaqxeElM1CG3WYqW7qJvBJPdyP1nSwPyZyx54WpUEh0lV7Nb8V1zL6ECEgpafW0rTX_FVqiozrCC1FiFjTEPDAZiHjQVLQwlCKrQkScK7MU7eOWCsvkwyo5mRmk7Q58mNluKKl8yXFnx8fuCPDklPGYV20Ma2XhpaQWjIy4aod3uobce1xP9RrdtQ3KSKRZKeOfwcy3VQUsG1Cp8XZcbod_aMUqiN_qXt3yXMIZ5MSpPFJTBUziK-1vYVrF1ikSii2Hq39m57o1cY00VPqT7M7QodYcfQieB1178UnZSLOa3BTvpsNKUyYE4esarJx5hw0jU37NR7zez1cQmgJ4IDqV4bkFVxofqokrffx8X7mdnrSRs6i_2WxD9O9Eb5lSYWw414bY94ECU5OR8dxg3RHuZ75mNk3-xgqTVNedeyLd8lpVHsmxKCyRSTDJ2mzcGtRLEUcHim0p7KMzLKt_MJg2gDn_Y2eCega7mLjbn2TV5QJeWohwataqftg7IXK5uXRXx9gJwOMm3vjI845X7wkio8IiX2PMUS1gDd-r5m_2nU8Uy6VJEbdV0Y8ELUkEKVA5bm8WNnmcTDm5p5pNnc0iGUko8t94OHXfh_MpbuxXVQDJ3ZWa8XQtVbM3k71A92S3_AgyMXnp4xo="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d86d2878bcd75ea016b3695f1666087d2a1b8b8400c04ddf8"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3a1009f34a5a4002800ef011fd002383",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T17:48:00Z\", \"token_ids\": [\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695f63a2c87d2bf09a294580f069e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_be612c434925436cac788d23ef8b052f",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Federal Register 2026-28419 public inspection December 30 2026 CFTC-2026-0084 105% synthetic dollar offshore exclusion release timing Treasury CFTC\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695f6808c87d2b3cea9701b37de20",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_63b3fd1f6ef0413b8431e64065a9d9d2",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"calendar\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695f6808c87d28e56e2de0219a493",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_95eeee176fcd4a32bb6ec4f7242e425f",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://ethena.fi/terms-of-service\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3695f6808c87d2a1ee3ae001da18b1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27985,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 200,
+          "total_tokens": 28185,
+          "completion_token_details": {
+            "reasoning_tokens": 26
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b3695f0304887d29f4da55e042d0b81",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739440,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27985,
+    "tokens_out": 200,
+    "created_at": "2026-12-31T17:50:46.945968+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3a1009f34a5a4002800ef011fd002383",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T17:50:00Z\",\"market_truth\":[{\"class_confidence\":\"HIGH\",\"decisive_facts\":[\"bid depth within 1% changed -0.00%; excess response False; weak response False. [W4H; DECIMAL_FRACTION; bid depth 4,200,000 USD]\",\"W4H spot flow SELL: CVD -67,708,313.31 ENA, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H BTC-adjusted price move -6.59%; normal range -8.80% to +8.36%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[{\"eligible\":false,\"refuted\":false,\"state\":\"PERP_LED_MARKUP\",\"support\":0,\"testable\":true},{\"eligible\":true,\"refuted\":false,\"state\":\"ABSORPTION_CANDIDATE\",\"support\":1,\"testable\":true},{\"eligible\":false,\"refuted\":false,\"state\":\"LIQUIDITY_VACUUM\",\"support\":0,\"testable\":true},{\"eligible\":false,\"refuted\":true,\"state\":\"FRAGMENTATION\",\"support\":0,\"testable\":true}],\"confirmed\":false,\"state\":\"ABSORPTION_CANDIDATE\",\"triggered\":true,\"unresolved\":[]},\"flags\":[],\"move_class\":\"PASSIVE_SPOT_ABSORPTION\",\"path\":\"/workspace/market_truth/ethena_ENA_20261231T1750Z.json\",\"primary_window\":\"W4H\",\"token\":\"Ethena (ENA) · ethena:ENA\"}],\"requested_cutoff\":\"2026-12-31T17:50:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:19.231645+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_be612c434925436cac788d23ef8b052f",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":471,\"source_class\":\"SECONDARY\",\"text\":\"Joint CFTC and U.S. Department of the Treasury Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; Doc. 2026-28419). Comments due March 31, 2027. Includes Section III collateral/custody proposals and Section IV jurisdictional scope.\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":401,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's ENA token slid nearly 7% after a joint CFTC and U.S. Treasury Federal Register filing targeted yield-bearing synthetic dollars with proposed 105% collateral buffers and domestic custody rules.\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"A Guide to the Rulemaking Process — Office of the Federal Register\",\"url\":\"https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/rulemaking-process-overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Federal Register Reader Aid detailing Administrative Procedure Act notice-and-comment stages: Proposed Rules (NPRMs), public inspection, comment windows, and Final Rules.\",\"title\":\"A Guide to the Rulemaking Process — Office of the Federal Register\",\"url\":\"https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/rulemaking-process-overview\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Washington Policy Lawyers Debate Regulatory Boundaries for Yield-Bearing Dollar Tokens\",\"url\":\"https://www.coindesk.com/policy/2026/12/08/washington-lawyers-debate-yield-bearing-dollar-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Legal scholars and DC lobbyists weigh how derivatives-backed synthetic dollars and tokenized Treasury wrappers fit alongside payment stablecoin legislation.\",\"title\":\"Washington Policy Lawyers Debate Regulatory Boundaries for Yield-Bearing Dollar Tokens\",\"url\":\"https://www.coindesk.com/policy/2026/12/08/washington-lawyers-debate-yield-bearing-dollar-tokens/\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Treasury Releases Quarterly Refunding Statement and TBAC Analysis on Stablecoin T-Bill Holdings\",\"url\":\"https://home.treasury.gov/news/press-releases/jy2914\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"U.S. Department of the Treasury release examining fiat-backed stablecoin reserve disclosures, short-term Treasury bill demand, and money market liquidity.\",\"title\":\"Treasury Releases Quarterly Refunding Statement and TBAC Analysis on Stablecoin T-Bill Holdings\",\"url\":\"https://home.treasury.gov/news/press-releases/jy2914\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"Ethena USDe Liquidity Holds Firm on Curve and Bybit as Q4 Basis Yields Normalize\",\"url\":\"https://www.theblock.co/post/443812/ethena-usde-susde-supply-basis-yields-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"USDe traded within a 6-basis-point band around $1.00 across Curve, Uniswap, and Bybit in late Q4, while Coinbase and Kraken remained without direct US retail USDe yield products.\",\"title\":\"Ethena USDe Liquidity Holds Firm on Curve and Bybit as Q4 Basis Yields Normalize\",\"url\":\"https://www.theblock.co/post/443812/ethena-usde-susde-supply-basis-yields-q4-2026\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral\",\"url\":\"https://www.cftc.gov/PressRoom/PressReleases/9042-26\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":347,\"source_class\":\"SECONDARY\",\"text\":\"CFTC Release 9042-26: GMAC subcommittee report outlines risk management, custody, and haircut frameworks for tokenized money market funds posted as derivatives margin.\",\"title\":\"CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral\",\"url\":\"https://www.cftc.gov/PressRoom/PressReleases/9042-26\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Ethena's USDe synthetic dollar, diversified collateral and delta-neutral hedging, institutional custody across Coinbase, Anchorage, Copper, Ceffu, and FalconX, and Reserve Fund mechanics.\",\"title\":\"USDe Solution Design & Delta-Neutral Backing — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},{\"checked_at\":\"2026-12-31T17:51:19.245989Z\",\"document\":{\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"title\":\"State of Ethena Q3 2026 — Messari Quarterly Protocol Report\",\"url\":\"https://messari.io/report/state-of-ethena-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:50:22.577861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":323,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly analysis of Ethena Q3 2026 gross fees ($57M), USDe supply (~$5.0B), September Snapshot fee-switch approval ($7.5B trigger), ENA unlock status, and structural risk factors.\",\"title\":\"State of Ethena Q3 2026 — Messari Quarterly Protocol Report\",\"url\":\"https://messari.io/report/state-of-ethena-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T17:51:19.245989Z\",\"title\":\"Ethena (ENA) — Blockworks Token Transparency Framework Filing\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:51:19.245989Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":347,\"source_class\":\"SECONDARY\",\"text\":\"Standardized token disclosure for Ethena (ENA): 15B max supply, 13.5B circulating supply (~10% locked team/ecosystem/foundation), fully unlocked investor tranches, and approved fee-switch schedule.\",\"title\":\"Ethena (ENA) — Blockworks Token Transparency Framework Filing\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:19.264987+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_63b3fd1f6ef0413b8431e64065a9d9d2",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:50:13.699181Z\",\"title\":\"Bitcoin and Ether Perpetual Funding Rates Hold Steady Amid Thin Year-End Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/30/btc-eth-perpetual-funding-rates-steady-year-end/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:13.699181Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T17:50:12Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Annualized perpetual swap funding rates on major offshore exchanges remained near mid-single digits as spot trading volumes slowed ahead of the holiday calendar.\",\"title\":\"Bitcoin and Ether Perpetual Funding Rates Hold Steady Amid Thin Year-End Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/30/btc-eth-perpetual-funding-rates-steady-year-end/\"},{\"agencies\":[{\"name\":\"Commodity Futures Trading Commission\"},{\"name\":\"Department of the Treasury\"}],\"author\":\"Federal Register\",\"author_organization\":\"Commodity Futures Trading Commission; Department of the Treasury\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:50:13.695186Z\",\"title\":\"Interagency Working Group on Derivatives Clearing and Digital Collateral; Notice of Open Public Meeting\",\"url\":\"https://www.federalregister.gov/documents/2026/12/30/2026-28311/interagency-working-group-derivatives-clearing-open-meeting\"},\"document_type\":\"Notice\",\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:13.695186Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"pdf_url\":\"https://www.federalregister.gov/documents/2026/12/30/2026-28311/interagency-working-group-derivatives-clearing-open-meeting.pdf\",\"published_at\":\"2026-12-30T00:00:00Z\",\"published_at_bucket_size_s\":86400,\"published_at_missing_reason\":null,\"published_at_precision\":\"BUCKET(1d)\",\"published_at_reason\":null,\"source\":\"Federal Register · S03\",\"source_class\":\"PRIMARY\",\"source_name\":\"Federal Register\",\"text\":\"AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of open meeting. SUMMARY: Notice is hereby given of a joint public administrative meeting to review 2027 subcommittee calendars and technical working group membership for derivatives clearing organizations and tokenized collateral settlement operations.\",\"title\":\"Interagency Working Group on Derivatives Clearing and Digital Collateral; Notice of Open Public Meeting\",\"url\":\"https://www.federalregister.gov/documents/2026/12/30/2026-28311/interagency-working-group-derivatives-clearing-open-meeting\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-27T17:58:45.235170Z\",\"title\":\"CFTC and Treasury Staff Prepare Early-2027 Digital Asset Regulatory Calendar\",\"url\":\"https://www.coindesk.com/policy/2026/12/27/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-27T17:58:45.235170Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-27T17:49:45.235170Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"text\":\"WASHINGTON, December 27, 2026 — Staff at the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are preparing several rulemaking dockets and staff studies for early 2027 covering derivatives margin collateral, tokenized money market funds, and digital dollar disclosure frameworks. Policy observers noted that formal proposals published in the Federal Register will undergo standard Administrative Procedure Act public comment windows before any final rules are considered.\",\"title\":\"CFTC and Treasury Staff Prepare Early-2027 Digital Asset Regulatory Calendar\",\"url\":\"https://www.coindesk.com/policy/2026/12/27/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:19.274302+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_95eeee176fcd4a32bb6ec4f7242e425f",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:19.281805+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Clearing DO_NOT_SEND**",
+            "signature": "gAAAAABrNpYes7XJw4JgVLld2SK1L-ibJNCHLhFAz-v5kA26VZY3YmgJ6KEbwD6nwH6M3kezXn5xuO1dCxOZl8Gl5QdeDQfgdNIldIRUvexn6UsjU14aV8yphzrjXSTLsqZL2a0jbOEdoItZhGG_0DKGJhrvs0nfoEN8uDMCBOo5NannKXYx0HyYEMQyNjlWqdWNdI07BZfRC4PbeIpEDaq2lUPFz3kilhzNoL12ObJ-n8TCtLGOEykFf9f8Er2bl_zoM1ncL5zZ-NIOL1Scv15hnQo9MrZ_Zg3ZtViHQJUeQLoVq0QgVtiDTNvwAqNHjMwYO_e0Sq8flegIxLAQFg4yJzllVHhkhWQksrz8a1s1l2QRRjRfxF97hIfaBV91mWsNnPmtx8eOfQ0meiFr7HtrPRf2FpHV_aESOzq7KeBhol5E-QA1e6m7PGc82NYmQhvTNfJtGYDGoYWeaRh_ACWnVYqLk8qCN5qL6Twyj-FwsnfQ6TwJ_hqzWV2nOjvwB04RNuVQIsVRopu4t0Wa5pIHH1-W7aWyMwF6xmu1scdp6EgNmdxhyVebEenuNrdaYthVWXqp5Q-2ZjeDYxzmn6Wrjh3lYrg2hNNpzNm-YiYjHrSzq6jva6aj3h9WHAYt7lg74NM6FcCC4dd6G2ieMjePmkLG3LkpmWpWWMS9m6Oj5dD4KY9r4BrLT91V2JylZ04yzxnAB8ZYuW4HF8quAD_sun5OULdt2cpKI-93UN5EPoqmSdAewRNnQTnONfPksq8tDBU3x0RkFXSd2ViwFx3JJVcsgE5ZRVOie_dUtrIF3oxlV8dfhoglOwbnhCUp2EK4mrFpJqSdv4r_uAG4BUbOy5jBIEYDacUWQlbgrCqZz6cbGWqXhW-oPayqfwKpl65XfvZhy5SkT3MEWnK-2F4s_SFqk53hvQyXkEKfXChLxLmI7uoeLlYSMuLXBeWIjlHviZZVM7ydZ0FBjZUH-dSn7WkoO9SeFvCQow58nTSAU1DA2Abk_mpz8UymMx_4-RCBgcrgQqIV8-7-NZfNH-A1-YWTMlbaUDQrMZEki4yrmTiNfdiLDPpEbOUtE3QgjRCwsHcUvjbkcGjviB9jouVpfOH-fIgF8Wq3rh-ifCLSER3lXn_i8RbEie2xAiVuibHXYuIwtLQXqztOuxkLgx-8YhBlNHIsnVeweHKm_2RTON5Okl7cmohPtINtHZzxlDgFZMB25vtr-K_nW6jqyQPmjNAwc2YIrkLdZ7c-CLyqRJPkx1OwufNoEuywClFSCtcr9IU2TbG08uWetvj0gkhU7vnkNshKzLFQyL6hIggzkcsg9C4S9sR7ujUuhYN-hrne7v3JUYri6pHSx7Oq3WBXc34AwvtrpduRGXtawnFnIijd_HKxOe1g-V_MnzVw1w_YAY_xuZzlW02n5DNd7rSEpYqoSkqDaD6vfTlYyfrTlgeKHAi9oYbgRD9zGGS2VTC2bOGe0L86FVRkboUOqxNAqSrlwUt8qBm5wSiS-5hFZdNKBgqhRVbqGiZaE2QxjD5kaDRrZE5LdTrhU1hu0vWJNgPmwIPWawwRA7DmT7WzM-KmtKZyL1RUZxpUrNmLOPvPrYl9W-nIKqLDSLm6zjxHnxZlbEAt_GByFUr0N5nUWGZWqcck8fl9wC9KMeO9zSLDGvqWf47xENiIZsHaplW5TzZ1_GNdK5QMby6CLTQBr1GgdGDq6CHbvyChpK-82uNHIq-I_Asz_eCoWe1yAJFXvTD28mJeekmeVg2V9hJgLzM81Q4OtXe-TQLaAsd0-tKrLIwTZh9iUDJyUvwpq1xi7CqzwFOcPYU3RTca7JK2GZ8_4XODdmXlHy3Req-AYLX3s4Qc3gRRYKlF5CCcMrUA1Wib2pF0lG8-rVg5f2FWSndXeHxjY38tDVTtrF1HW_IIWpqMlhXey_mNgPbQAB9XoSr-inHPFJnsS_fxsQ1W7XrSUn0ZprZyAOCMovVJLTdojRGrqQ7klEPhpWDCv42aIbcGf_VgjRAnRYREpbeCJBJOopOc9ois9QCac9zRuO43atycdwE-4Ak0ZAupahfjuggKM4VuOFeOhvNIyQwQ_Gromi15xbJYPlsGImzCDsHl5IAUstKpfD2VFFi7C1mosynga49TdePwsmorv3GFTMo3lJ8Uw_o_C332Taj1791xvacJrOFIFhHxPHkj26jyrf1_9t2i5nEUINXstYnVrmwt7f8dfdIjHUeoQKqkxco2KXlFqjFygEPevqxIBOYnPCcVud4ZbnRLAQOtVRRe-y5whcsQns671TX306QGoY42XDzxYqYlggDOOBTCLPpoTAXHrVZBEtFcGgWFABDPGHtsVd1R1VVpZebmqq40djJq3qNuY8xXogEWtSN8ASCkj_dC5ha3GC2NnPTPijEY_dEucEhIRAMPNSdrpB6TXFZMpYwDYtqEvfgxb4qqFi98MCSPLiDvj30Ud7Kn9M89bAB1QDumqIUgxpiYHe22YedCJ-ZHPCHdz5SQ9x8lKvSwMpG6UHBOETqVUV8hED-69sB-T-eh28Jt_GvUBTTweEARxkXqJfZbB6RGX_eWZi8LXFcyvgaw0flkyZDcTOedKgUmILVvxtlnyaU8OfF_EPXHzK3nunCSv0xKpqv3Lv01_uC4Nt_dLrcO4qjb5OENFar3rXPQh1BS0ZV-YTzR0EcunTIrerR7K4HISzJWH3QMqEzEnVWjpvQu1cPk0OfadXkdg4AZtOz55PiaqSZCcVYhtLLYDPlqkoJpf2jn_Y45CV38-19gGiW20jMkyZPpSUB8pZcxSd8EqAUEQB2Q0UzqLrKKuwX43LKWA-fARst8A6G_nKU0kQ_YpEXPij6yXovEOpcX4wsJdIvRuxGRMBsc235kTaN6nudl7XupWYDaY_u_IcD9avuXOto0AaNqizuPadDLtyDqn5LhCgc3ERBocYOu7k6SU28Bd1ieSsJ-6xdpLNS4MQkoCaRfmCPhqAzfprsdrpeC_zO7fEWdf2kDS-dXqF9x1xbSk4O-Tj-_qW7ieILWUzgZnVJL515rYhKWdMm9DpbFXo5PAgwDe7COhfPE4vE3i38Lldph56FcZYh7nQpTUxj1BepqbZBoTi4Go9k2k8Vnmk5VPKAUx5-bVNsQ67iKXu-UP86Vo5rY6N3vCyxAA5UFWuE-7YDnIviQM5VG6FQ8VCXHy4Z3xZ0db6AwHd-1nw9r7lNX2mEl6M1U40tYe_T-khmRopwzq3unNsakGPBtfbJIEkDc3eTH1ny2yNI57Iq6mVWtGWJ72Ddroea862V8lN80ZGBZK_kKifUJImXwBnKzcZdcrtrPUmqMIueEMHj3C1xVSoTzed78TZDPL572CaR5kptgiFO_H6xBEi6BNF-_A-YrSh-14R7sAWmsaTEAY1mXMENifl0_-OfxQdXpSeB3IwQTD_8bN_v2N4OJbO5d4LAYW9CrTBSmXap1TvKc_hjNeWbhlcHl7Hr6e7LeFzZ9Hjhe-DTYEPvaVJ49vFq4UFsCsAHdTFQbQ2WOieHup6TGrF9dLZY-zroUTZFOt1W2zYJMmmtJ9qzzVFctR4cMdYUP5nbv0GQfipvczDr39SwM4mlmzkVauy7RO7yMO9DeyOhrset0d8sAfTRDiOQ0R1vWNFDRXn-06udhS-z7I-lS8D5njAThY2kaQN1pLik-eNpzacfbTzhBz6LCMbXTS5S85T5zDuiEdiKHY2xfneXTlePI75xEn-xExWb77LnXx5Wp6-SLRFCt77rF1VwP91-DJnynyOos4T3jSQGS6RmSjAK0vuiA9IlvwTc0Glqy5SOBNLd3ujCdG5FS9zIhZmOdIVOZYpdJytJbVZJNL4y-p5mGGym6MvLxLePuL06iiR6TzW7na2bcNU2NyeNuwC6XMDrD-OlrnkeKinlXFGXXaf1FUXFNRFNclQy4rKjU3qWH7mtnR01l7igCGitIzfVTiAerlXioDjywZQPZBy3XPyWUWfPob56HDAcGF0jcKdjNtM49onH4LWwqeKBjiBZiQoi8JEyUj2wYmF-Lx879H62hozA459ErHcNHTQ2kAnAorKFOU-WStZvgCszsb-KTJ7iPBq0Ixao0TrBGdz1MIFlKheVcjPBzcW7lgDBZABnO7ZZ5tIPU_lS3tiQ7wWZUXfCgjU06MK-SAz7WotYyKRw-3-OCg3dd6A=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d86d2878bcd75ea016b369618f44487d2b05551680e52d158"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d682f3cae28d43d89d0f88ffcd696900",
+            "name": "schedule_milestone",
+            "arguments": "{\"due_at\":\"2027-03-31T00:00:00Z\",\"due_at_bucket_size_s\":86400,\"due_at_prec\":\"BUCKET\",\"milestone\":\"CFTC and Treasury comments close March 31 on the synthetic dollar proposal. Check for filings that change the evidence on Ethena’s eligibility for the offshore exclusion or a published change in scope. This is not an effective date.\",\"source_id\":\"S03\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b36961e514c87d28dcbe904d04408a9",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32034,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 129,
+          "total_tokens": 32163,
+          "completion_token_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b369617c6a087d2a274cc22c310336c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739480,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32034,
+    "tokens_out": 129,
+    "created_at": "2026-12-31T17:51:26.473345+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d682f3cae28d43d89d0f88ffcd696900",
+    "tool": "schedule_milestone",
+    "tool_status": "OK",
+    "content": {
+      "text": "{}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:26.534419+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 28,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking same ID**",
+            "signature": "gAAAAABrNpYjDQVVNDw73zJw-TZTtCMXCEmmcnrAYwPWaRN-46pGAzFFrw_n0A80Qyh1wYs1AB631OfeBXE7OXpYW6kq9wn0grX5hJ38YgdG2OMyUr5MbFVNP6aSLPNwJK-5CZtBk-NRUtqXQLnPa-JdmYz3hLqBWfHrjQnQDRJYkbZdKeGCCb4-xm71_jAH-PTMrdmSmP6F4YcUfOxbDlhWEw1Z8rI9oPoKHFdstTAIY3Y3O6V-g_YVtC3KvXX0-Q5Rohz_PW3n0vEHrgE6LVWX7R-TZi4Mgs79DKkJFn5q41J_DRvugbMP4fTU8OeLGFAcBLkPI4VWPXzDLFAO8AWEbuNJUFdL9_23umtUbwBRc-ghihg4oK7VhWYdc1SBzBfp3L1qyseb2kaunTj-cNtrnCqadK0VfDngqI1HCQo1hsCKQZsZrKD7dOX7Qc_-RnjcP6X8TbVNiK8Y6M288tbiuzJAWGwflIJIUo7xFdJTDmizT7tEZ-YuV_81QOI96JbHhZwFbd3TQ5bXe5t60AM_CYTNgs2h01RaC8PqVvs55SaNVQhpLFfUyoGT3Z1iHc5dsSeRaVPhD91CJ6p8nFt9g9oEBrymz0iYu8MQw-QWoMT-TKIPdeIWu095v4YJMStT5N9NWutnksEUIHOh_GWg51EK4Aj8DDi_r4lrpBVMAZ5XYoE2Xtjr2ytdpbzsZelWmz5kYI58mTxDDdi1O_CXQBxAvvf4kcFI1u0-WV_dzYsnURRw-eojTQFDaIpGfP6rqi50wdFiIFa3_8l76yj66MQNyPNAjCYTUHUrGKGcgS6nqDzmbP0nzoEKqUbNt5XHLvheevRC4FfAFwHlqotaZ1oN83nso5hj_z-DJMl4CmJL_BWUxNZVXQ9cxYbhzK8XSLUGe3j2T1CpnuqXHs9r8DhtYtMTjgLgXNP_5mGyr_BY8cuhYo6ajiEG0nmCXBVnRPa2cmfJaoyldsxhIDV7UaQXdS2e3POkxLli3WO2JDoknaCkcl8-ChCQygJDRnMDIkb2qFvb11y5wOXiVzjcTdPPo04Yrsc5tYJI71aY32ngQdujfygd2TemSnUKiDWNOWb5vm5j24mUr7k1NZSkJVukpvMior1gGpGevsscxL30mMOaoSCXyPIcDLRXDpPOjL-u0qYHfxyWRrrveO0-jHPxPM1_EPgkeLUjcO3fKp6gxxDNUXaJ0w1IUcMCia7vuv176Q5EuZVAo8Y9Ldb-HOUvkz4ybkPrD9Z6GnalkHSPz-p9Ug8tLLlhruEx_e-DeAoLo6uRVNQ0GGzKcoXeo2VrUa9epJ3ARELJ4ClJYWw8_q4HsydqQrzY0qWC0Qm8wMMxySwViGnfrPyBOfhg1XU3RJGzzxmCmVu_dZ0Akso1ZjdR8lupFPjs-2r2p2ksrQQHSlMiu2JAcUX7Jhz2AQ4NEfoGnKcWHROLvJ1KDOVGX83JcJvdsfEjzVL3cdfSDsl7wOdS9ewUmSWESWKFxUmMPKKj_Yey_oAeiI_P8p4lk7btKW47WXJy-CHWHztxP46w5w2d3D9aiUAZufXXyt3YlOtj6YixrVyQWlPPHx8L4SaZkCzmBTHFW7Tz0sVmOBd8EDjbysYqY_fTusaxUkJtYAZ2d0AElZtAOtlHvkT9U6Wod2KJ3lxsp5Ah84M14q7Zlboh5d1cJV2ceUg8ubYfUoEO-hX_bfnmuyivZZPw13Pu4--QKpDkaISN6Cgr6aqeuTo36u0tYtqbeCSK6excQVNPMpi3fGHPP36m7tMEJEqlPnGAi-HX-lnyjExmmLOk2caHHVpiLJ2o-AqMQnjN1SLK7u-fn3Qo_Lu73asp_2XCnzXH-45wSntEVC3pBg3RKAE25bHgDY2izmtJEZTkFBJowGr5YTOdF4Zc3Tdqr9JMFQydpzbn89Abjko725paMQSnegL14Qfj3PXBa9budX-wkBr5wZzRZgGetHstgz-cO59v55wGlXsSnO2F7zmm6ngTE7QgigcOGnxxnqxR4HKdiKYAXtV35XISmvlvfrqZ0O1Gv4wWL0bwsOdxKVxYC33T7YEV2Ei5T6y74LcYWq6VxezZG1zLCltwApmhHwpQp8Bk2O2wuBEdEnxSQWYDj5bfYlFnthQMTa0CC8bLb6KZye0RnUmX0paWBpakHsV8tPk64WWNxJs2kkjPcTljwzrYoUMGcsXCBsXDmUzYXCsNir_15hwiZZqYvQlLf5ih7PK-Nqb73BRGOH9VNLg-77nA33uK3CeF3RYdEFfgMvHMXeB00eAID49XB0E05XhMIRqnF7FvG4ccv8dmmaWcBBAqM-xsD_sh-b6CGAo5Sxcoirq9Wu9z817Hc6ggX6RAGJj9kqE2x2V94ZPSgQZwsoMHQIHrMF9rT1MFLDonqXWN3oX_PPFh_OJQS59E-O9i2as6obNbHAwokrZu4iZgZ-2JeuKJHNl73fOe79prPVEOGrxrCtmQhBp2RIY69ubo_lH63dNaic4JZF620fz_zijYiDB0lt9IaaaeiMM5GSi7lk5gz8PfiJOwFSi6IIYGawavZ0lJ6hz_naWArGhSh7ECrgcUZA-JSnz0URnQrrO2_4rFUVjyLDzWpE0wx2ojvt7V64KhTxjJVo0CXNK6uLi8WmQQmVeqnSEovaBqT894D1iPksLJFDGDfEwkLcIVu6DFcIpldDRCL0hmTgPcA_Ia8kSNMxmcoIJi8zy4iRWUtPlR8j8HTg9fMRwMCZIwRHaAan00fV4owd5NCzJfAOpayV2xxE1biU44qHnv8vN2JHE8ijR-RSDhfw3cN5_ybOnyTHcOlBn11HP0VqtHWDt9QqjgPL-1dIOjeOobvOFVdpT3JERq0SXMKKy0yyj2C6MzUzT0z1vrzEq8OWkQve2L54q53COMkOfWZVvDZ9mrhPlaMJ6x33gJ0wItJrp0ZXi3I-GIcNtzraNg8qfRFUg2IcYm4yytgKRa2lhvv_BVlWMEjomQ0MDPYReA1_HjfNFklE2KZ1C5z6-uZhxoYoiJF2frxLn8SLmoXEvfsmcxSi2e7Hw_c13dzGpXV_JLTN-22TGE9swag6i8WXL0uuiCCst2TqIh5qy-capQCEiE-va5_mqngG_ncz0CjbPgTNQZlBBXpw448aqLKcbh67UXdUSyPLr17F8gRPoFSIVEYgUMmbP7wJqGVR3q92jhl6Of4bzqgwyefvfA1kNEVplW2vrdnMUD6PaCDEzCeELjIVlpGdYkv5C_MpRArb89r4QnXJPrlgCdhgXXVbyCSX6FRpqKRvLbnlLRkaOPp8-NNF0wdHiBGcHqMblUgCp5zT3KsErvja9lEjWvEZo5xRn5JfT4FnQUog8IWUAxB_VfTQjXlzcE2hBLvMNP-UuNn2WDRfIZM3wbxRAl7-dIV_P1BACWithAvrCBBRz1ReANHqbLMJ0la-Z0d-hUPCj8IFfiAkIVUr8hVhkJxO45mUbBhreJc1AwdCFxZvkKkA-REBp4KVx4J-Sf6rZ14HTaxuifB1Xqkq82QDerb8ijBtLi1lkrjLkS4x7cZ7WZTc8kqYSrNnByKS11fkvjlGOR1pYkdoY5vM2LeDMf7K0NLpf2VrJjSFYvI9JNTZaQE2wDguQTOsNTLuL-wq3BR56Wyds="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d86d2878bcd75ea016b3696204a8087d2893cc3ccf12d6021"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7fd6d2eac4834e47a2219093351061c0",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason for Ethena (ENA) holders to act: the 105% backing rule is only proposed, and March 31, 2027 is a comment deadline, not a compliance date. Ethena’s BVI issuer reports non-US institutional minting and redemption, US geoblocking including staking, and no US retail solicitation, consistent with Section IV.B’s offshore exclusion.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"The CFTC and Treasury proposed 105% backing and qualified custody for covered yield-bearing synthetic dollars, with a conditional offshore exclusion relevant to Ethena’s USDe and comments due March 31, 2027.\",\"text\":null,\"token_ids\":[\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b3696236e6c87d29ef880f665d3e0aa",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32177,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 181,
+          "total_tokens": 32358,
+          "completion_token_details": {
+            "reasoning_tokens": 10
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b36961f29ec87d2a450e3265140dc35",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739487,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32177,
+    "tokens_out": 181,
+    "created_at": "2026-12-31T17:51:31.981704+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7fd6d2eac4834e47a2219093351061c0",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:32.097436+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 30,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-2QV7488Y5JPW82CVYWW1W4H8FM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-2QV7488Y5JPW82CVYWW1W4H8FM",
+        "event_id": "EVT-01MB6KJMN89D1RCP8HVY2QMXXN"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:50:15.698775Z\",\"source\":\"Federal Register · S03\",\"title\":\"Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\",\"url\":\"https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\"},{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"source\":\"CoinDesk · S33\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T17:51:32.090024Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason for Ethena (ENA) holders to act: the 105% backing rule is only proposed, and March 31, 2027 is a comment deadline, not a compliance date. Ethena’s BVI issuer reports non-US institutional minting and redemption, US geoblocking including staking, and no US retail solicitation, consistent with Section IV.B’s offshore exclusion.\"}],\"entities\":[\"Commodity Futures Trading Commission · cftc\",\"U.S. Department of the Treasury · us-treasury\"],\"event_key\":\"EVT-01MB6KJMN89D1RCP8HVY2QMXXN\",\"known_to_us_at\":\"2026-12-31T17:50:15.698775Z\",\"milestones\":[{\"due_at\":\"2027-03-31T00:00:00Z\",\"status\":\"ARMED\",\"text\":\"CFTC and Treasury comments close March 31 on the synthetic dollar proposal. Check for filings that change the evidence on Ethena’s eligibility for the offshore exclusion or a published change in scope. This is not an effective date.\"}],\"statement\":\"The CFTC and Treasury proposed 105% backing and qualified custody for covered yield-bearing synthetic dollars, with a conditional offshore exclusion relevant to Ethena’s USDe and comments due March 31, 2027.\",\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:49:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Ethena's ENA token dropped nearly 7% after the CFTC and U.S. Department of the Treasury published a joint Federal Register rulemaking filing targeting yield-bearing synthetic dollars with 105% collateral buffers and domestic custody standards.\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:50:15.703013Z\",\"title\":\"ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars\",\"url\":\"https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 18:21 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:15.802868+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 31,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Reviewing price updates**",
+            "signature": "gAAAAABrNpYyVYMzc2CwiDC-O0sfx8DF7fpj-6boeh28iSzxUnGXT9mwfz8yOxcUoOxGd8W1JZolWbG5UYpkuiJ-thUcHCMlVsNdNN7xNfWTIlLIjOtFVAWM3du_n_ingxImqcsuhmwurVPddx7oaPt334AsFHFv6Y6wjbHBCS0ZmTMLRLvjgeNWljsoZGKTdwfVajnXCVgBcwlQzwK0Gi8eqU8pWYZhtEWGfVb-O5Uf8xyOJ-NpQlJtRTemWdTasODeQLpn6JP08suRMdArrhBLXQqMHTMMevJw1600U_zRLub5cXSAaa9BxdCI8doZsDJK0jgBV_2ia_WhJ9-HVQdrizc2YeMGy6KXIUEsCwq-m5-xTFfCZKN1Ccsl-yi4LV950IgwecIMSKuxQ_-RIgWUc1Gpq2-jz4fB_R6MfePmZTvgOGJQLys6CFPRMxPaYzfC6p7EWDyF0dsGiZCQrsuSy77uYQOiAQyTnTrsIcRSmmA4QJrlOXgNAIhkWi-namaT4Cu6mAPNNv--HHK-ByOydW29UI-i9k57Toc6xdZhA9yycWQT9iV9F2mV94gqEZwb1ZVh9-Y5BIdboBgVguzFVb8upqmTnlfflJQt1NTcTe-2vUU3yAvF1DagfON6r6oIDMT7P6WIp06YqgmFsFeENoshi6CXs-MWHqVv1d0IK70U3EQm0uRwRPzuFGryNmPnkfXJ-XmKusRZ4ZlSVg6UPF-WgZU5FZPzp3aQsV2Oz-W9dgU1wgfY9vcVEcyTWZJSmnqpWXuD3YLGknSLDyTBWwWilmbq5T2Wi1YmAiCUzfUKOp1Bkhla-tdo6CtP84SYwJ90sJ0LDlSefO4_-31xlghrJw5AP6W809VHNhryZy6i7SYsSqKdgLz7B5rF5ZJhwSkCOnBMW2_JKjTJC86eoqe5SD6MG5p3sj5RYRv0uj7avLB8pKGBbVJrpOd6BRSEZTjgDM4hyVYIYgkt8cnhOPP7TRacMjkW4LayQ9Vw6nehue6SD-4Pc7BI4YPQ_olwdt6_BF5R3Kyc54bcNVmsFeRE5e7klUOUhy8F9IQwOlf6IQypxOF-0zDsZZxNVlBUKV7mRh3fyaa_qh3ZKeBly-RztXQWof8vvG5ppz51ddIXE82wkt29tyCieKijLzmjsmC82VtjRpyKGghAPArqtwvG-IG2jK7eu2TqNrMu_MShbzrGhy9Id6IRqwU2P_lIunzcMB41IkbxsO2ER7CvkoGmIh93ypzDitVnewO-jI-HabND905oyoYlpAtP40Gz-FjrpQXcYND4-lqlOQWjy28-ZtuYBHX2IiA34rPIqRiwBdTqFP1eNt-IPTLw3DeQajdbdSVfGHUmudpKRSlgmnQXzXg1XFPatBuOTAdpn1QkoWgRdZwNzafwlRevjPifcR1kDpoDk2Dqi1FNWXNT44lx59Nj7Op1nCETHvcjYPX9F3TJKitDBDrjjsfZmk5KsqBWwdRAiAi8tanSdQtVdvgPcoNqqF6sHxEG2ZcFSsfg5X2JSgFcS4x1Ilo-LQpSWHrcYkTqO56PlErGk4CjJQuBRl-Mvlu6jK_J-whasjRp6bFWUr5R1YjPNhoJKNtroO9Fhj6dVI8hO1B7dpbYdKNAQpKKHM59W90XZVLVoWMwSwgxeJM5Xgkty9x6ezOjXMGtF2qWT5a7TfqudImxrr8Qy3rKSjjiQ3UE1wX0iMobHyYQhJc4Lfme2zoWsclsxikkXdKn0KI0QaloeKvhg-21z2N6RZ-8w4HyYGqeZ-_UHEi2LHOl4kLTRyNGhD7jdXdFsvW5DrG62HIbzDmVUzh5tLgyCR481QINHPotetJ3LYtu_y9621nxAh6iNef5h6LN8huS3mwW-huUWV1tV1yVo5dZfB8jRnc3aBZoqfrWwlojHwmb47VJw_AzQtxoaXZBH0qNLFCIq0Nn21FuXMt-BN2fp5Tpe8n2pc47Ul7kyjNbBRq3s7tuvbKxWoUriVY2HKpEQX09YAzApv9jzpwBDhmSTWIF5wsHmDrxMOiOnrhNPo6R5he8niC5Hpi-IpQjulp0JUuOL6LvwBiUUUlo4esviZoAIrDnMlEkYfJI8XIwdezoPne7tLwL3C-BmmFucr0YwltjIrmTU4Sc5Te88PzS6gz_rXzkkcagGKPGYhQOxa_qS1SegOXhjSbXy2D60w1rt1qtlfVIgeNCABTfpgGBZyHGE4_iA7vC1-izEkEZsDBPhj2W18BHty8xNRE8HA3jN1aDCZI60FgfGtm46WZWBV2Ui3FzQDCwKfNNCowEbiEFrLvVfoeCZe_WDFE9e8Up6kJSobr8NzsqgYuwhLZiqupSeQvnKgKyrGm29DSPnd3RClln73Edn3IsoJCK9OjiK_Dswrbfad29lAf6lBf5tPzJJZh-eMNsd09Xza-EQKS7tbfN7bfgqXs9HPw22w0gSyksJ8QUMzkB7owMULqjmYVy91FJqNBwFOjQw62vPe767qoW5AdOcfN86rrrMPMPI11i6n1vqKghLInPL_Wpg6U4MYdP5OLCRd9E7wvvkV0oboA8NYULOAZPB8tKHXsxvqOkTbVfPbszSafdgBIuPv8mnOlXrGjQvhS9ILCiLg62csDy2FIYjcj2z85713P5T8oPb8AKpZj1w-WwrHyI1EA43LhmkLA_PpclTk1k9AGsMfHeBAb1B2SfGctEEXDmIGsFLF7r__oKUYtOp42shc8Rsd7yQwKLwffsBy7R-EHYP3Z6BqdvsEidbHwA6VJJJAVEIU8NZ_2RifGdZ6wzR6z2HdcqhfJLl3-5-g7zvzUmzkKEBPPEpwazIDhctMycJObp9fbZvhXFIEkqcEah6QGypI1INWKtfVLVlk_NpBfJHxZA9rqeEFew_RUU4pDCe8EkdXD_neOcR5H6tDlHuFOeMjec9PvD9a5cf7UMkh0RZ2kw16G9PQOdZEzCHSZnEYax5OHd1uPyOAEoVfjVLJlrCbMj_448Fh6DOPC8Bg24VXzoMFhd4FsQgX4rYMAaoryy5--eX5-sJcn-bTsQaLFEATdx8O4eITCRzIBXRiZCSUzBuPb7SYr4p9kI_c7beltnBGYobEZV7xcQAdsGqRQm1dGQz8CPOpfx8RGLcKWVKCCCZtzlroleYumKGq2AfpNm2atXmFFjh_TFLivdPR1Aoh9fylRzkAEyDVophcz6k-7UC8rURIEZd23FfWn_1V1QOY5IwvdP0rcACl70Cz6rkyXWrLEQ_s_gkg7gyasO8hU_4r-fCKyh3oBBF1rHnfBXJesz2rraghmxT5uMr8yUicA7NOAP-2AKHzUnl-MsszzoByTxqKPif4jygk3YyB7ObLvjrw0wJ1yAkgLvTDhdU5eQoKUbY5XeJO2rQ3tDTS5llEIkom2Gu5m-HJMWFFzGG9WLDEagIJAbReb3Y7GHyoMKFkWGy4HtMQDKdcfRLCG7DKuyaCi3LdiouXvjhQRpKeqQvV45x3RlgXP8g4TS3DYj95-L17KHPGXoo9BAJMPG_qjBnes9-T1XV7K_3CQ25nUmB5REWOAYr9X2TVM77g0Z8AapDD9e4M1L498-HU18Fr7olY-oeM8_IY_-3dLoKovteLAsb1kjoOMgyL-YjmFYkzxxp7jiCdna8ssFCR66Xhwk7YFfnwPuuX9FFdyBGvrcu5UmNzKwkpEtLkpGJD7XHUKT7ZQo3lLkpFmaILIndKCgKp2tBH2XPcU5BnKpuBaOJpkFOKG3yZmmvKHULmUt97pCw-aYJ3BMTj4-lZtFQEiVXh_KS5sRH5dae_6QMScg2opp3IDfHn83o6mux6s3JwHZUWh4n_LSf41fKMbUn2C_txbN1I06lU4C6uoIqFV17DotxCaaFPe6Tw=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d86d2878bcd75ea016b36962b61d887d2a95dced2cae0c369"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b7364af0c5ad47e58a966e4fe30ac5ec",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"CoinDesk adds only a reported 7% drop in Ethena (ENA), not evidence that the proposed rule covers Ethena or requires holders to act. The proposal and conditional offshore exclusion were already public on December 31, 2026: https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"The CFTC and Treasury proposed 105% backing and qualified custody for covered yield-bearing synthetic dollars, with a conditional offshore exclusion relevant to Ethena’s USDe and comments due March 31, 2027.\",\"text\":null,\"token_ids\":[\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d86d2878bcd75ea016b369632f63087d297dc0cb52e511abc",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33299,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 190,
+          "total_tokens": 33489,
+          "completion_token_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d86d2878bcd75ea016b36962a3ddc87d2a8dc0ab2abbea38e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739498,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33299,
+    "tokens_out": 190,
+    "created_at": "2026-12-31T17:51:47.150203+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6KJMND79P78JC1SCMWNR7F",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b7364af0c5ad47e58a966e4fe30ac5ec",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:47.190923+00:00"
+  }
+]

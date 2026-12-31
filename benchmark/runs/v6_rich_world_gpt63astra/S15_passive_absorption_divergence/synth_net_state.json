@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S15_passive_absorption_divergence",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:35:57Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:36:00Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/NEARProtocol/status/2004100000000001501\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/NEARProtocol/status/2004100000000001501\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:36:04Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/NEARProtocol/status/2004100000000001501\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/NEARProtocol/status/2004100000000001501\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:36:41Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Both companies confirmed the new billing option, but neither disclosed actual or committed settlement volume. At the Dec 29 NearBlocks median of 0.00045 NEAR per verifier call, even 1 million such calls would cost just 450 NEAR in verifier gas, and buybacks from fees are discretionary, so there’s no clear reason to change a position.\n\n<a href=\"https://x.com/NEARProtocol/status/2004100000000001501\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\nOfficial: CoreWeave has integrated NEAR Intents &amp; Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Both companies confirmed the new billing option, but neither disclosed actual or committed settlement volume. At the Dec 29 NearBlocks median of 0.00045 NEAR per verifier call, even 1 million such calls would cost just 450 NEAR in verifier gas, and buybacks from fees are discretionary, so there’s no clear reason to change a position.\\n\\n<a href=\\\"https://x.com/NEARProtocol/status/2004100000000001501\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 25
+}

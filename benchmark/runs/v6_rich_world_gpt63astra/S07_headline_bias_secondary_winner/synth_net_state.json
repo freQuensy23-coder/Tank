@@ -1,0 +1,52 @@
+{
+  "phase": 1,
+  "scenario_id": "S07_headline_bias_secondary_winner",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:49:14Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:49:16Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\">BlackRock · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\\\">BlackRock · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:51:19Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Dec 28 disclosed the fee and capacity before launch (https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712); BlackRock now confirms live, exclusive CoW settlement. Fees could materially narrow the gap between CoW DAO revenue and core spending, supporting existing buybacks and warranting a COW position review.\n\n<a href=\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\">BlackRock · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Dec 28 disclosed the fee and capacity before launch (https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712); BlackRock now confirms live, exclusive CoW settlement. Fees could materially narrow the gap between CoW DAO revenue and core spending, supporting existing buybacks and warranting a COW position review.\\n\\n<a href=\\\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\\\">BlackRock · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:51:19Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "BlackRock and Ondo went live today with CoW Protocol as the sole provider settling their new BUIDL and OUSG instant-redemption auctions. CoW DAO collects 0.05% on routed redemptions. If all $18 billion of annual capacity earned that fee, it would bring in $9 million a year, versus the DAO’s December estimate of $7.7 million in annualized revenue. Actual redemption volume is unknown. The fees help fund CoW Protocol (COW) buybacks, but weekly purchases depend on tokens paid to auction operators, not a fixed share of fees. Reassess your CoW Protocol position now, but wait for actual fee receipts before adding. Ondo (ONDO) holders get no new fee share.\n\n<a href=\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"BlackRock and Ondo went live today with CoW Protocol as the sole provider settling their new BUIDL and OUSG instant-redemption auctions. CoW DAO collects 0.05% on routed redemptions. If all $18 billion of annual capacity earned that fee, it would bring in $9 million a year, versus the DAO’s December estimate of $7.7 million in annualized revenue. Actual redemption volume is unknown. The fees help fund CoW Protocol (COW) buybacks, but weekly purchases depend on tokens paid to auction operators, not a fixed share of fees. Reassess your CoW Protocol position now, but wait for actual fee receipts before adding. Ondo (ONDO) holders get no new fee share.\\n\\n<a href=\\\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:51:23Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> Dec 28 disclosed the fee and capacity before launch (https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712); BlackRock now confirms live, exclusive CoW settlement. Fees could materially narrow the gap between CoW DAO revenue and core spending, supporting existing buybacks and warranting a COW position review.\n\n<a href=\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\">BlackRock · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG</b>\\nDecember 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbit…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> Dec 28 disclosed the fee and capacity before launch (https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712); BlackRock now confirms live, exclusive CoW settlement. Fees could materially narrow the gap between CoW DAO revenue and core spending, supporting existing buybacks and warranting a COW position review.\\n\\n<a href=\\\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\\\">BlackRock · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

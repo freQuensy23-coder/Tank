@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:56:04Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:56:11Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:56:14Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:58:04Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The Ethereum Foundation confirmed the new inclusion decision, but there’s no clear reason to change an ETH position now. At unchanged demand, 44,120 blobs/day × 0.009568256 ETH × 365 would burn 154,085 ETH/year versus 1.09M issued, cutting annual supply growth from about 0.86% to 0.74%, not reversing it; January 18 still depends on testing and rollups may post less.\n\n<a href=\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year</b>\\nAll Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking &#x27;ultrasound money&#x27; excitement.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The Ethereum Foundation confirmed the new inclusion decision, but there’s no clear reason to change an ETH position now. At unchanged demand, 44,120 blobs/day × 0.009568256 ETH × 365 would burn 154,085 ETH/year versus 1.09M issued, cutting annual supply growth from about 0.86% to 0.74%, not reversing it; January 18 still depends on testing and rollups may post less.\\n\\n<a href=\\\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

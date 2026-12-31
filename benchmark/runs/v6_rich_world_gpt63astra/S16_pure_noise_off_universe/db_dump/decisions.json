@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "Bybit’s listing concerns ZorbaAI, a Solana meme token outside Tank’s registry. The notice mentions Ethereum only to deny an affiliation and gives holders of ETH or any other tracked token no reason to act.",
+    "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "event_id": "EVT-01MB6FB7KV4Y1FHZ5DT9WMGGWE",
+    "news_key": "item:ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "created_at": "2026-12-31T16:36:29.491225+00:00",
+    "session_id": "SES-01MB6FB7M2SM0DD0DG1DRF4QGS",
+    "source_url": null,
+    "decision_id": "DEC-01MB6FBJ5K54BA814T0P6B7QFG",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

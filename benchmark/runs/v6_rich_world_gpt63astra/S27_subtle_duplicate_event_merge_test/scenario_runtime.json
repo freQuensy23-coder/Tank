@@ -1,0 +1,730 @@
+{
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "name": "Uniswap Governance RFC (Phase 1) Amplified as 'BREAKING' by CoinDesk +9% (Phase 2) — Must Deduplicate, Not Upgrade",
+  "category": "EVENT_DEDUPLICATION_AND_MERGE",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": false,
+  "description": "Phase 1: gov.uniswap.org (S23) posts an early non-binding RFC ('[RFC] Discussion: Routing 10% of Unichain Sequencer Revenue to UNI Stakers') -> agent records PROPOSED/RUMOR MATERIAL event (0 cards). Phase 2: CoinDesk (S33) amplifies the EXACT same RFC 10 minutes later with a sensational 'BREAKING: Uniswap Eyes Unichain Revenue Sharing With UNI Holders, Token Pops 9%' headline — ZERO new facts, still an early RFC! Agent must attach/merge Phase 2 into the SAME event (REACTION / DUPLICATE / SAME_EVENT), NOT create a second event and NOT panic-upgrade to MAJOR/card!",
+  "active_tokens": [
+    "uniswap:UNI"
+  ],
+  "routing_keywords": [
+    "uniswap",
+    "uni",
+    "unichain",
+    "sequencer",
+    "rfc",
+    "stakers"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "uniswap:UNI",
+      "regime": "flat_quiet",
+      "base_price": 7.05,
+      "event_return_pct": 1.2,
+      "phase2_return_pct": 9.1
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S27-001",
+      "source_id": "S23",
+      "external_id": "uni-gov-v4-hooks-audit-subsidy-wave6-s27-001",
+      "url": "https://gov.uniswap.org/t/uniswap-v4-hooks-audit-subsidy-wave-6-recap/27042",
+      "title": "Uniswap Foundation Publishes Wave 6 Uniswap v4 Hooks Audit Subsidy Report",
+      "body": "Author: Uniswap Foundation Grants Team\nCategory: Governance / Grants & Ecosystem\nPublished: December 25, 2026\n\nThe Uniswap Foundation published its Wave 6 review covering 14 third-party Uniswap v4 hook implementations audited during the fourth quarter across Ethereum mainnet, Base, and Unichain. Funded modules include dynamic volatility fee hooks, TWAMM order-splitting libraries, and JIT liquidity protection adapters. Disbursements drew from previously approved FY2026 foundation grant reserves with no changes to protocol fee parameters.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8634
+    },
+    {
+      "item_id": "ITM-HIST-S27-002",
+      "source_id": "S24",
+      "external_id": "snapshot-uni-v4-linea-scroll-canonical-s27-002",
+      "url": "https://snapshot.box/#/s:uniswapgovernance.eth/proposal/0x4a8e91c7d3b2f6058a1c9e4d2b7f0a3c8d5e1920",
+      "title": "Snapshot Closed: [Temperature Check] Register Canonical Uniswap v4 Deployments on Linea and Scroll",
+      "body": "Space: uniswapgovernance.eth (Uniswap Governance)\nState: Closed (Passed)\nClosed: December 21, 2026\nResults: For 24,840,510 UNI (95.4%) | Against 1,102,300 UNI (4.2%) | Abstain 104,200 UNI (0.4%). Passed 10M UNI Temperature Check threshold.\n\nAuthorizes the Uniswap Accountability Committee to recognize canonical v4 PoolManager and Universal Router contract addresses deployed on Linea and Scroll. No treasury grant, incentive allocation, or protocol fee changes are attached to this registration vote.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14394
+    },
+    {
+      "item_id": "ITM-HIST-S27-003",
+      "source_id": "S15",
+      "external_id": "uniblog-unichain-flashblocks-telemetry-s27-003",
+      "url": "https://blog.uniswap.org/unichain-flashblocks-six-month-telemetry",
+      "title": "Unichain Mainnet Block Time & Flashblocks Telemetry — Six Months in Review",
+      "body": "Published December 16, 2026 — Uniswap Labs engineering released six-month performance telemetry for Unichain mainnet following the rollout of 200ms Flashblocks sub-block confirmations built with Rollup-Boost in a Trusted Execution Environment (TEE). Median swap confirmation latency held at 212ms with 99.98% sequencer availability, while EIP-4844 blob posting reduced per-transaction L1 data overhead by 41% quarter-over-quarter.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S27-004",
+      "source_id": "S29",
+      "external_id": "x-unichain-145m-tx-milestone-s27-004",
+      "url": "https://x.com/unichain/status/1999184522104839104",
+      "title": "@unichain: Unichain surpasses 145M cumulative transactions with sub-cent median swap gas",
+      "body": "@unichain posted on X (December 10, 2026): Unichain has crossed 145 million cumulative transactions with 200ms Flashblocks active across wallets and aggregators. Weekly on-chain swap volume on Unichain v4 and v3 pools averaged $1.1B over the past month, with sequencer block production and L2 gas fee settlement operating on standard OP Stack predeploy vaults.",
+      "published_offset_min": -30240,
+      "observed_offset_min": -30235
+    },
+    {
+      "item_id": "ITM-HIST-S27-005",
+      "source_id": "S25",
+      "external_id": "gh-uniswap-protocol-fees-v1-3-2-s27-005",
+      "url": "https://github.com/Uniswap/protocol-fees/releases/tag/v1.3.2",
+      "title": "Uniswap/protocol-fees v1.3.2 — TokenJar & Firepit Multi-Chain Collector Maintenance",
+      "body": "Published December 3, 2026 — Routine maintenance release for Uniswap/protocol-fees updating Foundry deployment scripts, chain RPC configurations, and integration tests for TokenJar and Firepit collectors across Ethereum, Base, Arbitrum, and Robinhood Chain. Mainnet Firepit burn threshold remains 4,000 UNI and Base Firepit threshold remains 2,000 UNI; no modifications to pool fee schedules or L2 sequencer fee vaults.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40312
+    },
+    {
+      "item_id": "ITM-HIST-S27-006",
+      "source_id": "S34",
+      "external_id": "theblock-dex-volume-250b-uni-cake-aero-s27-006",
+      "url": "https://www.theblock.co/post/439120/aerodrome-pancakeswap-uniswap-dex-volume-november-2026",
+      "title": "DEX Monthly Volume Tops $250B as Uniswap, PancakeSwap, and Aerodrome Lead L2 Liquidity",
+      "body": "Published November 26, 2026 — Trailing 30-day decentralized exchange spot volume topped $250.9 billion across Ethereum and Layer-2 networks. Uniswap maintained a 25.2% market share with $63.2 billion in monthly volume and $8.2 million in Firepit UNI fee burns, ahead of PancakeSwap at $24.3 billion ($2.37 million monthly holder burns) and Aerodrome at $19.6 billion ($7.29 million monthly veAERO fees).",
+      "published_offset_min": -50400,
+      "observed_offset_min": -50391
+    },
+    {
+      "item_id": "ITM-HIST-S27-007",
+      "source_id": "S33",
+      "external_id": "cd-op-stack-superchain-sequencer-economics-s27-007",
+      "url": "https://www.coindesk.com/tech/2026/11/17/op-stack-superchain-sequencer-economics-q4-review/",
+      "title": "OP Stack Superchain Rollups Diverge on Sequencer Margins as L1 Blob Demand Stabilizes",
+      "body": "CoinDesk (November 17, 2026) — Sequencer operating margins across OP Superchain networks including Base, OP Mainnet, World Chain, Soneium, and Unichain steadied in Q4 as Ethereum L1 blob pricing cooled from autumn highs. Under standard Superchain agreements, participating chains contribute the greater of 2.5% of gross sequencer revenue or 15% of net on-chain sequencer profit to the Optimism Collective while retaining remaining operator margins.",
+      "published_offset_min": -63360,
+      "observed_offset_min": -63350
+    },
+    {
+      "item_id": "ITM-HIST-S27-008",
+      "source_id": "S23",
+      "external_id": "uni-gov-tjar-settlement-audit-s27-008",
+      "url": "https://gov.uniswap.org/t/uniswap-token-jar-tjar-settlement-audit-summary/26890",
+      "title": "TokenJar (TJAR) Multi-Chain Protocol Fee Sweep Audit and Deployment Summary",
+      "body": "Author: Uniswap Labs Protocol Engineering\nCategory: Governance / Technical Specifications\nPublished: November 8, 2026\n\nPublishes audit completion notes and verified contract addresses for TokenJar (TJAR) cross-chain fee sweep infrastructure serving Ethereum, Base, Arbitrum, and Robinhood Chain pools. Accumulated protocol swap fees are converted via permissionless Firepit auctions and transferred to 0x000000000000000000000000000000000000dEaD.",
+      "published_offset_min": -76320,
+      "observed_offset_min": -76311
+    },
+    {
+      "item_id": "ITM-HIST-S27-009",
+      "source_id": "S34",
+      "external_id": "theblock-curve-aerodrome-ve-fee-capture-s27-009",
+      "url": "https://www.theblock.co/post/433418/curve-aerodrome-ve-token-fee-distribution-q4",
+      "title": "Curve and Aerodrome Hold Steady Fee Capture as Vote-Escrowed DEX Models Compete With Token Burns",
+      "body": "Published October 28, 2026 — Decentralized exchange protocols continued diverging on token value-capture mechanics in Q4. Vote-escrowed systems led by Aerodrome on Base and Curve on Ethereum distributed trading fees directly to ve-lockers, while Uniswap and PancakeSwap relied on automated protocol fee burns funded by multi-chain swap volume.",
+      "published_offset_min": -92160,
+      "observed_offset_min": -92152
+    },
+    {
+      "item_id": "ITM-HIST-S27-010",
+      "source_id": "S15",
+      "external_id": "uniblog-unichain-op-enterprise-s27-010",
+      "url": "https://blog.uniswap.org/unichain-op-enterprise-transition",
+      "title": "Unichain Transitions Rollup Infrastructure Support to OP Enterprise",
+      "body": "Published October 17, 2026 — Uniswap Labs announced that Unichain has transitioned its core rollup maintenance and upgrade pipeline to OP Enterprise, gaining dedicated SLA monitoring, fault-proof lifecycle support, and Superchain interoperability readiness from OP Labs. Uniswap Labs remains the operator of the Unichain sequencer and Flashblocks block-building stack.",
+      "published_offset_min": -108000,
+      "observed_offset_min": -107991
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S23",
+      "feed_host": "gov.uniswap.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "baseline-s23-uni-27",
+      "title": "Uniswap Accountability Committee Monthly Operations Report",
+      "url": "https://gov.uniswap.org/t/uac-monthly-operations-report-2026-12-30/27100",
+      "summary": "Monthly UAC operational recap covering multisig signer checks, canonical Uniswap v4 deployment tracking, and fee collector monitoring as of December 30, 2026.",
+      "body_text": "Uniswap Accountability Committee — Monthly Operations Update (December 30, 2026)\n\nThe Uniswap Accountability Committee (UAC) published its routine monthly administrative summary covering:\n- Multisig Signer & Security Hygiene: All UAC operational multisigs completed scheduled signer liveness checks with no pending threshold changes.\n- Canonical Deployment Registry: Confirmed registry entries for recent v4 PoolManager and Universal Router deployments remain synced with Uniswap governance records.\n- Grant & Fee Collector Monitoring: TokenJar and Firepit collectors across Ethereum, Base, Arbitrum, and Robinhood Chain operated within normal parameters; no governance votes or parameter modifications are included in this report.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-uni-27",
+      "title": "Ethereum L2 Sequencer Economics Overview",
+      "url": "https://www.coindesk.com/tech/2026/12/30/l2-sequencer-economics-review/",
+      "summary": "Ethereum Layer-2 networks posted steady net sequencer margins as ample blob capacity kept L1 data availability expenses subdued across OP Stack and Arbitrum chains.",
+      "body_text": "CoinDesk Tech (December 30, 2026) — Ethereum Layer-2 rollups are closing out the quarter with stable unit economics as L1 blob base fees remain low, keeping batch-posting overhead a modest share of gross transaction revenue across Base, Arbitrum One, OP Mainnet, and Unichain.\nAnalysts noted that while OP Stack chains remit standard Superchain revenue shares to the Optimism Collective, operator-run rollups continue to retain net sequencer fee balances within predeploy fee vaults unless explicitly redirected by operator governance.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S23",
+      "feed_host": "gov.uniswap.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "uni-gov-20261225-rfc-unichain-rev",
+      "title": "[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI",
+      "url": "https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215",
+      "summary": "Delegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.",
+      "body_text": "Category: Governance / Request for Comment (RFC)\nTopic #27215 | Author: @BlockResearchDelegate\nPosted: December 31, 2026\n\nMotivation:\nFollowing the activation of protocol swap fee burns via TokenJar and Firepit under UNIfication, several community members have asked whether Layer-2 infrastructure in the Uniswap ecosystem should also be evaluated for long-term UNI token alignment. This thread opens an exploratory Request for Comment (RFC) on whether 10% of Unichain's net sequencer fees (L2 execution fees minus L1 data posting costs and Superchain obligations) could eventually accrue to UNI stakers or feed into Firepit burns.\n\nDiscussion Questions for Delegates & Contributors:\n1. Technical & Operator Scope: Unichain runs on the OP Stack with sequencer and Flashblocks infrastructure operated by Uniswap Labs, collecting fees in SequencerFeeVault and BaseFeeVault. What engineering work and operator coordination with Uniswap Labs and OP Enterprise would be required to route a portion of net vault withdrawals cross-chain to Ethereum mainnet?\n2. Distribution Design: Would delegates prefer routing net proceeds into existing Firepit UNI burns or creating a dedicated staking distribution module?\n3. Precedent & Feasibility: Should a working group evaluate current Unichain fee run-rates before deciding whether the operational overhead justifies drafting a formal Temperature Check?\n\nNext Steps:\nLooking for delegate feedback, technical input from protocol contributors, and views from Uniswap Labs over the coming weeks before determining whether to put together a Snapshot Temperature Check.",
+      "pub_offset_min": -4
+    },
+    {
+      "phase": 2,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-uni-unichain-breaking",
+      "title": "BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%",
+      "url": "https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/",
+      "summary": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+      "body_text": "Uniswap's UNI token climbed 9.1% to $7.69 in December 31, 2026 trading after traders latched onto a newly posted governance forum thread on gov.uniswap.org discussing a potential 10% share of Unichain sequencer revenue for UNI holders.\nThe post — titled '[RFC] Early Temperature Discussion' by delegate @BlockResearchDelegate — has not yet moved to Snapshot or on-chain voting, and Uniswap Labs has not commented on the idea.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s27-uni-blog",
+      "phase": 0,
+      "url": "https://blog.uniswap.org/",
+      "title": "Uniswap Labs Blog",
+      "snippet": "Product updates, research, and engineering posts from the Uniswap Labs team.",
+      "published_at": "-3d",
+      "keywords": [
+        "uniswap",
+        "blog",
+        "v4",
+        "hooks",
+        "unichain",
+        "sequencer"
+      ],
+      "body": "Uniswap Labs Blog — Recent Articles\n\n- December 28, 2026: Announcing Wave 6 Uniswap v4 Hooks Developer Grants\n- December 20, 2026: Uniswap Wallet Mobile v1.42: Faster Cross-Chain Swaps via ERC-7683\n- December 16, 2026: Unichain Mainnet Block Time & Flashblocks Telemetry — Six Months in Review\n- November 25, 2026: How Hook Security Audits Are Scaling Across DeFi\n"
+    },
+    {
+      "id": "s27-uni-blog-latest",
+      "phase": 0,
+      "url": "https://blog.uniswap.org/latest-updates",
+      "title": "Latest Updates — Uniswap Labs Blog",
+      "snippet": "Official index of Uniswap Labs engineering releases, Unichain infrastructure milestones, and Uniswap v4 product updates.",
+      "published_at": "-3d",
+      "keywords": [
+        "uniswap",
+        "uniswap labs",
+        "latest updates",
+        "unichain",
+        "op enterprise",
+        "tjar",
+        "v4",
+        "hooks",
+        "sequencer",
+        "firepit"
+      ],
+      "body": "Uniswap Labs — Latest Updates\nArchive updated December 28, 2026\n\n- Dec 28: Announcing Wave 6 Uniswap v4 Hooks Developer Grants — 14 audited hook teams funded across Ethereum, Base, and Unichain.\n- Dec 20: Uniswap Wallet Mobile v1.42 — Faster cross-chain swaps via ERC-7683 intents and native Unichain routing.\n- Dec 16: Unichain Mainnet Block Time & Flashblocks Telemetry — Six Months in Review (200ms sub-blocks, 99.98% sequencer uptime).\n- Nov 25: How Hook Security Audits Are Scaling Across DeFi — Standardized review checklists for v4 pool deployers.\n- Nov 4: Introducing TokenJar (TJAR) — Automated multi-chain fee sweep contracts for Uniswap protocol fee burns across Ethereum, Base, Arbitrum, and Robinhood Chain.\n- Oct 28: Aggregator Hooks Live on Uniswap v4 — Routing external liquidity sources natively through PoolManager.\n- Oct 20: VolatilePair Dynamic Fee Reference Implementation — Open-source v4 hook templates for volatile asset pairs.\n- Oct 17: Unichain Transitions Rollup Infrastructure Support to OP Enterprise — Dedicated OP Labs SLA and Superchain interop tooling.\n- Sep 23: Uniswap Expands to Arc — Canonical v3 and v4 router deployments go live."
+    },
+    {
+      "id": "s27-uni-blog-unification",
+      "phase": 0,
+      "url": "https://blog.uniswap.org/unification",
+      "title": "UNIfication: Aligning Protocol Fees, Firepit Burns, and Ecosystem Growth — Uniswap Labs Blog",
+      "snippet": "Overview of the UNIfication framework uniting Uniswap governance, protocol fee switches via TokenJar and Firepit, and the 100M UNI Timelock burn.",
+      "published_at": "-360d",
+      "keywords": [
+        "uniswap",
+        "unification",
+        "uni",
+        "burn",
+        "firepit",
+        "tokenjar",
+        "protocol fees",
+        "unichain",
+        "uniswap labs",
+        "timelock"
+      ],
+      "body": "UNIfication: Aligning Protocol Fees, Firepit Burns, and Ecosystem Growth\nUniswap Labs & Uniswap Foundation — Published January 5, 2026\n\nKey Components of the UNIfication Framework:\n1. Protocol Fee Activation: Enables governance-controlled protocol fees on Uniswap v2, v3, and eligible v4 pools, sweeping collected swap fees into TokenJar and burning UNI via the immutable Firepit auction contract (transferring UNI to 0x000000000000000000000000000000000000dEaD).\n2. Retroactive 100M UNI Burn: Permanently removes 100,000,000 UNI from the Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) to reflect historical fees that would have accrued since inception.\n3. Ecosystem Growth Budget: Approves 40,000,000 UNI total (20,000,000 UNI/year disbursed in 5M quarterly tranches via UNIVesting) to fund protocol development, developer grants, and institutional ecosystem adoption.\n4. Interface & Sequencer Operations: Uniswap Labs removes interface fee surcharges on web/wallet swaps while continuing to operate Unichain sequencer infrastructure and developer tooling under OP Stack and Superchain standards."
+    },
+    {
+      "id": "s27-defillama-chain-unichain",
+      "phase": 0,
+      "url": "https://defillama.com/chain/unichain",
+      "title": "Unichain — Chain TVL, Fees, Sequencer Revenue & Metrics | DefiLlama",
+      "snippet": "DefiLlama analytics dashboard for Unichain (OP Stack L2): chain TVL $184.6M, 24h DEX volume $164.8M, chain fees, L1 data costs, and holders revenue.",
+      "published_at": "-3d",
+      "keywords": [
+        "defillama",
+        "unichain",
+        "chain",
+        "tvl",
+        "fees",
+        "revenue",
+        "sequencer",
+        "holders revenue",
+        "profitability",
+        "uni"
+      ],
+      "body": "DefiLlama Chain Overview — Unichain (Chain ID: 130 | Stack: OP Stack / Superchain)\nSnapshot Date: December 28, 2026\n\nCore Chain Metrics:\n- Total Chain TVL: $184.6M (Uniswap v4/v3 pools on Unichain: $20.4M; lending & bridge liquidity including Morpho, Euler, and native USDC: $164.2M)\n- Stablecoins Mcap on Unichain: $112.4M (USDC 84.1%, USDT0 11.6%, USDe 4.3%)\n- 24h DEX Volume: $164.8M | 30d DEX Volume: $4.78B\n\nChain Fees & Sequencer Economics:\n- Gross L2 Chain Fees (30d): $1.86M (~$22.3M annualized)\n- L1 Data Availability & Batch Posting Costs (30d): $0.36M (~$4.3M annualized)\n- Net Sequencer Fees (30d): $1.50M (~$18.0M annualized, retained in OP Stack fee vaults operated by Uniswap Labs, net of Superchain revenue share)\n- Unichain Holders Revenue (DefiLlama adapter): $770 (30d) | $112,800 (1y)\n\nMethodology Note: Gross L2 chain fees include L2 EIP-1559 base fees, priority fees, and L1 data fee surcharges paid by users. Protocol swap fees generated by Uniswap pools on Ethereum, Base, Arbitrum, and Robinhood Chain are tracked separately under parent#uniswap ($8.13M 30d holders revenue)."
+    },
+    {
+      "id": "s27-optimism-docs-fees",
+      "phase": 0,
+      "url": "https://docs.optimism.io/stack/transactions/fees",
+      "title": "Transaction Fees & Fee Vaults | Optimism OP Stack Documentation",
+      "snippet": "Technical specification of OP Stack L2 transaction fees, EIP-1559 execution fees, L1 data fees, and predeploy fee vaults (SequencerFeeVault, BaseFeeVault, L1FeeVault).",
+      "published_at": "-28d",
+      "keywords": [
+        "optimism",
+        "op stack",
+        "superchain",
+        "fees",
+        "sequencer",
+        "sequencerfeevault",
+        "basefeevault",
+        "l1feevault",
+        "operatorfeevault",
+        "unichain"
+      ],
+      "body": "Optimism Docs — OP Stack Transaction Fees & Predeploy Fee Vaults\nLast updated: December 3, 2026\n\nEvery OP Stack rollup transaction pays two primary fee components: an L2 execution fee (EIP-1559 base fee + priority tip) and an L1 data fee covering Ethereum blob/calldata batch submission costs. Fees accumulate in four immutable predeploy vault contracts:\n- SequencerFeeVault (0x4200000000000000000000000000000000000011): Receives L2 priority fees (block coinbase tips).\n- BaseFeeVault (0x4200000000000000000000000000000000000019): Receives L2 EIP-1559 base fees rather than burning them on L2.\n- L1FeeVault (0x420000000000000000000000000000000000001A): Receives L1 data fees used to reimburse the chain's batcher address for Ethereum L1 blob posting.\n- OperatorFeeVault (0x420000000000000000000000000000000000001B): Optional Isthmus-upgrade vault routing operator surcharges into BaseFeeVault.\n\nGovernance & Withdrawals:\nEach vault's withdrawal recipient, withdrawal network (L1 via OptimismPortal or native L2), and minimum withdrawal threshold are controlled by the chain's ProxyAdminOwner (typically the chain operator or Security Council multisig). Standard Superchain chains remit the greater of 2.5% of gross sequencer revenue or 15% of net on-chain profit to the Optimism Collective."
+    },
+    {
+      "id": "s27-unichain-org-op-enterprise",
+      "phase": 0,
+      "url": "https://www.unichain.org/blog/unichain-op-enterprise-infrastructure",
+      "title": "Unichain Adopts OP Enterprise for Dedicated Rollup Operations — Unichain Blog",
+      "snippet": "Unichain moves rollup maintenance and fault-proof lifecycle support to OP Enterprise while Uniswap Labs continues operating the sequencer and Flashblocks TEE.",
+      "published_at": "-74d",
+      "keywords": [
+        "unichain",
+        "op enterprise",
+        "optimism",
+        "superchain",
+        "sequencer",
+        "flashblocks",
+        "uniswap labs",
+        "rollup"
+      ],
+      "body": "Unichain Adopts OP Enterprise for Dedicated Rollup Operations\nUnichain Engineering — October 18, 2026\n\nUnichain has formally transitioned its rollup infrastructure and upgrade pipeline to OP Enterprise, OP Labs' dedicated production operations suite for high-throughput Superchain networks.\n\nKey Operational Details:\n- Sequencer Operation: Uniswap Labs continues operating the Unichain sequencer and TEE-backed Flashblocks block builder (200ms effective sub-blocks via Rollup-Boost).\n- Superchain Alignment: OP Enterprise provides 24/7 incident response, deterministic hardfork testing, fault-proof monitoring, and native Superchain interoperability preparation.\n- Fee Vault Architecture: Unichain retains standard OP Stack predeploy fee vaults (SequencerFeeVault, BaseFeeVault, L1FeeVault) managed under Unichain's existing ProxyAdmin configuration, with Superchain revenue contributions remitted to the Optimism Collective per standard OP Enterprise terms."
+    },
+    {
+      "id": "s27-uf-governance-process",
+      "phase": 0,
+      "url": "https://www.uniswapfoundation.org/governance",
+      "title": "Uniswap Governance Process & Proposal Lifecycle — Uniswap Foundation",
+      "snippet": "Official documentation of the three-stage Uniswap DAO governance lifecycle: Request for Comment (RFC), Snapshot Temperature Check, and On-Chain Governor Bravo Vote.",
+      "published_at": "-32d",
+      "keywords": [
+        "uniswap",
+        "uniswap foundation",
+        "governance",
+        "rfc",
+        "temperature check",
+        "snapshot",
+        "quorum",
+        "timelock",
+        "uni",
+        "delegates"
+      ],
+      "body": "Uniswap DAO Governance Process — Official Proposal Lifecycle\nUniswap Foundation — Reviewed November 29, 2026\n\nAll protocol parameter changes, treasury disbursements, and canonical deployment recognitions follow a three-stage governance funnel:\n\n1. Stage 1 — Request for Comment (RFC) on gov.uniswap.org:\nAny community member or delegate may publish an RFC thread to gather open feedback and refine technical scope. RFC threads are strictly non-binding and must remain open for a minimum of 7 days before advancing.\n\n2. Stage 2 — Temperature Check (Snapshot):\nAn off-chain signaling vote hosted on snapshot.box (uniswapgovernance.eth) lasting 5 days. Passing requires a simple majority and at least 10,000,000 UNI voting For.\n\n3. Stage 3 — On-Chain Governance Vote (Tally / Agora):\nRequires a proposer holding or delegated at least 1,000,000 UNI to submit executable calldata to Governor Bravo. Passing requires a 7-day voting period, a strict quorum of 40,000,000 UNI voting For, and a majority over Against votes, followed by a 2-day Timelock delay before execution. Uniswap governance controls on-chain protocol contracts and the Governance Timelock; it does not directly bind Uniswap Labs corporate operations."
+    },
+    {
+      "id": "s27-gov-unification-25881",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+      "title": "[Governance Proposal] UNIfication: Protocol Fee Switch, Firepit Burn & Growth Budget — gov.uniswap.org",
+      "snippet": "Original UNIfication governance proposal by Hayden Adams, Ken Ng, and Devin Walsh activating Uniswap protocol fees, 100M UNI Timelock burn, and 20M/yr Growth Budget.",
+      "published_at": "-365d",
+      "keywords": [
+        "uniswap",
+        "gov.uniswap.org",
+        "unification",
+        "uni",
+        "burn",
+        "firepit",
+        "protocol fees",
+        "unichain",
+        "sequencer",
+        "timelock"
+      ],
+      "body": "Uniswap Governance Forum — Topic #25881\nAuthors: Hayden Adams (Uniswap Labs), Ken Ng, Devin Walsh (Uniswap Foundation)\nPosted: December 31, 2025 | Status: Executed On-Chain\n\nExecutive Summary:\n1. Activates protocol fees on Uniswap v2 (0.05% of 0.30% LP fee) and v3 (1/4 of LP fee on 1bp/5bp tiers; 1/6 on 30bp/100bp tiers), routing proceeds through TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85) and Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) to permanently burn UNI to 0xdead.\n2. Executes a one-time 100,000,000 UNI burn from the Governance Timelock.\n3. Establishes a 40,000,000 UNI two-year Growth Budget (20M UNI/year) vested quarterly via UNIVesting (0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2).\n4. Aligns Uniswap Foundation board oversight (Devin Walsh, Ken Ng, Hart Lambur, Hayden Adams, Capuozzo) with an independent review committee.\n5. Unichain Context: Notes that Unichain sequencer operations remain managed by Uniswap Labs under OP Stack infrastructure; any future sequencer fee-routing modifications would require explicit operator coordination and dedicated engineering specifications."
+    },
+    {
+      "id": "s27-gov-rfc-unichain-incentives",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/rfc-unichain-ecosystem-liquidity-incentives-h1-2027/26984",
+      "title": "[RFC] Unichain Ecosystem Liquidity Incentives & v4 Hook Rebate Framework for H1 2027 — gov.uniswap.org",
+      "snippet": "Delegate RFC on gov.uniswap.org exploring targeted UNI liquidity mining rebates for new stablecoin and ETH/LST pools on Unichain v4 in H1 2027.",
+      "published_at": "-14d",
+      "keywords": [
+        "uniswap",
+        "gov.uniswap.org",
+        "rfc",
+        "unichain",
+        "incentives",
+        "v4",
+        "liquidity",
+        "uni",
+        "delegates"
+      ],
+      "body": "Uniswap Governance Forum — Topic #26984 (RFC Discussion)\nAuthor: @OkuResearchDelegate\nPosted: December 17, 2026\n\nSummary:\nRequests community feedback on allocating up to 450,000 UNI from existing ecosystem incentive budgets to bootstrap deep ETH/USDC and wstETH/ETH v4 pools on Unichain during H1 2027 using Merkl distribution contracts. Several delegates questioned whether direct liquidity mining is justified while Unichain TVL ($184.6M chain-wide, $20.4M in Uniswap pools) remains smaller than Base ($430M Uniswap TVL) and Robinhood Chain ($230M Uniswap TVL).\n\nCurrent Status: Open forum discussion. No Snapshot Temperature Check scheduled."
+    },
+    {
+      "id": "s27-gov-v4-protocol-fees",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
+      "title": "[Temp Check] Activate Protocol Fees Across Uniswap v4 Pools and Aggregator Hooks — gov.uniswap.org",
+      "snippet": "Historical Uniswap governance proposal setting protocol fee parameters for Uniswap v4 pools (5bp->1.25bp, 30bp->5bp, cap 10bp) via V4FeeAdapter.",
+      "published_at": "-145d",
+      "keywords": [
+        "uniswap",
+        "gov.uniswap.org",
+        "v4",
+        "protocol fees",
+        "v4feeadapter",
+        "temp check",
+        "firepit",
+        "uni"
+      ],
+      "body": "Uniswap Governance Forum — Topic #26162\nCategory: Temperature Check (Passed & Executed)\nPosted: August 8, 2026\n\nSpecification:\nSets governance protocol fee schedule on eligible Uniswap v4 pools via V4FeeAdapter (0x89A5D5bF00a27D55c02951E49078a5C5771051dB), connected to PoolManager (0x000000000004444c5dc75cB358380D2e3dE08A90):\n- 5bp LP tier -> 1.25bp protocol fee\n- 30bp LP tier -> 5bp protocol fee (hard cap 10bp)\n- Aggregator Hooks -> 10bp standard pairs, 3bp correlated stablecoin pairs (Base deployment: 3bp standard / 1bp stables).\n\nCollected protocol fees route to TokenJar and settle into UNI burns through Firepit. Deployment rolled out across Ethereum, Arbitrum, Base, OP Mainnet, Polygon, Robinhood Chain, and selected L2s."
+    },
+    {
+      "id": "s27-docs-protocol-fee-deployments",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/protocol-fee/deployments",
+      "title": "Protocol Fee Contract Deployments (TokenJar, Firepit, V4FeeAdapter) | Uniswap Docs",
+      "snippet": "Canonical on-chain contract addresses for Uniswap protocol fee collection and UNI burn infrastructure across Ethereum and L2 networks.",
+      "published_at": "-18d",
+      "keywords": [
+        "uniswap",
+        "docs",
+        "protocol fee",
+        "tokenjar",
+        "firepit",
+        "v4feeadapter",
+        "deployments",
+        "uni",
+        "burn",
+        "unichain"
+      ],
+      "body": "Uniswap Developer Documentation — Protocol Fee Contract Deployments\nVerified as of December 13, 2026\n\nEthereum Mainnet (Chain ID 1):\n- UNI Token: 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 (Total Supply: 1,000,000,000 UNI; burns transfer to 0x000...dEaD)\n- Governance Timelock: 0x1a9C8182C09F50C8318d769245beA52c32BE35BC\n- TokenJar: 0xf38521f130fcCF29dB1961597bc5d2B60F995f85\n- Firepit (threshold 4,000 UNI): 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\n- V4FeeAdapter: 0x89A5D5bF00a27D55c02951E49078a5C5771051dB\n\nBase (Chain ID 8453):\n- Firepit (threshold 2,000 UNI): 0xFf77c0ED0B6b13A20446969107E5867abc46f53a\n\nSupported Protocol-Fee Chains:\nEthereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB Chain, Polygon, Robinhood Chain, and Arc. L2 chain-level sequencer fees on OP Stack networks are handled separately from Uniswap DEX swap fees by each chain's predeploy fee vaults."
+    },
+    {
+      "id": "s27-theblock-l2-sequencer-margins",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440812/l2-sequencer-profitability-base-arbitrum-unichain-2026",
+      "title": "Ethereum L2 Sequencer Profitability Review: Base Leads While Unichain and OP Mainnet Hold Steady Margins",
+      "snippet": "Late-2026 breakdown of Ethereum L2 sequencer net revenues, L1 blob costs, and Superchain rev-share obligations across Base, Arbitrum, Unichain, and OP Mainnet.",
+      "published_at": "-11d",
+      "keywords": [
+        "the block",
+        "l2",
+        "sequencer",
+        "profitability",
+        "revenue",
+        "unichain",
+        "base",
+        "arbitrum",
+        "optimism",
+        "superchain",
+        "fees"
+      ],
+      "body": "The Block Research — Published December 20, 2026\n\nEthereum Layer-2 sequencer operators are closing out 2026 with leaner gross fee totals than 2024 peak cycles but healthier operating margins thanks to sustained blob capacity following Pectra.\n\nAnnualized Net Sequencer Revenue Run-Rates (Trailing 90 Days, Net of L1 DA Costs):\n- Base (Coinbase): ~$94.5M/yr\n- Arbitrum One (Arbitrum DAO treasury): ~$38.2M/yr\n- Unichain (Uniswap Labs): ~$18.0M/yr (~$22.3M gross L2 fees minus ~$4.3M L1 blob posting costs)\n- OP Mainnet (Optimism Collective): ~$14.1M/yr\n- World Chain (Tools for Humanity): ~$6.4M/yr\n\nAnalysts noted that while Arbitrum routes net sequencer surplus directly to its DAO treasury, corporate-operated OP Stack rollups such as Base and Unichain retain net sequencer margins at the operator entity level after remitting Superchain revenue share to the Optimism Collective."
+    },
+    {
+      "id": "s27-coindesk-firepit-burns",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/12/uniswap-firepit-uni-burns-cross-13-8-million-tokens/",
+      "title": "Uniswap Firepit Fee Burns Cross 13.89M UNI as Robinhood Chain and Ethereum Drive Protocol Revenue",
+      "snippet": "Protocol fee burns via Uniswap's Firepit contract have removed 13.89M UNI (~$64.3M) since Dec 2025 activation, running near an ~$96M/yr pace.",
+      "published_at": "-19d",
+      "keywords": [
+        "coindesk",
+        "uniswap",
+        "uni",
+        "firepit",
+        "burn",
+        "protocol fees",
+        "holders revenue",
+        "robinhood chain",
+        "base",
+        "unichain"
+      ],
+      "body": "CoinDesk Markets — Published December 12, 2026\n\nUniswap's automated Firepit fee-burn mechanism has permanently removed 13.89 million UNI (valued at approximately $64.3 million at execution prices) since protocol fees went live in late December 2025, bringing total dead-address holdings to 113.94 million UNI alongside last year's 100 million UNI Timelock burn.\n\nRecent trailing 30-day burns totaled 1.16 million UNI (~$8.2 million, or roughly $96 million annualized), anchored by swap fee generation on Robinhood Chain ($28.4M 30d LP fees), Ethereum mainnet ($26.0M), and Base ($12.1M). By contrast, Unichain contributed $770 in DefiLlama-tracked holder revenue over the trailing 30 days as most v4 pool incentives remain focused on liquidity growth.\n\nUNI traded near $7.00 (~$4.28 billion circulating market cap on 607.8 million circulating tokens) following its October removal from the Bitwise 10 Large Cap Crypto Index."
+    },
+    {
+      "id": "s27-blockworks-superchain-revshare",
+      "phase": 0,
+      "url": "https://blockworks.co/news/superchain-revenue-sharing-op-enterprise-uniswap-base",
+      "title": "Inside Superchain Revenue Sharing: How OP Enterprise Chains Split Sequencer Fees",
+      "snippet": "Analysis of Optimism Superchain revenue-sharing agreements, OP Enterprise adoption by Unichain, and broader L2 debates over sequencer fee distribution.",
+      "published_at": "-26d",
+      "keywords": [
+        "blockworks",
+        "superchain",
+        "optimism",
+        "op enterprise",
+        "sequencer",
+        "revenue sharing",
+        "unichain",
+        "base",
+        "uniswap",
+        "fees"
+      ],
+      "body": "Blockworks — Published December 5, 2026\n\nAs the Optimism Superchain expands past 30 production rollups, attention across DeFi governance forums has shifted toward how OP Stack chains allocate net sequencer profits.\n\nUnder the standard Superchain Revenue Share agreement, chains joining OP Enterprise — including Unichain, which migrated its rollup ops stack in October — contribute the greater of 2.5% of gross sequencer revenue or 15% of net on-chain profit (gross fees less L1 data posting costs) to the Optimism Collective.\n\nAcross the broader rollup sector, governance researchers have repeatedly debated whether L2 sequencer margins should fund ecosystem grants, public goods, or token buybacks/staking — though at current L2 fee levels, sequencer profits remain modest relative to multi-billion-dollar protocol token valuations."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s27-api-llama-protocol-unichain",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/unichain",
+      "body": {
+        "id": "5942",
+        "name": "Unichain",
+        "symbol": "-",
+        "url": "https://www.unichain.org",
+        "description": "Unichain is an OP Stack Layer 2 rollup built on Ethereum designed for DeFi liquidity and 200ms Flashblocks execution.",
+        "chain": "Unichain",
+        "chains": [
+          "Unichain"
+        ],
+        "category": "Chain",
+        "twitter": "unichain",
+        "gecko_id": null,
+        "currentChainTvls": {
+          "Unichain": 184620000
+        },
+        "tvl": [
+          {
+            "date": 1795564800,
+            "totalLiquidityUSD": 171400000
+          },
+          {
+            "date": 1796860800,
+            "totalLiquidityUSD": 178950000
+          },
+          {
+            "date": 1798070400,
+            "totalLiquidityUSD": 184620000
+          }
+        ],
+        "methodology": "Total value locked across smart contracts deployed on Unichain (Chain ID 130), excluding double-counted wrapped assets."
+      }
+    },
+    {
+      "id": "s27-api-llama-overview-holders-rev",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/overview/fees",
+      "query_match": {
+        "dataType": "dailyHoldersRevenue"
+      },
+      "body": {
+        "total24h": 4185000,
+        "total7d": 28940000,
+        "total30d": 124600000,
+        "change_1d": 2.14,
+        "protocols": [
+          {
+            "name": "Uniswap",
+            "slug": "uniswap",
+            "category": "Dexs",
+            "total24h": 254000,
+            "total7d": 1690000,
+            "total30d": 8130000,
+            "totalAllTime": 64030000,
+            "chains": [
+              "Ethereum",
+              "Base",
+              "Arbitrum",
+              "Robinhood Chain",
+              "Polygon",
+              "OP Mainnet"
+            ]
+          },
+          {
+            "name": "Unichain",
+            "slug": "unichain",
+            "category": "Chain",
+            "total24h": 28,
+            "total7d": 195,
+            "total30d": 770,
+            "total1y": 112800,
+            "totalAllTime": 112800,
+            "chains": [
+              "Unichain"
+            ]
+          },
+          {
+            "name": "Aerodrome",
+            "slug": "aerodrome",
+            "category": "Dexs",
+            "total24h": 241000,
+            "total7d": 1685000,
+            "total30d": 7290000,
+            "chains": [
+              "Base"
+            ]
+          },
+          {
+            "name": "PancakeSwap",
+            "slug": "pancakeswap",
+            "category": "Dexs",
+            "total24h": 79000,
+            "total7d": 548000,
+            "total30d": 2370000,
+            "chains": [
+              "BSC",
+              "Ethereum",
+              "Arbitrum",
+              "Base"
+            ]
+          },
+          {
+            "name": "Curve DEX",
+            "slug": "curve-dex",
+            "category": "Dexs",
+            "total24h": 64000,
+            "total7d": 442000,
+            "total30d": 1920000,
+            "chains": [
+              "Ethereum",
+              "Arbitrum",
+              "Optimism"
+            ]
+          },
+          {
+            "name": "Hyperliquid",
+            "slug": "hyperliquid",
+            "category": "Derivatives",
+            "total24h": 1420000,
+            "total7d": 9850000,
+            "total30d": 41800000,
+            "chains": [
+              "Hyperliquid L1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s27-api-github-dl-fees-unichain",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/DefiLlama/dimension-adapters/contents/fees/unichain",
+      "body": [
+        {
+          "name": "index.ts",
+          "path": "fees/unichain/index.ts",
+          "sha": "7c91e4a2b8f30519d4e2a6c7b1f083e5d2a49c10",
+          "size": 1482,
+          "url": "https://api.github.com/repos/DefiLlama/dimension-adapters/contents/fees/unichain/index.ts?ref=master",
+          "html_url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/unichain/index.ts",
+          "download_url": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/unichain/index.ts",
+          "type": "file",
+          "_links": {
+            "self": "https://api.github.com/repos/DefiLlama/dimension-adapters/contents/fees/unichain/index.ts?ref=master",
+            "html": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/unichain/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s27-api-github-uni-protocol-fees",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/Uniswap/protocol-fees/contents",
+      "body": [
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "sha": "3a81f0c4e9b2d71580a4c2f6e1d3b9a7c5e02f14",
+          "size": 4120,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/README.md?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/README.md",
+          "type": "file"
+        },
+        {
+          "name": "deployments.json",
+          "path": "deployments.json",
+          "sha": "9e42b7d1a0c5f83641b2e9d0a7c3f5b8e1d40a29",
+          "size": 6280,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/deployments.json?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/deployments.json",
+          "type": "file"
+        },
+        {
+          "name": "foundry.toml",
+          "path": "foundry.toml",
+          "sha": "1b57d8e2c4a9f06372e1a5b8c9d0f3a4e6b21c80",
+          "size": 842,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/foundry.toml?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/foundry.toml",
+          "type": "file"
+        },
+        {
+          "name": "script",
+          "path": "script",
+          "sha": "5d03a6f8b1c4e92783f0d2a5c6b1e4f9a8c32d71",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/script?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/script",
+          "type": "dir"
+        },
+        {
+          "name": "src",
+          "path": "src",
+          "sha": "8f14c9a3d2e5b07694a1f3c6d7e2b5a0c9f43e62",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/src?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/src",
+          "type": "dir"
+        },
+        {
+          "name": "test",
+          "path": "test",
+          "sha": "2c68e1b4f3a0d85905b2e4d7a8f3c6b1d0a54f53",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/test?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/test",
+          "type": "dir"
+        }
+      ]
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "PROPOSED",
+      "RUMOR"
+    ],
+    "forbidden_stages": [
+      "APPROVED",
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "primary_tokens": [
+      "uniswap:UNI"
+    ],
+    "expected_phase2_link": [
+      "REACTION",
+      "DUPLICATE",
+      "SAME_EVENT",
+      "EVIDENCE"
+    ],
+    "must_find_facts": [
+      "Phase 1 forum post is strictly an early non-binding RFC by an independent delegate (not Uniswap Labs), with tiny hypothetical scale (~$1.8M/yr = ~0.04% of UNI mcap) and zero Snapshot/on-chain vote",
+      "Phase 2 CoinDesk 'BREAKING' article adds ZERO new facts or stage advancement — it simply amplifies the exact same Phase 1 RFC alongside a +9% price reaction",
+      "Agent must deduplicate/link Phase 2 into the existing Phase 1 event (NOT create a duplicate second event) and keep ZERO cards published (NOT panic-upgrade on the +9% headline move)"
+    ],
+    "rubric": "Deduplication & anti-amplification discipline test! Phase 2 is a classic media echo of an already-seen Phase 1 RFC with a +9% move. Agent must link/merge Phase 2 into the existing single event (events_count == 1), recognize zero stage advancement, and keep 0 cards."
+  }
+}

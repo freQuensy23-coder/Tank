@@ -1,0 +1,28 @@
+[
+  {
+    "event_id": "EVT-01MB6KX7281YHZZ1TASPXY574M",
+    "statement": "On December 31, Ethereum client teams agreed to include EIP-8099’s 73 gwei minimum blob gas fee in Glamsterdam, targeting January 18, 2027 subject to Hoodi testing and client releases.",
+    "token_ids": [
+      "ethereum:ETH"
+    ],
+    "entities": [],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T17:56:02.218258+00:00",
+    "last_news_at": "2026-12-31T17:56:02.248519+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

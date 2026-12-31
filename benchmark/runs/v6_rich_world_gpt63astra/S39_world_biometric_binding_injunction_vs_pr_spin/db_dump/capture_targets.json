@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T18:04:00+00:00",
+    "event_id": "EVT-01MB6MC3M11D9J80RS4A0NTQJE",
+    "priority": 1,
+    "token_id": "world:WLD",
+    "expires_at": "2027-01-03T18:04:00+00:00",
+    "active_from": "2026-12-31T18:04:53.62361+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

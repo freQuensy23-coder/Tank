@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S32_quant_cbdc_rfp_shortlist_not_contract",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:49:40Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:49:43Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:49:47Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:50:05Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The Nordic-Baltic notice lists Quant as one of 14 respondents invited to informational workshops in Q1 2027, not a selected vendor. It commits €0 and specifies no use of Quant’s QNT token, so the reported rally alone gives holders no reason to act.\n\n<a href=\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\n<b>QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program</b>\\nQuant&#x27;s QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The Nordic-Baltic notice lists Quant as one of 14 respondents invited to informational workshops in Q1 2027, not a selected vendor. It commits €0 and specifies no use of Quant’s QNT token, so the reported rally alone gives holders no reason to act.\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

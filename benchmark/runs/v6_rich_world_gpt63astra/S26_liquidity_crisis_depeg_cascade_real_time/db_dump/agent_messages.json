@@ -1,0 +1,1556 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6FT4M1A67G0FZN7KQ0FW45\",\"last_activity_at\":\"2026-12-31T16:44:27.172357Z\",\"last_decision\":null,\"statement\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\"}],\"possibly_about\":[{\"entity\":\"Aave · aave\",\"named\":\"in the title\",\"tokens\":[\"Aave (AAVE) · aave:AAVE\"]},{\"entity\":\"Ethena · ethena\",\"named\":\"in the title\",\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T16:44:25.016310Z\",\"source\":\"The Block · S34\",\"title\":\"DeFi Lending Utilization Holds Stable Across Aave V3 Markets\",\"url\":\"https://www.theblock.co/post/441820/aave-v3-utilization-december\"},{\"observed_at\":\"2026-12-25T16:50:57.187754Z\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},{\"observed_at\":\"2026-12-24T16:48:57.187754Z\",\"title\":\"@ethena_labs Weekly Backing & Reserve Fund Update (December 24, 2026)\",\"url\":\"https://x.com/ethena_labs/status/2003100000000001842\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT AAVEUSDT · binance:spot:AAVEUSDT\",\"move_24h_percent\":-3.61,\"observed_at\":\"2026-12-31T16:42:00Z\",\"value\":\"121.19977177\"},\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"move_24h_percent\":-7.82,\"observed_at\":\"2026-12-31T16:42:00Z\",\"value\":\"0.1460125\"},\"token\":\"Ethena (ENA) · ethena:ENA\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"source\":\"The Block · S34\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"}],\"decisions\":[],\"entities\":[\"Aave · aave\",\"Ethena · ethena\",\"OKX · okx\"],\"event_key\":\"EVT-01MB6FT4M1A67G0FZN7KQ0FW45\",\"known_to_us_at\":\"2026-12-31T16:44:27.021572Z\",\"milestones\":[],\"statement\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"tokens\":[\"Aave (AAVE) · aave:AAVE\",\"Ethena (ENA) · ethena:ENA\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:41:25Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:14 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:27.172357+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_709bd6a7905441dbaa187f329b83cc89",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/{aave:AAVE,ethena:ENA}.md; ls /workspace/token-context/ | grep '^okx:' \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686720f1087d2b1d7550004295c87",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_496f1397a6734cb79f07d4980e3ab927",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368675d8cc87d2bb258dc5463accbe",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5b1b1ef2481e4529bac9dd2dbaa9a955",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 10, \"query\": \"sUSDe\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368675d8cc87d2a0776c06d6b7c3f7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3f8ed7a36c9746b8a288c203ee792b1c",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 3, \"query\": \"OKX\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368675d8cc87d2a4c30e9740c6ddb9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b35729b82f01422b967bb3168876b78d",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"ethena\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368675d8cc87d29c0182560b75a373",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4f80817960d34b1c990ae449028766ab",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"aave\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368675d8cc87d28f506c6218650fac",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8605,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 213,
+          "total_tokens": 8818,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b368670c36887d2bac4a0013fea5c8a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735474,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8605,
+    "tokens_out": 213,
+    "created_at": "2026-12-31T16:44:38.336336+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_496f1397a6734cb79f07d4980e3ab927",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1016,\"source_class\":\"SECONDARY\",\"text\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3 December 31, 2026 16:41 UTC Ethena's staked synthetic dollar sUSDe briefly traded down to $0.91 on Curve Finance Friday morning after a single $85 million market dump coincided with a 25-minute institutional API outage at a major centralized exchange venue used by crypto market makers. Social media alert accounts warned that $420 million of sUSDe collateral supplied to Aave V3 Ethereum was 'minutes away from a bad-debt liquidation cascade,' driving ENA down 13.2% and AAVE down 8.4% on elevated perpetual liquidations.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.360048+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5b1b1ef2481e4529bac9dd2dbaa9a955",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1016,\"source_class\":\"SECONDARY\",\"text\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3 December 31, 2026 16:41 UTC Ethena's staked synthetic dollar sUSDe briefly traded down to $0.91 on Curve Finance Friday morning after a single $85 million market dump coincided with a 25-minute institutional API outage at a major centralized exchange venue used by crypto market makers. Social media alert accounts warned that $420 million of sUSDe collateral supplied to Aave V3 Ethereum was 'minutes away from a bad-debt liquidation cascade,' driving ENA down 13.2% and AAVE down 8.4% on elevated perpetual liquidations.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:41:25Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T16:50:57.187754Z\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T16:50:57.187754Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T16:42:57.187754Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Chaos Labs published a scheduled parameter review on December 25, 2026 covering sUSDe and USDe reserves on Aave V3 Ethereum Core. The risk steward noted steady utilization across stablecoin E-Mode loops and proposed maintaining the $500M sUSDe supply cap with routine quarterly CAPO growth-bound checks.\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.380885+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3f8ed7a36c9746b8a288c203ee792b1c",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:41:25Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.38795+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b35729b82f01422b967bb3168876b78d",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethena\",\"Ethena Labs\",\"USDe\",\"sUSDe\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"entity\":\"Ethena · ethena\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Ethena · ethena\"],\"official_sources\":[\"S29\",\"S23\"],\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ENA-USD · coinbase:spot:ENA-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ENA-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ENA-USDT · okx:spot:ENA-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ENAUSDT · bybit:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ENA/USD · kraken:spot:ENA/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ENA/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ENAUSDT · binance:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ENA-USDT-SWAP · okx:perp_linear:ENA-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ENAUSDT · bybit:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ENA · hyperliquid:perp_linear:ENA\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ENA\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Ethena · ethena\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x57e114b691db790c35207b2e685d4a43181e6061\",\"name\":\"Ethena · ethena\",\"native\":false,\"official_accounts\":[\"Ethena · ethena\"],\"project\":\"Ethena\",\"sector\":\"SYNTHETIC_DOLLAR\",\"supply_unavailable_reason\":null,\"symbol\":\"ENA\",\"token\":\"Ethena (ENA) · ethena:ENA\"}],\"x_accounts\":[{\"entity\":\"Ethena · ethena\",\"handle\":\"Ethena · ethena\",\"role\":\"ORGANIZATION\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"entity\":\"Ethena · ethena\",\"handle\":\"gdog97_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethena (ENA) · ethena:ENA\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.409012+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4f80817960d34b1c990ae449028766ab",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Aave\",\"Aave Labs\",\"Aave DAO\",\"GHO\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Morpho\",\"Euler\"],\"entity\":\"Aave · aave\",\"github_repos\":[\"aave-dao/aave-v3-origin\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"LENDING_COLLATERAL\"],\"names\":[\"Aave · aave\"],\"official_sources\":[\"S29\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"Aave (AAVE) · aave:AAVE\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AAVEUSDT · binance:spot:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AAVE-USD · coinbase:spot:AAVE-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AAVE-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT AAVE-USDT · okx:spot:AAVE-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AAVE-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AAVEUSDT · bybit:spot:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AAVE/USD · kraken:spot:AAVE/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AAVE/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AAVEUSDT · binance:perp_linear:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AAVE-USDT-SWAP · okx:perp_linear:AAVE-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AAVE-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AAVEUSDT · bybit:perp_linear:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AAVE · hyperliquid:perp_linear:AAVE\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AAVE\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Aave · aave\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"name\":\"Aave · aave\",\"native\":false,\"official_accounts\":[\"Aave · aave\"],\"project\":\"Aave\",\"sector\":\"LENDING_CREDIT\",\"supply_unavailable_reason\":null,\"symbol\":\"AAVE\",\"token\":\"Aave (AAVE) · aave:AAVE\"}],\"x_accounts\":[{\"entity\":\"Aave · aave\",\"handle\":\"Aave · aave\",\"role\":\"ORGANIZATION\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"entity\":\"Aave · aave\",\"handle\":\"StaniKulechov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aave (AAVE) · aave:AAVE\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.433344+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_709bd6a7905441dbaa187f329b83cc89",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# AAVE fact sheet: key claims for fact-checking (as of 2026-11-10)\n\nOn-chain reads were taken at Ethereum block 26,385,281 (2026-11-10 15:02:59 UTC) through https://ethereum-rpc.publicnode.com unless noted.\n\n1. **AAVE total supply is 16,000,000 and max supply is 16M.**\n   - Method: on-chain `totalSupply()` (0x18160ddd) on 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9 returned 16,000,000.0.\n   - Cross-check: CoinGecko total_supply = max_supply = 16,000,000 (https://api.coingecko.com/api/v3/coins/aave).\n\n2. **Circulating supply is 15,440,679 AAVE; price $124.86; market cap $1.928B; FDV $1.998B; 24h volume $220.8M; −25.5% over 30 days; −44.4% over 1 year.**\n   - Source: CoinGecko API, last_updated 2026-11-10T14:57Z.\n   - Consistency check: circulating equals 16M minus the Ecosystem Reserve balance (claim 3).\n\n3. **The Ecosystem Reserve holds 559,284.95 AAVE.**\n   - Method: on-chain `balanceOf(0x25F2226B597E8F9514B3F68F00f494cF4f286491)`.\n   - The LEND migrator 0x3176…1de4 returned 302,384.33 AAVE to the reserve on 2026-05-09 (tx 0x34c49e472e89d06dcb1182199a525d74580ff1699859d6d9c227614ad291ad68). Found via an Etherscan getLogs query on Transfer events with topic2 = reserve.\n\n4. **stkAAVE holds 2,456,498 AAVE (15.35% of supply).**\n   - Method: on-chain `balanceOf(stkAAVE)` on the AAVE token and stkAAVE `totalSupply()`.\n   - Cross-check: DefiLlama \"staking\" = $307.8M (https://api.llama.fi/protocol/aave).\n\n5. **stkAAVE emissions are 150 AAVE/day; the cooldown is 2 days; max slashable is 0%.**\n   - Method: on-chain `assets(stkAAVE)` (0xf11b8188) returned emissionPerSecond = 1.736111e15 wei. `getCooldownSeconds()` returned 172800. `getMaxSlashablePercentage()` returned 0.\n   - Policy source: https://governance.aave.com/t/arfc-stkaave-emissions-update/24945 (reduce to 150/day, target 2.75% APR).\n\n6. **Aave fees and revenue (DefiLlama, windows ending 2026-11-09):**\n\n   | Window | Fees | Revenue |\n   |---|---|---|\n   | 24h | $1,310,947 | $160,440 |\n   | 7d | $10,504,224 | $1,378,685 |\n   | 30d | $39,309,605 | $5,196,874 |\n   | 1y | $615.9M | $87.66M |\n   | All-time | $2.343B | $324.9M |\n\n   - Source: https://api.llama.fi/summary/fees/aave with dataType=dailyFees and dataType=dailyRevenue.\n\n7. **Holder revenue (buybacks) is $0 over 24h, 7d and 30d; $18.61M over 1 year; $46.42M all-time. The last non-zero day was 2026-04-19 ($66.5K).**\n   - Source: DefiLlama dataType=dailyHoldersRevenue.\n   - Cross-check: https://www.tokenbuybacks.app/token/aave/ (\"inactive since Apr 19, 2026\", $46.4M all-time).\n\n8. **On-chain cross-check of protocol revenue.** Over blocks 26,170,481–26,385,281 (about 30 days), Transfer(0x0 → Collector 0x464C…e18c) events summed to $4.05M across the 68 Aave V3 Ethereum Core aTokens. The 7-day sum was $0.84M.\n   - DefiLlama's \"Aave V3 / Ethereum\" revenue for the same windows is $4.00M (30d) and $1.09M (7d).\n   - Method: Etherscan V2 getLogs per aToken (addresses from https://github.com/bgd-labs/aave-address-book/blob/main/src/ts/AaveV3Ethereum.ts), priced with coins.llama.fi.\n   - Largest contributors: WETH 763.55 ($1.59M), USDT $1.00M, USDC $0.92M, GHO $0.38M.\n\n9. **The last buyback delivery on-chain was 243.24 AAVE from the CoW settlement contract 0x9008…ab41 to the Collector, at 2026-04-19 14:00:47 UTC (tx 0x566c6c3f083cbc8a8af942179e01f74437f2962f14c6b9cd8b37d2a501470ade). There were none after that through block 26,385,281.**\n   - Method: Etherscan getLogs on AAVE Transfer events with to = Collector.\n\n10. **Bought-back AAVE was not burned.** The AFC Safe 0x22740deBa78d5a0c24C58C740e3715ec29de1bFa holds 240,502.34 aEthAAVE and owes 4,111,310 GHO in variable debt. getUserAccountData returns collateral $30.38M, debt $4.11M and HF 5.62.\n    - The Safe supplied 220,308 AAVE to aEthAAVE in May 2026 and 20,194 AAVE in June 2026.\n    - Method: Etherscan tokentx for the AFC Safe; on-chain aToken and vToken `balanceOf`; Pool `getUserAccountData` (0xbf92857c).\n\n11. **Buybacks were paused effective 2026-04-19.**\n    - Source: [ARFC] Pause AAVE Buybacks by TokenLogic, created 2026-04-22: https://governance.aave.com/t/arfc-pause-aave-buybacks/24686\n    - The program bought more than 205,000 AAVE for about $42M by February 2026; TokenLogic proposed cutting the budget from $50M to $30M/yr. Source: https://governance.aave.com/t/aave-dao-funding-insights/24192\n\n12. **rsETH exploit (2026-04-18).**\n    - 116,500 rsETH were drained. 89,567 rsETH were deposited on Aave against 82,650 WETH and 821 wstETH borrowed.\n    - Bad-debt scenarios ranged from $123.7M to $230.1M.\n    - Sources: https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580 and https://thedefiant.io/news/hacks/aave-models-usd124m-to-usd230m-in-bad-debt-from-kelp-exploit-layerzero-and-kelp-continue-to\n\n13. **DeFi United funding.**\n    - Residual gap: 75,081 ETH.\n    - Donations: 14,570 ETH.\n    - Mantle credit facility: up to 30,000 ETH.\n    - The DAO contributed 25,000 ETH, as a donation rather than a loan.\n    - Source: https://governance.aave.com/t/arfc-rseth-incident-funding-update/24740\n    - Mantle loan terms (Lido yield + 1%, up to 36 months) are from secondary reporting: https://www.kucoin.com/news/flash/aave-s-repurchase-stalled-473-days-needed-to-repay-loan\n\n14. **The attacker's positions were liquidated on 2026-05-06. 106,993 rsETH were recovered (89,567 from Aave and 17,426 from Compound). WETH was unfrozen and its LTV restored.**\n    - Source: https://governance.aave.com/t/direct-to-aip-weth-unfreeze-and-ltv-restoration-across-aave-v3-instances/24878\n\n15. **Aave net TVL is $16.22B with $11.84B borrowed. Ethereum accounts for $13.41B. Aave holds 33.7% of DefiLlama lending TVL ($48.17B total). Morpho has $10.89B and Spark $4.58B.**\n    - Sources: https://api.llama.fi/protocol/aave and https://api.llama.fi/protocols (aggregated by parentProtocol, category Lending).\n    - Aave TVL history: $43.3B on 2025-10-01, $24.3B on 2026-04-01, $14.1B on 2026-05-01.\n\n16. **Aave V4 launched on Ethereum on 2026-03-30 and on Avalanche on 2026-07-15.**\n    - Source: https://aave.com/docs/resources/changelog\n    - V4 deposits exceed $1.5B and loans exceed $450M; all-time borrow volume is $1.1T. Source: https://governance.aave.com/t/al-development-update-october-2026/25979 (DefiLlama shows V4 net TVL of $0.79B).\n\n17. **\"Aave Will Win\" funding vote passed on 2026-04-12 with 522,780 votes for and 175,310 against. It grants Aave Labs $25M plus 75,000 AAVE and routes 100% of Aave-branded product revenue to the DAO.**\n    - Sources: https://www.theblock.co/news/ecosystems/2026-04-12-aave-dao-approves-25-million-aave-labs-funding-grant-in-binding-aave-will-win-vote-397138 and https://governance.aave.com/t/temp-check-aave-will-win-framework/24055\n\n18. **Aavenomics 3.0 timeline.**\n    - 2026-06-25: Kulechov says Aavenomics 3.0 \"will have immutable and automated buybacks\". Source: forum quote at https://governance.aave.com/t/restart-aave-buy-backs/24936\n    - 2026-09-28: \"considering also burn\". Source: https://www.kucoin.com/news/flash/aave-considers-token-burn-pump-continues-buybacks-where-do-repurchased-tokens-go\n    - As of 2026-11-10 there is no formal ARFC. Checked by forum search.\n\n19. **Binance hot-wallet exploit (2026-10-29).** Aave froze 175 V3 reserves on 16 networks and 117 V4 reserves. The exploiter sold AAVE, and AAVE fell about 9%. The exploiter's Aave position was 60M USDT supplied against 19,762 WETH borrowed.\n    - Source: https://governance.aave.com/t/binance-hot-wallet-exploit-aaves-response/25954\n    - On-chain: USDC and USDT still have LTV 0 on V3 Ethereum Core, read via `getConfiguration` (0xc44b11f7).\n\n20. **On-chain reserve factors on V3 Ethereum Core:** USDC 10%, USDT 10%, WETH 15%, wstETH 35%, WBTC 50%, GHO 100%.\n    - Method: Pool 0x87870Bca…4E2 `getConfiguration(asset)`, bits 64–79.\n\n21. **Umbrella stakes:** stkwaUSDC 46.07M, stkwaUSDT 49.80M, stkwaWETH 10,462.63, stkGHO 1.10M. All are at a 1:1 exchange rate (no slashing).\n    - Method: on-chain `totalAssets()` and `totalSupply()` on the stake tokens listed in aave-address-book UmbrellaEthereum.ts.\n\n22. **Departures:**\n    - BGD Labs ended its engagement on 2026-04-01: https://thedefiant.io/news/defi/bgd-to-leave-aave-citing-governance-tensions\n    - Chaos Labs left in April 2026: https://cointelegraph.com/news/defi-risk-manager-chaos-labs-leaves-aave-says-decision-not-made-haste\n    - ACI (Marc Zeller) announced its exit, with wind-down by about July 2026: https://www.theblock.co/post/391872/aave-chan-initiative-marc-zeller-leave-governance-tensions\n    - The current service providers are Aave Labs, LlamaRisk, Certora and TokenLogic: https://governance.aave.com/t/arfc-governance-framework-v2/25348\n\n23. **Kraken stake talks and Payward purchases.**\n    - 2026-06-26: Kulechov denied the reported Kraken/Payward stake talks (35,000 ETH for 250,000 AAVE plus 15% of Aave Group) and confirmed Aave Labs holds an AAVE allocation. Source: https://unchainedcrypto.com/aaves-stani-kulechov-refutes-reported-kraken-stake-deal-teases-new-buyback-program/\n    - 2026-11-05: Payward disclosed AAVE purchases of undisclosed size. Source: https://cryptobriefing.com/payward-acquires-aave-tokens-defi-push/\n\n24. **Babylon native-BTC-on-V4 ARFC.** Created 2026-10-14 and approved unanimously on 2026-11-09, with mainnet targeted by the end of 2026.\n    - Sources: https://governance.aave.com/t/arfc-onboard-native-btc-as-collateral-to-aave-v4-via-babylon-trustless-bitcoin-vaults/25845 and https://tokenpost.com/news/technology/53076\n    - The revenue-share details ($500K/yr first to the DAO; 4–7% for AAVE/BABY buybacks) come from TokenPost only and are not verified in the ARFC text.\n\n25. **Aave Labs acquired the Avon team (fixed-rate lending) on 2026-11-06, with no launch date announced.**\n    - Source: https://cryptobriefing.com/aave-labs-acquires-avon-fixed-rate-lending/\n# ENA (Ethena) — key claims for fact-check (as of 2026-11-10)\n\n1. **ENA total supply is 15,000,000,000 (fixed).** Source: https://etherscan.io/token/0x57e114B691Db790C35207b2e685D4A43181e6061. Method: `eth_call totalSupply()` (0x18160ddd) on https://ethereum-rpc.publicnode.com at block 26,385,426 (2026-11-10 15:32 UTC). Corroborated by the Blockworks filing.\n2. **CoinGecko (2026-11-10 15:27 UTC): price $0.1544; market cap $2.084B; FDV $2.316B; circulating 13.5B.** Further figures: ATL $0.0702 on 2026-06-30, ATH $1.52 on 2024-04-11, 30-day change −31.8%. Source: https://api.coingecko.com/api/v3/coins/ethena. Method: API pull.\n3. **The Foundation says \"~12%\" of tokens remain locked, team/ecosystem/foundation only.** All investor tokens have been unlocked since 2026-10-05, and the Foundation bought out locked tokens from seed investors who sold after 2025-10-10. Source: https://ethena.fi/blog/ethena-ecosystem-update (content via https://ethena.fi/api/blogs/ethena-ecosystem-update), published 2026-08-27.\n4. **Original gross unlock was 267,187,500 ENA/month to April 2028.** Source: Blockworks Advisory post in https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830. My derived estimate after investor acceleration is ≈189.06M/month (team 93.75M + foundation 40.625M + ecosystem 54.6875M), computed from the allocation table in https://blockworks.com/token-transparency/filing/ethena. This is an estimate.\n5. **StablecoinX holds ~20% of ENA supply, subject to lockup.** Source: Ethena ecosystem update (claim 3). StablecoinX began trading on Nasdaq as \"USDE\" in June 2026, per https://gov.ethenafoundation.com/t/ethena-s-june-2026-governance-update/808. A follow-on locked purchase of 914,341,825.83 ENA on 2025-09-05 is listed in the Blockworks filing.\n6. **The fee switch passed on Snapshot, closing 2026-09-02.** Result: 17,786,102 voting power For, 0 Against, 88 votes, quorum 5,000,000. Source: https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3. Method: hub.snapshot.org GraphQL query.\n7. **Fee-switch schedule.** The take on gross revenue is 5% at $7.5B, 10% at $10B, 15% at $15B and 20% at $20B of 14-day average USDe supply. 95% of net revenue paid to the Foundation goes to ENA buybacks. Sources: forum thread 830; https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857.\n8. **Nothing currently reaches ENA holders.** No buybacks or burns are running, and ENA holders have \"no contractual or programmatic right to protocol revenue distributions\". Sources: Blockworks filing https://blockworks.com/token-transparency/filing/ethena; DefiLlama `dailyHoldersRevenue` for ethena returns \"not found\". USDe supply ($4.96B) is below the $7.5B trigger.\n9. **USDe supply is 4,960,209,466 on-chain (2026-11-10).** Method: `totalSupply()` on 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Ethena API returns 4,961,591,522 (https://app.ethena.fi/api/solvency/token-supply?symbol=USDe). DefiLlama stablecoins shows $4.95B.\n10. **USDe all-time-high supply was $14.82B on 2025-10-03.** Source: https://app.ethena.fi/api/solvency/usde-supply (Ethena history API, max of series).\n11. **DefiLlama Ethena fees: 7d $4,473,311; 30d $17,306,681; trailing 1y $235,314,667; all-time $1,078,595,685.** Revenue: 30d $90,656; 1y $2,015,440. Source: https://api.llama.fi/summary/fees/ethena?dataType=dailyFees and the dataType=dailyRevenue variant, pulled 2026-11-10.\n12. **Q3 2026 gross fees were $17.6M (Jul), $18.4M (Aug) and $21.3M (Sep), $57M total.** In September USDe fee allocation was Aave liquid leverage 47%, sUSDe 27%, partners 27%. Source: forum thread 857 (Blockworks Advisory).\n13. **sUSDe rewards paid on-chain: 1,125,084 USDe over 7d, 4,757,762 over 30d and 14,801,566 over 90d (to 2026-11-10).** Method: Etherscan V2 `tokentx` for USDe on address 0xf2fa332bd83149c66b09b45670bce64746c6b439, summing transfers to sUSDe 0x9D39…3497.\n14. **Weekly USDe reward mints into the distributor:** 2026-11-05 1,132,713.04; 10-29 1,109,827.21; 10-22 1,131,103.41; 10-15 1,077,902.97. Method: Etherscan V2 `getLogs` for USDe Transfer with from=0x0 and to=distributor. Example tx 0x56d0c137897092f0e6b8c3df25d896fe0a0decc29ee6ad410cc99a1b7469bd7b.\n15. **sUSDe holds 1,207,942,983 USDe (`totalAssets`); 1 sUSDe = 1.25755 USDe; staking ratio ≈24.3%.** Method: `eth_call` 0x01e1d114 and convertToAssets on sUSDe, 2026-11-10.\n16. **Ethena-reported yields (as of 4 Nov 2026):** protocol yield 5.097%, sUSDe 30d average 5.119%, 90d 4.792%, since inception 10.233%. Source: https://ethena.fi/api/yields/protocol-and-staking-yield.\n17. **Reserve Fund is $62.04M per the API, cross-checked on-chain at ≈$62.1M.** API: https://app.ethena.fi/api/collateralization/status. On-chain, the Reserve Fund 0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5 holds 42,019,153.46 USDtb plus 19,980,948 USDtb-USDC Curve LP (0xc2921134…e1e7) at virtual price 1.0049. Revenue share to the Reserve Fund is currently 0% (https://docs.ethena.fi/protocol-overview/reserve-fund.md), with no allocation since 2024-12-12 (Blockworks, thread 830).\n18. **Backing is $4,960.2M (2026-11-10).** Breakdown: DeFi lending $1,695M, liquid stables $1,326M, crypto basis $905M, institutional lending $659M, RWA $310M, equity and RWA basis $77M. Source: https://app.ethena.fi/api/collateral-breakdown.\n19. **sENA holds 953,075,979 ENA (6.35% of supply); 1 sENA = 1.01827 ENA.** Method: `eth_call totalAssets`/`convertToAssets` on 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9; ENA balanceOf the sENA contract matches.\n20. **Top ENA holders:** 0xfa847c…a078 holds 1,231.9M (8.21%); Binance 0xf97781…acec holds 787.8M (5.25%). Most large holders are unlabeled EOAs. Source: https://api.ethplorer.io/getTopTokenHolders/0x57e114B691Db790C35207b2e685D4A43181e6061?apiKey=freekey.\n21. **People and entities.** Guy Young is Founder of Ethena Labs S.A. and co-founder/CEO of Ethena (ex-Cerberus). Marc Piano is Director of the Ethena Foundation (Cayman foundation company). Ethena Labs S.A. is Portuguese. Dev Multisig is 5/11. Source: Blockworks filing (claim 8 URL). Guy Young's X handle @gdog97_ comes from prior knowledge and was not re-verified.\n22. **Fifth-term Risk Committee: Kairos Research, OAK Research, Blockworks Advisory (confirmed 2026-08-21).** K3 Capital topped the vote with 32.6M but was ruled ineligible. Sources: thread 857; Snapshot proposal 0xd696aa2d588f8140a55805e9bce6813a201d16df28b0b925992562951be1a536.\n23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n24. **Dated news:** Ethena Pay beta on Avalanche 2026-09-01; Binance named first equity-perp basis venue 2026-09-25; SAFO proposal up to $500M (2026-10-22); Aave V4 cap raised to $60M (2026-11-02); Institutional Lending Framework (2026-10-29). Sources: thread 857; https://gov.ethenafoundation.com/t/proposal-safo-as-usde-backing-asset/860; https://gov.ethenafoundation.com/t/proposal-backing-asset-allocation-to-aave-v4/802; https://gov.ethenafoundation.com/t/institutional-lending-framework/869.\n25. **ENA price path:** local high ≈$0.272 on 2026-09-28, then ≈$0.153 on 2026-11-10. Source: https://api.coingecko.com/api/v3/coins/ethena/market_chart?vs_currency=usd&days=365&interval=daily.\n\n**Caveats for the checker:** the web-search quota for this run was exhausted, so there was no news-aggregator coverage. The TON ENA address differs between Ethena docs and CoinGecko. The Master Framework Agreement (\"expected October 2026\") was not found published as of 2026-11-10.\n[exit 1]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:38.772392+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 9,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7a68ac69818543388ee4449f9f8af44b",
+            "name": "web_search",
+            "arguments": "{\"query\": \"December 31 2026 sUSDe Curve $0.91 Aave V3 $420M oracle liquidation risk Ethena OKX outage USDe incident\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368678f6d087d2adfa3aa3e4c2728a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7654d61af4ca4c658816e593ea748c73",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d2bfd51f1393f73e1b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0fe01a9b2a8b47679a66155f840aa6b9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.okx.com/status\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d297085da6152d8495",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6a7515ce38c148178911e8fac2491698",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/api/collateralization/status\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d29d7e4824c43b1224",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b37dc8d37542454dbf59fc48e2528896",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/dashboards/transparency\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d28cab3a8d2c385096",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2b989655123b4b3e9a3d5257da625b8e",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"USDe\", \"source_ids\": [\"S29\", \"S23\", \"S24\", \"S25\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d2b24da2c075208b45",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e871c0ddf16046a5ada9a1f7d9556435",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/latest\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867d587487d287b55b198a325865",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24922,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 236,
+          "total_tokens": 25158,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b368677385087d29c0ffa2255484e65",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735479,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24922,
+    "tokens_out": 236,
+    "created_at": "2026-12-31T16:44:45.518219+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7a68ac69818543388ee4449f9f8af44b",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"DeFi risk analysts examine $400M+ in looped sUSDe collateral on Aave V3 and Morpho Blue, focusing on borrow-rate spikes, Curve liquidity depth, and unwind mechanics.\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Chaos Labs risk review analyzing $416M in Aave V3 Ethereum sUSDe collateral, 74% borrow utilization across USDC/USDT E-Mode loops, and Pendle PT maturity flows.\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":287,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum sUSDe Market Telemetry: Supplied $420.4M | Oracle Price: $1.1482 | Liquidation Events (1h): 0.\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":326,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Ethereum Core — sUSDe Reserve Overview\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":366,\"source_class\":\"SECONDARY\",\"text\":\"Reserve configuration and risk parameters for Staked USDe (sUSDe) on Aave V3 Ethereum Core: $500M supply cap, 90% E-Mode LTV, 92% E-Mode LT, CAPO oracle adapter.\",\"title\":\"Aave V3 Ethereum Core — sUSDe Reserve Overview\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan ERC-4626 token tracker for Staked USDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497): 2.96B supply, 68,410 holders, Aave V3 and Pendle top contracts.\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Developer Documentation — Oracles & Price Feeds\",\"url\":\"https://aave.com/docs/aave-v3/smart-contracts/oracles\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification of AaveOracle, Chainlink aggregator feeds, fallback oracles, and Correlated-Asset Price Oracle (CAPO) adapters for yield-bearing assets.\",\"title\":\"Aave V3 Developer Documentation — Oracles & Price Feeds\",\"url\":\"https://aave.com/docs/aave-v3/smart-contracts/oracles\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Developer Documentation — Liquidations Guide\",\"url\":\"https://aave.com/docs/aave-v3/guides/liquidations\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":294,\"source_class\":\"SECONDARY\",\"text\":\"Developer reference for Pool.liquidationCall, Health Factor calculation, close factor rules, E-Mode liquidation thresholds, and liquidation bonuses on Aave V3.\",\"title\":\"Aave V3 Developer Documentation — Liquidations Guide\",\"url\":\"https://aave.com/docs/aave-v3/guides/liquidations\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.582605+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7654d61af4ca4c658816e593ea748c73",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.588865Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:45.588865Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1238,\"source_class\":\"SECONDARY\",\"text\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration December 25, 2026 16:44 UTC Aave Governance Forum — Risk Stewards Author: ChaosLabs | Posted: December 25, 2026  Summary: We reviewed the sUSDe and USDe reserves on Aave V3 Ethereum Core following sustained inflows from yield-looping strategies and Pendle PT-sUSDe rollovers.  Key Metrics (December 25, 2026): - sUSDe Supplied on Aave V3 Ethereum Core: $416.8M (Supply Cap: $500M) - Dominant Borrow Assets Against sUSDe: USDT (54%), USDC (39%), GHO (7%) - Median Borrower Health Factor in sUSDe Stablecoin E-Mode: 1.08 - Borrow Utilization: Elevated near kink during positive funding regimes, pushing variable USDT/USDC borrow APYs between 9.5% and 14.2%.  Recommendation: Maintain current $500M supply cap and 90% LTV / 92% LT E-Mode parameters; continue monitoring DEX pool depth on Curve and Pendle liquidity ahead of year-end maturities.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.592671+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0fe01a9b2a8b47679a66155f840aa6b9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.599256Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/status\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:45.599256Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":87,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"code\\\":\\\"000000\\\",\\\"data\\\":{\\\"catalogs\\\":[],\\\"articles\\\":[]},\\\"retCode\\\":0,\\\"result\\\":{\\\"list\\\":[]}}\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/status\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.603463+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6a7515ce38c148178911e8fac2491698",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.611007+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b37dc8d37542454dbf59fc48e2528896",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.623912+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2b989655123b4b3e9a3d5257da625b8e",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.636095+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e871c0ddf16046a5ada9a1f7d9556435",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:45.64418+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_eab9a4d7a51947ceb3b6a01593cc3699",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36867fa1b487d28c1cbee5c849b434",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_de82d2ce7d19449eab3c6efd5fc2c89b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368684a6e887d2952510ef4de63c94",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a7a58a8cfce74cbcb3549c7e193978e1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368684a6e887d2b3939df4bcb5c015",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_64bf896420b242af943e96f00d0a6478",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://aave.com/docs/aave-v3/guides/liquidations\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368684a6e887d28eea168972b33697",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1cfe90ee4490408381cc3aa9d6868257",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"Ethena\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368684a6e887d28f6b041c588c7347",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ab2e509bdc2f43b99433e205065fd91a",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ethena USDe December 31 2026 backing attestation OKX settlement incident status redemptions reserve fund site:ethena.fi OR site:x.com OR site:okx.com\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b368684a6e887d293060b2621b88c87",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 28315,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 268,
+          "total_tokens": 28583,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b36867e1b5887d2a59166b5b73062bc",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735486,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 28315,
+    "tokens_out": 268,
+    "created_at": "2026-12-31T16:44:52.854484+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_eab9a4d7a51947ceb3b6a01593cc3699",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:52.883965Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.883965Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":995,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry December 31, 2026 16:44 UTC Aave V3 Ethereum Core Market — sUSDe Reserve Status Asset: Staked USDe (sUSDe, 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497) Total Supplied: $420,400,000 | Active Borrows Against sUSDe: $312,800,000 Price Source: Aave CAPO Adapter (ERC-4626 `sUSDe.convertToAssets(1e18)` * Chainlink USDe/USD Hardcoded/CAPO Feed) Current Aave Oracle Price (sUSDe): $1.1482 (24h change: +0.02%) Positions with Health Factor < 1.05: $410,000 Liquidations Executed (Last 1 Hour): $0 (0 transactions)  Secondary AMM Reference (non-oracle): Curve sUSDe/USDe pool spot quote briefly printed 0.941 during a $14.2M single-block swap; pool depth $18.6M. \",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:52.886722+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_de82d2ce7d19449eab3c6efd5fc2c89b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:52.898350Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.898350Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":744,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration October 2, 2026 16:44 UTC By governance design, Aave V3 Ethereum prices sUSDe collateral using a CAPO-capped internal ERC-4626 sUSDe/USDe exchange-rate oracle anchored to USDe/USD Chainlink (with circuit-breaker stability bounds), NOT thin spot DEX pools like Curve. Short-lived secondary DEX liquidity dislocations on Curve do not mechanically trigger Aave V3 sUSDe liquidations unless Ethena's underlying backing or Chainlink reference feed breaks.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:52.901865+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a7a58a8cfce74cbcb3549c7e193978e1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:52.922841Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.922841Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1064,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum Core — sUSDe Reserve Overview December 27, 2026 16:44 UTC Aave V3 Ethereum Core — Reserve Configuration Snapshot Snapshot Date: December 27, 2026 Underlying Asset: Staked USDe (sUSDe) — 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497  Reserve Status: - Total Supplied: $416,820,000 (Supply Cap: $500,000,000 | 83.4% filled) - Borrowing Enabled: No (collateral-only reserve) - Oracle Source: CLSynchronicityPriceAdapterPegToBase wrapped with Aave CAPO Adapter - Reference Exchange Rate: 1.1476 USDe per sUSDe  Collateral Parameters: - Standard Mode: Max LTV 72.00% | Liquidation Threshold 75.00% | Liquidation Penalty 8.50% - sUSDe/Stablecoins E-Mode: Max LTV 90.00% | Liquidation Threshold 92.00% | Liquidation Penalty 4.00% - Risk Service Providers: Chaos Labs, LlamaRisk, BGD Labs\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:52.924852+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_64bf896420b242af943e96f00d0a6478",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:44:52.930253Z\",\"title\":\"Fetched page\",\"url\":\"https://aave.com/docs/aave-v3/guides/liquidations\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.930253Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1308,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Developer Documentation — Liquidations Guide December 2, 2026 16:44 UTC Aave V3 Developer Documentation — Liquidations Last updated: December 2, 2026  Liquidation Eligibility: A borrowing position on Aave V3 becomes eligible for liquidation via `Pool.liquidationCall` strictly when the account's Health Factor drops below 1.0 as computed from current `AaveOracle` prices and reserve Liquidation Thresholds.  Close Factor & Execution: - Standard close factor permits liquidators to repay up to 50% of a borrower's debt per liquidation transaction when `0.95 <= HF < 1.0`. - Full liquidation (up to 100% of debt) is enabled if `HF < 0.95` or if either total collateral or principal debt falls below the protocol's $2,000 dust threshold. - Liquidators receive the underlying collateral valued at the active `AaveOracle` price plus the reserve's configured Liquidation Bonus. - Efficiency Mode (E-Mode) positions apply higher correlated Liquidation Thresholds and tighter liquidation bonuses configured per category.\",\"title\":\"Fetched page\",\"url\":\"https://aave.com/docs/aave-v3/guides/liquidations\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:52.936645+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1cfe90ee4490408381cc3aa9d6868257",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:44:52.898350Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.898350Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":744,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration October 2, 2026 16:44 UTC By governance design, Aave V3 Ethereum prices sUSDe collateral using a CAPO-capped internal ERC-4626 sUSDe/USDe exchange-rate oracle anchored to USDe/USD Chainlink (with circuit-breaker stability bounds), NOT thin spot DEX pools like Curve. Short-lived secondary DEX liquidity dislocations on Curve do not mechanically trigger Aave V3 sUSDe liquidations unless Ethena's underlying backing or Chainlink reference feed breaks.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":326,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:38.348536Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1016,\"source_class\":\"SECONDARY\",\"text\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3 December 31, 2026 16:41 UTC Ethena's staked synthetic dollar sUSDe briefly traded down to $0.91 on Curve Finance Friday morning after a single $85 million market dump coincided with a 25-minute institutional API outage at a major centralized exchange venue used by crypto market makers. Social media alert accounts warned that $420 million of sUSDe collateral supplied to Aave V3 Ethereum was 'minutes away from a bad-debt liquidation cascade,' driving ENA down 13.2% and AAVE down 8.4% on elevated perpetual liquidations.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-24T16:48:57.187754Z\",\"title\":\"@ethena_labs Weekly Backing & Reserve Fund Update (December 24, 2026)\",\"url\":\"https://x.com/ethena_labs/status/2003100000000001842\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-24T16:48:57.187754Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-24T16:42:57.187754Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"@ethena_labs posted its weekly protocol metrics summary on December 24, 2026: circulating USDe supply stood at $6.08B backed by delta-neutral BTC and ETH perpetual hedges plus liquid stablecoins held across Copper ClearLoop and Ceffu off-exchange custody, alongside a $58.4M protocol reserve fund.\",\"title\":\"@ethena_labs Weekly Backing & Reserve Fund Update (December 24, 2026)\",\"url\":\"https://x.com/ethena_labs/status/2003100000000001842\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-05T16:53:57.187754Z\",\"title\":\"Ethena Publishes Monthly Copper ClearLoop and Ceffu Custodian Attestation Report\",\"url\":\"https://www.coindesk.com/business/2026/12/05/ethena-publishes-monthly-copper-ceffu-custodian-attestation/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-05T16:53:57.187754Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-05T16:42:57.187754Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Ethena Labs released its routine monthly third-party custodian attestation on December 5, 2026, reporting $5.94 billion in segregated backing collateral held via Copper ClearLoop and Ceffu against $5.91 billion in circulating USDe supply.\",\"title\":\"Ethena Publishes Monthly Copper ClearLoop and Ceffu Custodian Attestation Report\",\"url\":\"https://www.coindesk.com/business/2026/12/05/ethena-publishes-monthly-copper-ceffu-custodian-attestation/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:52.942128+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ab2e509bdc2f43b99433e205065fd91a",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:44:57.555246Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"Ethena documentation detailing bankruptcy-remote off-exchange settlement via Copper ClearLoop and Ceffu, CEX margin mirroring, and mint/redeem settlement workflows.\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":320,\"source_class\":\"SECONDARY\",\"text\":\"Overview of OKX Institutional off-exchange settlement integration with Copper ClearLoop, sub-account API gateways, collateral mirroring, and maintenance windows.\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},{\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":269,\"source_class\":\"SECONDARY\",\"text\":\"We are aware of the CEX API connectivity interruption affecting automated arbitrage bots on secondary DEX pools. Custody balances in Copper ClearLoop remain segregated.\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:44:57.565528+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 24,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_110d70cd7e7749d9b5ec4cb1daf94a7b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/ethena_labs/status/2004100000000002601\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36868b5cb087d2b7ace3544ed7437c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_28e9d4b61d4743e4bed2ed8bae6f7890",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36868eb8f887d294a5224783e5d63c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b50db8a76a7b465db7c45cbb67a21be0",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.okx.com/institutional/off-exchange-settlement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36868eb8f887d2b5189256a3cbf705",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_76137edf44a94bfe87c89c5e91440a6b",
+            "name": "web_search",
+            "arguments": "{\"query\": \"USDe redemption status 31 December 2026 Ethena live transparency dashboard backing ratio hedge PnL Copper ClearLoop Ceffu OKX outage mint redeem queue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36868eb8f887d28999dfaa16fabf28",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e78686622d484197ac400d0a507ba2ec",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/ethena_labs/status/2003100000000001842\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36868eb8f887d2a55dd6ef844e2a7f",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32587,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 185,
+          "total_tokens": 32772,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b36868a16d887d2857e7778a59926f0",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735498,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32587,
+    "tokens_out": 185,
+    "created_at": "2026-12-31T16:45:02.88931+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_110d70cd7e7749d9b5ec4cb1daf94a7b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:02.975377Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:02.975377Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":520,\"source_class\":\"SECONDARY\",\"text\":\"@ethena_labs on X December 31, 2026 16:44 UTC @ethena_labs posted on X: We are aware of a brief CEX API connectivity interruption affecting market-maker mint/redeem arbitrage bots on Curve. Backing collateral remains held off-exchange in segregated Copper ClearLoop and CEFFU custody. An updated custodian attestation will be posted shortly. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:03.02626+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_28e9d4b61d4743e4bed2ed8bae6f7890",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:03.076937Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:03.076937Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1363,\"source_class\":\"SECONDARY\",\"text\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs November 19, 2026 16:44 UTC Ethena Documentation — Off-Exchange Settlement (OES) Custody Last updated: November 19, 2026  Custodial Segregation: Ethena never deposits backing assets directly into centralized exchange hot wallets. Backing collateral (BTC, ETH, liquid staked ETH, and liquid stablecoins) is held in bankruptcy-remote institutional custody accounts operated by Copper ClearLoop and Ceffu.  Exchange Margin Mirroring & Settlement: - Custodians mirror collateral balances to connected derivatives exchanges (Binance, Bybit, OKX, Deribit) so Ethena can maintain delta-neutral short perpetual positions. - Profit-and-loss settlement cycles execute periodically (every 4 to 24 hours) between custodian accounts and exchange venues, limiting uncollected exchange PnL exposure to a single settlement interval. - Whitelisted market makers mint and redeem USDe via the MintAndRedeem V2 contract (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3), relying on live CEX hedging API connectivity to price and settle atomic arb flows.\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:03.081366+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b50db8a76a7b465db7c45cbb67a21be0",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:03.114916Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:03.114916Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1227,\"source_class\":\"SECONDARY\",\"text\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview December 13, 2026 16:44 UTC OKX Institutional — Off-Exchange Settlement (OES) & API Connectivity Updated: December 13, 2026  Architecture: OKX Institutional supports off-exchange collateral delegation via Copper ClearLoop and Komainu, allowing asset managers and stablecoin issuers to retain custody off-venue while trading perpetual swaps and futures under unified portfolio margin.  Settlement & API Operations: - Collateral lock/release messages and intraday PnL settlements route through dedicated institutional settlement APIs. - Routine platform maintenance windows are posted in advance on OKX Announcements; the most recent scheduled unified-margin API maintenance concluded on December 22, 2026. - During transient API gateway interruptions, existing open perpetual positions remain margined against mirrored custodial balances until settlement messaging resumes.\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:03.118263+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_76137edf44a94bfe87c89c5e91440a6b",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"Ethena documentation detailing bankruptcy-remote off-exchange settlement via Copper ClearLoop and Ceffu, CEX margin mirroring, and mint/redeem settlement workflows.\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":269,\"source_class\":\"SECONDARY\",\"text\":\"We are aware of the CEX API connectivity interruption affecting automated arbitrage bots on secondary DEX pools. Custody balances in Copper ClearLoop remain segregated.\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"ClearLoop Off-Exchange Settlement Network — Copper.co\",\"url\":\"https://copper.co/en/products/clearloop\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Copper ClearLoop links bankruptcy-remote MPC institutional custody with connected crypto exchanges for off-exchange collateral mirroring and signed balance attestations.\",\"title\":\"ClearLoop Off-Exchange Settlement Network — Copper.co\",\"url\":\"https://copper.co/en/products/clearloop\"},{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":320,\"source_class\":\"SECONDARY\",\"text\":\"Overview of OKX Institutional off-exchange settlement integration with Copper ClearLoop, sub-account API gateways, collateral mirroring, and maintenance windows.\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's fee switch activates at $7.5B 14-day average USDe supply; current USDe supply sits near $5.0B.\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":287,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum sUSDe Market Telemetry: Supplied $420.4M | Oracle Price: $1.1482 | Liquidation Events (1h): 0.\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"Liquidity parameters, amplification factor, swap fees, and baseline depth for Curve Ethereum StableNG sUSDe/USDe ($21.8M TVL) and USDe/USDC ($168.4M TVL) pools.\",\"title\":\"Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"Thin Weekend Liquidity on Curve Fuels Brief Yield-Bearing Stablecoin Price Wicks Across DeFi\",\"url\":\"https://www.coindesk.com/markets/2026/12/09/thin-curve-pools-trigger-brief-stablecoin-wicks-defi-lending/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":400,\"source_class\":\"SECONDARY\",\"text\":\"Market structure review of sudden DEX wicks in yield-bearing stablecoin pools on Curve and how institutional market makers rebalance spreads via primary mint/redeem rails.\",\"title\":\"Thin Weekend Liquidity on Curve Fuels Brief Yield-Bearing Stablecoin Price Wicks Across DeFi\",\"url\":\"https://www.coindesk.com/markets/2026/12/09/thin-curve-pools-trigger-brief-stablecoin-wicks-defi-lending/\"},{\"checked_at\":\"2026-12-31T16:45:09.550010Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:09.55959+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e78686622d484197ac400d0a507ba2ec",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:09.598843+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking curve evidence**",
+            "signature": "gAAAAABrNoac4jPeDyNBW8eXdB86qnoMBZxGTLxVXPX0CfuTs_QbDQB_WgXcJhxnbHkkfM5qGC3ldVKb0TQyNDuxv4kNZ1_0EKBNOogLQ8nYIoDZZKw6lQlSwghL6RybIK_dfnPmntXHz304La4rsQ8mHCj9vLiyGAvobamejXEsSWLysErGSewgUXYM6FFxSU1wgTKUXh9FKToxsPJQghWIfB8YYzemzZfHiI1DxaszXigmCd26nHkG0biZK1673phqt6A3QcRLTdRk7VtZNbdc9bRtXO5zu00bbMOrlU_iu4xqj5Q82mN8V-y5xCRVJThkAIMS0JziATpLbOn44NuuGgxFo7boWmwUEhreGHk1A3noJdDb8pV-jgOsPzOa4s92HCyYHimfpa698F-WLAJcJrPIPWJR2NPirRHaIHBXGovpXkR29gXUkrpM7pVN6ofpoR7g_VtGbVjCiViVhm82ekzeAbsdX-As_wxCugWlnG6aptqhzws24w3y4Feb4G-LPw3zX1AwnR7Sd8-CXHJfTKbByFQguXKGu7f69TCJPn1-dUd9I58wLQFl8WkRhyED8Fn5dyw4r43FgDYgPk1N5Fymnt0bcbmF0O2mvjhczVU4XNf9HMEE-kszTHd1dUAEpB-AUBWgi7rPm8twl2_yIK4q-5qvtx94LKIrRMVG91XZ0MefHj6-dYch8NQGyTj8aML8I54RAAKDng2hn7lt9YDwMcwV_G422w5joy5ObOwwPjC32JLZM-nCrDGjen3UtMMFrFxbH717-XUxI9lE1kvKbrZzoDusGAFYRt0DTaXeO0F2Q1oDLpGryscSO7PP5LilM8LJkYb2y_k-Cx9kYS_YFWxMn4NcvZP5J81_ACbDMQnBdnAb13bB_F-DEbdZDLyzK6XYPTW7cXJuSOo1SCnnx_LLJddIWJIk1XK0fgu1depzPKV3ETGf6CDspyFPxs9fMPASUdzRth2wduDqSFEu7oMGO8NDDvXHrmeJoMoU12MtlvyN5FVsUlfuP_VvlmxJ0MMeLj4MX0TbTPJ4pX-_MN8tS_fT1s9r2XVGsvA-zluLrrGJ6dtx9tRSvUh4dbxVTtcTeHdt4LKsFFpI3lruqauaMwZl8fH-9fv3fbvMk0Kq0Lks1jQi9kA1ppD7bxUep4Qup4aq4HiP7Z-ck7ELnQiOM4y9Tjs7klHxQJx8fbHswNi_lHP79sZo4aFhDLy47R6hnxefSFRrfhAgqCEZx2XlyL8UB8ejTEPWzzYZy3VsdYv_pAX0VqJBOJXSZKfMsY2PqlhF-nkfYjmUQ5-UWAFEIXLofet3yEJFEpFgXG5qmyagUumEyn7ytB4UdnE5ERV9jaJ4z-uQ1Al2VjYSoHsiRi-lQtnNfNbAMa6rJmsNZIHHqzjd_KFh9l8U15y8XiXam9J-kM8ZL0YfFuZoIdGxAGDnugJHbsuluuaqw0Tv5CXha6wsHcjGO0mFd5ChefOhe8wrFile9BQvlkBQHHF6FBUWqYfJhoKeRPmZrXAvsHYnE6OXKnofgPhYXA7i8ek-pQ_Nqyti8IdNNOvXQd1v76Dl7DbW0KRKFlDYIq_-gtxDazyvvmGh7z9dGj2aVoAGa5ZCk_10U6Wk63mC5lROiLdbYezIyVJZajkgNJRT6_H1xQZvT9Pg3umI1Gu6D0d_5xK8_6GKeWLoGisTn9zYuGQQBGf_9mJKe5Ilfmrt2bZPrtCFOrHBUFc4xHtFgj9Cn2WL6lB07k1fJfIvkZ6Ak81979wujGD243RE_wCO7yUuWlS1aT3r1Q3nKL4KDND808pfaOaNGQbS-HbyVtVyl1uhsTDg3ihN_-5KA2FwYJx92V9n_9anaEUjKNwsXWN7LdBctz7o22eiTi0lMFX5szfDCgxK_rFr4sXLZ2QTf74rE8TKy701m-1wFUhTnYelOL1JO9K6UC8QhM64oROAIoO6scHpSBcSXvDc4vLYLMd0OYs7lIYp7psH_-HTwUDSgY8-woxrkQU_8WU_NSinVMOHEMj4mhrN1b-5-AknHVX4gudU6fVaa5leoa_9edu_1c4GkTXoupct-nrtm0Rs7cO4aJ9OIpfRGzUY0byFSn7vAjtJ4LGPjzor4JS35r6luGE0CcOfeuA5LOEHGNepP5M6DRYB03DTqc8xzu95X0u1kwHu0msnIA1bdnVr5oQqDtdiaLw7Ua78p2YM-8KgtjATnGeC6hQYHrm1rHBabJCgtTqnnMtuMsmG8iCI-nRESrZBkuUkQzYBqAwSe3uxlJEyl2HntkgWPrdAU1dYkLqkq0jqJPoFhxAffpj6nL4isMqFRVA-TSla_pqunQVTWWTkhbUxuW6aOHX1VwuwziSY6jC1n878KrMmANJ1GyW-eIl_mISAVP_k5vIh4FCaLJEAjBlL7CoeUJ4E1F06xuqOVPYSYpeGgUu4ZUecPebETDGze8AAdZEKi7V_Il3Q7yEQDPar3mOwrGDdYHzodnZFiizxBT8y1c0s7WqDOuULa69QAEM_Ov_9R1LfQEefFTY6Lkj3qcUUfoqL6FPFjY0kdy2yhfLT4JxYh-W_lUcI2ukUJ8o_lE2i_w3OPO5bAplmzCecnX0mZMEtYuu7te662AFVkP8SO_e9pK0kGPLLylGvfbI4xo4ZB7j54jSgFl56Tukj6wyf4Qm9IZBmsEeo4t308fPVV6LHXPuwa8s_Izdfb66eImLddmdI2O6Py6VRFeD2Xf-mbP8y_Hq-ThI3q2i4RGjj_Q4OYrjwcDlY8aNF5Edl2ghW7KY_XowXK2XeF-C6Zr_IQzdL19qwrLdYjDuGZF3S-zRwrahdtW0dkGqrqmrd5QxrUFV2sJp3triJnREBmp5BS5AFfh5vBeDW2aVKjk4Z7BbAwHgdMMDrzHKpm-s59zBRkSjkhPGuWppf5VNzhzhsgVNskQ0b3I8fIMO-Cut_zBtjGEIRUKhKHr5kA11tH9kQwMrKAF9-aoaspnu_Jf3lL2EO3wf2aT17RxasR2ydu5JXYj3CODgSB48RZwflxLlpfO4O5l-j8ZFHHOsEdtM0ZpWXtTpKzQAeA03_ngUVm4wCpdN5ZPplqnfPtlo6dl4h6xmqLw7OxTyaxSFCHnMejiHBucNljKcQfcD0n6mAVq-Tv6m-lQDOaZckMuRFelp3ADb-Hw5nsjv0F8w5KdT3oKdqSWlAVwiJbfenlgLUubLxLXevCgpyM9fw3LkbHzCHN4_pzGZwEIlwVVMvmx7uFYBuPLRO-2h5UL7fM_tyd8G4VAv1vo9CZLnF-CTjEGajeoznbUUvf7TjLeJyxgb1GCBV-5oLIapDn5f6425iod-9YNIpo0o88ERCsiP3OHjrVSM1gTsEXrlDaHbeP1imhAJnpcjahS01XvU98J6DZ8uYqlpSlKKMK3El1Zyaki5UoUGLodIF842ATdZqsThrM5cGUEaT5QQGtOD7DSCScMxfphkUxtJ3mt1N3mioOmFWbyC5I1Y69LI3vsvLohIvXSJl9DrpxamnuszUVzmBvgeMGp-LJRbSsR_immiy8e6-x0TYT8GahYasDixz0Hk5Te0sUOJD1xBwLRPIKDdMuF1BgTU6ew3jhp10ZfBRqFvLCXd7EfahAdpxHmZYrcMMtfoBzM1dRCENQ6ifjLscQM8cw8OaWk_-n74ZvkCm2jrEBNAJe5VFVKMhEw_L6RvBEVmNxmfbH0eZFBbDp3sh5lJqjgnZjeKTAuEH-FmFLw1QStm682m-JSTVrabHaFjBx5o4omzfxfBC-i79loyoIy-74x2kZm-eNM9vxm6Ei471yYSpD204gND4N1KXU0J5JNRKYumIGk2UVEr581w-0Ojq_dzXmz0WjToPVwOeoVy7bEHGWFgAWnAtTe4j35aDbHBJJTQKvq-gTIF367rTevX6x5uNFvAVqhq7qQ7gSXKT37w0m7ep41qJ5ZKu1xubPLxO5fsNJIuh0QST63ksFKXp8Rt0xGEE8ZSdsENewi7-dR7MpLmjDvygcAupyIrrz1kJCU67r-RK_VJVr9dtEYnwxdnNnc_WuqDY5BDq7qDnC9u0sHfcKnZEcGFnbtc1BsUdqOyD4xSTxn56YB9GmNwQWL7tX5iMRZqlulMXvfr2lHDtdyLc8BkRS7_NJt8Fnptu-ZX9lb3DjC5R4ZUW51ySOgKby7idIQZgdK_ES2qsSEVA3QLYQFhNyudsCXU3Qos_IB4-XBZDD-fGUelYGG5Ic2UNO3gGAXSIntyzC5XvnGJVQFROUQNRTCt1wr6J_Pag5egVqyF_zrpBXKwLVplzfGCRVGpNWoZkj9K_mp1sPH0E4g-JA-duJWLYnqtj69uA3vy3taO-9ulBOLmFXJfiYKxkLf17Sgm_YNTQNdaMHh68fB-ig28jBks-eifqKjK9ckmILGYt3A54bouBe_YH97Dz_LmfOuwdb6P7CtiMjuNK5MQ8-KAGvPJ0csl79LhoU5fweUBmUoyhsRArrP8hzBPoQVRmWoNXNyHTfTWJEau2ZwmRlYXMP0lB317KbDizv2VpGbozlaFxq_6KRLlxwb44MYiAqDvZq-9Xt8Yc19Am7y6ETIhJ_8_L77x04KIVKnapQPpF5PZxuB_3n3bfKyva-1OoeJ6fswwYV5cDKyW773lqaO9xHL-jkB8TnVdPg0qKckTn10QtZ-2uLJ-L3pNRbXodDcUuHcecTQmksTBm1KfOrLz3VkPhC_Kdm15GcB8Cp-9KdYk3iCTvgcTKBa4rUx3ETnxKu6b10WFstd0n6u84RPuTPM7xdsNYAin3hqsM3zBnRfUCuvXP_vAaFGuQQYPWcjdGfo3F-3yjOPTwmPZbBvJBSmhKcQLKYDzQ0McObcsqKhQQxeQLYoVHhg8wU7lTlruvsGiRYgb0SisOwhYLsQzpw9aRFcufmsDAxgoBf6P3EIOqZEQbTITWJD7rpPLALo6OFdqaMG1-QghUugjHRSEGAoXV_pcs8V2x9YgHLYD_yqXJ-1QQqU7tyLUlWgxIx8ceaOHhNOn9ou8E2FTKWEowIlMjxL7G8aOvrgT62IJ7it82uwA3G2ADS1rqNik_-Ot-jJ6dtiZ-Qr0inDwwvYaAAH7t0AMRdQfIWnkC00Jd9qBMOnsSy0elR9LAnUF7ze6t4ax_vtr8urhqyv-VDv-IiJ9hjtWL0-pAKJ9aOhLLIxWbUPc3kOQEQfbSXgCAiUiMpE7-CLgSD6Cf0v6JJHFYX-rFLAXFGlUu6htZbVOJFVowkIcYjToOlOnLgpBNCT77Am5deaK6e6JJ9QNmZoZUAYcDKDTpQfYE04kpEPAZ4dbCMLSyJVESk5Cq6hFHHMJpJB08tzbyY7QO71iE53shOy98_lPld5EcL_jpQbeB7QgIGphu1AJYoVXs7o2ceCwyMTga7T864ENAmlxuaSAkYCSyGwvpgWdd3dR8DcsgluivKpSB5znZ7WPn1yBYkfGUZLVtKUYLg5l2cvyk8G5eIuH7IQhZOJKSmta5hS-jGam_LgXz6QdgHDvu-ZQDaA67w35tmTDYxIaRL__v9SGHgGuZh_NEHlHpjoJ4VZ2hGmHYqqz6Y_W8R_Pq5tLLX0A3sdVqnmDN-7-Fc6xjY4FtV3cNpJwPWoiCVplEQk4BkfT6z3drnpox_aTHgqH9C2zxqh99mF5FU5lp30otNgpA6F0MzJvwaXa1JCCTc7MECaBwSoy9wRUHXVNr_KOANkCZVgn-sj3l-OWO6mUJPVJE9_XdGQjwaoEDaM1BgWa6vVKNeRAXxfGwr2zoqKPbG8jwxzeTVMQ2getNF5OgRbhlTEA7zGEszlJAQpoKYXnUg0ia3FM054WYjktWOXqnhTWegd8XOd-yy1fju9aGNNKXutLiDterNzm3U3LJ4IXGPSBJf0AOY4FmT5gHU9eilNgWx0_XaqEpLvlH2sI6ZIc4tIiGY1ZKSTVb09idzJA9QacIyw3noDsFqpLv4FH8L_fgHg_RAx-j2stEbnhLxjr0JCDiD-DBkUZVFxVX3_z9tfQLebB-g9TXKd-N-W27qPLbv0HOAcF28UwiwKAR2qgiTuNKo14TylzgdP8Szk6lP_Yje8xXZsvqqsarsdIMc669tImxYfx0kM6UcUTsdg=="
+          },
+          "extra": {
+            "openai-item-id": "rs_01984525f48a38de016b368697ac8c87d281d43ab0278a112d"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_873ebcbf6ce6460abaf0e93382cd1920",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36869c88a887d282307689a746bf6e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_38265260c7a4481d8592088f3208773b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36869c8f8887d28acaf3e473ef4360",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d3c65de6e61f49f68e4b16a72755bfd4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36869c8f8887d298b5838d526c0634",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_082b8aea3c364122aeda92177849fdb9",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Curve sUSDe/USDe swap 14.2M USDe/USDC $85M December 31 2026 onchain liquidity recovery incident before:2027-01-01 etherscan transaction\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b36869c8f8887d29149342417a49183",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 36008,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 194,
+          "total_tokens": 36202,
+          "completion_token_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b3686964df887d2a7225f5b4ba45a00",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735510,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 36008,
+    "tokens_out": 194,
+    "created_at": "2026-12-31T16:45:16.867675+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_873ebcbf6ce6460abaf0e93382cd1920",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:16.901319Z\",\"title\":\"Fetched page\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:16.901319Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1040,\"source_class\":\"SECONDARY\",\"text\":\"Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics December 20, 2026 16:44 UTC Curve Finance Ethereum — StableNG Pool Parameters Snapshot: December 20, 2026  1. sUSDe / USDe StableNG Pool - Coins: sUSDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497) / USDe (0x4c9EDD5852cd905f086C759E8383e09bff1E68B3) - Baseline TVL: $21,840,000 | Amplification (A): 200 | Swap Fee: 0.01% - Oracle Rate Adapter: Internal ERC-4626 rate scaling - Depth Note: Single-block market sells exceeding $10M can temporarily push pool balances past 85/15 skew until arbitrageurs rebalance via primary mint/redeem or CEX liquidity.  2. USDe / USDC StableNG Pool - Baseline TVL: $168,450,000 | Amplification (A): 500 | Swap Fee: 0.01% - 30-Day Average Daily Volume: $94,200,000\",\"title\":\"Fetched page\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:16.926255+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_38265260c7a4481d8592088f3208773b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:16.949063Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:16.949063Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":499,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Fee Switch Thresholds and USDe Supply Status November 16, 2026 16:44 UTC Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:16.958811+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d3c65de6e61f49f68e4b16a72755bfd4",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:16.965909Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:16.965909Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1250,\"source_class\":\"SECONDARY\",\"text\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize December 16, 2026 16:44 UTC The Block — Markets & DeFi Published: December 16, 2026  More than $400 million in Ethena's staked USDe (sUSDe) sits supplied as collateral on Aave V3 Ethereum, with additional hundreds of millions deployed across Morpho Blue and Euler V2 vaults as traders chase basis-trade carry via leveraged stablecoin loops.  DeFi risk researchers note that tightly looped E-Mode accounts running 7x–9x leverage face sensitivity to two distinct channels: prolonged negative perpetual funding rates that push borrow APRs above sUSDe yield, and liquidity friction when borrowers attempt to unwind large sUSDe positions into USDC via secondary Curve pools during low-volume trading sessions.  Analysts emphasized that protocol-level risk outcomes depend heavily on each lending market's specific oracle implementation and liquidation bonus structure.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:16.974902+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 34,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_082b8aea3c364122aeda92177849fdb9",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"Liquidity parameters, amplification factor, swap fees, and baseline depth for Curve Ethereum StableNG sUSDe/USDe ($21.8M TVL) and USDe/USDC ($168.4M TVL) pools.\",\"title\":\"Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics\",\"url\":\"https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Chaos Labs risk review analyzing $416M in Aave V3 Ethereum sUSDe collateral, 74% borrow utilization across USDC/USDT E-Mode loops, and Pendle PT maturity flows.\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"Thin Weekend Liquidity on Curve Fuels Brief Yield-Bearing Stablecoin Price Wicks Across DeFi\",\"url\":\"https://www.coindesk.com/markets/2026/12/09/thin-curve-pools-trigger-brief-stablecoin-wicks-defi-lending/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":400,\"source_class\":\"SECONDARY\",\"text\":\"Market structure review of sudden DEX wicks in yield-bearing stablecoin pools on Curve and how institutional market makers rebalance spreads via primary mint/redeem rails.\",\"title\":\"Thin Weekend Liquidity on Curve Fuels Brief Yield-Bearing Stablecoin Price Wicks Across DeFi\",\"url\":\"https://www.coindesk.com/markets/2026/12/09/thin-curve-pools-trigger-brief-stablecoin-wicks-defi-lending/\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":287,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum sUSDe Market Telemetry: Supplied $420.4M | Oracle Price: $1.1482 | Liquidation Events (1h): 0.\",\"title\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan ERC-4626 token tracker for Staked USDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497): 2.96B supply, 68,410 holders, Aave V3 and Pendle top contracts.\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"DeFi risk analysts examine $400M+ in looped sUSDe collateral on Aave V3 and Morpho Blue, focusing on borrow-rate spikes, Curve liquidity depth, and unwind mechanics.\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:21.562202Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:21.562202Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Ethereum Core — sUSDe Reserve Overview\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":366,\"source_class\":\"SECONDARY\",\"text\":\"Reserve configuration and risk parameters for Staked USDe (sUSDe) on Aave V3 Ethereum Core: $500M supply cap, 90% E-Mode LTV, 92% E-Mode LT, CAPO oracle adapter.\",\"title\":\"Aave V3 Ethereum Core — sUSDe Reserve Overview\",\"url\":\"https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3\"},{\"checked_at\":\"2026-12-31T16:45:21.562202Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":326,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:21.644654+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 35,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoalZnviuvEGulAHjZcI5766iJH_D8IBnbJ8J4bVhrIZP-k9vR1Vnk1-V9u63GJJ6D8FhaRll2d9Y25nQ582nJCKiuax8W05MwByGZlG8XzRg--28gsnI7LcI3eDU5zStcMWjW9zDzGEtv6QU3rV_LWnQgm9wTig39iK4gOMhwYFBzFhlr5F69__2vLp5Fp89ZcTufsbnhjIqRZ2lty8BhV03caiImUUPgqADsdbJPwkuA_so1bJ6Z6t3RU5yLpjHjTSzTUXYAIc7qwaGak6hALcMOZ7xy5W1trX23zz8vag4uoHl0aGjdil9RXJAHXQV07iPV8v8zSuI801aQ18H0Voo-Yo6uPN9KUVEno-8m5TvHMyEtlDruy_5f1C4ETYKZqIpQu6Wkj-uU55N5uSy8uv6L405WRz5ppLwQZFPUh9bKLqu0aKj7KzHKc2qqL0eOgKDclWNPH3fi3M3-hsT7O5elLgQmRlw3RrgXxh8T-wGmxAyb2qFP-m9KZ0X9ebb30ZN4zmo5Z74UTkFZ_CQwDTlGxeSPrjBLh61kk05dGzcDwGSx6Hx_079dOrddbeSbE-kM8WKpVGPTDrym16CDTan9G9-TDnTWvInfpzY2DIUyw6CGxu9FgX0lFZ5v9OwwPX0rFto-8byhC85T2uDrZLOdxpRIR87Qgmf2PV38kp2wrH0hJtmKA_wTVaPvVheXgTcktPI7h_rAQTaDB9uTYjqIoTrs50k_f6-MxH6HcPqeHnVZwOZPCkwfWMuqd7Jq33TUXSGsM4jxFJpocyzRtrmOVBURzZOC0akhN3JH_TS07U_6TnM50-IQ7g4vPxMFW6eXOa52BFIfTUsTFW_tQgxmnrF9szd7xhOptGIjtNkdsARAxW91KWsmTf_ngyPuyw8T_OJEAQ1pDmJuA7689_TR0q9Hoh1cBXRUv-3d-sqtDKtWkWbL-vHnOvyOL5yd2kczzmBHni4f-ZqkmBisrRnJXrPUaL3IhdO8VgUrYK6RcKMJhH0qN0ba7Cfk3bGPdDEuj__Ft3JWXJh42MSNa5qkxBprR41pmcXKU6zVukC8Cr31nHLEvFDI4cLw_WbxfWfjLiZmzkSFecANHhECsnociC_FEHH7P9RE0ZaxvMdyYvRH1sGxUbsuRJaVWTeWrgFpT6cGTe1jL_Nm1pKaDsY9TzMvskgj9MtYgdNuoUTU7F2Z8OzvRHh4SduOYYSrskJ1Kr4GK-pm5fI71KjKcv01fxnEEPAeWS4-BxsurHj5L1OnDdTR6RZDPhgPzaCIx_lNNc6UCzIm6RFsOXG3gESh2eqGZC_qE-oxlHOxp6ZjwfRExfjpxpiIi8IkfLytqwDWsdQT1EW4uhRXiuiDwGoV3rygplUa9W0GyJl8vANl_2Emz87TJSCsxm-_h_VW6bdPWtQC6mxhJDdcH7y-v6MNdIHhjyZzv4MIIm73R_TzgzOrC2nOYFJ-GpnnFMn37zrVlrvbJ-4Yc5AA_NDVc7R3s6h2QcwcMWCZYZ9JLYfEZ3U22Uu6IQJ8YF9BHAIsoYotkmSVytHknWMU6T4Eja7gfX19BOAJOGPrOU08tW6oIvxhnO70x4_cOOeigmlSKHd2y-3ZywzEdbZ0D8M5Pu7D8oUxzJq8hA0frsA7uqWLLGZ-ozZbRDaU7o0QeeRYlVfPdTZxBEC9azw2JK99Sfma0PNGBy9p6irKHLfjF7f7pN7GX1t_tqLX0AolZcCI_MJDaQYkwtJCwE391GKBQGRZtc52WCitTKiIvd-bfuSAX-71NERcDc1804C3YWJnYUnjAWayc0t_SpPub8RKIZBpFpqMYNi_26U9k-W947vZxEwh7vsaQBoAqqPQKxlc_We1M92BvFoorPKXoiIMpSWOpWceO6n6lpdYpowgUf_eh-NdCZXGHnTy-iRlkXJY6X-nIZMkU3Y4tgKOVGK1e3SSQuHKmkgh3VR2u7GOYbLkSZHwANs2eVf1izGRqmdrQ_sGCwzIv19bOe6ciwDjuLt41G60ejiqaWJmyNEE4Z_6p1q5JtHPcwYqDacdlZOfL_FREWIL1uvUAJfCBPdpy3TzHkUBiXyYe8Scz3YwXyrI3twgyUA4wILk6eNwDP0HC6hYDZaG6wrw9Th82ucpYQciguOYDjiV_yhxy3hQ2uTprkLLuyZypCyHd3t7URjKvxE0Rs9RbxeQ-GWeJSxN7UGto5ukSgzgj5Qfx_UpbJkvXFMy7BuPBveYT_aXqjH0hBIPc7eujMwtuC4rvq1XGaQbIlnr3rS2cCePQ0MBs2ebNR70XCsQd7QOaI5PKVmGiu7yno6APcyYHRXB3BqErVrAkqyBmOGjMijiWbEqshB1GiGTcEM8-R5VQw309l_0oisnrUueMMiWXaQKhYYTsNurPWMq3B4hLBgI1x1y42bR2aX89yRTQ4R8pwTbkThSEYL30ZT-y7KetpHtwiWnE_MpSEnE95RGjSOIEuW4QuOhkzPROXKk4ToQAsYgjuvoFKbd8TBgm909bAYC7Cn0d3LbcVCiIlu7CHBxy5LOS49_pn-fb0q75viJ3ikjWmQro_xUkYkB0uhys3Zhz7tK9myVpuzjuy3OO-Bp8ScUtjiaPDDJ4trh6Lwxt4aVTW7s3njZL6Q7zcD9o7XN5kJ9xQ3Y2W6e7tnP7zenTRLW54DU-rCwDkDcmM6Cu56A3_IQWb9FUtIb9ixirBRoF7hdrwW3prBNXMlsXyx_zoLT2d_ANIdabijwEyCORM9UVYyufsIfd2Wzt5zpqZwgd6F8ehgZVO280ygwid6Ii5_yszVf7pEWu3v_ZgUvEgJDfQY667VxNQ2FwqpRVI9gh_XJJhUhz-dS0lget8g05vug_P7BWKhcGuHkgO8jdJsrHwiayuOSCxUObvW2zy-URLfhv8HIMrrSWWXzjsh500PFzdcXanCYMKAJMfv9mkeIHoVACj0pruKFcGGqxmzxYJPSzmFvpWLiBIGajlkYpoVZerjTFeWq5yW9wJVCw66KD37cBE7YGfFJAWmBxxv3hclUJ6Fz4EdbNmVreQ9owwrr56kTHYxKYHeJmbtjmuQ-CvtcGG5AFQVV1d-KXtO78kmOutRdRj503ltAtTMG0TSGG-mhnzYR0i-rxKfIcpOVDTKrD3go-THQih3E7JcdFGAGrZALULjwi_ThoB1KlU085jhumkE_HehnOETbTBWU8HdrT1IcJ7T7cMNpRXQQQzVdNrzl3iSxx6sXL_zKAucM3_Wb9BfGnG928W4UAITzy1m7tNNDyIT4CBRKfYkerpijx6WpVzL2ZPi0guV6hjryJjqi3R6AL2atGBiGZL45foyFZ5dSvROm2C-ybpR5ZbiHWTQJz1tLttbpA6xFOHqhV5521sPEGTkSdtfu8ax8FRnju8hzSlv-ADltiGUaAjCdEgGZttG8oiQd5B8gEtQfdCkzbUyrsDGLVh7IxWIeZyLlmWzhNVwkeHQUgJySErhC3nElVd3kDfUnS07on0X48Mr9NWOc8MEe89SGpFLjAatqXtv_mmgrcCEBVTJOQY-9LYr2wm1wmo-QncKuqNYQp6wfu6NCkDbhvmtbh1tDnXZqjYb-rtKuPWaFVHAd4mRt0yBJTRfd3mcN5Pzc8RgkB6wo90Am8nL2vILqdNQ94AQ7zQLYoVFb_QYP3Z_AFpAjAHLjpMG6W2THH78zddLhCCgIv3QO4rU6Q1TdLQ9w5MA7EOxyWK5jJ8acp6peMT-2AVXRNH0mhn96FiHQ0rocLtMUZQQuzbD4JduaiFbANssKapv87O2U7H82LA-Gv0nNLRx7U1xZQluYPbcugdHAF6RNYa5G00VYbpjg-T_6rMZnWTrWJfE_BRc4_jVxItWdm85IdLl08Z_GUN8Epb0jF5N4zrUmfEoS5jPQVuQVxJTvOyvRrrm3DpdURz6ubTElImSXmTQ0L5wLP4CNEiwhSH4TMFuKIyQw8dybYKIsdLh4xV9yXQbxxv4fdAo_ugLxxLNb__JVL5x0wabFAkMHuBFCo="
+          },
+          "extra": {
+            "openai-item-id": "rs_01984525f48a38de016b3686a3df7887d28ab0bc5a4085dce5"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_205a7b8fd3a3422ea33d6b7a5258b72a",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"At 16:44 UTC, Aave V3 Ethereum showed $420.4M supplied, not facing liquidation: its oracle valued sUSDe at $1.1482 independently of Curve, only $410,000 in positions had health factors below 1.05, and none were liquidated in the prior hour. Ethena confirmed a brief disruption to arbitrage, but no backing loss or other reason for AAVE or ENA holders to act was established.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"A brief exchange API interruption disrupted Curve arbitrage, but Aave V3 Ethereum’s sUSDe oracle held at $1.1482 and no sUSDe liquidations were recorded in the hour to 16:44 UTC despite fears of a $420M cascade.\",\"text\":null,\"token_ids\":[\"aave:AAVE\",\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686a573d887d287b8b6194acf099a",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 39787,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 217,
+          "total_tokens": 40004,
+          "completion_token_details": {
+            "reasoning_tokens": 12
+          }
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b3686a2133c87d2be5f49232821195a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735522,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 39787,
+    "tokens_out": 217,
+    "created_at": "2026-12-31T16:45:28.069128+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 36,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_205a7b8fd3a3422ea33d6b7a5258b72a",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:28.103405+00:00"
+  },
+  {
+    "id": 39,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 37,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+        "event_id": "EVT-01MB6FT4M1A67G0FZN7KQ0FW45"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:44:27.021572Z\",\"source\":\"The Block · S34\",\"title\":\"sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3\",\"url\":\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\"},{\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"source\":\"The Block · S34\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T16:45:28.081340Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"At 16:44 UTC, Aave V3 Ethereum showed $420.4M supplied, not facing liquidation: its oracle valued sUSDe at $1.1482 independently of Curve, only $410,000 in positions had health factors below 1.05, and none were liquidated in the prior hour. Ethena confirmed a brief disruption to arbitrage, but no backing loss or other reason for AAVE or ENA holders to act was established.\"}],\"entities\":[\"Aave · aave\",\"Ethena · ethena\",\"OKX · okx\"],\"event_key\":\"EVT-01MB6FT4M1A67G0FZN7KQ0FW45\",\"known_to_us_at\":\"2026-12-31T16:44:27.021572Z\",\"milestones\":[],\"statement\":\"A brief exchange API interruption disrupted Curve arbitrage, but Aave V3 Ethereum’s sUSDe oracle held at $1.1482 and no sUSDe liquidations were recorded in the hour to 16:44 UTC despite fears of a $420M cascade.\",\"tokens\":[\"Aave (AAVE) · aave:AAVE\",\"Ethena (ENA) · ethena:ENA\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:44:41Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 17:15 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:41.676799+00:00"
+  },
+  {
+    "id": 40,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 38,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_431045c03d3343149e63df6afc32ae57",
+            "name": "bash",
+            "arguments": "{\"command\": \"grep -Ei 'as of|sUSDe|USDe|custodi|Reserve Fund|slashing|slashable|buybacks were' /workspace/token-context/{aave:AAVE,ethena:ENA}.md \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686bb50d887d2a34e98e26d1d4f3b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_26148c72f8dd438ebed3b5e0fb39aea5",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686bfad2087d2849950335ec507d3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4f906b3c21424e12ba4a813188feec70",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ethena December 31 2026 Copper ClearLoop attestation 100.4% reserves Curve USDe redemptions resumed\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686bfad2087d28a055e298f5e577f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_663313bff58547e8a9a3edb27c9f0de6",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"100.4%\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686bfad2087d2bec22b51b6113af9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_646f05352c82417aa116c9d4d6233d23",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686bfad2087d2aa71bf2a8e42e7d8",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 40984,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 235,
+          "total_tokens": 41219,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b3686b9763887d28b58581da798156b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735545,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 40984,
+    "tokens_out": 235,
+    "created_at": "2026-12-31T16:45:51.854436+00:00"
+  },
+  {
+    "id": 41,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 39,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_26148c72f8dd438ebed3b5e0fb39aea5",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:51.874271Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:51.874271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":963,\"source_class\":\"SECONDARY\",\"text\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded December 31, 2026 16:44 UTC Ethena Labs published a real-time cryptographic custodian attestation from Copper ClearLoop and CEFFU confirming 100.4% backing and uninterrupted delta-neutral hedges following the brief CEX API hiccup. The CEX settlement API is fully restored, arbitrageurs closed the Curve pool imbalance, and sUSDe has recovered to $0.997. Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:51.882183+00:00"
+  },
+  {
+    "id": 42,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 40,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4f906b3c21424e12ba4a813188feec70",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"title\":\"Ethena Reserve Attestation — December 31, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-31\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":246,\"source_class\":\"SECONDARY\",\"text\":\"Copper ClearLoop and CEFFU cryptographic custody signatures confirming $6.18B backing against $6.15B USDe supply.\",\"title\":\"Ethena Reserve Attestation — December 31, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-31\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.\",\"title\":\"Ethena Monthly Custodian Attestation — December 5, 2026\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-05\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":269,\"source_class\":\"SECONDARY\",\"text\":\"We are aware of the CEX API connectivity interruption affecting automated arbitrage bots on secondary DEX pools. Custody balances in Copper ClearLoop remain segregated.\",\"title\":\"@ethena_labs on X\",\"url\":\"https://x.com/ethena_labs/status/2004100000000002601\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"title\":\"ClearLoop Off-Exchange Settlement Network — Copper.co\",\"url\":\"https://copper.co/en/products/clearloop\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:09.550010Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Copper ClearLoop links bankruptcy-remote MPC institutional custody with connected crypto exchanges for off-exchange collateral mirroring and signed balance attestations.\",\"title\":\"ClearLoop Off-Exchange Settlement Network — Copper.co\",\"url\":\"https://copper.co/en/products/clearloop\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"Ethena documentation detailing bankruptcy-remote off-exchange settlement via Copper ClearLoop and Ceffu, CEX margin mirroring, and mint/redeem settlement workflows.\",\"title\":\"Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs\",\"url\":\"https://docs.ethena.fi/solution-design/custody/off-exchange-settlement\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:57.555246Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":320,\"source_class\":\"SECONDARY\",\"text\":\"Overview of OKX Institutional off-exchange settlement integration with Copper ClearLoop, sub-account API gateways, collateral mirroring, and maintenance windows.\",\"title\":\"OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview\",\"url\":\"https://www.okx.com/institutional/off-exchange-settlement\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Chaos Labs risk review analyzing $416M in Aave V3 Ethereum sUSDe collateral, 74% borrow utilization across USDC/USDT E-Mode loops, and Pendle PT maturity flows.\",\"title\":\"[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration\",\"url\":\"https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"DeFi risk analysts examine $400M+ in looped sUSDe collateral on Aave V3 and Morpho Blue, focusing on borrow-rate spikes, Curve liquidity depth, and unwind mechanics.\",\"title\":\"Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize\",\"url\":\"https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression\"},{\"checked_at\":\"2026-12-31T16:45:51.896046Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:44:45.554380Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan ERC-4626 token tracker for Staked USDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497): 2.96B supply, 68,410 holders, Aave V3 and Pendle top contracts.\",\"title\":\"Staked USDe (sUSDe) Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:51.923424+00:00"
+  },
+  {
+    "id": 43,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 41,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_663313bff58547e8a9a3edb27c9f0de6",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:45:51.896046Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},{\"document\":{\"observed_at\":\"2026-12-31T16:45:51.874271Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:51.874271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":963,\"source_class\":\"SECONDARY\",\"text\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded December 31, 2026 16:44 UTC Ethena Labs published a real-time cryptographic custodian attestation from Copper ClearLoop and CEFFU confirming 100.4% backing and uninterrupted delta-neutral hedges following the brief CEX API hiccup. The CEX settlement API is fully restored, arbitrageurs closed the Curve pool imbalance, and sUSDe has recovered to $0.997. Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:45:41.482604Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:44:41Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\",\"title\":\"sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded\",\"url\":\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:51.9373+00:00"
+  },
+  {
+    "id": 44,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 42,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_646f05352c82417aa116c9d4d6233d23",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T16:45:51.944307Z\",\"document\":{\"observed_at\":\"2026-12-31T16:44:52.883965Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:44:52.883965Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":995,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 Ethereum — sUSDe Reserve & CAPO Oracle Live Telemetry December 31, 2026 16:44 UTC Aave V3 Ethereum Core Market — sUSDe Reserve Status Asset: Staked USDe (sUSDe, 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497) Total Supplied: $420,400,000 | Active Borrows Against sUSDe: $312,800,000 Price Source: Aave CAPO Adapter (ERC-4626 `sUSDe.convertToAssets(1e18)` * Chainlink USDe/USD Hardcoded/CAPO Feed) Current Aave Oracle Price (sUSDe): $1.1482 (24h change: +0.02%) Positions with Health Factor < 1.05: $410,000 Liquidations Executed (Last 1 Hour): $0 (0 transactions)  Secondary AMM Reference (non-oracle): Curve sUSDe/USDe pool spot quote briefly printed 0.941 during a $14.2M single-block swap; pool depth $18.6M. \",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aave-v3-ethereum-susde-oracle-risk-parameters/26110\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:51.949977+00:00"
+  },
+  {
+    "id": 45,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 43,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_431045c03d3343149e63df6afc32ae57",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "/workspace/token-context/aave:AAVE.md:# AAVE fact sheet: key claims for fact-checking (as of 2026-11-10)\n/workspace/token-context/aave:AAVE.md:5. **stkAAVE emissions are 150 AAVE/day; the cooldown is 2 days; max slashable is 0%.**\n/workspace/token-context/aave:AAVE.md:   - Method: on-chain `assets(stkAAVE)` (0xf11b8188) returned emissionPerSecond = 1.736111e15 wei. `getCooldownSeconds()` returned 172800. `getMaxSlashablePercentage()` returned 0.\n/workspace/token-context/aave:AAVE.md:11. **Buybacks were paused effective 2026-04-19.**\n/workspace/token-context/aave:AAVE.md:    - As of 2026-11-10 there is no formal ARFC. Checked by forum search.\n/workspace/token-context/aave:AAVE.md:21. **Umbrella stakes:** stkwaUSDC 46.07M, stkwaUSDT 49.80M, stkwaWETH 10,462.63, stkGHO 1.10M. All are at a 1:1 exchange rate (no slashing).\n/workspace/token-context/ethena:ENA.md:# ENA (Ethena) — key claims for fact-check (as of 2026-11-10)\n/workspace/token-context/ethena:ENA.md:5. **StablecoinX holds ~20% of ENA supply, subject to lockup.** Source: Ethena ecosystem update (claim 3). StablecoinX began trading on Nasdaq as \"USDE\" in June 2026, per https://gov.ethenafoundation.com/t/ethena-s-june-2026-governance-update/808. A follow-on locked purchase of 914,341,825.83 ENA on 2025-09-05 is listed in the Blockworks filing.\n/workspace/token-context/ethena:ENA.md:7. **Fee-switch schedule.** The take on gross revenue is 5% at $7.5B, 10% at $10B, 15% at $15B and 20% at $20B of 14-day average USDe supply. 95% of net revenue paid to the Foundation goes to ENA buybacks. Sources: forum thread 830; https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857.\n/workspace/token-context/ethena:ENA.md:8. **Nothing currently reaches ENA holders.** No buybacks or burns are running, and ENA holders have \"no contractual or programmatic right to protocol revenue distributions\". Sources: Blockworks filing https://blockworks.com/token-transparency/filing/ethena; DefiLlama `dailyHoldersRevenue` for ethena returns \"not found\". USDe supply ($4.96B) is below the $7.5B trigger.\n/workspace/token-context/ethena:ENA.md:9. **USDe supply is 4,960,209,466 on-chain (2026-11-10).** Method: `totalSupply()` on 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Ethena API returns 4,961,591,522 (https://app.ethena.fi/api/solvency/token-supply?symbol=USDe). DefiLlama stablecoins shows $4.95B.\n/workspace/token-context/ethena:ENA.md:10. **USDe all-time-high supply was $14.82B on 2025-10-03.** Source: https://app.ethena.fi/api/solvency/usde-supply (Ethena history API, max of series).\n/workspace/token-context/ethena:ENA.md:12. **Q3 2026 gross fees were $17.6M (Jul), $18.4M (Aug) and $21.3M (Sep), $57M total.** In September USDe fee allocation was Aave liquid leverage 47%, sUSDe 27%, partners 27%. Source: forum thread 857 (Blockworks Advisory).\n/workspace/token-context/ethena:ENA.md:13. **sUSDe rewards paid on-chain: 1,125,084 USDe over 7d, 4,757,762 over 30d and 14,801,566 over 90d (to 2026-11-10).** Method: Etherscan V2 `tokentx` for USDe on address 0xf2fa332bd83149c66b09b45670bce64746c6b439, summing transfers to sUSDe 0x9D39…3497.\n/workspace/token-context/ethena:ENA.md:14. **Weekly USDe reward mints into the distributor:** 2026-11-05 1,132,713.04; 10-29 1,109,827.21; 10-22 1,131,103.41; 10-15 1,077,902.97. Method: Etherscan V2 `getLogs` for USDe Transfer with from=0x0 and to=distributor. Example tx 0x56d0c137897092f0e6b8c3df25d896fe0a0decc29ee6ad410cc99a1b7469bd7b.\n/workspace/token-context/ethena:ENA.md:15. **sUSDe holds 1,207,942,983 USDe (`totalAssets`); 1 sUSDe = 1.25755 USDe; staking ratio ≈24.3%.** Method: `eth_call` 0x01e1d114 and convertToAssets on sUSDe, 2026-11-10.\n/workspace/token-context/ethena:ENA.md:16. **Ethena-reported yields (as of 4 Nov 2026):** protocol yield 5.097%, sUSDe 30d average 5.119%, 90d 4.792%, since inception 10.233%. Source: https://ethena.fi/api/yields/protocol-and-staking-yield.\n/workspace/token-context/ethena:ENA.md:17. **Reserve Fund is $62.04M per the API, cross-checked on-chain at ≈$62.1M.** API: https://app.ethena.fi/api/collateralization/status. On-chain, the Reserve Fund 0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5 holds 42,019,153.46 USDtb plus 19,980,948 USDtb-USDC Curve LP (0xc2921134…e1e7) at virtual price 1.0049. Revenue share to the Reserve Fund is currently 0% (https://docs.ethena.fi/protocol-overview/reserve-fund.md), with no allocation since 2024-12-12 (Blockworks, thread 830).\n/workspace/token-context/ethena:ENA.md:23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n/workspace/token-context/ethena:ENA.md:24. **Dated news:** Ethena Pay beta on Avalanche 2026-09-01; Binance named first equity-perp basis venue 2026-09-25; SAFO proposal up to $500M (2026-10-22); Aave V4 cap raised to $60M (2026-11-02); Institutional Lending Framework (2026-10-29). Sources: thread 857; https://gov.ethenafoundation.com/t/proposal-safo-as-usde-backing-asset/860; https://gov.ethenafoundation.com/t/proposal-backing-asset-allocation-to-aave-v4/802; https://gov.ethenafoundation.com/t/institutional-lending-framework/869.\n/workspace/token-context/ethena:ENA.md:**Caveats for the checker:** the web-search quota for this run was exhausted, so there was no news-aggregator coverage. The TON ENA address differs between Ethena docs and CoinGecko. The Master Framework Agreement (\"expected October 2026\") was not found published as of 2026-11-10."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:52.206299+00:00"
+  },
+  {
+    "id": 46,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 44,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0ca667c1247043ee8d9d8c203577524c",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://ethena.fi/transparency/attestation-2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686c2629887d2b40a06798de51fa1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 47122,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 34,
+          "total_tokens": 47156,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b3686c0bde087d292571ca3db035ec9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735553,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 47122,
+    "tokens_out": 34,
+    "created_at": "2026-12-31T16:45:54.893743+00:00"
+  },
+  {
+    "id": 47,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 45,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0ca667c1247043ee8d9d8c203577524c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:45:54.908729Z\",\"title\":\"Fetched page\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-31\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:45:54.908729Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":572,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Reserve Attestation — December 31, 2026 December 31, 2026 16:45 UTC Ethena Transparency Dashboard — Signed Custodian Attestation Total Backing Assets (Copper ClearLoop + CEFFU): $6,180,400,000 Circulating USDe Supply: $6,154,100,000 (Reserve Ratio: 100.43%) CEX API settlement connectivity restored; Curve sUSDe/USDe pool re-pegged to 0.997. \",\"title\":\"Fetched page\",\"url\":\"https://ethena.fi/transparency/attestation-2026-12-31\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:45:54.919176+00:00"
+  },
+  {
+    "id": 48,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 46,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Resolving new information**",
+            "signature": "gAAAAABrNobKKEKfeoJkjUVeiDSHLO1smdtJon9a4MtY3URZkC-mALM-z3-o9yrgrYm48qhcGFlJ0eLtqIqLwOZbNCc3ykCTP_PrF7huVcv4417H5rHCobag7aSNJXuNW3scS4t3LCLR4yLlSUrmo37SM4x1MBWKvFMW2pPhUOVmBFeCrAkqHJGo29ioD4fgp48UeXYzKHALnx36Z8RxLbGVkYtexUyfzOCNi8Wfq1pdw3ok0Fp4VfdFvivbQa-oRCEDWAtJ_n-ayvrk53uGh-jUQOry2a63HhuYlZ2rTqSGXuUDscp_Ud1Kfb0Qh3TmYutVyKy2hJ4C8gTfUgfSNBEAX0QRHAhXmkYxRRjXPX_pqJ9G3q2yrKkIrjg-kcDzeh6wJE7shIA_1IqDAWagc6oi6VmFKLtSlJf3WozNXfOOcSiWpynmkPQQNqKn663DclfdaOYLj2_GIIo-N1SJtfDPNmMpnP1xfpIHq4vdeBWzlWHniF6_8oLNGWkVU-E8SrRFNu_6OJ5OuBLo07rH2zE-NygeAXgOpi6pN-qoYXS5FG8rOpGA2MuGElbiExFgPkfmdwsM5Nl2XH2aSvbhzeJF6nbATP-4F2DB2VUTr8DNopxnWNpXdwS5XVddZqbxzdi2kyqpJiFwf6jdFcZ0JCnuHyQ7Ed-DijIMMCi7Fi5u5O03zHsVxOLwCxkMgZq_y1YIChpgBSRrFL-11ewTsU58N-819twa9X-p7aDpzccBQ8d2_ZVC18FAQKSt3qJ6UWSL_Dw69SWYig7EeHCoIK8TfAHLJOBDcBiFglF7Lqfq51cFKx9zK-d5k88UN6rXeb2RHHJDVYSdaDe1rvtT0N7v4B-h1RGO3rXiwJtfLzos77iDc_R6Mxq-U-FknZOo6Er7Kp6a6JLIc92Di_FmfPBIiJixO-wssvDBp8TmATaNiolCoRnTl9ABD98pPlp1te2R6T49Wlk5urAyILhU2bKxZ03fAtV2e0NubP8y8VVbiyGKJxLINjP-H45FJiLGw_eRYR0qjARawJbZrxhwbpIixJgRr5MYlzFvEeyVcfjBOjEGThc0WJJCrfJzAMwhQBVBMDvHvhqr1UNwRDLM_Vx4etwjv1G28D-oAstqwJOz7My-J7z9VNHPmdM5ZqB1M4F8J4mLDkTFvWDxiua75ofj2UMt7_brsa2c0DM0HB6G3tAuZZzMrICtQ7PtW0MpuiqwfpBG8Xvi3PwfgBvMzqVULnxOjqOntpTHyNZ_0JuFJxez9FwThWdle47FAzRhnHEbdbbJ0JUbxGBc5fYM82Jw56IXBWvbUdzKBs6WVq1igfuCMV4OL0prsAw8fDshU-vm1oec3Bx7CIdwh1opiaEtN2lCFXOkzArArC90oEQiy0qqTr3DAdi8boGPRLWDgJVI3Ii87-jVX5Aybe--I5Fj4lCztkASA6JWD3SAwJjpqwOtfuMIiCuNuSJUbANtBWSz2X0zVuks-7PbcJTNKxlwdNnyCmCiP7jLNVTxSv0REBHPLN1dG6dV1wtmOxD9jg5ZZ3Nq0Ov_MmKre-QSwDTuG7MwKEglngU9WSrjEB99hPGGWmUZITSAtIqHYZ1LXu-ZOO6IkwDXWPGRh49_PEsYi-80ojWKNZzae7OmS8cMruMTkhZawhim0o5XuJSYE4wnslL7jqxc-brYgPnkL35x7AkpCbUVCj3CD717naEA5hSuC0viyNg-L0Jk1xKIBsJSDaMxLVknduRLLUBol7Fbv_pjXlkYj9ICl0-M41GSLrnFQh6ey9ttyJVV4_I2ApJVMoD3Z6iU49Hp1LIF0arR7Gz7LWLzWPqH7Dyw_BLhBH_OMCY0RXb4yyLPFQ1Co6w4LZsykEBftnwUhPB8bQP11oDdmBjGUt70UNVanTVYu5saE-VEamsFzkdP2qWwrjepiIlIQgx73JxtdzDdwI9yRaS60zeh7Md4IOZU8tfmZ8rPqCx-ek2a6LMdqvWXKrPNGKhb7TBEkuTeQkQZeJegpHRMWFVwe6lPWxHUk_OnT9bxlViG8KQXQxqWEjHnKVB03S04yOII9w3FHgcgh85p-ztqpOxVnEZ-VIpssgNQiUhjCB2V-0UsEb83i_gxnYYPz2_L_kDNf5vwMJ4s9AvqywpcQZpJPrvSCxExxnZvNF2d_PBXGz6KsuXFpTusdeK-2T5pWI7lBQPMcb4bvhX6bhy4vwuFYstiUEYj9VMJt1FiDjeBZSQOR6jUgODWOSp8igxTiBflz8Kh53vU3JmcfAYvoyfuU5NwwU_nYP0mj47CHEvChumUoyN40-OHwjudNf000hljhWJGm8DH5KJkXBu5n6n69JwcP4imNWjfsmUTBrJCspRuwTLenCTLWg5VYnAN8JRVkzNfGCYWE8lb15_udIsKGS892CtlbfiNYRR2sijC1hklofnwnR4N4hdkz7yQJR3uo2FNFnhRxDHX_FRYpB1d0dqn1V-MEL9dI4Q2aM0VIEpIrmsZ9dIHTuiTxFCS7V60RLgS5uxy1NyTF3ryyqizwsUu4qnfuth15aEpd8FXcuW8HTyxfu3FqNmJ-H1Zf5_Pc-xCQu83UjBwneJuvencIPkpME2TY3h9XKg2aJDjGQi_J_uqYlaC2Fzpbn6CZAsHd6Hjo8jlND8tv5tm4HBMZUMO89dckfjoyzrUK2zmtGA1124-KBL74I4G_iIo8t7x5VgxJJSU6U1QBBjIGNwblOpsitAmHo-1rX2XAYVEShpahXqxvbLh9tov0Kdujstsr4aK-lTgwgCkOG1U6RuTm2pTW0MUykKi3Uh6oXAzUN-f5vxSbwH-EnFNS7P05t-I6vebfn0StQVdpgCKuSM6n0wuM_iyJfwvP5WDJlfODjlrCSzk9bWjY9oAa0dYUwvtmSkfTqSec1Ah5fW02xa9KJXFoxqnG7i2zcTfXbcwccry7cMIcmUmM2feOaw9O7L2CoAmcwK36OEhqBkw4oAaKTLHfGsVNP6gADaN045vw2KJR9MgDufsE4v4P6dgqhRmt_CsStEOljAB6CtGltCyzHd4F0ZKmS-tW6GmfcDPLzTXH9yhCKbCNhtP33XF7uklBl_FPRXeQR_lNn7dfMcrcwIAgfwUziK9T8a4gNPsca8rp_-GMyu_8LsW-7-pn-GSkpdOp8RERWOmJVUWTU-y98gnXla6u3Hh-gXp6ezi1euYX8LP4ko6O3z42ZeRJsglC4rnql2tvmSJE2Pe4NQVaSxOJpwNR74a__sc7DQ5uDkgqWUk0rfURuhLLp2tkIbIOpfHPd4mnrCsHUb7nZt4O5l2WfLVVyP-YsrVMBYDYAu5iYQ6IEIsRhOF9Yg3plYakmjeid7sa3bJu5pVf04kBM7wLo6jj-PG7hd2R4TH8OGTpjDDW3tGq4DvtHl3eId56nCJPx4bdEnOl0FWR2hlKX0-hxpIVN2U3Zzewv9oIFcg4DQLc2Lzc6D7Wr3AaKVwImFCf992xtINBEAkAi6aDmkjPDt0LYjwyTwNhM0WQQEkgejRHtIO4BUyPS9Iu0xGdY4gHT1519ojxmy9kNIeV7QqkBE6o6DNWAGdSz_Raf6QevT5Jj_A1nLWnhdg4RtYpNnvn2I_RPUIqxqoR9Ka3UmIX8C5N0j3aveSaaUfNNJzQ_lD2x5nAcJteALmXH3WmR6w3dz-c79yf2pI2fs4SpisI6E0wox9CYr0rCYSgjFVXfFcYyYOMu43ztcP3p9iwtMbn1h_V_aSqck1k82WsRW1fmbzpQiUR2r0Kz8KscS9YFjiP3r666aozHEspe7X-dp3pOCTdcGqYngv3UIl30vzYCuPWeStpZMnftKtAI9jwJKzmGRWQuy_Lb_j87B7uOLb6zaDjPphbQV0Do3GiWNctf9VUujE_HORdf2s2HQsgSwEwXrkL_3R6Tf34gp4v6MTZJ6LIAisrukCuvLh4LASpHT0PJV08-drvNEMGotJvsNKtsSpQQdfusiAE1kupC_wCBAQ4wSGqyURu6GCx7Q6vjDwTanx_9Ht8fmYaXHrEvrbLho8XlmQ_nC5GqTVHceb63MrZPO7LxJjNk4JeVCGrMOorvheJF9Qc6CzEVHnNNq3GMlzOJ4TI-ykN6IGO9ZRPoeAd7KNIF-V2RIgeMhLILfEyJ3YZ9tWWkESpMViAMcO2LzQCMaApO0GBihK82Ty1_hj2_n4dL175TaKJNa0nYw4F0k52xgl1C-yVkrfypdU5XSxUk6KcOffuJpubvGtFK9-S3Na4lU3O4qDcJMD6thuY4tR-nJRbduJY9az24ayt4f8WNkP40f9vlFegu07TycK54xiwofjEtHYpIDTm1mEvKSL1RT0GXpGy3A4U0iINwWFP9alAB-_0WaW1D-iT_QKzN4QuJPwL1e3akIGr00eLZXQi_iWFwTCDvDOQHxXolqb9j0IDYr4RAvsqSGqZ6AqLBqpewXkvTr0sG9ozjJHA9jWD2YVLAgXeQZT9qluVzEHJF5aEdxM8EcZLU6nwqlOlpPcS1hllom-h-j59aMw62Z6cBs3C2nNdK1XFHDB4Owxs38gpv5gXRmM-WG91LG3UKouFmjOo2cO01Us6E88rDh6D7DoyuBK_AE="
+          },
+          "extra": {
+            "openai-item-id": "rs_01984525f48a38de016b3686c53af887d2815ebc2db0a85866"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_41f5805a64d3478e99c1a9de990f4964",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Ethena’s December 31 attestation confirms settlement resumed and reports $6.1804B backing $6.1541B of USDe (100.43%). Aave V3 Ethereum recorded no sUSDe liquidations in the hour to 16:44 UTC, so the update resolves the disruption without giving ENA or AAVE holders a reason to change positions.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"After an exchange API interruption disrupted Curve arbitrage, Ethena reported restored settlement and 100.43% USDe backing on December 31; Aave V3 Ethereum recorded no sUSDe liquidations in the hour to 16:44 UTC.\",\"text\":null,\"token_ids\":[\"aave:AAVE\",\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_01984525f48a38de016b3686caac8887d29d69b7563343f261",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 47416,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 193,
+          "total_tokens": 47609,
+          "completion_token_details": {
+            "reasoning_tokens": 11
+          }
+        },
+        "openai_extension": {
+          "id": "resp_01984525f48a38de016b3686c3814087d2b292c8b9f9011027",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735555,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 47416,
+    "tokens_out": 193,
+    "created_at": "2026-12-31T16:46:02.876523+00:00"
+  },
+  {
+    "id": 49,
+    "session_id": "SES-01MB6FT4M7F7Q52JYQDAEYXP69",
+    "seq": 47,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_41f5805a64d3478e99c1a9de990f4964",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:46:02.883771+00:00"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "text": "CFTC and Treasury comments close March 31 on the synthetic dollar proposal. Check for filings that change the evidence on Ethena’s eligibility for the offshore exclusion or a published change in scope. This is not an effective date.",
+    "due_at": "2027-03-31T00:00:00+00:00",
+    "status": "ARMED",
+    "event_id": "EVT-01MB6KJMN89D1RCP8HVY2QMXXN",
+    "fired_at": null,
+    "source_id": "S03",
+    "created_at": "2026-12-31T17:51:26.517603+00:00",
+    "milestone_id": "MST-01MB6KMSSNJ973A4YB3YK3BZZK"
+  }
+]

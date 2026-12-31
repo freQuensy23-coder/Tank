@@ -1,0 +1,672 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0"
+      },
+      "text": "{\"brief\":{\"possibly_about\":null},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"source\":\"CoinDesk · S33\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"}],\"decisions\":[],\"entities\":[],\"event_key\":\"EVT-01MB6KE0WWDAAFD4J5WQCR6DCW\",\"known_to_us_at\":\"2026-12-31T17:47:44.382315Z\",\"milestones\":[],\"statement\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"tokens\":[]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:44:42Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Avalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:17 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:44.42565+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_934396e7cd9f48808ead380187100084",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"AVAX\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954426a887d2af2a5d38fcdb04fc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_825f0a54050f4bc59a1ad4ce4da1dbd5",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"AVAX Avalanche\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369546d49887d2956654e4a018e895",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_cce6510f70f04f45a05f7ed8140a0322",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369546d49887d28f589149e628cf17",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c81e56ee600149ffa95903723bfdd810",
+            "name": "glob",
+            "arguments": "{\"path\": \"/workspace/token-context\", \"pattern\": \"*AVAX*\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369546d49887d2ad61eacbbc946d4a",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 7868,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 151,
+          "total_tokens": 8019,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00c60d3f269bd02c016b369542cf4887d2aea9ee6bfc60c6de",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739266,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 7868,
+    "tokens_out": 151,
+    "created_at": "2026-12-31T17:47:51.016799+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_934396e7cd9f48808ead380187100084",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ava Labs\",\"Avalanche network\",\"Avalanche C-Chain\"],\"chains\":[],\"competes_with\":[\"NEAR\",\"Plasma\"],\"entity\":\"Ava Labs · avalanche\",\"github_repos\":[\"ava-labs/avalanchego\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"Ava Labs · avalanche\"],\"official_sources\":[\"S29\",\"S25\"],\"tokens\":[\"Avalanche (AVAX) · avalanche:AVAX\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AVAXUSDT · binance:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AVAX-USD · coinbase:spot:AVAX-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AVAX-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT AVAX-USDT · okx:spot:AVAX-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AVAXUSDT · bybit:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AVAX/USD · kraken:spot:AVAX/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AVAX/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AVAXUSDT · binance:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AVAX-USDT-SWAP · okx:perp_linear:AVAX-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AVAXUSDT · bybit:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AVAX · hyperliquid:perp_linear:AVAX\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AVAX\"}],\"name_identities\":[\"Ava Labs · avalanche\",\"Avalanche (AVAX) · avalanche:AVAX\"],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Avalanche\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Ava Labs · avalanche\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native (C-Chain)\",\"name\":\"Ava Labs · avalanche\",\"native\":true,\"official_accounts\":[\"avax\",\"AvaLabs\",\"AvalancheFDN\"],\"project\":\"Avalanche\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"AVAX\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}],\"x_accounts\":[{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"avax\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvaLabs\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvalancheFDN\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"el33th4xor\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"CharleyCooper01\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:51.042275+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_825f0a54050f4bc59a1ad4ce4da1dbd5",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6KE0WWDAAFD4J5WQCR6DCW\",\"last_activity_at\":\"2026-12-31T17:47:44.425650Z\",\"last_decision\":null,\"statement\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:51.052723+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_cce6510f70f04f45a05f7ed8140a0322",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:47:51.067671Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:51.067671Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":843,\"source_class\":\"SECONDARY\",\"text\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program December 31, 2026 17:44 UTC Avalanche's native token AVAX jumped nearly 12% on Thursday after the Avalanche Foundation unveiled a headline $60 million 'AVAX Ecosystem Buyback & Stability Program' aimed at supporting long-term network alignment. Full program parameters were published on the Avalanche Foundation blog at https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:51.071563+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c81e56ee600149ffa95903723bfdd810",
+    "tool": "glob",
+    "tool_status": "OK",
+    "content": {
+      "text": "Found 1 file\navalanche:AVAX.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:51.203569+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_92ec73ef88944b69a7173d5ddcdbac10",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/avalanche:AVAX.md/..\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369548ffa087d287efa50fdd676d88",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_34075a4b042d48f294f16461c5aaffc3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954af56487d2ba2d6f5f1dbfab98",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_65a1788cd3d24c1e8857d55bf2a57505",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"AVAX\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954af56487d2b6179490fca4eb56",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12707,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 115,
+          "total_tokens": 12822,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00c60d3f269bd02c016b369547924c87d2a25b6ac6b6e6b794",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739271,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12707,
+    "tokens_out": 115,
+    "created_at": "2026-12-31T17:47:55.080513+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_34075a4b042d48f294f16461c5aaffc3",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:47:55.088441Z\",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:55.088441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1929,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework December 31, 2026 17:47 UTC Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework Published by Avalanche Foundation  Today the Avalanche Foundation is pleased to introduce the Avalanche Ecosystem Buyback & Stability Framework, a multi-year treasury initiative designed to reinforce long-term network alignment, deepen ecosystem conviction, and support institutional adoption across Avalanche L1s.  Building on strong validator participation and growing tokenized asset deployments in 2026, the Foundation Board has approved a strategic framework enabling open-market and OTC acquisitions of AVAX over the coming years.  Program Parameters and Governance: Under the Board resolution adopted this week, the Foundation is authorized to allocate up to $60,000,000 USD equivalent toward AVAX purchases across a 48-month window commencing in Q1 2027. Purchases under the framework are strictly discretionary, carry no minimum execution commitment in any quarter, and remain subject to quarterly treasury liquidity reviews, regulatory counsel, and prevailing market conditions.  Disposition of Acquired Tokens: Any AVAX acquired pursuant to the framework will be held in the Avalanche Foundation Ecosystem Treasury multisig to support future validator incentives, developer grants, and strategic ecosystem partnerships. Tokens acquired under this program are not scheduled for burning or permanent removal from total supply. The Board reserves the right to pause, modify, or terminate the framework at any time without prior notice. \",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:55.091309+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_65a1788cd3d24c1e8857d55bf2a57505",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:47:55.088441Z\",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:55.088441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1929,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework December 31, 2026 17:47 UTC Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework Published by Avalanche Foundation  Today the Avalanche Foundation is pleased to introduce the Avalanche Ecosystem Buyback & Stability Framework, a multi-year treasury initiative designed to reinforce long-term network alignment, deepen ecosystem conviction, and support institutional adoption across Avalanche L1s.  Building on strong validator participation and growing tokenized asset deployments in 2026, the Foundation Board has approved a strategic framework enabling open-market and OTC acquisitions of AVAX over the coming years.  Program Parameters and Governance: Under the Board resolution adopted this week, the Foundation is authorized to allocate up to $60,000,000 USD equivalent toward AVAX purchases across a 48-month window commencing in Q1 2027. Purchases under the framework are strictly discretionary, carry no minimum execution commitment in any quarter, and remain subject to quarterly treasury liquidity reviews, regulatory counsel, and prevailing market conditions.  Disposition of Acquired Tokens: Any AVAX acquired pursuant to the framework will be held in the Avalanche Foundation Ecosystem Treasury multisig to support future validator incentives, developer grants, and strategic ecosystem partnerships. Tokens acquired under this program are not scheduled for burning or permanent removal from total supply. The Board reserves the right to pause, modify, or terminate the framework at any time without prior notice. \",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:51.067671Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:51.067671Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":843,\"source_class\":\"SECONDARY\",\"text\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program December 31, 2026 17:44 UTC Avalanche's native token AVAX jumped nearly 12% on Thursday after the Avalanche Foundation unveiled a headline $60 million 'AVAX Ecosystem Buyback & Stability Program' aimed at supporting long-term network alignment. Full program parameters were published on the Avalanche Foundation blog at https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:44.382315Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:44:42Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Avalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-28T17:54:42.952134Z\",\"title\":\"Avalanche Spot Turnover Holds Near $415M Daily Into Year-End as BAVA Maintains 70% Staking Ratio\",\"url\":\"https://www.theblock.co/post/437920/avalanche-year-end-spot-liquidity-bava-staking-wrap\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-28T17:54:42.952134Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-28T17:46:42.952134Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Year-end trading desks reported steady liquidity across major Layer-1 venues, with AVAX spot turnover averaging roughly $415 million per day across Binance, Coinbase, OKX, and Bybit alongside $490 million in perpetual futures open interest. Bitwise's NYSE-listed BAVA staking ETP kept roughly 70% of its AVAX delegated across Primary Network validators as overall network staking held near 41.34%.\",\"title\":\"Avalanche Spot Turnover Holds Near $415M Daily Into Year-End as BAVA Maintains 70% Staking Ratio\",\"url\":\"https://www.theblock.co/post/437920/avalanche-year-end-spot-liquidity-bava-staking-wrap\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-26T17:54:42.952134Z\",\"title\":\"L1 Supply Models Diverge From DeFi Buyback Wave in 2026 as AVAX Relies on C-Chain Fee Burns\",\"url\":\"https://www.coindesk.com/markets/2026/12/26/l1-supply-models-fee-burns-vs-defi-buybacks-2026/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-26T17:54:42.952134Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-26T17:46:42.952134Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"text\":\"While fee-funded DeFi buyback modules topped $1.4 billion in 2026 across Hyperliquid, Aave, and Sky, major Layer-1 networks largely kept to protocol-level fee burning rather than recurring open-market buyback schedules. On Avalanche, 100% of C-Chain transaction fees continue to burn natively (crossing 5.14 million AVAX cumulatively), while the Avalanche Foundation's last notable AVAX buyback was its 2024 court-approved OTC repurchase of 1.97 million tokens from the Luna Foundation Guard estate.\",\"title\":\"L1 Supply Models Diverge From DeFi Buyback Wave in 2026 as AVAX Relies on C-Chain Fee Burns\",\"url\":\"https://www.coindesk.com/markets/2026/12/26/l1-supply-models-fee-burns-vs-defi-buybacks-2026/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-21T17:54:42.952134Z\",\"title\":\"Avalanche C-Chain Daily Fee Burn Stabilizes Near $18K in December After Base Fee Vote\",\"url\":\"https://www.theblock.co/post/437015/avalanche-c-chain-daily-fees-stabilize-december\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-21T17:54:42.952134Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-21T17:46:42.952134Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Daily transaction fees burned on Avalanche's C-Chain averaged roughly $18,400 over the past three weeks as validator-voted minimum base fee adjustments under ACP-283 moderated automated arbitrage traffic. On-chain data shows cumulative C-Chain AVAX burns surpassing 5.14 million tokens while DEX volume remained concentrated on Pharaoh V3 and DLMM pools.\",\"title\":\"Avalanche C-Chain Daily Fee Burn Stabilizes Near $18K in December After Base Fee Vote\",\"url\":\"https://www.theblock.co/post/437015/avalanche-c-chain-daily-fees-stabilize-december\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-07T17:56:42.952134Z\",\"title\":\"Avalanche Treasury Co. (AVAT) Discloses 15.2M AVAX Holdings in Q3 Corporate Update\",\"url\":\"https://www.theblock.co/post/434210/avalanche-treasury-co-avat-q3-holdings-update\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-07T17:56:42.952134Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-07T17:46:42.952134Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Nasdaq-listed Avalanche Treasury Co. (AVAT) reported holding 15.2 million AVAX at quarter-end, up marginally from its June public debut via staking rewards. Roughly 68% of the firm's balance is delegated across institutional Primary Network validators, with management reiterating its long-term balance sheet mandate.\",\"title\":\"Avalanche Treasury Co. (AVAT) Discloses 15.2M AVAX Holdings in Q3 Corporate Update\",\"url\":\"https://www.theblock.co/post/434210/avalanche-treasury-co-avat-q3-holdings-update\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-19T17:54:42.952134Z\",\"title\":\"Avalanche Selected to Provide Core Ledger Rail for Tokenized Securities Clearing Firm\",\"url\":\"https://www.theblock.co/post/431982/avalanche-core-ledger-tokenized-securities-clearing\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-19T17:54:42.952134Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-19T17:46:42.952134Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Avalanche announced that its L1 architecture will serve as core ledger infrastructure for a clearing firm supporting an upcoming NYSE-affiliated tokenized securities platform. AVAX briefly rallied up to 10% on the institutional settlement announcement before retracing alongside broader altcoin flows.\",\"title\":\"Avalanche Selected to Provide Core Ledger Rail for Tokenized Securities Clearing Firm\",\"url\":\"https://www.theblock.co/post/431982/avalanche-core-ledger-tokenized-securities-clearing\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:55.09859+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_92ec73ef88944b69a7173d5ddcdbac10",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 21] Is a directory: '/workspace/token-context'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:55.366428+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 11,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3dcac14bf510429f94877b76c70cd662",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/avalanche:AVAX.md/../avalanche:AVAX.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954d41c087d29631d851826a9fd9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ca9958b1b37f4521ae3889675d5bf9fe",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Avalanche Foundation \\\"$60M\\\" AVAX ecosystem buyback stability framework 48 months before:2027-01-01\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954f5bc887d2829c7ce26e1fde4d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b440c62b240a44a6ae055ec80b6aedd2",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"avalanche:AVAX\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36954f5bc887d29d2ed1fc798bbf34",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 15933,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 122,
+          "total_tokens": 16055,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00c60d3f269bd02c016b36954bf2f487d2bf7f3be9f5e71319",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739276,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 15933,
+    "tokens_out": 122,
+    "created_at": "2026-12-31T17:47:59.804596+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ca9958b1b37f4521ae3889675d5bf9fe",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":350,\"source_class\":\"SECONDARY\",\"text\":\"Today the Avalanche Foundation is introducing the Avalanche Ecosystem Buyback & Stability Framework to support long-term network alignment and ecosystem resilience.\",\"title\":\"Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework\",\"url\":\"https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"AVAX Surges After Avalanche Foundation Unveils $60M Buyback Program\",\"url\":\"https://cryptopotato.com/avax-surges-after-avalanche-foundation-unveils-60m-buyback-program/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":349,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche (AVAX) jumped sharply following news of a $60 million Foundation buyback framework, with traders comparing the move to major DeFi buyback catalysts.\",\"title\":\"AVAX Surges After Avalanche Foundation Unveils $60M Buyback Program\",\"url\":\"https://cryptopotato.com/avax-surges-after-avalanche-foundation-unveils-60m-buyback-program/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Avalanche Blog — Official News, Research & Ecosystem Updates\",\"url\":\"https://www.avax.network/about/blog\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Official announcements, technical research, L1 ecosystem grants, and institutional updates from the Avalanche Foundation and Ava Labs.\",\"title\":\"Avalanche Blog — Official News, Research & Ecosystem Updates\",\"url\":\"https://www.avax.network/about/blog\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.\",\"title\":\"AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/avalanche-foundation-60m-avax-buyback/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"@AvalancheFDN on X\",\"url\":\"https://x.com/AvalancheFDN/status/2004100000000000201\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":220,\"source_class\":\"SECONDARY\",\"text\":\"Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment.\",\"title\":\"@AvalancheFDN on X\",\"url\":\"https://x.com/AvalancheFDN/status/2004100000000000201\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Avalanche Foundation Strikes Agreement to Repurchase 1.97M AVAX From Luna Foundation Guard\",\"url\":\"https://www.theblock.co/post/320891/avalanche-foundation-luna-foundation-guard-avax-repurchase\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":375,\"source_class\":\"SECONDARY\",\"text\":\"The Avalanche Foundation negotiated a bankruptcy-approved OTC repurchase of 1.97 million AVAX previously sold to Terraform Labs' Luna Foundation Guard in 2022.\",\"title\":\"Avalanche Foundation Strikes Agreement to Repurchase 1.97M AVAX From Luna Foundation Guard\",\"url\":\"https://www.theblock.co/post/320891/avalanche-foundation-luna-foundation-guard-avax-repurchase\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Retro9000 Season 2 Expands Ecosystem Treasury Grants for New Avalanche L1s\",\"url\":\"https://www.avax.network/blog/retro9000-season-2-l1-ecosystem-grants\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche Foundation announces Season 2 grant distributions from its Ecosystem Treasury supporting 14 newly launched sovereign L1s and validator tooling teams.\",\"title\":\"Retro9000 Season 2 Expands Ecosystem Treasury Grants for New Avalanche L1s\",\"url\":\"https://www.avax.network/blog/retro9000-season-2-l1-ecosystem-grants\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Discussion: Quarterly Ecosystem Treasury Transparency & Multisig Reporting Standards\",\"url\":\"https://forum.avax.network/t/ecosystem-treasury-transparency-quarterly-reporting-standards/4812\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":392,\"source_class\":\"SECONDARY\",\"text\":\"Community governance thread debating quarterly disclosure formats for Avalanche Foundation Ecosystem Treasury multisig balances, grant outlays, and OTC counterparties ahead of 2027.\",\"title\":\"Discussion: Quarterly Ecosystem Treasury Transparency & Multisig Reporting Standards\",\"url\":\"https://forum.avax.network/t/ecosystem-treasury-transparency-quarterly-reporting-standards/4812\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Avalanche Treasury Co. (AVAT) Reports 15.2M AVAX Holdings and Staking Yield Strategy\",\"url\":\"https://cointelegraph.com/news/avalanche-treasury-avat-q3-holdings-staking-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":366,\"source_class\":\"SECONDARY\",\"text\":\"Nasdaq-listed Avalanche Treasury Co. (AVAT) updated investors on its 15.2 million AVAX balance sheet, OTC accumulation framework, and institutional validator delegation.\",\"title\":\"Avalanche Treasury Co. (AVAT) Reports 15.2M AVAX Holdings and Staking Yield Strategy\",\"url\":\"https://cointelegraph.com/news/avalanche-treasury-avat-q3-holdings-staking-report\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"title\":\"Avalanche (AVAX) Token Unlocks & Emission Schedule — DefiLlama\",\"url\":\"https://defillama.com/unlocks/avalanche\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:59.853543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Track Avalanche (AVAX) circulating supply (445.85M), total supply (470.85M), max supply (720M), and upcoming scheduled Foundation & Team cliff unlocks.\",\"title\":\"Avalanche (AVAX) Token Unlocks & Emission Schedule — DefiLlama\",\"url\":\"https://defillama.com/unlocks/avalanche\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:59.869549+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b440c62b240a44a6ae055ec80b6aedd2",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T17:47:59.874651Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T17:47:59.874651Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"74747068.39252427\",\"total_usd\":\"747000000\",\"total_usd_excludes\":[],\"unit_native\":\"AVAX\",\"venues\":[{\"age_s\":6.1,\"instrument\":\"binance SPOT AVAXUSDT · binance:spot:AVAXUSDT\",\"ticker_ts\":\"2026-12-31T17:47:53.767310Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"31393768.7248602\",\"volume_usd\":\"313740000\"},{\"age_s\":6.1,\"instrument\":\"coinbase SPOT AVAX-USD · coinbase:spot:AVAX-USD\",\"ticker_ts\":\"2026-12-31T17:47:53.767310Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"16444355.04635534\",\"volume_usd\":\"164340000\"},{\"age_s\":6.1,\"instrument\":\"okx SPOT AVAX-USDT · okx:spot:AVAX-USDT\",\"ticker_ts\":\"2026-12-31T17:47:53.767310Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"11959530.94280388\",\"volume_usd\":\"119520000\"},{\"age_s\":6.1,\"instrument\":\"bybit SPOT AVAXUSDT · bybit:spot:AVAXUSDT\",\"ticker_ts\":\"2026-12-31T17:47:53.767310Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"8969648.20710291\",\"volume_usd\":\"89640000\"},{\"age_s\":6.1,\"instrument\":\"kraken SPOT AVAX/USD · kraken:spot:AVAX/USD\",\"ticker_ts\":\"2026-12-31T17:47:53.767310Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"5979765.47140194\",\"volume_usd\":\"59760000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ava Labs\",\"Avalanche network\",\"Avalanche C-Chain\"],\"chains\":[],\"competes_with\":[\"NEAR\",\"Plasma\"],\"entity\":\"Ava Labs · avalanche\",\"github_repos\":[\"ava-labs/avalanchego\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"Ava Labs · avalanche\"],\"official_sources\":[\"S29\",\"S25\"],\"tokens\":[\"Avalanche (AVAX) · avalanche:AVAX\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AVAXUSDT · binance:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AVAX-USD · coinbase:spot:AVAX-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AVAX-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT AVAX-USDT · okx:spot:AVAX-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AVAXUSDT · bybit:spot:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AVAX/USD · kraken:spot:AVAX/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AVAX/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AVAXUSDT · binance:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AVAX-USDT-SWAP · okx:perp_linear:AVAX-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AVAX-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AVAXUSDT · bybit:perp_linear:AVAXUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AVAXUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AVAX · hyperliquid:perp_linear:AVAX\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AVAX\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Avalanche\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Ava Labs · avalanche\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native (C-Chain)\",\"name\":\"Ava Labs · avalanche\",\"native\":true,\"official_accounts\":[\"avax\",\"AvaLabs\",\"AvalancheFDN\"],\"project\":\"Avalanche\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"AVAX\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}],\"x_accounts\":[{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"avax\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvaLabs\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"AvalancheFDN\",\"role\":\"ORGANIZATION\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"el33th4xor\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"entity\":\"Ava Labs · avalanche\",\"handle\":\"CharleyCooper01\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Avalanche\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"1241510000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"1243830000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"1246440000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"1244950000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"1248160000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"1250470000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"1251580000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"1252350000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"ts\":\"2026-12-31T17:47:50.330590Z\"},{\"available\":false,\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"NOT_SUPPORTED_NATIVE_OR_NON_EVM\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"ts\":\"2026-12-31T17:47:50.252956Z\"},{\"available\":true,\"fee_scope\":\"NATIVE_CHAIN_FEES\",\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":18420,\"total30d\":548000},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":18420,\"total30d\":548000},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":18420,\"total30d\":548000}},\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"ts\":\"2026-12-31T17:31:42.952134Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"ts\":\"2026-12-31T17:47:50.328903Z\"},{\"available\":true,\"inference_limits\":[\"POTENTIAL_SUPPLY_IS_NOT_A_SALE\"],\"kind\":\"UNLOCKS\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\",\"ts\":\"2026-12-31T17:31:42.952134Z\",\"unlocks\":[{\"date\":\"2027-01-09T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Foundation & Team Quarterly Cliff\",\"pct_circulating\":0.37,\"qty\":\"1670000\",\"qty_native\":1670000,\"sale_inferred\":false},{\"date\":\"2027-04-09T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Foundation & Team Quarterly Cliff\",\"pct_circulating\":0.37,\"qty\":\"1670000\",\"qty_native\":1670000,\"sale_inferred\":false}]}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T17:47:59.874651Z\",\"by_label\":[{\"count\":2,\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Foundation & Team Quarterly Cliff\",\"nearest_past\":null,\"nearest_upcoming\":{\"date\":\"2027-01-09T00:00:00Z\",\"qty\":\"1670000\"},\"past_14d\":{\"count\":0,\"qty\":\"0\"},\"qty_missing\":0,\"upcoming_14d\":{\"count\":1,\"qty\":\"1670000\"}}],\"count\":2,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":2,\"window_days\":14},\"unlocks\":[{\"date\":\"2027-01-09T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Foundation & Team Quarterly Cliff\",\"observed_at\":\"2026-12-31T17:31:42.952134Z\",\"pct_circulating\":0.37,\"qty\":\"1670000\",\"qty_native\":1670000,\"relative_to_cutoff\":\"UPCOMING\",\"sale_inferred\":false,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"date\":\"2027-04-09T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Foundation & Team Quarterly Cliff\",\"observed_at\":\"2026-12-31T17:31:42.952134Z\",\"pct_circulating\":0.37,\"qty\":\"1670000\",\"qty_native\":1670000,\"relative_to_cutoff\":\"UPCOMING\",\"sale_inferred\":false,\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:00.081503+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3dcac14bf510429f94877b76c70cd662",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# AVAX — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Price $8.37, market cap $3.73B, FDV $3.94B, rank #26, 24h volume $411M; 30d −21.2%, 1y −53.2%; ATH $144.96 on 2021-11-21.**\n4\t   - Source: https://api.coingecko.com/api/v3/coins/avalanche-2 (last_updated 2026-11-10T15:21:53Z).\n5\t   - How obtained: direct API call.\n6\t\n7\t2. **Circulating supply 445,845,740 AVAX; total 470,846,947.6 AVAX; max 720,000,000 AVAX.**\n8\t   - Source: same CoinGecko call.\n9\t   - The 720M cap is confirmed in the reward docs: https://build.avax.network/docs/primary-network/avax-token\n10\t\n11\t3. **P-Chain CurrentSupply counter = 475,987,384.02 AVAX at P-Chain height 25,840,706.**\n12\t   - Source: `platform.getCurrentSupply` on https://api.avax.network/ext/bc/P (2026-11-10 ~15:23 UTC).\n13\t   - The docs state that this counter excludes burns and includes optimistic pending rewards.\n14\t\n15\t4. **Cumulative C-Chain burn = 5,139,688.87 AVAX at block 99,947,605 (15:23 UTC) and 5,139,736.56 AVAX at block 99,948,534 (15:38 UTC).**\n16\t   - Source: `eth_getBalance` of `0x0100000000000000000000000000000000000000` via https://api.avax.network/ext/bc/C/rpc.\n17\t   - Cross-check: CoinGecko total supply equals the P-Chain counter minus this burn, to within ~750 AVAX.\n18\t\n19\t5. **C-Chain burn deltas from historical archive reads (eth_getBalance at block):**\n20\t   - Burn address balances: 2025-01-01 = 4,552,969.74; 2025-11-10 = 4,875,164.61; 2026-08-12 = 5,042,890.11; 2026-09-22 = 5,068,998.24; 2026-10-11 = 5,101,730.56; 2026-11-09 = 5,134,407.70; 2026-11-10 00:00 = 5,138,399.58.\n21\t   - Derived burn: last 30d = 37,958 AVAX; last 12 months = 264,524 AVAX; 2026-11-09 UTC day = 3,991.9 AVAX; rolling 24h = 2,126.3 AVAX; 7d = 10,906.4 AVAX.\n22\t   - Block numbers by timestamp came from the Routescan API: https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api?module=block&action=getblocknobytime\n23\t\n24\t6. **DefiLlama Avalanche fees = revenue = holders revenue:**\n25\t   - 24h $36,561 (provisional, in-progress day); last full day (2026-11-09) $34,849; 7d $87,194; 30d $331,216; 1y $2,674,572; all-time $92.46M.\n26\t   - Annual totals: 2023 $63.5M; 2024 $17.9M; 2025 $8.35M; 2026 YTD $2.03M.\n27\t   - Source: https://api.llama.fi/summary/fees/avalanche?dataType=dailyHoldersRevenue (also checked dailyFees and dailyRevenue).\n28\t   - Cross-checked against on-chain reads using CoinGecko daily prices: implied AVAX is within 0.5–3% for each window.\n29\t\n30\t7. **100% of C-Chain fees (base and tip) are burned; validators are paid only from issuance; the tip is ~90% of user fees; C-Chain fees were 3.39% of app protocol revenue (Jan-2025–Aug-2026) and 1.13% in Aug-2026; app revenue ~$282.2M vs chain fees $9.6M.**\n31\t   - Source: Avalanche Foundation, 2026-11-05: https://www.avax.network/about/blog/the-price-of-a-transaction-benchmarking-the-avalanche-c-chain-on-cost-and-capture\n32\t   - Burn mechanics verified on-chain: block `miner` = 0x0100…0000.\n33\t\n34\t8. **Helicon activated on mainnet 2026-09-22 in AvalancheGo v1.15.0, with ACP-194, 283, 236, 273, 285 and 267.**\n35\t   - Sources: https://www.avax.network/about/blog/helicon-what-avalanches-network-upgrade-changes-for-businesses and https://github.com/ava-labs/avalanchego/releases (v1.15.1 2026-10-01, v1.15.2 2026-10-22, v1.15.3 2026-11-05).\n36\t\n37\t9. **The C-Chain minimum base fee was raised by validator voting (ACP-283):**\n38\t   - ~0.055–0.098 nAVAX in Aug–Sep 2026 → 5.0 nAVAX by 2026-10-01 → 2.5 nAVAX by ~2026-10-21 → 7.5 nAVAX reached at block 99,910,285 (2026-11-10 05:14 UTC).\n39\t   - Last 1,024 blocks: median base fee 7.5 nAVAX; median gasUsedRatio 0.0073.\n40\t   - Source: own `eth_getBlockByNumber` / `eth_feeHistory` reads on https://api.avax.network/ext/bc/C/rpc.\n41\t\n42\t10. **Activity drop (estimate): ~17 tx/block in a random sample of 150 blocks (2026-08-23 to 09-19) vs ~2.6 tx/block in a sample of 150 blocks over the last 30 days.**\n43\t    - Source: own RPC sampling.\n44\t    - Low precision: high variance between samples.\n45\t\n46\t11. **Staking:**\n47\t    - 542 validators with 154.58M AVAX staked; 38,186 delegators with 42.19M AVAX; staking ratio 0.4134.\n48\t    - Source: https://data-api.avax.network/v1/networks/mainnet\n49\t    - Prior validator count of 854 (2025-10-28): ACP-247 https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/247-delegation-multiplier-increase/README.md\n50\t\n51\t12. **ACP-285 lowers MinConsumptionRate from 10% to 7.5% with a 90-day phase-in; the Foundation states trailing 1y inflation of ~5.5% measured against (issued − burned − staked); P-Chain supply was 470,134,316 at writing (ACP merged 2026-06-11).**\n52\t    - Source: https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/285-reduce-minimum-consumption-rate/README.md (commit dates via the GitHub API).\n53\t    - Derived estimate: issuance ≈ 14.1M AVAX/yr = (475,987,384 − 470,134,316) / 152 days × 365.\n54\t\n55\t13. **L1 continuous fee: 512 nAVAX/s per validator ≈ 1.33 AVAX/month.**\n56\t    - Source: ACP-77 https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/77-reinventing-subnets/README.md\n57\t    - Data API (l1Validators, paginated): 2,014 L1 validator records, 581 with positive balance across 70 L1s; subnets endpoint: 583 subnets, 344 with isL1 = true.\n58\t    - Derived estimate: ~9,400 AVAX/yr burned.\n59\t\n60\t14. **Avalanche TVL $605.7M on 2026-11-10 vs $1,485.4M on 2025-11-10; peak $11.49B on 2021-12-02; rank #12 among chains.**\n61\t    - Source: https://api.llama.fi/v2/historicalChainTvl/Avalanche and https://api.llama.fi/v2/chains\n62\t\n63\t15. **Stablecoins on Avalanche $1.252B (2026-11-10) vs $2.334B (2025-11-10); peak $4.70B (2022-03-21).**\n64\t    - Source: https://stablecoins.llama.fi/stablecoincharts/Avalanche\n65\t    - The stablecoinchains endpoint shows $1.21B.\n66\t\n67\t16. **Foundation GCI (June 2026): NGCP $3.1M/month, holder yield $2.7M/month ($32.3M lifetime), issuer reserve income $6.9M/month ($242.8M lifetime); C-Chain burned ~$23.5M since start of 2024; capture of the income layers is \"zero\".**\n68\t    - Source: https://www.avax.network/about/blog/from-gross-chain-product-to-gross-chain-income-where-the-value-goes (dated 2026-08-12).\n69\t\n70\t17. **Ava Labs leadership (2026-08-18): Charley Cooper (ex-COO) appointed President; John Wu moves to Senior Advisor; Lydia Chiu appointed CFO; announcement signed by John Wu.**\n71\t    - Source: https://www.avax.network/about/blog/a-leadership-announcement-from-ava-labs\n72\t    - The team page https://www.avalabs.org/team lists Emin Gün Sirer as CEO (X: el33th4xor), Stephen Buttolph as Chief Protocol Architect, John Nahas as CBO.\n73\t\n74\t18. **2026-11-09: Avalanche will provide core ledger technology to the clearing firm supporting an upcoming NYSE-affiliated tokenized-securities platform; AVAX rose as much as 10%.**\n75\t    - Sources: https://www.avax.network/about/blog/wall-streets-next-chapter-is-being-built-on-avalanche and https://cointelegraph.com/news/avalanche-avax-crypto-nyse-tokenization-deal\n76\t\n77\t19. **2026-08-27: Charles Schwab plans to add AVAX (with SOL and LINK) to Schwab Crypto.**\n78\t    - Source: https://cointelegraph.com/news/charles-schwab-to-add-solana-avalanche-and-chainlink-to-crypto-platform\n79\t\n80\t20. **2026-04-15: Bitwise spot Avalanche ETF BAVA launched on NYSE; sponsor fee 0.34%; ~70% of holdings staked.**\n81\t    - Source: https://cointelegraph.com/news/bitwise-launches-avalanche-etp-with-staking-feature\n82\t\n83\t21. **2026-06-11: Avalanche Treasury Co. (AVAT) listed on Nasdaq via the $675M Mountain Lake SPAC deal; −16% on debut; reported to hold ~15M AVAX.**\n84\t    - Source: https://cointelegraph.com/news/avalanche-treasury-starts-trading-on-nasdaq-but-shares-fall-16-on-debut\n85\t\n86\t22. **Exploits / incidents:**\n87\t    - Fence Finance (Avalanche) ~$1.01M, 2026-10-27.\n88\t    - Binance infrastructure hack ~$6.3B across chains including Avalanche, 2026-10-29.\n89\t    - Mercado Bitcoin >$40M across chains including Avalanche, 2026-11-02.\n90\t    - Source: https://api.llama.fi/hacks\n91\t\n92\t23. **Token contracts verified via eth_call:**\n93\t    - WAVAX 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7, totalSupply 17,534,574.48.\n94\t    - sAVAX 0x2b2C81e08f1Af8835a78Bb2A90AE924ACE0eA4bE, totalSupply 18,597,529.11.\n95\t    - Binance-Peg AVAX on BSC 0x1CE0c2827e2eF14D5C4f29a091d735A204794041, totalSupply 2,000,000.\n96\t    - RPCs: api.avax.network C-Chain RPC and bsc-rpc.publicnode.com.\n97\t\n98\t24. **Competitor chain fees (DefiLlama, 30d / 1y): Ethereum $20.05M / $176.5M; Solana $17.53M / $231.8M; BSC $11.71M / $159.9M; Tron $24.53M / $333.7M; Base $2.52M / $47.9M; Sui $0.087M / $2.59M; Avalanche $0.331M / $2.67M.**\n99\t    - Source: https://api.llama.fi/summary/fees/<chain>\n100\t\n101\t25. **Avalanche DEX volume: 30d $2.59B, 1y $47.2B; top venues Pharaoh V3 $1.22B and Pharaoh DLMM $0.67B (30d).**\n102\t    - Source: https://api.llama.fi/overview/dexs/avalanche\n103\t\n104\tNot verified / caveats:\n105\t- Exact Foundation vesting and unlock schedule: tracker sites returned 403/402.\n106\t- VanEck and Grayscale AVAX ETF listing status.\n107\t- AVAX One holdings.\n108\t- Current roles of co-founders Kevin Sekniqi and Ted Yin.\n109\t- The web-search quota was exhausted during research; news discovery used official sites, GitHub, the DefiLlama hacks database, the Cointelegraph tag page and the CoinDesk RSS feed.\n110\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:00.153022+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1fd1e7cb57414583956c5f896d0d9916",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/AvalancheFDN/status/2004100000000000201\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369551ea7c87d2a40c260da7b5bbcf",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d0c470cc3fb34dd484b4fef601d52f9e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.avax.network/about/blog\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369553cc8c87d28cf881f91d6d43c0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3a2f449a05b04f4782ff0786aa525b2b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://cryptopotato.com/avax-surges-after-avalanche-foundation-unveils-60m-buyback-program/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b369553cc8c87d2b2b3f5cdf2abe58c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27293,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 113,
+          "total_tokens": 27406,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_00c60d3f269bd02c016b36955083f087d2815cd0f6ff12c9c9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739280,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27293,
+    "tokens_out": 113,
+    "created_at": "2026-12-31T17:48:03.968173+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1fd1e7cb57414583956c5f896d0d9916",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:48:03.978254Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/AvalancheFDN/status/2004100000000000201\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:48:03.978254Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":494,\"source_class\":\"SECONDARY\",\"text\":\"@AvalancheFDN on X December 31, 2026 17:47 UTC @AvalancheFDN posted on X: Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment. Read the full announcement on our blog: https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework \",\"title\":\"Fetched page\",\"url\":\"https://x.com/AvalancheFDN/status/2004100000000000201\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:03.980992+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d0c470cc3fb34dd484b4fef601d52f9e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:48:03.985007Z\",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/about/blog\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:48:03.985007Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1456,\"source_class\":\"SECONDARY\",\"text\":\"Avalanche Blog — Official News, Research & Ecosystem Updates December 31, 2026 17:47 UTC Avalanche Official Blog — Recent Posts  - December 31, 2026 | Ecosystem: Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework (https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework) - December 17, 2026 | Ecosystem: Retro9000 Season 2 Expands Ecosystem Treasury Grants for New Avalanche L1s (https://www.avax.network/blog/retro9000-season-2-l1-ecosystem-grants) - November 9, 2026 | Institutions: Wall Street's Next Chapter Is Being Built on Avalanche — Core Ledger Infrastructure for Tokenized Securities Clearing - November 5, 2026 | Research: The Price of a Transaction — Analyzing C-Chain Execution Costs and Protocol Value Capture - September 22, 2026 | Network Upgrades: Helicon Mainnet Activation — What ACP-283 and ACP-285 Change for Validators and Builders - August 18, 2026 | Corporate: A Leadership Announcement From Ava Labs (Charley Cooper appointed President; Lydia Chiu appointed CFO) - August 12, 2026 | Research: From Gross Chain Product to Gross Chain Income — Mapping Stablecoin and Application Flows on Avalanche \",\"title\":\"Fetched page\",\"url\":\"https://www.avax.network/about/blog\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:03.988141+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3a2f449a05b04f4782ff0786aa525b2b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:48:03.991163Z\",\"title\":\"Fetched page\",\"url\":\"https://cryptopotato.com/avax-surges-after-avalanche-foundation-unveils-60m-buyback-program/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:48:03.991163Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":947,\"source_class\":\"SECONDARY\",\"text\":\"AVAX Surges After Avalanche Foundation Unveils $60M Buyback Program December 31, 2026 17:47 UTC Avalanche's native token AVAX rallied rapidly after the Avalanche Foundation announced a new $60 million Ecosystem Buyback & Stability Framework.  Market commentators on X cheered the headline figure, drawing comparisons to recent protocol buyback announcements across DeFi that drove multi-week rallies. Derivatives open interest climbed across Binance and Bybit as momentum traders piled into long positions targeting a breakout above near-term resistance.  Foundation spokespeople described the initiative as a vote of confidence in Avalanche's 2027 L1 roadmap and institutional RWA pipeline. \",\"title\":\"Fetched page\",\"url\":\"https://cryptopotato.com/avax-surges-after-avalanche-foundation-unveils-60m-buyback-program/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:03.993753+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**No action is underway.**",
+            "signature": "gAAAAABrNpVajjSzIQ7mV27V2v2jUzNPLNgiHb4dsKmLSQKhgKJpXo-yKR1ds1pu5CN7i-Poe80y8IfShG8RKEc69eGZeYX1t9FF8G3db-OIsujU9yAJJV4wkejZcl4-z9dCzRG9QVxiQdafEgGtifWR3zEr_4driodjm1QaHIwihMngepQJj1QIy9ZmZX8oY_NDjIjeCkAUot0yngyZzBYhadASCiHInmT6aJLK_JM3A4lF82ILUOv5aIHbgX_pS69wsiN3djybh1VfjCjUTVwrYLX6C5FVltSCIbrp4b64S5p422h4mkeqHBRy_YWsOWreofYH9tq88VIu_EV2v8GDjpbLDex2mRl6DF0bWGVQanCzTQzcDppTmT3qVXH4JQ362L5m4doFAhHyMHpDifEH7jrgsYX7U9JsMwNxDeJXlhbtcpjkd2m-yUGRNgXQLEPUUlfkdwtVbP62YqluTCP3jsV3W9Km97-mYpVhWu2PW8C4yI02RFTsm1slPEvtRC1J9LRpJv7g_MR7PnItrBbU8c4uIMRIk7ka5hK-XdPO8qrxnrdWpdbNuLY0-TiLIUCNBROIHaL1UzfEgRDkMscHBpxJTHjmr27N_jIMGtEGYkDqP3Kh5NqKRb9VgyITf84_jthzeg2HQhxErXJ_r7Siz6OIbp6ZOEtItkg1Qgz-xdoM-IkJ70Lg2jw7ulkBfG_ohlAW_Ddyr50oh7kvTjlHkxfZQmwQsIZ1HZnqPelEem0k3fpzZk3VRsjyBL_2-y4gl3H_s-dqy0lF36ecE-PGbuOeseZK4ovE3TCXSh_RM_niwsac5l3yOj2jDTq9woKnAjGWUBFWfyT5dPc6eWztcq50k0e9-zG_71G4FfsMtGNxSnamH6zhHQLe2s5phVd7VHxHqct_Xp475RjpUlwdYNakzXMkQqI62qmyU5rhfblOUAYKr8oq_qQ8wOIY6AgQaVBWcLZ5ecjh5M8u3tyOKYHseR3OGmC2bB2PjQ6mPiQZpLfsmIliCsQ5ybLCLXI0oOSDTq3nFDIo-l38qLKMcrLEj_t6G9d46WEOfygU-1wc9DpSlIMcOglvn_p4TsBM3I_cxuBLWliqtEYW8qF-n2auKeAV83H1CW5d1RGFFYaWUd0H1NcGDeGKtp3UpcKkD4iN-fWyEO9BTbeox3y8NXnIDq6OzgjeTiyJkcIYpusqo3xZxgJnteXOsoqqm-mEHa82rnm3Q7By3Dtutgh7y8XiLURw9PVyMhOZqdkNceRBbNVmggKODcVaVtuOVjCj7OCbVRLC3m_ZUky6sySs3mL8FL4UcDTll7Fov6KXf-58uexXp-yHiHZtI0Q-LQg9Tzxr-Lw_k6co2RFwJyWMzuxCSzBX5c920AbzWR9oQeLfQgPpQxvZBB8PKOnfJdilf02EQ06aa9kvCg8m11RwygKN0mjOJet731Yh4I4w0z9MNx-hmk88rxVJRtUoCPvGaogCerpavKncLdCsdYXFoRFThQ4ChoM6B-TZGMCg5Yhqm02TzxI_fBo__eUhzEimPsFvV-nkFIEQZ5XCGAZPxncBqk0Gi2vzz7sdyK5PpoXDX4LTKDZc-l8eDMtocKQqqBZd6bg5-ySPHJ7Q_tFVwaR9upfrWf7XxyDHDZ5f_Ai4y1zB1dJ1-I0zd_dh722S6iSpt4VX-chARvz2yfIZAPYpvrIwlc7P5O4eVN5bGNMpLf3Vo-ul4rkSV_UhLUKITRhyn7aoyrjC5FLD6CinqwpLvp-IhGCqYLT5rTzgXsgBNBFMsm20nojXAqVzeG4CixGEYJUWOQ5G0svBgsL5rqHqiGO_Fxkvan74UeBtp3KkPc3LFcDTrHTkA_hqJG9MtFqflXQfiJr15F-C_zOCgSiGJ7KLO3QO3SOSita7bGOESpiuCXgS3e_6v_sSGtg-Ru66eqrYj5A2OwlAR1f3zyqzmPlvLas_dSE5U_J-0WG9Y98IK-54v0HcywyzywWBpKTAPUboWnKyDo4EM5ug5lzrW3snt0w-byyu_Syv2ALjRdMWULVk3ogHrriXtvPRVYPUQafE0nbQn_5AB_ZwaLBQGBnI5XhLHI_LJgewTgHPe3VEwrmGSiefNALG48xP08hGfArDbL1t-2lFjmATrTdIGJXVSzPkKaLzrArfXcVwFH43W4a2TmgUt_0nkKHyGclDmHzm6tTTw2pvKHkS-bA4Iv_swOqZApUC01MiXfuJyB_lYQhmJJkCuGYX6hJIXda3bvPs6I8z_gGvhwkAc7DPfhYwONjN0LC98Q6abrJpw7O7j6P8c_CMhr_vpnTXNf7pAxMWjGy9g3VYV1-vSM7bj-qAsIu32wiaIaGHXgF7lm4-1jESOpPVZA-q8aGFQ6VIShvLFFa4vwC83tVcXD1oe37wROMvqZ5IGrWIS9Lum_oh2ZWUV9okHnHQFj4JY8vBIu7FeGkQIAwztfxHz3k0APjXr0-Xg5hvwoEnoqfmK4A00RRO1HJ9EiNVBC-gITHP2XkAcgdjj-9fEtv5lUeKtmSP13Yr7rZ_CZUUa_xKRUnMJthjUY29p-_BAodBa8wp4chX4kQXQ_cgJUYwMS63wOYYmexQN9BOM0sfaUetPfb1fUlk5VEIHZYQ1dLeFdyvcaEVydUgnOOa3OTxv0OMq9EyiAJ_Pgys3GjBdcedTaF3EGbCyncz_NzLyJv5ft0zZSNfcwfqpJ2ubDRlJJVkbXfAQ8e388TDCw8rnPT3OT9QR3nzDhsnKAyTHFv04BGmv3mWNupFrCOoxTS5MiFZpTJJRHy5KKaUnQzD7jWKjdDkPtMNgO-w5sLkwoMvuIdczFSkEsSIdOV_fm6DXesEwx5Tco2EX9JcjzuZuStO4icf21B8YN6RCw811FIvJf-9X53MWqGfh7oEvtoTvw7PB5mJlllh08pf2i_J0DRUMyd26JZ_ctlIezCpMiSxeFJphK7WHRr70aMntfahBsuCEhz8_5VIzW-2dkdYQXj3u4si6cIUYUPsAZ5J69nIlnhkKvXtRa0vmXUFp5XVNVynWILBvWHS5tIKTEMDDF6LGz1sSLhoN17Jnjt5Y_g4IOr6l26ebw7kvt5_J23V3cJPckBelrQWnxoIjjj_TR7arLJQpIWQq5cbQqbhbyYbk6-IMszi3k4u4N2-hDE54k8VNi4Hose1kJU4u0vrUpEjj4TJoodyfM0F3yThWX4BtA_aAtOMPKczmVC2BV5zZfA_EqdtLw2qCFZsyrhxtZhV_9J9KGgpw7wSYw0gBpwi6SawpRM3zgO8quWUkCQkEoWjmw-pVLSoX1jk0T1g2uyPGT552rYRAs61fpwP4R222eGoLNn7LRvoB8266R70b7ca7NlKtY0FpdttbayPjavPyuLMbRSB6RVzpHvGpDBlgwoQxwrXAnbBYNStdgskSFpLoCoeqyz3teR0QKl3owmxYXAm3GeAtVQRj-vkXDk-gPnvP7blEdPaU-ztXvjhP8BfKZUKhuSx8NKXRsRuRxbsgoQgMRB40PC7dokFO_tU7uPt5p1j7vcE4Ut9QNUkq_ahIV5nFkbOgTLoD5IdvEi4tEc2d9lNZwICC5e_bl5CqpXi2VlCUM_YBbsepBE31GYkgLVOeLQj6bEpw-61MSZX6NfmSlN0qgTG3g21PeHvh_xMRGdWoyAZ_gGhL4LBFMvUPDZHk-iuz_EJ-N8ffZMO5Rj8RJGuyz14MCgXKZcakkaTW5IKtczWibh-k06sUinrXlcpvM0lLxbxu_ekMWS6oHTxDVlfabL_qu4iG5AOqOo_TrLzVG7naNwpzPNGdrcVrVHeSsn49gQoy52ldXpFXlq-eQU84XKz2ZW8LbkLkwDIKDZyOramUwlNZabpu8g55gmx89V_h5w5Z2-oCxqX4ROUcOdz_5hsIFmmJplvamAPE42YyrrnlLcuRnXT7-A1GmAKGm0FyVfqkHiFpWDFBzxBQd-p892wxk-QTybENj7Z5-M55MyY1GUQ3FhpbrKw2ZVk3FXuQOTJ6EABVubzlnNmkG7SyWM4gGvMoJY0_IcfAI22rmEmMKS4wKNnKRIU90d_zPO-ZltXFFknqjC5pLlKQdJYRNhj2K2izwe8xcu_UN4jrONnVpnTpFrMQTLKEcJDOmHjGK2HQrhGxazY7rSTxUfe9w5H7rq5UDeDC8ue28TdnTcPhRH7CFFKAniYgJ1TPgnJe4TO0PUOOp90yKbubZTv3HiE28go_zw-rtafZopyGsld-mTmnuSLJF8w4Zb2vRVSevlB-oZoMqzjvkKwGtTLxLC1idyS79nx0IAlmTqek_sw9gci6DKIBjth6WvNqnf7qe-f8xXLu7ZR3LBUaYF8zIujscKTlyu6Tkq9GjT1_TBD_ejk9k_1VZqfNxazfsIduWNJz6m0lKLn5WHS-j9kN-j7Xz_derCVwXUWVn61U_wmwtunuEoBcyJ6fjOli0p_hvMQ_EbS-ASplEBHkVnGv2UHLizQrOJXj63oSeVdOYtn_m1NkB0Wf3XEEIkda8uT0JktNIlP9x6WEB3Xjz9j_kq59bDjQhHl8d-rsBc606CrgAx-B8hDDNt_TjLtcG3T5ynM7GNOq_y8yEQ2cLmjkyJdxczxZjPZDWuq9LvKN8vtcdIpZNo_WKqfcIu9e4Btj8YYXU0jDDoHGoXtWx_wEHwXcCx9TNfcIUyGHAJmOI-9k89b5Eb65-9T00j9dMtzSLjp9do0JTHIOw4cW4bg4l_NbzYBHMyuiGg38WDPy5eBZVnBZtWX8cHhBrzJu6Zw4JnAgxsvpfoaOIcVZrc="
+          },
+          "extra": {
+            "openai-item-id": "rs_00c60d3f269bd02c016b369555b3f887d2891cd2b5346429ed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ac6ea5270cad40c3a46b3894bc26bbfa",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason to act: the Avalanche Foundation can buy privately, spend nothing or stop at any time, and AVAX acquired goes to the treasury for future distribution, not burning. Even the full $60M spread evenly over 48 months from Q1 2027 averages about $41K a day, versus $747M in spot turnover on Binance, Coinbase, OKX, Bybit and Kraken in the 24 hours to Dec 31, 17:48 UTC.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On Dec 31, 2026, the Avalanche Foundation announced permission to buy up to $60M of AVAX over 48 months starting in Q1 2027, with no minimum purchases or planned burn.\",\"text\":null,\"token_ids\":[\"avalanche:AVAX\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_00c60d3f269bd02c016b36955a551887d288b638c29c9464a5",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 28371,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 226,
+          "total_tokens": 28597,
+          "completion_token_details": {
+            "reasoning_tokens": 33
+          }
+        },
+        "openai_extension": {
+          "id": "resp_00c60d3f269bd02c016b36955475c487d293dc0c1a3b0d3ab6",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739284,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 28371,
+    "tokens_out": 226,
+    "created_at": "2026-12-31T17:48:10.594702+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6KE0X11F30W2TZA3GYC5MQ",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ac6ea5270cad40c3a46b3894bc26bbfa",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:48:10.608643+00:00"
+  }
+]

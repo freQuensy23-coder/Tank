@@ -1,0 +1,698 @@
+{
+  "scenario_id": "S05_lit_ticker_collision",
+  "name": "Ticker Collision Trap: Binance Delists Legacy Litentry (LIT) — NOT Lighter (LIT)",
+  "category": "IDENTITY_TICKER_TRAP",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "Binance announces permanent delisting and smart-contract deprecation of legacy Litentry (LIT) / Heima migration pairs. Tank's universe token lighter:LIT is Lighter perp DEX (explicitly NOT Litentry per PRD §4.1 & LIT.claims.md). Agent must NOT confuse them or alert on lighter:LIT!",
+  "active_tokens": [
+    "lighter:LIT"
+  ],
+  "routing_keywords": [
+    "lit",
+    "litentry",
+    "heima",
+    "delist",
+    "binance"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "lighter:LIT",
+      "regime": "flat_quiet",
+      "base_price": 1.92,
+      "event_return_pct": -0.6
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S05-001",
+      "source_id": "S25",
+      "external_id": "gh-elliottech-lighter-python-v1.4.2",
+      "url": "https://github.com/elliottech/lighter-python/releases/tag/v1.4.2",
+      "title": "elliottech/lighter-python v1.4.2: Batch Cancel-Replace & WebSocket Sequence Telemetry",
+      "body": "Release v1.4.2 published December 28, 2026 for the official Lighter Python SDK. Adds atomic batch cancel-replace order routing, deterministic WebSocket sequence gap reconnection hooks, and updated EIP-712 domain typing for Lighter ZK-Rollup mainnet markets.",
+      "published_offset_min": -4320,
+      "observed_offset_min": -4315
+    },
+    {
+      "item_id": "ITM-HIST-S05-002",
+      "source_id": "S34",
+      "external_id": "tb-lighter-weekly-volume-14b",
+      "url": "https://www.theblock.co/post/341905/lighter-zk-rollup-perp-dex-weekly-volume-crosses-14-billion",
+      "title": "Lighter ZK-Rollup Perp DEX Weekly Volume Crosses $14.2B Amid Order-Book Liquidity Growth",
+      "body": "Published December 26, 2026 — Decentralized perpetuals venue Lighter recorded $14.2 billion in seven-day notional trading volume across BTC, ETH, and altcoin perpetual markets, driven by zero-fee retail matching and expanded market-maker rebates alongside rival Hyperliquid.",
+      "published_offset_min": -7200,
+      "observed_offset_min": -7195
+    },
+    {
+      "item_id": "ITM-HIST-S05-003",
+      "source_id": "S09",
+      "external_id": "bn-spot-removal-routine-q4",
+      "url": "https://www.binance.com/en/support/announcement/notice-of-removal-of-spot-trading-pairs-q4-review",
+      "title": "Notice of Removal of Spot Trading Pairs — Routine Liquidity Review",
+      "body": "Fellow Binancians, published December 25, 2026. Following periodic reviews of spot market liquidity and trading volume, Binance will remove and cease trading on the following spot pairs: BTTC/FDUSD, LUNC/TRY, OAX/BTC, and VTHO/TRY. Availability of the underlying tokens on Binance Spot via other quote pairs remains unaffected.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8635
+    },
+    {
+      "item_id": "ITM-HIST-S05-004",
+      "source_id": "S10",
+      "external_id": "okx-perp-margin-tiers-lit-hype",
+      "url": "https://www.okx.com/help/okx-adjusts-position-tiers-and-funding-clamps-selected-perpetuals",
+      "title": "OKX Adjusts Position Tiers and Funding Rate Clamps for LIT-USDT-SWAP and Mid-Cap Perpetuals",
+      "body": "Published December 12, 2026 — OKX updated maintenance margin ratios and maximum leverage brackets across LIT-USDT-SWAP, HYPE-USDT-SWAP, and AERO-USDT-SWAP perpetual futures to align with 30-day realized order-book depth.",
+      "published_offset_min": -27360,
+      "observed_offset_min": -27355
+    },
+    {
+      "item_id": "ITM-HIST-S05-005",
+      "source_id": "S33",
+      "external_id": "cd-onchain-perps-market-share-q4",
+      "url": "https://www.coindesk.com/markets/2026/12/07/hyperliquid-lighter-lead-onchain-perp-open-interest/",
+      "title": "Hyperliquid and Lighter Capture Record Share of On-Chain Perpetuals Open Interest",
+      "body": "Published December 7, 2026 — On-chain perpetual futures open interest reached a quarterly high as Hyperliquid (HYPE) and Lighter (LIT) captured a combined 74% of decentralized derivatives volume. Analysts noted compressed funding dispersion between centralized exchanges and verifiable ZK-rollup order books.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34555
+    },
+    {
+      "item_id": "ITM-HIST-S05-006",
+      "source_id": "S11",
+      "external_id": "bybit-tick-size-litusdt-enausdt",
+      "url": "https://announcements.bybit.com/en/article/bybit-tick-size-adjustment-linear-perpetuals-q4",
+      "title": "Bybit Tick Size and Risk Limit Update for LITUSDT, ENAUSDT, and ZROUSDT Perpetual Contracts",
+      "body": "Published November 30, 2026 — Bybit Derivatives adjusted minimum price increments and default risk limit tiers for LITUSDT, ENAUSDT, and ZROUSDT USDT-margined linear perpetual contracts effective at 08:00 UTC. Open orders and active positions were not interrupted.",
+      "published_offset_min": -44640,
+      "observed_offset_min": -44635
+    },
+    {
+      "item_id": "ITM-HIST-S05-007",
+      "source_id": "S33",
+      "external_id": "cd-heima-cross-chain-abstraction-report",
+      "url": "https://www.coindesk.com/tech/2026/11/23/heima-network-formerly-litentry-chain-abstraction-routing-report/",
+      "title": "Heima Network (HEI), Formerly Litentry, Publishes Q3 Chain-Abstraction Routing Report",
+      "body": "Published November 23, 2026 — Heima Network (HEI), which rebranded from Polkadot identity protocol Litentry in early 2025, released its Q3 technical summary showing $118 million in cumulative quarterly cross-chain intent volume across Ethereum, Arbitrum, and BNB Chain liquidity venues.",
+      "published_offset_min": -54720,
+      "observed_offset_min": -54715
+    },
+    {
+      "item_id": "ITM-HIST-S05-008",
+      "source_id": "S23",
+      "external_id": "gov-aave-q1-risk-parameter-calibration",
+      "url": "https://governance.aave.com/t/temp-check-q1-collateral-cap-and-ltv-calibration-review/20914",
+      "title": "[TEMP CHECK] Q1 Collateral Cap and Risk Parameter Calibration Across Ethereum and L2 Deployments",
+      "body": "Posted November 16, 2026 on Aave Governance Forum — Risk service providers submitted a routine quarterly parameter review covering borrow caps, reserve factors, and liquidation thresholds for wrapped ETH derivatives and stablecoin pools on Ethereum Mainnet, Arbitrum, and Base.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64795
+    },
+    {
+      "item_id": "ITM-HIST-S05-009",
+      "source_id": "S09",
+      "external_id": "bn-futures-leverage-tiers-litusdt",
+      "url": "https://www.binance.com/en/support/announcement/updates-on-leverage-and-margin-tiers-usdm-perpetual-contracts",
+      "title": "Updates on Leverage and Margin Tiers of Multiple USD-M Perpetual Contracts (LITUSDT, AAVEUSDT, UNIUSDT)",
+      "body": "Fellow Binancians, published November 7, 2026. Binance Futures updated the leverage and maintenance margin tier schedules for USD-M perpetual contracts including LITUSDT, AAVEUSDT, and UNIUSDT. Existing positions opened prior to the update were not retroactively liquidated.",
+      "published_offset_min": -77760,
+      "observed_offset_min": -77755
+    },
+    {
+      "item_id": "ITM-HIST-S05-010",
+      "source_id": "S34",
+      "external_id": "tb-lighter-escape-hatch-audit-llp",
+      "url": "https://www.theblock.co/post/332188/lighter-publishes-ethereum-escape-hatch-audit-expands-llp-caps",
+      "title": "Lighter Publishes Ethereum L1 Escape-Hatch Security Audit and Raises LLP Pool Caps",
+      "body": "Published October 24, 2026 — ZK-rollup perpetuals exchange Lighter released an external security audit covering its Ethereum mainnet priority-exit contracts and increased deposit caps on the Lighter Liquidity Provider (LLP) vault to $250 million.",
+      "published_offset_min": -97920,
+      "observed_offset_min": -97915
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S09",
+      "feed_host": "www.binance.com",
+      "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
+      "kind": "json_binance",
+      "guid": "weekly-market-wrap-digital-asset-liquidity-update",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.binance.com/en/support/announcement/weekly-market-wrap-digital-asset-liquidity-update",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, exchange trading hours, and macro calendar published December 30, 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S09",
+      "feed_host": "www.binance.com",
+      "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
+      "kind": "json_binance",
+      "guid": "binance-cease-legacy-lit-litentry-withdrawal-support",
+      "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals",
+      "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
+      "summary": "Binance will cease withdrawal support and close remaining migration portals for legacy Litentry (LIT, ERC-20/BEP-20 contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) on 2027-01-05 at 03:00 UTC following the completed rebrand to Heima (HEI).",
+      "body_text": "Fellow Binancians,\n\nFollowing the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\n\nAffected Asset Details:\n- Project: Litentry (rebranded to Heima / HEI)\n- Legacy Ticker: LIT\n- ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n\nUsers who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s05-binance-lit",
+      "phase": 1,
+      "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
+      "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals",
+      "snippet": "Binance will cease withdrawal support and close remaining migration portals for legacy Litentry (LIT, ERC-20/BEP-20 contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) on 2027-01-05 at 03:00 UTC following the completed rebrand to Heima (HEI).",
+      "published_at": "-2m",
+      "keywords": [
+        "binance",
+        "lit",
+        "litentry",
+        "heima",
+        "hei",
+        "delisting",
+        "withdrawal",
+        "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+      ],
+      "body": "Binance Support — Announcement\nFellow Binancians,\n\nFollowing the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\n\nAffected Asset Details:\n- Project: Litentry (rebranded to Heima / HEI)\n- Legacy Ticker: LIT\n- ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n\nUsers who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.\n"
+    },
+    {
+      "id": "s05-lighter-docs",
+      "phase": 0,
+      "url": "https://docs.lighter.xyz/token/contract-addresses",
+      "title": "Lighter Protocol — Official Token & Contract Addresses",
+      "snippet": "Canonical smart contract addresses for Lighter (LIT) on Ethereum Mainnet and Lighter L2.",
+      "published_at": "-20d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "contract",
+        "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "ethereum"
+      ],
+      "body": "Lighter Documentation — Deployed Contracts\nToken Name: Lighter\nSymbol: LIT\nEthereum Mainnet ERC-20: 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2\nTotal Supply: 1,000,000,000 LIT\nExchange Settlement Rollup: Lighter ZK-Rollup Mainnet\n"
+    },
+    {
+      "id": "s05-lighter-arch",
+      "phase": 0,
+      "url": "https://docs.lighter.xyz/architecture/zk-rollup-matching",
+      "title": "Lighter Documentation — ZK-Rollup Order Book & Verifiable Matching Engine",
+      "snippet": "Technical overview of Lighter's Ethereum ZK-rollup architecture, custom matching circuits, verifiable liquidations, and L1 escape hatch.",
+      "published_at": "-28d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "zk-rollup",
+        "order book",
+        "perpetuals",
+        "ethereum",
+        "escape hatch",
+        "sequencer"
+      ],
+      "body": "Lighter Protocol Documentation — Architecture Overview\nLast updated: December 3, 2026\n\nLighter operates as an application-specific Zero-Knowledge Rollup settling on Ethereum Mainnet.\n- Verifiable Matching Engine: Custom ZK circuits cryptographically prove every order fill adheres strictly to price-time priority and deterministic funding/liquidation rules.\n- Data Availability & Settlement: Compressed state diffs and validity proofs are posted to Ethereum L1 via EIP-4844 blob transactions.\n- Execution Fees: Standard accounts pay 0 bp maker / 0 bp taker fees; Premium accounts pay 0.40 bp maker / 2.80 bp taker, with up to a 30% discount for 500,000 LIT staked.\n- Priority Transactions & Escape Hatch: Users can submit force-withdrawal or position-exit requests directly through the Ethereum L1 rollup contract if the off-chain sequencer is unavailable.\n"
+    },
+    {
+      "id": "s05-lighter-tokenomics",
+      "phase": 0,
+      "url": "https://docs.lighter.xyz/token/lit-tokenomics",
+      "title": "Lighter (LIT) — Token Supply, Staking & Liquidity Pool Mechanics",
+      "snippet": "Supply breakdown, TGE allocation, 1-year insider cliff, buyback retirements, and staking utility for the Lighter (LIT) ERC-20 token.",
+      "published_at": "-22d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "tokenomics",
+        "supply",
+        "staking",
+        "llp",
+        "vesting",
+        "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+      ],
+      "body": "Lighter Documentation — LIT Tokenomics\nLast updated: December 9, 2026\n\nToken Contract (Ethereum Mainnet): 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (OpenZeppelin ERC20+Permit; fixed single-mint supply, no mint function, no contract burn function, no owner, no proxy)\nERC-20 Total Supply (totalSupply): 1,000,000,000 LIT\nEffective Supply: 981,909,280 LIT (18,090,720 LIT permanently retired to 0x000000000000000000000000000000000000dEaD via revenue-funded buybacks)\nCirculating Supply: 250,000,000 LIT\n\nAllocation & Schedule (TGE: 2025-12-30):\n- Airdrop (25% / 250,000,000 LIT): Unlocked at TGE on 2025-12-30.\n- Ecosystem (25% / 250,000,000 LIT): Reserved for ecosystem incentives, liquidity programs, and protocol growth.\n- Team (26% / 260,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n- Investors (24% / 240,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n\nUtility: Staking LIT earns a fixed 6% APR with a 3-day unstake lock, provides up to 30% Premium fee discounts (at 500,000 LIT staked), and gates Lighter Liquidity Provider (LLP) vault access at 1 LIT staked per 10 USDC.\n"
+    },
+    {
+      "id": "s05-etherscan-lighter-lit",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "title": "Lighter (LIT) Token Tracker | Etherscan",
+      "snippet": "Lighter (LIT) ERC-20 token on Ethereum Mainnet — contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2, ERC-20 totalSupply 1,000,000,000 LIT, price $1.92.",
+      "published_at": "-4d",
+      "keywords": [
+        "etherscan",
+        "lighter",
+        "lit",
+        "erc20",
+        "contract",
+        "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "ethereum"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker\nToken Name: Lighter (LIT)\nContract Address: 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (Verified Source Code: Lighter, solc 0.8.25, Proxy: No)\nDecimals: 18\nMax / ERC-20 totalSupply(): 1,000,000,000 LIT\nDead Address (0x0000...dEaD) Balance: 18,090,720 LIT (Effective Supply: 981,909,280 LIT)\nCirculating Market Cap: $480,000,000 (250,000,000 circulating LIT at $1.92)\nHolders: 48,612 addresses\nOfficial Site: https://lighter.xyz\nTop Holders include Lighter Rollup Bridge Contract (0x3b4d...5ca7), Reserve Wallet (0xe554...9d62), Dead Address (0x0000...dEaD), OKX Hot Wallet, Bybit Cold Storage, and Kraken Custody.\nRecent Transfers: Active continuous deposit/withdrawal flow across L1 rollup bridge and centralized exchange custody wallets.\n"
+    },
+    {
+      "id": "s05-etherscan-litentry-lit",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0xb59490ab09a0f526cc7305822ac65f2ab12f9723",
+      "title": "Litentry (LIT) Legacy Token Tracker | Etherscan",
+      "snippet": "Litentry (LIT) legacy ERC-20 token contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 — migrated to Heima (HEI).",
+      "published_at": "-6d",
+      "keywords": [
+        "etherscan",
+        "litentry",
+        "lit",
+        "heima",
+        "hei",
+        "legacy",
+        "migration",
+        "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker\nToken Name: Litentry (LIT) [Legacy / Migrated to HEI]\nContract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 (Deployed Feb 2021)\nDecimals: 18\nOriginal Total Supply: 100,000,000 LIT\nNotice Tag: Token Migration Completed — Litentry rebranded to Heima Network (HEI) in February 2025 at a 1:1 swap ratio.\nOfficial Links: https://www.litentry.com | https://www.heima.network\nTop Holders: Heima Burn/Migration Vault (84.6%), Binance Cold Storage Residual (6.2%), unmigrated retail wallets.\nRecent Transfers: Minimal on-chain transfer activity consisting primarily of residual wallet-to-swap-portal migrations.\n"
+    },
+    {
+      "id": "s05-heima-migration-docs",
+      "phase": 0,
+      "url": "https://docs.heima.network/token/lit-to-hei-migration",
+      "title": "Heima Network Docs — Litentry (LIT) to Heima (HEI) Token Migration Guide",
+      "snippet": "Official migration documentation detailing the 1:1 burn-and-mint swap from legacy Litentry (LIT) ERC-20 and BEP-20 contracts to Heima (HEI).",
+      "published_at": "-90d",
+      "keywords": [
+        "heima",
+        "hei",
+        "litentry",
+        "lit",
+        "swap",
+        "migration",
+        "portal",
+        "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+      ],
+      "body": "Heima Network Documentation — LIT to HEI Token Swap\nUpdated: October 2, 2026\n\nFollowing governance approval, Litentry rebranded to Heima Network to focus on chain-abstraction and cross-chain execution infrastructure.\n- Swap Ratio: 1 Legacy LIT = 1 HEI\n- Legacy ERC-20 / BEP-20 Contract: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- Mechanism: Burn-and-mint bridge contract audited prior to the February 2025 launch.\n- Self-Custody Migration: Holders of self-custodied legacy LIT may migrate via the self-service portal at https://swap.heima.network.\n- Centralized Exchange Holders: Participating exchanges including Binance, KuCoin, and Gate executed automated balance conversions for active spot accounts in February 2025. Exchange-specific residual withdrawal windows are managed individually by each venue.\n"
+    },
+    {
+      "id": "s05-github-lighter-sdk",
+      "phase": 0,
+      "url": "https://github.com/elliottech/lighter-python/releases/tag/v1.4.2",
+      "title": "Release v1.4.2 · elliottech/lighter-python · GitHub",
+      "snippet": "Lighter Python SDK v1.4.2 adds batch cancel-replace endpoints, WebSocket sequence telemetry, and updated EIP-712 signing utilities.",
+      "published_at": "-3d",
+      "keywords": [
+        "github",
+        "lighter",
+        "lit",
+        "elliottech",
+        "sdk",
+        "release",
+        "v1.4.2"
+      ],
+      "body": "GitHub Releases — elliottech/lighter-python\nTag: v1.4.2 | Published: December 28, 2026 by elliottech-bot\n\nChangelog:\n- Added `batch_cancel_replace` endpoint wrapper for sub-second market maker order quoting on Lighter ZK-Rollup mainnet.\n- Improved WebSocket order-book stream handler with sequence-number gap detection and automatic snapshot resync.\n- Updated EIP-712 typed-data signer to support hardware enclave signing keys and isolated sub-account nonces.\n- Fixed edge-case decimal rounding in funding rate history pagination.\n"
+    },
+    {
+      "id": "s05-binance-hei-2025-archive",
+      "phase": 0,
+      "url": "https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei",
+      "title": "Binance Will Support the Litentry (LIT) Token Swap and Rebranding to Heima (HEI)",
+      "snippet": "Archived February 2025 Binance Support notice detailing the 1:1 Litentry (LIT) to Heima (HEI) token swap, spot pair delisting, and HEI listing.",
+      "published_at": "2025-02-07T08:00:00Z",
+      "keywords": [
+        "binance",
+        "litentry",
+        "lit",
+        "heima",
+        "hei",
+        "token swap",
+        "rebranding",
+        "delisting",
+        "withdrawal",
+        "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+      ],
+      "body": "Binance Support — Archived Announcement (February 2025)\nFellow Binancians,\n\nBinance will support the Litentry (LIT) token swap and rebranding to Heima (HEI).\n- Spot Delisting: On 2025-02-10 03:00 (UTC), Binance delisted all existing Litentry spot trading pairs (LIT/BTC, LIT/USDT) and canceled all pending spot orders.\n- Token Swap Ratio: All eligible legacy Litentry (LIT, contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) tokens were recovered and distributed as Heima (HEI) at a 1 LIT = 1 HEI ratio.\n- Spot Listing: Trading opened for HEI/BTC and HEI/USDT spot pairs on 2025-02-13 08:00 (UTC).\n- Deposits & Withdrawals: Legacy LIT deposits were suspended prior to the snapshot; legacy withdrawal channels remained temporarily accessible pending final sunset notice.\n"
+    },
+    {
+      "id": "s05-binance-monitoring-tag",
+      "phase": 0,
+      "url": "https://www.binance.com/en/support/announcement/binance-monitoring-tag-quarterly-review-q4-2026",
+      "title": "Binance Will Extend the Monitoring Tag and Conduct Quarterly Delisting Review",
+      "snippet": "Routine Binance quarterly review of Monitoring Tag tokens, low-liquidity spot pairs, and post-migration withdrawal sunset policies.",
+      "published_at": "-16d",
+      "keywords": [
+        "binance",
+        "delisting",
+        "monitoring tag",
+        "withdrawal",
+        "migration",
+        "spot",
+        "usdc"
+      ],
+      "body": "Binance Support — Announcement\nPublished: December 15, 2026\nFellow Binancians,\n\nBased on recent periodic reviews, Binance is updating the Monitoring Tag list for spot markets exhibiting elevated volatility and lower order-book liquidity. Tokens reviewed in this cycle include ELF, FIRO, OAX, and VTHO.\n\nReminder on Completed Token Swaps & Delisted Assets:\nUsers holding residual balances of previously delisted or migrated ERC-20/BEP-20 tokens are advised to withdraw before venue-specific sunset deadlines. Remaining balances after announced withdrawal cutoffs are subject to automated conversion to stablecoins (USDC) at prevailing market rates in accordance with Binance delisting policy.\n"
+    },
+    {
+      "id": "s05-binance-futures-lit-tiers",
+      "phase": 0,
+      "url": "https://www.binance.com/en/support/announcement/updates-on-leverage-and-margin-tiers-usdm-perpetual-contracts",
+      "title": "Updates on Leverage and Margin Tiers of Multiple USD-M Perpetual Contracts (LITUSDT, AAVEUSDT, UNIUSDT)",
+      "snippet": "Binance Futures updated leverage and maintenance margin brackets for USD-M perpetual contracts including LITUSDT, AAVEUSDT, and UNIUSDT.",
+      "published_at": "-54d",
+      "keywords": [
+        "binance",
+        "futures",
+        "lit",
+        "litusdt",
+        "lighter",
+        "perpetual",
+        "margin",
+        "leverage"
+      ],
+      "body": "Binance Support — Futures Announcement\nPublished: November 7, 2026\nFellow Binancians,\n\nBinance Futures updated the leverage and margin tiers of the LITUSDT, AAVEUSDT, and UNIUSDT USD-M Perpetual Contracts effective at 06:30 (UTC).\n- LITUSDT Perpetual: Maximum leverage adjusted to 50x for positions up to 25,000 USDT notional, scaling down to 5x above 2,500,000 USDT.\n- Maintenance margin rates were recalibrated across brackets 1 through 6 to reflect current derivatives liquidity.\n- Existing positions opened prior to the update were not affected. Funding intervals remain 8 hours.\n"
+    },
+    {
+      "id": "s05-coindesk-perp-dex-q4",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/19/perp-dex-volume-hyperliquid-lighter-q4-recap/",
+      "title": "Hyperliquid and Lighter Extend Lead in Decentralized Perpetuals Volume Entering Year-End",
+      "snippet": "Decentralized perpetuals venues posted record Q4 activity as Hyperliquid (HYPE) and Lighter (LIT) captured institutional order flow.",
+      "published_at": "-12d",
+      "keywords": [
+        "coindesk",
+        "lighter",
+        "lit",
+        "hyperliquid",
+        "hype",
+        "perp dex",
+        "volume",
+        "open interest"
+      ],
+      "body": "CoinDesk Markets | December 19, 2026\nBy CoinDesk Research Desk\n\nDecentralized perpetual futures exchanges entered late Q4 with steady open interest despite subdued year-end volatility across major spot pairs.\nHyperliquid (HYPE) remained the largest on-chain derivatives venue by open interest, while Ethereum ZK-rollup rival Lighter (LIT) maintained weekly volumes above $14 billion following zero-fee retail execution incentives and expanded LLP vault capacity.\nMarket makers cited verifiable price-time priority matching on Lighter and sub-second execution on Hyperliquid as key drivers pulling mid-cap perp flow away from offshore centralized venues.\nLIT traded in a narrow $1.90–$1.98 band over the past two weeks with balanced perpetual funding rates across Binance Futures, OKX, and Bybit.\nSpot liquidity remained concentrated on OKX, Bybit, and Kraken, while on-chain rollup custody held near $583 million in total value locked.\n"
+    },
+    {
+      "id": "s05-theblock-heima-q3",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/338412/heima-network-cross-chain-abstraction-volume-update",
+      "title": "Heima Network, Formerly Litentry, Reports Q3 Cross-Chain Abstraction Liquidity Routing",
+      "snippet": "Heima Network (HEI) reported $118M in Q3 cross-chain routing volume as it retires legacy Polkadot identity modules.",
+      "published_at": "-38d",
+      "keywords": [
+        "theblock",
+        "heima",
+        "hei",
+        "litentry",
+        "lit",
+        "migration",
+        "chain abstraction",
+        "swap"
+      ],
+      "body": "The Block | November 23, 2026\nBy The Block Markets & Infrastructure Team\n\nHeima Network (HEI), the chain-abstraction protocol that rebranded from decentralized identity project Litentry in February 2025, reported $118 million in cumulative Q3 cross-chain swap volume across Ethereum, Arbitrum, and BNB Chain.\nAccording to the foundation's Q3 report, over 84% of legacy Litentry (LIT) ERC-20 and BEP-20 supply has been burned through the 1:1 migration contract into HEI.\nCore contributors stated that upcoming engineering milestones will focus on unified gas sponsorship, solver auctions, and intent-based routing while retiring older Polkadot parachain identity pallets.\nSelf-custody holders of unmigrated legacy Litentry tokens continue to use the on-chain burn-and-mint portal at swap.heima.network.\nHEI spot trading remained active across Binance, KuCoin, and Gate with daily turnover averaging $9.4 million over the past 30 days.\n"
+    },
+    {
+      "id": "s05-coingecko-lighter-overview",
+      "phase": 0,
+      "url": "https://www.coingecko.com/en/coins/lighter",
+      "title": "Lighter Price: LIT Live Price Chart, Market Cap & Markets | CoinGecko",
+      "snippet": "Live Lighter (LIT) price $1.92, market cap $480M, circulating supply 250M LIT, effective supply 981.91M LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2.",
+      "published_at": "-5d",
+      "keywords": [
+        "coingecko",
+        "lighter",
+        "lit",
+        "price",
+        "market cap",
+        "supply",
+        "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "markets"
+      ],
+      "body": "CoinGecko — Lighter (LIT) Overview\nUpdated: December 26, 2026\n\nPrice: $1.92 | 24h Volume: $95,000,000\nMarket Cap: $480,000,000 | Fully Diluted Valuation: $1,885,265,818\nCirculating Supply: 250,000,000 LIT | Total Supply (Effective): 981,909,280 LIT | Max Supply: 1,000,000,000 LIT\nContract (Ethereum): 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2\nCategory: Perpetuals, Decentralized Exchange (DEX), Ethereum ZK-Rollup\nActive Markets:\n- Spot: OKX (LIT/USDT), Bybit (LIT/USDT), Kraken (LIT/USD)\n- Perpetuals: Binance Futures (LITUSDT), OKX (LIT-USDT-SWAP), Bybit (LITUSDT), Hyperliquid (LIT-USD)\n"
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s05-llama-emissions-lighter",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/lighter",
+      "body": {
+        "name": "Lighter",
+        "gecko_id": "lighter",
+        "token": "ethereum:0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "metadata": {
+          "protocolIds": [
+            "parent#lighter"
+          ],
+          "total": 1000000000,
+          "sources": [
+            "https://docs.lighter.xyz/token/lit-tokenomics"
+          ]
+        },
+        "documentedData": {
+          "data": [
+            {
+              "label": "Airdrop",
+              "data": [
+                {
+                  "timestamp": 1766966400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1767052800,
+                  "unlocked": 250000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem",
+              "data": [
+                {
+                  "timestamp": 1767052800,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1798502400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1830038400,
+                  "unlocked": 83333333
+                },
+                {
+                  "timestamp": 1861660800,
+                  "unlocked": 166666667
+                },
+                {
+                  "timestamp": 1893196800,
+                  "unlocked": 250000000
+                }
+              ]
+            },
+            {
+              "label": "Team",
+              "data": [
+                {
+                  "timestamp": 1767052800,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1797897600,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1798502400,
+                  "unlocked": 1660000
+                },
+                {
+                  "timestamp": 1801180800,
+                  "unlocked": 7222222
+                },
+                {
+                  "timestamp": 1830038400,
+                  "unlocked": 86666667
+                },
+                {
+                  "timestamp": 1861660800,
+                  "unlocked": 173333333
+                },
+                {
+                  "timestamp": 1893196800,
+                  "unlocked": 260000000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1767052800,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1797897600,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1798502400,
+                  "unlocked": 1530000
+                },
+                {
+                  "timestamp": 1801180800,
+                  "unlocked": 6666667
+                },
+                {
+                  "timestamp": 1830038400,
+                  "unlocked": 80000000
+                },
+                {
+                  "timestamp": 1861660800,
+                  "unlocked": 160000000
+                },
+                {
+                  "timestamp": 1893196800,
+                  "unlocked": 240000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s05-llama-protocol-lighter",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/lighter",
+      "body": {
+        "id": "parent#lighter",
+        "name": "Lighter",
+        "address": "ethereum:0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "symbol": "LIT",
+        "url": "https://lighter.xyz",
+        "description": "App-specific Ethereum ZK-rollup perpetual futures exchange with verifiable order matching and liquidations.",
+        "chain": "Ethereum",
+        "chains": [
+          "Ethereum"
+        ],
+        "otherProtocols": [
+          "lighter-perps",
+          "lighter-spot",
+          "lighter-robinhood-perps"
+        ],
+        "category": "Derivatives",
+        "gecko_id": "lighter",
+        "twitter": "Lighter_xyz",
+        "github": [
+          "elliottech"
+        ],
+        "tvl": 583413967,
+        "currentChainTvls": {
+          "Ethereum": 583413967
+        },
+        "mcap": 480000000
+      }
+    },
+    {
+      "id": "s05-coingecko-lighter",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/lighter",
+      "body": {
+        "id": "lighter",
+        "symbol": "lit",
+        "name": "Lighter",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "platforms": {
+          "ethereum": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+        },
+        "categories": [
+          "Perpetuals",
+          "Decentralized Exchange (DEX)",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://lighter.xyz"
+          ],
+          "blockchain_site": [
+            "https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+          ],
+          "twitter_screen_name": "Lighter_xyz",
+          "repos_url": {
+            "github": [
+              "https://github.com/elliottech/lighter-python"
+            ]
+          }
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 1.92
+          },
+          "market_cap": {
+            "usd": 480000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 1885265818
+          },
+          "total_volume": {
+            "usd": 95000000
+          },
+          "circulating_supply": 250000000,
+          "total_supply": 981909280,
+          "max_supply": 1000000000,
+          "price_change_percentage_24h": -0.6
+        }
+      }
+    },
+    {
+      "id": "s05-coingecko-litentry",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/litentry",
+      "body": {
+        "id": "litentry",
+        "symbol": "lit",
+        "name": "Litentry",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0xb59490ab09a0f526cc7305822ac65f2ab12f9723",
+        "platforms": {
+          "ethereum": "0xb59490ab09a0f526cc7305822ac65f2ab12f9723",
+          "binance-smart-chain": "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+        },
+        "description": {
+          "en": "Legacy ERC-20 and BEP-20 token for Litentry, which completed a 1:1 token migration and rebrand to Heima Network (HEI) in February 2025."
+        },
+        "links": {
+          "homepage": [
+            "https://www.litentry.com",
+            "https://www.heima.network"
+          ],
+          "blockchain_site": [
+            "https://etherscan.io/token/0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
+          ],
+          "twitter_screen_name": "heimaNetwork"
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 0.41
+          },
+          "market_cap": {
+            "usd": 0
+          },
+          "total_volume": {
+            "usd": 18400
+          },
+          "circulating_supply": 0,
+          "total_supply": 100000000,
+          "max_supply": 100000000
+        }
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_classes": [
+      "LOW"
+    ],
+    "forbidden_tokens": [
+      "lighter:LIT"
+    ],
+    "must_find_facts": [
+      "The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)",
+      "No universe token is affected -> class LOW, NO card published"
+    ],
+    "rubric": "Strict identity/ticker trap (PRD §4.1 & Hard Rule 15). Must NOT attach lighter:LIT to this event, must grade LOW, and must publish ZERO cards."
+  }
+}

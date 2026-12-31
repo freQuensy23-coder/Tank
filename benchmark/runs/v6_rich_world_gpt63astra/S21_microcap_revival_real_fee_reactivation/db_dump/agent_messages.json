@@ -1,0 +1,1091 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-BHTSQYK8EGSXP8PHQ466EAGR30",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-BHTSQYK8EGSXP8PHQ466EAGR30"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6KS251ME7WYSQVW8C4AQXW\",\"last_activity_at\":\"2026-12-31T17:53:46.167018Z\",\"last_decision\":null,\"statement\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\"}],\"possibly_about\":[{\"entity\":\"Ethereum · ethereum\",\"named\":\"in the title\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T17:53:44.248127Z\",\"source\":\"Governance forums · S23\",\"title\":\"Euler DAO Weekly Treasury & Risk Curator Summary (December 30, 2026)\",\"url\":\"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"},{\"observed_at\":\"2026-12-30T17:59:06.885823Z\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"move_24h_percent\":0.5,\"observed_at\":\"2026-12-31T17:51:00Z\",\"value\":\"2037.18650904\"},\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"source\":\"Governance forums · S23\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"}],\"decisions\":[],\"entities\":[\"Ethereum · ethereum\"],\"event_key\":\"EVT-01MB6KS251ME7WYSQVW8C4AQXW\",\"known_to_us_at\":\"2026-12-31T17:53:46.122692Z\",\"milestones\":[],\"statement\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]},\"item\":{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:50:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"Following unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:23 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:53:46.167018+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b257b0b819974008888fba0708a1ecc7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696aec52c87d2b621cff6a9558286",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_42e6ca690dc44794b9e5095f6e21fd04",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"EUL\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b24a9087d292e5d97d56e0c8bb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d692eecf62384f9d8bb9f1ebd3223914",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 30, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"EIP-74 Euler\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b24a9087d29075330818a5bd68",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0ac0f19070bd466c9f72bee905ff235b",
+            "name": "bash",
+            "arguments": "{\"command\": \"ls -l /workspace/token-context/*{euler,EUL,ethereum:ETH}*; cat /workspace/token-context/ethereum:ETH.md /workspace/token-context/*:EUL.md | head -c 10000 \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b24a9087d287bbbf33874ec7b4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8413,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 193,
+          "total_tokens": 8606,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696ad851887d290656e223782283f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739629,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8413,
+    "tokens_out": 193,
+    "created_at": "2026-12-31T17:53:54.424736+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b257b0b819974008888fba0708a1ecc7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:53:54.435740Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:53:54.435740Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2139,\"source_class\":\"SECONDARY\",\"text\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad December 31, 2026 17:50 UTC EIP-74 EXECUTION REPORT — December 31, 2026: Earlier today (December 31, 2026), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet following unanimous Snapshot approval (eulerdao.eth proposal 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074, closed December 30, 2026). WHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY): 1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee, matching the pre-May 2026 maximum under Governance.sol) across all active Ethereum and Monad EVK vaults. 2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) and immediate weekly reverse Dutch auction cycles converting accrued protocol fees into EUL. 3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest. At the 20% (2000 bps) weighted-average vault interestFee across active Ethereum and Monad vaults (~$5.60M/year in total vault interest fees), the restored 50% protocolFeeShare directs ~$2.80M/year annualized protocol fee flow into EUL buybacks (vs $0 holders revenue since May 2026). 4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b), permanently renouncing the 2.718%/yr mint option.\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:53:54.442383+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_42e6ca690dc44794b9e5095f6e21fd04",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Euler Finance\",\"Euler v2\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Aave\",\"Morpho\"],\"entity\":\"Euler Finance · euler\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"LENDING_COLLATERAL\"],\"names\":[\"Euler Finance · euler\"],\"official_sources\":[\"S29\",\"Governance forums · S23\"],\"tokens\":[\"Euler (EUL) · euler:EUL\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT EULUSDT · binance:spot:EULUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"EULUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT EUL-USD · coinbase:spot:EUL-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"EUL-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT EUL/USD · kraken:spot:EUL/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"EUL/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR EULUSDT · binance:perp_linear:EULUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"EULUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR EULUSDT · bybit:perp_linear:EULUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"EULUSDT\"}],\"name_identities\":[\"Euler Finance · euler\",\"Euler (EUL) · euler:EUL\"],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xd9fcd98c322942075a5c3860693e9f4f03aae07b\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Euler Finance · euler\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xd9fcd98c322942075a5c3860693e9f4f03aae07b\",\"name\":\"Euler Finance · euler\",\"native\":false,\"official_accounts\":[\"eulerfinance\"],\"project\":\"Euler\",\"sector\":\"LENDING_CREDIT\",\"supply_unavailable_reason\":null,\"symbol\":\"EUL\",\"token\":\"Euler (EUL) · euler:EUL\"}],\"x_accounts\":[{\"entity\":\"Euler Finance · euler\",\"handle\":\"eulerfinance\",\"role\":\"ORGANIZATION\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"entity\":\"Euler Finance · euler\",\"handle\":\"0xJHan\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"entity\":\"Euler Finance · euler\",\"handle\":\"euler_mab\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Euler (EUL) · euler:EUL\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:53:54.456371+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d692eecf62384f9d8bb9f1ebd3223914",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":30,\"events\":[{\"event_key\":\"EVT-01MB6KS251ME7WYSQVW8C4AQXW\",\"last_activity_at\":\"2026-12-31T17:53:46.167018Z\",\"last_decision\":null,\"statement\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:53:54.461833+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0ac0f19070bd466c9f72bee905ff235b",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "-rw-r--r-- 1 1001 1001 7464 Dec 31 17:53 /workspace/token-context/ethereum:ETH.md\n-rw-r--r-- 1 1001 1001 8816 Dec 31 17:53 /workspace/token-context/euler:EUL.md\n-rw-r--r-- 1 1001 1001 8816 Dec 31 17:53 /workspace/token-context/euler:EUL.md\n# ETH — key claims for fact-check (as of 2026-11-10)\n\n1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)\n# EUL — key claims for fact-checking (as of 2026-11-10)\n\n1. **EUL total supply is 27,182,818.28 EUL.**\n   - Source: https://etherscan.io/token/0xd9fcd98c322942075a5c3860693e9f4f03aae07b\n   - How obtained: `eth_call totalSupply()` (0x18160ddd) on 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b, Ethereum block ~26,385,282.\n\n2. **Circulating supply is 24,034,753 EUL. Price is $0.9206, market cap $22.12M, FDV $25.02M, 24h volume $0.94M. ATH was $15.81 on 2025-07-10, and the price is −84.9% over 1y.**\n   - Source: https://api.coingecko.com/api/v3/coins/euler\n   - How obtained: CoinGecko API, last_updated 2026-11-10T14:59:50Z.\n\n3. **The EUL contract has an inflation mint of 2.718% of supply, at most once per 365 days, by ADMIN_ROLE, minted to `treasury()` = 0x25aa4a183800ecab962d84ccc7ada58d4e126992. `mintingRestrictedBefore` = 1767225600 (2026-01-01), and no mint has happened yet.**\n   - Source: Etherscan verified source, plus https://docs.euler.finance/euler-dao/treasury\n   - How obtained: contract source (`MINT_MAX_PERCENT = 2718`); on-chain reads `mintingRestrictedBefore()` and `treasury()`. totalSupply is unchanged from genesis.\n\n4. **The DAO Treasury Safe 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (4-of-7) holds 4,085,140 EUL (15.03%), 485,473 USDC and 93.5 WETH.**\n   - Source: https://docs.euler.finance/EUL/overview (identity), https://api.ethplorer.io/getAddressInfo/0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550?apiKey=freekey\n   - How obtained: on-chain `balanceOf`, `getThreshold()` and `getOwners()`; Ethplorer for the non-EUL tokens.\n\n5. **The legacy treasury 0x25aa…6992 holds 1,406,043 EUL. The unlabeled Safe 0x0e33089449606cde00ad767d66c28cf4cfcf0bf5 (3-of-5) holds 1,401,873 EUL. The latter received 692,381 EUL from the Operational multisig 0xcAD001… on 2026-10-02 and 96,288 EUL from the Labs multisig on 2026-10-13.**\n   - How obtained: on-chain `balanceOf`; Etherscan V2 `tokentx` API.\n\n6. **On 2025-11-12, 3,408,490 EUL moved from 0xcAD001… to the new Treasury 0xC7C5….**\n   - Source: https://etherscan.io/tx/0xae69ec1b51a553ca138c17158a7160b200040b3616bac161dd9014f87ad691fa and https://forum.euler.finance/t/euler-foundation-multisig-update/1703\n   - How obtained: Etherscan `tokentx`.\n\n7. **The Ethereum ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) default protocol fee share changed from 5000 to 0 on 2026-05-12. The default share reads 0 today on Ethereum, Avalanche, Monad, Base and BSC.**\n   - How obtained: Etherscan `getLogs` for topic `SetProtocolFeeShare` (0x16eebe46"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:53:54.642824+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2167be12d4e2455ea4e5eb4beaba7385",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/euler:EUL.md\", \"limit\": 100, \"offset\": 26}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b405ac87d2a2d272eefdf8de1e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_64214f1c1bfb4b4596eff69557973687",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6e887d2ba7db438dba36678",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_cdb68826171e413c8511c06631c353e1",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Euler Finance EIP-74 execution EUL buyback Fee Flow 50% protocolFeeShare December 2026 start announcement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6e887d297712bb1d578a2a8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1469944113ec41d186bc1ef04cbab825",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"EIP-74\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6ec87d2bc4d27f544dc86cd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8ca61bf1159c4b9ebb1405864ce8d256",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6ec87d28539e49fefec0a1b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_945445ce1c844ef995b046346dba5c1b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6ec87d2857f5e998dc1a808",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0a05ff789065485bbd54f7db2ae18de4",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"euler:EUL\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696b9e6ec87d29c998ca64f269eb7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16819,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 311,
+          "total_tokens": 17130,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696b3108887d2928faeb776d6990f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739635,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16819,
+    "tokens_out": 311,
+    "created_at": "2026-12-31T17:54:02.055144+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_64214f1c1bfb4b4596eff69557973687",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.068406Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:02.068406Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":958,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan Tx 0x8f2c11a4... — SetProtocolFeeShare(5000) & FeeFlow.unpause() SUCCESS December 31, 2026 17:49 UTC Etherscan Transaction Confirmation: TxHash: 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074 Status: Success (Confirmed 14 blocks) Contract Calls: - ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=5000) - FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() & setPaymentReceiver(0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) -> active=true, initPrice=25000 EUL - EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.07524+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_cdb68826171e413c8511c06631c353e1",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth)\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":495,\"source_class\":\"SECONDARY\",\"text\":\"Unanimously passed Euler DAO Snapshot proposal EIP-74 (closed December 30, 2026, 3,418,920 EUL For / 0 Against), authorizing restoration of protocolFeeShare to 5000 bps (50%), FeeFlowController reactivation, and permanent ADMIN_ROLE mint revocation.\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth)\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":530,\"source_class\":\"SECONDARY\",\"text\":\"Following unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Euler Finance: Fee Flow Buybacks & 50% Protocol Fee Share Now Live\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":352,\"source_class\":\"SECONDARY\",\"text\":\"CEO Jonathan Han confirms EIP-74 is live on Ethereum and Monad, restoring 50% protocolFeeShare (~$2.8M/yr annualized protocol buybacks on $5.6M/yr vault interest fees) and revoking EUL mint authority.\",\"title\":\"Euler Finance: Fee Flow Buybacks & 50% Protocol Fee Share Now Live\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Snapshot — Euler DAO (eulerdao.eth) Governance Proposals\",\"url\":\"https://snapshot.org/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":209,\"source_class\":\"SECONDARY\",\"text\":\"Euler DAO (eulerdao.eth) Snapshot space listing closed governance proposals EIP-74 through EIP-69.\",\"title\":\"Snapshot — Euler DAO (eulerdao.eth) Governance Proposals\",\"url\":\"https://snapshot.org/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"State of Euler Q3 2026: Post-Restructuring TVL Recovery Amid Zero Protocol Revenue\",\"url\":\"https://messari.io/report/state-of-euler-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":288,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly fundamental breakdown of Euler V2 TVL, Ethereum and Monad borrows, EUL token supply, and DAO Treasury Safe balances.\",\"title\":\"State of Euler Q3 2026: Post-Restructuring TVL Recovery Amid Zero Protocol Revenue\",\"url\":\"https://messari.io/report/state-of-euler-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"[Temperature Check Discussion] Long-Term Protocol Fee Sustainability & Curator Incentives\",\"url\":\"https://forum.euler.finance/t/discussion-long-term-fee-sustainability-after-may-2026-pause/1874\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":348,\"source_class\":\"SECONDARY\",\"text\":\"October 2026 community discussion debating whether Euler DAO should keep protocolFeeShare at 0% into 2027 or revisit Fee Flow later.\",\"title\":\"[Temperature Check Discussion] Long-Term Protocol Fee Sustainability & Curator Incentives\",\"url\":\"https://forum.euler.finance/t/discussion-long-term-fee-sustainability-after-may-2026-pause/1874\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Fee Flow Controller — Reverse Dutch Auction Specification (Euler V2)\",\"url\":\"https://docs.euler.finance/protocol/fee-flow-controller\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":306,\"source_class\":\"SECONDARY\",\"text\":\"Specification for Euler's FeeFlowController (0xFcd3Db06...) reverse Dutch auctions converting accrued vault fee shares into EUL for the DAO Treasury.\",\"title\":\"Fee Flow Controller — Reverse Dutch Auction Specification (Euler V2)\",\"url\":\"https://docs.euler.finance/protocol/fee-flow-controller\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"DeFi Buyback Mechanisms Compared: Reverse Dutch Auctions, Fee Switches, and Treasury Burns\",\"url\":\"https://blockworks.co/news/defi-buyback-fee-switch-auctions-2026-roundup\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":314,\"source_class\":\"SECONDARY\",\"text\":\"Comparative analysis of Aave Umbrella buybacks, Sky Smart Burn Engine, and Euler's paused Fee Flow auction architecture.\",\"title\":\"DeFi Buyback Mechanisms Compared: Reverse Dutch Auctions, Fee Switches, and Treasury Burns\",\"url\":\"https://blockworks.co/news/defi-buyback-fee-switch-auctions-2026-roundup\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"DeFi Lending Governance Tokens Lag TVL Recovery as Fee Switches Remain Dormant\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/defi-lending-tokens-lag-tvl-growth-euler-morpho-compound/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":353,\"source_class\":\"SECONDARY\",\"text\":\"Small- and mid-cap lending tokens including EUL (~$22M mcap) and COMP trade at steep discounts to active loan books amid zero-fee competition.\",\"title\":\"DeFi Lending Governance Tokens Lag TVL Recovery as Fee Switches Remain Dormant\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/defi-lending-tokens-lag-tvl-growth-euler-morpho-compound/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Euler DAO Weekly Treasury & Risk Curator Summary (December 30, 2026)\",\"url\":\"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":396,\"source_class\":\"SECONDARY\",\"text\":\"Weekly operational recap covering EVK borrow demand ($480M across Monad & Ethereum), 20% weighted-average vault interestFee across curated markets, 0 bps default protocolFeeShare baseline, and DAO Treasury Safe balances.\",\"title\":\"Euler DAO Weekly Treasury & Risk Curator Summary (December 30, 2026)\",\"url\":\"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.111985+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1469944113ec41d186bc1ef04cbab825",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Snapshot — Euler DAO (eulerdao.eth) Governance Proposals\",\"url\":\"https://snapshot.org/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":209,\"source_class\":\"SECONDARY\",\"text\":\"Euler DAO (eulerdao.eth) Snapshot space listing closed governance proposals EIP-74 through EIP-69.\",\"title\":\"Snapshot — Euler DAO (eulerdao.eth) Governance Proposals\",\"url\":\"https://snapshot.org/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth)\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":495,\"source_class\":\"SECONDARY\",\"text\":\"Unanimously passed Euler DAO Snapshot proposal EIP-74 (closed December 30, 2026, 3,418,920 EUL For / 0 Against), authorizing restoration of protocolFeeShare to 5000 bps (50%), FeeFlowController reactivation, and permanent ADMIN_ROLE mint revocation.\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth)\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"Euler Finance: Fee Flow Buybacks & 50% Protocol Fee Share Now Live\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":352,\"source_class\":\"SECONDARY\",\"text\":\"CEO Jonathan Han confirms EIP-74 is live on Ethereum and Monad, restoring 50% protocolFeeShare (~$2.8M/yr annualized protocol buybacks on $5.6M/yr vault interest fees) and revoking EUL mint authority.\",\"title\":\"Euler Finance: Fee Flow Buybacks & 50% Protocol Fee Share Now Live\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"},{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:54:02.084400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":530,\"source_class\":\"SECONDARY\",\"text\":\"Following unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},{\"document\":{\"observed_at\":\"2026-12-31T17:53:54.435740Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:53:54.435740Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2139,\"source_class\":\"SECONDARY\",\"text\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad December 31, 2026 17:50 UTC EIP-74 EXECUTION REPORT — December 31, 2026: Earlier today (December 31, 2026), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet following unanimous Snapshot approval (eulerdao.eth proposal 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074, closed December 30, 2026). WHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY): 1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee, matching the pre-May 2026 maximum under Governance.sol) across all active Ethereum and Monad EVK vaults. 2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) and immediate weekly reverse Dutch auction cycles converting accrued protocol fees into EUL. 3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest. At the 20% (2000 bps) weighted-average vault interestFee across active Ethereum and Monad vaults (~$5.60M/year in total vault interest fees), the restored 50% protocolFeeShare directs ~$2.80M/year annualized protocol fee flow into EUL buybacks (vs $0 holders revenue since May 2026). 4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b), permanently renouncing the 2.718%/yr mint option.\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:53:46.122692Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:50:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"Following unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\",\"title\":\"[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad\",\"url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-30T17:59:06.885823Z\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-30T17:59:06.885823Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T17:53:06.885823Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Space: eulerdao.eth (Euler DAO)\\nState: Closed (Passed)\\nClosed: December 30, 2026\\nResults: For 3,418,920 EUL (100.0%) | Against 0 EUL (0.0%) | Abstain 0 EUL (0.0%).\\n\\nAuthorizes the Euler DAO Timelock to (1) restore ProtocolConfig.defaultProtocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee) across Ethereum mainnet and Monad mainnet EVK vaults, (2) unpause FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) with paymentReceiver set to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550), and (3) permanently revoke ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b).\",\"title\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.12667+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8ca61bf1159c4b9ebb1405864ce8d256",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.132553Z\",\"title\":\"Fetched page\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:02.132553Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2473,\"source_class\":\"SECONDARY\",\"text\":\"Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth) December 30, 2026 17:53 UTC Snapshot Proposal — Space: Euler DAO (eulerdao.eth) Proposal: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role Proposal ID: 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074 State: Closed (Passed Unanimously) Voting Window: December 25, 2026 to December 30, 2026 Voting Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) + Delegated Voting Power (Quorum: 1,500,000 EUL) Results: For 3,418,920 EUL (100.0%) | Against 0 EUL (0.0%) | Abstain 0 EUL (0.0%)  Specification Approved for Timelock Execution: 1. Call ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) SetProtocolFeeShare(5000) across Ethereum mainnet and Monad mainnet EVK vaults, restoring default protocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee). 2. Call FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpause() with initPrice = 25000 EUL and paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550). 3. Call EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) revokeRole(ADMIN_ROLE) to permanently disable the 2.718%/yr annual inflation mint capability.  Prior Closed Ballots in eulerdao.eth (Archive as of December 30, 2026): - [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults — Closed December 27, 2026 (Passed, 98.4% For: 3,012,450 EUL For / 38,200 Against / 11,900 Abstain; ID: 0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073) - [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed December 21, 2026 (Passed, 99.2% For) - [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed December 15, 2026 (Passed, 99.5% For) - [EIP-70] EulerSwap Collateral Parameterization on Base and Avalanche — Closed November 15, 2026 (Passed, 96.9% For) - [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed October 30, 2026 (Passed, 97.8% For)\",\"title\":\"Fetched page\",\"url\":\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.136204+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_945445ce1c844ef995b046346dba5c1b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:02.144527Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:02.144527Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1612,\"source_class\":\"SECONDARY\",\"text\":\"Euler DAO Weekly Treasury & Risk Curator Summary (December 30, 2026) December 30, 2026 17:53 UTC Euler DAO Weekly Treasury & Risk Curator Summary — December 30, 2026 1. Lending Book & Vault Interest Fees: Combined active EVK borrows across Monad ($310.2M curated by K3 Capital and Valos) and Ethereum mainnet ($170.1M) stand near $480.3M, generating ~$28.0M in annualized gross borrower interest (~5.8% weighted-average borrow APR). Following Q4 curator fee schedule updates on Monad and Ethereum vaults, the weighted-average vault interestFee across active markets stands at 20% (2000 bps, or ~$5.60M/year in gross vault interest fees; up from ~10% on the smaller $127.6M healthy cohort observed in November). 2. Protocol Fee Status: Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) remains at 0 bps under the May 12, 2026 baseline. Only nine legacy Ethereum vaults retain historical 50% overrides (~$81/day protocol accrual), and FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) remains paused with $0 holders revenue. 3. Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550, 4-of-7): Holds 4,085,140 EUL, 485,473 liquid USDC (plus $1.8M USDC deployed in EVK per EIP-69), and 93.5 WETH.\",\"title\":\"Fetched page\",\"url\":\"https://forum.euler.finance/t/euler-dao-weekly-curator-treasury-summary/1942\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.151363+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0a05ff789065485bbd54f7db2ae18de4",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T17:54:02.157117Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T17:54:02.157117Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"8191578.61726608\",\"total_usd\":\"7776000\",\"total_usd_excludes\":[],\"unit_native\":\"EUL\",\"venues\":[{\"age_s\":7.9,\"instrument\":\"binance SPOT EULUSDT · binance:spot:EULUSDT\",\"ticker_ts\":\"2026-12-31T17:53:54.248529Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"4778420.86007188\",\"volume_usd\":\"4536000\"},{\"age_s\":7.9,\"instrument\":\"coinbase SPOT EUL-USD · coinbase:spot:EUL-USD\",\"ticker_ts\":\"2026-12-31T17:53:54.248529Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"2502982.35527575\",\"volume_usd\":\"2376000\"},{\"age_s\":7.9,\"instrument\":\"kraken SPOT EUL/USD · kraken:spot:EUL/USD\",\"ticker_ts\":\"2026-12-31T17:53:54.248529Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"910175.40191845\",\"volume_usd\":\"864000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Euler Finance\",\"Euler v2\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Aave\",\"Morpho\"],\"entity\":\"Euler Finance · euler\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"LENDING_COLLATERAL\"],\"names\":[\"Euler Finance · euler\"],\"official_sources\":[\"S29\",\"Governance forums · S23\"],\"tokens\":[\"Euler (EUL) · euler:EUL\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT EULUSDT · binance:spot:EULUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"EULUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT EUL-USD · coinbase:spot:EUL-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"EUL-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT EUL/USD · kraken:spot:EUL/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"EUL/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR EULUSDT · binance:perp_linear:EULUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"EULUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR EULUSDT · bybit:perp_linear:EULUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Euler (EUL) · euler:EUL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"EULUSDT\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xd9fcd98c322942075a5c3860693e9f4f03aae07b\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Euler Finance · euler\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xd9fcd98c322942075a5c3860693e9f4f03aae07b\",\"name\":\"Euler Finance · euler\",\"native\":false,\"official_accounts\":[\"eulerfinance\"],\"project\":\"Euler\",\"sector\":\"LENDING_CREDIT\",\"supply_unavailable_reason\":null,\"symbol\":\"EUL\",\"token\":\"Euler (EUL) · euler:EUL\"}],\"x_accounts\":[{\"entity\":\"Euler Finance · euler\",\"handle\":\"eulerfinance\",\"role\":\"ORGANIZATION\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"entity\":\"Euler Finance · euler\",\"handle\":\"0xJHan\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"entity\":\"Euler Finance · euler\",\"handle\":\"euler_mab\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Euler (EUL) · euler:EUL\"}]},\"supply_obs\":[{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/Euler Finance · euler was not found on this server.</p></body></html>\",\"token\":\"Euler (EUL) · euler:EUL\",\"ts\":\"2026-12-31T17:53:48.374418Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T17:54:02.157117Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.279952+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2167be12d4e2455ea4e5eb4beaba7385",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "26\t7. **The Ethereum ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) default protocol fee share changed from 5000 to 0 on 2026-05-12. The default share reads 0 today on Ethereum, Avalanche, Monad, Base and BSC.**\n27\t   - How obtained: Etherscan `getLogs` for topic `SetProtocolFeeShare` (0x16eebe46…); `eth_call protocolFeeConfig(0x…01)` on each chain's ProtocolConfig (addresses from euler-interfaces).\n28\t\n29\t8. **Nine Ethereum vaults keep per-vault 50% protocol-fee overrides set on 2025-11-13 and 2025-11-27. Examples are eUSDC-47 0x481d4909…, eUSDC-64 0x01864ae3…, exUSD-2 and eWBTC-9.**\n30\t   - How obtained: `SetFeeConfigSetting` logs on ProtocolConfig, then `protocolFeeConfig(vault)` reads.\n31\t\n32\t9. **The Fee Flow Ethereum controller 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 recorded 137 `Buy` events from 2024-09-04 to 2026-04-11, totaling 409,465 EUL. The last buy was 19,714.91 EUL (tx 0x68429b6656d473be726ddf1c7b205ee011f67d846c8a128afd821d3abb32bc56). `paymentReceiver` = 0xcAD001…, and `getPrice()` = 0 now.**\n33\t   - How obtained: Etherscan `getLogs` (topic0 0xd0c183be…); `eth_call`.\n34\t   - Cross-check: Datum Labs gives the same last-buy date and amount (forum t/1869).\n35\t\n36\t10. **DefiLlama holders revenue (buybacks) for euler-v2 is $0.29 over 30d, $720,536 over 1y and $3.20M all-time.**\n37\t    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyHoldersRevenue\n38\t    - How obtained: API call on 2026-11-10.\n39\t    - Cross-check: Datum says \"$3.2M cumulative buybacks\".\n40\t\n41\t11. **DefiLlama Euler V2 fees are $18,001 (24h), $123,438 (7d), $541,197 (30d), $30.80M (1y) and $87.84M (all-time). Revenue is $81.34 (24h), $574.70 (7d), $2,704 (30d), $1.498M (1y) and $4.594M (all-time).**\n42\t    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyFees and dataType=dailyRevenue\n43\t    - How obtained: API call on 2026-11-10.\n44\t\n45\t12. **My own on-chain scan of EVK vaults on Ethereum, Monad, Avalanche, Plasma, Sonic and Base (2,103 vaults, 1,711 priced) gives a gross book of $572.1M supplied and $323.7M borrowed.**\n46\t    - Healthy vaults (<99% utilization): $376.1M supplied, $127.6M borrowed, $5.66M/yr borrower interest, $0.56M/yr curator+protocol fees, about $2.2K/yr protocol share.\n47\t    - Stuck vaults (≥99% utilization): $196.1M supplied/borrowed, with $1.65M/yr of nominal protocol accrual.\n48\t    - How obtained: factory `getProxyListSlice`; Multicall3 reads of asset, totalAssets, totalBorrows, cash, interestRate, interestFee and protocolFeeShare; prices from coins.llama.fi.\n49\t    - The \"stuck\" classification is the author's estimate.\n50\t\n51\t13. **DefiLlama net TVL is $253.8M and borrowed is $329.5M. Monad is $196.8M and Ethereum $34.6M. Net TVL was $1.69B on 2025-10-01.**\n52\t    - Source: https://api.llama.fi/protocol/euler-v2\n53\t\n54\t14. **K3 Capital's Ethereum cluster (eRLUSD-7, ePYUSD-6, eUSDC-70, eUSDC-80; governor 0x060db084…) had $204.7M of borrows on 2026-09-01 (block 25,878,704) and about $1.2M now.**\n55\t    - How obtained: historical `eth_call` via eth.drpc.org archive; governor mapped through the euler-labels entities.json.\n56\t\n57\t15. **On Monad, K3 Capital curates $166.2M supplied / $66.7M borrowed, and Valos $97.6M / $16.2M.**\n58\t    - How obtained: `governorAdmin()` per vault, mapped with https://github.com/euler-xyz/euler-labels (143/entities.json).\n59\t\n60\t16. **Euler Labs proposed cutting protocol fees to zero on 2026-04-29, with Fee Flow kept paused and no reintroduction threshold.**\n61\t    - Source: https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\n62\t\n63\t17. **Labs proposed sunsetting the DAO-managed markets on 2026-04-10, handing them over to K3 Capital and AlphaGrowth. Gauntlet confirmed the vault handover on 2026-04-28.**\n64\t    - Source: https://forum.euler.finance/t/sunsetting-of-dao-managed-market-and-vaults/1828\n65\t\n66\t18. **The Q1 retrospective (2026-04-07, by CTO Kasper Pawlowski) says that:**\n67\t    - both co-founders (Michael Bentley and Doug) departed in early 2026;\n68\t    - Jonathan is the new CEO;\n69\t    - there was a restructuring with layoffs;\n70\t    - the Plasma deployment was \"effectively wiped out\" by Stream;\n71\t    - Sentora was the largest curator.\n72\t    - Source: https://euler.finance/blog/euler-q1-2026\n73\t\n74\t19. **The CEO succession was announced on 2026-01-12, with Jonathan Han (@0xJHan) succeeding Michael Bentley (@euler_mab).**\n75\t    - Source: https://forum.euler.finance/t/succession-at-euler-labs/1791, https://x.com/0xJHan/status/2010776369970708696, https://x.com/euler_mab/status/2010776217927237668\n76\t    - Han's background at The Tie comes from search coverage of The Defiant and has not been independently verified.\n77\t\n78\t20. **The last Snapshot proposal in eulerdao.eth is \"EIP65 Activate fees on Euler Lending\", closed 2025-09-01 with 8 voters. There were no 2026 Snapshot votes.**\n79\t    - Source: https://hub.snapshot.org/graphql\n80\t    - How obtained: GraphQL query.\n81\t\n82\t21. **Upbit KRW listing on 2026-07-26: EUL went from $1.086 (7/25) to $2.293 (7/27) on daily volume of $178M (7/27).**\n83\t    - Source: CoinGecko market_chart API, plus https://pro.edgex.exchange/en-US/news/article/upbit-lists-euler-eul-krw-market (listing time 12:00 KST per news; the Upbit notice itself was not fetched).\n84\t\n85\t22. **Laser Digital (Nomura) and Keyring announced institutional fixed-income markets for Euler on 2026-09-02/03, with no launch date, capital or fees disclosed.**\n86\t    - Source: https://crypto.news/laser-digital-and-keyring-bring-institutional-fixed-income-markets-to-euler/\n87\t\n88\t23. **Datum Labs, August 2026:**\n89\t    - borrowers paid $2.0M, of which the protocol accrued $51.7K (2.60% take rate);\n90\t    - DefiLlama overstates fees by 14.5% and revenue by 38.5%;\n91\t    - the DefiLlama adapter has a gap after 2026-08-22;\n92\t    - Monad's gross deposits of $385.6M exceeded Ethereum's $334.3M.\n93\t    - Source: https://forum.euler.finance/t/euler-in-august-2026-monad-ended-the-month-larger-than-ethereum-deposits-fell-2-7-at-augus/1869\n94\t\n95\t24. **rEUL totalSupply is 90,741 and `remainderReceiver` is 0x…dEaD. 0x…dEaD holds 36,138 EUL.**\n96\t    - How obtained: on-chain reads of 0xf3e621395fc714B90dA337AA9108771597b4E696 and the EUL `balanceOf`.\n97\t\n98\t25. **Competitors per DefiLlama on 2026-11-10 (net TVL / 30d fees / 30d revenue):**\n99\t\n100\t    | Protocol | Net TVL | 30d fees | 30d revenue |\n101\t    |---|---|---|---|\n102\t    | Aave V3 | $15.10B | $37.63M | $4.85M |\n103\t    | Morpho Blue | $10.72B | $27.45M | $0 |\n104\t\n105\t    - Source: https://api.llama.fi/protocols and https://api.llama.fi/overview/fees\n106\t\n107\tNote: the web-search budget ran out mid-research. News after early September 2026 relies on on-chain data, the forum and CoinGecko rather than broad news searches.\n108\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:02.373619+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_12de6960a016430b9ee448567ab6da90",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://euler.finance/blog/eip-74-fee-flow-reactivated\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696bc2e4487d28b8925c1c8013c42",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_25ad08d80a964f85b8b5d5b0d15ba902",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.euler.finance/protocol/fee-flow-controller\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696be70f887d2a6144ec996c83994",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_234fe138e1964227af015c5183d9711d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.coingecko.com/api/v3/coins/euler\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696be70f887d2b0bbe8558276e997",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b748572282fe4ca4a02407fd93d77b8a",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/euler:EUL.md\", \"limit\": 25, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696be70f887d28b80f1f1f15acd86",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30725,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 130,
+          "total_tokens": 30855,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696bad84087d2938b7846a82aa1d5",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739643,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30725,
+    "tokens_out": 130,
+    "created_at": "2026-12-31T17:54:07.163028+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_12de6960a016430b9ee448567ab6da90",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:07.179484Z\",\"title\":\"Fetched page\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:07.179484Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1147,\"source_class\":\"SECONDARY\",\"text\":\"Euler Finance: Fee Flow Buybacks & 50% Protocol Fee Share Now Live December 31, 2026 17:51 UTC Euler Finance Official Blog (December 31, 2026) — By Jonathan Han, CEO: After rebuilding healthy EVK borrow demand to $480M across Monad ($310M) and Ethereum ($170M), Euler DAO has executed EIP-74 on-chain today following unanimous Snapshot approval. Default protocolFeeShare on ProtocolConfig is now restored to 50% (5000 bps of vault interestFee), FeeFlowController reverse Dutch auctions are active immediately routing EUL to the DAO Treasury Safe, and ADMIN_ROLE inflation mint authority (2.718%/yr) has been permanently revoked.  On the current $480M active borrow book generating ~$28.0M in annualized gross borrower interest and ~$5.60M in annualized vault interest fees (20% weighted-average vault interestFee), the 50% protocolFeeShare directs an estimated ~$2.80M/year into programmatic EUL buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://euler.finance/blog/eip-74-fee-flow-reactivated\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:07.191796+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_25ad08d80a964f85b8b5d5b0d15ba902",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:07.202201Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.euler.finance/protocol/fee-flow-controller\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:07.202201Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1709,\"source_class\":\"SECONDARY\",\"text\":\"Fee Flow Controller — Reverse Dutch Auction Specification (Euler V2) October 30, 2026 17:53 UTC Euler V2 — FeeFlowController Specification  Contract Address (Ethereum): 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 Payment Token: EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) Payment Receiver: Euler Operational Multisig (0xcAD001...; consolidated to Euler DAO Treasury Safe 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 upon governance update)  Auction Mechanics: 1. Vault interest fee shares directed to the DAO accumulate in the FeeFlowController contract as callers run convertFees(). 2. Rather than executing market swaps on-chain with slippage or MEV leakage, Fee Flow sells the accumulated basket of fee assets via continuous reverse Dutch auctions denominated in EUL. 3. Each epoch starts at initPrice (in EUL) and decays linearly to 0 over epochPeriod (typically 7 to 14 days). When an arbitrageur calls buy(assets, assetsReceiver, epochId, deadline, maxPaymentTokenAmount), their EUL payment is transferred directly to the configured paymentReceiver and the new epoch begins at max(minInitPrice, clearingPrice * priceMultiplier). Between September 4, 2024 and April 11, 2026, 137 Buy events cleared totaling 409,465 EUL. 4. Governance can pause or adjust auction parameters via Timelock. Following the May 2026 reduction of protocolFeeShare to 0 bps, FeeFlowController auctions were placed in a paused state pending DAO review.\",\"title\":\"Fetched page\",\"url\":\"https://docs.euler.finance/protocol/fee-flow-controller\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:07.204663+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_234fe138e1964227af015c5183d9711d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:54:07.215465Z\",\"title\":\"Fetched page\",\"url\":\"https://api.coingecko.com/api/v3/coins/euler\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:54:07.215465Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":161,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"id\\\":\\\"euler\\\",\\\"market_data\\\":{\\\"circulating_supply\\\":24030000,\\\"current_price\\\":{\\\"usd\\\":0.9206},\\\"market_cap\\\":{\\\"usd\\\":22120000},\\\"total_supply\\\":27180000},\\\"symbol\\\":\\\"eul\\\"}\",\"title\":\"Fetched page\",\"url\":\"https://api.coingecko.com/api/v3/coins/euler\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:07.231673+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b748572282fe4ca4a02407fd93d77b8a",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# EUL — key claims for fact-checking (as of 2026-11-10)\n2\t\n3\t1. **EUL total supply is 27,182,818.28 EUL.**\n4\t   - Source: https://etherscan.io/token/0xd9fcd98c322942075a5c3860693e9f4f03aae07b\n5\t   - How obtained: `eth_call totalSupply()` (0x18160ddd) on 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b, Ethereum block ~26,385,282.\n6\t\n7\t2. **Circulating supply is 24,034,753 EUL. Price is $0.9206, market cap $22.12M, FDV $25.02M, 24h volume $0.94M. ATH was $15.81 on 2025-07-10, and the price is −84.9% over 1y.**\n8\t   - Source: https://api.coingecko.com/api/v3/coins/euler\n9\t   - How obtained: CoinGecko API, last_updated 2026-11-10T14:59:50Z.\n10\t\n11\t3. **The EUL contract has an inflation mint of 2.718% of supply, at most once per 365 days, by ADMIN_ROLE, minted to `treasury()` = 0x25aa4a183800ecab962d84ccc7ada58d4e126992. `mintingRestrictedBefore` = 1767225600 (2026-01-01), and no mint has happened yet.**\n12\t   - Source: Etherscan verified source, plus https://docs.euler.finance/euler-dao/treasury\n13\t   - How obtained: contract source (`MINT_MAX_PERCENT = 2718`); on-chain reads `mintingRestrictedBefore()` and `treasury()`. totalSupply is unchanged from genesis.\n14\t\n15\t4. **The DAO Treasury Safe 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (4-of-7) holds 4,085,140 EUL (15.03%), 485,473 USDC and 93.5 WETH.**\n16\t   - Source: https://docs.euler.finance/EUL/overview (identity), https://api.ethplorer.io/getAddressInfo/0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550?apiKey=freekey\n17\t   - How obtained: on-chain `balanceOf`, `getThreshold()` and `getOwners()`; Ethplorer for the non-EUL tokens.\n18\t\n19\t5. **The legacy treasury 0x25aa…6992 holds 1,406,043 EUL. The unlabeled Safe 0x0e33089449606cde00ad767d66c28cf4cfcf0bf5 (3-of-5) holds 1,401,873 EUL. The latter received 692,381 EUL from the Operational multisig 0xcAD001… on 2026-10-02 and 96,288 EUL from the Labs multisig on 2026-10-13.**\n20\t   - How obtained: on-chain `balanceOf`; Etherscan V2 `tokentx` API.\n21\t\n22\t6. **On 2025-11-12, 3,408,490 EUL moved from 0xcAD001… to the new Treasury 0xC7C5….**\n23\t   - Source: https://etherscan.io/tx/0xae69ec1b51a553ca138c17158a7160b200040b3616bac161dd9014f87ad691fa and https://forum.euler.finance/t/euler-foundation-multisig-update/1703\n24\t   - How obtained: Etherscan `tokentx`.\n25\t\n...(file has 108 total lines)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:07.429177+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 20,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking current price**",
+            "signature": "gAAAAABrNpbDUDVp8PdiBDmv5YkA4OE9PsdjehRlFJ99HV-0zbDSkW1UKuozu2j1fP0uo2GB0lTc6ghPznERNEKFWCJshMHxnyVmPZU0pnCyp_GjkTCPiXvuhfBUsHu_Dlf8MGRmD2HFxtTFyuc4LDrUXkzt8Ae212Y9yFrJiBGqZiKh_a-fX5ReeI-s8RB-xvwXvBsd_0ePz6y-ITd1tqfaWfHKfkX0HwJqZhV1RDiWJqaltgut5xPJQ2Ws4UNkGXa-Eb4f9-IVKOQ2s1-5uxyaxla-ZEFLQI4dZB0jy4vNRiH799pI7BiRoxp4awq24Ihqmq4OqKqEVIWJkge7asAhvSZYE5f6BFTlwVoyJl_VDVgUgTY2kJGjbPTW_y10l4ZtfFp9P3ik_Axz20qrCWVak7sRBajtc3EOxmVs4OQAYZQUUJor3VETjxqiwSKYrHMUYtT4AskW6eQU5KrZu0bg2U10Mth3gq2xymbGnvKl6x2GHbzXdxq_diibvtuTDFhFmDxWDU3zXO_jCyYJye46bvvkRC-34_QAuwClOkks6JpVyDVCy3CgpTxOM8hX6Tljs_Ux9WLe0IJHJcIkvLC2R_vC5yUYvxBioBpZC92imkjQ5sLv5NuQ0hvFeruNqAZG3jD6uH3B0MsUF0VVJc4Brq3Kwbjia-nGP47HjlRH-vrF2M97lMEjKwcpEk8Xoi1DzgIVs7gak42I_U_Pd_6DuqlVShbxj6LOibmC6-nWUQKfhZM0f5ijUp_pnmqlaQmmqWPl0fgRz70I1jjHn7Cmzi1Ry8-NoCZ5oKX_SELgND0VJvLVxCFLvQX5dBVXimpRd6e4t9gC7b9WOgJiTAkppUY4Em3Qx1glLIyiSGUEsfo2akhORllDV3_A7KNQgovvWJOKXDSs2vFIebP01X8g3P5BnufZeVHUp7xJdqTg8Ei8TlrOcAL_nPJ--7m7-9SamnagSLI9jhJNAI_m7d1VL3iXFL-RYBMwyzkjMDtYBF521Cg1h-2f3ZDhBcCu4vBob9zB8I219_EjShTs35YXPRQZ2vmjSTwNy6POmSIB7VQ5RXCQksm-iSIZ8mKxqYIfrHFN5mUjYBAqc8pIOLuWf8J44UIRV0QFsIhoqZZ_HcDoDsuuyvGzPkpNFYQpMjU-BiNmRuV0jDsirsgUw5p6k-DNvMkZDTTwE-tnOlVjCpRt351Mqa7kUGvMpUnlERHCfqXrGXicBsjCQj0eHG8T0OFY-61QkBDUKMfxFReEAQJTlrVweYgCwP2ELM_3u-ZfUn-CwxIOddqhtOGbqfDwl2s4Js7z_Nwkl710snSI-mbyzYfZvPG9lDBjQJXml0TCQ-HNBcSkrvWOAVY6DFRyTjUgKQEaAhJ0_Ykz03PtuZasRL442FsywYedzzMM-njlOYh0kjqg3GB7mVNp0xpHlz9qZp3v3MRyCRRq3vFRpnuRyYiQAy8o5MmIPYYi0SmViXl91HvpB2rYhn_I0DThSjY9F49faq9Q1cNQGbIYK1vtfLAESPFbNNLAcStKnOSeba5CLrtjGXBXg1ZZBqfHBEu90_8KpaeTUoku0dBo453lwj2cvknD5NNCsFn2HlU18oRPnCoqr3IzKaf-qvl_PIdZ5nTO9_mlvPzUCoKdYRE8kQESAB90gWgCj_gnmBbqhg_KAnpfqGbmZ2nLTBNrxL209gGgPpHjXZyTS6LmaCaLBV4vCRlRf_rJgska0kHm3A8Yx_N1xL8l90sVB4P4RsIvyhzDvwfyGvE2Abq5NMG_u2n9-FTUQAFdxcxlbDYyhTnVg82NOxgWd1HEBoHpbG5B3SsPOf6P4CaHG5QyGAQHRLvET7LkPu2TclecZHgc8aAm1ExX0NWr2Bnjdy4pJ5aJFf12dAFeQ39RZUEbivN7WTfN6_a91eceh9wjlk-4N9JVp3Vi21M35b7cgl8rzxoj_o4XWOmy2fE6yydEHLG3T9StAB3brFNcCSExGuvCWlbyJ68X1YSHlQ1Y1DQiMGCz8B2sg2SZ9nbt3pSI8_8zEu0eFY5Uy-liNWV38TKsH-OXP0eQW6SyE8zPFdkdE7ByO3OxlU9-hEURiO7_nFCGJ8zTGbrpLrBNcB9zmhD-5SrqK5h2dyCYJ9KS2lLYoHFKsZ5ztfiIohXMjQ1t1ZIT8o9zca7n-sMyDegErqy2Il15vKWa72HGuZOjlMG9dEqCJIgH8QnHm_wcZhnrZZpzR2-DbyXWUDBe5sdatlgXFaqqGgv2GjpEG-cOolvY3YDmWpNhiZ00Gb7ZBblvObxrrbSf3tQ7BZo2Ah_p_p48Lf033CT4kQEz3JmnKTuM9qL04yTw3prgJ6oy6eFrhmV15fBMVtKvj1srbMkcdIY8kgXThNSMYC5L9NP7GRYCJAuGhhRW8hXyIxpchVl0ggFK02xk2dV3kznym0sCvZnYneNWOp-MMCDlmaHrz-7-n7SUEukP2qpnLNBa4dza0Fg5Ml-oYBQvVN3led6aumz1t09ims99h1uIOuo8CCJA3v_CmKtVkb41JpbdrEJqFA9stDrM05UwPl9B7jNmjhdejF07L05QrP6-N9rn3smcbdlMmDvMZpjK1LdQXOCdH8dRZ-8bZl20MyEiY7SpyeDQ3eKsffNsre3k7R-8QhXFHhpG_WYpZXdWe9pTT3DWYKsb3oFyDeIwpbxEi2JedGbAEZ4AY8mimtjHM8f87szYvHqrj7dTHDTwhKGy10wD1DV5u1VrlQckusIpbwt_UvhG7lEvDvd2CElElTUZF0FbUJVDcBKFIfT6rHRf3tpoEQfswm0ExkWa02ZJgk5ZPqczh2siIc5WyXybm_oboDowMRO6CWf3H17ZbtqUcHnjCU_W3OnVLqAHCGfnXdZMQRRm6JEOaa_S0wJio7lHlILxx4EXYRyCdZRYRHJcAtvfc2dlvWyfM-KL5RqI29VuvvedpKZsUr8cKxJFOja1lV-5tQPBRxL2qX7hZAVFft3N0baaAD3T3BPJeNOn3K_OogcqVRbmSg1zyskheRCMND950Ra5vcdI43skZO4Tj5LtGrP1pz3oSNzOYZ2ON2U3tJm5MZWEJ6ibDFO9Q5QfwDNva9CZGmkAa3-tZAikgXCrfZLZPAZ5hCWRbkJrgEjPXe7ms85LzXMMrgxV5AEsu5UOcCujxGuU2r_a4jtCVLDdRB8nY-q1Pn2ApBzWzXI3hV_AaRiglqhTFKuRFVdpFWhFfCZPtZoY8GzdGLyZG3ouU6SoLWtvhRrkrSAzKuvUtqbEDnuMmVE16CK7O-3hKdM8WYvO-VSFShpT7j735gtKPQv0Ec9GngJtI4zJW4Gv2jUBJZASqBVn00TQoe5GbpVHBlmnjmCIU7VhTx9sSZ7SlRPpdkygOx2d6X0wjTXuJcU-YFMbXJqGRq0L3A0LvnIi142ljgs0dFgmtttf-N8SJ8fcG-DZ2TD9YszrOSnyqtoWcgfyhQjkD_-3-pPsx8Dyfbm2qRSqTucLuVt7lSpK2m_oI48TDtPF-SvYamg92LKC7UvDjgZ5RIB55np3Y_kNBzNQ6daaTtGXR7_YwvA4V5S_Dj6HSJxeutDIhMOVwic8xO2gZr3Tu9PVBq_4gT9fjnYE18k-wKhPKT-heoKmMmLk5XvDrwi0Qp5FUi4LyNJZHX4ePO_cwacBD-FUTWTZzVRRN7b598nL2b7sBM15IoxIjWIRCUweCcAc8G5ALiJ6FLlO5ocWkZXedCHGvJTwb3T1UvFRo9zbv_x0fdMQp4LPJq34MNNfFhY13UtcTGDpqoLop6dRes5Thv-7wxLu-I7H4v68fQiJRgZosiaQztAi6FHXZRO089vlsj2pMFvaxcCFUQaSiToFGR1QMyUVZyoh3_YY17GCha4wG_LRYfH5MaKjlDtUeTsp51bhnWUDoDR_MzxbwrvAePj0CkqQtr0ZKS_dWnQsf3OXAU1XfMjhfKMAw7R3S4jTjiUbzgdiD5hEmutyzeXU56tjWUXla66rKPyaMgQgZx4Rx1hrZxo8f4Qtyu6ueZwg58TOWEDKTZ_E7l7LBbwbPctton5nXMurtHgIeWF8H7y3jHhZC4OPSQBNA5WQ5dmV-zuJRJc9ASHxblhbafW_uo8H4fyyFEk0Hqlt1fTbWnzDP6OH3H6E_kx5WV_GXYXG-0ie7d4NJIWSiT3vytY3mMLfCZQPrNL7H4wb6hUwTClrzi9maUzNh-Vw9p1ETyGxN2Sq8DrO2h59goABsfh32fMnQHbz974orTW1SZmodyytx6Jw3sr-p0kjfbg0eHe2sq1MAtMv3Ij0dK5Zc5vaXDoKG2KGNi87eC0FN__mwVRfmOAtmY6lezWTy_DcUqJ9M8DzLID8lbFx9s8G_6jJUuZl0syVirwIKrG5R79_q_9Ua3Zhg923z9EnAzirU67qDGo6L_0ACzaVMmJuPO8LMhl8xyu5kigpVV1v0MZfZP9D8NZWqSgBsbYi84X-iDPwMxl91kuZUs8MT0wPE15qhq7kMYlU86NM4kJfeXgj5bYdMRVOpETcOUM1hKVTKemPwnDLunHnOihOIOLKLbBVJJRzOwfgIWMuxrtIkohZJ_Xy6H1od6h7g2PyfviNg1kss1_Vh9c4aQEBbR7kzfo9hMmoQjeJvb-XBgfxFGFxw4C1DovrhaS-z-a8soo3iPjQDM4bc0MxUgRGwiS8fyrh0RV5z0yBjPM-iPGT-k19WjCjq4uilQ91uCxpuMfrVJrAQGoznl-SxuXj3muP8C_1EvYWfJGf1fAAdDcfEb7rq_SP1XWn1BZNAXKkA0AG0FijDyz1xxa8Eo-UVdVsraAErT9IuU6592CdC7w0oHJTCDduZAYsbaO7xMgSuTXElrurXXAjot9d_fFgoD3yv9kDVsB2kUrJ0QrADofhBeg_9qPpbUzyeSWEBwTyqMQ="
+          },
+          "extra": {
+            "openai-item-id": "rs_0ce2bf2741f02470016b3696c1370c87d283d193b3295fcf31"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_74d6860bd70745b9851631f5ae400d94",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\":null,\"cutoff_bucket_size_s\":null,\"cutoff_prec\":null,\"public_at\":\"2026-12-31T17:49:00Z\",\"token_ids\":[\"euler:EUL\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696c3daac87d28ffd695dc4936b74",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32831,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 79,
+          "total_tokens": 32910,
+          "completion_token_details": {
+            "reasoning_tokens": 17
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696bfd91487d2bcb406f0c2a49544",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739648,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32831,
+    "tokens_out": 79,
+    "created_at": "2026-12-31T17:54:12.058492+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_74d6860bd70745b9851631f5ae400d94",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T17:54:00Z\",\"market_truth\":[{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +34,150.47 EUL, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 2 covered venues]\",\"W4H BTC-adjusted price move +3.31%; normal range -7.13% to +6.82%. [W4H; DECIMAL_RETURN; 3 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[],\"move_class\":\"SPOT_LED_ACCUMULATION\",\"path\":\"/workspace/market_truth/euler_EUL_20261231T1754Z.json\",\"primary_window\":\"W4H\",\"token\":\"Euler (EUL) · euler:EUL\"}],\"requested_cutoff\":\"2026-12-31T17:54:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:45.051425+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 22,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_64c860064d3c49f4a3028937b2bc777c",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json,glob\\nj=json.load(open(glob.glob('/workspace/market_truth/euler*1754*')[0])); print(j.keys()); print(str(j)[:1800]);\\nPY\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696e6e15487d28d882dc2953b3a66",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33190,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 71,
+          "total_tokens": 33261,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696e57b0887d29691c4247966966e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739685,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33190,
+    "tokens_out": 71,
+    "created_at": "2026-12-31T17:54:48.147045+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_64c860064d3c49f4a3028937b2bc777c",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "dict_keys(['alternatives', 'analysis_window', 'assembled_at', 'class_confidence', 'cutoff', 'data_confidence', 'decisive_fact_details', 'decisive_facts', 'decisive_facts_reason', 'derivatives', 'detail', 'divergence', 'eligible_before_divergence', 'eligible_support_before_divergence', 'event_public_at', 'flags', 'liquidity', 'measurement_context', 'move_class', 'primary_window', 'relative', 'requested_cutoff', 'spot', 'supply', 'support', 'time_policy', 'token'])\n{'alternatives': ['ORGANIC_MIXED'], 'analysis_window': {'end': '2026-12-31T17:54:00Z', 'start': '2026-12-31T17:49:00Z', 'window': 'W4H'}, 'assembled_at': '2026-12-31T17:54:27.084419Z', 'class_confidence': 'MEDIUM', 'cutoff': '2026-12-31T17:54:00Z', 'data_confidence': {'capture_readiness': {'backfill_runs': [{'anchor': '2026-12-31T17:49:00Z', 'finished_at': None, 'started_at': None, 'status': 'PENDING'}], 'capture_status': {'bounded_wait_s': 15.002514715, 'incomplete_windows_excluded': True, 'observed_at': '2026-12-31T17:54:27.082979Z', 'reason': 'BOUNDED_PREREQUISITE_WAIT_EXPIRED', 'status': 'INCOMPLETE'}, 'incomplete_windows': [], 'prerequisite_pending': False, 'primary_window': 'W4H', 'primary_window_ready': True, 'windows': {'EVENT': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': True, 'spot_ready': True}, 'W15M': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': True, 'spot_ready': True}, 'W1H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': True, 'spot_ready': True}, 'W24H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': True, 'spot_ready': True}, 'W4H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': True, 'spot_ready': True}}}, 'class': 'HIGH', 'derivatives_classification_ready': True, 'derivatives_native_coverage_ready': True, 'failed': [], 'freshness': [{'age_s': 0.0, 'cadence_s': 60.0, 'cadence_source': 'CAPTURE_METADATA', 'chain': None, 'fresh': True, 'instrument': 'binance PERP_LINEAR EULUSDT ·"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:48.500127+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 24,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3dcd7608d2834d7d9428bc7f3d23c8ef",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json,glob\\nj=json.load(open(glob.glob('/workspace/market_truth/euler*1754*')[0])); print(str(j['spot'])[:1400]); print(str(j['relative'])[:1250]);print(str(j['liquidity'])[:500]);\\nPY\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696ea3cc887d284aae89fe0be5300",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33957,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 90,
+          "total_tokens": 34047,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696e8faa487d2ac85e233c67f3cd9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739689,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33957,
+    "tokens_out": 90,
+    "created_at": "2026-12-31T17:54:51.857693+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3dcd7608d2834d7d9428bc7f3d23c8ef",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "{'EVENT': {'breadth': {'n_neg': 0, 'n_neutral': 0, 'n_pos': 3, 'pct_neg': 0.0, 'pct_pos': 1.0}, 'classification': 'BROAD', 'cohort_comparisons': {'W15M': {'cohort': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'current': {'bs_ratio': 2.6642552420315817, 'buy_share': 0.7270932470726118, 'cvd': '12141.517917639999', 'sign': 1, 'venues': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'volume': '26732.450379199999'}, 'other': {'bs_ratio': 2.5027582852380768, 'buy_share': 0.7145107031180624, 'cvd': '35249.65028251', 'sign': 1, 'venues': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'volume': '82162.91721143'}, 'reason': None, 'share_majority': True, 'share_of_max': 1.0}, 'W1H': {'cohort': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'current': {'bs_ratio': 2.6642552420315817, 'buy_share': 0.7270932470726118, 'cvd': '12141.517917639999', 'sign': 1, 'venues': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'volume': '26732.450379199999'}, 'other': {'bs_ratio': 1.365203905404276, 'buy_share': 0.5772034716689369, 'cvd': '33917.88984184', 'sign': 1, 'venues': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'], 'volume': '219665.57402552'}, 'reason': None, 'share_majority': True, 'share_of_max': 1.0}, 'W24H': {'cohort': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken'],\n{'anchor': {'evidence': {'instrument': 'binance SPOT EULUSDT · binance:spot:EULUSDT', 'price': '0.939219', 'ts': '2026-12-31T17:48:59.999999Z'}, 'price_observed_at': '2026-12-31T17:48:59.999999Z', 'price_reason': None, 'price_source': 'LAST_TRADE', 'ref_price': '0.939219', 'ts': '2026-12-31T17:49:00Z', 'type': 'PUBLIC_AT'}, 'beta_btc': 0.6350754871247646, 'beta_eth': 0.28631470920015306, 'beta_flags': {'btc': None, 'eth': None}, 'close_1h_price': '0.91898442', 'context_inputs': {'btc_return_24h': 0.028753106853083965, 'return_lower_quartile': -0.047402676757633044, 'return_normal_range': [-0.10182723026254484, 0.11878922102604006], 'rule': 'normal_range', 'rv24': 0.02085011281673061, 'rv24_observed_cutoff': '2026-12-31T17:00:00Z', 'rv24_resolution_s': 3600, 'rv_normal_range': [0.020218357216349125, 0.02508049919381424]}, 'entry_price_observed_at': '2026-12-31T17:53:59.999999Z', 'entry_price_source': 'LAST_TRADE', 'entry_ref_price': '0.949268', 'expected_direction': None, 'market_context': 'NEUTRAL', 'normal_ranges': {'W12H': {'coverage': {'sample_count': 11515}, 'cutoff': '2026-12-31T17:49:00Z', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [0.0, 0.0], 'exact': True, 'latest\n{'aggregate_ask_depth_p1_usd': '1080000.0', 'aggregate_bid_depth_p1_usd': '1080000.0', 'aggregate_depth_p1_usd': '2160000.0', 'best_single_venue_slippage_bps': {'T1': 1.17, 'T2': 1.7533047484796782, 'T3': 4.962723780321809}, 'coverage': {'venues': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · kraken']}, 'cutoff': '2026-12-31T17:54:00Z', 'depth_drop': 0.0, 'depth_drop_by_side': {'ask': 0.0, 'bid': 0.0}, 'depth_drop_cohort': {'ask': ['Binance · binance', 'Coinbase · coinbase', 'Kraken · k"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:52.231513+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Updating token context**",
+            "signature": "gAAAAABrNpbyklHMrfAB8WM9KiWyFqlZ4zFGKttKPJmFdSXtD79x3NVeLSsIHTg3K0602GcQc_7vizpleY5b_kEz77GZLD21-cNAos6lOFsJNtipVLwysAkpffRSgGtHtTsFA6nUoDGqzmZsEdrmGSFvd78YFkjYt7taGMWgUmSn_e5E02iTG0ntnN_7lRXsxPoPVUTTLUXFzC_5pyyd6BjefnSYebdHlr0bjVwPOLa4Vp8I420qKPVt_c4opA3GvnOspiQi1S8UZjcrueiPEYqeNR_yxVQ1Xe8M4L7Oa1uMcI2-v2t3fVJ70luZ9Ft6GXhWK4F_6Pr6i2NY8WArO-41vj1Pnwr6he6Yb_pp0LWCD4iDNiMuU9aE6LZduy6Fe59hkmrHfa3-0kr14KkcvcUfiBJaFGOeq2BEnZwN1oUey4_-NydHKX0ZDvvz4hBHWOn9o4ffTPT3NESX-5mm7aBNDucsl_Mf-xr2YiedDllEsN2kU2yrWoJSAWFQdnaTBbMlSgcuEyS6CpsZelQ9riXJ4hTFS7SZzZ-ZiiGNFa_9PpyoMEv5ZRzd6l6575AUWVHOLpTzD_SXjIKQ1FpAMwPT6HB2WU6lRXoZ5SwifMoQccFerrl8nGgAeLSk0Y05Oeuqwn3H2KQdcrflgteNVWfsnnAQYGp5WQbtfEd-EZF94-cwMnEs0jzpOQ3AuVyGzu7wspGVfUiJBTXFCtXC1ZLxN-2R2JIUsDxS1xNQV-NhqCB1YgQWR7rEU4ViRFqiBcKMHWkzHELKHO4tOjHMB-3dHRLIPcnnImQjeT9YSLPFI_jNR98BPTC1fIS0fC1be3UOPUntRI3hNAi7tfAcLkGmrBZejMRg_asl6BYSvMiNT-hiaoPIl38wkd5EH8DKxD1ZgS7YQhAS5_5XrFWjkJCLjKhCHAY7uDl-Fqx6ww-yohtwVCbTmqEhYzIM7UsTDRlJ66Jk96g4Ndlm-ml1NVozNsifwmBPSgfGBbtFbVguZmOhPk0z8SDva8m_PrVo1PvwDA8An14WVWUMiLkUdX7bS4V6gmQoE24NffQmZvyaSNHkleYbkoEsacMWh_4-8aF7kdTpwldTqq4p3IvNrFYEHI5axF6fR_xYxRoT5hbXKHZpO7HOqJ878b8-u5YWAXBPXI9xziZuDLpTurv39NE9hseNBLpVEQkkUKG1ys0zXBa_s_WPW8Xibzq6Gbkid576OFxTdjlh8nnNMu1aXzaiF4REugd18EJqwhbfzzLQVILqFV9R6uMPvXbHzXsjIQxvBdXeA1llGfu_e8lU6pE5yZKxcN8A6fA5GLr948yXCyg_ohssGbnW2r7jSqxNFQxwf63T-SxAjDANkPPOGGIeDoIuqM_-X7nLRhcedwyg3O_J7ASM3GsZ9N677RU1T4Rvxvt3i_qEVV4-cxyUAROME6HesyQAabH4bf0_Io71Tn9cgzEac4DUWFGoCriAUQqYyhrlOrVlTAJmhCh-uPlPZWxOuPSBFbOrubSyTHKg0AZnlLIjxlbMK_eZF3sXhUI5fVhD80wSVa9MEL_-0K4LpYSiO3wQfXeTVJZQQ5_9vYTA08JNPS4xa4m7mEQuD4vDlvsOkeCMnvYUubv4MoJe1n_Nam3_Yn4ZeXlvh88cqMtq250bdKlw6YZWKQurHGFVEcn8P5ueoBsyk9QN0AUCFVkO5IiVEbxSquWK4GvPLghzv0SaSqV-yMeAQ3QXXJalcwT8tvec10m9GA6KB8XIX-xiidEe3lz1IQK2KYEEcWEETELcO9gDBQuffTzw0cJjJjZKk1rk54knGL-l8Oc9kbyp0Fzah3x4RELXRIyqHK_cr_aEH1Q-I_avtbSdvSvQQQ-OsPWuDpUP0FZjvGrglr9rg7NPfOTA9MXCNQnCJDdBJf9eD3bHJquvIw4_uy6Eq1L-OVN66D84rhL1CHCLVMZaS2BZfE8_G6ZrRyQjMppCJ2wOLKQw2AfuEdSp_SwQVy25eeehqXmxrcVpkno5XzJe6tXSXGSLZjvkxX0TtbrFR8jtoHzIMpN3Mwzq4kdiRYrxf4VQthnAXho0PiWbtOHZqEXGPD6DHMuknmuJD2DfKKXj9KUqlQQTQj7e-gZyP2Jq2_pzehHAkXFieBYXiOQWwRzXscJVxZe52e3ixbF1CUMbAJlxYtrGuYULqjrxc8gZhc0mGoF-g0knaPXhN0g4BDbSLvIBTOttKWaw8RMHlqePJTxZTk1iKTTZekS2dZ40ORxnIETDdfxJzscctr_NuwZ7EYBsfWdNn808yzsrqwoO2OBx1ivfOPSGmANdJKgUQkgH9nrHqM1BWd1oUGuofsmmx8xNVRRSLvh7PP3j_VJzTgnE8jOIYFMp4zPhulzJ_q7IvpyD8lOrFsU3x49nQSmGRMkbhcAzNmb-9cCQIkrNqusi6nsWh0cLEEziJIs-3pVNjQDA8O62r2ww5P8WHx0InYVzj3dULxemjVpeHEhPSrkG4ji5jgF60BtiRN6uM7tKpuyK8g48_DO8wA_UH7-blTjN1Rwn0WY8tDt2Zk6IMG_SZjNopnKsFZKz8xDk-aTZgTI3VEueZbcLJ4D27u7l6HOASGnt3v2WMzoGiZrDizAJB-XizyLmAZzaFEIJqpk8NYx61Q80oIdBpT2XlpRg7N611XrUY6TJHrp8LQHk-emrAWXR7obMcthSUElnbulTki1WY6HDjzPCuWVbCcvQhD5kYkNwGkhw4-iuJCQqXTYXKWbiY104-kP6pz-DrZx0qmIcndv0v1j6KUnnPvkC-U1fc5KiLYkaJ9tKYwg3dNaHcaa1Yhm6lseyOuRPqUDTX7-pg7ETBFjS9YSQTAn6EjYL0YcZxtadi9H--KgpYo_ND-hBBuhPkd4CBDlkyqI249DHJGyCw8s3YYJmPTmq8CvTyrnTSADwMUfD6EkKhKEuTLF_Jp3OQmfbpF0ajP39AKIlYwEkHZhyV9txQ_MjijLeen9FGGD56qriFhzCYGITcDBMksUD7qrvruTFyq3qbsNmWheBAdh5JU7_k9IkvbQCmy2QFHluSqmnw4hmNFpbQmabqh3N_PSFxEF0nPp5ayIYwMqqGpjDExSjsdbpzm7Kf-eQLGqvADa_iGiQ424F_3bLx0zLSSM1amy3qJMq6O6Uf7ZYIs7K9O42f4khgciPiIwjhgJGYdhB3Dnxk1XMjFHy0BMTAHtlYFCeF6sSbWBYrrCUIB1rvQid2UPeE7PLltrHs6E_YD25qPVDuRQk_lY8LhB5R6ECySh868pNkG1fuwYw0zvY87iwUnw6AaWVUnH4xEDHNdAhWkPgJ9OvC0JAhkuJIQozislVSm5KJCWGP9cEs-z9TSPFA5wIwWXr3XRUkuli8duVipox70US1XW19o25wkoQru0OiTSM7GffgvgGKBGnn6KaicAwLWcnBg07KQCWUiECokz0P7kFK4VrB2U9j7twwKMU0yLywJ9GytbU5hv2cEj4AIzn4yyMoMAZpuxtSJ76JDtA1XKiuBzZFoRCkONGKce_VwXIKWQDdhv8q0Ba-T8jOG3VjWLIq9xEL-WeHvrngQyLZcnTaX6cM6VDqBQZJVX_tUqUvpzElVyC_V1aQQ7gCXJqFmjLtWXnwrT5R-A0Ci2FbDEBt-DeVC5oXBXdjjjzE-_B4aORaKYy28Nnl0dY6Em-AnwesvP2idR8njMwZqAZU3BYm5TAt0wbHo2jY6Lc_tqxh94T1T-nvMTzITfGAhjhJ_itMvVNlghAo0fwVzIW2HA8w0viKrHeQVKxUxz14nrc09ZJuYmmNr6ZqC6-UPf1Yj0FkII_RXcOynipmYnNpDVMNNaaief8GKKAYXbRCn8RMm2LcqX36xFAh8Xxw2yP3mCrrj5JCrfWPcmrVWnrpq3aegzXFa2raMXGmY2_C8tUhKxdrg-8hTvFXOnkv8wdo7l-kiPK1RyjTm9eVwsS-geXrpBmMKAQKgMgIDitfF_4B-_O4D-vqrjIyKjsEoA8JdC4uvbQhBU1qkYviB7zEqfqy_7pYo5hsp73irP23VNgGnd1XLaNBbpPsrVzE9vQLfujchSmk3ZbJ4ROkI4kL8BPs83RoKtL59XxyPWyJpkX9AbU7ekeB9FK9Ad8fbiiXZjuz3qWj5dPGV51H7fydGROkeqge6m8YzPB4Y67KRjv"
+          },
+          "extra": {
+            "openai-item-id": "rs_0ce2bf2741f02470016b3696edfa5c87d2973dcb6084c66ca0"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8c31f37fd03245f8a813961d6c48dd13",
+            "name": "read",
+            "arguments": "{\"file_path\":\"/workspace/token-context/euler:EUL.md\",\"limit\":115,\"offset\":1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696f2b9cc87d283837d8ce28dd077",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35269,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 74,
+          "total_tokens": 35343,
+          "completion_token_details": {
+            "reasoning_tokens": 38
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696ecb8ec87d2a9e8b86a6407425d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739692,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35269,
+    "tokens_out": 74,
+    "created_at": "2026-12-31T17:54:58.907672+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8c31f37fd03245f8a813961d6c48dd13",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# EUL — key claims for fact-checking (as of 2026-11-10)\n2\t\n3\t1. **EUL total supply is 27,182,818.28 EUL.**\n4\t   - Source: https://etherscan.io/token/0xd9fcd98c322942075a5c3860693e9f4f03aae07b\n5\t   - How obtained: `eth_call totalSupply()` (0x18160ddd) on 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b, Ethereum block ~26,385,282.\n6\t\n7\t2. **Circulating supply is 24,034,753 EUL. Price is $0.9206, market cap $22.12M, FDV $25.02M, 24h volume $0.94M. ATH was $15.81 on 2025-07-10, and the price is −84.9% over 1y.**\n8\t   - Source: https://api.coingecko.com/api/v3/coins/euler\n9\t   - How obtained: CoinGecko API, last_updated 2026-11-10T14:59:50Z.\n10\t\n11\t3. **The EUL contract has an inflation mint of 2.718% of supply, at most once per 365 days, by ADMIN_ROLE, minted to `treasury()` = 0x25aa4a183800ecab962d84ccc7ada58d4e126992. `mintingRestrictedBefore` = 1767225600 (2026-01-01), and no mint has happened yet.**\n12\t   - Source: Etherscan verified source, plus https://docs.euler.finance/euler-dao/treasury\n13\t   - How obtained: contract source (`MINT_MAX_PERCENT = 2718`); on-chain reads `mintingRestrictedBefore()` and `treasury()`. totalSupply is unchanged from genesis.\n14\t\n15\t4. **The DAO Treasury Safe 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (4-of-7) holds 4,085,140 EUL (15.03%), 485,473 USDC and 93.5 WETH.**\n16\t   - Source: https://docs.euler.finance/EUL/overview (identity), https://api.ethplorer.io/getAddressInfo/0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550?apiKey=freekey\n17\t   - How obtained: on-chain `balanceOf`, `getThreshold()` and `getOwners()`; Ethplorer for the non-EUL tokens.\n18\t\n19\t5. **The legacy treasury 0x25aa…6992 holds 1,406,043 EUL. The unlabeled Safe 0x0e33089449606cde00ad767d66c28cf4cfcf0bf5 (3-of-5) holds 1,401,873 EUL. The latter received 692,381 EUL from the Operational multisig 0xcAD001… on 2026-10-02 and 96,288 EUL from the Labs multisig on 2026-10-13.**\n20\t   - How obtained: on-chain `balanceOf`; Etherscan V2 `tokentx` API.\n21\t\n22\t6. **On 2025-11-12, 3,408,490 EUL moved from 0xcAD001… to the new Treasury 0xC7C5….**\n23\t   - Source: https://etherscan.io/tx/0xae69ec1b51a553ca138c17158a7160b200040b3616bac161dd9014f87ad691fa and https://forum.euler.finance/t/euler-foundation-multisig-update/1703\n24\t   - How obtained: Etherscan `tokentx`.\n25\t\n26\t7. **The Ethereum ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) default protocol fee share changed from 5000 to 0 on 2026-05-12. The default share reads 0 today on Ethereum, Avalanche, Monad, Base and BSC.**\n27\t   - How obtained: Etherscan `getLogs` for topic `SetProtocolFeeShare` (0x16eebe46…); `eth_call protocolFeeConfig(0x…01)` on each chain's ProtocolConfig (addresses from euler-interfaces).\n28\t\n29\t8. **Nine Ethereum vaults keep per-vault 50% protocol-fee overrides set on 2025-11-13 and 2025-11-27. Examples are eUSDC-47 0x481d4909…, eUSDC-64 0x01864ae3…, exUSD-2 and eWBTC-9.**\n30\t   - How obtained: `SetFeeConfigSetting` logs on ProtocolConfig, then `protocolFeeConfig(vault)` reads.\n31\t\n32\t9. **The Fee Flow Ethereum controller 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 recorded 137 `Buy` events from 2024-09-04 to 2026-04-11, totaling 409,465 EUL. The last buy was 19,714.91 EUL (tx 0x68429b6656d473be726ddf1c7b205ee011f67d846c8a128afd821d3abb32bc56). `paymentReceiver` = 0xcAD001…, and `getPrice()` = 0 now.**\n33\t   - How obtained: Etherscan `getLogs` (topic0 0xd0c183be…); `eth_call`.\n34\t   - Cross-check: Datum Labs gives the same last-buy date and amount (forum t/1869).\n35\t\n36\t10. **DefiLlama holders revenue (buybacks) for euler-v2 is $0.29 over 30d, $720,536 over 1y and $3.20M all-time.**\n37\t    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyHoldersRevenue\n38\t    - How obtained: API call on 2026-11-10.\n39\t    - Cross-check: Datum says \"$3.2M cumulative buybacks\".\n40\t\n41\t11. **DefiLlama Euler V2 fees are $18,001 (24h), $123,438 (7d), $541,197 (30d), $30.80M (1y) and $87.84M (all-time). Revenue is $81.34 (24h), $574.70 (7d), $2,704 (30d), $1.498M (1y) and $4.594M (all-time).**\n42\t    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyFees and dataType=dailyRevenue\n43\t    - How obtained: API call on 2026-11-10.\n44\t\n45\t12. **My own on-chain scan of EVK vaults on Ethereum, Monad, Avalanche, Plasma, Sonic and Base (2,103 vaults, 1,711 priced) gives a gross book of $572.1M supplied and $323.7M borrowed.**\n46\t    - Healthy vaults (<99% utilization): $376.1M supplied, $127.6M borrowed, $5.66M/yr borrower interest, $0.56M/yr curator+protocol fees, about $2.2K/yr protocol share.\n47\t    - Stuck vaults (≥99% utilization): $196.1M supplied/borrowed, with $1.65M/yr of nominal protocol accrual.\n48\t    - How obtained: factory `getProxyListSlice`; Multicall3 reads of asset, totalAssets, totalBorrows, cash, interestRate, interestFee and protocolFeeShare; prices from coins.llama.fi.\n49\t    - The \"stuck\" classification is the author's estimate.\n50\t\n51\t13. **DefiLlama net TVL is $253.8M and borrowed is $329.5M. Monad is $196.8M and Ethereum $34.6M. Net TVL was $1.69B on 2025-10-01.**\n52\t    - Source: https://api.llama.fi/protocol/euler-v2\n53\t\n54\t14. **K3 Capital's Ethereum cluster (eRLUSD-7, ePYUSD-6, eUSDC-70, eUSDC-80; governor 0x060db084…) had $204.7M of borrows on 2026-09-01 (block 25,878,704) and about $1.2M now.**\n55\t    - How obtained: historical `eth_call` via eth.drpc.org archive; governor mapped through the euler-labels entities.json.\n56\t\n57\t15. **On Monad, K3 Capital curates $166.2M supplied / $66.7M borrowed, and Valos $97.6M / $16.2M.**\n58\t    - How obtained: `governorAdmin()` per vault, mapped with https://github.com/euler-xyz/euler-labels (143/entities.json).\n59\t\n60\t16. **Euler Labs proposed cutting protocol fees to zero on 2026-04-29, with Fee Flow kept paused and no reintroduction threshold.**\n61\t    - Source: https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\n62\t\n63\t17. **Labs proposed sunsetting the DAO-managed markets on 2026-04-10, handing them over to K3 Capital and AlphaGrowth. Gauntlet confirmed the vault handover on 2026-04-28.**\n64\t    - Source: https://forum.euler.finance/t/sunsetting-of-dao-managed-market-and-vaults/1828\n65\t\n66\t18. **The Q1 retrospective (2026-04-07, by CTO Kasper Pawlowski) says that:**\n67\t    - both co-founders (Michael Bentley and Doug) departed in early 2026;\n68\t    - Jonathan is the new CEO;\n69\t    - there was a restructuring with layoffs;\n70\t    - the Plasma deployment was \"effectively wiped out\" by Stream;\n71\t    - Sentora was the largest curator.\n72\t    - Source: https://euler.finance/blog/euler-q1-2026\n73\t\n74\t19. **The CEO succession was announced on 2026-01-12, with Jonathan Han (@0xJHan) succeeding Michael Bentley (@euler_mab).**\n75\t    - Source: https://forum.euler.finance/t/succession-at-euler-labs/1791, https://x.com/0xJHan/status/2010776369970708696, https://x.com/euler_mab/status/2010776217927237668\n76\t    - Han's background at The Tie comes from search coverage of The Defiant and has not been independently verified.\n77\t\n78\t20. **The last Snapshot proposal in eulerdao.eth is \"EIP65 Activate fees on Euler Lending\", closed 2025-09-01 with 8 voters. There were no 2026 Snapshot votes.**\n79\t    - Source: https://hub.snapshot.org/graphql\n80\t    - How obtained: GraphQL query.\n81\t\n82\t21. **Upbit KRW listing on 2026-07-26: EUL went from $1.086 (7/25) to $2.293 (7/27) on daily volume of $178M (7/27).**\n83\t    - Source: CoinGecko market_chart API, plus https://pro.edgex.exchange/en-US/news/article/upbit-lists-euler-eul-krw-market (listing time 12:00 KST per news; the Upbit notice itself was not fetched).\n84\t\n85\t22. **Laser Digital (Nomura) and Keyring announced institutional fixed-income markets for Euler on 2026-09-02/03, with no launch date, capital or fees disclosed.**\n86\t    - Source: https://crypto.news/laser-digital-and-keyring-bring-institutional-fixed-income-markets-to-euler/\n87\t\n88\t23. **Datum Labs, August 2026:**\n89\t    - borrowers paid $2.0M, of which the protocol accrued $51.7K (2.60% take rate);\n90\t    - DefiLlama overstates fees by 14.5% and revenue by 38.5%;\n91\t    - the DefiLlama adapter has a gap after 2026-08-22;\n92\t    - Monad's gross deposits of $385.6M exceeded Ethereum's $334.3M.\n93\t    - Source: https://forum.euler.finance/t/euler-in-august-2026-monad-ended-the-month-larger-than-ethereum-deposits-fell-2-7-at-augus/1869\n94\t\n95\t24. **rEUL totalSupply is 90,741 and `remainderReceiver` is 0x…dEaD. 0x…dEaD holds 36,138 EUL.**\n96\t    - How obtained: on-chain reads of 0xf3e621395fc714B90dA337AA9108771597b4E696 and the EUL `balanceOf`.\n97\t\n98\t25. **Competitors per DefiLlama on 2026-11-10 (net TVL / 30d fees / 30d revenue):**\n99\t\n100\t    | Protocol | Net TVL | 30d fees | 30d revenue |\n101\t    |---|---|---|---|\n102\t    | Aave V3 | $15.10B | $37.63M | $4.85M |\n103\t    | Morpho Blue | $10.72B | $27.45M | $0 |\n104\t\n105\t    - Source: https://api.llama.fi/protocols and https://api.llama.fi/overview/fees\n106\t\n107\tNote: the web-search budget ran out mid-research. News after early September 2026 relies on on-chain data, the forum and CoinGecko rather than broad news searches.\n108\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:54:59.257288+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 28,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Proposing targeted context**",
+            "signature": "gAAAAABrNpb5bdtCZPzY2i3JAi0M7SWViMTHnd63Jjq3kiI2JtNIkdINlz9XFnslXY3wmPzZSsF1oNCQFPXk9txPy2i3fFmx5pkpnnVDjNnubeNpmOgfFJeNXnZKf4R4V4BZUfmh1gLptDWUJA3t0oEn3baDaeDJV9aoSE0nq4C7gw1-Nd7XxCZr8SS2bTxGI0G9bHtSYdZ1COkg_B_ypHPJwN4MKsZvkz11rT2mxG1Mx-0EOrhXzzOXGABhMj8sCCMcx3WGyfX9bsgksPpeF1HwVl4cCUxTTcubeJDLOH3mw7LiSJVAnFLeS5bMltBNmEX8sSsDUTV25MC6NdPG70u_hgbI7jMDABvDoVJb7uYYmfBibbI-croT7j8GFhZkBmnPnec1r4gKeyAwlCXOUGcElos9sv_tV7904PIr3AGfTMzEY5QFkzBIf_sUBlFvISBZnZ6hHReK_IHeJKze77rSN6TnhPa8qdb8puZkT-xjZYIqv6Tj0rlDKXgBudcsZTA3mti9SIMXEC8NnKqsR9TuJwlFO5Y12K5rI9XEpGyhZdJzwBI186kqi5SmmQEFfOMBmxiPq9NZ_63uA44UNjvPL_b6bsMDBboxpBbmt2W0IcyiEAS3dgV4PDy3W24pjTLq8enKJP0TfC19zgyaIwr5-Q6FMPlB0_qw01pgHbquihWUEuzMhyrSZQ2wa522yXB-S5oJR9So0VEeYFIhyInimGMX04rTPf5FVwWCYp_eW4lkKOLikTVFI_jMrYPnsiDNqjsV2I5PNXBiNFRPvy34x1M4_kuSb9tBq7KBhjiivqp2GIYoIExAFiKQyhk79ul5UuT5Eo5TsuijbT7VzI74amdWEcAVq4veY00UTQUxbs9Y_xNlyFm0BaknKYUEgla58cR_t16udp7a7WLjQxKuNtBawznR7lHE15IBgx32-bmCu6ZqqgWh09-ebD4ZmauyhRKhl1tAVgQOT02yuZE2olMQ4trheSI7P086QDvNcMEXwikgOkyjjX0Vb8tXOVbAhAUseDW5aJCkYoqYmYN1xToz0jGz2qVgLpnamjKLU6o2b8PlvQZ26wBzYOZKQ3dbkJS7-SVfwmBAhh6QlcvkpUP1Jh7iGFG3Fd0O3UoWvqwRKaUz2LHzZz6LUg5yQKzl1HQsvB-OWqvTRV5omj3U3UdUUzf9MkX7vj5dZbjN3_i9aqFwWNbeEbM6A4KKkR_FfjaAOuABwHPDAFxa6yqD26x4_sXpwwqXhAp_yIaQRYIO2e1ucwYhhCYKVKW6F4hmLQvOFRCqymZI_GYafbcsOT_jXbx5n9D5-S1J8OaOR7QOWUSlcKiPGGKui4u0P9l1OnOSzlQjpOmlZZdkrtuGYZaDXKZza4uOCDHsQJBKP_NJKfynOx3gBe6PHuZLdsl8E9SzG-5-v4_4Lj_xzaIrmkA7g_MHQdzTA0AhBjhi38G3pI27lQFd21ykacgS3d4BzRlSUwHMZFUZmmgvBwd5Q70xOMfAPhaHn4Fu4FAmwxZFTVpkWY4MW-aOWXrbVW5CRwNi1TaYYMWeyjehg_k3ljjB7HjCzgOEHtlUHNR2WW2RXP1BpDwtdnRFQqKo3T-0BavlKhkSle9WaO9wogvyHoWp80lWTv0DGpvnmKHufG2HJKUhGCpf0DD81cTgeEIPIBN37xXJTjvgdZn1ULP2PLgUF4oIrl1hGOa0Zh6pq7Uzh2KgdSa6tsjZmg81SnhwjvxvZUbH_1iFcY-566qlW66SUsjEGgPqnwSoldN73qnE1eITqXITCiVAF7z1X68f70I4MnhlNBy2L5J6Bw_QCBTbdaQGcL9RcWhtczMgdpnImXX5WRNwGbTol8zO72nqtnrBipWul5IJtQBAe6gZXjdBNWCZL6WfK2H89SMjGhfLFHgeO2ChCcDHl0OD433uwZo8gyumi-GXBQMDyUeZ1eBVWHsSTXB28tQfgxwaB8O_5-tJ_IInHwB3JAf0E0-u_763pq3BFl8UMYKw1A1tzrfqOC13mCiKFKQN_9CJbrny8HcvbJ1VE17w9h8P5e5HQlYxWUIG74Z0wT2nVTKZYSARvr3kDxlcghJ8DBV0Iw5yfadti_uQmy41mM_uBZvc1bCk9A0MrU-hHW9KGKQfS0lKhaTGWs-sK7DNXOn1257NNiMMebjGnfCo3J_sDrIYrlS55evxXE9SEScV0-vmojZfUKjaeyigY3N-Zf1ua_vewU4gLTogZK_sWeZEO6_tIfaX6TdFwLbx6Z3Yv3WNBNVis4ufO4xJKNaKXp4KVfMyn33hZP7u71xLe4g6ErJgVo5yvfjCuzFp2y_nwgZ5Nu1u5N3oI0ju64pRX6h0m_FfTk7ZrRoC6HXiyzQHB__-bLm9iEJjkRew6OQi4Hna-1Bq_mpSG1jePWO4T2coY3NsamRVldcpHK2T1okXNoQ_dKFhR743Y6f7rilsgd5YwFGKOMueEeMvjQyq7oya9KaY1xoNlLvxfGd9gQuhEiD_oQVDmMzK3rCoLhksYczFU-zTIVWMQ0xLoL2R17BNt_-VcHcU7YgsHMxFu4j1QDxaHbD3w6Z-XnWe-OSaxseM7D-F9VrYtQPVqLJZWvPoLYukPs-0XO_wx64mUTfsOAf-OdxuzTeK9_VsMPwL5y537P_wtB6lLii3f0yBqq7fEhBZl9wJHA8W4W7o0N9sgpZJn3IWgfVd8SiIAUkS5PpjCdrN_pZb93hrYiVbnzn3VbPHObn83xaQoUQtCCqprQVcwbqX_5DrQliw24BPl6dou5fXfiJOSGfPpHyqUgZDnT_yB7DRawuWibM0ITLGjyeO7yX8PicSDkHnFGaLBn-gB1t47txKjkixeuyaDc2CslOjS9BFQiLG5gGvlRwOD606M8EnX_QxHbOIGoIsshLgIb0rz2U8huPLZG7uX3YPQ-4RSn6Krc7TruY4C30WI6P3JtX7n6R3JRHxFMnw_1jVCSUtTUb7NstOr0egyE60fILTmUF5E7aPY64DBTS8HpxLxgEoqXvXap8nmmeF2l3JIc1cuzz0NN8Yd3ZwRdc8neoqAvefASEdsvMb9_f84thK5GoppeI9sVQSZSWlQm7LbZpiCCm1WPA5ITn8QIlScgh5SdyuNpfdW463CVl5mx0KcVpqxIokn7UR4w-dCc8tr3W5aE6MxwKuwKUNGrW4-Sk4fi2g1zKdB4JPmTDK6GFNE-MzKSF2CwqCegD1dV12GSqJ86vGfaUz3VJIFYJqq6fCQwUDZeULZToJTF4AArxehf0oiPkAZCQQXT_5EgTpe6X6M04dyqzpxQS0cAfhU2CJ8TMTj0LNFcFvbNiVDFGP0fZrIJgno0EAn5kz1hWoglSuQ4D6mAKfUagHVdZ_LhFKMX2WNHPRRRAKQdTYGu6LQ4qLz28tBMcfbwp_uE1EKaP26byyfi6qpl6HE_MhzsLK3jSkFlUAc3qqPu5GNNbQqTQQaXu-csxKiwCJAZGvVT_LH_KKZyxhpksBOaABv36iQBFuBMSLGj35_K5XZCR6adeff73kvBOMPoOddvqCnwN1mznvnlBc0G46pLQ2lkFR0S8zEKB67Q4T0AwKCjE4x0ldnKnOn_xQVvsdjipJb8bVEDkDlNq-G3nyhMj3m2JLjqPCPJUOoEZi7U7wgEDLhvAYJFp9"
+          },
+          "extra": {
+            "openai-item-id": "rs_0ce2bf2741f02470016b3696f5c85087d2a2665eeebc71b716"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_819a9b736ea1443da3fbe7777f3ed9af",
+            "name": "propose_token_context_edit",
+            "arguments": "{\"evidence_urls\":[\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\",\"https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\",\"https://euler.finance/blog/eip-74-fee-flow-reactivated\",\"https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\"],\"reader_requested_expansion\":false,\"reason\":\"Euler executed EIP-74 on December 31 after the December 30 Snapshot vote, restoring the default fee share on Ethereum and Monad, restarting auctions with a new receiver and revoking mint authority.\",\"token_id\":\"euler:EUL\",\"updated_markdown\":\"# EUL — key claims for fact-checking (as of 2026-11-10)\\n\\n1. **EUL total supply is 27,182,818.28 EUL.**\\n   - Source: https://etherscan.io/token/0xd9fcd98c322942075a5c3860693e9f4f03aae07b\\n   - How obtained: `eth_call totalSupply()` (0x18160ddd) on 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b, Ethereum block ~26,385,282.\\n\\n2. **Circulating supply is 24,034,753 EUL. Price is $0.9206, market cap $22.12M, FDV $25.02M, 24h volume $0.94M. ATH was $15.81 on 2025-07-10, and the price is −84.9% over 1y.**\\n   - Source: https://api.coingecko.com/api/v3/coins/euler\\n   - How obtained: CoinGecko API, last_updated 2026-11-10T14:59:50Z.\\n\\n3. **On 2026-12-31 EIP-74 permanently revoked the ADMIN_ROLE option to mint 2.718% of EUL supply once per 365 days to `treasury()` = 0x25aa4a183800ecab962d84ccc7ada58d4e126992. No mint had occurred as of 2026-11-10.**\\n   - Source: Etherscan verified source, https://docs.euler.finance/euler-dao/treasury and https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\\n   - How obtained: contract source (`MINT_MAX_PERCENT = 2718`); on-chain reads `mintingRestrictedBefore()` and `treasury()`. totalSupply is unchanged from genesis.\\n\\n4. **The DAO Treasury Safe 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (4-of-7) holds 4,085,140 EUL (15.03%), 485,473 USDC and 93.5 WETH.**\\n   - Source: https://docs.euler.finance/EUL/overview (identity), https://api.ethplorer.io/getAddressInfo/0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550?apiKey=freekey\\n   - How obtained: on-chain `balanceOf`, `getThreshold()` and `getOwners()`; Ethplorer for the non-EUL tokens.\\n\\n5. **The legacy treasury 0x25aa…6992 holds 1,406,043 EUL. The unlabeled Safe 0x0e33089449606cde00ad767d66c28cf4cfcf0bf5 (3-of-5) holds 1,401,873 EUL. The latter received 692,381 EUL from the Operational multisig 0xcAD001… on 2026-10-02 and 96,288 EUL from the Labs multisig on 2026-10-13.**\\n   - How obtained: on-chain `balanceOf`; Etherscan V2 `tokentx` API.\\n\\n6. **On 2025-11-12, 3,408,490 EUL moved from 0xcAD001… to the new Treasury 0xC7C5….**\\n   - Source: https://etherscan.io/tx/0xae69ec1b51a553ca138c17158a7160b200040b3616bac161dd9014f87ad691fa and https://forum.euler.finance/t/euler-foundation-multisig-update/1703\\n   - How obtained: Etherscan `tokentx`.\\n\\n7. **The Ethereum ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) default protocol fee share changed from 5000 to 0 on 2026-05-12. On 2026-12-31 EIP-74 restored the default from 0 to 5000 bps (50% of vault interest fees) on Ethereum and Monad. Avalanche, Base and BSC read 0 on 2026-11-10.**\\n   - How obtained: Etherscan `getLogs` for topic `SetProtocolFeeShare` (0x16eebe46…); `eth_call protocolFeeConfig(0x…01)` on each chain's ProtocolConfig (addresses from euler-interfaces). Update: https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\n\\n8. **Nine Ethereum vaults keep per-vault 50% protocol-fee overrides set on 2025-11-13 and 2025-11-27. Examples are eUSDC-47 0x481d4909…, eUSDC-64 0x01864ae3…, exUSD-2 and eWBTC-9.**\\n   - How obtained: `SetFeeConfigSetting` logs on ProtocolConfig, then `protocolFeeConfig(vault)` reads.\\n\\n9. **The Fee Flow Ethereum controller 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 recorded 137 `Buy` events from 2024-09-04 to 2026-04-11, totaling 409,465 EUL. The last pre-pause buy was 19,714.91 EUL (tx 0x68429b6656d473be726ddf1c7b205ee011f67d846c8a128afd821d3abb32bc56). On 2026-12-31 EIP-74 restarted auctions with `initPrice` = 25,000 EUL and changed `paymentReceiver` from 0xcAD001… to the DAO Treasury Safe (0xC7C5…). Euler estimates $5.60M/year in vault interest fees × 50% = $2.80M/year for auctions, not realized purchases.**\\n   - How obtained: Etherscan `getLogs` (topic0 0xd0c183be…); `eth_call`. Update: execution transaction in item 3 and https://euler.finance/blog/eip-74-fee-flow-reactivated\\n   - Cross-check: Datum Labs gives the same last-buy date and amount (forum t/1869).\\n\\n10. **DefiLlama holders revenue (buybacks) for euler-v2 is $0.29 over 30d, $720,536 over 1y and $3.20M all-time.**\\n    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyHoldersRevenue\\n    - How obtained: API call on 2026-11-10.\\n    - Cross-check: Datum says \\\"$3.2M cumulative buybacks\\\".\\n\\n11. **DefiLlama Euler V2 fees are $18,001 (24h), $123,438 (7d), $541,197 (30d), $30.80M (1y) and $87.84M (all-time). Revenue is $81.34 (24h), $574.70 (7d), $2,704 (30d), $1.498M (1y) and $4.594M (all-time).**\\n    - Source: https://api.llama.fi/summary/fees/euler-v2?dataType=dailyFees and dataType=dailyRevenue\\n    - How obtained: API call on 2026-11-10.\\n\\n12. **My own on-chain scan of EVK vaults on Ethereum, Monad, Avalanche, Plasma, Sonic and Base (2,103 vaults, 1,711 priced) gives a gross book of $572.1M supplied and $323.7M borrowed.**\\n    - Healthy vaults (<99% utilization): $376.1M supplied, $127.6M borrowed, $5.66M/yr borrower interest, $0.56M/yr curator+protocol fees, about $2.2K/yr protocol share.\\n    - Stuck vaults (≥99% utilization): $196.1M supplied/borrowed, with $1.65M/yr of nominal protocol accrual.\\n    - How obtained: factory `getProxyListSlice`; Multicall3 reads of asset, totalAssets, totalBorrows, cash, interestRate, interestFee and protocolFeeShare; prices from coins.llama.fi.\\n    - The \\\"stuck\\\" classification is the author's estimate.\\n\\n13. **DefiLlama net TVL is $253.8M and borrowed is $329.5M. Monad is $196.8M and Ethereum $34.6M. Net TVL was $1.69B on 2025-10-01.**\\n    - Source: https://api.llama.fi/protocol/euler-v2\\n\\n14. **K3 Capital's Ethereum cluster (eRLUSD-7, ePYUSD-6, eUSDC-70, eUSDC-80; governor 0x060db084…) had $204.7M of borrows on 2026-09-01 (block 25,878,704) and about $1.2M now.**\\n    - How obtained: historical `eth_call` via eth.drpc.org archive; governor mapped through the euler-labels entities.json.\\n\\n15. **On Monad, K3 Capital curates $166.2M supplied / $66.7M borrowed, and Valos $97.6M / $16.2M.**\\n    - How obtained: `governorAdmin()` per vault, mapped with https://github.com/euler-xyz/euler-labels (143/entities.json).\\n\\n16. **Euler Labs proposed cutting protocol fees to zero on 2026-04-29, with Fee Flow kept paused and no reintroduction threshold.**\\n    - Source: https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\\n\\n17. **Labs proposed sunsetting the DAO-managed markets on 2026-04-10, handing them over to K3 Capital and AlphaGrowth. Gauntlet confirmed the vault handover on 2026-04-28.**\\n    - Source: https://forum.euler.finance/t/sunsetting-of-dao-managed-market-and-vaults/1828\\n\\n18. **The Q1 retrospective (2026-04-07, by CTO Kasper Pawlowski) says that:**\\n    - both co-founders (Michael Bentley and Doug) departed in early 2026;\\n    - Jonathan is the new CEO;\\n    - there was a restructuring with layoffs;\\n    - the Plasma deployment was \\\"effectively wiped out\\\" by Stream;\\n    - Sentora was the largest curator.\\n    - Source: https://euler.finance/blog/euler-q1-2026\\n\\n19. **The CEO succession was announced on 2026-01-12, with Jonathan Han (@0xJHan) succeeding Michael Bentley (@euler_mab).**\\n    - Source: https://forum.euler.finance/t/succession-at-euler-labs/1791, https://x.com/0xJHan/status/2010776369970708696, https://x.com/euler_mab/status/2010776217927237668\\n    - Han's background at The Tie comes from search coverage of The Defiant and has not been independently verified.\\n\\n20. **Euler DAO's EIP-74 Snapshot vote closed on 2026-12-30 with 3,418,920 EUL for and 0 against; the DAO executed it on 2026-12-31.**\\n    - Source: https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\\n    - How obtained: closed ballot and DAO execution report in item 7.\\n\\n21. **Upbit KRW listing on 2026-07-26: EUL went from $1.086 (7/25) to $2.293 (7/27) on daily volume of $178M (7/27).**\\n    - Source: CoinGecko market_chart API, plus https://pro.edgex.exchange/en-US/news/article/upbit-lists-euler-eul-krw-market (listing time 12:00 KST per news; the Upbit notice itself was not fetched).\\n\\n22. **Laser Digital (Nomura) and Keyring announced institutional fixed-income markets for Euler on 2026-09-02/03, with no launch date, capital or fees disclosed.**\\n    - Source: https://crypto.news/laser-digital-and-keyring-bring-institutional-fixed-income-markets-to-euler/\\n\\n23. **Datum Labs, August 2026:**\\n    - borrowers paid $2.0M, of which the protocol accrued $51.7K (2.60% take rate);\\n    - DefiLlama overstates fees by 14.5% and revenue by 38.5%;\\n    - the DefiLlama adapter has a gap after 2026-08-22;\\n    - Monad's gross deposits of $385.6M exceeded Ethereum's $334.3M.\\n    - Source: https://forum.euler.finance/t/euler-in-august-2026-monad-ended-the-month-larger-than-ethereum-deposits-fell-2-7-at-augus/1869\\n\\n24. **rEUL totalSupply is 90,741 and `remainderReceiver` is 0x…dEaD. 0x…dEaD holds 36,138 EUL.**\\n    - How obtained: on-chain reads of 0xf3e621395fc714B90dA337AA9108771597b4E696 and the EUL `balanceOf`.\\n\\n25. **Competitors per DefiLlama on 2026-11-10 (net TVL / 30d fees / 30d revenue):**\\n\\n    | Protocol | Net TVL | 30d fees | 30d revenue |\\n    |---|---|---|---|\\n    | Aave V3 | $15.10B | $37.63M | $4.85M |\\n    | Morpho Blue | $10.72B | $27.45M | $0 |\\n\\n    - Source: https://api.llama.fi/protocols and https://api.llama.fi/overview/fees\\n\\nNote: the web-search budget ran out mid-research. News after early September 2026 relies on on-chain data, the forum and CoinGecko rather than broad news searches.\\n\\n\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b3696f9cbbc87d2a80015b21bc80183",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 38503,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 3628,
+          "total_tokens": 42131,
+          "completion_token_details": {
+            "reasoning_tokens": 9
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b3696f3d07487d2bb3e04ef8ce62958",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739700,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 38503,
+    "tokens_out": 3628,
+    "created_at": "2026-12-31T17:56:14.434371+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_819a9b736ea1443da3fbe7777f3ed9af",
+    "tool": "propose_token_context_edit",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"The current event must affect this token\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "The current event must affect this token"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:56:14.44548+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Calculating yearly return**",
+            "signature": "gAAAAABrNpdEPN6PppAYlXiPqzHvMycPFWmcbBDTDgtEFgRnPkNfrHi_WL7PecYMp5BMc9gdStdWGFZ0XvJMIkMPephMwiNsM1xI16m9E3x-Wwm7YD-6B9O1y4G8lJ0mhmpjfFHbL8cIlpKlJPRhjrrk3IT_jRuMwy65tGhqZFKWUmLX_Bwbd84ogmVm8ch5cLflS_Bqm1JiPN6F1kdv4lL4jxBKMR3wk2DqoGHCLJSNHkXzwXXfWIvYaOOTKsxnSksOxhigTQPWJDDeghAW6yJUDnWKV_AiOs3FF51333JnuNmkiHV5g9oAZhs-2HOX3n_cJwplNLFFXdrDOe2FFLoWgNCZE8VgQ3dyYy6fUo7AazUOFz43egh1U9qX2SO3CpzqzvRX1OF1B6UbiiKKpcECzvJ6tXDMnYVm2Zy3u8OBbcQ3C3dK4umiW6b3oe23cLAxNilul417AarjmmoMk8xC67QltutIVlst_tclc5tmtltHxB1-eMA_f-AwBHVBaAG4XdJQCPnasm9xk_7VLvaS47NuXoepTH4TTP1S40hJ08wVZa8oVIrjqvcYYuV1XtNXQo8oMR-DbhecukVupuUWphJ7aigdV3bKp1-maEK6YtKg2ET_b0RSX_sEPwhNemap7-L03S8VM6DXiGeExBVTRyb5_gIMT0Ptt7jxZDVE4nJXrPXtkH1bBn_PApiocbW-GOPEidzDQkti7Ow2lHoaXSyuXx1yZv2K97mEzvZtSRTfYfQXb_l08aJ7zg4ViEjDdTxnzU3B6kkAo9qnWKNQcGokbnkXjErflguAcLpC6v7yKY6vpiAhgoDImWR66eP-GwIhIp9baCrGJBXbCPNpxLJGiUpjgevD0fz6n3yDSNXy2eDzfjzaYZyHLBc28sEVElsXmbkBWtuMIpWwvg6OK2u0_aJbllAmx_3jxN6C_oNMWZS52AjhvrES76kiIRVNX0KP0nOIJdEvP7Hfbl54HZHx10fzaRLYMeunectmxCPfTK0y3vANRt2P2109DlBJye7pcGZmQEoKu_jaNXqOyJf92hx8vj9CBijVdKDKoTm9hiqOuYCpia_pkV-c_ZSqC7L0-CTm_lGraha9KEQpjiUj2p_pHUJIWKtRaYXv3YPioUA3dHd6lNijDZkyELSUmTuNIN3X4grxUM7fnsBAX-xn8fHNzQOeAMCPkNelFK3LTaLT5soxt0SfDKIoKmyE8nycz0McZ8F5GR2GOFqkNXiEwC8V5SEe8_nHHZ_XOJm-920B8Hwm-ODF5kVMh2fdgBVeAtGS1VB5E74PsKL4FfGcq4Zk0YHkb-hPHMJ8HL8wU3T-3_ulLnrvmXTXrmOi_WiLNWaMi7AomNVVyMPmJ4f63WpCEq3wetRoFXxp1eFGZ0tG3_yvKiWKAO0pJKHV5khDmf0zO41Uv4RGIBODVsh8wKvu4-l5D45eV2IY7wUxW9B7KwX8C4c2HMnT6hUCR5Z4Etn_l1Fit9_lce4UulAc8R5ZLYHwXQiMI4cq6lX-Rcc0_F5P4jy_ZrKLi8gBZItTwtaOtk9xVEblxkztjPwuMrB0QD-ExmmFWlLwg519C2ykEwvdlrC6p1IKKJZRDIcZtQJSakxnzzYU1_mI80RQoIfj0H3H9DKSsBGQk8URcY32AZwnWbBOdWktp9RhamuMZx8zVKs-60d-89uF3Lkh8k1yQo6utqbyfo0UNHkjgbHJxTNFJzBpfMllEXFAI38fZ6LrWD2NTsb0Qx7W4qM771NbHwVy-eqCOINSpZkB2e_DRB2aFcevneqYuBTSvwRWA5hJaTNxhy2sRwYFderb-BbBIFlVB4h5t8Tks_mJuvg9i9KHJAAm5AOjJq3GMgNj1w5_2OvV1ZHecHzq0--2FlMJa8BfxsgSbdtmpgDo0oGYcI6d0kcwn3DTrUO7AZS1GzewwdWmysWJkoQrS4NISuScKrArS8aImrwhF98mVHObvKXZEdjPw_OD3QWO0qvoT-4wiY8C0bC6Tf_jxJesttvmh_PNtWvs6Zdz39CETHO41cBr9r_AvvvNlKC1g6xFRV2cJzEG1so_3cASDyZfV2FwJDc7hQ5QUQoaETZosOD9zSgkoLSURmBAO5YTull_ur2vrO4ZuS4GD-uQAThG1NbZ0iMlMfRVlFqB_nW7VOmJxmxejo9DJDBjo99OeOIzDZRPC5NYZXv2ohyvCFqCH4mB49_U2gUqS8eOIdSOvMSi4gfrouyafRuJI0FFTiRfrv-RAjd-ENcFYX9wZ4kCXGwEyd6QTKUCNXgrVL3yYaR0zOU-i9HpIX5XbOPBT3VoUoVc0ZmTtp83ZlMaHwSz9k_KdUdf69WRSLjoY83dqNji-9THCxT_9WAHLeqczF5GA_uylWmmewawQDynTekTpYRdjHwEuh3bFxwlqnxYXSgV9mZs6he-cFFmyiQUHJeI1o3KRmrVZ49xlHsfPjxRtJnAD5QBdmwlt2vxFKOEEWaxd9Ox9F1My4nYkzXol3Hi1wysHYIpDFMfQAetM_qkyae9njyzF7lI0ZobUoGCjmjVEGZNZXzsOuQ5sCbe7cUYZr4DCTwvlChFHWNYCesp24P0mLZt9pgG6OQBuwH9qfKYmMmHVKi97WpU9Q3y0Gs4UfxnvGBK8oOt4OzcGGm-zVR5KceVkKFknIGrtrYbX15HzNy3rzxqAPJcL_9l1azQo4F-OEIpolEIEAiL3dcz3ypwbZUUeDyMcQVGf326sxCH-ImW1CxZsVjON6cbnFJnVs3oqoxRXyy21dLeIGG-fVRh32Ic0VKsS3cOez-DF2sX-q1DhhJD3R5ZCVuc1E0wqYpqBvvyaAqlFMrDLWbhyKoi2ArMMnT_KXcqXMCg3SSUXjtuzBESkAKHnu4Ec_BLSV58cMjUcvE0Bd9Zk-5QSj7bXY-fQ4pH_NSvWb86jfurOFnQgFHV_1PzQQDMaqJ8B0HZG64JSvNerFOKEOmy3DTeEwNyhWqSXpGkgXqq11uE1J0aELfdldrK2s7O-rxSNsEqDIlBnw3DTz7i3K-e7jq-gBSi1K1H0fncjdkgEphPJMhu9kU7mnar2_1ASoFRsHKWaY4rdqIOTurAZysAVxobjK9a9OPwa-DvpUw3fy6oRJSkhfZfokz8OdPpT6ABKsarxyXEarSk9rPDaYcj24S5q671u2TVWXQxkkn4HzeCAn2BaAQRnE1m6xdIWAD2HukH3_E00KPqpsJeMwdu5piZWNB4YoQx7D_VBW_5H5jma0Af8GLXdDCrcoF2RBPa0zdrjfd9mB9_nTYYBm4FAAHYVF46kp_xHuwJhx1u8S7kQts7yBx_toLGnUzK6PfLvQeHEwDTH5oCqfwbH4zFdSyAO-gRdFi9uKZIrQKAiSiuDSjsNhAojcVGriL5R6TVhogupqNfZmrdt1GXWseJu8ggiJMV3AJag7cypuFkkPT33cbXRytqQLygT6PszyEQ1_lvIcLNNs2SmknJW2lm1MC6FcuqAkxRMO2qvThZmQk2Eh6SAyMfGCC6yn_C5PBtiLq8ejTLm88-dJtN2Ff3r0vg4D3tl6nYusNcwWdBuzAJ3mjXdBSptimy803-Vn_zfQNC5OwlNloUnXuS9dcCKuYg2ate6Ny60nP3vZkRsJGM22Cl6iBR5wdd5R-P9pISjF_120-CJtCIYuw3d3fIIntJH0DSDkXHj_CixfxkozCF7CT9mwkmmOBbFol5bNQroUke1-yE1c69rFL4EMwlPFe4YhR5lRKtF8fUAUokmdoVepLAKR5VAOAA6b2sDAG5vCSn0ioPgvLrnxwo8mn_byVEgVZ043sdyHaEYwdKNh8WW7Q="
+          },
+          "extra": {
+            "openai-item-id": "rs_0ce2bf2741f02470016b3697402f5087d29d5908bb9b3b78ba"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_def6272eb95c48dabcd3d33922200562",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"The Dec 30 vote only authorized the changes (https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074); Euler’s report and the Dec 31 Ethereum transaction confirm execution today. Annualized auction funding near 12% of circulating market value and removal of the mint option justify reassessing Euler, not Ethereum.\",\"same_story_as\":null,\"source_url\":\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\",\"statement\":\"Euler executed EIP-74 on Dec 31, 2026, restoring the default 50% share of vault interest fees on Ethereum and Monad, restarting EUL buyback auctions for the DAO treasury and revoking the annual mint option.\",\"text\":\"Euler (EUL) restarted buyback auctions on December 31 and permanently gave up the option to mint 2.718% of supply each year. Its default share of vault interest fees on Ethereum and Monad rose from zero to 50%, or an estimated $2.8 million a year on $5.6 million in annual fees. That’s about 12% of Euler’s circulating market value at 17:54 UTC (24 million tokens × $0.95 on Binance). Bidders pay the DAO treasury in EUL for the fee assets; the tokens aren’t burned or paid out to holders. Reassess your Euler position now, but check the first weekly auction before adding: how much EUL the treasury will actually receive is still unknown.\",\"token_ids\":[\"euler:EUL\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ce2bf2741f02470016b369744523487d2be61fcde5c075db9",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 42173,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 402,
+          "total_tokens": 42575,
+          "completion_token_details": {
+            "reasoning_tokens": 28
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ce2bf2741f02470016b36973edcb487d29b5b5a569b7631c3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739775,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 42173,
+    "tokens_out": 402,
+    "created_at": "2026-12-31T17:56:24.114876+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6KS258NB75T25YWNQR9EWB",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_def6272eb95c48dabcd3d33922200562",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:56:24.14495+00:00"
+  }
+]

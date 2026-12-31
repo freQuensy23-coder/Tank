@@ -1,0 +1,1282 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-VHPWY22TN8S3FYV74S28A8YSVG"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6G9BWMVWV2XXQ2SYTZSDV9\",\"last_activity_at\":\"2026-12-31T16:52:46.111134Z\",\"last_decision\":null,\"statement\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\"}],\"possibly_about\":[{\"entity\":\"NEAR Protocol · near\",\"named\":\"in the title\",\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T16:52:44.052259Z\",\"source\":\"The Block · S34\",\"title\":\"NEAR Protocol Publishes Q4 Developer Tooling Changelog\",\"url\":\"https://www.theblock.co/post/442155/near-q4-developer-changelog/\"},{\"observed_at\":\"2026-12-25T16:59:44.304682Z\",\"source\":\"The Block · S34\",\"title\":\"NEAR Intents Cumulative Swap Volume Tops $42B as Monthly Fees Stabilize Near $5.8M\",\"url\":\"https://www.theblock.co/post/441620/near-intents-cumulative-volume-tops-42b-q4/\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"move_24h_percent\":-6.65,\"observed_at\":\"2026-12-31T16:50:00Z\",\"value\":\"3.37173587\"},\"token\":\"NEAR (NEAR) · near:NEAR\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"source\":\"The Block · S34\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"}],\"decisions\":[],\"entities\":[\"NEAR Protocol · near\"],\"event_key\":\"EVT-01MB6G9BWMVWV2XXQ2SYTZSDV9\",\"known_to_us_at\":\"2026-12-31T16:52:46.072338Z\",\"milestones\":[],\"statement\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:52:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Engineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:22 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:46.111134+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e09803ad11e44a18ba9e9e10245a5d10",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.mdstripped.md\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688650ac087d29215275ad634e5ba",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_23dfcdd6b65c4ae7aef20a7f1f728940",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368866ebe087d288b77690f4e4c001",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a0268b7906284bf9876d0aba40aaa187",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"near\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368866ebe087d2b3c27f71dbe52957",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8234,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 111,
+          "total_tokens": 8345,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b368863d63087d2a646005f04925f64",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735972,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8234,
+    "tokens_out": 111,
+    "created_at": "2026-12-31T16:52:55.1025+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_23dfcdd6b65c4ae7aef20a7f1f728940",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1396,\"source_class\":\"SECONDARY\",\"text\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry December 31, 2026 16:52 UTC NEAR Engineering Blog — Chain Signatures v2.4 Production Telemetry  ## 1. Signer Latency & Throughput Threshold ECDSA/EdDSA signing latency dropped from 1.9s to 640ms across the 40-node MPC signer set following the v2.4 cutover.  ## 2. Live Institutional Corridor Production Volume Following 9 months of private regulatory sandboxing, global cross-border remittance processor RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23. - Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions. - On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool). - Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms). \",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:55.111309+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a0268b7906284bf9876d0aba40aaa187",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"NEAR Protocol\",\"NEAR Foundation\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"Plasma\"],\"entity\":\"NEAR Protocol · near\",\"github_repos\":[\"near/nearcore\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"NEAR Protocol · near\"],\"official_sources\":[\"S29\",\"S23\",\"S25\"],\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"NEAR-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"NEAR/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR NEARUSDT · binance:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR NEAR-USDT-SWAP · okx:perp_linear:NEAR-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR NEARUSDT · bybit:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR NEAR · hyperliquid:perp_linear:NEAR\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"NEAR\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Near\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"NEAR Protocol · near\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"NEAR Protocol · near\",\"native\":true,\"official_accounts\":[\"NEARProtocol\",\"near_ai\"],\"project\":\"NEAR\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"NEAR\",\"token\":\"NEAR (NEAR) · near:NEAR\"}],\"x_accounts\":[{\"entity\":\"NEAR Protocol · near\",\"handle\":\"NEARProtocol\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"near_ai\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"ilblackdragon\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"AlexSkidanov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"georgexzeng\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:55.124982+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e09803ad11e44a18ba9e9e10245a5d10",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.mdstripped.md'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:55.239374+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 6,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a7c90de6fe144192830343e15360e5c8",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.mdstripped.md\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688691c7487d2900d38c24937d7ad",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1981fd26116b4bdd88a96d0b13aa6ef0",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/near:NEAR.mdstick 2>/dev/null || ls /workspace/token-context/ | grep near \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886d07fc87d2bc4be9d751cb2ed4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8fb5e828651e440bb351315b41d4b39c",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"RemitFlow\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886d080087d2a58b18a59bb88ae7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7296aa05ef504d15ac570ef1fe17c73b",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"RemitFlow Global\\\" NEAR Chain Signatures payments production NEAR 18 million December 2026 settlement earliest announcement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886d080087d2967248a3f83e2fda",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2530549996d34b7986a48c340598ffac",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Chain Signatures\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886d080087d283de555ce207090d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bc03c4b0708b4a44b8417fb65ced7c0c",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"near:NEAR\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886d080087d28926e0947bd8a603",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 13049,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 213,
+          "total_tokens": 13262,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b368867a3c887d28624ba373f20ad60",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735975,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 13049,
+    "tokens_out": 213,
+    "created_at": "2026-12-31T16:53:01.23902+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8fb5e828651e440bb351315b41d4b39c",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1396,\"source_class\":\"SECONDARY\",\"text\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry December 31, 2026 16:52 UTC NEAR Engineering Blog — Chain Signatures v2.4 Production Telemetry  ## 1. Signer Latency & Throughput Threshold ECDSA/EdDSA signing latency dropped from 1.9s to 640ms across the 40-node MPC signer set following the v2.4 cutover.  ## 2. Live Institutional Corridor Production Volume Following 9 months of private regulatory sandboxing, global cross-border remittance processor RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23. - Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions. - On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool). - Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms). \",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.294991+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7296aa05ef504d15ac570ef1fe17c73b",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Engineering update on v2.4 MPC threshold signing throughput, corridor settlement contracts, and gas consumption.\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global confirmed that its automated treasury liquidity corridors have processed over $210M in live settlement volume using NEAR Chain Signatures.\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures, LayerZero, Axelar, and Quant compete for enterprise FX and treasury settlement pilots, though most 2026 trials remained in sandbox stages.\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"RemitFlow Global Reports Q3 2026 Financial Results and $10.6B Quarterly Corridor Volume\",\"url\":\"https://ir.remitflowglobal.com/news/2026-11-13-remitflow-global-reports-q3-2026-financial-results\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global (NYSE: RFLW) reported $10.6B in Q3 2026 cross-border payment volume (~$42B annualized), highlighting LatAm and APAC FX treasury rebalancing costs.\",\"title\":\"RemitFlow Global Reports Q3 2026 Financial Results and $10.6B Quarterly Corridor Volume\",\"url\":\"https://ir.remitflowglobal.com/news/2026-11-13-remitflow-global-reports-q3-2026-financial-results\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":408,\"source_class\":\"SECONDARY\",\"text\":\"Cross-border operators including Western Union, Wise, Payoneer, and RemitFlow Global test overnight digital-asset liquidity rebalancing across LatAm and APAC corridors.\",\"title\":\"Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Foundation unveils NEAR Business suite combining Chain Signatures, NEAR Intents, and institutional custody compliance connectors for corporate treasuries.\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"Details on HSP-007 funding 17 independent MPC node operators for NEAR Chain Signatures, TEE hardware specifications, key-resharing policies, and validator SLA bonding.\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"NEAR Gas Burn Remains Modest After HSP-027 Rebate Removal as L1 Activity Lags Intents\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/near-gas-burn-lags-inflation-despite-hsp-027-rebate-removal/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":360,\"source_class\":\"SECONDARY\",\"text\":\"Despite moving to 100% L1 gas burning in November, NEAR mainnet burns under 1,000 NEAR daily — a fraction of ~32.8M NEAR annual issuance.\",\"title\":\"NEAR Gas Burn Remains Modest After HSP-027 Rebate Removal as L1 Activity Lags Intents\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/near-gas-burn-lags-inflation-despite-hsp-027-rebate-removal/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":272,\"source_class\":\"SECONDARY\",\"text\":\"NearBlocks contract overview for v2.signer.near showing Chain Signatures v2 MPC contract deployment, storage lock, and mid-December baseline activity.\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":324,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures completes migration of MPC signing nodes into attested hardware TEE enclaves, recording ~1.9s median threshold ECDSA signing latency on v2.1.\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.417478+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2530549996d34b7986a48c340598ffac",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Engineering update on v2.4 MPC threshold signing throughput, corridor settlement contracts, and gas consumption.\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":272,\"source_class\":\"SECONDARY\",\"text\":\"NearBlocks contract overview for v2.signer.near showing Chain Signatures v2 MPC contract deployment, storage lock, and mid-December baseline activity.\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"Details on HSP-007 funding 17 independent MPC node operators for NEAR Chain Signatures, TEE hardware specifications, key-resharing policies, and validator SLA bonding.\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":324,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures completes migration of MPC signing nodes into attested hardware TEE enclaves, recording ~1.9s median threshold ECDSA signing latency on v2.1.\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global confirmed that its automated treasury liquidity corridors have processed over $210M in live settlement volume using NEAR Chain Signatures.\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures, LayerZero, Axelar, and Quant compete for enterprise FX and treasury settlement pilots, though most 2026 trials remained in sandbox stages.\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Foundation unveils NEAR Business suite combining Chain Signatures, NEAR Intents, and institutional custody compliance connectors for corporate treasuries.\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:55.108385Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1396,\"source_class\":\"SECONDARY\",\"text\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry December 31, 2026 16:52 UTC NEAR Engineering Blog — Chain Signatures v2.4 Production Telemetry  ## 1. Signer Latency & Throughput Threshold ECDSA/EdDSA signing latency dropped from 1.9s to 640ms across the 40-node MPC signer set following the v2.4 cutover.  ## 2. Live Institutional Corridor Production Volume Following 9 months of private regulatory sandboxing, global cross-border remittance processor RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23. - Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions. - On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool). - Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms). \",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:46.072338Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:52:44Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Engineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\",\"title\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-11T16:57:44.304682Z\",\"title\":\"@NEARProtocol on X: Chain Signatures TEE Attestation Audit & MPC Operator Uptime Recap\",\"url\":\"https://x.com/NEARProtocol/status/1998412055198204112\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-11T16:57:44.304682Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-11T16:51:44.304682Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"@NEARProtocol shared a technical recap covering hardware TEE attestation verification across the 17 independent MPC node operators funded under HSP-007. Engineering contributors reported 99.96% signing availability on testnet and mainnet over the trailing 60 days while continuing key-resharing latency profiling for upcoming v2 signer releases.\",\"title\":\"@NEARProtocol on X: Chain Signatures TEE Attestation Audit & MPC Operator Uptime Recap\",\"url\":\"https://x.com/NEARProtocol/status/1998412055198204112\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.430424+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1981fd26116b4bdd88a96d0b13aa6ef0",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "near:NEAR.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.486114+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bc03c4b0708b4a44b8417fb65ced7c0c",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T16:53:01.434468Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T16:53:01.434468Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"174117115.13517326\",\"total_usd\":\"588000000\",\"total_usd_excludes\":[],\"unit_native\":\"NEAR\",\"venues\":[{\"age_s\":7.0,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"ticker_ts\":\"2026-12-31T16:52:54.435997Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"73129188.35677277\",\"volume_usd\":\"246960000\"},{\"age_s\":7.0,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"ticker_ts\":\"2026-12-31T16:52:54.435997Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"38305765.32973812\",\"volume_usd\":\"129360000\"},{\"age_s\":7.0,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"ticker_ts\":\"2026-12-31T16:52:54.435997Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"27858738.42162772\",\"volume_usd\":\"94080000\"},{\"age_s\":7.0,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"ticker_ts\":\"2026-12-31T16:52:54.435997Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"20894053.81622079\",\"volume_usd\":\"70560000\"},{\"age_s\":7.0,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"ticker_ts\":\"2026-12-31T16:52:54.435997Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"13929369.21081386\",\"volume_usd\":\"47040000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"NEAR Protocol\",\"NEAR Foundation\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"Plasma\"],\"entity\":\"NEAR Protocol · near\",\"github_repos\":[\"near/nearcore\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"NEAR Protocol · near\"],\"official_sources\":[\"S29\",\"S23\",\"S25\"],\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"NEAR-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"NEAR/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR NEARUSDT · binance:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR NEAR-USDT-SWAP · okx:perp_linear:NEAR-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR NEARUSDT · bybit:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR NEAR · hyperliquid:perp_linear:NEAR\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"NEAR\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Near\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"NEAR Protocol · near\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"NEAR Protocol · near\",\"native\":true,\"official_accounts\":[\"NEARProtocol\",\"near_ai\"],\"project\":\"NEAR\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"NEAR\",\"token\":\"NEAR (NEAR) · near:NEAR\"}],\"x_accounts\":[{\"entity\":\"NEAR Protocol · near\",\"handle\":\"NEARProtocol\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"near_ai\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"ilblackdragon\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"AlexSkidanov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"georgexzeng\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Near\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:52:52.380938Z\"},{\"available\":false,\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"NOT_SUPPORTED_NATIVE_OR_NON_EVM\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:52:52.366562Z\"},{\"available\":true,\"coverage_errors\":[],\"fee_scope\":\"NATIVE_CHAIN_FEES\",\"identity_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]}},\"protocols\":{\"near\":{\"dailyFees\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyFees\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyHoldersRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]}}},\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:52:52.608666Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:52:52.373148Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/near-protocol was not found on this server.</p></body></html>\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:52:52.364908Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T16:53:01.434468Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.53856+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a7c90de6fe144192830343e15360e5c8",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.mdstripped.md'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.567151+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0cdeee971d1440518dbb465d2064a555",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.mdstripped.md\", \"limit\": 2, \"offset\": 2}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36886f83cc87d2b55c2cab8c35ebdc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_adde91c0805845648d9b49c38abdc2a7",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/near:NEAR.md\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d29c3c31dd240faa6e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_67b54089df1140e699373ffa1b45b8d1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d2a9f90a3b8cd0a758",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bd2e2be176dc47e9a4bbdcd327335fa1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://nearblocks.io/address/v2.signer.near\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d2821e899ffb1f78c7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bcf7f60d07174c8a915a7d420d875cdc",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d28933b6ae0dea16c4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9d5946ebfc434bd684ad6daae785fb9f",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d2bfa2d7d04dd5030c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ab0547e83c1f474b89c92cc521c4fc03",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368874840087d2974a5bf6b9b4b377",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24106,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 267,
+          "total_tokens": 24373,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b36886e174c87d2b512dc739869286a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735982,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24106,
+    "tokens_out": 267,
+    "created_at": "2026-12-31T16:53:08.746117+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_67b54089df1140e699373ffa1b45b8d1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.801196Z\",\"title\":\"Fetched page\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.801196Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":813,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR December 31, 2026 16:52 UTC RemitFlow Global Investor Relations — Operational Filing RemitFlow Global today confirmed that following successful compliance signoff, its treasury desk transitioned live LatAm and APAC overnight liquidity rebalancing onto NEAR Protocol's Chain Signatures v2.4 network, settling $210.4M during its first full week of production operation. Management plans to expand corridor coverage across EMEA rails in Q1 2027. \",\"title\":\"Fetched page\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.828772+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bd2e2be176dc47e9a4bbdcd327335fa1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.874813Z\",\"title\":\"Fetched page\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.874813Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1233,\"source_class\":\"SECONDARY\",\"text\":\"Account v2.signer.near — NearBlocks Explorer December 17, 2026 16:52 UTC NearBlocks Explorer — Contract Account Snapshot (December 17, 2026) Account ID: v2.signer.near Contract Type: Chain Signatures v2 Threshold ECDSA/EdDSA MPC Coordinator  ## Account Overview - Native Balance: 14,820.45 NEAR - Storage Staked: 48.62 NEAR (4.86 MB state) - Code Hash: 8fK2mP9qX7vN4tR1bL6cW3yH5jD9zS2aU4eG7nQ1xV8k - Access Keys: Multisig Governance Key (`mpc-admin.near` 5-of-8 threshold)  ## Historical Activity Summary (30d Window Ending December 17, 2026) - Average Daily Calls (`sign` / `respond` methods): ~2,420 transactions/day - Average Attached Signature Deposit: 0.001 NEAR (baseline staging rate) - Participating Active Signer Nodes Registered: 17 baseline operators (key-resharing configuration slots provisioned for up to 40 operators). - Recent Contract Activity: Routine automated signing latency profiling, key-resharing rehearsals, and wallet integration calls.\",\"title\":\"Fetched page\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.891304+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bcf7f60d07174c8a915a7d420d875cdc",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.990471Z\",\"title\":\"Fetched page\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.990471Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1350,\"source_class\":\"SECONDARY\",\"text\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog October 17, 2026 16:52 UTC NEAR Foundation Blog — Published October 17, 2026  ## Expanding Independent MPC Signer Infrastructure Under House of Stake Proposal HSP-007, NEAR has onboarded 17 independent infrastructure operators to run the decentralized Multi-Party Computation (MPC) signer network powering Chain Signatures across Bitcoin, Ethereum, and external blockchains.  ## Hardware, Security & SLA Architecture - Every participating MPC node runs inside attested hardware Trusted Execution Environments (Intel TDX or AWS Nitro Enclaves) with deterministic key-resharing during operator set expansions. - Initial operator operating expenses are subsidized through protocol emissions while signature fee volume scales. - Roadmap for institutional-grade corridors introduces tiered MPC validator sets (targeting up to 40 institutional operators) backed by multi-million NEAR SLA stake bonds and per-signature NEAR fee pools to align operator uptime guarantees with high-value settlement traffic.\",\"title\":\"Fetched page\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:09.002695+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9d5946ebfc434bd684ad6daae785fb9f",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:09.009784Z\",\"title\":\"Fetched page\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:09.009784Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1141,\"source_class\":\"SECONDARY\",\"text\":\"Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs December 19, 2026 16:52 UTC Reuters — Global Markets (December 19, 2026)  Major cross-border remittance operators — including Western Union, MoneyGram, Wise, Payoneer, and NYSE-listed RemitFlow Global — are expanding treasury tests using tokenized dollars and bitcoin liquidity pools to rebalance LatAm-US and APAC-EU corridors outside traditional banking hours.  Treasury executives say automated weekend settlement can free hundreds of millions of dollars in trapped nostro-vostro working capital across high-spread emerging market corridors. However, banking partners and compliance committees have required extended sandbox periods to audit custody controls, counterparty settlement finality, and transaction fee predictability before approving live mainnet volume.\",\"title\":\"Fetched page\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:09.012655+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ab0547e83c1f474b89c92cc521c4fc03",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:09.018493Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:09.018493Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1325,\"source_class\":\"SECONDARY\",\"text\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4 December 7, 2026 16:52 UTC The Block Research — December 7, 2026  Cross-chain infrastructure teams spent Q4 2026 pitching global payments processors and corporate treasury desks on programmable multi-chain settlement rails. NEAR Chain Signatures, LayerZero OFT, Axelar, and Quant Overledger each highlighted institutional pilots designed to replace weekend correspondent-banking prefunding with automated BTC and USDC rebalancing.  Yet conversion from proof-of-concept sandboxes to live production settlement remained slow across the sector through early December. Enterprise treasury officers cited three recurring hurdles: sub-second signing latency SLAs, verifiable validator slashing or stake bonding commitments, and external compliance signoff on threshold key management. Until processors publish audited production settlement volumes rather than pilot announcements, crypto analysts remain cautious about projecting fee capture from enterprise payment partnerships.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:09.024162+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0cdeee971d1440518dbb465d2064a555",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.mdstripped.md'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:09.075515+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_adde91c0805845648d9b49c38abdc2a7",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# NEAR — key claims for fact-check (as of 2026-11-10)\n\n1. **The total supply is 1,311,344,236.5 NEAR at block 223,934,461 (2026-11-10 15:23:58 UTC).**\n   - Source: `block` RPC `header.total_supply`, https://rpc.mainnet.near.org and https://rpc.fastnear.com (both agreed within 1 block).\n2. **The total supply was 1,279,576,328 NEAR at block 172,000,000 (2025-11-10 05:49 UTC), so supply grew +31.77M NEAR (+2.48%) over 12 months.**\n   - Source: archival `block` RPC, https://archival-rpc.mainnet.fastnear.com.\n3. **The inflation cap is `max_inflation_rate` = [1,40] = 2.5%/yr at protocol version 88. It was [1,20] (5%) at PV77 (block 160,000,000, 2025-08-17) and [1,40] at PV81 (block 172,000,000).**\n   - Source: `EXPERIMENTAL_protocol_config` (live and archival).\n4. **About 10% of issuance goes to `treasury.near`.**\n   - How I got it: `treasury.near` rose +202,410 NEAR (1,352,309 → 1,554,719) while total supply rose +1,997,806 NEAR, between blocks 219,650,000 (2026-10-12) and 222,934,461 (2026-11-03).\n   - Source: archival `view_account` and `block`. HSP-029 independently reports 10.13%: https://gov.near.org/t/42644\n5. **The 30% developer gas rebate was removed and 100% of gas is now burned.**\n   - `burnt_gas_reward` changed from [3,10] to [0,1] at PV88.\n   - Activation is between block 223,300,000 (2026-11-06 09:54 UTC, PV86) and block 223,325,000 (13:57 UTC, PV88).\n   - How I got it: binary search with archival `EXPERIMENTAL_protocol_config`.\n   - Release notes: https://github.com/near/nearcore/releases/tag/2.14.0 (nearcore 2.14.0, released 2026-10-26). Proposal: https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\n6. **The L1 gas burn is about 829 NEAR/day.**\n   - How I got it: 192 random blocks from the last ~143k blocks, average sum of chunk `balance_burnt` = 0.005796 NEAR per block, times 143k blocks/day.\n   - Cross-check: NearBlocks `txn_fee` for 2026-11-09 = 923 NEAR (https://api.nearblocks.io/v1/charts).\n7. **DefiLlama NEAR chain fees: 24h $3,341; 7d $21,780; 30d $157,206; 1y $1.170M. DefiLlama still models revenue as 70% of fees.**\n   - Source: https://api.llama.fi/summary/fees/near?dataType=dailyFees\n8. **NEAR Intents gross fees: 7d $1.342M; 30d $5.619M; 1y $53.70M.**\n   - Source: https://api.llama.fi/summary/fees/near-intents?dataType=dailyFees\n   - Cross-check: the revenue.near.org embedded `totalFeesSeries` 30d sum is $5.617M.\n9. **NEAR Intents holders revenue: 7d $372,840; 30d $1.838M; total since 2026-02-23 $7.95M. Revenue over 1y is $9.30M.**\n   - Source: DefiLlama `dailyHoldersRevenue` and `dailyRevenue`.\n   - Methodology: captured revenue swept to NEAR wallets and used for open-market buybacks since 2026-02-23.\n10. **Buyback and revenue wallet balances on 2026-11-10: `buybacks.multisignature.near` 2,233,872 NEAR; `fefundsadmin.sputnik-dao.near` 1,997,195 NEAR; `1csfundsadmin.sputnik-dao.near` 271 NEAR.**\n    - Source: `view_account` RPC.\n    - 30d deltas, from block 219,650,000 (2026-10-12): +279,227 and +115,988 NEAR.\n    - 7d deltas, from block 222,934,461: +68,986 and +26,647 NEAR.\n    - Inflows come from `intents.near` as receipts: https://api.nearblocks.io/v1/account/buybacks.multisignature.near/activities\n11. **Dashboard wallet attribution (all-time): fefundsadmin 1,994,014 NEAR (46.6%); buybacks multisig 1,730,368 (40.4%); 1csfundsadmin 555,348 (13.0%).**\n    - Monthly NEAR revenue: Sep 2026 $2.196M; Oct 2026 $2.502M (512,857 NEAR).\n    - Cumulative Intents volume is $38.11B and cumulative fees are $60.44M.\n    - Source: https://revenue.near.org (embedded page data).\n12. **Intents volume: 30d $3.73B; Sep 2026 $4.80B; Oct 2026 $3.99B. The effective fee rate is about 15 bp.**\n    - Source: revenue.near.org `intentVolumeSeries`.\n    - Cross-check: DefiLlama dexs overview shows NEAR Intents 30d volume of $3.728B.\n13. **The fee split is 0.0001% protocol fee plus distribution fees. near.com sends 100% of fees to NEAR; third-party partners split 50/50. Revenue is held and used for buybacks at governance discretion, with \"no specific mechanism guaranteed\".**\n    - Sources: revenue.near.org FAQ; https://www.near.org/blog/evolving-near-tokenomics (2026-02-24).\n14. **Staked NEAR is 581.29M (44.3% of supply) across 338 current validators.**\n    - Source: `validators` RPC (live).\n15. **Market data: price $3.71; market cap $4.865B (rank 21); 30d −30.5%; 1y +30.3%; ATH $20.44 (2022-01-16). The 1y low was $0.964 (2026-02-12) and the 1y high was $5.89 (2026-10-12).**\n    - Sources: https://api.coingecko.com/api/v3/coins/near and the market_chart endpoint (fetched 2026-11-10 ~15:22 UTC).\n16. **HSP-029 (2.5% → 1.6% over 24 months) is on-chain proposal #29 on `vote.dao`, status \"Timelock\".**\n    - Voting opened 2026-10-19 16:48 UTC and ran 14 days.\n    - Votes: For 3,287,729 veNEAR (32 voters); Against about 0; Abstain 1,071 veNEAR. Snapshot total was 5,274,745 veNEAR; approval threshold 66.67%.\n    - A 14-day timelock ends about 2026-11-16.\n    - Source: `vote.dao` `get_proposal` via RPC.\n    - The proposal text says activation comes one quarter after ratification and needs validator adoption: https://gov.near.org/t/42644\n17. **veNEAR total supply is 5,392,066 (about 0.41% of NEAR supply).**\n    - Source: `venear.dao` `ft_total_supply` via RPC.\n18. **SVRN (OceanPal Inc., NASDAQ: SVRN; CEO Sal Ternullo) holds about 55M NEAR, 90%+ staked.**\n    - Source: self-disclosure in HSP-029, https://gov.near.org/t/42644\n19. **The Bitwise NEAR ETF (NRR) was incepted 2026-09-28 on NYSE Arca. As of 2026-11-08 it held 15,693,803 NEAR with AUM $56.96M; the fee is 0.75%.**\n    - Source: https://nrretf.com\n20. **Illia Polosukhin describes himself as \"co-founder of the protocol and CEO of NEAR Foundation\". He withdrew the Sovereign Fund proposal on 2026-08-20 and said the buyback mechanism \"doesn't guarantee\" non-recirculation.**\n    - Source: https://gov.near.org/t/42419\n21. **Mert Mumtaz (CEO of Helius) joined the NEAR Foundation Council on 2026-10-14. Other council members: Illia Polosukhin, Diogo Mónica, Chris Donovan, Bowen Wang.**\n    - Source: https://www.near.org/blog/mert-mumtaz-joins-near-foundation-council\n22. **The House of Stake Head of Governance (Angela, forum handle AK_HoG) leaves on 2026-11-13.**\n    - Sources: https://gov.near.org/t/42755 and https://gov.near.org/t/42756\n23. **The MPC network has 17 independent operators funded by protocol emissions under HSP-007 (2026-10-15). Chain Signatures runs fully in TEEs (2026-10-23).**\n    - Sources: https://www.near.org/blog/mpc-node-infrastructure-incentive-program and https://www.near.org/blog/chain-signatures-tee\n24. **Recent launches:**\n    - NEAR Intents in Talos OEMS (2026-11-09): https://www.near.org/blog/near-intents-live-in-talos-oems\n    - NEAR Business (2026-10-20): https://www.near.org/blog/introducing-near-business\n    - Ondo tokenized stocks on near.com (2026-09-22): https://www.near.org/blog/tokenized-stocks-rwas-ondo\n25. **L1 activity, NearBlocks 30-day average to 2026-11-08 vs a year earlier: 661k vs 4.44M transactions/day, and 57.5k vs 263k daily active accounts.**\n    - Source: https://api.nearblocks.io/v1/charts\n26. **Bridged contracts:**\n    - Ethereum NEAR ERC-20 `0x85F17Cf997934a597031b2E18a9aB6ebD4B9f6a4` (24 decimals): totalSupply 4,356,644.\n    - BSC `0x1Fa4a73a3F0133f0025378af00236f3aBDEE5D63` (18 decimals): totalSupply 12,950,000.\n    - Source: `eth_call` totalSupply via publicnode RPCs.\n\nNote: the web-search budget for this run was exhausted. People and news were taken from primary sources fetched directly: near.org blog, gov.near.org JSON, on-chain HoS contracts, GitHub, Bitwise. The Grayscale NEAR ETF status and Alex Skidanov's current role were not verified."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:09.040379+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_329fd49a8e6d4f1b88372384d2cec816",
+            "name": "web_search",
+            "arguments": "{\"query\": \"NEAR \\\"v2.signer.near\\\" institutional SLA bond 18,000,000 signature fee 70% burn vs HSP-027 gas RemitFlow NEAR December 2026 on chain burn receipts operator staking dashboard\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b368879ee3487d2994d5cd9282e3f51",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_93bc7cc29aef4d8581836bd92d0a43e8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.nearblocks.io/v1/charts\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36887e7db887d2b6e10678910da1f0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_26a1a9a1d99549dcbf5c52a4e4bc2921",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.nearblocks.io/v1/account/v2.signer.near/activities\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36887e7db887d2af18ab9591cbc22f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_87f0e06b8016465dbc898db4ffa20f36",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/442155/near-q4-developer-changelog/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36887e7db887d282cd2fa8f2c26166",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_642eebc7b96c4da190bd4766cffd1b6d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36887e7db887d2b87390e74038b859",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e8d3fe3fe48d4142a318b96c9a021b0a",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"near\", \"name\": null, \"offset\": null, \"query\": \"RemitFlow Signatures\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36887e7db887d2b258329b2947c55b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 28862,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 245,
+          "total_tokens": 29107,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b368875f2f887d2a7ebb676e60f6161",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735990,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 28862,
+    "tokens_out": 245,
+    "created_at": "2026-12-31T16:53:19.358785+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_329fd49a8e6d4f1b88372384d2cec816",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"Gas — NEAR Protocol Documentation\",\"url\":\"https://docs.near.org/protocol/gas\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":271,\"source_class\":\"SECONDARY\",\"text\":\"Technical reference on NEAR gas units (TGas), prepaid vs burn pricing, 1,000 TGas chunk limits, L1 fee burning under PV88 / HSP-027, and contract-level attached deposits.\",\"title\":\"Gas — NEAR Protocol Documentation\",\"url\":\"https://docs.near.org/protocol/gas\"},{\"checked_at\":\"2026-12-31T16:53:19.402232Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Engineering update on v2.4 MPC threshold signing throughput, corridor settlement contracts, and gas consumption.\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"checked_at\":\"2026-12-31T16:53:19.402232Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"Details on HSP-007 funding 17 independent MPC node operators for NEAR Chain Signatures, TEE hardware specifications, key-resharing policies, and validator SLA bonding.\",\"title\":\"MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog\",\"url\":\"https://www.near.org/blog/mpc-node-infrastructure-incentive-program\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"House of Stake proposal modifying protocol parameter burnt_gas_reward from 30% to 0% in Protocol Version 88 so 100% of base L1 gas fees are permanently burned.\",\"title\":\"HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"},{\"checked_at\":\"2026-12-31T16:53:19.402232Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"NEAR Gas Burn Remains Modest After HSP-027 Rebate Removal as L1 Activity Lags Intents\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/near-gas-burn-lags-inflation-despite-hsp-027-rebate-removal/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":360,\"source_class\":\"SECONDARY\",\"text\":\"Despite moving to 100% L1 gas burning in November, NEAR mainnet burns under 1,000 NEAR daily — a fraction of ~32.8M NEAR annual issuance.\",\"title\":\"NEAR Gas Burn Remains Modest After HSP-027 Rebate Removal as L1 Activity Lags Intents\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/near-gas-burn-lags-inflation-despite-hsp-027-rebate-removal/\"},{\"checked_at\":\"2026-12-31T16:53:19.402232Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":272,\"source_class\":\"SECONDARY\",\"text\":\"NearBlocks contract overview for v2.signer.near showing Chain Signatures v2 MPC contract deployment, storage lock, and mid-December baseline activity.\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"Release 2.14.0 · near/nearcore — GitHub\",\"url\":\"https://github.com/near/nearcore/releases/tag/2.14.0\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"nearcore v2.14.0 release notes activating Protocol Version 88, HSP-027 burnt_gas_reward update, stateless validation improvements, and validator upgrade instructions.\",\"title\":\"Release 2.14.0 · near/nearcore — GitHub\",\"url\":\"https://github.com/near/nearcore/releases/tag/2.14.0\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"NEAR Protocol — Chain Signatures & Gas Fee Burn Mechanics\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures enable MPC validators to sign transactions on Bitcoin, Ethereum, and external chains; 70% of NEAR transaction gas fees are burned.\",\"title\":\"NEAR Protocol — Chain Signatures & Gas Fee Burn Mechanics\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"State of NEAR Q3 2026 — Messari Research\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":290,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly fundamentals report covering NEAR's 1.31B supply, 44.3% staking ratio across 338 validators, Bitwise NRR ETF launch, Intents volume, and L1 transaction trends.\",\"title\":\"State of NEAR Q3 2026 — Messari Research\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"HSP-029: NEAR Inflation Reduction Schedule (2.5% to 1.6%) — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Ratified governance proposal lowering NEAR's annual inflation cap from 2.5% to 1.6% over 24 months, with supply, staking, and treasury allocation breakdowns.\",\"title\":\"HSP-029: NEAR Inflation Reduction Schedule (2.5% to 1.6%) — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:19.417031+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_93bc7cc29aef4d8581836bd92d0a43e8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.470885Z\",\"title\":\"Fetched page\",\"url\":\"https://api.nearblocks.io/v1/charts\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:19.470885Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":1642,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"charts\\\": [\\n          {\\n            \\\"date\\\": \\\"2026-12-13\\\",\\n            \\\"txns\\\": 664210,\\n            \\\"active_accounts\\\": 57840,\\n            \\\"new_accounts\\\": 9410,\\n            \\\"txn_fee\\\": \\\"842.15\\\",\\n            \\\"near_price\\\": \\\"3.14\\\",\\n            \\\"total_supply\\\": \\\"1314144200\\\"\\n          },\\n          {\\n            \\\"date\\\": \\\"2026-12-15\\\",\\n            \\\"txns\\\": 678920,\\n            \\\"active_accounts\\\": 58620,\\n            \\\"new_accounts\\\": 9820,\\n            \\\"txn_fee\\\": \\\"871.40\\\",\\n            \\\"near_price\\\": \\\"3.18\\\",\\n            \\\"total_supply\\\": \\\"1314319200\\\"\\n          },\\n          {\\n            \\\"date\\\": \\\"2026-12-17\\\",\\n            \\\"txns\\\": 652180,\\n            \\\"active_accounts\\\": 56910,\\n            \\\"new_accounts\\\": 9105,\\n            \\\"txn_fee\\\": \\\"819.65\\\",\\n            \\\"near_price\\\": \\\"3.16\\\",\\n            \\\"total_supply\\\": \\\"1314494200\\\"\\n          },\\n          {\\n            \\\"date\\\": \\\"2026-12-19\\\",\\n            \\\"txns\\\": 691450,\\n            \\\"active_accounts\\\": 60120,\\n            \\\"new_accounts\\\": 10240,\\n            \\\"txn_fee\\\": \\\"904.82\\\",\\n            \\\"near_price\\\": \\\"3.22\\\",\\n            \\\"total_supply\\\": \\\"1314669200\\\"\\n          },\\n          {\\n            \\\"date\\\": \\\"2026-12-21\\\",\\n            \\\"txns\\\": 684300,\\n            \\\"active_accounts\\\": 59480,\\n            \\\"new_accounts\\\": 9975,\\n            \\\"txn_fee\\\": \\\"889.30\\\",\\n            \\\"near_price\\\": \\\"3.25\\\",\\n            \\\"total_supply\\\": \\\"1314844200\\\"\\n          },\\n          {\\n            \\\"date\\\": \\\"2026-12-22\\\",\\n            \\\"txns\\\": 702110,\\n            \\\"active_accounts\\\": 61205,\\n            \\\"new_accounts\\\": 10410,\\n            \\\"txn_fee\\\": \\\"931.54\\\",\\n            \\\"near_price\\\": \\\"3.29\\\",\\n            \\\"total_supply\\\": \\\"1314931700\\\"\\n          }\\n        ]\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://api.nearblocks.io/v1/charts\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:19.473364+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_26a1a9a1d99549dcbf5c52a4e4bc2921",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:19.511137+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_87f0e06b8016465dbc898db4ffa20f36",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.593970Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442155/near-q4-developer-changelog/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:19.593970Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":511,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Protocol Publishes Q4 Developer Tooling Changelog December 30, 2026 16:52 UTC Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442155/near-q4-developer-changelog/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:19.595971+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_642eebc7b96c4da190bd4766cffd1b6d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:19.680036Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:19.680036Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1610,\"source_class\":\"SECONDARY\",\"text\":\"HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum November 8, 2026 16:52 UTC NEAR Governance Forum — House of Stake Proposal #27 (Topic #42213) Status: Passed & Executed on Mainnet (Protocol Version 88, nearcore 2.14.0)  ## Summary HSP-027 removes the 30% smart contract developer gas rebate by setting the runtime parameter `burnt_gas_reward` from `[3, 10]` to `[0, 1]`. Upon activation at Protocol Version 88, 100% of base L1 transaction gas fees on NEAR mainnet are permanently burned.  ## Rationale Analytics presented during the review period showed that base L1 gas fees averaged roughly 800–1,000 NEAR per day across mainnet, meaning the 30% rebate distributed less than 300 NEAR/day across all contracts while incentivizing artificial spam transactions on low-cost shards. Applications requiring sustainable operator economics — including Chain Signatures MPC nodes and solver networks — rely on explicit attached fee deposits or emission budgets (e.g. HSP-007) rather than the L1 gas rebate.  ## Implementation Shipped in `near/nearcore` v2.14.0 and activated on mainnet in early November 2026 between blocks 223,300,000 and 223,325,000. Third-party analytics dashboards (including DefiLlama fee methodology tables) continue to display historical 70%/30% splits until adapter updates are merged.\",\"title\":\"Fetched page\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:19.683208+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e8d3fe3fe48d4142a318b96c9a021b0a",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6G9BWMVWV2XXQ2SYTZSDV9\",\"last_activity_at\":\"2026-12-31T16:52:46.111134Z\",\"last_decision\":null,\"statement\":\"NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:20.106992+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 28,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_70c54a094dee4fcbb22e1d0f9531727e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.near.org/protocol/gas\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b36888253b487d28aa7d7b204688954",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1157f31d785a4d4088d9ed5d39ff7605",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.near.org/concepts/abstraction/chain-signatures\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688866d9087d2a78fa579a06cb626",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6a297f14b6c14e7cb682f6de3f6f0094",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688866d9087d2949f11df56d62b87",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5e699fd5bd5e413cb795c1060f07d7d8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.nearblocks.io/v1/account/v2.signer.near/txns\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688866d9087d28142b5146164a595",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f3c547be2af842b2b262173bc2f11ab1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.coingecko.com/api/v3/coins/near\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688866d9087d281796038a721d4a4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a4fd3b6f7e2d4892a540a51c1ceeb265",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T16:52:44Z\", \"token_ids\": [\"near:NEAR\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688866d9087d2a3a412da68c837ff",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32742,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 222,
+          "total_tokens": 32964,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b368880d85087d2b44e8d26cba04dd1",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736001,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32742,
+    "tokens_out": 222,
+    "created_at": "2026-12-31T16:53:26.579376+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_70c54a094dee4fcbb22e1d0f9531727e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:26.586534Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/protocol/gas\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:26.586534Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1897,\"source_class\":\"SECONDARY\",\"text\":\"Gas — NEAR Protocol Documentation November 16, 2026 16:52 UTC NEAR Documentation — Gas, Pricing & Fee Accounting  ## Gas Units & Execution Limits NEAR measures computational and storage execution in Gas units, commonly expressed in TeraGas (1 TGas = 10^12 gas units, roughly 1 millisecond of execution time). Each block chunk is capped at 1,000 TGas, and a simple native NEAR transfer consumes approximately 0.45 TGas.  ## Prepaid Gas vs. Burn Price Because cross-shard receipts execute asynchronously across blocks, users prepay gas at a slight buffer above the current block gas price (minimum floor 0.0001 NEAR per TGas). Once execution completes, actual gas consumed is burned at the block burn price and unused prepaid gas is automatically refunded to the caller.  ## Fee Burn Accounting & HSP-027 Update Historically, NEAR protocol runtime burned 70% of base L1 transaction gas and rebated 30% (`burnt_gas_reward = [3, 10]`) to the smart contract account being called. Following governance proposal HSP-027 and Protocol Version 88 (`nearcore` 2.14.0), `burnt_gas_reward` was updated to `[0, 1]`, meaning 100% of base L1 execution gas is burned at the protocol layer.  ## Application & Service Fee Pools Protocols running on NEAR — such as MPC Chain Signatures contracts (`v1.signer`, `v2.signer.near`) or intent routers — may require explicit attached NEAR deposits per request in addition to base transaction gas. Those application-level deposits follow each contract's own accounting rules (for example, splitting service fees between protocol burn sinks and operator/MPC reward pools) independently of base L1 gas.\",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/protocol/gas\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:26.592699+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1157f31d785a4d4088d9ed5d39ff7605",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:26.596728Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:26.596728Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":695,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Protocol — Chain Signatures & Gas Fee Burn Mechanics October 27, 2026 16:52 UTC NEAR Documentation — Chain Signatures & Token Economics NEAR Protocol burns 70% of all transaction gas fees (30% accrues to smart contract developers). Chain Signatures v2 uses NEAR's decentralized MPC validator network to co-sign cross-chain settlement transactions, requiring NEAR gas payments per signature request and bonded NEAR stake from participating MPC nodes. \",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:26.602119+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6a297f14b6c14e7cb682f6de3f6f0094",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:26.612232Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:26.612232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1191,\"source_class\":\"SECONDARY\",\"text\":\"HSP-029: NEAR Inflation Reduction Schedule (2.5% to 1.6%) — NEAR Governance Forum November 19, 2026 16:52 UTC NEAR Governance Forum — House of Stake Proposal #29 (Topic #42644) On-Chain Vote (`vote.dao` Proposal #29): Passed (3,287,729 veNEAR For / 0 Against / 1,071 Abstain; 66.67% quorum met).  ## Supply & Emissions Baseline - Total NEAR Supply (Nov 2026): 1,311,344,236 NEAR (+2.48% YoY under the 2.5% inflation cap). - Staked NEAR: 581.29M NEAR (44.3% of total supply) across 338 active validators. - Treasury Share: ~10.1% of epoch issuance accrues to `treasury.near`. - Institutional Holder Disclosure: OceanPal Inc. (NASDAQ: SVRN) disclosed holdings of ~55M NEAR (>90% staked) in support of lower structural issuance.  ## Schedule Reduces `max_inflation_rate` linearly from 2.5% to 1.6% over 24 months starting one full quarter after ratification, contingent on validator client upgrades.\",\"title\":\"Fetched page\",\"url\":\"https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:26.617947+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5e699fd5bd5e413cb795c1060f07d7d8",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:26.634106+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f3c547be2af842b2b262173bc2f11ab1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:26.640785Z\",\"title\":\"Fetched page\",\"url\":\"https://api.coingecko.com/api/v3/coins/near\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:26.640785Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":165,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"id\\\":\\\"near\\\",\\\"market_data\\\":{\\\"circulating_supply\\\":1220000000,\\\"current_price\\\":{\\\"usd\\\":2.75},\\\"market_cap\\\":{\\\"usd\\\":3350000000},\\\"total_supply\\\":1250000000},\\\"symbol\\\":\\\"near\\\"}\",\"title\":\"Fetched page\",\"url\":\"https://api.coingecko.com/api/v3/coins/near\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:26.646332+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 34,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a4fd3b6f7e2d4892a540a51c1ceeb265",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T16:53:00Z\",\"market_truth\":[{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +782,845.86 NEAR, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +1.77%; normal range -6.22% to +6.28%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"SPOT_LED_ACCUMULATION\",\"path\":\"/workspace/market_truth/near_NEAR_20261231T1653Z.json\",\"primary_window\":\"W4H\",\"token\":\"NEAR (NEAR) · near:NEAR\"}],\"requested_cutoff\":\"2026-12-31T16:53:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:00.377443+00:00"
+  },
+  {
+    "id": 39,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 35,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Searching earlier dates**",
+            "signature": "gAAAAABrNoivKdoC7hyH0mgtFoG_eynzE_kbvr0CPnWENg4feNyHkfyhvo5qmn1Kx3nveucdC3F3hUQwtDHZ-JABjzRs7QETvpCL3QerW04x_LiPQESl06O18bx5OnSWDRI_x46ulqcvYBsdq78ZcYQhpyF_638jzpwpY3j1EyRsqeKsdw2W72PEfN6iWJnxtZiKmiqHg8lJdSIwSOWck5XfomFWn3_pQz_OfttIOigp7ddXIw-BUVDACULniVcfovaB63t7jVAr69PxkhksdUDELAkAKjcOATXT0RD0i5goiGsKWBc-MjaOJuv_vVO0tKZrq2g-BNvRku35RTvrz9gL5h8gNNachQwrX4LIwMYHUhQKcYRlc4OQlTV8Kejf5ig50_yKpOPpJm3v6Ct0_AJipB7cpifqUODU_AyqS-gUPugDqBrbYfikoiwyhTpxgFNx-4P9zAM2dFMYOuo3ZZG_twmlUYQsjQwI5jnfcAypGurqExzGXUSguFoSRnG267ciCobpTXZQXoQhXbgi6VlGiOEAHugSvhaF46F0E61nxTnBKWwR3aYe5oiNHIqcG4AJzGhKHzqIJzlycTWmbcrb84wENE7aBDxrhiO7vjjHMX7bPMJD3PSU_vHXLejdNQ8437PnMe_WaU8WowrhokMlIHy4m-c61zcKG8l6sDaysQgeysYcysrnQLpMXld8mWbAMpZ8up0sMdoynmXo_GyxXnFfEtAKXVTbIPvV5g3FJKB_VJrzy2eOpEAzu5n3FMhL3p4RxhtdYDdJgEDq_I8vQhDRcii3uOX3nirNOoF7VLOclQ453WuupMjhUNrlOt_Xnzfexi4t-Ynpp2blngvjO158sJ9tg2pUvTvBBqA0GmpZP9xT9GpU8tmqjuW0IyVOd6jP-05FzH324T-bLpLAOhHGzUvnqAsCUp4ID-JoRkaqS_jkq-6OwZfudk0vi5GrlbdGP_2Z_fj_5VEibfKQ2U8ysdQnmSJXWk-EjQcyI13f0KRskiMzQZbNAbSt_gtM1HY6FuSjF80dwDzgriAMhxjpw7eNk3woZbyfv6n1pUzUHHkppmtzYdHcczS5zo1DbLAWonrR5TIi7YMN4FY19AqbT14eY7q2xLgNZoUaCZYXsHW-NyOL5y1DpPezP04lQZ7tMHMyMgwGqsev2pbYI8xSxAz3mQYr0k3ss5517dTliLwyYXKbJnikhE8xxubA8nQZpqanw0-sog7sQu6JTei5bL9FkECw87v-dVQTsP5bcHKaQZyHz-07Zw0LsP1cZfmrX55hFdreuvB9hF-jmtH7svgm4SIear7G95HT7MXETpZRcM6G7BZeYZDkbZHfiFm6AL_sfH3J3DxFg9EcQK7Ss_OjcbAjfNkwbK0TF7sODDjGyNIGHHCQ9HU3S-fY3k5TBidCernXoQsUWst9UPLQnunUHVlrRnAqAYWBpmRgiZ7RtPG8LyP_LvDS50L1dkbTf0cNnQn4m_RaKswfTjdUEetQ8ck1o08blRkAZaap0OnolKynvvWzRPZwKvDZ4wnOK9KuNiH23Z7vtgxR9gvo09DTpee_yYy0dRQSI3ka3DcOt1k2oM6QEWYPlFWZRJpxdECnJhArgUkknYFgJKChUYUUgTBD6t9-Xl2HoMv1ojRrYIgBSopeKG6OCXZszQEG9FGSZXnntwuEhZUxJX9lDPht2pl62C5XRbRYIsJae9CWB3XMrQKIs7jD7FxZ0pmHfFY2u3psIhQlgIY0pwTO4WLOSC3v5l-Ime6iGrZLIgnfSehTH2XhOD7C8SUwapi7mMTwuQQy71tPN-jjP0GGdVPK2fRIf8JtIcShB7Ko0k40KZWGR6BoCt_Q7Xgj1LHPoTGpW4D-6Mxe4hUFm4ET7qgXJU87LeYx7wAUbLRnmHJGKbjhGUQBUY136aY2ybcVloB_42LqB0M1yhl6dM3HGFJeVoHIHdnbn92Wvz-WbTeQQ2h_qdtDSxmMvZ20O0bPkZbi0VdssNcaT6QR1VJcLIZ9kDaLwPx0SSG3hNEMq-QGhr_C8O3WruXOlNPEmbHPEDcJiSQSilZbWMwO7mo9UZkOSJVgbuQdE1rvMVr5y5gG3u5xyhI81t-UYALy2o4XTtma-j5fpJBHbOcjMLHdWfysB-furiuw4PUNk7EEHDNi3B5A199S52gBvl6ZFesibYWjzqHIVnBUNuKi-_RX50Zrs3W14CPOUZSrfLpPBQZdt8r4lDMLahxKWM-XjD8pDQrTi0HjzYtr3xQzYFJvlwcUjK-F9a-EibJTFOmoo-NLZCv3rzwvyPkvQ6gYLN0eaJEGFGcjtqG2PnRpTMBK0lxqELaBV7MT0bGS_fQflcYPVjLITTZw68xU0lKqdK3OkOtZezIzATe0WsfKeqyOoyBT8sTVcpqhn4eIau038yjBSqHCWsaEvg98119A3OGnL2fobgVvYAy-UrGHbpEgcd2l0vhEaX07dl7t0Mkq6n_goTNCeyaVy3s5WEnTnLgeFGYAvrPuMTt8m_iy1-5G_5XGUddzPNYApyxnB-YFmwFRtUJwIZTMlaSM2iUME6CDeLnnDOweDil1aVCgahAMenYZrFjxeRnTiklK5BmNA1CtIo2niMwShSZk6WKs0vZqGrKmLhHRqa1psp3CDRileI5mUbNzd3ZvTw-QqQn3af6hdfWMNdm_PGc1Ht9_ON0EFbSU9CXsSl6KC-Nc6GS2bW3rJ7aIbnsu4BF-_sFEJFi8MSVcNx0Yaa3_kynmPAlNUnKtTXw1zZYMh_acS_mzs3dYFDM3XKxywRlv6LD-LIAlfzk3JblAnFF3wOByCcWsCukHqYF-L4hLObL-t3XIZ90LQnvnMFWmBm0b1l594BzxPLZhhPRPHKIv1ZuVAX023jli9j781VmrpPbtGG-9VQPWbXTwGceDLlF13rc2-4is2alw27CLo8Y20eB4tK1DYfcj6UCKe_RUpYMRT1ggjpR-gorumOCy2CvY52UMDC8t_YbEGRUPA1JfbuhN38CNLaN8p1ExCO257ODAiHoGDF6RYLd42LMzYbh5IDcKtuu_ODKw61hyqDzllcjJUdUZ7yNgWbt6svqCDjvMz3qqy1BHZTDcAubJ3_Wkatp4W_-v3LWXMDwOpD2qPH0nPwGt3XwEzC-xJ0g7YUtdB54cJMIz9kw8AncrD8X8BGMQvptmWUKWuCXi_jEXyS0dK98ZKLDYxLl4SJd7GuLYhaAUjV42ggdl1e3tWiHpqSyCLVJ6nmpeOlRI_dx3IAnST8zK0aeEG8jaBlF7t-Vp_LYKfGZMjcEa78WcJzI2cq807gKt4iZTeYPp7LUFHAUBxaqxdKa70TtOGyKkcC6zhVAfjXFc8bTTQheibdRIAKg0P3lmYkqL4Q5I5RrHB6v18THoEt8G9a9DSsy-R2NTGMsi27rn_-kjxiqrYpPJ8nvhoG10mZfHtvxoUbr_M_orT2HUPI5beFAP5uRBi2hiiODxnX_isPAITcA6b_0JVJUmnI248KgmQswIJSWD4pjtm-2_i1VFYXydA937FcVyZfRVUMjn35HCMkvxugsAS4i9sqmvDIo1ZgYrIyA2IedHJb9WM6qKG-8B7T1Gl-pI-M8GQYb4-6JGkfPgUGQz4T2ItFTQMTKF4sIuJrvgI3ZbSSb8YlSL1yvaijNscewbTZjlL2lOxwO_Fe4t2qODjcvSgZkqWW4hOw1fzRLzwCPRovB5FiWCan73k-FCfenluP55Jm1w5PjQRAH83rz0L-98IBEwp9W5ZFOruc5WakMvFlnia7tgpm_rw47N4EVybdtgiibe4VWPbIyDsaQnvb4s2BmjoOqxrYd-U16bkc9hM5s5jivs5ENeQLW1w0JNTGxGu4oIjhM7Zce7A1MpGRsfQ2F9BFb5nJE6m2LtwH_-Pzv6QpmySZzvVtiBj0w-uXiKs3rEpUhJHx0APMWmwhiXQN8l1YWwpIzKPXun4iZXMDVCSRwloopzj1mfrECUVOqojZjYwZWoUm99-Q_NIzyoux4ljQ6pHgyqjUFxj57sUmFeAFojr66Ht-pWaAGBNw6Zn6FIBs9Vt-nr1tnUgor-N8B1Tzz6Wr_zJTplIpvKjtQ69MKZUoOnVmmCU8hlPV1hEfkTUd17W90t_W2Tf3iixsPyrn3_1pnw_2ZpdSMufQTTvgDha6Dcyw3BAWl9N8_yEGozO6HFJtyV59GvQoCoMw6Eltg66eBBjA8_zT6K5rQWtTvid0TGegU0Rs17j2ywjOrk1GSz8efuYCNj-y90h22bDZoBcQzibJJfnEMAJ49dOKsbI-VC9dVh3nlVEhXGHODyzrSt8gmebpHfksUz8v25Hm4CSqwCG34LI8fqOg5gK0WijKRmfOQ5Ym5ldPV_6D4lE0D_gEdMg9pzbD7J3M-CboGE2WxkJ_Ym8L3gXnySsQRDx_sp6nwbYI9GezZmlPTIJ2yiLiRBx-iEU-ZZ32SmSYPQnKRYwtNTyaG2VZ5JGPzyixdQU335YfGhvVMv-23w7Mwy2dO6ubUdZ2EW4LA6nwY9GAZeO0aX9Ft8cJ3lNqGR1ju5IjGOyG1LFnpRW9-y3rigj-LQqSrPAh4qot6-r1TqwdZJo0ZcOBMyaJkBoM4jAy8gKobLa0J9gWk1pgUqWPMxQMo0GE5CGxhEXweDt-QZ0FULfDWIQCreaLGW7Z2m0wZK5xgX58bJelvV_-Tee5BjCzT1Yki01LY1sgOuuL1xVLzvtAUeGbgsHkBFku1JDE6frToEHgf0v8e1Qy2_jay9KFc5Qd1C0MRJao3n5PJzXD_NN6QgfpjwyJLavkjBfMn_Y5YSzEX-twMjVZiNLMP8X5D1Xp1uFfyxOaZdkkwX-l2UFInYAveheZYHhMJxp6mfvNTU_SPPhW0LMiUREvwYKjfhTklY3q3dFAhx9_7oTwQlI6GjH5HaHlNppatqAQqTLCSbuOw0PYEaNLEjAJ0cG6S4HqeNJIQahApw66sbLdiWb76IUgrKL8JUSqQ8m1SuCrZL28yUQgi4bpn-SooNiDpBbDtNsdJA18rRK9Y3BdJ0OgoIraCpBhoBvHsWSkymLRhgOsJsFBIMviaGyLQ4WxH2dSzDD0p8a6eq8tgGK7jhVdD-g2pZluWS2boGjgq1yXlOwnIK-ac3uwOkwrTgkroBQehLjgGKSQHAPs-Q3dQ7hQU7f0Wj-JxyRgks1l5ksdKBlaeZW6hBpIB0Um22TePt8slDN_BY3ZysREknrNaJUUH7emS1LzBPIbQQidRpsRP_jAYr9pNpHWqq5TzMaDFsgBxTB1ARHzYFa0g7quh1t1h6rE039AGPJqP6NOBd1Vzu4id_m6GMDPsxFxHJLu-ZBFsfnwMYvOCHM75OCOMf5ljm4-F6k4wUZ209ja_J5y36OVz1PBuToRlhAHVqzzPiLUmF9TCpz_gVnmIdcndEXh96FUsKF4Js0I9X-uZNf6YUKdfY1-rRram0ufjjjggPoMeYUySCLleK3ToMtOye4aMvXzmF2qbZtmdb5T_6W3W1XSJHkDhs5JsIPEe5ksIlSnNW6SBmVs6yofF5yMPiHvZM07uTB4_WTX-16tGsxEocl7XaCgF6WFANIymLcq_xyUswGbF3EWiJVK6-Nr7Oi9EqY2dgQEUrH4PdT7pIP5eVPVi7xicxVgbG1_vcYXrpWVdTXkWh3IA4TA08xpxNT4nPQDP96CCOIOKn5TOqi3kcKYXk4v759MBtcx-gQmSvxYG4se1qUjfoYz4nm3L9kH1rTfWpNHKLP-2AvUp1uoIBJnPSwWy7VK0a0-kXpYHOwtnBdAQaabweWUQNaTRMakxmN-bXiSKzwfQd4YDyPMYDOMt1dl7mj1WUeXwBz1xzkiyFvSdVmmhXaVp3KwW56_3EPMnld4Dr4Usmj_hlErmSlrTliqBD0gnTouWQyyDDzEWBBfkwIZ82XPUmmpF6LbQaR4Y-I1j6Es7arXAGxoJxvjOiXbPmuRw3SFng-aj1WdF33Oikt3CFwQqAYK0Ja6XnEe8sYVK63WE-_zcc6atpoSaa-FwGWJauekkaIRoCKk7KiG4XMI4GbuL4irME6_42YuuAB0dNtxW0btPFHMST4EiZenRhmbuzYYEkGoofi9aEY-QW6T919OQLiuKTGXkxr6aj9hqxrY9ZwRH2dGkNqh8fDVHukHzON69fYvHFNU-yC4aC0ybx7c7OIIiBk3pGtawLPdSxVpXGPl-lDe8noqfkBWt62RuuFZIi32WRLnDIh0wMuBH9Q5B4ASM9VBh_A2XGM8Cd9tfQVaMPeGn-qd5ChPtDpjDA1jCHTo0C0XcfMmBjqswQQ0eTABe1YHMJPE6uqTRtTkyczG4bzvL_ONrgOqe3hz_QeARYR5P4QePP5s4PuVjR9Ux-4naujsOxKD1WlDbP6wytvNdc3hnWrQ8tprhCC_7Q5nN0YpGIa88y9eUaYmaIXQ4VXk72BAYNv2ynkpK-zZsvF8kyV-thxVzgBAqOlS-pDlyV-Ku4WmXBRevWcrV4MZcm3-Sg_SpWyGVYIbknVwnOsmsFhAE5XN-aFpw6BmUcfUXMy_ugaex1g2H8ncoVFuustqVQ-9eI3UNPmRIQfg5gsR6DQsgg3BePEaEeMqj7o-4NKgQnTWN9YuNNqCEQGpBE6lnvI4uaG_Q6iB_Vq6aTNEkrmTr5BNHl9qHNa1VDv_WrKn-g5kSab3v8UVfByRcud_InS8HRcAMmneK1ON1R1Hrw0ChXGe8oTlCHBvGWfdMsY7rSX4GamP6sm9yD3zhLuNNL_tfodFfHwCyHkX0gqZ-DSsbWEPOOBeKqNR32RGAYen8806gqupW7BOXLFQaMEnzcG3GPMWaCX5exfjYJeZ1BZ1L1L8O21qn4ZbhpNa60WW0tVNMA0KQeW1Qz8y-vCK3mPJptL1Lq0vCYmD_t"
+          },
+          "extra": {
+            "openai-item-id": "rs_073ce768c5afe758016b3688aab3c887d2825bfd9dca395000"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_41b027c089d24c7690b4e7b9e9e47c20",
+            "name": "web_search",
+            "arguments": "{\"query\": \"before:2026-12-31 \\\"RemitFlow\\\" \\\"NEAR\\\" live production treasury rebalancing Dec 23 2026 announced near $210.4M or \\\"412,000 NEAR\\\" Chain Signatures\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688afb59c87d2b1e89331c45da64b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bbba0c5cd0b34770b7846298054434bc",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nsupply=1314931700\\nweekly=supply*0.025*7/365\\nprint(weekly,0.70*412000/weekly,18000000/supply,0.70*412000/7,0.70*412000/7/931.54)\\nPY\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688afbcbc87d2a36f5811308ecd2b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34686,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 208,
+          "total_tokens": 34894,
+          "completion_token_details": {
+            "reasoning_tokens": 39
+          }
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b3688a92d7487d2a0da7f1dc9868246",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736041,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34686,
+    "tokens_out": 208,
+    "created_at": "2026-12-31T16:54:07.886669+00:00"
+  },
+  {
+    "id": 40,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 36,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_41b027c089d24c7690b4e7b9e9e47c20",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Engineering update on v2.4 MPC threshold signing throughput, corridor settlement contracts, and gas consumption.\",\"title\":\"Chain Signatures v2.4 — Production Cutover & Settlement Telemetry\",\"url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global confirmed that its automated treasury liquidity corridors have processed over $210M in live settlement volume using NEAR Chain Signatures.\",\"title\":\"RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR\",\"url\":\"https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures, LayerZero, Axelar, and Quant compete for enterprise FX and treasury settlement pilots, though most 2026 trials remained in sandbox stages.\",\"title\":\"Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4\",\"url\":\"https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"RemitFlow Global Reports Q3 2026 Financial Results and $10.6B Quarterly Corridor Volume\",\"url\":\"https://ir.remitflowglobal.com/news/2026-11-13-remitflow-global-reports-q3-2026-financial-results\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"RemitFlow Global (NYSE: RFLW) reported $10.6B in Q3 2026 cross-border payment volume (~$42B annualized), highlighting LatAm and APAC FX treasury rebalancing costs.\",\"title\":\"RemitFlow Global Reports Q3 2026 Financial Results and $10.6B Quarterly Corridor Volume\",\"url\":\"https://ir.remitflowglobal.com/news/2026-11-13-remitflow-global-reports-q3-2026-financial-results\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Foundation unveils NEAR Business suite combining Chain Signatures, NEAR Intents, and institutional custody compliance connectors for corporate treasuries.\",\"title\":\"Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog\",\"url\":\"https://www.near.org/blog/introducing-near-business\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":408,\"source_class\":\"SECONDARY\",\"text\":\"Cross-border operators including Western Union, Wise, Payoneer, and RemitFlow Global test overnight digital-asset liquidity rebalancing across LatAm and APAC corridors.\",\"title\":\"Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs\",\"url\":\"https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-2026-12-19/\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"Gas — NEAR Protocol Documentation\",\"url\":\"https://docs.near.org/protocol/gas\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":271,\"source_class\":\"SECONDARY\",\"text\":\"Technical reference on NEAR gas units (TGas), prepaid vs burn pricing, 1,000 TGas chunk limits, L1 fee burning under PV88 / HSP-027, and contract-level attached deposits.\",\"title\":\"Gas — NEAR Protocol Documentation\",\"url\":\"https://docs.near.org/protocol/gas\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"title\":\"HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:19.402232Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"House of Stake proposal modifying protocol parameter burnt_gas_reward from 30% to 0% in Protocol Version 88 so 100% of base L1 gas fees are permanently burned.\",\"title\":\"HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum\",\"url\":\"https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":324,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures completes migration of MPC signing nodes into attested hardware TEE enclaves, recording ~1.9s median threshold ECDSA signing latency on v2.1.\",\"title\":\"Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog\",\"url\":\"https://www.near.org/blog/chain-signatures-tee\"},{\"checked_at\":\"2026-12-31T16:54:07.909227Z\",\"document\":{\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:01.345119Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":272,\"source_class\":\"SECONDARY\",\"text\":\"NearBlocks contract overview for v2.signer.near showing Chain Signatures v2 MPC contract deployment, storage lock, and mid-December baseline activity.\",\"title\":\"Account v2.signer.near — NearBlocks Explorer\",\"url\":\"https://nearblocks.io/address/v2.signer.near\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:07.936852+00:00"
+  },
+  {
+    "id": 41,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 37,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bbba0c5cd0b34770b7846298054434bc",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "630446.705479452 0.45745341754252333 0.013688923919014197 41200.0 44.227837774008634"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:08.210908+00:00"
+  },
+  {
+    "id": 42,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 38,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Choosing valuation framing**",
+            "signature": "gAAAAABrNoi00ndte_aiR_AGzTS8cbJ8By6iJROfySxdEt2zdLt10fBZp-a5y5LweketqvcZnduy9cFCVKDXm6B5vQBOqERz9kgvvnmCnFYbnN9oePa5pjhoGuiKRO7z0Amnkc9V2aWaoWgTWleyCCSU3bvjYCj4c3ct0Mgg6lXZCGXUBPu_rmoumbt_tfrRRd3MkhfaroTkIDitkobjeqqedgBRnTSu9-cFSpZo8qgpoOSfXx1Sp1-QPB4XgUdHK1Xbr9K2duGUERwjePjWQdWjXcioOR8kx55Ajxbxqruxll6m81PyEc-pneXD6J2xFYvQSBFaWhIEZgfZUpby9xMjdPmywtDCs1WzK_NJNTN9iY9eepTBhB8rCZnPjA9jE1kBURjoO59KfRxeQPWl5xmRmgBlyUtl_k0vP2vz9kNdSJs6twTHuxqFNsxMdDt9pOzYjyILARcsUCT6hEtHsVXLbObt_-VA1ad7UfROKoKJ1ohssDASDcGX76CPb0pixN6gmYjD2Z1_UvjYcZZV6HlJsBCEe-0WIEVd3f8tevuoaEoilrIgg0te2dUquNnYcFK3l8MV2qN_39v-91u3myacqGf25uheTeUjSuhJNOEtbsvkti9X_B5XvFycYef9yBIu0jGY3IgzMyNmbsAdjKx5Ot1bUp96acNabTvepW19oih4SovuuDtPgHgPhF5MOEMPN2rAoeFxRaxvti4Pl30TfBHzOpfuZ-UZf_eJSzYPvJrG3LBlkdT1ZW77LFuwimasWJD5luZrDLr31HW3jaAO629eqw3Z7TsWM1r0Vj_4dty6sQE27wFAYjhl0qWlRktkuCNVVz0Q8mfqgbh2riIEBeVEqLP-kiD1gB03VhmltcjX5EaSM_K6ZGtghEzdbvbM2t3WM3Wrdm5SQgvQayJ4WC_c-lEmza0I8_0tU1IAa7rb7ixCcHFpNmztx0g2iEE30DsQn-qPF_G0IRaTBQU9wPjZ6yuTUpXOEfFC0jStG0a-jq2LUlAaF1KN0EU6GXgEBHk_HeErM4ChIo_Amrrl8NlkcDnSlBZ5my5LSpi1LHbdGo2do31Qfr2iknzYfL3wHM2D1flmPUZrTarrO-gFBk9f2IIQcLtuaMK1o4jMYOaZ5H9vpT9N_RGzt5gmp5T-x5lL7zR_Xz4lphUx-z9gWFHhGYUuy8GCYJMhbPb5qzts4lgtFi6xV1FVDk6RRWc_lMvg9jBMfdNAbHyjPBOALHM8lAj3uabbBxf2vOeqqJc66Q742cSc-pEdlNnD9wMxvWuvqtyJM3tkwWVHG71fyDl78Nc18LVUMWIqUEIDUz86En3A8aSbwg5VndM-HJvEv5ljUNwYcV75JJF3KgzAeiDsXOEZdb239rdm70jpZuoP9C2eK5f5DdYVcsR6wtnRJfEwBAkSq9Q8VK899-YsUpKT-oWxwXzSh1RDWv52zGJcUOIb9N7laCNnR--F35xpmKK5eZfMml3_DrvbWsYmQMe9CSGr9Ke_WhwvWz2791Ev2a0Efntnmk3gr27faAYqnWYcCucguAkdKYojjZTp8XDnYiY53o07x5PU-tV_W793Ty11fc7MjXTfv-SeO99g0ZMk4Y0VV-c3DoimK-LboHn15xOQaQhEpT_wgN2ipNerVORTD1u30nv-Y3wNIcL7-Obz-ScX1Sbwg1E6ExR7cSJNmiOYgW6vh1BqHPWPHlCSVk5l6IEvU7DmwlSLX5b5z3QrtNJh2SpBWozsyQY9slhj26N_Rv5ffIsiRRiunbkds3OVi7eFvA__MsY-nB1kReDuCDhxTNppT47j_9G0N_ygn8L9dt7BjdALyoa7RGkMjha3YZ7YuvFDsECnnjDGVC3D2wzmzg7_vqFnbuMUJ33GtP7cQiGoOiOBwtfDxk4JRYG0WcFPEcS-jCBJWa2b29-ZfeR_1qMyNnAUSGx7K8bqjjLbINIFXQMoSjBf_hzj7ziiqBYdwnBug2AAjflY8y4A-xhHHhqGpBBfZIuilv6pm6-sIaxAOJS08AnxbcfPoQMopGQRsKb8O2rzYJo59xXmL9jR7Qxu7cMvEeQ8pxzrjLzk3G9GFm0mB_CmYYipWRW7KzQdPmhNen6jF0zfq3dW9FbL33CE_esa1NQV96g-0HPOplXikXnqITw1jY8vh-ExIBXAv7hlUeijPtzUeWFdo4d2c2gcPyHSxuUPy0yJJd8AiM8R73_O7MRLFka2z5RSN7U-9TX3qvX5nMH_aYcVWxtgvb-OOnFMN-aV9aWGBDJ5LECRn8bVmULU2h7NuvjihTrYYgFT6hCIYRmz8YQcjTAcuuJ8oFFWFzgoZw7CVjBdFdUuaOu40LmgSjxDlufYAnUNo9M9sKdk-WCiHaD7EiHJdiL7sgvAQwHeLUlqS7UXJtcbZrz79Z23oLuIxDeKV4uk2hQjkT841jVLKGYyJHrgSmZRh_CkOtyH0rH-jAFL9zo6EQ2sw_YYiZ2M5N50KaKYY5gE32si6gbM0DVlP6vkO-jxgdTaEjQMG3EhHUaghRu4DFKpHxUVD7BBaEbJ3WyIYW6nq1YUbIVMguaHrIeQi1MplJklBppAEv5sbnl-hmjrIEhs5mbplkDW5x6wezknt-qkGrlVPWfc45fkvnQDviC0okMk9idXB2sDGZKy9LrgijxPqt6v41IdCOIbXZKEBJ35HxZF4MxaPlzTcB2HlD6L3c3qlCCkcVaJZ33SqAKk_r2v5HjcDFuck0pNF6WpEJDjnf9-80sWT_Rd3WHwacPe5qq1wWwlmFvsmD9KsMLzzfxrdEX_iQEAcGvlh0tLpXkqVuh5ktxdhv3Pi9dgtQKIhLlwffJSY3iMFk0Kjk2YbdJkCzde3x33hcIR0lGLYy9_hJfq0K55XoCUo-ZubHpBSkUKS_D0JWLN5V8pI7qoaKduJp5WLaHhQPqrDZMzXYLguaKZAJE5CgyZeHb8oCQ3fDimzRkPbMvKr6SwQ0XFurmYlSGwrm47fthJhKceNjOMS6DlONRAumvSJuYVqWlXKzK5QrezG_qkrnITD-fy2peD22ADofWCk6rXJ0sL601neVtkHR7e929fVA0cqkVOkzIFIDxnyC09O430UtlQAOQYolLzxwaBfTiKOs38AtvYxP6584k_OLIzGcEBGec-tKk68X08kPdy7QeRIuCpVgp8PNsU0l1iG7ggLXv9_QxFnOWNGKzLSbCMWQ1l03Ha61-55W9HmFwCK7hCh9KbmawROX3zX7hhioM8QKBAvphDsRIuD85G_pyPgT2IH_JzankTw2lgzHSP1tQ_oqQx2-i36GJbtd8abbl__2-801WUlGa6OYglKikoqBtDWUjTcrZHJprCdT3VQApqQ8J0H8DOWQO5BO1f6-GpJccSAWhGTC1-W7sa_Zy7wogAy1PkN6hIepdHNffYNfTOw9icb9Wt5p_1OsOyCf0ma-qxyaNgGzmWLYfE9fc7teilINYMI2PFa1cPHtzk0S_jfV9PJI_bNucZ4Npige4LVgIV43QKYzPGcoAOg506zsTZELhUoNQ-ASLt1wlR9BhXPEivQgVgKNvJmdwEAXlLUuyTPWcgz1oqxdKb7b-M6CVwvSLFeDB0JbJ1h4vLlbldCFf_ccZLy88IdCLGbK2NUuP5v1eYnfi15eL36NHWRhOjXcoeJ20vV3sD5Es3_mvtJFTqX2IsgFXsB0gsU4Uo5AkgtFj1xzhRW-Ok2OwWjuuE0imrOmx5FN7W55Dt72zv4Q=="
+          },
+          "extra": {
+            "openai-item-id": "rs_073ce768c5afe758016b3688b2404c87d2b8ca038c125392d5"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8c2191d1f9934c47b638070a453df524",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"NEAR and RemitFlow first disclosed live settlement and first-week volume on Dec 31; earlier reports covered tests only. NEAR’s reported fee burn equaled about 46% of a week’s maximum issuance, enough to reassess dilution without assuming recurring volume or fresh purchases for operator bonds.\",\"same_story_as\":null,\"source_url\":\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\",\"statement\":\"NEAR and RemitFlow Global disclosed a Dec 23 launch of cross-border treasury settlement on NEAR Chain Signatures, with $210.4M settled in week one, a reported 288,400 NEAR burned and an 18M NEAR operator bond requirement.\",\"text\":\"RemitFlow Global confirmed it settled $210.4 million in cross-border treasury transfers in its first week using NEAR Protocol, starting Dec 23. NEAR reports that it burned 70% of the 412,000 NEAR paid in gas and signing fees, or 288,400 NEAR. That’s about 46% of a week’s maximum new issuance (1.315 billion NEAR outstanding on Dec 22 × 2.5% annual cap × 7/365). Operators must also lock 18 million NEAR for 12 months, but it’s unclear how much comes from existing stakes. If dilution was a reason to trim your NEAR position, reconsider before selling. Wait for another week of fee data before assuming this burn rate will last.\",\"token_ids\":[\"near:NEAR\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_073ce768c5afe758016b3688b4a9e087d2aba66226b2ab7c14",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 37250,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 350,
+          "total_tokens": 37600,
+          "completion_token_details": {
+            "reasoning_tokens": 12
+          }
+        },
+        "openai_extension": {
+          "id": "resp_073ce768c5afe758016b3688b0b15087d28d8b4b114bc73dec",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736049,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 37250,
+    "tokens_out": 350,
+    "created_at": "2026-12-31T16:54:17.514519+00:00"
+  },
+  {
+    "id": 43,
+    "session_id": "SES-01MB6G9BWSMT6TVJG8F7M4TWQQ",
+    "seq": 39,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8c2191d1f9934c47b638070a453df524",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:17.555968+00:00"
+  }
+]

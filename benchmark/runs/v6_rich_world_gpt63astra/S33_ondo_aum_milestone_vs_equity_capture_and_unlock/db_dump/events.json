@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB6M8Y2GYZM53HS8DZMCS57H",
+    "statement": "Ondo Finance reported $4.21 billion in combined USDY and OUSG assets on December 31, 2026 after onboarding institutional clients through European bank custody services.",
+    "token_ids": [
+      "ondo:ONDO"
+    ],
+    "entities": [
+      {
+        "name": "Ethereum",
+        "role": "SUBJECT",
+        "entity_id": "ethereum"
+      },
+      {
+        "name": "Ondo",
+        "role": "SUBJECT",
+        "entity_id": "ondo"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T18:02:26.226154+00:00",
+    "last_news_at": "2026-12-31T18:02:26.256268+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

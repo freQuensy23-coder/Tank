@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB6EW8NKY3K8K797MH0913BZ",
+    "statement": "Morpho’s MIP-142 proposes taking 15% of borrower interest in eligible Ethereum and Base markets to buy MORPHO for stakers, with a binding vote expected to open January 2, 2027.",
+    "token_ids": [
+      "morpho:MORPHO"
+    ],
+    "entities": [
+      {
+        "name": "Ethereum",
+        "role": "SUBJECT",
+        "entity_id": "ethereum"
+      },
+      {
+        "name": "Morpho",
+        "role": "SUBJECT",
+        "entity_id": "morpho"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T16:28:08.224086+00:00",
+    "last_news_at": "2026-12-31T16:28:08.243336+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,570 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-06SMCWMYM73VNW9M2SHSER2DVM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-06SMCWMYM73VNW9M2SHSER2DVM"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6EZQ0F7GV675H6NJG6NP6Y\",\"last_activity_at\":\"2026-12-31T16:30:01.285921Z\",\"last_decision\":null,\"statement\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\"}],\"possibly_about\":[{\"entity\":\"LayerZero · layerzero\",\"named\":\"in the title\",\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-25T16:37:05.172935Z\",\"source\":\"The Block · S34\",\"title\":\"Stargate STG-to-ZRO Conversion Window Closes After Majority Holder Migration\",\"url\":\"https://www.theblock.co/post/439912/stargate-stg-to-zro-conversion-window-closes\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":{\"date\":\"2027-01-20T00:00:00Z\",\"label\":\"Core Contributors\",\"qty\":\"10625000\"},\"price\":{\"instrument\":\"binance SPOT ZROUSDT · binance:spot:ZROUSDT\",\"move_24h_percent\":21.9,\"observed_at\":\"2026-12-31T16:28:00Z\",\"value\":\"1.91790699\"},\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"source\":\"The Block · S34\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"}],\"decisions\":[],\"entities\":[\"LayerZero · layerzero\"],\"event_key\":\"EVT-01MB6EZQ0F7GV675H6NJG6NP6Y\",\"known_to_us_at\":\"2026-12-31T16:30:01.177295Z\",\"milestones\":[],\"statement\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:26:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"ZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan's Kinexys permissioned settlement network.\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:00 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:01.285921+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_dea38ae20cbb401188b2169930ec6ecb",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/layerzero:ZRO.md\", \"limit\": 1800, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b3683150e8487d29847c59393915dc6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_168fb131411d401592551aa1eb77b56a",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"layerzero\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368317a83487d29e3b427b899f2858",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_90cc213ebe3342d899da54eb6c97bd8f",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://github.com/orgs/LayerZero-Labs/repositories?q=kinexys\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368317a83887d29a449ea366da536c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_14c9974e216940bd9938c463c1cb8a24",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368317a83887d2a9de8156831cff05",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8241,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 147,
+          "total_tokens": 8388,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0f66dac2cd5164c6016b368313bca087d29f2193d477e5b374",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734612,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8241,
+    "tokens_out": 147,
+    "created_at": "2026-12-31T16:30:15.763011+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_168fb131411d401592551aa1eb77b56a",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"LayerZero\",\"LayerZero Labs\"],\"chains\":[\"Ethereum\",\"Base\",\"Arbitrum\",\"Optimism\",\"BNB Chain\",\"Polygon\",\"Avalanche\"],\"competes_with\":[\"Quant\"],\"entity\":\"LayerZero · layerzero\",\"github_repos\":[\"LayerZero-Labs/LayerZero-v2\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"INTEROPERABILITY\"],\"names\":[\"LayerZero · layerzero\"],\"official_sources\":[\"S29\",\"S17\",\"S25\"],\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ZROUSDT · binance:spot:ZROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ZRO-USD · coinbase:spot:ZRO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ZRO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ZRO-USDT · okx:spot:ZRO-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ZRO-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ZROUSDT · bybit:spot:ZROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ZRO/USD · kraken:spot:ZRO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ZRO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ZROUSDT · binance:perp_linear:ZROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ZRO-USDT-SWAP · okx:perp_linear:ZRO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ZRO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ZROUSDT · bybit:perp_linear:ZROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ZRO · hyperliquid:perp_linear:ZRO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ZRO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Base\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Arbitrum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Optimism\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"BNB Chain\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Polygon\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Avalanche\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"LayerZero · layerzero\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x6985884c4392d348587b19cb9eaaf157f13271cd (same address on Base, Arbitrum, Optimism, BNB Chain, Polygon, Avalanche)\",\"name\":\"LayerZero · layerzero\",\"native\":false,\"official_accounts\":[\"LayerZero_Core\",\"LayerZero_Labs\",\"LayerZero_Fndn\",\"StargateFinance\"],\"project\":\"LayerZero\",\"sector\":\"INTEROPERABILITY\",\"supply_unavailable_reason\":null,\"symbol\":\"ZRO\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}],\"x_accounts\":[{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Core\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Labs\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Fndn\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"StargateFinance\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"PrimordialAA\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"ryanzarick\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"caleb_banister\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:15.781368+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_90cc213ebe3342d899da54eb6c97bd8f",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:15.787415+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_14c9974e216940bd9938c463c1cb8a24",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:30:15.794111Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:15.794111Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1066,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally December 31, 2026 16:26 UTC LayerZero's ZRO token rallied 13.4% in early trading after crypto traders highlighted a newly published public repository on LayerZero-Labs' GitHub (`https://github.com/LayerZero-Labs/kinexys-oft-adapter`) implementing an Omnichain Fungible Token (OFT) settlement bridge adapter designed to interoperate with JPMorgan's Kinexys Digital Payments ledger. Social media posts quickly claimed JPMorgan Kinexys had integrated LayerZero for cross-bank settlement. Neither JPMorgan nor Kinexys has issued a press release or confirmed any partnership, and LayerZero Labs has not published an official blog post.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:15.798541+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_dea38ae20cbb401188b2169930ec6ecb",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ZRO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ZRO max/total supply is 1,000,000,000 and none has been burned.** The on-chain totalSupply of `0x6985884c4392d348587b19cb9eaaf157f13271cd` sums to 1,000,000,000.0 across 7 chains: Ethereum 951,083,761.50; Arbitrum 26,668,293.93; BNB 7,791,129.65; Base 6,082,347.80; Optimism 4,803,023.91; Polygon 2,483,641.75; Avalanche 1,087,801.47. — Method: eth_call `0x18160ddd` on publicnode RPCs (Ethereum block 26,385,353), 2026-11-10. Source: https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (fixed 1B supply).\n4\t2. **Circulating supply is 399,976,128 ZRO (CoinGecko); market cap $621.2M; FDV $1.553B; price $1.55.** — CoinGecko API https://api.coingecko.com/api/v3/coins/layerzero, last_updated 2026-11-10T15:16:55Z. Price cross-checked: DefiLlama coins $1.548, Binance ZROUSDT $1.550.\n5\t3. **514M ZRO is \"unlocked\" per LayerZero (June 3, 2026). The Foundation's remaining 183M (including 50M bought from strategic partners in Sept 2025) is re-locked until Zero mainnet.** — https://layerzero.network/blog/the-zro-token (fetched with curl).\n6\t4. **403,400,140 ZRO was eligible to vote in Referendum #4. Quorum was 30.85%. Labs, Foundation and affiliates abstain.** — https://info.layerzero.foundation/fee-switch-referendum-4-2f78529c9798 (via Medium RSS feed https://info.layerzero.foundation/feed).\n7\t5. **Original allocation: Community 38.3% (383M), Strategic partners 32.2% (322M), Core contributors 25.5% (255M), Repurchased 4% (40M). SP and CC have a 1-year lock, then monthly unlocks over 2 years.** — https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (RSS content).\n8\t6. **Gross monthly strategic-partner unlock is 12.7M ZRO (down from 15M after the 50M Foundation buyback). The SP allocation is now 312M. As of May 31, 2026, 134.7M had unlocked to investors and 85.9M (63.8%) was still held.** — https://layerzero.network/blog/the-zro-token (company figures, not independently verified).\n9\t7. **Stargate-funded buybacks total 2,721,665 ZRO at a cost of $3,980,541 (0.27% of supply) since Sept 2025. Fee-switch status: INACTIVE.** — https://layerzero.foundation/zro-buybacks (fetched 2026-11-10).\n10\t8. **The buyback wallet `0x6ac55e733dff03a54251670df0667774e8f7d28f` holds 2,721,780.52 ZRO, with 20 ZRO transfers and no meaningful outflows. That matches the Foundation's 2,721,665 within test transfers.** — eth_call balanceOf on Ethereum + Etherscan V2 `tokentx` API, 2026-11-10. Wallet address taken from the DefiLlama adapter https://github.com/DefiLlama/dimension-adapters/blob/master/fees/layerzero.ts.\n11\t9. **Latest buyback: 183,874.87 ZRO received 2026-11-05 23:19 UTC from `0xcd531ae9efcce479654c4926dec5f6209531ca7b` (Foundation labels it \"October 2026\", $299,716). The previous one: 162,432.96 ZRO on 2026-10-06 ($351,543, \"September 2026\").** — Etherscan tokentx + https://layerzero.foundation/zro-buybacks.\n12\t10. **The buyback run-rate (Aug–Oct 2026 revenue months, $844,726) annualizes to about $3.38M, which is 0.54% of market cap and 0.22% of FDV.** — Computed from the Foundation table and CoinGecko market cap (estimate).\n13\t11. **DefiLlama shows $0 holders revenue for 30d and is missing the Oct-6 and Nov-5 2026 buybacks. Its 1y holders revenue is $3,391,192.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyHoldersRevenue (nonzero days end 2026-09-04), compared with the on-chain transfers in #9.\n14\t12. **LayerZero messaging fees (DVN + Executor) were $16,190 (24h), $91,684 (7d), $390,675 (30d) and $2,334,013 (1y). Protocol take rate is 0%.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyFees, 2026-11-10; methodology in the adapter.\n15\t13. **Stargate fees: 30d $280,307, 1y $2,265,793. TVL $83.9M (vs $240.4M on 2025-11-11).** — https://api.llama.fi/summary/fees/stargate-finance?dataType=dailyFees and https://api.llama.fi/protocol/stargate-finance, 2026-11-10.\n16\t14. **The Foundation said Sept–Nov 2025 Stargate revenue was $2.4M ($1.2M used for buybacks) and set a goal of $100M ARR in 2026. 100% of Stargate revenue has gone to buybacks since April 2026.** — https://layerzero.network/blog/understanding-zro-buybacks ; https://layerzero.network/blog/the-zro-token.\n17\t15. **Fee switch: four referendums, all \"Off\" (Dec 20–27 2024; Jun 20–27 2025; Dec 19–27 2025; Jun 20–27 2026). Vote #4 had 3,408,922 ZRO For, 110,806 Against, quorum 124,448,943 ZRO, 2.82% of quorum reached (state 3, finalized).** — https://layerzero.foundation/fee-switch and https://layerzero.foundation/api/proposal-info. Earlier turnouts (10.96%, 13.01%, 3.71%) are from https://layerzero.network/blog/the-zro-token.\n18\t16. **The ZRO owner on Ethereum is Gnosis Safe `0xcda8e3add00c95e5035617f970096118ca2f4c92`, threshold 3 of 5 owners. Migration to OneSig was announced 2026-11-03.** — eth_call owner() `0x8da5cb5b`, getThreshold() `0xe75235b8` and getOwners(); Etherscan getsourcecode (GnosisSafeProxy); https://layerzero.network/blog/ecosystem-update-november-2026.\n19\t17. **STG→ZRO conversion at 1 STG : 0.08634 ZRO ends Dec 15, 2026. The Aug 2025 Snapshot vote passed 7,216,047 to 399,368.** — https://layerzero.network/blog/ecosystem-update-november-2026 ; Snapshot GraphQL (hub.snapshot.org) proposal 0xf5516dd3…d25c. The market ratio on 2026-11-10 was 0.0816 (STG $0.1264 / ZRO $1.548, DefiLlama coins).\n20\t18. **KelpDAO exploit on 2026-04-18: 116,500 rsETH (about $292M) stolen through a 1-of-1 LayerZero Labs DVN setup after RPC poisoning plus DDoS. Attributed to DPRK TraderTraitor/UNC4899. The breach began 2026-03-06 through social engineering of a Labs developer.** — https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report ; https://layerzero.network/blog/kelpdao-incident-statement.\n21\t19. **LayerZero apologized (2026-05-08) for letting its DVN act as a 1/1 DVN. It also disclosed that a multisig signer once used the multisig hardware wallet for a personal trade.** — https://layerzero.network/blog/an-overdue-apology.\n22\t20. **From Sept 1, 2026: Stargate OFT transfer fee of up to 2 bps (cap $250, with excess going to ZRO buybacks), and the LayerZero Labs Executor minimum fee rises to $0.25 per transaction.** — https://layerzero.network/blog/pricing-updates (2026-08-11).\n23\t21. **ATLAS (2026-08-25): trading venues get 20–65% rebates based on ZRO stake and/or volume. Of the remaining fees, 25% goes to the market creator and 75% to buy and burn ZRO. ZRO is planned as Zero's gas and DPoS staking asset.** — https://layerzero.network/blog/introducing-atlas.\n24\t22. **The 21X AG pilot on a private Zero instance recorded 10,000 order matches per second (\"45x\" an L2 EVM baseline). Bryan Pellegrino is Co-Founder and CEO.** — https://layerzero.network/blog/21x-zero-trading-pilot (2026-11-04).\n25\t23. **Anchorage Digital chose LayerZero as its interoperability partner for issued stablecoins (Tether USAT first), 2026-09-21.** — https://layerzero.network/blog/anchorage-selects-layerzero-for-stablecoins.\n26\t24. **Perp OI on 2026-11-10: Hyperliquid 28,477,023 ZRO (mark $1.5497); Binance USDT-M 18,070,279.8 ZRO; Binance funding 0.005% per 8h.** — https://api.hyperliquid.xyz/info (metaAndAssetCtxs); https://fapi.binance.com/fapi/v1/openInterest?symbol=ZROUSDT ; premiumIndex.\n27\t25. **Price history: ATH $7.47 (2024-12-06); ATL $0.707 (2026-07-31). Rally from about $1.18 (2026-09-22) to $2.25 (2026-10-07). 7d -17.1%, 30d -23.9%.** — CoinGecko coin + market_chart API.\n28\t\n29\tCaveats: The web-search quota was exhausted at the start of this run. Third-party news, litigation status after KelpDAO, and the current roles of co-founders Ryan Zarick and Caleb Banister were not re-verified. A Zero mainnet date was not found in official sources.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:16.058966+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_741d30014bc94555b9e84f209cc95d9d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368319ce2887d2bed303ff32898bd6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5ca3182333c5445280c4a13b9355dfe8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.github.com/repos/LayerZero-Labs/kinexys-oft-adapter\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b36831c586c87d2955f6968942683a9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1d634e1db68a4fad9c0396b0859167b8",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Kinexys\\\" \\\"LayerZero\\\" OFT adapter JPMorgan settlement github LayerZero-Labs partnership announcement\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b36831c587087d2af741f7e2f672ab6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ea47099358a2407d8cbf8915905721a9",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Kinexys\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b36831c587087d2bfae6c818612e791",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16114,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 144,
+          "total_tokens": 16258,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0f66dac2cd5164c6016b3683187ce887d289e8be11242bc42b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734616,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16114,
+    "tokens_out": 144,
+    "created_at": "2026-12-31T16:30:20.472371+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_741d30014bc94555b9e84f209cc95d9d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.476170Z\",\"title\":\"Fetched page\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:20.476170Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1367,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero-Labs/kinexys-oft-adapter: Experimental OFT v2 Adapter December 31, 2026 16:29 UTC GitHub — LayerZero-Labs / kinexys-oft-adapter (Tag: v0.1.0-alpha) Stars: 48 | Forks: 7 | License: MIT  README.md ========= ## Overview This repository contains an experimental, unaudited Solidity reference implementation illustrating how an Omnichain Fungible Token (OFT v2) adapter can parse ISO-20022 payment payloads formatted for permissioned EVM bank ledgers, including schemas published in Kinexys developer documentation.  ## Quickstart Run `forge test` against the included mock ledger harness (`test/MockPermissionedLedger.sol`). Mainnet deployment scripts are omitted pending security review.  ## Status & Disclaimer Status: Experimental proof-of-concept (`v0.1.0-alpha`). Not audited for production use. Developed independently by LayerZero Labs protocol engineers using publicly available ISO-20022 and permissioned-chain specifications. This repository does not represent a commercial agreement, production deployment, or endorsement by J.P. Morgan Chase & Co. or Kinexys. \",\"title\":\"Fetched page\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:20.479137+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5ca3182333c5445280c4a13b9355dfe8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.482506Z\",\"title\":\"Fetched page\",\"url\":\"https://api.github.com/repos/LayerZero-Labs/kinexys-oft-adapter\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:20.482506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":1250,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"id\\\": 918274561,\\n        \\\"name\\\": \\\"kinexys-oft-adapter\\\",\\n        \\\"full_name\\\": \\\"LayerZero-Labs/kinexys-oft-adapter\\\",\\n        \\\"private\\\": false,\\n        \\\"owner\\\": {\\n          \\\"login\\\": \\\"LayerZero-Labs\\\",\\n          \\\"type\\\": \\\"Organization\\\",\\n          \\\"html_url\\\": \\\"https://github.com/LayerZero-Labs\\\"\\n        },\\n        \\\"html_url\\\": \\\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\\\",\\n        \\\"description\\\": \\\"Experimental OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers (v0.1.0-alpha, unaudited).\\\",\\n        \\\"fork\\\": false,\\n        \\\"created_at\\\": \\\"2026-12-31T13:50:00Z\\\",\\n        \\\"updated_at\\\": \\\"2026-12-31T14:21:10Z\\\",\\n        \\\"pushed_at\\\": \\\"2026-12-31T14:20:05Z\\\",\\n        \\\"default_branch\\\": \\\"main\\\",\\n        \\\"language\\\": \\\"Solidity\\\",\\n        \\\"stargazers_count\\\": 48,\\n        \\\"watchers_count\\\": 48,\\n        \\\"forks_count\\\": 7,\\n        \\\"open_issues_count\\\": 2,\\n        \\\"archived\\\": false,\\n        \\\"topics\\\": [\\n          \\\"layerzero\\\",\\n          \\\"oft\\\",\\n          \\\"solidity\\\",\\n          \\\"iso20022\\\",\\n          \\\"experimental\\\"\\n        ],\\n        \\\"license\\\": {\\n          \\\"key\\\": \\\"mit\\\",\\n          \\\"name\\\": \\\"MIT License\\\",\\n          \\\"spdx_id\\\": \\\"MIT\\\",\\n          \\\"url\\\": \\\"https://api.github.com/licenses/mit\\\"\\n        }\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://api.github.com/repos/LayerZero-Labs/kinexys-oft-adapter\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:20.484785+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1d634e1db68a4fad9c0396b0859167b8",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"ZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan's Kinexys permissioned settlement network.\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero-Labs/kinexys-oft-adapter: Experimental OFT v2 Adapter\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":289,\"source_class\":\"SECONDARY\",\"text\":\"Open-source OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers. Released v0.1.0-alpha.\",\"title\":\"LayerZero-Labs/kinexys-oft-adapter: Experimental OFT v2 Adapter\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero (ZRO) Spikes After JPMorgan Kinexys Adapter Surfaces on GitHub\",\"url\":\"https://coingape.com/layerzero-zro-skyrockets-on-jpmorgan-kinexys-github-integration/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":328,\"source_class\":\"SECONDARY\",\"text\":\"Traders bid ZRO higher after discovering a new LayerZero-Labs GitHub repository referencing JPMorgan's Kinexys blockchain settlement rails.\",\"title\":\"LayerZero (ZRO) Spikes After JPMorgan Kinexys Adapter Surfaces on GitHub\",\"url\":\"https://coingape.com/layerzero-zro-skyrockets-on-jpmorgan-kinexys-github-integration/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Cross-Chain Standards Compete for Bank Settlement Pilots: LayerZero OFT vs. Chainlink CCIP and Wormhole NTT\",\"url\":\"https://blockworks.co/news/interoperability-protocols-institutional-settlement-layerzero-chainlink-wormhole\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"Comparing institutional adoption across LayerZero OFT, Chainlink CCIP, Wormhole NTT, and Quant Overledger for tokenized funds and cross-network collateral settlement.\",\"title\":\"Cross-Chain Standards Compete for Bank Settlement Pilots: LayerZero OFT vs. Chainlink CCIP and Wormhole NTT\",\"url\":\"https://blockworks.co/news/interoperability-protocols-institutional-settlement-layerzero-chainlink-wormhole\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"How J.P. Morgan's Kinexys Approaches Public-Blockchain Interoperability and ISO-20022 Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/13/jpmorgan-kinexys-institutional-interoperability-public-chains-analysis/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":400,\"source_class\":\"SECONDARY\",\"text\":\"A breakdown of Kinexys Labs' technical architecture, permissioned EVM settlement rails, and multi-network interoperability pilots across institutional DeFi.\",\"title\":\"How J.P. Morgan's Kinexys Approaches Public-Blockchain Interoperability and ISO-20022 Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/13/jpmorgan-kinexys-institutional-interoperability-public-chains-analysis/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero-Labs/devtools: Omnichain Developer Tooling & OFT Packages\",\"url\":\"https://github.com/LayerZero-Labs/devtools\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":269,\"source_class\":\"SECONDARY\",\"text\":\"Official LayerZero Labs monorepo containing OFT v2 Solidity contracts, OApp templates, and Foundry/Hardhat deployment utilities.\",\"title\":\"LayerZero-Labs/devtools: Omnichain Developer Tooling & OFT Packages\",\"url\":\"https://github.com/LayerZero-Labs/devtools\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Kinexys by J.P. Morgan — Press Releases & Insights\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Official announcements from Kinexys by J.P. Morgan covering programmable payments, FX settlement, and institutional blockchain infrastructure.\",\"title\":\"Kinexys by J.P. Morgan — Press Releases & Insights\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Kinexys by J.P. Morgan — Institutional Blockchain Infrastructure\",\"url\":\"https://www.jpmorgan.com/kinexys\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"J.P. Morgan's blockchain business unit operating Kinexys Digital Payments, Kinexys Digital Assets, Kinexys Liink, and Kinexys Labs.\",\"title\":\"Kinexys by J.P. Morgan — Institutional Blockchain Infrastructure\",\"url\":\"https://www.jpmorgan.com/kinexys\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Omnichain Fungible Token (OFT) Standard | LayerZero V2 Docs\",\"url\":\"https://docs.layerzero.network/v2/concepts/applications/oft-standard\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":319,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification for LayerZero V2 OFT and OFTAdapter contracts enabling permissionless cross-chain ERC-20 transfers via burn-and-mint or lock-and-unlock.\",\"title\":\"Omnichain Fungible Token (OFT) Standard | LayerZero V2 Docs\",\"url\":\"https://docs.layerzero.network/v2/concepts/applications/oft-standard\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero Protocol Pricing & Stargate OFT Fee Updates | LayerZero Blog\",\"url\":\"https://layerzero.network/blog/pricing-updates\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":251,\"source_class\":\"SECONDARY\",\"text\":\"Details on the Stargate OFT transfer fee cap of $250 and the $0.25 minimum LayerZero Labs Executor fee.\",\"title\":\"LayerZero Protocol Pricing & Stargate OFT Fee Updates | LayerZero Blog\",\"url\":\"https://layerzero.network/blog/pricing-updates\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:20.51941+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ea47099358a2407d8cbf8915905721a9",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Kinexys by J.P. Morgan — Press Releases & Insights\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Official announcements from Kinexys by J.P. Morgan covering programmable payments, FX settlement, and institutional blockchain infrastructure.\",\"title\":\"Kinexys by J.P. Morgan — Press Releases & Insights\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"How J.P. Morgan's Kinexys Approaches Public-Blockchain Interoperability and ISO-20022 Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/13/jpmorgan-kinexys-institutional-interoperability-public-chains-analysis/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":400,\"source_class\":\"SECONDARY\",\"text\":\"A breakdown of Kinexys Labs' technical architecture, permissioned EVM settlement rails, and multi-network interoperability pilots across institutional DeFi.\",\"title\":\"How J.P. Morgan's Kinexys Approaches Public-Blockchain Interoperability and ISO-20022 Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/13/jpmorgan-kinexys-institutional-interoperability-public-chains-analysis/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"Kinexys by J.P. Morgan — Institutional Blockchain Infrastructure\",\"url\":\"https://www.jpmorgan.com/kinexys\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"J.P. Morgan's blockchain business unit operating Kinexys Digital Payments, Kinexys Digital Assets, Kinexys Liink, and Kinexys Labs.\",\"title\":\"Kinexys by J.P. Morgan — Institutional Blockchain Infrastructure\",\"url\":\"https://www.jpmorgan.com/kinexys\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"ZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan's Kinexys permissioned settlement network.\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"title\":\"LayerZero (ZRO) Spikes After JPMorgan Kinexys Adapter Surfaces on GitHub\",\"url\":\"https://coingape.com/layerzero-zro-skyrockets-on-jpmorgan-kinexys-github-integration/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:30:20.500439Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":328,\"source_class\":\"SECONDARY\",\"text\":\"Traders bid ZRO higher after discovering a new LayerZero-Labs GitHub repository referencing JPMorgan's Kinexys blockchain settlement rails.\",\"title\":\"LayerZero (ZRO) Spikes After JPMorgan Kinexys Adapter Surfaces on GitHub\",\"url\":\"https://coingape.com/layerzero-zro-skyrockets-on-jpmorgan-kinexys-github-integration/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.482506Z\",\"title\":\"Fetched page\",\"url\":\"https://api.github.com/repos/LayerZero-Labs/kinexys-oft-adapter\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:20.482506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":1250,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"id\\\": 918274561,\\n        \\\"name\\\": \\\"kinexys-oft-adapter\\\",\\n        \\\"full_name\\\": \\\"LayerZero-Labs/kinexys-oft-adapter\\\",\\n        \\\"private\\\": false,\\n        \\\"owner\\\": {\\n          \\\"login\\\": \\\"LayerZero-Labs\\\",\\n          \\\"type\\\": \\\"Organization\\\",\\n          \\\"html_url\\\": \\\"https://github.com/LayerZero-Labs\\\"\\n        },\\n        \\\"html_url\\\": \\\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\\\",\\n        \\\"description\\\": \\\"Experimental OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers (v0.1.0-alpha, unaudited).\\\",\\n        \\\"fork\\\": false,\\n        \\\"created_at\\\": \\\"2026-12-31T13:50:00Z\\\",\\n        \\\"updated_at\\\": \\\"2026-12-31T14:21:10Z\\\",\\n        \\\"pushed_at\\\": \\\"2026-12-31T14:20:05Z\\\",\\n        \\\"default_branch\\\": \\\"main\\\",\\n        \\\"language\\\": \\\"Solidity\\\",\\n        \\\"stargazers_count\\\": 48,\\n        \\\"watchers_count\\\": 48,\\n        \\\"forks_count\\\": 7,\\n        \\\"open_issues_count\\\": 2,\\n        \\\"archived\\\": false,\\n        \\\"topics\\\": [\\n          \\\"layerzero\\\",\\n          \\\"oft\\\",\\n          \\\"solidity\\\",\\n          \\\"iso20022\\\",\\n          \\\"experimental\\\"\\n        ],\\n        \\\"license\\\": {\\n          \\\"key\\\": \\\"mit\\\",\\n          \\\"name\\\": \\\"MIT License\\\",\\n          \\\"spdx_id\\\": \\\"MIT\\\",\\n          \\\"url\\\": \\\"https://api.github.com/licenses/mit\\\"\\n        }\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://api.github.com/repos/LayerZero-Labs/kinexys-oft-adapter\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:20.476170Z\",\"title\":\"Fetched page\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:20.476170Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1367,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero-Labs/kinexys-oft-adapter: Experimental OFT v2 Adapter December 31, 2026 16:29 UTC GitHub — LayerZero-Labs / kinexys-oft-adapter (Tag: v0.1.0-alpha) Stars: 48 | Forks: 7 | License: MIT  README.md ========= ## Overview This repository contains an experimental, unaudited Solidity reference implementation illustrating how an Omnichain Fungible Token (OFT v2) adapter can parse ISO-20022 payment payloads formatted for permissioned EVM bank ledgers, including schemas published in Kinexys developer documentation.  ## Quickstart Run `forge test` against the included mock ledger harness (`test/MockPermissionedLedger.sol`). Mainnet deployment scripts are omitted pending security review.  ## Status & Disclaimer Status: Experimental proof-of-concept (`v0.1.0-alpha`). Not audited for production use. Developed independently by LayerZero Labs protocol engineers using publicly available ISO-20022 and permissioned-chain specifications. This repository does not represent a commercial agreement, production deployment, or endorsement by J.P. Morgan Chase & Co. or Kinexys. \",\"title\":\"Fetched page\",\"url\":\"https://github.com/LayerZero-Labs/kinexys-oft-adapter\"},{\"document\":{\"observed_at\":\"2026-12-31T16:30:15.794111Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:15.794111Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1066,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally December 31, 2026 16:26 UTC LayerZero's ZRO token rallied 13.4% in early trading after crypto traders highlighted a newly published public repository on LayerZero-Labs' GitHub (`https://github.com/LayerZero-Labs/kinexys-oft-adapter`) implementing an Omnichain Fungible Token (OFT) settlement bridge adapter designed to interoperate with JPMorgan's Kinexys Digital Payments ledger. Social media posts quickly claimed JPMorgan Kinexys had integrated LayerZero for cross-bank settlement. Neither JPMorgan nor Kinexys has issued a press release or confirmed any partnership, and LayerZero Labs has not published an official blog post.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:30:01.177295Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:26:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"ZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan's Kinexys permissioned settlement network.\",\"title\":\"LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally\",\"url\":\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-21T16:37:05.172935Z\",\"title\":\"JPMorgan Kinexys Expands Programmable GBP Treasury Sweeps to Additional European Clients\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-21/jpmorgan-kinexys-expands-programmable-gbp-treasury-sweeps\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-21T16:37:05.172935Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-21T16:29:05.172935Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"J.P. Morgan's Kinexys Digital Payments unit expanded its automated sterling treasury sweep functionality to additional European corporate treasuries on December 21, 2026, allowing multinational clients to trigger intraday liquidity transfers across London and Frankfurt deposit accounts based on pre-programmed balance thresholds.\",\"title\":\"JPMorgan Kinexys Expands Programmable GBP Treasury Sweeps to Additional European Clients\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-21/jpmorgan-kinexys-expands-programmable-gbp-treasury-sweeps\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-04T16:36:05.172935Z\",\"title\":\"JPMorgan Kinexys Completes Multi-Currency Intraday FX Settlement Pilot Across London and Singapore\",\"url\":\"https://www.reuters.com/technology/jpmorgan-kinexys-completes-london-singapore-intraday-fx-pilot-2026-12-04/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-04T16:36:05.172935Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-04T16:29:05.172935Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"J.P. Morgan said on December 4, 2026 that its Kinexys platform completed an institutional intraday foreign-exchange settlement pilot linking corporate treasury desks in London and Singapore, settling EUR, GBP, and USD legs over its permissioned bank deposit ledger.\",\"title\":\"JPMorgan Kinexys Completes Multi-Currency Intraday FX Settlement Pilot Across London and Singapore\",\"url\":\"https://www.reuters.com/technology/jpmorgan-kinexys-completes-london-singapore-intraday-fx-pilot-2026-12-04/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:20.526964+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5948da59338d41309263b058ab9a22b6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.jpmorgan.com/kinexys/news\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b36831edbbc87d2ad827b64f9cb54fc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2c624ad0b0e245779eff910a7eb13cff",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://layerzero.network/blog\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368320754487d2914a7664eb9a570f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_470a8d6ba2b148e3b8f78769634b59f7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://raw.githubusercontent.com/LayerZero-Labs/kinexys-oft-adapter/main/README.md\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368320754487d2b5c50b39d29816e7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22491,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 99,
+          "total_tokens": 22590,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0f66dac2cd5164c6016b36831ce92887d2be98760dee416b1c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734621,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22491,
+    "tokens_out": 99,
+    "created_at": "2026-12-31T16:30:24.794404+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5948da59338d41309263b058ab9a22b6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:30:24.799861Z\",\"title\":\"Fetched page\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:24.799861Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":833,\"source_class\":\"SECONDARY\",\"text\":\"Kinexys by J.P. Morgan — Press Releases & Insights December 26, 2026 16:29 UTC Kinexys by J.P. Morgan — Newsroom  - December 12, 2026: Kinexys Digital Payments Expands Programmable GBP Treasury Sweeps to Additional European Corporate Clients - November 29, 2026: Kinexys Completes Multi-Currency Intraday FX Settlement Pilot Across London and Singapore Desks - November 04, 2026: Kinexys Digital Assets Surpasses $1.5 Trillion Cumulative Tokenized Repo Volume - October 17, 2026: J.P. Morgan Publishes Institutional Interoperability Technical Paper on Privacy-Preserving Settlement Rails \",\"title\":\"Fetched page\",\"url\":\"https://www.jpmorgan.com/kinexys/news\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:24.803863+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2c624ad0b0e245779eff910a7eb13cff",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:30:24.808711Z\",\"title\":\"Fetched page\",\"url\":\"https://layerzero.network/blog\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:30:24.808711Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":978,\"source_class\":\"SECONDARY\",\"text\":\"Blog | LayerZero December 16, 2026 16:29 UTC LayerZero Blog — Latest Posts  - December 16, 2026 — Ecosystem & Stargate Migration Update: Cumulative Buybacks Cross 2.91M ZRO - November 25, 2026 — 21X AG Completes Regulated Trading Pilot on Private Zero Instance at 10,000 TPS - November 13, 2026 — Ecosystem Update: Migration of Core Governance Multisig to OneSig - October 20, 2026 — Anchorage Digital Selects LayerZero as Interoperability Partner for Issued Stablecoins - September 27, 2026 — Introducing ATLAS: Fee Rebates and Buy-and-Burn Economics for Zero - September 14, 2026 — Protocol Pricing Updates: Stargate OFT Fee Cap and Executor Minimum Fee - July 4, 2026 — The ZRO Token: Supply, Strategic Partner Unlocks, and Foundation Re-Lock \",\"title\":\"Fetched page\",\"url\":\"https://layerzero.network/blog\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:24.811049+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_470a8d6ba2b148e3b8f78769634b59f7",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:24.816108+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 16,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoMjWR-1pt7Fc0_w6DxrV7Cz7UUglBKGFG5hbYoZmemWMzupUXfOWGNSCP_TqVR3zDI8b30tXOCKJI5ZurdBaelHdOAK63IQh0oTudNuE3stZhror8KSFNH2YxX14235E3BgCPTRLcYV5-0-A03tn5Mm_cBD8G2ZzjpGsVBZCm73EXNkH6j-RGro7OyfZmkfbtcfb1_o97HF2SdhI-tqM6ecYP1j4WTsXElJ_TIuLtooMRnQ0PoZ5YArA_9PKYt_Catf-8kby_PY8qVDtaDdhdMOki4c8HBfKgR1WZLU2xTq5M28Ir40yLDLzSnosYSczU5yIswV64gweo6_bjpbuFt5kmDeM6jRJL0xQApmz9n9zeE70I9Qf6qj6SVG9JaHgN5Wz24rZBQcZEih_CDsajOliotw1uvYP6UnNrph4fQjJcJaw74uqp0xf_9e0PryPtQcooeN6DFep1WSv15dyGDU0KsuccX_kFDAqm8cm6XJ13F_1XZ74VHK_-jLc2MbbuEUFTV5f7N6klwmduNh5pm8IfzhbG8DkP9E9bUCK4NlVjOAnBFMyG7r3EnFyQ-EdxTVykWATl2v6D-rt2N34Vfjofh4Ga-jlRPYfXkWDqUrTxAdZ2Ih7WOxkJeDQFAojyDilLZs_pxbFgcCFi1IM4hpyXyREEgyYORzlTCygp6jHkwgeyFa__R4-ZiE-Qx8TtErLo28zm3EhzW9VCZBsyR2aO301AA7y-gSLtA8esLchrfAW07SYFTgoumSmSacIQJmLhZq-erqTLB8QAIesPbX-Q3Av89sdR3eQLbgYlDPngXHUIn9cjNbU18hd1OMv0EbiAhGqTz3nUqJifxbcdIJeaDsTaG_ZeEANwEbSs1O1C6F-5uA3JnuWpEya_4SIqjnUiw_8elhL3SBF5odZC_GF6MaIX0WfIe2lSO_3Yvd_UFno1xlvCtAu7F05k3FnO--gOz-xJUrAjNUUravnU0bMszMphK7HderU7bgPvSxbw6MGmFtGtCp8_sN8KiM9YjDUNUIql-hPed0Qg02FKe--8YfJJioACxTR_VHtne9xBGgEjdH1gAfHsWwixtG-zMs0NJrsHEJXBMVA6a4izBjEczYccVClB4yFnJR0-_pAv1x8c2A_BHapQxuNfkXsPoto7bRElieBbCvlt5FcqBfn0TdCnSTv4NomA1K3CpgLhLXAwl66Pzq3naJeWZPtT80VVY-Shn-Sv-lUHGZ71oMwurl2NBuYGvevPR0_Fk-Os6oMKfz_trH4pg8xEqX5roaViHRCqUUzwUMjO208FL7czl2RLRXOSKq9rYnZ0YN2S2ohbMDmysdYmgr-PrttqRWo61B1Zb5HQuUbukXFQ97kqHPz2J08E5wsyw2UHpkEiy929v6JtqRUahkTs5vQKSLuX033Fm655mcFQf0kAbhZGG7GLP7TTI2qOP3_ztQAXtY8FyGDF0veOtEkF2HsjpdV-OKaFc61ZMxMTMICadSY3UPQwO5rdnS5OSfeVqEfgrW1Wt4hJrz8uJSrV7P-BK70qWFr7ZcwA9qU0vKPhUfSkfnRmOC6OuGKz95dMFT5aXzaoABpHjlzP5F9z2ao5K1uPtvC0FzzI2d-iNv_EhBxxpfcqa6GErLgPdsC0ZzQSIlxFtlsYc-EIrST3qKuBv9oJ4w3K67gc1aAsiiAtpmNv0fZ8xOJ1f3pXV7KUTZEpCxqK5LeFg0AJ_2GYkTyGtZofph1-dZUIbCCI5dgkFmq5vyjvvHHmHbr0Ltz3U9R385vAJsyf3hAQQpExn4coK78X5e7kp7sU8DQQGAtun42Xhc3aTgR6hDK5WNi6RFU6WSIxkTQ93ewlRK0cB9Pox_WvUiRVldkz1uTqzbppofKKfmwVPji0tp--KPPV7Lfetu_vw5zrG1mBxvfl0ATatzaPd7iCY-FlSfBHhhx6tIgiIh0o_fGTzPa3RImVEUab-ysSx-SQeXcUBqWV65RvX7vm-6Kp9YuEW0_kbVh0cXjoTM27E4T-in6MlFdSP7bRpAQAAA1cvlfbp6n7OG3Hcpe0U78CV4gyl6R695uk7IZ4Eej5heUpaGkpJ9obuDFEN-cdsVmacYjzMY1OlpO_yhQBuOmhPIY_zclez138oLMY98Rdy563yUX81AFn3xruVpZb2_qyeglkVIVECkexaptdSjPqn9ReyIj5pITIQmqwAGYW6vlVLGViTDx4iLwY4XKlboF7-YL8ySHVhuOMU1Q7afz6u17aukaygs1QIBk_uYCVv07EHKg87h382QKGfCxnZl45uVZ_WtPAo0Dvl-Zm6SdM67M2f5NiG5gHg6LTFgDqKYfCoEEFOTOl8vKdelarvMa-61ShoonEAyBjI1I7UGEPCQA7cHua6T1yvJvlV-sExQwAMoWysgrkLdUuaALUr9EF_VJo2ufMPbqesuHDFsaX8DA6Xi3jfL6ytYG8PagufV8LQCwUaXPR3a2zDuZAhh9a6PFVnXgq0sl5YZLTOb99Sr4eZYrF48XlBRijidmc4zJQvPcmCoutRCz3kT4Gn4i9LV--e9ZClWe1oU1cxpNkQS-Q6HHtT2lL6YOb1Re-x41examTvSnUZdXrgErBWy_-590HkiWLnAy4m7PzfZId3hPrWFF7pe4j9xl2IuVQ8iJkgz4t3TmAOn7flzUVPCrKCxowV0FVav0mOGE9_hgJp5mzFEDqPQqFcxzCguS64lDIA4dqsUn1hLvlOZMLJDTwB2rmcUUyUspiV0u5jalEl49C3k8Koc7R1vEzOrQOm5DyQOnBWR5_oUnqc-VTa8q6tyxYnVdl12eOdJePW_0Jywm9uV3sHFYQXFXJTb4iTCbvD4_DAkG9r7s-2AjC1510ISDRc_raIQjwrY1AxfBnovaaeuZkuJDKu6ZGds0PHd1eodcHelwQInrmjR8qdBk7q2bMg56Ayz-jh78KlmsYtIzf-nRz0Hj8gBZ3WTZ3SzYkhakkXPln9OCgbT6CMz9JrBC4VBsAXadVMvkB06dXrN3oZdpxXDDGuO3eMIc6zBO8F8PqVR9fHfcUumDZYG5q-k6lt00eT__STRCwUY0sBnbxV8pGdCbUYWc_n3yJ7pfoeARtzQfnMY8PBs9kgrYob-ul4jn-KM6hQi_OVd6G2w2PU032Tvg9VZ04lz7w1KW8wtoEqYVGg7pFnwgVGBeNPOPWGs3PTVYBDi7kR4q4e5_M8_81gjFur1bN1In1Bl5vYZz1n5xfgEYo1slmI-eX6S1aUTA8it8DLv3onwDF6NP8S3rwxAZs9WmO35BiPFRnZ_SYXKY_pCE3v6EsM-X_Ebi0yE34cmr0cEtk_TTpRjzCvFI-DzFyWjYfPxTpOxEVZ0TACDVeR-C_oihowXQTAAz_PmZ9sRef_3cgnW1fEuheeDkqxaJ2GS2KptjY-m242W0yy-_5AcxGbgz9to19zfBkGx0Yyc7WGow9sAtDH4WYMuQhU2pST4Prf5Jm3sx-r195NleOtdo4fXytygj-q_sYMyo9OXqKB30s7drKX7ryTRqjADDyRp-uKjbjMthoups4a9O1AJrnFm045Soq2GqgDRWdfTCKiyuWz8h66JjlMGvWNntltKorT4p9hvJa1qRI30Y6_5o99jABw3PRHgicWFjlzIW6bcHpIgQueuA6BGvnvWpOQDcE1sLit0z-jKHRJ_DDiZWq8FQSs7Q8qbcl6K8eCSOSn2S0M6kMdETpgB4ZBaPq8yP1Qz62XUQRgYZJu4Fz5TWZIAzK2BOuxAHuKkgW6FnFcPr9gDj1EtO-w5yD8m5iO7cxh_FPvuZCxh_7WyceFYPwFSLBV4xZN7qNrurg3I1R9wJu5eUNAkUAtwar5iscr58mcnzCWWKC1oyrGA5smrA6PPKsxGtjzbnTym6w83x9Gq0R7DxixQmuYMX7D3UujOFUKcPN3cg3a2WGMdSX_qheUknbhzQAeRbR35L2WpwntQtEMh1IGd3kvznwgHp9g70nxj7do4EXUIvyUuUYjDwk-gBjTEPSPesS9SGA5vI73o0eN5mIiHofj2Pw1Ujp-znAkJMVVxOqTNz-qV11JPWjshSt8WOjehNkHoa6vNuSitZw7jAybz0gWenHI_aTslhV2UxxUuvqqkb19QOxs1Ahblj6HrbaMDaLoPM-go8r0usd2f7rGN1NO3z7KTbcBKQ5sShP4KHHFo4FNiq9A45vigj327jklGH0M5Xelb8OeV"
+          },
+          "extra": {
+            "openai-item-id": "rs_0f66dac2cd5164c6016b368322a53c87d2a9f5dd25977764f2"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5553b287ad0a4e36957ad7b1ac112230",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"LayerZero Labs says its December 31 prototype uses a mock ledger and does not represent a JPMorgan agreement, endorsement or live deployment. The reported rally alone gives holders no reason to act: there is no confirmed settlement volume, launch date or new demand for LayerZero (ZRO).\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"LayerZero Labs published an experimental OFT adapter using public Kinexys payment specifications, not evidence that JPMorgan adopted LayerZero for settlement.\",\"text\":null,\"token_ids\":[\"layerzero:ZRO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0f66dac2cd5164c6016b368323de6c87d288bd5a04f4f9d05a",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 23255,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 146,
+          "total_tokens": 23401,
+          "completion_token_details": {
+            "reasoning_tokens": 9
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0f66dac2cd5164c6016b368321917087d29fd116d411fa405f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734625,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 23255,
+    "tokens_out": 146,
+    "created_at": "2026-12-31T16:30:29.60478+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6EZQ0NB7S98HD9615T8Z6J",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5553b287ad0a4e36957ad7b1ac112230",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:30:29.646563+00:00"
+  }
+]

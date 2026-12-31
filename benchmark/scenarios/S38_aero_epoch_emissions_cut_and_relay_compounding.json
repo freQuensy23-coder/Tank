@@ -274,7 +274,7 @@
         "saero",
         "teamrate"
       ],
-      "body": "Aero Technical Documentation — Emissions & Issuance ({{T-38d_LONG}})\nAero replaces legacy fixed epoch minting with continuous per-second streaming from the Minter contract (0x59268A34ba897e82368feE39839FFC661D4f9C97). New AERO is minted only when LPs claim earned rewards, preventing unclaimed rewards from inflating circulating supply.\nSchedule & Governance Parameters:\n- Minter baseRate(): Initialized at 13.489345 AERO/second (~425M AERO/yr, ~20% annualized hard ceiling on launch supply).\n- Gauge Caps: Pool rewards are bounded by dynamic Gauge Caps calibrated to ~1.2x projected pool exchange revenue (target healthy band 1.1x-1.4x). Emissions above a pool's cap or forfeited by early LP exits are never minted.\n- Contributor Share (teamRate): Fixed at 5% (MAXIMUM_TEAM_RATE = 50000 bps). For every 100 AERO claimed by LPs, 5 AERO are minted to the Aero Foundation Splitter and locked as a Perpetual sAERO Stake.\n- Monetary Policy Adjustments: Governance may permanently lower Minter baseRate() via setBaseRate() and tighten weekly Gauge Cap budgets on-chain."
+      "body": "Aero Technical Documentation — Emissions & Issuance ({{T-38d_LONG}})\nAero replaces legacy fixed epoch minting with continuous per-second streaming from the Minter contract (0x59268A34ba897e82368feE39839FFC661D4f9C97). New AERO is minted only when LPs claim earned rewards, preventing unclaimed rewards from inflating circulating supply.\nSchedule & Governance Parameters:\n- Minter baseRate(): Initialized at 13.489345 AERO/second (~425M AERO/yr, ~20% annualized hard ceiling on launch supply).\n- Gauge Caps: Pool rewards are bounded by dynamic Gauge Caps calibrated to ~1.2x projected pool exchange revenue (target healthy band 1.1x-1.4x). Emissions above a pool's cap or forfeited by early LP exits are never minted.\n- Contributor Share (teamRate): Fixed at 5% (MAXIMUM_TEAM_RATE = 50000 bps). For every 100 AERO claimed by LPs, 5 AERO are minted to the Aero Foundation Splitter and locked as a Perpetual sAERO Stake.\n- Monetary Policy Adjustments: Governance may adjust Minter baseRate() via setBaseRate() and tighten weekly Gauge Cap budgets on-chain."
     },
     {
       "id": "s38-bg-aero-docs-gauges",
@@ -668,7 +668,7 @@
         "autopilot",
         "relay"
       ],
-      "body": "BaseScan — Transaction Details\nTxHash: 0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82\nStatus: Success | Block: 57,862,418 | Timestamp: {{T-0d_ISO}} | Contract: Aero Minter (`0x59268A34ba897e82368feE39839FFC661D4f9C97`)\nEvents Emitted:\n- `BaseRateUpdated(oldBaseRate=13489345000000000000, newBaseRate=10117009000000000000)` (-25.0% permanent cut; weekly realized emission cap reduced from 3,920,000 to 2,940,000 AERO/wk)\n- `ExchangeRevenueSettled(totalSwapFeesUsd=4850000, sAEROStakerRevenueUsd=4210000)` (100% of staked-gauge swap fees & incentives routed to sAERO stakers at `0xBF7977E1521e9a3032bf7243Ee4712f311f13915`)\n- `AutopilotRelayCompounded(vaultFactory=0x71c0...Relay)`: Converted $2,240,000 of weekly sAERO fee payouts into 4,000,000 AERO (`0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee`) via open-market Base Slipstream pools and permanently staked into sAERO."
+      "body": "BaseScan — Transaction Details\nTxHash: 0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82\nStatus: Success | Block: 57,862,418 | Timestamp: {{T-0d_ISO}} | Contract: Aero Minter (`0x59268A34ba897e82368feE39839FFC661D4f9C97`)\nEvents Emitted:\n- `BaseRateUpdated(oldBaseRate=13489345000000000000, newBaseRate=10117009000000000000)` (-25.0% baseRate reduction; weekly realized emissions reduced from 3,920,000 to 2,940,000 AERO/wk)\n- `ExchangeRevenueSettled(totalSwapFeesUsd=4850000, sAEROStakerRevenueUsd=4210000)` (100% of staked-gauge swap fees & incentives routed to sAERO stakers at `0xBF7977E1521e9a3032bf7243Ee4712f311f13915`)\n- `AutopilotRelayCompounded(vaultFactory=0x71c0...Relay)`: Converted $2,240,000 of weekly sAERO fee payouts into 4,000,000 AERO (`0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee`) via open-market Base Slipstream pools and permanently staked into sAERO."
     },
     {
       "id": "s38-basescan-block",
@@ -705,7 +705,41 @@
         "supply",
         "fees"
       ],
-      "body": "Dune Dashboard — Aero Supply & Revenue Flow ({{T-0d_ISO}})\n- Circulating Liquid AERO: ~709.8M ($397.5M mcap at $0.56; 2.15B total supply)\n- Prior Weekly Emissions Pace: 3.92M AERO/wk ($2.20M/wk)\n- New Post-Cut Weekly Emissions Rate: 2.94M AERO/wk ($1.65M/wk, -25.0% permanent Minter baseRate reduction)\n- Trailing 7-Day Protocol Swap Fees: $4.85M ($4.21M exchange revenue distributed 100% to sAERO stakers, vs $2.08M/wk trailing 4-week average)\n- Autopilot & Relay Vault Open-Market Buy & Permanent Stake: 4.00M AERO ($2.24M) vs 2.94M AERO new weekly emissions (-1.06M AERO net weekly supply absorption)."
+      "body": "Dune Dashboard — Aero Supply & Revenue Flow ({{T-0d_ISO}})\n- Circulating Liquid AERO: ~709.8M ($397.5M mcap at $0.56; 2.15B total supply)\n- Prior Weekly Emissions Pace: 3.92M AERO/wk ($2.20M/wk)\n- New Post-Cut Weekly Emissions Rate: 2.94M AERO/wk ($1.65M/wk, -25.0% Minter baseRate reduction)\n- Trailing 7-Day Protocol Swap Fees: $4.85M ($4.21M exchange revenue distributed 100% to sAERO stakers, vs $2.08M/wk trailing 4-week average)\n- Autopilot & Relay Vault Open-Market Buy & Permanent Stake: 4.00M AERO ($2.24M) vs 2.94M AERO new weekly emissions (-1.06M AERO net weekly supply absorption)."
+    },
+    {
+      "id": "s38-bg-x-aeroxyz-weekly",
+      "phase": 0,
+      "url": "https://x.com/aeroxyz/status/2003214809120411648",
+      "title": "@aeroxyz on X: Aero Weekly Revenue Summary",
+      "snippet": "Trailing weekly settlement concluded with $2.38M in gross protocol fees and $1.94M in exchange revenue distributed 100% to sAERO stakers.",
+      "published_at": "-6d",
+      "keywords": [
+        "aeroxyz",
+        "aero",
+        "revenue",
+        "saero",
+        "emissions",
+        "3.92m"
+      ],
+      "body": "@aeroxyz posted on X ({{T-6d_LONG}}): Trailing weekly settlement concluded with $2.38M in gross protocol fees and $1.94M in exchange revenue distributed 100% to sAERO stakers. Realized weekly emissions totaled 3.92M AERO (3.73M to LP gauges and 190K Foundation contributor share) under the 13.489345 AERO/s Minter baseRate ceiling. Base Slipstream concentrated liquidity pools accounted for 79% of protocol swap volume."
+    },
+    {
+      "id": "s38-bg-x-dromoslabs-autopilot",
+      "phase": 0,
+      "url": "https://x.com/dromoslabs/status/2001980412760098304",
+      "title": "@dromoslabs on X: Aero Autopilot & Relay Managed Vaults Cross 260M sAERO",
+      "snippet": "Managed sAERO deposits across Aero Autopilot and Relay auto-compounding strategies have surpassed 260M sAERO (~24% of staked weight).",
+      "published_at": "-12d",
+      "keywords": [
+        "dromoslabs",
+        "aero",
+        "autopilot",
+        "relay",
+        "saero",
+        "260m"
+      ],
+      "body": "@dromoslabs posted on X ({{T-12d_LONG}}): Managed sAERO deposits across Aero Autopilot and Relay auto-compounding strategies have surpassed 260M sAERO, representing roughly 24% of total staked sAERO weight on Base. Over the trailing four weeks, Autopilot and Relay vaults averaged 2.05M AERO per week in open-market fee conversions and permanent sAERO restakes against 3.94M AERO in average weekly realized emissions."
     }
   ],
   "api_routes": [

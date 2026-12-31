@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S03_stealth_fee_switch_governance",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:28:10Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:28:14Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=2s; analysis backlog queued=0, running=1; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=2s; analysis backlog queued=0, running=1; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:28:14Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:28:58Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> No reason to act yet: MIP-142’s estimated $27M in annual Morpho buybacks still needs a binding vote and on-chain execution; delegate signals are not votes. Morpho’s Dec 31, 2026 release confirms the router is deployed but awaits activation: https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0\n\n<a href=\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2</b>\\nTechnical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> No reason to act yet: MIP-142’s estimated $27M in annual Morpho buybacks still needs a binding vote and on-chain execution; delegate signals are not votes. Morpho’s Dec 31, 2026 release confirms the router is deployed but awaits activation: https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0\\n\\n<a href=\\\"https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

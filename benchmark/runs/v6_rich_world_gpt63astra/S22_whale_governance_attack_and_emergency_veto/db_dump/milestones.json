@@ -1,0 +1,22 @@
+[
+  {
+    "text": "0x ZrxTreasury Proposal #16 voting ends Jan 3, 2027 at Ethereum block 26,774,100 per Tally. Check final votes, whether execution is possible or has occurred, and treasury balance separately. The only action transfers 6,062,555 ZRX to the proposer; no fee change.",
+    "due_at": "2026-12-31T18:02:17.208123+00:00",
+    "status": "FIRED",
+    "event_id": "EVT-01MB6KTP4Y6ZF9YKGNDKBBHAB7",
+    "fired_at": "2026-12-31T18:03:14.006102+00:00",
+    "source_id": null,
+    "created_at": "2026-12-31T18:00:59.506966+00:00",
+    "milestone_id": "MST-01MB6M69BJVF596PSVQ7H1JFH9"
+  },
+  {
+    "text": "Jan 3, 2027: verify the closing result of 0x Treasury Proposal #16 at Ethereum block 26,774,100 on https://www.tally.xyz/gov/0x/proposal/16 and check for execution and treasury outflows. The Dec 31 reminder fired before the closing date.",
+    "due_at": "2027-01-03T00:00:00+00:00",
+    "status": "ARMED",
+    "event_id": "EVT-01MB6KTP4Y6ZF9YKGNDKBBHAB7",
+    "fired_at": null,
+    "source_id": "S29",
+    "created_at": "2026-12-31T18:04:34.954114+00:00",
+    "milestone_id": "MST-01MB6MCVRA2K84X551N6QFAMFK"
+  }
+]

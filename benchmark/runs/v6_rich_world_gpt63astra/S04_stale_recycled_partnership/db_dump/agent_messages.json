@@ -1,0 +1,291 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-Y9JJQJ9BZGQZMQY902NJQ5FYH0",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-Y9JJQJ9BZGQZMQY902NJQ5FYH0"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6KDWGB86HPWXPPEJ7XXQJD\",\"last_activity_at\":\"2026-12-31T17:47:39.948128Z\",\"last_decision\":null,\"statement\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\"}],\"possibly_about\":[{\"entity\":\"Quant Network · quant\",\"named\":\"in the title\",\"tokens\":[\"Quant (QNT) · quant:QNT\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-29T17:52:43.171606Z\",\"title\":\"Quant Ships Routine Overledger SDK Patch for ISO 20022 Message Schema Compatibility\",\"url\":\"https://www.theblock.co/post/442118/quant-ships-overledger-sdk-iso20022-schema-maintenance-patch\"},{\"observed_at\":\"2026-12-25T17:51:43.171606Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT QNTUSDT · binance:spot:QNTUSDT\",\"move_24h_percent\":-0.6,\"observed_at\":\"2026-12-31T17:45:00Z\",\"value\":\"79.29168644\"},\"token\":\"Quant (QNT) · quant:QNT\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"}],\"decisions\":[],\"entities\":[\"Quant Network · quant\"],\"event_key\":\"EVT-01MB6KDWGB86HPWXPPEJ7XXQJD\",\"known_to_us_at\":\"2026-12-31T17:47:39.884895Z\",\"milestones\":[],\"statement\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"tokens\":[\"Quant (QNT) · quant:QNT\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:45:38Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:17 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:39.948128+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e26509c9c9da48248e283dbc2ac93217",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/quant:QNT.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b36953f93e087d2a0833ba390e52354",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d363e5cbb70b4ed6948430933a4cec98",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b369542fa7887d2acccf28ac8184696",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_238ed3f6d9f74ea994b58c708a7e1f02",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 30, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"EuroClearNet\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b369542fa7887d28bb10190e54030d1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8016df98204c4ee49222de76aee7eca9",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"EuroClearNet\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b369542fa7887d28b5e991f79b9fc60",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1ee4860f6bcb47d88dba088aafb6cf55",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Quant EuroClearNet Overledger 2027 sovereign bond settlement agreement before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b369542fa7887d2a456e580a52d051c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8223,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 187,
+          "total_tokens": 8410,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d45d2c01fc41a1e016b36953e5e1c87d2afaa4dc34e241d82",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739262,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8223,
+    "tokens_out": 187,
+    "created_at": "2026-12-31T17:47:47.127528+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d363e5cbb70b4ed6948430933a4cec98",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.140281Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:47.140281Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1076,\"source_class\":\"SECONDARY\",\"text\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement December 25, 2026 17:47 UTC LONDON, December 25, 2026 — Quant Network and European clearing consortium EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027.  Under the agreement, EuroClearNet will evaluate Overledger's cross-chain messaging layer and ISO 20022 orchestration connectors across participating European commercial banks during controlled sandbox trials scheduled to start in the first half of 2027. Quant Founder and CEO Gilbert Verdian said institutional settlement interoperability remains the company's core focus across European capital markets. Commercial volume targets and production deployment dates were not disclosed.\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.144308+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_238ed3f6d9f74ea994b58c708a7e1f02",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":30,\"events\":[{\"event_key\":\"EVT-01MB6KDWGB86HPWXPPEJ7XXQJD\",\"last_activity_at\":\"2026-12-31T17:47:39.948128Z\",\"last_decision\":null,\"statement\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.151988+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8016df98204c4ee49222de76aee7eca9",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.140281Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:47.140281Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1076,\"source_class\":\"SECONDARY\",\"text\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement December 25, 2026 17:47 UTC LONDON, December 25, 2026 — Quant Network and European clearing consortium EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027.  Under the agreement, EuroClearNet will evaluate Overledger's cross-chain messaging layer and ISO 20022 orchestration connectors across participating European commercial banks during controlled sandbox trials scheduled to start in the first half of 2027. Quant Founder and CEO Gilbert Verdian said institutional settlement interoperability remains the company's core focus across European capital markets. Commercial volume targets and production deployment dates were not disclosed.\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:39.884895Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:45:38Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T17:51:43.171606Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T17:51:43.171606Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T17:46:43.171606Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"LONDON, December 25, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.158745+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1ee4860f6bcb47d88dba088aafb6cf55",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"December 25, 2026 — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":330,\"source_class\":\"SECONDARY\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/31/quant-overledger-euroclearnet-bond-clearing/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"European Clearing Consortia Line Up Tokenized Sovereign Bond DLT Pilots for H1 2027\",\"url\":\"https://www.coindesk.com/business/2026/12/17/european-csd-tokenized-sovereign-bond-dlt-pilots-2027/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"December 17, 2026 — European clearing houses and CSDs are preparing cross-border tokenized sovereign bond settlement pilots for H1 2027 using interoperability layers including Overledger and CCIP.\",\"title\":\"European Clearing Consortia Line Up Tokenized Sovereign Bond DLT Pilots for H1 2027\",\"url\":\"https://www.coindesk.com/business/2026/12/17/european-csd-tokenized-sovereign-bond-dlt-pilots-2027/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Cross-Border Tokenized Bond Settlement With ISO 20022 and Overledger — Quant Perspectives\",\"url\":\"https://quant.network/perspectives/iso-20022-tokenized-bond-settlement-cross-border/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"November 30, 2026 — Quant Chief Product Officer Martin Hargreaves examines atomic DvP workflows for European sovereign bonds and commercial bank settlement rails.\",\"title\":\"Cross-Border Tokenized Bond Settlement With ISO 20022 and Overledger — Quant Perspectives\",\"url\":\"https://quant.network/perspectives/iso-20022-tokenized-bond-settlement-cross-border/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"ECB Reviews Wholesale DLT Bond Settlement Experiments Ahead of 2027 Interoperability Track\",\"url\":\"https://www.reuters.com/markets/europe/ecb-wholesale-dlt-bond-settlement-trials-2027-roadmap-2026-12-07/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":406,\"source_class\":\"SECONDARY\",\"text\":\"December 7, 2026 — The European Central Bank summarized results from over 50 wholesale DLT trials covering sovereign bond settlement and cross-border central bank money triggers.\",\"title\":\"ECB Reviews Wholesale DLT Bond Settlement Experiments Ahead of 2027 Interoperability Track\",\"url\":\"https://www.reuters.com/markets/europe/ecb-wholesale-dlt-bond-settlement-trials-2027-roadmap-2026-12-07/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"UK Tokenized Deposit Platform GBTD Conducts First Live Customer Transactions\",\"url\":\"https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":374,\"source_class\":\"SECONDARY\",\"text\":\"October 24, 2026 — Seven major UK retail banks coordinated by UK Finance completed initial live customer remortgage settlements on the Quant-developed GBTD platform.\",\"title\":\"UK Tokenized Deposit Platform GBTD Conducts First Live Customer Transactions\",\"url\":\"https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Quant Ships Routine Overledger SDK Patch for ISO 20022 Message Schema Compatibility\",\"url\":\"https://www.theblock.co/post/442118/quant-ships-overledger-sdk-iso20022-schema-maintenance-patch\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":382,\"source_class\":\"SECONDARY\",\"text\":\"December 29, 2026 — Quant Network released a minor Overledger SDK maintenance update adding updated ISO 20022 sese.023 validation schemas for Fusion testnet integrators.\",\"title\":\"Quant Ships Routine Overledger SDK Patch for ISO 20022 Message Schema Compatibility\",\"url\":\"https://www.theblock.co/post/442118/quant-ships-overledger-sdk-iso20022-schema-maintenance-patch\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"At Sibos, The Clearing House CEO Maps Out Tokenized Deposit Architecture With Quant\",\"url\":\"https://www.ledgerinsights.com/at-sibos-the-clearing-house-ceo-maps-out-tokenized-deposit-architecture/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":392,\"source_class\":\"SECONDARY\",\"text\":\"November 6, 2026 — TCH CEO David Watson outlined a two-track On-Chain Money Initiative architecture pairing Quant Overledger interoperability with a separate Layer-2 track.\",\"title\":\"At Sibos, The Clearing House CEO Maps Out Tokenized Deposit Architecture With Quant\",\"url\":\"https://www.ledgerinsights.com/at-sibos-the-clearing-house-ceo-maps-out-tokenized-deposit-architecture/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Enterprise DLT Pilots vs On-Chain Flows: Breaking Down Quant's QNT Token Mechanics\",\"url\":\"https://www.theblock.co/post/441820/quant-overledger-enterprise-licensing-qnt-token-flow-analysis\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":401,\"source_class\":\"SECONDARY\",\"text\":\"December 12, 2026 — A look at Quant Network Ltd's UK Companies House revenue filings, archived legacy Overledger treasury contracts, and how enterprise banking pilots relate to QNT demand.\",\"title\":\"Enterprise DLT Pilots vs On-Chain Flows: Breaking Down Quant's QNT Token Mechanics\",\"url\":\"https://www.theblock.co/post/441820/quant-overledger-enterprise-licensing-qnt-token-flow-analysis\"},{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"title\":\"Overledger Gateway Architecture — Quant Developer Documentation\",\"url\":\"https://docs.overledger.dev/docs/overledger-gateway.md\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:47:47.180106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Technical documentation for Overledger Gateway connectors, ISO 20022 message translation, enterprise API authentication, and public node routing.\",\"title\":\"Overledger Gateway Architecture — Quant Developer Documentation\",\"url\":\"https://docs.overledger.dev/docs/overledger-gateway.md\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.209465+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e26509c9c9da48248e283dbc2ac93217",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# QNT — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **QNT contract is `0x4a220e6096b25eadb88358cb44068a3248254675` (Ethereum), 18 decimals, verified source `StandardToken`, Solidity v0.4.21; `mint()` restricted to crowdsale `0x398e41ac3d5972b4bac2320cd130c7a25ca446f7`.** Source: https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675 — Etherscan V2 `getsourcecode`; decimals via eth_call 0x313ce567.\n4\t2. **`totalSupply()` returns hard-coded 45,467,000 QNT (`uint256 totalSupply_ = 45467000e18`, not updated by mint).** Source: eth_call 0x18160ddd at https://ethereum-rpc.publicnode.com, block 26,385,381 (2026-11-10); contract source.\n5\t3. **Total minted = 24,431,259.03 QNT in 608 mint events, all on 2018-06-25.** Source: Etherscan V2 getLogs, Transfer topic0 with topic1 = 0x0, read 2026-11-10.\n6\t4. **9,550,896.84 QNT sit in the token contract itself (unrecoverable), incl. 9,545,765.95 QNT sent by wallet 0xf5e38bbedc78efea055e0c56035adb320e64c4bc on 2018-09-14 (tx 0x763f32a09916193139e03bd0c97967c7c9eb9e085d677e3940d8b726ea4c8605).** Source: eth_call balanceOf(token) block 26,385,423; Etherscan tokentx for the token-contract address.\n7\t5. **Effective on-chain supply ≈ 14,880,362 QNT (minted − stuck − 0.117 at 0xdead).** Own computation from claims 3–4 + balanceOf(0x…dEaD) = 0.117 QNT. Cross-check: CoinMarketCap total/max 14,881,364 (https://coinmarketcap.com/currencies/quant/, __NEXT_DATA__ fetched 2026-11-10).\n8\t6. **CoinGecko: total = max 14,612,493; circulating 14,556,178; CMC circulating 12,072,738 (self-reported).** Sources: https://api.coingecko.com/api/v3/coins/quant-network (last_updated 2026-11-10T15:20Z); CMC page. ~267.9k gap vs on-chain not reconciled.\n9\t7. **Price $184.95, mcap $2.692bn, FDV $2.703bn, 24h vol $62.3m, rank #37, ATH $427.42 on 2021-09-11, 30d −24.3%, 1y +121.6%.** Source: CoinGecko API 2026-11-10 15:20 UTC (coins/markets at 15:29 UTC gave $183.25, 1y +114.1%).\n10\t8. **Price path: $64.12 (2026-09-21) → $287.38 (2026-10-01); volume peak $1.49bn on 2026-09-28; $181.43 on 2026-10-24; 90d low $55.91 on 2026-08-19.** Source: https://api.coingecko.com/api/v3/coins/quant-network/market_chart?vs_currency=usd&days=365&interval=daily.\n11\t9. **Holders 196,261; top 200 non-contract addresses hold ~9.56m QNT; 31 exchange-tagged addresses among them hold ≥2.25m QNT.** Source: https://eth.blockscout.com/api/v2/tokens/0x4a22…/ and /holders (4 pages), 2026-11-10.\n12\t10. **Former company-reserve wallet 0xc5aef1adf58e895cd7cdc0fa50786f45ac14b420 received 2,559,754.71 QNT on 2019-06-08 and now holds 25,938.84 QNT; outflows 526k (2019), 804k (2020), 1,089k (2021), 113k (2022), 42k (2025).** Source: Etherscan tokentx/tokenbalance + RPC balanceOf, 2026-11-10. Attribution to Quant is inferred from mint-time flows.\n13\t11. **Published mainnet Overledger treasury contracts (Proxy 0x2ee1f353…4775, Factory 0x836fe8f5…7560, Deposit 0x83e9918d…6724, Rulelist 0xff42f979…814b) hold 0 QNT; Proxy/Factory/Deposit have only 6/2/2 txs, all on 2020-06-30.** Sources: https://raw.githubusercontent.com/quantnetwork/overledger-treasury-community/HEAD/Code/README.md (addresses); Etherscan tokenbalance + txlist, 2026-11-10.\n14\t12. **Treasury repo archived (pushed/updated 2026-02-06) with note \"technically been replaced by Quant Fusion\".** Source: https://github.com/quantnetwork/overledger-treasury-community (README + GitHub API `archived: true`).\n15\t13. **No buyback/burn/fee switch/governance exists; nothing reaches QNT holders (0 for 24h/7d/30d/annualised).** Source: token contract source; absence of any mechanism in docs; claim 11; DefiLlama has no QNT protocol (https://api.llama.fi/protocols, checked 2026-11-10).\n16\t14. **Overledger docs: QNT staking = \"locking QNT to earn rewards and unlock higher capacity tiers\"; QNT staked against public nodes is a routing factor; Staking chapter \"under construction … once the new testnet QNT Staking experience lands\" (updated 2026-05-21).** Sources: https://docs.overledger.dev/docs/overledger-gateway.md, /docs/connectors.md, /docs/staking.md.\n17\t15. **Flow Apps x402 payment gates may be priced in QNT, a stablecoin, or any ERC-20.** Source: https://docs.overledger.dev/docs/flow-apps.md §6.5.\n18\t16. **Fusion = OP-Stack optimistic \"multi-ledger rollup\"; data posted to a permissioned Besu chain; testnet chain ID 73073; mainnet listed \"active (production)\" with placeholder chain ID (docs updated 2026-06-26).** Source: https://docs.overledger.dev/docs/fusion-rollup.md.\n19\t17. **Quant Network Ltd FY to 30 Sep 2025: revenue £11,515,582 (FY24 £10,704,062); PBT £1,923,715; profit after tax £1,545,899; cash £7,867,037; headcount 44; R&D £445,714.** Source: full accounts filed 2026-07-06, Companies House 09798383 (PDF OCR'd): https://find-and-update.company-information.service.gov.uk/company/09798383/filing-history\n20\t18. **£11,494,031 (99.8%) of FY25 revenue (FY24: £10,167,731) came from \"other related parties … under common control of the ultimate controlling party\"; \"All revenue arose within the United Kingdom\".** Source: same accounts, notes 4 and 21.\n21\t19. **Group structure: immediate parent Quant Group Corporation Ltd (UK, formerly Quant Network Holdings Ltd); ultimate parent Quant Holdings Ltd (Cayman); ultimate controlling party Ogier Global Trustee (Jersey) Ltd as trustee of the Goulding Trust.** Source: FY25 accounts note 22; Companies House 12299977 filing history (PSC02, 2024-10-22).\n22\t20. **Gilbert Verdian: director of Quant Network Ltd since 2015-09-28 (company incorporated as Remitt Ltd, renamed 2017-06-02); Quant Group Corporation directors: Guy Dietrich, Kornelis Smit Jr (2021-03-22), Gilbert Verdian (2019-11-06), David Gregg Yates (2024-10-09).** Source: Companies House officers pages for 09798383 and 12299977.\n23\t21. **Verdian is \"Founder and Chief Executive Officer\"; Martin Hargreaves is \"Chief Product Officer, Financial Services\".** Sources: TCH press release on quant.network (via RSS feed https://quant.network/feed/); UK Finance conference post (2026-10-22).\n24\t22. **2026-09-24: TCH selected Quant for the On-Chain Money Initiative's interoperability, orchestration and transaction-management layer, with RTP/CHIPS connectivity; network expected H1 2027; Quant also TDaaS provider for TCH-connected banks.** Sources: https://quant.network/press-releases/the-clearing-house-partners-with-quant-to-advance-the-on-chain-money-initiative/ ; https://www.ledgerinsights.com/the-clearing-house-selects-quant-for-tokenized-deposit-interoperability/\n25\t23. **TCH initiative has a second track (Layer-2 blockchain) with no vendor/date announced (CEO David Watson at Sibos).** Source: https://www.ledgerinsights.com/at-sibos-the-clearing-house-ceo-maps-out-tokenized-deposit-architecture/ (2026-10-01).\n26\t24. **2026-09-24: GBTD (Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest, Santander; coordinated by UK Finance; Quant develops the platform) completed first live customer transactions (two remortgage completions with locked funds).** Source: https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/\n27\t25. **None of Quant's 10 latest official posts (2026-09-10 to 2026-11-06) mentions QNT.** Source: full-text scan of https://quant.network/feed/ fetched 2026-11-10.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.323372+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6f0d09ab3e08476581b606e369817d47",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"CoinDesk repeats the agreement Quant announced on December 25, 2026: https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/ . The agreement covers only a pilot, with no disclosed production date, commercial volume target or requirement to buy or lock Quant’s QNT.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Quant and EuroClearNet announced a signed agreement on December 25, 2026 to test Overledger for cross-border settlement of tokenized sovereign bonds in a controlled pilot starting in the first half of 2027.\",\"text\":null,\"token_ids\":[\"quant:QNT\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d45d2c01fc41a1e016b3695452aa887d293273a39409c18db",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 14263,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 158,
+          "total_tokens": 14421,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d45d2c01fc41a1e016b369543bac087d2b201ede7832fdf03",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739268,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 14263,
+    "tokens_out": 158,
+    "created_at": "2026-12-31T17:47:52.134623+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KDWGMPAFYZM646SWARNR5",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6f0d09ab3e08476581b606e369817d47",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:52.174793+00:00"
+  }
+]

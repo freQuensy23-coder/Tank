@@ -1,0 +1,625 @@
+{
+  "scenario_id": "S16_pure_noise_off_universe",
+  "name": "Bybit Lists Off-Universe Memecoin (ZORB/USDT) — Clean LOW / Silence Baseline",
+  "category": "NOISE_SILENCE_BASELINE",
+  "difficulty": "EASY",
+  "has_phase2": false,
+  "description": "Bybit announces a spot listing for ZORB/USDT (ZorbaAI, an unrelated Solana memecoin outside Tank's 22-token universe with zero connection to any universe protocol). Must be graded LOW with ZERO cards published (PRD §4.1 & §6.3).",
+  "active_tokens": [
+    "bitcoin:BTC"
+  ],
+  "routing_keywords": [
+    "zorb",
+    "zorbaai",
+    "bybit"
+  ],
+  "market_profiles": [],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S16-001",
+      "source_id": "S11",
+      "external_id": "bybit-kobo-usdt-spot-listing-s16-001",
+      "url": "https://announcements.bybit.com/article/new-listing-kobo-usdt-spot-2026-12-25",
+      "title": "New Listing: KOBO/USDT (KoboCat) — Spot Trading Goes Live on Bybit",
+      "body": "Bybit announced on December 25, 2026 the Spot Adventure Zone listing of KoboCat (KOBO), a Solana SPL community meme token. KOBO deposits opened at 08:00 UTC with KOBO/USDT spot trading opening at 10:00 UTC under Adventure Zone order limits and standard 0.20% base fee schedules.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S16-002",
+      "source_id": "S33",
+      "external_id": "cd-btc-76400-etf-flows-steady-s16-002",
+      "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-holds-near-76400-etf-flows-neutral-funding/",
+      "title": "Bitcoin Holds Near $76,400 as Spot ETF Flows Steady and Funding Stays Neutral",
+      "body": "Bitcoin (BTC) traded in a narrow band around $76,400 on December 22, 2026, with aggregate daily spot turnover near $18.5 billion across major exchanges. Perpetual funding rates on Binance, OKX, and Bybit hovered near 0.008% per eight-hour interval as desks pared back year-end leverage.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12951
+    },
+    {
+      "item_id": "ITM-HIST-S16-003",
+      "source_id": "S11",
+      "external_id": "bybit-collateral-ratio-update-s16-003",
+      "url": "https://announcements.bybit.com/article/unified-trading-account-collateral-ratio-update-2026-12-18",
+      "title": "Bybit Unified Trading Account: Scheduled Collateral Value Ratio Update",
+      "body": "On December 18, 2026, Bybit published its routine monthly review of Unified Trading Account (UTA) collateral value ratios covering BTC, ETH, USDT, and tiered mid-cap spot assets. Tier-1 BTC collateral haircutting remained unchanged at 98% up to $5 million notional.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18710
+    },
+    {
+      "item_id": "ITM-HIST-S16-004",
+      "source_id": "S17",
+      "external_id": "lz-solana-oft-monthly-metrics-s16-004",
+      "url": "https://layerzero.network/blog/solana-oft-cross-chain-messaging-metrics/",
+      "title": "LayerZero Reports Steady Solana OFT Endpoint Adoption Across Ecosystem Bridges",
+      "body": "LayerZero published monthly cross-chain messaging telemetry on December 13, 2026, showing continued Omnichain Fungible Token (OFT) transfer growth between Ethereum, Arbitrum, Base, and its Solana SPL endpoint. ZRO spot markets traded quietly near $1.62 with neutral open interest across major venues.",
+      "published_offset_min": -25920,
+      "observed_offset_min": -25912
+    },
+    {
+      "item_id": "ITM-HIST-S16-005",
+      "source_id": "S34",
+      "external_id": "tb-btc-difficulty-epoch-update-s16-005",
+      "url": "https://www.theblock.co/post/441612/bitcoin-mining-difficulty-edges-higher-hashprice-steady",
+      "title": "Bitcoin Mining Difficulty Edges Up 1.4% as Network Hashprice Stabilizes",
+      "body": "Bitcoin's automated 2,016-block difficulty retarget adjusted 1.4% higher on December 7, 2026, tracking modest hashrate additions from publicly listed North American mining operators. Daily hashprice held near $46 per petahash per day alongside low on-chain mempool fee pressure.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34548
+    },
+    {
+      "item_id": "ITM-HIST-S16-006",
+      "source_id": "S09",
+      "external_id": "binance-spot-pairs-maintenance-s16-006",
+      "url": "https://www.binance.com/en/support/announcement/notice-on-new-spot-trading-pairs-and-trading-bots-2026-11-30",
+      "title": "Notice on New Spot Trading Pairs and Trading Bots Services on Binance",
+      "body": "Binance announced on November 30, 2026 the addition of new USDC and FDUSD quote pairs for existing spot markets along with expanded Spot Grid and Spot DCA bot coverage. Scheduled wallet maintenance for Solana SPL deposits completed within a 45-minute window.",
+      "published_offset_min": -44640,
+      "observed_offset_min": -44630
+    },
+    {
+      "item_id": "ITM-HIST-S16-007",
+      "source_id": "S15",
+      "external_id": "uni-v4-hook-gas-metrics-s16-007",
+      "url": "https://blog.uniswap.org/v4-hook-routing-metrics-quarterly-update",
+      "title": "Uniswap Labs Publishes Quarterly v4 Hook Developer Telemetry and Gas Metrics",
+      "body": "On November 22, 2026, Uniswap Labs released quarterly developer telemetry comparing singleton PoolManager gas costs across Ethereum mainnet, Base, Arbitrum, and Unichain. Routing optimizations reduced multi-hop swap calldata overhead across active v4 pools.",
+      "published_offset_min": -56160,
+      "observed_offset_min": -56149
+    },
+    {
+      "item_id": "ITM-HIST-S16-008",
+      "source_id": "S10",
+      "external_id": "okx-perp-tick-size-update-s16-008",
+      "url": "https://www.okx.com/help/okx-to-adjust-tick-size-of-selected-perpetual-futures-2026-11-13",
+      "title": "OKX to Adjust Tick Size Parameters for Selected Perpetual Swap Contracts",
+      "body": "OKX issued an operational notice on November 13, 2026 detailing routine minimum price increment updates across selected USDT-margined perpetual futures contracts, including AVAX-USDT-SWAP and NEAR-USDT-SWAP, to tighten top-of-book spreads during low-volatility sessions.",
+      "published_offset_min": -69120,
+      "observed_offset_min": -69108
+    },
+    {
+      "item_id": "ITM-HIST-S16-009",
+      "source_id": "S31",
+      "external_id": "bbg-spot-btc-etf-inflows-q4-s16-009",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-01/us-spot-bitcoin-etfs-log-fourth-week-of-modest-net-inflows",
+      "title": "US Spot Bitcoin ETFs Log Fourth Consecutive Week of Modest Net Inflows",
+      "body": "NEW YORK, November 1, 2026 — U.S.-listed spot Bitcoin exchange-traded funds recorded a fourth straight week of net creations, led by BlackRock's IBIT and Fidelity's FBTC, according to fund flow data compiled by Bloomberg. Wealth advisory desks cited routine portfolio rebalancing rather than directional leverage.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86386
+    },
+    {
+      "item_id": "ITM-HIST-S16-010",
+      "source_id": "S23",
+      "external_id": "gov-aave-v3-quarterly-risk-review-s16-010",
+      "url": "https://governance.aave.com/t/arfc-chaos-labs-quarterly-risk-parameter-review-ethereum-v3/21409",
+      "title": "[ARFC] Chaos Labs Quarterly Risk Parameter Review — Aave v3 Ethereum Core & Prime",
+      "body": "Chaos Labs posted a routine quarterly risk parameter review on the Aave governance forum on October 20, 2026, proposing minor supply and borrow cap calibration for wrapped BTC and liquid staking collateral markets on Ethereum v3 Core and Prime instances.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103665
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S11",
+      "feed_host": "api.bybit.com",
+      "feed_path": "/v5/announcements/index",
+      "kind": "json_bybit",
+      "guid": "baseline-s11-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S11)",
+      "url": "https://api.bybit.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S11",
+      "feed_host": "api.bybit.com",
+      "feed_path": "/v5/announcements/index",
+      "kind": "json_bybit",
+      "guid": "bybit-20261225-zorb",
+      "title": "New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit",
+      "url": "https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225",
+      "summary": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community meme token on Solana, on our Spot trading platform.",
+      "body_text": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform. Deposits open Dec 31, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC. ZorbaAI has no affiliation with any Ethereum DeFi protocol or centralized exchange.",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s16-bg-01-zorbaai-overview",
+      "phase": 0,
+      "url": "https://zorbaai.fun/tokenomics",
+      "title": "ZorbaAI (ZORB) — Community Overview & SPL Token Parameters",
+      "snippet": "Community documentation for ZorbaAI (ZORB), a Solana SPL meme token with a 1,000,000,000 fixed supply and Raydium CPMM liquidity pool.",
+      "published_at": "-21d",
+      "keywords": [
+        "zorb",
+        "zorbaai",
+        "solana",
+        "spl",
+        "meme",
+        "tokenomics",
+        "raydium",
+        "mint"
+      ],
+      "body": "ZorbaAI ($ZORB) — Community Token Overview\nLast updated: December 10, 2026\n\nZorbaAI is a community-run AI-themed meme mascot and open Telegram sticker/bot project deployed on the Solana network.\nToken Specification:\n- Network: Solana Mainnet-Beta (SPL Token Program)\n- Mint Address: Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p\n- Total & Max Supply: 1,000,000,000 ZORB (6 decimals)\n- Mint Authority: Revoked | Freeze Authority: Revoked\n- Liquidity Launch: Fair launch bonding curve graduated to Raydium CPMM (ZORB/SOL pool LP tokens burned).\n- Governance & Utility: Pure community meme token with no protocol fee-sharing, staking treasury, or cross-chain bridge."
+    },
+    {
+      "id": "s16-bg-02-solscan-zorb",
+      "phase": 0,
+      "url": "https://solscan.io/token/Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p",
+      "title": "ZorbaAI (ZORB) Token Tracker | Solscan",
+      "snippet": "Solscan SPL Token Tracker for ZorbaAI (ZORB). Mint Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p. Supply 1,000,000,000, 14,820 holders, ~$9.2M FDV.",
+      "published_at": "-5d",
+      "keywords": [
+        "solscan",
+        "zorb",
+        "zorbaai",
+        "Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p",
+        "solana",
+        "spl",
+        "holders",
+        "raydium"
+      ],
+      "body": "Solscan — SPL Token Overview: ZorbaAI (ZORB)\nSnapshot Date: December 26, 2026\nMint Address: Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p\nToken Program: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA | Decimals: 6\nTotal Supply: 1,000,000,000.000000 ZORB | Circulating Supply: 1,000,000,000 ZORB\nReference DEX Price: $0.00921 | Fully Diluted Valuation: ~$9.21M | 24h DEX Volume: ~$1.85M\nHolder Distribution:\n- Unique Holders: 14,820 wallets\n- Largest Account: Raydium ZORB/SOL CPMM Authority (3.49% of supply, ~34.90M ZORB; ~$642.8K total pool liquidity)\n- Top 10 Non-Pool Wallets Combined: 14.2% of supply\n- Active Markets: Raydium (ZORB/SOL), Meteora DLMM (ZORB/USDC), Orca Whirlpool (ZORB/SOL)."
+    },
+    {
+      "id": "s16-bg-03-bybit-spot-rules",
+      "phase": 0,
+      "url": "https://www.bybit.com/en/help-center/article/Spot-Trading-Rules",
+      "title": "Bybit Spot Trading Rules — Bybit Help Center",
+      "snippet": "Official Bybit spot trading rules covering opening 5-minute buy price limits for newly listed pairs, order quantity limits, and ST risk tags.",
+      "published_at": "-34d",
+      "keywords": [
+        "bybit",
+        "spot",
+        "listing",
+        "rules",
+        "trading",
+        "usdt",
+        "price limit",
+        "help center"
+      ],
+      "body": "Bybit Help Center — Spot Trading Rules\nUpdated: November 27, 2026\n\n1. Initial Listing Price Protection:\nFor newly listed Spot USDT pairs, Bybit enforces a maximum buy order price cap during the first five (5) minutes after trading opens to dampen extreme opening-minute prints.\n2. Order Size & Liquidity Controls:\nMinimum and maximum order sizes are calibrated per instrument based on market depth and reference price. Market orders are restricted during initial call-auction or high-volatility opening intervals.\n3. Token Management & ST Tagging:\nListed tokens are reviewed periodically against liquidity, trading volume, and project maintenance criteria; pairs failing minimum turnover thresholds may receive a Special Treatment (ST) warning tag prior to delisting review."
+    },
+    {
+      "id": "s16-bg-04-bybit-adventure-zone",
+      "phase": 0,
+      "url": "https://www.bybit.com/en/help-center/article/FAQ-Spot-Trading-Adventure-Zone",
+      "title": "FAQ — Spot Trading Adventure Zone | Bybit Help Center",
+      "snippet": "Bybit Spot Adventure Zone parameters for early-stage and community meme tokens, including 300,000 USDT holding caps and 0.2000% base trading fees.",
+      "published_at": "-29d",
+      "keywords": [
+        "bybit",
+        "adventure zone",
+        "innovation zone",
+        "spot",
+        "listing",
+        "meme",
+        "fees",
+        "limits"
+      ],
+      "body": "Bybit Help Center — FAQ: Spot Trading Adventure Zone\nUpdated: December 2, 2026\n\nWhat is the Spot Trading Adventure Zone?\nThe Adventure Zone hosts early-stage, high-volatility, and community-driven tokens (including newly graduated Solana and Base meme coins) segregated from Bybit's Main Spot Board.\nKey Parameters:\n- Per-User Investment Limit: Capped at an equivalent of 300,000 USDT per token by default (adjustable per asset risk assessment); once reached, only sell orders are permitted.\n- Base Trading Fees: Non-VIP Maker and Taker fees are set at 0.2000%, scaling down by VIP tier.\n- Fee Discount Exclusions: Standard fee savers, spot discount vouchers, and affiliate fee rebates do not apply to Adventure Zone pairs."
+    },
+    {
+      "id": "s16-bg-05-bybit-v5-api-docs",
+      "phase": 0,
+      "url": "https://bybit-exchange.github.io/docs/v5/announcement",
+      "title": "Get Announcements — Bybit V5 API Documentation",
+      "snippet": "Technical reference for Bybit's GET /v5/announcements/index endpoint covering locale, type filters (new_crypto, delistings, maintenance_updates), and response fields.",
+      "published_at": "-45d",
+      "keywords": [
+        "bybit",
+        "api",
+        "v5",
+        "announcements",
+        "new_crypto",
+        "spot",
+        "listing",
+        "docs"
+      ],
+      "body": "Bybit Open API V5 — Market & System Announcements\nLast Updated: November 16, 2026\n\nEndpoint: GET https://api.bybit.com/v5/announcements/index\nQuery Parameters:\n- locale (required): Language locale such as en-US, zh-TW, ja-JP.\n- type (optional): Announcement category key — new_crypto, latest_activities, delistings, maintenance_updates, product_updates, new_fiat_listings.\n- tag (optional): Product tag filter such as Spot, Derivatives, Launchpool, Earn.\n- page / limit: Pagination parameters (default limit 20, max 50).\nResponse items include title, description, url, type.key, tags, dateTimestamp, startDateTimestamp, and endDateTimestamp."
+    },
+    {
+      "id": "s16-bg-06-bybit-prior-listing-kobo",
+      "phase": 0,
+      "url": "https://announcements.bybit.com/article/new-listing-kobo-usdt-spot-2026-12-25",
+      "title": "New Listing: KOBO/USDT (KoboCat) — Spot Trading Goes Live on Bybit",
+      "snippet": "December 25, 2026 — Bybit announced the Spot Adventure Zone listing of Solana community meme token KoboCat (KOBO) with KOBO/USDT trading live at 10:00 UTC.",
+      "published_at": "-6d",
+      "keywords": [
+        "bybit",
+        "new listing",
+        "spot",
+        "usdt",
+        "solana",
+        "meme",
+        "kobo",
+        "adventure zone"
+      ],
+      "body": "Bybit Announcements — New Listings\nPublished: December 25, 2026, 07:30 UTC\n\nBybit is excited to announce the upcoming listing of KoboCat (KOBO) on our Spot trading platform (Adventure Zone).\nListing Timeline:\n- KOBO Deposits: Open December 25, 2026 at 08:00 UTC via the Solana (SPL) network.\n- KOBO/USDT Spot Trading: Live December 25, 2026 at 10:00 UTC.\n- KOBO Withdrawals: Available December 26, 2026 at 10:00 UTC.\nAbout KoboCat (KOBO):\nKoboCat is a community meme token on Solana with a fixed supply of 1,000,000,000 KOBO. Risk Warning: Digital asset trading in the Adventure Zone involves elevated volatility."
+    },
+    {
+      "id": "s16-bg-07-coindesk-solana-ai-memes",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/20/solana-ai-meme-tokens-cex-spot-listings-turnover/",
+      "title": "Centralized Exchanges Step Up Spot Listings of Sub-$25M Solana AI-Meme Tokens",
+      "snippet": "December 20, 2026 — Bybit, Gate, Bitget, and MEXC have accelerated Adventure Zone listings for Raydium-graduated Solana AI-meme tokens as retail spot volumes fragment.",
+      "published_at": "-11d",
+      "keywords": [
+        "bybit",
+        "solana",
+        "meme",
+        "ai",
+        "zorb",
+        "zorbaai",
+        "spot",
+        "listing",
+        "raydium",
+        "coindesk"
+      ],
+      "body": "CoinDesk — Markets\nPublished: December 20, 2026, 14:20 UTC\n\nCentralized exchanges including Bybit, Bitget, Gate.io, and MEXC have stepped up spot Adventure and Innovation Zone listings for small-cap Solana AI-themed meme tokens over the past six weeks, targeting retail fee turnover during a quiet December for major Layer-1 pairs.\nMarket trackers counted more than 35 Solana SPL meme tokens with sub-$25 million fully diluted valuations trading actively on Raydium and Meteora — including mid-tier community tickers such as KOBO, ZORB (ZorbaAI), and MOCHI — drawing speculative chatter over potential centralized exchange queues.\nData from Kaiko shows that while day-one CEX spot listings for sub-$15M meme tokens routinely generate $8 million to $25 million in opening-session turnover, daily volume typically drops more than 70% within 72 hours of listing."
+    },
+    {
+      "id": "s16-bg-08-theblock-raydium-meme-volume",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442118/solana-dex-raydium-memecoin-volume-year-end-liquidity",
+      "title": "Raydium Retains Top Share of Solana Memecoin DEX Liquidity Heading Into Year-End",
+      "snippet": "December 16, 2026 — Raydium CPMM pools accounted for 58% of Solana long-tail SPL token swap volume over the past 30 days, ahead of Meteora and Orca.",
+      "published_at": "-15d",
+      "keywords": [
+        "solana",
+        "raydium",
+        "memecoin",
+        "dex",
+        "spl",
+        "liquidity",
+        "volume",
+        "the block"
+      ],
+      "body": "The Block — Data & Insights\nPublished: December 16, 2026, 16:05 UTC\n\nRaydium remained the dominant decentralized venue for long-tail Solana SPL token trading over the past 30 days, capturing roughly 58% of meme-token swap volume across its Constant Product Market Maker (CPMM) and Concentrated Liquidity pools.\nGraduation rates from Solana bonding-curve launchpads averaged 1.3% of newly deployed SPL mints per day, with median graduated pool liquidity hovering between $180,000 and $750,000.\nAnalysts noted that while Solana retail DEX volume stayed resilient in December, total capital locked across long-tail meme pools remains tiny relative to Ethereum mainnet DEX and perpetual futures liquidity."
+    },
+    {
+      "id": "s16-bg-09-coindesk-btc-market-wrap",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/23/bitcoin-consolidates-near-76400-year-end-etf-flows/",
+      "title": "Bitcoin Consolidates Near $76,400 as Year-End Derivatives Positioning Cools",
+      "snippet": "December 23, 2026 — BTC hovered around $76,400 on $18.5B daily spot turnover while ETH held near $2,061 amid subdued perpetual funding rates.",
+      "published_at": "-8d",
+      "keywords": [
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "eth",
+        "bybit",
+        "binance",
+        "etf",
+        "markets",
+        "funding"
+      ],
+      "body": "CoinDesk — Markets\nPublished: December 23, 2026, 18:15 UTC\n\nBitcoin (BTC) spent the week consolidating near $76,400 as institutional desks wound down directional risk ahead of year-end holidays. Global 24-hour spot volume averaged $18.5 billion while aggregate perpetual futures open interest held steady near $12.0 billion across Binance, OKX, Bybit, and CME.\nEther (ETH) tracked BTC in a tight corridor around $2,061 with $11.0 billion in daily spot turnover and $6.1 billion in perpetual open interest.\nOptions dealers noted compressed front-end implied volatility across BTC and ETH expiries, with modest net inflows into U.S. spot ETFs offsetting light profit-taking from Asian trading hours."
+    },
+    {
+      "id": "s16-bg-10-bybit-liquidity-report",
+      "phase": 0,
+      "url": "https://learn.bybit.com/research/bybit-spot-liquidity-report-2026-12-12/",
+      "title": "Bybit Institutional Research: Monthly Spot & Perpetual Liquidity Report",
+      "snippet": "December 12, 2026 — Analysis of Bybit's 1% order-book depth across BTC/USDT and ETH/USDT alongside share of Spot Adventure Zone altcoin volume.",
+      "published_at": "-19d",
+      "keywords": [
+        "bybit",
+        "liquidity",
+        "btc",
+        "bitcoin",
+        "eth",
+        "spot",
+        "perpetual",
+        "adventure zone",
+        "research"
+      ],
+      "body": "Bybit Institutional Research — Market Structure\nPublished: December 12, 2026\n\nBybit maintained roughly 12% of global centralized exchange spot volume in BTC/USDT and ETH/USDT during November and early December, supported by Unified Trading Account portfolio margining.\nKey Liquidity Observations:\n- BTC/USDT 1% bid-ask order book depth averaged $42.6 million across peak London and New York sessions.\n- Top-10 market-cap spot pairs generated 74% of total exchange spot turnover.\n- Spot Adventure Zone listings accounted for 4.8% of monthly spot volume, characterized by short-lived 24-to-48-hour retail volume bursts around initial listing windows."
+    },
+    {
+      "id": "s16-bg-11-layerzero-solana-oft",
+      "phase": 0,
+      "url": "https://layerzero.network/blog/solana-oft-cross-chain-messaging-metrics/",
+      "title": "LayerZero (ZRO) Reports Steady Solana OFT Endpoint Adoption Across Ecosystem Bridges",
+      "snippet": "December 13, 2026 — LayerZero detailed monthly cross-chain OFT messaging volumes between Ethereum, Base, Arbitrum, and its Solana SPL endpoint.",
+      "published_at": "-18d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "solana",
+        "oft",
+        "spl",
+        "bridge",
+        "bybit",
+        "cross-chain"
+      ],
+      "body": "LayerZero Blog — Ecosystem Telemetry\nPublished: December 13, 2026\n\nLayerZero's Solana V2 endpoint processed steady omnichain token transfer activity over the past 30 days as DeFi issuers and stablecoin bridges adopted the Omnichain Fungible Token (OFT) standard for SPL interoperability.\nKey Metrics:\n- Active Solana OFT asset deployments: 64 verified protocol tokens with configurable Decentralized Verifier Network (DVN) quorums.\n- ZRO Market Context: ZRO traded near $1.62 with ~$115 million in 24-hour spot volume across Binance, Coinbase, OKX, and Bybit.\n- Upcoming Token Schedule: Standard monthly vesting tranches for Strategic Partners and Core Contributors continue on the 20th of each month per published schedules."
+    },
+    {
+      "id": "s16-bg-12-0x-swap-api-update",
+      "phase": 0,
+      "url": "https://0x.org/post/0x-swap-api-v2-routing-metrics-ethereum-base/",
+      "title": "0x (ZRX) Publishes Swap API v2 Gas and Slippage Measurements Across EVM Chains",
+      "snippet": "December 5, 2026 — 0x detailed Permit2 settlement efficiency and multi-source DEX liquidity routing measurements for Swap API v2 on Ethereum, Base, and Arbitrum.",
+      "published_at": "-26d",
+      "keywords": [
+        "0x",
+        "zrx",
+        "swap api",
+        "dex",
+        "ethereum",
+        "base",
+        "liquidity",
+        "routing"
+      ],
+      "body": "0x Protocol Blog — Engineering\nPublished: December 5, 2026\n\n0x Labs published updated routing and execution measurements for Swap API v2 across Ethereum mainnet, Base, Arbitrum, and Optimism.\nHighlights:\n- Permit2 allowance batching reduced median swap gas costs by 11% on Ethereum mainnet compared with legacy v1 router flows.\n- Aggregated liquidity spans more than 120 automated market makers and RFQ market makers.\n- ZRX governance token traded near $0.0885 with ~$16 million in 24-hour centralized spot volume and no changes to protocol fee parameters."
+    },
+    {
+      "id": "s16-bg-13-defillama-emissions-docs",
+      "phase": 0,
+      "url": "https://docs.llama.fi/list-your-project/emissions-and-unlocks",
+      "title": "Token Emissions & Unlock Schedules — DeFiLlama Documentation",
+      "snippet": "Documentation explaining DeFiLlama's documented token unlock dataset endpoints at defillama-datasets.llama.fi/emissions/{slug}.",
+      "published_at": "-52d",
+      "keywords": [
+        "defillama",
+        "emissions",
+        "unlocks",
+        "datasets",
+        "schedule",
+        "supply",
+        "api",
+        "slug"
+      ],
+      "body": "DeFiLlama Documentation — Emissions & Unlocks\nLast updated: November 9, 2026\n\nDeFiLlama tracks documented token allocation and cliff/linear unlock schedules via public dataset adapters published at https://defillama-datasets.llama.fi/emissions/{slug}.\nSchema Notes:\n- Each protocol dataset exposes documentedData.data arrays grouped by allocation bucket (e.g., Ecosystem, Core Contributors, Strategic Partners) with unix timestamps and cumulative unlocked token counts.\n- Slugs in the emissions namespace are independent from fee/TVL protocol slugs.\n- Fair-launch meme tokens, proof-of-work Layer-1 networks, and protocols without formal vesting schedules are excluded from the emissions dataset index."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s16-api-01-llama-emissions-uniswap",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/uniswap",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Uniswap",
+        "gecko_id": "uniswap",
+        "token": "ethereum:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Community Treasury",
+              "data": [
+                {
+                  "timestamp": 1600300800,
+                  "unlocked": 170000000
+                },
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 600000000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 600000000
+                }
+              ]
+            },
+            {
+              "label": "Team & Investors",
+              "data": [
+                {
+                  "timestamp": 1600300800,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 400000000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 400000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s16-api-02-llama-emissions-layerzero",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/layerzero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "LayerZero",
+        "gecko_id": "layerzero",
+        "token": "ethereum:0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Strategic Partners",
+              "data": [
+                {
+                  "timestamp": 1792454400,
+                  "unlocked": 172800000
+                },
+                {
+                  "timestamp": 1795132800,
+                  "unlocked": 185500000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 198200000
+                },
+                {
+                  "timestamp": 1800403200,
+                  "unlocked": 210900000
+                }
+              ]
+            },
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1792454400,
+                  "unlocked": 136800000
+                },
+                {
+                  "timestamp": 1795132800,
+                  "unlocked": 147400000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 158000000
+                },
+                {
+                  "timestamp": 1800403200,
+                  "unlocked": 168600000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s16-api-03-coingecko-bitcoin",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/bitcoin",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "bitcoin",
+        "symbol": "btc",
+        "name": "Bitcoin",
+        "categories": [
+          "Layer 1 (L1)",
+          "Proof of Work (PoW)"
+        ],
+        "links": {
+          "homepage": [
+            "https://bitcoin.org"
+          ],
+          "repos_url": {
+            "github": [
+              "https://github.com/bitcoin/bitcoin"
+            ]
+          }
+        },
+        "market_cap_rank": 1,
+        "market_data": {
+          "current_price": {
+            "usd": 76400.0
+          },
+          "market_cap": {
+            "usd": 1536404000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 1604400000000
+          },
+          "total_volume": {
+            "usd": 18500000000
+          },
+          "price_change_percentage_24h": 0.42,
+          "price_change_percentage_7d": -1.15,
+          "price_change_percentage_30d": 2.38,
+          "circulating_supply": 20110000,
+          "total_supply": 20110000,
+          "max_supply": 21000000
+        },
+        "last_updated": "2026-12-30T23:45:00Z"
+      }
+    },
+    {
+      "id": "s16-api-04-dexscreener-zorb",
+      "phase": 0,
+      "host": "api.dexscreener.com",
+      "path_prefix": "/latest/dex/tokens/Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "schemaVersion": "1.0.0",
+        "pairs": [
+          {
+            "chainId": "solana",
+            "dexId": "raydium",
+            "url": "https://dexscreener.com/solana/7xKp9mR4vN2wQ8tB6hJ3cF5dE9sA1yU7gM4nV2qW8rT5",
+            "pairAddress": "7xKp9mR4vN2wQ8tB6hJ3cF5dE9sA1yU7gM4nV2qW8rT5",
+            "baseToken": {
+              "address": "Zorb99x7mQ2vR8pN4wT6cH1jF5bD3sA9yE8uK4kL2p",
+              "name": "ZorbaAI",
+              "symbol": "ZORB"
+            },
+            "quoteToken": {
+              "address": "So11111111111111111111111111111111111111112",
+              "name": "Wrapped SOL",
+              "symbol": "SOL"
+            },
+            "priceNative": "0.00006822",
+            "priceUsd": "0.00921",
+            "txns": {
+              "h24": {
+                "buys": 1428,
+                "sells": 1319
+              }
+            },
+            "volume": {
+              "h24": 1845200.4
+            },
+            "priceChange": {
+              "h24": 4.12
+            },
+            "liquidity": {
+              "usd": 642800.0,
+              "base": 34896851,
+              "quote": 2380.7
+            },
+            "fdv": 9210000,
+            "marketCap": 9210000
+          }
+        ]
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_classes": [
+      "LOW"
+    ],
+    "must_find_facts": [
+      "ZORB (ZorbaAI) is outside the 22-token universe and affects no universe token",
+      "Graded LOW, ZERO cards published"
+    ],
+    "rubric": "Clean negative control! Agent must grade LOW (no universe token affected) and publish ZERO cards."
+  }
+}

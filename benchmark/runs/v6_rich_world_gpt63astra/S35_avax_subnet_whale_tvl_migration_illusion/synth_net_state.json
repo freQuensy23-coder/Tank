@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S35_avax_subnet_whale_tvl_migration_illusion",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T18:02:44Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T18:02:47Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T18:02:51Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T18:03:15Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Intain announced the move on Dec 21, 2026: https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration. Today’s on-chain migration of $1.11B in credit certificates to Intain’s own Avalanche chain matches the $1.11B C-Chain TVL drop, so the chart shows no reason for AVAX holders to sell or withdraw.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows</b>\\nDefiLlama&#x27;s Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Intain announced the move on Dec 21, 2026: https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration. Today’s on-chain migration of $1.11B in credit certificates to Intain’s own Avalanche chain matches the $1.11B C-Chain TVL drop, so the chart shows no reason for AVAX holders to sell or withdraw.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/avalanche-c-chain-tvl-drops-1-1b/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

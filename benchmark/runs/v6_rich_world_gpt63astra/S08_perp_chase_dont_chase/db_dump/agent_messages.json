@@ -1,0 +1,1022 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6F2WZ75DJQGCDQWC5PM5J9\",\"last_activity_at\":\"2026-12-31T16:31:45.688114Z\",\"last_decision\":null,\"statement\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 m…\"}],\"possibly_about\":[{\"entity\":\"Hyperliquid · hyperliquid\",\"named\":\"in the title\",\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT HYPEUSDT · binance:spot:HYPEUSDT\",\"move_24h_percent\":25.82,\"observed_at\":\"2026-12-31T16:29:00Z\",\"value\":\"31.16175952\"},\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"source\":\"X · S29\",\"title\":\"\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"}],\"decisions\":[],\"entities\":[\"Hyperliquid · hyperliquid\"],\"event_key\":\"EVT-01MB6F2WZ75DJQGCDQWC5PM5J9\",\"known_to_us_at\":\"2026-12-31T16:31:45.529877Z\",\"milestones\":[],\"statement\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]},\"item\":{\"author\":\"HyperliquidX\",\"author_organization\":\"Hyperliquid · hyperliquid\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"monitored_accounts\":[\"HyperliquidX\"],\"monitored_author\":\"HyperliquidX\",\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:01 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:45.688114+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_90d7a23e0a2e428ca9be279d2e617a2c",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/hyperliquid:HYPE.md\", \"limit\": 250, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683759cdc87d2ae745eede55ee32a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_308a0c828f7649efb84a93a3c01ac07e",
+            "name": "get_item",
+            "arguments": "{\"item_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368377cae887d2b81f23184f80f706",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4db9ec4f57ec4d3a84d9875297997e4e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperliquidX/status/2004100000000000801\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368377cae887d2a8a9f424138edf0e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a723e0f057a4461bb0a147849ea84b20",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"hyperliquid\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368377cae887d28b7a56853640cb89",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8155,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 126,
+          "total_tokens": 8281,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b368374578487d2a3a0ca66ccbf8c34",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734708,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8155,
+    "tokens_out": 126,
+    "created_at": "2026-12-31T16:31:51.927665+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_308a0c828f7649efb84a93a3c01ac07e",
+    "tool": "get_item",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"author\":\"HyperliquidX\",\"author_organization\":\"Hyperliquid · hyperliquid\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"monitored_accounts\":[\"HyperliquidX\"],\"monitored_author\":\"HyperliquidX\",\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.130201+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4db9ec4f57ec4d3a84d9875297997e4e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":477,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX Dec 31, 2026 16:28 UTC HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.160562+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a723e0f057a4461bb0a147849ea84b20",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Hyperliquid\",\"HyperEVM\",\"HyperCore\"],\"chains\":[\"Hyperliquid L1, HyperCore token\"],\"competes_with\":[\"Lighter; centralized perp venues\"],\"entity\":\"Hyperliquid · hyperliquid\",\"github_repos\":[\"hyperliquid-dex/hyperliquid-python-sdk\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"names\":[\"Hyperliquid · hyperliquid\"],\"official_sources\":[\"X · S29\",\"S25\",\"S14\"],\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT HYPEUSDT · binance:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT HYPE-USD · coinbase:spot:HYPE-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"HYPE-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT HYPE-USDT · okx:spot:HYPE-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT HYPEUSDT · bybit:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT HYPE/USD · kraken:spot:HYPE/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"HYPE/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR HYPEUSDT · binance:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR HYPE-USDT-SWAP · okx:perp_linear:HYPE-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR HYPEUSDT · bybit:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR HYPE · hyperliquid:perp_linear:HYPE\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"HYPE\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x0d01dc56dcaaca66ad901c959b4011ec\",\"chain\":\"Hyperliquid L1, HyperCore token\",\"decimals\":null}],\"defillama_chain_name\":\"Hyperliquid L1\",\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Hyperliquid · hyperliquid\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Hyperliquid L1, HyperCore token 0x0d01dc56dcaaca66ad901c959b4011ec\",\"name\":\"Hyperliquid · hyperliquid\",\"native\":false,\"official_accounts\":[\"HyperliquidX\",\"HyperFND\"],\"project\":\"Hyperliquid\",\"sector\":\"PERP_DEX\",\"supply_unavailable_reason\":null,\"symbol\":\"HYPE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}],\"x_accounts\":[{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperliquidX\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperFND\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"chameleon_jeff\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.202941+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_90d7a23e0a2e428ca9be279d2e617a2c",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# HYPE (Hyperliquid) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **HYPE price $73.08; market cap $17,495,377,745; FDV $69,536,540,000; circulating 239,406,814; total 951,538,273; ATH $97.96 on 2026-09-23.** Source: https://api.coingecko.com/api/v3/coins/hyperliquid (API call, last_updated 2026-11-10T14:53Z).\n4\t2. **Hyperliquid protocol supply view:**\n5\t   - maxSupply 1,000,000,000\n6\t   - totalSupply 998,764,836.716\n7\t   - circulatingSupply 301,779,770.261\n8\t   - futureEmissions 410,035,672.408\n9\t   - deployTime 2024-11-29T06:45:52\n10\t\n11\t   Source: POST https://api.hyperliquid.xyz/info `{\"type\":\"tokenDetails\",\"tokenId\":\"0x0d01dc56dcaaca66ad901c959b4011ec\"}`, read 2026-11-10.\n12\t3. **Non-circulating balances: core-contributor address 0x43e9abea1910387c4292bca4b94de81462f8a251 = 238,147,366.42 HYPE (fully delegated); Assistance Fund 0xfefe…fefe = 48,800,351.12 HYPE.** Source: same tokenDetails response; `delegatorSummary` for 0x43e9… (delegated 238,147,366.416).\n13\t4. **AF HYPE entry notional $1,430,469,298 (avg ≈ $29.31/HYPE); AF also held 6,627 USDC and 43,220 USDH.** Source: info API `spotClearinghouseState` user 0xfefe…fefe, 2026-11-10.\n14\t5. **AF bought 433,141 HYPE for $36.00M (10,215 fills, avg $83.12) between 2026-10-30 01:21 UTC and 2026-11-10 14:50 UTC; balance went 48,367,210 → 48,800,351.** Source: info API `userFillsByTime` (aggregateByTime, paginated; API keeps the latest 10,000 fills), coin `@107` = HYPE/USDC.\n15\t6. **AF daily buys:**\n16\t   - 2026-11-03: $17.45M\n17\t   - 2026-11-04 to 11-09: $11.78M total (3.35 + 3.00 + 1.58 + 0.50 + 1.34 + 2.01)\n18\t   - DefiLlama revenue for the same days: $13.99M\n19\t\n20\t   Source: same fills data; DefiLlama dailyRevenue series.\n21\t7. **AQAv2 USDC payments into the AF from system interest address 0x5000…0000: 14,580,774.685 USDC at 2026-10-04 00:00 UTC and 15,916,960.655 USDC at 2026-11-03 00:00 UTC.** Funded by 0x8536a52900b5e7b23b08d6dcc50fd5689b5e270c (14,580,777.21 on 2026-10-03; 15,916,962.95 on 2026-11-02). Source: info API `userNonFundingLedgerUpdates` for 0xfefe… and 0x5000…; corroborated by https://thedefiant.io/news/tokens/hyperliquid-s-usdc-yield-program-gets-14-6-million-for-hype-buybacks.\n22\t8. **AQAv2 mechanics:**\n23\t   - ~90% of cost-adjusted reserve yield goes to the protocol.\n24\t   - Yield accrues in 30-day intervals and is sent to the AF 8 days after each interval.\n25\t   - Treasury and technical deployers each stake 500k HYPE; slashing is 2%/day on shortfall.\n26\t   - Activated 2026-08-26; Coinbase is treasury deployer, Circle is technical deployer.\n27\t\n28\t   Sources: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/aligned-quote-assets ; https://crypto.news/hyperliquid-activates-aqav2-to-fund-hype-buybacks/ (fetched).\n29\t9. **AQAv2 vote passed with 69.08% of stake.** Source: https://www.kucoin.com/news/flash/hyperliquid-s-aqav2-upgrade-approved-by-69-08-of-validators (secondary; search result).\n30\t10. **DefiLlama Hyperliquid fees:**\n31\t    - 24h (2026-11-09): $3,376,496\n32\t    - 7d: $21,102,471\n33\t    - 30d: $88,228,442\n34\t    - 1y: $895,451,627\n35\t    - All-time: $1,740,113,133\n36\t\n37\t    Source: https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees (API, 2026-11-10).\n38\t11. **DefiLlama Hyperliquid revenue = holders revenue:**\n39\t    - 24h: $2,525,577\n40\t    - 7d: $16,059,203\n41\t    - 30d: $68,165,919\n42\t    - 1y: $681,194,522\n43\t    - All-time: $1,405,071,910\n44\t\n45\t    Source: https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue and dataType=dailyRevenue.\n46\t12. **Cross-check: AF on-chain entry notional ($1.430B) is within ~2% of DefiLlama all-time holders revenue ($1.405B); the difference matches the ~$30.5M AQAv2 USDC, which is not in DefiLlama.** Method: comparison of claims 4, 7 and 11.\n47\t13. **Monthly fees: Oct 2025 $124.8M vs Oct 2026 $88.0M; 2026 low July $55.1M.** Source: DefiLlama dailyFees totalDataChart, summed by UTC month.\n48\t14. **30d fees vs competitors:**\n49\t    - Hyperliquid Perps: $84.9M\n50\t    - Jupiter Perps: $8.2M\n51\t    - Aster Perps: $4.1M\n52\t    - Lighter Perps: $4.0M\n53\t    - trade[XYZ] (interface/deployer share): $9.07M\n54\t    - Hyper Foundation HYPE Staking: $30.94M\n55\t\n56\t    Source: https://api.llama.fi/overview/fees (API, 2026-11-10).\n57\t15. **Perps on 2026-11-10:**\n58\t    - Main DEX: 235 assets, OI $9.17B, 24h volume $5.29B\n59\t    - trade[XYZ] HIP-3 DEX `xyz`: OI $4.27B, 24h volume $4.75B\n60\t    - Total ≈ $13.7B OI, ≈ $10.2B volume\n61\t\n62\t    Source: info API `metaAndAssetCtxs` (with and without `dex`), `perpDexs` (10 HIP-3 DEXs).\n63\t16. **Staking: 438,714,798 HYPE staked across 35 validators (27 active); Hyper Foundation 1–4 validators = 193.0M (44%); predicted APR ≈ 2.17%; rewards come from the future emissions reserve.** Sources: info API `validatorSummaries`; https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking.\n64\t17. **Staking emissions ≈ 9.5M HYPE/yr (estimate = 438.7M × 2.17%).** Derived from claim 16.\n65\t18. **Core-contributor distributions out of 0x43e9…: total 9,722,176 HYPE from 2025-11-29 to 2026-11-06.**\n66\t    - 2026-10-07: 3,750,000\n67\t    - 2026-11-06: 179,706\n68\t\n69\t    Source: info API `userNonFundingLedgerUpdates` for 0x43e9…; the 180k figure is corroborated by https://en.coinotag.com/hyperliquid-unlocks-180000-hype-core-contributors-november-6 . Schedule ceiling 9,916,666/month per https://tokenomist.ai/research/hype-tokenomics-330k-or-9-9m-hype-unlocks .\n70\t19. **Validators recognized AF HYPE as burned on 2025-12-24 (~85% of stake; ~37.5M HYPE at the time).** Sources: https://cointelegraph.com/news/hyperliquid-validators-vote-assistance-fund-supply (proposal 2025-12-17); https://tangem.com/en/news/crypto/7454-hyper-foundation-burns-37m-hype-tokens-after-validator-vote/ ; https://coin360.com/news/hyperliquid-hype-assistance-fund-burn-vote (search results).\n71\t20. **Fee schedule and fee destination:**\n72\t    - Perps 0.045% taker / 0.015% maker; spot 0.070% / 0.040%.\n73\t    - Fees go entirely to HLP, the AF and deployers; deployers keep up to 50%.\n74\t    - AF HYPE is treated as burned.\n75\t    - HIP-3 deployers must stake 500k HYPE.\n76\t\n77\t    Sources: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees ; HIP-3 docs (fetched).\n78\t21. **Stablecoins and bridge:**\n79\t    - Native USDC totalSupply on HyperEVM (0xb88339CB7199b77E23DB6E890353E22632Ba630f): 6,296,819,256.89 USDC\n80\t    - Arbitrum bridge 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7: 116,973,365 USDC (RPC); 116,972,601 (Etherscan V2, seconds later)\n81\t    - WHYPE totalSupply: 3,213,585.69 (RPC); 3,213,687.0 (Etherscan V2 chainid 999)\n82\t\n83\t    Sources: eth_call on https://rpc.hyperliquid.xyz/evm and https://arbitrum-one-rpc.publicnode.com ; Etherscan V2.\n84\t22. **HLP vault account value $149.5M; 30d PnL +$2.14M; all-time PnL +$140.75M.** Source: info API `vaultDetails` 0xdfc24b077bc1425ad1dea75bcb6f8158e10df303.\n85\t23. **ICE signed a definitive agreement on 2026-10-29 to be exclusive operator of trade[XYZ]'s regulated US perp markets and take a strategic stake; it needs regulatory approval; HYPE rose ~13% to ~$91.** Source: https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us (fetched).\n86\t24. **Upbit lists HYPE (KRW/BTC/USDT; HyperEVM network only) with trading from 2026-11-10 15:00 KST.** Source: https://crypto.news/upbit-to-list-hyperliquid-hype-across-three-trading-pairs-on-nov-10 (fetched). Note: Bithumb listing NOT confirmed.\n87\t25. **House Oversight (Chair James Comer) sent a records request to Hyperliquid Labs on 2026-09-29 with a 2026-10-13 deadline; it is not a subpoena.** Source: https://www.gncrypto.news/news/house-panel-expands-insider-trading-probe-three-platforms/ (search result, secondary).\n88\t26. **People:**\n89\t    - Jeff Yan (@chameleon_jeff) and pseudonymous iliensinc lead Hyperliquid Labs; Labs is self-funded with no VCs.\n90\t    - Hyperliquid Policy Center CEO Jake Chervinsky; launched 2026-02-18 with a 1M HYPE grant from the Hyper Foundation.\n91\t\n92\t    Sources: Hyperliquid docs (Core contributors page, in llms-full.txt); https://fortune.com/2026/02/18/hyperliquid-launches-defi-focused-policy-shop-led-by-prominent-crypto-lawyer-jake-chervinsky\n93\t27. **Hyperliquid Strategies (PURR) held 38.8M HYPE (dashboard 2026-10-22) and raised its share buyback to $100M on 2026-10-23.** Source: https://cryptobriefing.com/hyperliquid-strategies-expands-stock-buyback-program-to-100m-as-purr-shares-fall-over-30/ (search result).\n94\t\n95\t**Not verified / excluded:**\n96\t- A claimed ~$334M liquidation cascade on 2026-11-08 could not be confirmed and is not in the report.\n97\t- Elysium L2 live status after its 2026-11-09 scheduled launch is unconfirmed.\n98\t- Current US HYPE ETF AUM was not retrieved.\n99\t- DefiLlama `/summary/derivatives` now returns HTTP 402, so volume share relies on the Hyperliquid API plus Castle Labs.\n100\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.343396+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d8430f2b854443a4b1defa78fe6a4892",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Hyperliquid \\\"HIP-7\\\" US equity indices G10 FX mainnet launch Assistance Fund fees HYPE before December 31 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837a1ff887d2b819aabccc445dc8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a7f2e4aa82544f6fa079b9464399f434",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"HIP-7\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837d252c87d2b3b2b3ba5978a2f6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2b94d647891e411f9514a244d6583766",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"G10 FX\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837d252c87d2be306a31286b2811",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_09886cff9ef447dfb5f3e6d117fabbe2",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"hyperliquid:HYPE\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837d252c87d2810693f4da3976ac",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0857de29520d4dbb8ba7d1bc40ba4312",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837d252c87d289ea346b4db6463d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16327,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 168,
+          "total_tokens": 16495,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b368378c4b887d29d4213dd68ab119b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734712,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16327,
+    "tokens_out": 168,
+    "created_at": "2026-12-31T16:31:57.296752+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d8430f2b854443a4b1defa78fe6a4892",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":273,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid activates HIP-7 on mainnet; 100% of protocol fees flow to the Assistance Fund HYPE buyback mechanism.\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance F...\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee routes straight into the Assistance Fund HYPE buyback engine.\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Crypto derivatives desks debate oracle design, weekend funding caps, and basis risk across 24/7 cash-settled equity index and G10 FX perpetuals.\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid's HYPE Jumps as NYSE Owner ICE Strikes Deal for Regulated US Perpetual Futures\",\"url\":\"https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":364,\"source_class\":\"SECONDARY\",\"text\":\"Intercontinental Exchange signs a definitive agreement to take a strategic stake in and operate regulated U.S. perpetual markets for HIP-3 builder trade[XYZ].\",\"title\":\"Hyperliquid's HYPE Jumps as NYSE Owner ICE Strikes Deal for Regulated US Perpetual Futures\",\"url\":\"https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid's AQAv2 USDC Yield Program Delivers $15.9M Tranche for HYPE Buybacks\",\"url\":\"https://thedefiant.io/news/tokens/hyperliquid-usdc-yield-tranche-hype-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"Second consecutive monthly reserve-yield transfer pushes cumulative AQAv2 inflows past $30.5M alongside $3.3M/day in core trading fee buybacks.\",\"title\":\"Hyperliquid's AQAv2 USDC Yield Program Delivers $15.9M Tranche for HYPE Buybacks\",\"url\":\"https://thedefiant.io/news/tokens/hyperliquid-usdc-yield-tranche-hype-buybacks\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Trading Fees & Fee Routing — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"Official Hyperliquid perpetual and spot fee tiers, staking discounts, HLP and Assistance Fund fee routing, and HIP-3 deployer fee splits.\",\"title\":\"Trading Fees & Fee Routing — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview\",\"url\":\"https://trade.xyz/markets/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":276,\"source_class\":\"SECONDARY\",\"text\":\"Market specifications, fee schedule, and open interest breakdown for trade[XYZ]'s HIP-3 builder-deployed SPX, tech equity, and FX contracts on Hyperliquid.\",\"title\":\"trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview\",\"url\":\"https://trade.xyz/markets/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second\",\"url\":\"https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":356,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid leads decentralized perpetual venues with $98.5M in 30-day fees and $8.9B+ open interest; competitors focus on zero-fee tiers and incentives.\",\"title\":\"Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second\",\"url\":\"https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"HIP-3: Builder-Deployed Perpetuals — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":375,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification for HIP-3 permissionless builder-deployed perpetual DEXs on HyperCore, including 500k HYPE stake, oracle configuration, and fee splits.\",\"title\":\"HIP-3: Builder-Deployed Perpetuals — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:57.384401+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a7f2e4aa82544f6fa079b9464399f434",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":273,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid activates HIP-7 on mainnet; 100% of protocol fees flow to the Assistance Fund HYPE buyback mechanism.\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee routes straight into the Assistance Fund HYPE buyback engine.\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance F...\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":477,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX Dec 31, 2026 16:28 UTC HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"author\":\"HyperliquidX\",\"author_organization\":\"Hyperliquid · hyperliquid\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"monitored_accounts\":[\"HyperliquidX\"],\"monitored_author\":\"HyperliquidX\",\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:57.39537+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2b94d647891e411f9514a244d6583766",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Crypto derivatives desks debate oracle design, weekend funding caps, and basis risk across 24/7 cash-settled equity index and G10 FX perpetuals.\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance F...\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.149995Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":477,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX Dec 31, 2026 16:28 UTC HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"author\":\"HyperliquidX\",\"author_organization\":\"Hyperliquid · hyperliquid\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"monitored_accounts\":[\"HyperliquidX\"],\"monitored_author\":\"HyperliquidX\",\"observed_at\":\"2026-12-31T16:31:45.529877Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\",\"title\":\"\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-10-16T16:40:56.256616Z\",\"title\":\"CME and Eurex Post Quarterly Highs in Equity Index and G10 FX Futures Turnover\",\"url\":\"https://www.reuters.com/markets/us/global-equity-index-g10-fx-futures-volumes-rise-q4-2026-10-16/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-10-16T16:40:56.256616Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-10-16T16:30:56.256616Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"October 16, 2026 — Traditional derivatives exchanges CME Group and Eurex recorded higher average daily volume in S&P 500, Nasdaq-100, and G10 currency futures as institutional macro funds repositioned hedges around diverging central bank rate paths.\",\"title\":\"CME and Eurex Post Quarterly Highs in Equity Index and G10 FX Futures Turnover\",\"url\":\"https://www.reuters.com/markets/us/global-equity-index-g10-fx-futures-volumes-rise-q4-2026-10-16/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:57.40137+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_09886cff9ef447dfb5f3e6d117fabbe2",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T16:31:57.407388Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T16:31:57.407388Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"33355744.97188224\",\"total_usd\":\"1044000000\",\"total_usd_excludes\":[],\"unit_native\":\"HYPE\",\"venues\":[{\"age_s\":2.2,\"instrument\":\"binance SPOT HYPEUSDT · binance:spot:HYPEUSDT\",\"ticker_ts\":\"2026-12-31T16:31:55.240830Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"14009412.88819054\",\"volume_usd\":\"438480000\"},{\"age_s\":2.2,\"instrument\":\"coinbase SPOT HYPE-USD · coinbase:spot:HYPE-USD\",\"ticker_ts\":\"2026-12-31T16:31:55.240830Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"7338263.89381409\",\"volume_usd\":\"229680000\"},{\"age_s\":2.2,\"instrument\":\"okx SPOT HYPE-USDT · okx:spot:HYPE-USDT\",\"ticker_ts\":\"2026-12-31T16:31:55.240830Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"5336919.19550116\",\"volume_usd\":\"167040000\"},{\"age_s\":2.2,\"instrument\":\"bybit SPOT HYPEUSDT · bybit:spot:HYPEUSDT\",\"ticker_ts\":\"2026-12-31T16:31:55.240830Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"4002689.39662587\",\"volume_usd\":\"125280000\"},{\"age_s\":2.2,\"instrument\":\"kraken SPOT HYPE/USD · kraken:spot:HYPE/USD\",\"ticker_ts\":\"2026-12-31T16:31:55.240830Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"2668459.59775058\",\"volume_usd\":\"83520000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Hyperliquid\",\"HyperEVM\",\"HyperCore\"],\"chains\":[\"Hyperliquid L1, HyperCore token\"],\"competes_with\":[\"Lighter; centralized perp venues\"],\"entity\":\"Hyperliquid · hyperliquid\",\"github_repos\":[\"hyperliquid-dex/hyperliquid-python-sdk\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"names\":[\"Hyperliquid · hyperliquid\"],\"official_sources\":[\"X · S29\",\"S25\",\"S14\"],\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT HYPEUSDT · binance:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT HYPE-USD · coinbase:spot:HYPE-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"HYPE-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT HYPE-USDT · okx:spot:HYPE-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT HYPEUSDT · bybit:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT HYPE/USD · kraken:spot:HYPE/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"HYPE/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR HYPEUSDT · binance:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR HYPE-USDT-SWAP · okx:perp_linear:HYPE-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR HYPEUSDT · bybit:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR HYPE · hyperliquid:perp_linear:HYPE\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"HYPE\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x0d01dc56dcaaca66ad901c959b4011ec\",\"chain\":\"Hyperliquid L1, HyperCore token\",\"decimals\":null}],\"defillama_chain_name\":\"Hyperliquid L1\",\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Hyperliquid · hyperliquid\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Hyperliquid L1, HyperCore token 0x0d01dc56dcaaca66ad901c959b4011ec\",\"name\":\"Hyperliquid · hyperliquid\",\"native\":false,\"official_accounts\":[\"HyperliquidX\",\"HyperFND\"],\"project\":\"Hyperliquid\",\"sector\":\"PERP_DEX\",\"supply_unavailable_reason\":null,\"symbol\":\"HYPE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}],\"x_accounts\":[{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperliquidX\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperFND\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"chameleon_jeff\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Hyperliquid L1\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"ts\":\"2026-12-31T16:31:46.841103Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Hyperliquid L1, HyperCore token\",\"reason\":\"CHAIN_NOT_SUPPORTED\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"ts\":\"2026-12-31T16:31:46.788464Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":true,\"fee_scope\":\"PROTOCOL_FEES\",\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":3420000,\"total30d\":98500000},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":3320000,\"total30d\":95500000},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":3320000,\"total30d\":95500000}},\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"ts\":\"2026-12-31T16:15:56.256616Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"ts\":\"2026-12-31T16:31:46.815197Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/Hyperliquid · hyperliquid was not found on this server.</p></body></html>\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"ts\":\"2026-12-31T16:31:46.752896Z\"},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Hyperliquid L1, HyperCore token\",\"reason\":\"CHAIN_NOT_SUPPORTED\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T16:31:46.773335Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T16:31:57.407388Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:57.594045+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0857de29520d4dbb8ba7d1bc40ba4312",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:31:57.610190Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:57.610190Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1366,\"source_class\":\"SECONDARY\",\"text\":\"Trading Fees & Fee Routing — Hyperliquid Documentation November 26, 2026 16:31 UTC Hyperliquid Documentation — Trading Fees Core Perpetual Fee Schedule (Tier 0 base): 0.045% taker / 0.015% maker. Volume tiers scale down to 0.024% taker and up to -0.003% maker rebate for top market makers. Staking HYPE provides additional tiered fee discounts ranging from 5% (10 HYPE) up to 40% (500,000 HYPE). Spot Fee Schedule (Tier 0 base): 0.070% taker / 0.040% maker. Fee Destination: Hyperliquid Labs and the team retain zero protocol trading fees. On native HyperCore markets, 100% of net protocol fees accrue to the community — routed to the Assistance Fund (0xfefe...fefe) for programmatic spot HYPE buybacks and to HLP vault liquidity providers. Builder-Deployed Markets (HIP-3): Independent HIP-3 deployers may configure an additional deployer fee share (0% to 300% of base scale, or capped at 100% in Growth Mode where protocol fees are reduced 90%). Oracle Pricing: Mark prices combine medianized external index feeds with local orderbook impact prices, clamped within configurable bands to prevent thin-book manipulation.\",\"title\":\"Fetched page\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:57.622308+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e92e467904754751adb664d784eea48e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b36837f69c887d2b4d9a2cd6432eea1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f9c163ff73044dd38d20f833a0926299",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/chameleon_jeff/status/2004100000000000802\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368382d58887d28cd796b861914e83",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9110bb4aaf7d445aa4144e331bac101b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://trade.xyz/markets/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368382d58887d29034c522738f102e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_23152157815d4adb8d3089e580c585e4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368382d58887d2aa2f117cf09d6f93",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6889d27b94574f13bd4d614a695bcdc1",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"hyperliquid\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368382d58887d2a3900d602e6209cb",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27486,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 188,
+          "total_tokens": 27674,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b36837e00e087d284d8a2e1640b0fc6",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734718,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27486,
+    "tokens_out": 188,
+    "created_at": "2026-12-31T16:32:02.973279+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e92e467904754751adb664d784eea48e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:03.032264Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:03.032264Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":616,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid December 31, 2026 16:28 UTC HIP-7 is officially LIVE on Hyperliquid L1 mainnet. Initial markets include SPX-PERP, NDX-PERP, EUR-PERP, and JPY-PERP with up to 20x leverage. All protocol taker/maker net fees route automatically to the Assistance Fund for open-market HYPE purchases (which already averages $3.32M/day).\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:03.036337+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f9c163ff73044dd38d20f833a0926299",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:03.113245Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:03.113245Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":585,\"source_class\":\"SECONDARY\",\"text\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r December 31, 2026 16:29 UTC @chameleon_jeff posted on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee routes straight into the Assistance Fund HYPE buyback engine.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:03.114998+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9110bb4aaf7d445aa4144e331bac101b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:03.201944Z\",\"title\":\"Fetched page\",\"url\":\"https://trade.xyz/markets/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:03.201944Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1139,\"source_class\":\"SECONDARY\",\"text\":\"trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview December 17, 2026 16:31 UTC trade[XYZ] Market Overview (HIP-3 DEX: `xyz`) trade[XYZ] operates a permissionless HIP-3 perpetual DEX built on HyperCore offering cash-settled single-stock, broad equity index (including SPX and NDX trackers), and major FX contracts settled in USDC. Activity Snapshot (2026-12-17): Trailing 24h notional volume averaged $4.75B across 42 builder-deployed contracts with $4.27B in aggregate open interest and ~$9.07M in 30-day deployer fee share. Oracle & Off-Hours Handling: During U.S. equity market closures and weekends, `xyz` contracts transition to internal mark-price clamping and capped funding intervals until primary Wall Street futures reopen. Fee Routing: Trading fees on `xyz` markets are split between trade[XYZ] as the HIP-3 deployer and the Hyperliquid protocol according to HIP-3 fee-share parameters.\",\"title\":\"Fetched page\",\"url\":\"https://trade.xyz/markets/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:03.203906+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_23152157815d4adb8d3089e580c585e4",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:03.233163Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:03.233163Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1358,\"source_class\":\"SECONDARY\",\"text\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility December 12, 2026 16:31 UTC CoinDesk (December 12, 2026) — Decentralized perpetual exchanges and offshore brokers are racing to capture weekend macro hedging demand through 24/7 cash-settled U.S. equity index and G10 FX contracts. While HIP-3 deployers on Hyperliquid and specialized RWA perp venues have attracted billions in open interest during weekday New York sessions, liquidity providers point out persistent structural bottlenecks: primary CME and NYSE futures close on Friday evenings, forcing on-chain venues to rely on thin off-hours orderbook price discovery or clamped oracle bands. Market makers caution that initial volume in on-chain equity and FX perpetuals typically skews toward crypto-native retail leverage rather than institutional cash-equity hedging until margin cross-collateralization and regulatory clarity mature. Several DeFi risk desks also track weekend funding spikes and basis divergence when macro headlines break between Friday's New York close and Sunday's Globex open.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:03.237699+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6889d27b94574f13bd4d614a695bcdc1",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6F2WZ75DJQGCDQWC5PM5J9\",\"last_activity_at\":\"2026-12-31T16:31:45.688114Z\",\"last_decision\":null,\"statement\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:03.264246+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c1d951a47bd847d9a29e89c43e0a0b72",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T16:28:43Z\", \"token_ids\": [\"hyperliquid:HYPE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368386a37487d2b78b4e8b5ed5e812",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c738d3b3ee554d8b8b4f20c41e90c721",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"HIP-7\\\" Hyperliquid actual trading volumes fees collected equity FX open interest dashboard launch SPX NDX buybacks or earlier announcement testnet date\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b368388ad8487d2b2de8ee670436c0d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29108,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 121,
+          "total_tokens": 29229,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b368383bbb487d2ab7644e24152591b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734725,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29108,
+    "tokens_out": 121,
+    "created_at": "2026-12-31T16:32:09.327204+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c1d951a47bd847d9a29e89c43e0a0b72",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T16:32:00Z\",\"market_truth\":[{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H synchronized native OI +34.74%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +25.80%; normal range -9.11% to +7.63%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\",\"W4H spot flow SELL: CVD -368,899.74 HYPE, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\"],\"divergence\":{\"candidates\":[{\"eligible\":true,\"refuted\":false,\"state\":\"PERP_LED_MARKUP\",\"support\":2,\"testable\":true},{\"eligible\":true,\"refuted\":false,\"state\":\"ABSORPTION_CANDIDATE\",\"support\":1,\"testable\":true},{\"eligible\":false,\"refuted\":false,\"state\":\"LIQUIDITY_VACUUM\",\"support\":0,\"testable\":true},{\"eligible\":false,\"refuted\":true,\"state\":\"FRAGMENTATION\",\"support\":0,\"testable\":true}],\"confirmed\":false,\"state\":\"PERP_LED_MARKUP\",\"triggered\":true,\"unresolved\":[\"ABSORPTION_CANDIDATE\"]},\"flags\":[\"NOT_COHORT_CONSISTENT\",\"PRE_EVENT_RUNUP\"],\"move_class\":\"PERP_LED_CHASE\",\"path\":\"/workspace/market_truth/hyperliquid_HYPE_20261231T1632Z.json\",\"primary_window\":\"W4H\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}],\"requested_cutoff\":\"2026-12-31T16:32:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:43.564176+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c738d3b3ee554d8b8b4f20c41e90c721",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":273,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid activates HIP-7 on mainnet; 100% of protocol fees flow to the Assistance Fund HYPE buyback mechanism.\",\"title\":\"HIP-7 Mainnet Launch: 24/7 Equity Index & FX Perpetuals on Hyperliquid\",\"url\":\"https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview\",\"url\":\"https://trade.xyz/markets/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":276,\"source_class\":\"SECONDARY\",\"text\":\"Market specifications, fee schedule, and open interest breakdown for trade[XYZ]'s HIP-3 builder-deployed SPX, tech equity, and FX contracts on Hyperliquid.\",\"title\":\"trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview\",\"url\":\"https://trade.xyz/markets/overview\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance F...\",\"title\":\"@HyperliquidX on X: HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US eq...\",\"url\":\"https://x.com/HyperliquidX/status/2004100000000000801\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":363,\"source_class\":\"SECONDARY\",\"text\":\"Crypto derivatives desks debate oracle design, weekend funding caps, and basis risk across 24/7 cash-settled equity index and G10 FX perpetuals.\",\"title\":\"24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second\",\"url\":\"https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":356,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid leads decentralized perpetual venues with $98.5M in 30-day fees and $8.9B+ open interest; competitors focus on zero-fee tiers and incentives.\",\"title\":\"Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second\",\"url\":\"https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid's HYPE Jumps as NYSE Owner ICE Strikes Deal for Regulated US Perpetual Futures\",\"url\":\"https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":364,\"source_class\":\"SECONDARY\",\"text\":\"Intercontinental Exchange signs a definitive agreement to take a strategic stake in and operate regulated U.S. perpetual markets for HIP-3 builder trade[XYZ].\",\"title\":\"Hyperliquid's HYPE Jumps as NYSE Owner ICE Strikes Deal for Regulated US Perpetual Futures\",\"url\":\"https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee routes straight into the Assistance Fund HYPE buyback engine.\",\"title\":\"@chameleon_jeff on X: HIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee r\",\"url\":\"https://x.com/chameleon_jeff/status/2004100000000000802\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Trading Fees & Fee Routing — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"Official Hyperliquid perpetual and spot fee tiers, staking discounts, HLP and Assistance Fund fee routing, and HIP-3 deployer fee splits.\",\"title\":\"Trading Fees & Fee Routing — Hyperliquid Documentation\",\"url\":\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees\"},{\"checked_at\":\"2026-12-31T16:32:43.585753Z\",\"document\":{\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"title\":\"Hyperliquid's AQAv2 USDC Yield Program Delivers $15.9M Tranche for HYPE Buybacks\",\"url\":\"https://thedefiant.io/news/tokens/hyperliquid-usdc-yield-tranche-hype-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:57.314918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":333,\"source_class\":\"SECONDARY\",\"text\":\"Second consecutive monthly reserve-yield transfer pushes cumulative AQAv2 inflows past $30.5M alongside $3.3M/day in core trading fee buybacks.\",\"title\":\"Hyperliquid's AQAv2 USDC Yield Program Delivers $15.9M Tranche for HYPE Buybacks\",\"url\":\"https://thedefiant.io/news/tokens/hyperliquid-usdc-yield-tranche-hype-buybacks\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:43.585753Z\",\"title\":\"Hyperliquid Explorer — Address 0xfefefefefefefefefefefefefefefefefefefefe (Assistance Fund)\",\"url\":\"https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:43.585753Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"On-chain spot balances, cumulative HYPE buyback ledger, and burn-recognition status for the Hyperliquid Assistance Fund.\",\"title\":\"Hyperliquid Explorer — Address 0xfefefefefefefefefefefefefefefefefefefefe (Assistance Fund)\",\"url\":\"https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:43.606502+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 22,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3daa9a6e9bde43d9965acc7a61fef8fd",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683ad8c4087d2a7bf1b2adfcab9b3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_487c556dc2c44efe9e5d1a5694803920",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport json,glob\\nx=json.load(open(glob.glob('/workspace/market_truth/*1632Z.json')[0])); print(x.keys());print([(k,str(v)[:320]) for k,v in x.items()])\\nPY spectrum_hint\\n\", \"timeout\": 12000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683b0116c87d2a60677f122abd373",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32118,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 143,
+          "total_tokens": 32261,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b3683ac51f487d28f99eacec92f7f38",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734764,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32118,
+    "tokens_out": 143,
+    "created_at": "2026-12-31T16:32:48.211791+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3daa9a6e9bde43d9965acc7a61fef8fd",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:48.254280Z\",\"title\":\"Fetched page\",\"url\":\"https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:48.254280Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1145,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid Explorer — Address 0xfefefefefefefefefefefefefefefefefefefefe (Assistance Fund) December 30, 2026 16:31 UTC Hyperliquid L1 Explorer — System Address Profile Address: 0xfefefefefefefefefefefefefefefefefefefefe (Label: Assistance Fund) Status: Burn-Recognized Supply Sink (validator consensus recognized Assistance Fund HYPE holdings as permanently removed from circulating supply). Spot Clearinghouse Balances (as of 2026-12-30): 48,800,351.12 HYPE | 6,627.40 USDC | 43,220.15 USDH. Cumulative Spot Buyback Entry Notional: $1,430,469,298 across continuous programmatic TWAP fills on @107 (HYPE/USDC). Trailing 30-Day Assistance Fund Inflows: $95,500,000 from core protocol trading fees (30d daily average $3.18M; latest 24h $3.32M) plus periodic monthly AQAv2 USDC reserve-yield transfers from system interest address 0x5000000000000000000000000000000000000000.\",\"title\":\"Fetched page\",\"url\":\"https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:48.282414+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_487c556dc2c44efe9e5d1a5694803920",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "\n/bin/bash: line 4: warning: here-document at line 1 delimited by end-of-file (wanted `PY')\n  File \"<stdin>\", line 3\n    PY spectrum_hint\n       ^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n[exit 1]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:48.425446+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 25,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_010abab70d8d4ada9082fa42e6556eae",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json,glob\\nx=json.load(open(glob.glob('/workspace/market_truth/*1632Z.json')[0])); print([(k,str(v)[:320]) for k,v in x.items()])\\nPY\",\"timeout\":12000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683b29d6087d2ad52770e911d6c28",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32776,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 75,
+          "total_tokens": 32851,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b3683b102b087d2884bc7a5a1fa78ac",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734769,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32776,
+    "tokens_out": 75,
+    "created_at": "2026-12-31T16:32:51.913748+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_010abab70d8d4ada9082fa42e6556eae",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "[('alternatives', '[]'), ('analysis_window', \"{'end': '2026-12-31T16:32:00Z', 'start': '2026-12-31T16:28:43Z', 'window': 'W4H'}\"), ('assembled_at', '2026-12-31T16:32:24.420311Z'), ('class_confidence', 'MEDIUM'), ('cutoff', '2026-12-31T16:32:00Z'), ('data_confidence', \"{'capture_readiness': {'backfill_runs': [{'anchor': '2026-12-31T16:28:43Z', 'finished_at': None, 'started_at': None, 'status': 'PENDING'}], 'capture_status': {'bounded_wait_s': 15.008955025, 'incomplete_windows_excluded': True, 'observed_at': '2026-12-31T16:32:24.415182Z', 'reason': 'BOUNDED_PREREQUISITE_WAIT_EXPIRED',\"), ('decisive_fact_details', \"[{'coverage': {'classification_ready': True, 'venues': ['Binance · binance', 'OKX · okx', 'Bybit · bybit']}, 'cutoff': '2026-12-31T16:32:00Z', 'evidence': [{'cutoff': '2026-12-31T16:32:00Z', 'instrument': 'binance PERP_LINEAR HYPEUSDT · binance:perp_linear:HYPEUSDT', 'start': '2026-12-31T12:32:00Z'}, {'cutoff': '2026-1\"), ('decisive_facts', \"['W4H synchronized native OI +34.74%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]', 'W4H BTC-adjusted price move +25.80%; normal range -9.11% to +7.63%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]', 'W4H spot flow SELL: CVD -368,899.74 HYPE, BROAD; 5 complete venues. [W4H; NATIVE_TOK\"), ('decisive_facts_reason', 'None'), ('derivatives', \"{'cutoff': '2026-12-31T16:32:00Z', 'funding_dispersion_8h': '0.0000', 'funding_dispersion_beyond_normal': False, 'funding_dispersion_normal_range_8h': ['0.0', '0.0'], 'incremental_share': {'increment_usd': {'perp': 110778504.24187319, 'spot': 116095132.80814241}, 'perp': 0.48828284185990034, 'spot': 0.5117171581400997}\"), ('detail', \"{'backfill_runs': [{'anchor': '2026-12-31T16:28:43Z', 'finished_at': None, 'started_at': None, 'status': 'PENDING'}], 'capture_status': {'bounded_wait_s': 15.008955025, 'incomplete_windows_excluded': True, 'observed_at': '2026-12-31T16:32:24.415182Z', 'reason': 'BOUNDED_PREREQUISITE_WAIT_EXPIRED', 'status': 'INCOMPLETE\"), ('divergence', \"{'candidates': [{'eligible': True, 'refuted': False, 'state': 'PERP_LED_MARKUP', 'support': 2, 'testable': True}, {'eligible': True, 'refuted': False, 'state': 'ABSORPTION_CANDIDATE', 'support': 1, 'testable': True}, {'eligible': False, 'refuted': False, 'state': 'LIQUIDITY_VACUUM', 'support': 0, 'testable': True}, {'e\"), ('eligible_before_divergence', '[]'), ('eligible_support_before_divergence', '{}'), ('event_public_at', '2026-12-31T16:28:43Z'), ('flags', \"['NOT_COHORT_CONSISTENT', 'PRE_EVENT_RUNUP']\"), ('liquidity', \"{'aggregate_ask_depth_p1_usd': '8700000.0', 'aggregate_bid_depth_p1_usd': '8700000.0', 'aggregate_depth_p1_usd': '17400000.0', 'best_single_venue_slippage_bps': {'T1': 8.23, 'T2': 19.32, 'T3': 68.58}, 'coverage': {'venues': ['Binance · binance', 'Bybit · bybit', 'Coinbase · coinbase', 'Kraken · kraken', 'OKX · okx']}, \"), ('measurement_context', \"{'cutoff': '2026-12-31T16:32:00Z', 'numeric_policy': 'Native quantities, USD amounts and funding rates use adaptive Decimal arithmetic (128-digit minimum), serialized as decimal strings; dimensionless returns, beta, percentiles and ratios use FLOAT64 statistics; significance compares CVD squared against four times sum \"), ('move_class', 'PERP_LED_CHASE'), ('primary_window', 'W4H'), ('relative', \"{'anchor': {'evidence': None, 'price_observed_at': None, 'price_reason': 'INCOMPLETE', 'price_source': None, 'ref_price': None, 'ts': '2026-12-31T16:28:43Z', 'type': 'PUBLIC_AT'}, 'beta_btc': 0.8161762788091282, 'beta_eth': -0.1600591245266944, 'beta_flags': {'btc': None, 'eth': None}, 'close_1h_price': '27.18305672', \"), ('requested_cutoff', '2026-12-31T16:32:00Z'), ('spot', \"{'EVENT': {'breadth': {'n_neg': 0, 'n_neutral': 0, 'n_pos': 0, 'pct_neg': None, 'pct_pos': None}, 'classification': 'INSUFFICIENT_DATA', 'cohort_comparisons': {'W15M': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W1H': {'cohort': [], '\"), ('supply', \"{'chain_contexts': [{'chain': 'Hyperliquid L1', 'reason': None, 'supply_chg_24h': '18000000', 'supply_chg_7d': '126000000', 'supply_usd': '12576000000'}], 'cutoff': '2026-12-31T16:32:00Z', 'exchange_inventory': {'coverage': None, 'observed_at': None, 'precision': None, 'reason': 'INCOMPLETE', 'unit': None, 'value': Non\"), ('support', '2'), ('time_policy', 'SEMANTIC_MARKET_TIME_WITH_ASSEMBLY_AVAILABILITY'), ('token', 'Hyperliquid (HYPE) · hyperliquid:HYPE')]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:52.241562+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 27,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Assessing change size**",
+            "signature": "gAAAAABrNoO9UEnVOHi1fBKc-UImeoGjFva_Epvh6i9_coQDEXFDNdQkmOnS3CDWMntIQ-KAA4vG2oKP-c_88dGHk4WJZYEgfeGh30w6XtpXzVQLUE0OMUay95jHs7VXUiZ_Blc2XpoLPVf3XyEr67X_jWojEGqbDdPhhwYa9qo8FDFK17lTHmoD44p7_bsV71BUgBirEQDKMJDmR9ZHz5JqVRjRhT_P6lPCzI3GKBt9F9mjXN_6mrqQ-l4XQ-M_v-gggf2nd8fFMDo31SUlB2GUhiBEHvVq7eq3tK-Uw6ll9G1NcJeYKm9BHA0Rs-0dNWTed5Uw6Ctd4Jw1rB6gA4ZcJhB_vYvDMRfeHu2hS9xF_FB8yHmrqva9CvDZVRAhnZn43fyeOmeRLGCcbOhWKCtGAF1a0ud_uNodl03OjLmQeAm1BpeQ7dvD-LwvMFHTzCbZ3Gu4ZqgauK4mitkU11ozfnf20xi3Uznayfgug4prGR_Nb5ltT6hIk8599u__FZkCSrkjd9_b_HMDfIB4FFO8vhkpXYhnAnciotdZe6wcYvy_A8TKSX96PIpROQkuX0vrfhqyef00zHkeZoawjlEcrLvRnriXVq9QK8ymsts5IIlhpUt3HTPEOLjbiou_yPAhzNLIJApo8MNHHib4qyk56277oeWBXvi-pp_Hq4a0AnCBRZ3WAkRL-A3BKFZphKuqNXaaFNDOiBtuWGp_sU_4Qfe0p_r2vVitv4X3Jdbg6sc6DYGQwA2wkGBkY16ZCapxzlAzF45CJnzplUhQ4iZpf_eLgH0FQR8hwX_Yr1S3wduNAmK5FUjp1IC68dgumf9-3CaClLQ-_mCCsuwE-ktxWlXNzO0RcT1UCmapLjchzrJi1xv0lnBDmMaYgjiBENOsvy-Ffawo4Yli7pVYk_9P3J9gj4Ih_yat-PuKKN324I8JOKO_dqZrbokGMRabTk2Ro0kPwUF1pohoo32RFf4v8Whzd0ul0TFWc75wJwRwy8X4MowtyTIx5smSM6EjFfO3V8ocNLbkGgAfOryrqwwngbbpBvPKnycXXzmqGVOQKSTSKlJ90EaaJmgf4g_-rc5XK3GM5Etg55iJzRxziQcjALOXgxU3sjZTKI9JaxqQwsRmEPtR5fN9sFANLO3_DWQR838abUFNWGeVjxAzhR0Mz2vmtjo-wdLoG806VQ8_OEK6XIRUAwsARB-TER76U-pZXtJRlbqB9dVC_VlbeeJXcgbuhCvNBaNSeTsPgWO-y91Zz8dg_A62R7PunQSDC-13u-h8LivyyTM_yrMX5L7205AOygjncIpl8aXywtPB2yXXVyGNUhk2aRuIRGm0Y0KrJHk7lrlx5yEPJolaE5QvnDDB5akWzR06NTc3pVLgJSZH-9ehLtRgFETQ0khthDESINbKAL2cCg8GdPoymDKxT2cyeYsC4X6j7lPgSRAJYvaFOYwuoxKmZf_l3085BhOyxE5XDB8_AUbR0frUgM92IYmDUpnxLr38Lj0rJpTtPgBTZkgok_Fqc9PjvW6EJ79eQ5W148GMDmVWAN3ybfeqOUIIuvKD8LuNDPHx9-E3ihqLhk8qZH7s-Cseu_UxAvpVDBRZyG9V1KZa08YG80JX93QQuiqMtWcJWnLsAh7k6iQqkYO3fm8tpyREzHWl5dkSqgV8RyhexIyKkYHs2Vr2EGPgYYCkZb360_r-_Mn7Uqe3IKvRzBDXwtxlCAsFq8_PikFk4sMmzHFTO3qCPu0lg1GmOSztTUk0PxyEhgLidvYtZmoj592o2R1ZWrSYDUDtDGJcpXHjQmqKR72O6Qbp7p2Hi1h62tZsPu-Wn8skz2DAnKwAx5wSkamn0FpBw7rwA9ARl2O4QgmUYx8VC77vyXjiWOWmq2Hd6Bir9BloFajjEJ-VIWrIR0S-AW1u1OR1IsjPWuqlDbKK2bl-aLaQqLC-LfJgzmIBxZXALk9E0aLpbFUoJ-qCIw5lgycC3SU21f3AF7eIp9mybew4pYh5DsDKxvE8QxP1_40lebP6YA02dR6UO7nifb-J2bQZCiolJlq85cx6hZF4Ahlm4N64VKF3URACsubZGn3prhapjZjIzItkJmSueT1VxCWWnbkr9WasNJjLbkmNRC1WFNR8V_3KCmibaLvtiX_S82OsK7MVIl46y556hIgu9LVvH5bcrelfajd_AHoGdGNXH_VK5Fcm0Au0YdQkJfrOmg7qat5oajl7YSLMmd2UnbysI9oCIIbQg60WHZBB2GtRoOt2KQIMByz8m-JrH7EEvO9UWjfyzdJMHLdjydtQPGqZPh_BI2-nNHJ3yCQ-hA2udx_FoscfZdr4HWbYvPlu6iI5OH-C_WlNQHQNMQTht7fZBKGjahe06yVx742tV_-0DNylJV48MyPMWY3H54i7kImqVMhw-OZwlVYk1WDln2dgfkNgpmSd5QVKsWY1IBYYiJpwh2VkFuAAPkwuZl4C_9NtGdp58vS1nLtz7jzMdyMHRdERGeLpZcKgDpRSQRFhjcgTJndYHr7COHWC8C4GmksKtCEIC4hU6v8Ql0wn--LFHpawbcckpCkTrziiX7DRk7-Ut7ecHnqezcAsIvJQvyC-e5ckuUShfvNWiK0-crv8Do2xldLbt9F0p5nSDM3BkEZOy1Yy9PGF0tt5lSq3xr-rU_bT4FT0g1PZBCYp9V5ZlAmq9czvangBkwMZgxGnDP5BO7CEQb11Kf96ebGuVcFxTfUTzxZWTzP9HAohU6z9kmWKLE8xLbd4I4md0przGBMAUxya3d0PBqIR1T8CXctWZFAyzvuFBPlYe0m_P0GVRhlYAXsJsm6y5WdvSc_3GAKu7PqVF-LwEXGflnHMAhTFCSj451jHbolbn5SrNMK4mDjCl3tEKdRviuN5tPlrrqKPdmga4CyFpVAoa7Oes3tV_9vK9vP-KQarfzM8pNWOj6yaxQ3vQ1_0DTR14oA02GJn5MVsOnXHujR_tCRHS678fG8xceBKCI4CJ_fhLz6JpsRBEdOT-f-bBR9A4nW0PhyUx7qd1lVznIDwBa2ECmpXFKDbnSdsD4QB9_YNEMLp5dahK5N4lNdf3rP2WSdZDSYV0dkcEzM216xMhOolSQBnKmmdkCD6h6G2lBnECWuh_bCF5uj0G5-dkBWnGI5BvpdLvQoFCUgXBd8a84Dt11uWLaJgj9iOaviteIeHFGk_k-XYdiGdXrX14j0343C_FC_fFJLVAGm6w6YvbvJEF9XqIFJEC8mq_7rD2Tuy1M3MAS84fhXV9JBU78NS90xoTgrI0XW0mbst7H9viue7Tt5tnQPtMsQdOlyGjrD4nRIGFQYOk7t04YDWP3CkA6w9NXj6I6ZoPWn3R2wq-ZDIeOZsLbFtGLApZeBFG-FpJi-ZWKuoMDVZMJIn8LatR0k9VUpBdsMSr4nmF2C2PIjwM4QVOrDj8chhwwioI_GpZ3yqTp_Ymy-8ttu-xpJvZYYV6JIvLrHtR29KnaUUpvvOv69FWfv-oG69hGva5CDbpHvdSEMo26INCiZnq2gPzWJuUP-Ylh1Fy9YXdRX1pbVqFcjr46He_8y8e9v3OA1SeNM-7NWsmZaJg-ahpMaQ5IMitEyceK-Ghxpfy4YkFjBmAUufHJOOmVyIluPLFDHxgo4xp8LhCuPUm7rYcm4UtyTUqguG5sBUJoaA6OklfPJTVqJczupDaCxEfU7gzsZYNKDXj7UYPnnFbhPgEQ4nj0G3b9Xeq8-mn9iKDdyoVyJT1oDU-b3PHxg08IBSvmPeG-yCQf4bcyEKLL4Z2oJj5XoLZkejZlDGEE2deVTN4kTpEcIPQxTZY-MRIKfnjyVbloeYTMLwUBwLBvRXJrlWBmg_Z63xS3NFiou41Wbq3o9jblBchpzlyNeJumNnfOrwmDpahJVU2-8-Hz4Bl2HpPlav-PSSb3XBmS_-NaAHFT_vcjOR27Durn6HbqqZAuvbwvXuvRpyiMn_bzBlFcgDlHnlUcuSc_fzS0toEktYVwcyFE_sfQ6VJcEtMFwxNJC0vlKPTBZgyNjRQMpkXBMELr0tD9zvNHPpO09wMAKydkJhcQX9qHCsDda_Fi4sycy1QQ7tf7NI9Xl8e5qw7Lx6njBUtPEyl_0GGqOE2XKuXbKWL7F1uzslZHsgmg8wc-UsB9l_pWEEpu-CsWOP6_M1X-YRxp7ZLzG5RmoZ7juiZWNHOPThJqDHjgOgtZ6Ugt166lvifd1igakNjR0BVMBYOEyl6jk8e5VHWY5j7CUaqesE3uLcPt2OjEjSyvJM4YqpsSapjQambru3BufOT-W5f1eclnxwk7IDSw3csPShdtWxzCNCAUZCWPDE440ZgPr0UXHB7cRPNfvN-1TUsaaJwqDKUihdVffkmyTcFjGsJZD2uZWBMTJ6tnGkhodoucMJVRbWovS26EDcPqCFxSj1j7uJUMBMWDEYTt7NS_-bn0nsLYjFRNA5Cvd0OyKDA0HYavoGw724th8-ooQFSRNotVIjTqTzZtAO8rOVL7zplv2YKAJPnc32cbozlcFml3QIHoytfAsw1Gm9RB7GR9yjKh-slaAaBiVVo7bEvIimGiHkPDYz0PjH0gSk5QmUT-OWScYz5lJZXRfvxTnJX7IF8g8P6Wtq6xd21OdJ04kVY3HLInZH7Djenzq4exmnb59lxGZ9kAm19xV2zgFTPgZXKlAB7jzsJOo2r7uYCtwobA0jjBgn1f8ywSubCJt3vUi4GdEaR7WGQoZmYkmlKRUo2WbVlwf49IKPaT6CAQ7iwKDE4LlQSQc_0nPPl2C1Mo4T1xZg7Jf7ruZXHkWxs3k0a98bvZSD5u7aKkaMGaVaHVUw0kcf8DDLBepiBGUgnTKL_gtx-yGFCKnBynjqoY2XvywYxZn8Vuq8ThQUfNC6R72P8rQP0C_QDFS1rVmInZKYO6YP8yt02ST0w-8iHsRHXsbRyo_bynVYMjQri2r3q-P7MaEY5lSVXoq1ukJhMVe3qJy1CnG9L98u7YcXTmiMpH9Men7aap_-DwDpaIAGoOiwQuLOMNbqIgywPEkcckkbrINnakijncBnJjGlo2i_m-kVAZzSgnb01VuRfNdYPvSgxoQt-A8Bd7LMfdRxQTgYYP6JnLlX2ulAw_P_mAw9wEd0BiCRaijOe1W7EiHqVST3F3x5jozB_W_0Kmq_wheB0ZbqgfoDx7xDdnVP_wwWFcVfg5je8CsU6KMr6cGdcQCl5u7cDz4o2e5V60ktl-gQGnuzlpDxsX0l7KaUlUtZg6faywy30Ra1BzcNjt9xWmPqK_pDSAVA3SRlIyH-Qp0kIUFeyotzXPSSiaxmhPQJ7b4SKiFxv5xPHnndXv_8s3JgKhbZI08TCL-tycN6ZDbLXwkhDuLYvItx513WtnW_mkdywKg3UuyjfruDDOj8OxTNzmbwtMI89iaJrsacbqPYSYCM3gSBMSB3e5WcoIq-3BVghB4wG_2xrpgl8NE6V-SuLEHMBqhPkHR-fyXaQ6cNrL55CynUUMNhnBzwNBN8qI7q69_1eCaZ7iTsqcat1NRT3S3crJiR7DqXiVXk5YUGWCpEjjPhJY0LHCfqPMJgzcHIsQOQ9zmWUDKb2apw8vPHdtqmXp1XlEojvhPT5wyj9eYAAti55Jwb9Iz4cghBl2vhgFschOz7GNpUzb22Gfqmpwysb36SB-jGmh_DfYh2rJZvKImao1jDyJ2fRIHKsAnS4m_cZh7VZsJX75AebF59hISKP0AYOV07pu1PAkjFy4PPrMOyqnTRH5uzSEJVTEZgCYWF5y0rIX9LOqMDSjQ9bwWwX9BGXKZO6JV-Vx-56r0MmaoMrNk0DAej9QvJDpQtaP1qOrdvCg_8Y69Q-dXO7SP2DXAcO-hmQop9a4x3zmPXhOPy9YQ2I53eF6yb-p2wpXZJIzSR1-CyzQTcrKeqVUe9VsWw48kULTH2V_UTSArCdR87QgXr9XUngE4_4rhllLA9J23z6StrkKXq_bGzjj44XYccEd8WgMPMRxMShTn1CBQ5zI6A2VvxneE3L4IqGbmj7oSXLJe_P6WsB97kdnE1YsY-BYmrLYk2-1dtfdz8oV8H7CENiSsQ-9JuyzCeRi3esw3hn2OJQuTH_fSRqFoPwoyNH3chMME="
+          },
+          "extra": {
+            "openai-item-id": "rs_0586e2f79cab2a6f016b3683b6ac1887d2a3143bdc4db49583"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8e3bfc05121442e396656957e1a05eff",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json,glob\\nx=json.load(open(glob.glob('/workspace/market_truth/*1632Z.json')[0])); print([(k,str(v)[:190]) for k,v in x['relative'].items()]);print([(k,str(v)[:120]) for k,v in x['derivatives'].items()])\\nPY\",\"timeout\":12000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683bd29f887d2879760977df5f0b3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34456,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 173,
+          "total_tokens": 34629,
+          "completion_token_details": {
+            "reasoning_tokens": 72
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b3683b4df3487d28cb65cecbb17e65e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734773,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34456,
+    "tokens_out": 173,
+    "created_at": "2026-12-31T16:33:01.335594+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8e3bfc05121442e396656957e1a05eff",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "[('anchor', \"{'evidence': None, 'price_observed_at': None, 'price_reason': 'INCOMPLETE', 'price_source': None, 'ref_price': None, 'ts': '2026-12-31T16:28:43Z', 'type': 'PUBLIC_AT'}\"), ('beta_btc', '0.8161762788091282'), ('beta_eth', '-0.1600591245266944'), ('beta_flags', \"{'btc': None, 'eth': None}\"), ('close_1h_price', '27.18305672'), ('context_inputs', \"{'btc_return_24h': -0.011564427712217218, 'return_lower_quartile': -0.04660571119856244, 'return_normal_range': [-0.0878429830224883, 0.09553765471090034], 'rule': 'normal_range', 'rv24': 0.\"), ('entry_price_observed_at', '2026-12-31T16:31:59.999999Z'), ('entry_price_source', 'LAST_TRADE'), ('entry_ref_price', '31.298956'), ('expected_direction', 'None'), ('market_context', 'NEUTRAL'), ('normal_ranges', \"{'W12H': {'coverage': {'sample_count': 11518}, 'cutoff': '2026-12-31T16:28:43Z', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [0.0, \"), ('outcome_btc_reference', \"{'entry_ref_price': '75870.549232', 'instrument': 'binance SPOT BTCUSDT · binance:spot:BTCUSDT', 'observed_at': '2026-12-31T16:31:59.999999Z', 'price_source': 'LAST_TRADE', 'reason': None}\"), ('pre_event_runup', \"{'ar': 0.2607244968539757, 'cutoff': '2026-12-31T16:28:43Z', 'flag': True, 'pctile': 1.0, 'start': '2026-12-30T16:28:43Z', 'window': 'PRE_EVENT_W24H'}\"), ('ref_venue', 'binance SPOT HYPEUSDT · binance:spot:HYPEUSDT'), ('reference_coverage', \"{'binance SPOT HYPEUSDT · binance:spot:HYPEUSDT': {'boundary_segments': [], 'complete': True, 'covered_volume_native': 13218195.460684348, 'excluded': [], 'expected_duration_s': 86400, 'volu\"), ('reference_reason', 'None'), ('repricing_band', 'None'), ('repricing_sign', 'None'), ('windows', \"{'EVENT': {'beyond_normal': None, 'coverage': {'complete_24h': True, 'reference_venue': 'binance SPOT HYPEUSDT · binance:spot:HYPEUSDT'}, 'cutoff': '2026-12-31T16:32:00Z', 'historical_alignm\")]\n[('cutoff', '2026-12-31T16:32:00Z'), ('funding_dispersion_8h', '0.0000'), ('funding_dispersion_beyond_normal', 'False'), ('funding_dispersion_normal_range_8h', \"['0.0', '0.0']\"), ('incremental_share', \"{'increment_usd': {'perp': 110778504.24187319, 'spot': 116095132.80814241}, 'perp': 0.48828284185990034, 'spot': 0.51171\"), ('incremental_volume_coverage', \"{'perp': {'complete': True, 'instruments': ['binance PERP_LINEAR HYPEUSDT · binance:perp_linear:HYPEUSDT', 'bybit PERP_L\"), ('lead_lag', \"{'cutoff': '2026-12-31T16:32:00Z', 'first_mover': 'UNKNOWN', 'sequence': [], 'spot_confirmed': None, 'start': '2026-12-3\"), ('liquidations', \"{'complete_venues_total': {'long': None, 'short': None}, 'complete_venues_total_reasons': {'long': 'INCOMPLETE', 'short'\"), ('per_venue', \"[{'basis_bps': 0.0, 'basis_normal_range': [1.9999968372078625, 2.000003104059178], 'basis_vs_normal': 'BELOW', 'basis_wi\"), ('start', '2026-12-31T12:32:00Z'), ('support_features', \"{'ask_depth_building': None, 'ask_replenishment': None, 'basis_widening': False, 'basis_within_normal': None, 'exchange_\"), ('synchronized', \"{'classification_ready': True, 'coverage': {'venues': ['Binance · binance', 'OKX · okx', 'Bybit · bybit']}, 'decompositi\"), ('window', 'W4H'), ('windows', \"{'EVENT': {'cutoff': '2026-12-31T16:32:00Z', 'funding_dispersion_8h': '0.0000', 'funding_dispersion_beyond_normal': Fals\")]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:33:01.594299+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 29,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoPA3cwGeuppMY1ER68PXAt1-rmjYWzYF7CfRYjKwsl61SgF-jSwSUIEONeoUvxZLJq9TrumlO8KqpUMhloWQOuxKYw5LDG3r3ypXV4cflwTJ0H4qVWYw2sFfrYxpm-9vtFojD641tB_fLceZYAJt082ovSC_5t_VzULULMgrxErmAOj0BV3fFdZ3wn9WZAcriUW7al-qfeZGGLqVGewPV0WIPXhcZebSBUfI2k51IqP9-Ar0ljXwu4gonPNPqYDXgLd7VhE44ha-swdr2zKkjJzab2p9OfGiI7p-47XYEBO2fL5jY6c4vOQbQOpcCUtaPXVkG7XBUdwj_A9Z8VB1KYO-X5990A3sdATnEQsp4ZAcD09FAaDqf9najWPmg0_wY5lt4pYT1_7DxBUEuXZd9kMuLAew0qgARYdtcuG7lVEGhaIVcOoNp9tGb5ofEpW50Mtjj-a_BHClbeaoMi9gEvldXGFITGwGuulwP806N4Mi7d1LVDTcJ42Q04TWZoY-NK3RlcGN6GkNlr9J8R9eEnr_oS_bdAwOzC6yRlAASWktkYFjanwGQ31JKyEES1xkGbYRsAGoO5eihlPUEKs_4Dgan4-AtEc1vqzfUkyoePN-hMmmxeJ0UZEPqs4p4pUzcRLzY7sqEIGYGi0MEBThHs3US24jrCz_7pL3AnI36bg0KwSnqaajAlIsgPtekCZLfeDWFoEAXGPtppT76L17g6zNFxXmXaIN6yAeWl7nwPsJ5Ja2blVPRhs8zTKTLBkkZ-Cc_IyzbAcIyIMsvK7O6C0eFTXxmZqPAdf1fIxEqHNPV4qPli1KgxpaVjyst2rOig_R3rkLZM8dWddYw8HkBdad3UFOTJ2Fb9Q5CL-qgSxvvZJNELYZS-NhCw-NrPBA2r7_fj8c4ckT4ErNaNAbZ2A64ypKG3I2d2yQ4IxC_zohaqVvGAgrIhsTW3D9HtD_gNONWRQVieAFKVOajM0AeY2Hmvvmtj7SZIl9QgArcxj1fDaRVl-Oz6qttpj2cg125wOBccc7lxlDUnY8Kzy8fg5TbAYvbiZXO8ZXxonCBwIIj6SLaBtUWplzzCh0yesuCq5r8pjwVBreAvJjlUWc1VOmilaMDC-_v7jigIuFOU4qSf0DUt8tgJfM9hCXUS3d176l0aT7d6qI_ixMCZCXTEJDDi7bgq7ELLvz_eW6ZoQvU9anfV-czHcXERiJ8YQvfAyOGdznz7kI81-kPK20OXwY94ZMeHstvoh-RlG8JwhKSn1xeyacnRTprrjAOICuihFyJAoyl3ngWzVyPQUL8Y7fjgAlaIe_kwZALbCpaxgECCsw0d5tMXibLeFWUsUis_WjrsCuW4Kx1ECFgUPxiOztzbZ3YCFTKuqZrwBuM20OI-2qSLQMTKTFVwg4SPfqFCT8ucvKXgVlJJhCTq7fwUnk-Vu9dBuWKb9RSRvmrmsBq6PSBGoTso-GzEqKZQrfPLGnsIjA3YIukdBJO7IgzgGy11VAqK9k5YYROT4g0t-AissTrUqf9eOepP7dWfPtMa9FFXZR9U7hnArWtRdV79iNBDZKx8BdanXQ-2rrsVgPJ_U3XMGK5dwfQT2PzV7Upj9KXgsNnM5fXenp4wsxb1j1Nf8ybA3Jse4rXt3pJnGNkifu9SsbeInI5qQmM9gqpZa3g-FffPLtsu3KAUsQOgrQAsHM_1A0qW8qtQkqsvPksnyMIZ6P0YlT7qGgeUK8Ref8Lh6Asyi5E-Prb-_-Kzr2dorEGak0O1LWZPW1IRnWpYUHcsVMQRPac2sIJf1JXiKY1d_552GQeS2aC-etqtAWozLiJlua4yJczYIZXI1pMZsrqNRIYj7S46PfzqUfC2NpOi_2AaRwIlp8t8XbN2Yz4FhOe43FkaoMUdsUTZRU75vIhSe0RtVZM8Rd4yFDoM5WQ9Fbgp8D8gUsKc4uUuEnhujVCpqrn8ifppAcLWi4SKIr0vL0F9RiS99GHVdxOnqFMQmUZlFS-GKKiRq1JPU2EdCsSURemTVTwDt30kLcHDnjaToaj0IStLsPerfpBX0Qj5wGbmEN6cqSJkLlXt19r549c-QSpxoRSGEpN0gnn-EZDNPCXJnPhQWZgDH4HMnL9G4-AT1UaN1HEhgVYE3_y_MXJaeAXygNLApRdC6smzFUGH6HnX0ZOi9G6qlaegdy8k2fhJKAsq8gYkGEdJSfZrWeHcOlVN0CPCRrMPxFWww22TPjaa6g4fV3btUjsQBbVo5QgcbcGjJ5IJxYhRNCeLcxgbBYTZd117opyOpcg6BgF4mrr6KXS7dEQv8Hag17bitRAsRL-Y45b0S-kzjR_DOX79fQYpDfrQ8BElRJOgTx7iaHSYXEfkp_U6NOEcME1maXdTI5BkvAktbbNDn_ukRaFtQgHDNUbBdVfpQ5qZuQDQ7q8U3lNORY8bSAjK1jCoZ9VFKs_3BHbbhhONYhLTPDyGqzVxvZKEUYOk1nmJCgKQy8Rn3YPtnRIIBeSK9qeaXmySyqRwGrn-gqZrY6wqSu7sy4B7Lcc7dcCTNdK_StGEvA_GW3-r752hZ92yYRNXe00euz-X_D3WkjbHOIWAwODj3BSGnkuDXwqYcIf2U4-AG0cSvR6lzCEsTXec83QwNtnoE2Cywmh9VAWU1fDW_XGWKFJxlkyEFN2Kdln_9upT-0_7zZlStQzV7isilRstmxODGAGod6r1JxqbrF_lMlOxys5es14r8Px0MQkANgnSGvdphtervtuRisf4QgzqyP9b_TdO0qqvC06mPZyTmhaSePAy8jkerenmJ490pXyaOuQ6Tiho8xn-rBAG0BQkon7jyGOk2s7KeV9j-AtfAIDK4-AzsDGvm6f62zk8nkaip5bu_G8fAUi4ZwgW6-L4ZLaUT_YpGcUCMQ-ZxRsC3RaC1CLKbL5WnFA308zMf5Sn5vNB0fHWrH_wQfHoRkikCOda3KYNopo0YAC2XH3C0ztxtJQbsQCfh1L0My-F08cb4oBMJvRtCN44Zix-YZflLOvl_uiiyj2uxIYJYwb7o86kbmg1VVvER5Y5hk6wLqawlaCws0d34pkBY6hBKzKMiOHtnX2Rwii5702t0R1QSz36ZqlmbIGFnq0cY_g047uSNlGyd-L7CL3biOMWjg5zff6heva4wLfUxemSj94ITvDLilJ2speMLQa8anxTFW4sFXgHO04Bm3NNCX_m80scZZwFzp-1jQkwlvZyS9Ln7mM2DfC64VmxiJN9i8Wgs7kukSugWjQjOGmI3GQzR7ArY0TWolPVDieZssJr17JuK1vBZT5W8LVzwEg4RlYzwxxOzJfEjP_qFbd_iFNr8Ib63BEguyjcnpQHjLQHAOLCzhdHQgK-w_u_0iZdA5zlICliwbMY9CMOfQ_rN_MZlfCDoNAqZUIPSn9BgxQ7uQ3QZm_nWAv9oUuCK0HUuHBGRQN1EOOlSTweSJrE6T9cyPB51Gha4QfBhVQ1cOAcNhMiJcOlv7qbc3WalbGS-eOXSdC6yzjWuPmCm0XF1Vn4QbATygdEX5coWNEHiVqIxpw=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0586e2f79cab2a6f016b3683bfadc087d2bcab86cf592a68e8"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_076133d44310403ea63be136cade4ef1",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Hyperliquid confirmed the new HIP-7 launch, but there’s no clear reason to change a HYPE position. The 100% is a share of net protocol fees, not a buyback increase: similar markets already trade on HIP-3, and no figures show how much HIP-7 adds to the $95.5M in trading fees the fund received over the 30 days through Dec 30.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Hyperliquid launched HIP-7 on Dec 31 with 24/7 US equity index and G10 FX perpetuals, USDC or HYPE collateral, and 100% of these markets’ net protocol trading fees going to the Assistance Fund for HYPE buybacks.\",\"text\":null,\"token_ids\":[\"hyperliquid:HYPE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0586e2f79cab2a6f016b3683c0f84887d28dcfece145f232a3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35822,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 199,
+          "total_tokens": 36021,
+          "completion_token_details": {
+            "reasoning_tokens": 8
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0586e2f79cab2a6f016b3683be2b9887d28124a75bdb17ea7e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734782,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35822,
+    "tokens_out": 199,
+    "created_at": "2026-12-31T16:33:07.458803+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6F2WZG0Z2VTNYRXNKFNEYW",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_076133d44310403ea63be136cade4ef1",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:33:07.487391+00:00"
+  }
+]

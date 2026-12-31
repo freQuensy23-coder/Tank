@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:29:59Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:30:02Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:30:12Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:30:30Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> LayerZero Labs says its December 31 prototype uses a mock ledger and does not represent a JPMorgan agreement, endorsement or live deployment. The reported rally alone gives holders no reason to act: there is no confirmed settlement volume, launch date or new demand for LayerZero (ZRO).\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> LayerZero Labs says its December 31 prototype uses a mock ledger and does not represent a JPMorgan agreement, endorsement or live deployment. The reported rally alone gives holders no reason to act: there is no confirmed settlement volume, launch date or new demand for LayerZero (ZRO).\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

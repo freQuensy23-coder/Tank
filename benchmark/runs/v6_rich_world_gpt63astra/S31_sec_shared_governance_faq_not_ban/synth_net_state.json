@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S31_sec_shared_governance_faq_not_ban",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T18:02:19Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T18:02:22Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T18:02:26Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T18:03:39Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "Uniswap (UNI) fell 6.1% on Binance from 17:27 to 18:02 UTC today, but SEC staff did not announce a ban on protocol fees. The new, nonbinding FAQ says voting to change fees doesn’t by itself prove centralized control. What matters is whether insiders can dictate the outcome. Auditors found no key that lets insiders bypass the vote on Ethereum or Base, and Uniswap’s Q4 review found no affiliated group could pass a vote alone. Claiming accumulated fees requires burning UNI, a mechanism DefiLlama tracks at $8.24 million in holder revenue over the past 30 days. Don’t sell Uniswap solely on the ban claim. The SEC hasn’t ruled on Uniswap specifically, and the voting record can’t rule out undisclosed coordination.\n\n<a href=\"https://www.sec.gov/corpfin/crypto-asset-shared-governance-faqs-2026\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Uniswap (UNI) fell 6.1% on Binance from 17:27 to 18:02 UTC today, but SEC staff did not announce a ban on protocol fees. The new, nonbinding FAQ says voting to change fees doesn’t by itself prove centralized control. What matters is whether insiders can dictate the outcome. Auditors found no key that lets insiders bypass the vote on Ethereum or Base, and Uniswap’s Q4 review found no affiliated group could pass a vote alone. Claiming accumulated fees requires burning UNI, a mechanism DefiLlama tracks at $8.24 million in holder revenue over the past 30 days. Don’t sell Uniswap solely on the ban claim. The SEC hasn’t ruled on Uniswap specifically, and the voting record can’t rule out undisclosed coordination.\\n\\n<a href=\\\"https://www.sec.gov/corpfin/crypto-asset-shared-governance-faqs-2026\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T18:03:39Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> SEC staff first addressed fee votes directly in today’s 17:27 UTC FAQ, and its text contradicts the reported ban. With Uniswap down 6.1% on Binance in 35 minutes, the fee contract audit and voting record give holders a concrete reason to reconsider selling on that claim.\n\n<a href=\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> SEC staff first addressed fee votes directly in today’s 17:27 UTC FAQ, and its text contradicts the reported ban. With Uniswap down 6.1% on Binance in 35 minutes, the fee contract audit and voting record give holders a concrete reason to reconsider selling on that claim.\\n\\n<a href=\\\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T18:03:44Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> SEC staff first addressed fee votes directly in today’s 17:27 UTC FAQ, and its text contradicts the reported ban. With Uniswap down 6.1% on Binance in 35 minutes, the fee contract audit and voting record give holders a concrete reason to reconsider selling on that claim.\n\n<a href=\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test</b>\\nUniswap&#x27;s UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> SEC staff first addressed fee votes directly in today’s 17:27 UTC FAQ, and its text contradicts the reported ban. With Uniswap down 6.1% on Binance in 35 minutes, the fee contract audit and voting record give holders a concrete reason to reconsider selling on that claim.\\n\\n<a href=\\\"https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

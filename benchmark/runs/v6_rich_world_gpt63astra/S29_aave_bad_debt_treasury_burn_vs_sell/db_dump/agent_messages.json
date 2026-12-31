@@ -1,0 +1,979 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-3YWBR8XDB24PJFZD6DWCAWZMF4",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-3YWBR8XDB24PJFZD6DWCAWZMF4"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6M4YQBZ52YKEVKDF5XWEPE\",\"last_activity_at\":\"2026-12-31T18:00:15.870718Z\",\"last_decision\":null,\"statement\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\"}],\"possibly_about\":[{\"entity\":\"Aave · aave\",\"named\":\"in the title\",\"tokens\":[\"Aave (AAVE) · aave:AAVE\"]},{\"entity\":\"Ethereum · ethereum\",\"named\":\"in the text\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T18:00:13.833521Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Year-End DeFi Lending Rates Stabilize Across Ethereum Mainnet\",\"url\":\"https://www.coindesk.com/markets/2026/12/30/year-end-defi-lending-rates/\"},{\"observed_at\":\"2026-12-25T18:08:27.556878Z\",\"title\":\"[ARFC] Aave Finance Committee Q4 2026 Treasury & Buyback Status Report\",\"url\":\"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT AAVEUSDT · binance:spot:AAVEUSDT\",\"move_24h_percent\":-13.26,\"observed_at\":\"2026-12-31T17:58:00Z\",\"value\":\"222.46746731\"},\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"move_24h_percent\":0.4,\"observed_at\":\"2026-12-31T17:58:00Z\",\"value\":\"3057.1558088\"},\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"}],\"decisions\":[],\"entities\":[\"Ethereum · ethereum\",\"Aave · aave\"],\"event_key\":\"EVT-01MB6M4YQBZ52YKEVKDF5XWEPE\",\"known_to_us_at\":\"2026-12-31T18:00:15.828469Z\",\"milestones\":[],\"statement\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\",\"Aave (AAVE) · aave:AAVE\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:00:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:30 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:15.870718+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_73141241dd764ac3933954dfc208d752",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/aave:AAVE.md/..//aave:AAVE.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36983d4fcc87d2a6bd241190a71300",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_94760cc24f45455f811b3164aaecb310",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethereum:ETH.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369840d9f487d2b127c0f65b040255",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d06cce48a199401fa198cfc4eff2093d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.aave.com/governance/proposal/?proposalId=565\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369840d9f487d29b488659f2e725e8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0a2d26fbd8ee4a28ae7a6c45290ad51f",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"aave\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369840d9f487d2a849da643d27c813",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_836e54cbc7be4da181279cf4a2bf8762",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369840d9f487d2b5bbdb3e4c3bde0d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8504,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 194,
+          "total_tokens": 8698,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b36983bcea087d28aa9699604f755eb",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740028,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8504,
+    "tokens_out": 194,
+    "created_at": "2026-12-31T18:00:33.066334+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d06cce48a199401fa198cfc4eff2093d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1424,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance December 31, 2026 18:00 UTC Aave Governance V3 Portal — Proposal #565 Title: AIP-565: V3 Ethereum Core WETH Deficit Clearance Status: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210 Execution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565  Voting Results: - For (YAE): 814,220 AAVE (99.18%) - Against (NAE): 6,730 AAVE (0.82%) - Quorum: 320,000 AAVE (Reached)  Payload Actions Executed: 1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor. 2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0. 3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.  Treasury Source: Collector aEthWETH only (no AAVE issuance, Ecosystem Reserve sales, or Safety Module slashing). Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:33.081652+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0a2d26fbd8ee4a28ae7a6c45290ad51f",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Aave\",\"Aave Labs\",\"Aave DAO\",\"GHO\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Morpho\",\"Euler\"],\"entity\":\"Aave · aave\",\"github_repos\":[\"aave-dao/aave-v3-origin\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"LENDING_COLLATERAL\"],\"names\":[\"Aave · aave\"],\"official_sources\":[\"S29\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"Aave (AAVE) · aave:AAVE\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AAVEUSDT · binance:spot:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AAVE-USD · coinbase:spot:AAVE-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AAVE-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT AAVE-USDT · okx:spot:AAVE-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AAVE-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AAVEUSDT · bybit:spot:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AAVE/USD · kraken:spot:AAVE/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AAVE/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AAVEUSDT · binance:perp_linear:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AAVE-USDT-SWAP · okx:perp_linear:AAVE-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AAVE-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AAVEUSDT · bybit:perp_linear:AAVEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AAVEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AAVE · hyperliquid:perp_linear:AAVE\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aave (AAVE) · aave:AAVE\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AAVE\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Aave · aave\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"name\":\"Aave · aave\",\"native\":false,\"official_accounts\":[\"Aave · aave\"],\"project\":\"Aave\",\"sector\":\"LENDING_CREDIT\",\"supply_unavailable_reason\":null,\"symbol\":\"AAVE\",\"token\":\"Aave (AAVE) · aave:AAVE\"}],\"x_accounts\":[{\"entity\":\"Aave · aave\",\"handle\":\"Aave · aave\",\"role\":\"ORGANIZATION\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"entity\":\"Aave · aave\",\"handle\":\"StaniKulechov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aave (AAVE) · aave:AAVE\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:33.092644+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_836e54cbc7be4da181279cf4a2bf8762",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:33.097153Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:33.097153Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1249,\"source_class\":\"SECONDARY\",\"text\":\"[ARFC] Aave Finance Committee Q4 2026 Treasury & Buyback Status Report December 25, 2026 18:00 UTC Aave Governance Forum — Category: Governance / Finance (December 25, 2026) Authors: TokenLogic, Aave Finance Committee (AFC)  Q4 2026 Treasury & Buyback Status Summary: 1. Buyback Program Status: Open-market AAVE purchases remain paused effective April 19, 2026 under `[ARFC] Pause AAVE Buybacks`. Cumulative historical buybacks totaled $46.42M (>205,000 AAVE bought by February 2026), with 240,502.34 aEthAAVE held in the AFC Safe (`0x22740deBa78d5a0c24C58C740e3715ec29de1bFa`). 2. Ecosystem Reserve (`0x25F2226B597E8F9514B3F68F00f494cF4f286491`): Holds 559,285 AAVE (including 302,384 AAVE returned by the LEND migrator in May 2026). 3. Collector Reserves (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`): Continued accumulating from V3 reserve factors and GHO borrow interest, reaching 48,210 aEthWETH and $67.55M in aEthUSDC/aEthUSDT across Ethereum, Arbitrum, Base, and Optimism.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:33.100166+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_73141241dd764ac3933954dfc208d752",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# AAVE fact sheet: key claims for fact-checking (as of 2026-11-10)\n2\t\n3\tOn-chain reads were taken at Ethereum block 26,385,281 (2026-11-10 15:02:59 UTC) through https://ethereum-rpc.publicnode.com unless noted.\n4\t\n5\t1. **AAVE total supply is 16,000,000 and max supply is 16M.**\n6\t   - Method: on-chain `totalSupply()` (0x18160ddd) on 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9 returned 16,000,000.0.\n7\t   - Cross-check: CoinGecko total_supply = max_supply = 16,000,000 (https://api.coingecko.com/api/v3/coins/aave).\n8\t\n9\t2. **Circulating supply is 15,440,679 AAVE; price $124.86; market cap $1.928B; FDV $1.998B; 24h volume $220.8M; −25.5% over 30 days; −44.4% over 1 year.**\n10\t   - Source: CoinGecko API, last_updated 2026-11-10T14:57Z.\n11\t   - Consistency check: circulating equals 16M minus the Ecosystem Reserve balance (claim 3).\n12\t\n13\t3. **The Ecosystem Reserve holds 559,284.95 AAVE.**\n14\t   - Method: on-chain `balanceOf(0x25F2226B597E8F9514B3F68F00f494cF4f286491)`.\n15\t   - The LEND migrator 0x3176…1de4 returned 302,384.33 AAVE to the reserve on 2026-05-09 (tx 0x34c49e472e89d06dcb1182199a525d74580ff1699859d6d9c227614ad291ad68). Found via an Etherscan getLogs query on Transfer events with topic2 = reserve.\n16\t\n17\t4. **stkAAVE holds 2,456,498 AAVE (15.35% of supply).**\n18\t   - Method: on-chain `balanceOf(stkAAVE)` on the AAVE token and stkAAVE `totalSupply()`.\n19\t   - Cross-check: DefiLlama \"staking\" = $307.8M (https://api.llama.fi/protocol/aave).\n20\t\n21\t5. **stkAAVE emissions are 150 AAVE/day; the cooldown is 2 days; max slashable is 0%.**\n22\t   - Method: on-chain `assets(stkAAVE)` (0xf11b8188) returned emissionPerSecond = 1.736111e15 wei. `getCooldownSeconds()` returned 172800. `getMaxSlashablePercentage()` returned 0.\n23\t   - Policy source: https://governance.aave.com/t/arfc-stkaave-emissions-update/24945 (reduce to 150/day, target 2.75% APR).\n24\t\n25\t6. **Aave fees and revenue (DefiLlama, windows ending 2026-11-09):**\n26\t\n27\t   | Window | Fees | Revenue |\n28\t   |---|---|---|\n29\t   | 24h | $1,310,947 | $160,440 |\n30\t   | 7d | $10,504,224 | $1,378,685 |\n31\t   | 30d | $39,309,605 | $5,196,874 |\n32\t   | 1y | $615.9M | $87.66M |\n33\t   | All-time | $2.343B | $324.9M |\n34\t\n35\t   - Source: https://api.llama.fi/summary/fees/aave with dataType=dailyFees and dataType=dailyRevenue.\n36\t\n37\t7. **Holder revenue (buybacks) is $0 over 24h, 7d and 30d; $18.61M over 1 year; $46.42M all-time. The last non-zero day was 2026-04-19 ($66.5K).**\n38\t   - Source: DefiLlama dataType=dailyHoldersRevenue.\n39\t   - Cross-check: https://www.tokenbuybacks.app/token/aave/ (\"inactive since Apr 19, 2026\", $46.4M all-time).\n40\t\n41\t8. **On-chain cross-check of protocol revenue.** Over blocks 26,170,481–26,385,281 (about 30 days), Transfer(0x0 → Collector 0x464C…e18c) events summed to $4.05M across the 68 Aave V3 Ethereum Core aTokens. The 7-day sum was $0.84M.\n42\t   - DefiLlama's \"Aave V3 / Ethereum\" revenue for the same windows is $4.00M (30d) and $1.09M (7d).\n43\t   - Method: Etherscan V2 getLogs per aToken (addresses from https://github.com/bgd-labs/aave-address-book/blob/main/src/ts/AaveV3Ethereum.ts), priced with coins.llama.fi.\n44\t   - Largest contributors: WETH 763.55 ($1.59M), USDT $1.00M, USDC $0.92M, GHO $0.38M.\n45\t\n46\t9. **The last buyback delivery on-chain was 243.24 AAVE from the CoW settlement contract 0x9008…ab41 to the Collector, at 2026-04-19 14:00:47 UTC (tx 0x566c6c3f083cbc8a8af942179e01f74437f2962f14c6b9cd8b37d2a501470ade). There were none after that through block 26,385,281.**\n47\t   - Method: Etherscan getLogs on AAVE Transfer events with to = Collector.\n48\t\n49\t10. **Bought-back AAVE was not burned.** The AFC Safe 0x22740deBa78d5a0c24C58C740e3715ec29de1bFa holds 240,502.34 aEthAAVE and owes 4,111,310 GHO in variable debt. getUserAccountData returns collateral $30.38M, debt $4.11M and HF 5.62.\n50\t    - The Safe supplied 220,308 AAVE to aEthAAVE in May 2026 and 20,194 AAVE in June 2026.\n51\t    - Method: Etherscan tokentx for the AFC Safe; on-chain aToken and vToken `balanceOf`; Pool `getUserAccountData` (0xbf92857c).\n52\t\n53\t11. **Buybacks were paused effective 2026-04-19.**\n54\t    - Source: [ARFC] Pause AAVE Buybacks by TokenLogic, created 2026-04-22: https://governance.aave.com/t/arfc-pause-aave-buybacks/24686\n55\t    - The program bought more than 205,000 AAVE for about $42M by February 2026; TokenLogic proposed cutting the budget from $50M to $30M/yr. Source: https://governance.aave.com/t/aave-dao-funding-insights/24192\n56\t\n57\t12. **rsETH exploit (2026-04-18).**\n58\t    - 116,500 rsETH were drained. 89,567 rsETH were deposited on Aave against 82,650 WETH and 821 wstETH borrowed.\n59\t    - Bad-debt scenarios ranged from $123.7M to $230.1M.\n60\t    - Sources: https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580 and https://thedefiant.io/news/hacks/aave-models-usd124m-to-usd230m-in-bad-debt-from-kelp-exploit-layerzero-and-kelp-continue-to\n61\t\n62\t13. **DeFi United funding.**\n63\t    - Residual gap: 75,081 ETH.\n64\t    - Donations: 14,570 ETH.\n65\t    - Mantle credit facility: up to 30,000 ETH.\n66\t    - The DAO contributed 25,000 ETH, as a donation rather than a loan.\n67\t    - Source: https://governance.aave.com/t/arfc-rseth-incident-funding-update/24740\n68\t    - Mantle loan terms (Lido yield + 1%, up to 36 months) are from secondary reporting: https://www.kucoin.com/news/flash/aave-s-repurchase-stalled-473-days-needed-to-repay-loan\n69\t\n70\t14. **The attacker's positions were liquidated on 2026-05-06. 106,993 rsETH were recovered (89,567 from Aave and 17,426 from Compound). WETH was unfrozen and its LTV restored.**\n71\t    - Source: https://governance.aave.com/t/direct-to-aip-weth-unfreeze-and-ltv-restoration-across-aave-v3-instances/24878\n72\t\n73\t15. **Aave net TVL is $16.22B with $11.84B borrowed. Ethereum accounts for $13.41B. Aave holds 33.7% of DefiLlama lending TVL ($48.17B total). Morpho has $10.89B and Spark $4.58B.**\n74\t    - Sources: https://api.llama.fi/protocol/aave and https://api.llama.fi/protocols (aggregated by parentProtocol, category Lending).\n75\t    - Aave TVL history: $43.3B on 2025-10-01, $24.3B on 2026-04-01, $14.1B on 2026-05-01.\n76\t\n77\t16. **Aave V4 launched on Ethereum on 2026-03-30 and on Avalanche on 2026-07-15.**\n78\t    - Source: https://aave.com/docs/resources/changelog\n79\t    - V4 deposits exceed $1.5B and loans exceed $450M; all-time borrow volume is $1.1T. Source: https://governance.aave.com/t/al-development-update-october-2026/25979 (DefiLlama shows V4 net TVL of $0.79B).\n80\t\n81\t17. **\"Aave Will Win\" funding vote passed on 2026-04-12 with 522,780 votes for and 175,310 against. It grants Aave Labs $25M plus 75,000 AAVE and routes 100% of Aave-branded product revenue to the DAO.**\n82\t    - Sources: https://www.theblock.co/news/ecosystems/2026-04-12-aave-dao-approves-25-million-aave-labs-funding-grant-in-binding-aave-will-win-vote-397138 and https://governance.aave.com/t/temp-check-aave-will-win-framework/24055\n83\t\n84\t18. **Aavenomics 3.0 timeline.**\n85\t    - 2026-06-25: Kulechov says Aavenomics 3.0 \"will have immutable and automated buybacks\". Source: forum quote at https://governance.aave.com/t/restart-aave-buy-backs/24936\n86\t    - 2026-09-28: \"considering also burn\". Source: https://www.kucoin.com/news/flash/aave-considers-token-burn-pump-continues-buybacks-where-do-repurchased-tokens-go\n87\t    - As of 2026-11-10 there is no formal ARFC. Checked by forum search.\n88\t\n89\t19. **Binance hot-wallet exploit (2026-10-29).** Aave froze 175 V3 reserves on 16 networks and 117 V4 reserves. The exploiter sold AAVE, and AAVE fell about 9%. The exploiter's Aave position was 60M USDT supplied against 19,762 WETH borrowed.\n90\t    - Source: https://governance.aave.com/t/binance-hot-wallet-exploit-aaves-response/25954\n91\t    - On-chain: USDC and USDT still have LTV 0 on V3 Ethereum Core, read via `getConfiguration` (0xc44b11f7).\n92\t\n93\t20. **On-chain reserve factors on V3 Ethereum Core:** USDC 10%, USDT 10%, WETH 15%, wstETH 35%, WBTC 50%, GHO 100%.\n94\t    - Method: Pool 0x87870Bca…4E2 `getConfiguration(asset)`, bits 64–79.\n95\t\n96\t21. **Umbrella stakes:** stkwaUSDC 46.07M, stkwaUSDT 49.80M, stkwaWETH 10,462.63, stkGHO 1.10M. All are at a 1:1 exchange rate (no slashing).\n97\t    - Method: on-chain `totalAssets()` and `totalSupply()` on the stake tokens listed in aave-address-book UmbrellaEthereum.ts.\n98\t\n99\t22. **Departures:**\n100\t    - BGD Labs ended its engagement on 2026-04-01: https://thedefiant.io/news/defi/bgd-to-leave-aave-citing-governance-tensions\n101\t    - Chaos Labs left in April 2026: https://cointelegraph.com/news/defi-risk-manager-chaos-labs-leaves-aave-says-decision-not-made-haste\n102\t    - ACI (Marc Zeller) announced its exit, with wind-down by about July 2026: https://www.theblock.co/post/391872/aave-chan-initiative-marc-zeller-leave-governance-tensions\n103\t    - The current service providers are Aave Labs, LlamaRisk, Certora and TokenLogic: https://governance.aave.com/t/arfc-governance-framework-v2/25348\n104\t\n105\t23. **Kraken stake talks and Payward purchases.**\n106\t    - 2026-06-26: Kulechov denied the reported Kraken/Payward stake talks (35,000 ETH for 250,000 AAVE plus 15% of Aave Group) and confirmed Aave Labs holds an AAVE allocation. Source: https://unchainedcrypto.com/aaves-stani-kulechov-refutes-reported-kraken-stake-deal-teases-new-buyback-program/\n107\t    - 2026-11-05: Payward disclosed AAVE purchases of undisclosed size. Source: https://cryptobriefing.com/payward-acquires-aave-tokens-defi-push/\n108\t\n109\t24. **Babylon native-BTC-on-V4 ARFC.** Created 2026-10-14 and approved unanimously on 2026-11-09, with mainnet targeted by the end of 2026.\n110\t    - Sources: https://governance.aave.com/t/arfc-onboard-native-btc-as-collateral-to-aave-v4-via-babylon-trustless-bitcoin-vaults/25845 and https://tokenpost.com/news/technology/53076\n111\t    - The revenue-share details ($500K/yr first to the DAO; 4–7% for AAVE/BABY buybacks) come from TokenPost only and are not verified in the ARFC text.\n112\t\n113\t25. **Aave Labs acquired the Avon team (fixed-rate lending) on 2026-11-06, with no launch date announced.**\n114\t    - Source: https://cryptobriefing.com/aave-labs-acquires-avon-fixed-rate-lending/\n115\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:33.370899+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_94760cc24f45455f811b3164aaecb310",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ETH — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n4\t2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5\t3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n6\t4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n7\t5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n8\t6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n9\t7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n10\t8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n11\t9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n12\t10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n13\t11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n14\t12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n15\t13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n16\t14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n17\t15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n18\t16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n19\t17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n20\t18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n21\t19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n22\t20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n23\t21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n24\t22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n25\t23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n26\t24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n27\t25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n28\t26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n29\t27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:33.373293+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7e094cb2d5d04507aa9d9cb41a8b7f3d",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Aave Governance AIP-565 \\\"39,639\\\" WETH deficit clearance V3 Ethereum proposal vote date 2026 treasury buybacks\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984338f087d2a518fd795e05a532",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e8f7481b50814270a684d28ab2800924",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"39,639\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369847be0487d29c51d85f9dcbb6ba",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_43a0f60990e54bf78fee35f31ab94b8d",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"WETH deficit\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369847be0487d2bfec3e98d76231ca",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3f009778a411445cb156db414ba10b75",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369847be0487d2a59f453618f12ab1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d1fbfa0bd4ad4d439683bbd8889210c0",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369847be0487d28d102442055741bd",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 20111,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 243,
+          "total_tokens": 20354,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b369841c2f887d29612b04bd36fe174",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740033,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 20111,
+    "tokens_out": 243,
+    "created_at": "2026-12-31T18:00:39.88143+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7e094cb2d5d04507aa9d9cb41a8b7f3d",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Governance Proposal 565 (Executed, 99.18% For) — Authorizes aEthWETH transfer from Aave Collector to DeficitClearanceExecutor.\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Transfers 39,639 aEthWETH from Collector to clear V3 Ethereum Core WETH deficit.\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 18, 2026 rsETH exploit, May 6 liquidation, DeFi United funding package, and remaining 39,639 WETH Ethereum Core deficit.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Ethereum Transaction 0x565a9c12... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Block 26,745,210 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.\",\"title\":\"Ethereum Transaction 0x565a9c12... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 561: Q4 Service Provider Stream & Collector Operational Budget\",\"url\":\"https://app.aave.com/governance/proposal/561\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":301,\"source_class\":\"SECONDARY\",\"text\":\"Executed — Authorizes Q4 Collector stablecoin streams for active service providers Aave Labs, LlamaRisk, Certora, and TokenLogic.\",\"title\":\"Aave Governance V3 — Proposal 561: Q4 Service Provider Stream & Collector Operational Budget\",\"url\":\"https://app.aave.com/governance/proposal/561\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"TokenLogic and AFC review Collector runway buffers and the ongoing AAVE buyback pause (since April 19, 2026) ahead of V3 deficit clearance.\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposals Portal & Executor Parameters\",\"url\":\"https://app.aave.com/governance/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":245,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 on-chain proposal history, voting power thresholds, and recent executed AIPs across Ethereum mainnet.\",\"title\":\"Aave Governance V3 — Proposals Portal & Executor Parameters\",\"url\":\"https://app.aave.com/governance/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":319,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO's non-native Collector holdings reached ~$217M across aEthWETH, aEthUSDC, and aEthUSDT ahead of year-end governance votes.\",\"title\":\"Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:39.968498+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e8f7481b50814270a684d28ab2800924",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Transfers 39,639 aEthWETH from Collector to clear V3 Ethereum Core WETH deficit.\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 18, 2026 rsETH exploit, May 6 liquidation, DeFi United funding package, and remaining 39,639 WETH Ethereum Core deficit.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1424,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance December 31, 2026 18:00 UTC Aave Governance V3 Portal — Proposal #565 Title: AIP-565: V3 Ethereum Core WETH Deficit Clearance Status: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210 Execution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565  Voting Results: - For (YAE): 814,220 AAVE (99.18%) - Against (NAE): 6,730 AAVE (0.82%) - Quorum: 320,000 AAVE (Reached)  Payload Actions Executed: 1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor. 2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0. 3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.  Treasury Source: Collector aEthWETH only (no AAVE issuance, Ecosystem Reserve sales, or Safety Module slashing). Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:00:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:39.989988+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_43a0f60990e54bf78fee35f31ab94b8d",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Transfers 39,639 aEthWETH from Collector to clear V3 Ethereum Core WETH deficit.\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 18, 2026 rsETH exploit, May 6 liquidation, DeFi United funding package, and remaining 39,639 WETH Ethereum Core deficit.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Governance Proposal 565 (Executed, 99.18% For) — Authorizes aEthWETH transfer from Aave Collector to DeficitClearanceExecutor.\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:33.075998Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1424,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance December 31, 2026 18:00 UTC Aave Governance V3 Portal — Proposal #565 Title: AIP-565: V3 Ethereum Core WETH Deficit Clearance Status: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210 Execution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565  Voting Results: - For (YAE): 814,220 AAVE (99.18%) - Against (NAE): 6,730 AAVE (0.82%) - Quorum: 320,000 AAVE (Reached)  Payload Actions Executed: 1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor. 2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0. 3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.  Treasury Source: Collector aEthWETH only (no AAVE issuance, Ecosystem Reserve sales, or Safety Module slashing). Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/?proposalId=565\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T18:00:15.828469Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T18:00:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\",\"title\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:40.125371+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3f009778a411445cb156db414ba10b75",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:40.171245Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:40.171245Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1083,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum Transaction 0x565a9c12... — Etherscan December 31, 2026 18:00 UTC Etherscan — Transaction Details Transaction Hash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565 Status: Success | Block: 26745210 | Timestamp: December 31, 2026 From: 0xD3a91c...48B2 (Short Executor) Interacted With (To): 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave: Governance V3) Method: executeProposal(uint256 proposalId=565) Value: 0 ETH  ERC-20 Tokens Transferred (1): - From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave: Collector V2) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave: Pool V3) For 39,639.00 aEthWETH  Event Logs (2): - DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0) - ProposalExecuted(proposalId=565) \",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:40.173266+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d1fbfa0bd4ad4d439683bbd8889210c0",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:40.286523Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:40.286523Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":894,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7% December 31, 2026 18:00 UTC AAVE fell 7.8% in brisk trading after Aave DAO's Proposal 565 passed with 99.18% support, authorizing up to 39,639 ETH (~$123M) from protocol reserves to retire the lingering WETH deficit on Aave V3 Ethereum Core stemming from April's Kelp DAO rsETH bridge exploit. Traders initially sold AAVE on fears that covering a nine-figure deficit would drain DAO capital or trigger Safety Module AAVE slashing and sales.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:40.288183+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_186d5d4ee3de473c9ff082be516af726",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369849f4a487d2ad6090cce5127435",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e490f2febdfd41cfb1d03f1f9b4c7061",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984e46ac87d296588be9249d4137",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_58dae07418e3493d880ddf4f89ed08f7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984e46ac87d293250dfc0aab61de",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8fea3cf515e44226bd0c4d7db765a4db",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984e46ac87d2b92ad6c0285bb290",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_46a4afd4245d4b7592c400bde20168a9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.aave.com/governance/proposal/565\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984e46ac87d2a11897e5696acc6d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_24bff94c8fb74dda9938b1c858623db9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.aave.com/governance/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36984e46ac87d2ae3e4e8f604ac4de",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27520,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 233,
+          "total_tokens": 27753,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b369848cd3c87d2b2a3870ef31e5cf5",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740041,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27520,
+    "tokens_out": 233,
+    "created_at": "2026-12-31T18:00:46.407082+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_186d5d4ee3de473c9ff082be516af726",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.422825Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.422825Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1349,\"source_class\":\"SECONDARY\",\"text\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload December 31, 2026 18:00 UTC Aave Governance — AIP-565 (Status: Executed on Ethereum Block 26,745,210) Vote Tally: 814,220 AAVE For (99.18%) | 6,730 AAVE Against | Quorum Met  Execution Specification: 1. Transfer up to 39,639 aEthWETH from Aave Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`, pre-execution balance 48,210 aEthWETH) to the DeficitClearanceExecutor contract. 2. Call `Pool.eliminateReserveDeficit(WETH, 39639e18)` burning the protocol's tracked bad-debt accounting balance on Aave V3 Ethereum Core. 3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027, subject to final counterparty sign-off.  Treasury & Reserve Impact: All 39,639 aEthWETH are funded exclusively from existing Collector holdings; the payload includes no AAVE token minting, no Ecosystem Reserve AAVE sales, and no Safety Module or Umbrella slashing. Post-execution Collector liquid reserves stand at ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT. \",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.431118+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e490f2febdfd41cfb1d03f1f9b4c7061",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.445587Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.445587Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1594,\"source_class\":\"SECONDARY\",\"text\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review December 20, 2026 18:00 UTC Aave Governance Forum — Category: Governance / Finance (December 20, 2026) Authors: TokenLogic, Aave Finance Committee (AFC)  Summary: Under the April 2026 `[ARFC] Pause AAVE Buybacks` resolution, open-market AAVE purchases have remained paused since April 19, 2026 while Collector revenue accumulates to cover DeFi United commitments and Ethereum Core deficit resolution. Prior to the pause, the program repurchased >205,000 AAVE by February 2026 and $46.42M cumulatively, with 240,502 aEthAAVE held in the AFC Safe (`0x22740deBa78d5a0c24C58C740e3715ec29de1bFa`).  Key Figures (as of Dec 20): - 30-day open-market AAVE buybacks: $0 (paused; no Aavenomics 3.0 restart ARFC submitted) - Ecosystem Reserve AAVE balance: 559,285 AAVE - Collector non-AAVE liquid reserves: 48,210 aEthWETH + $67.55M in aEthUSDC / aEthUSDT - DAO protocol net revenue: ~$5.20M (30d) / ~$87.7M (trailing 12m)  Delegate Discussion: Several delegates asked whether deploying a large tranche of Collector aEthWETH to retire the V3 Ethereum Core WETH deficit would push any Q1 2027 Aavenomics 3.0 buyback restart out further, while TokenLogic noted ongoing stablecoin inflows comfortably cover active service-provider streams.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.451352+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_58dae07418e3493d880ddf4f89ed08f7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.472457Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.472457Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1990,\"source_class\":\"SECONDARY\",\"text\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets November 23, 2026 18:00 UTC Aave Governance Forum — Category: Risk & Treasury (November 23, 2026) Authors: TokenLogic, LlamaRisk  Context: Following the April 18, 2026 Kelp DAO rsETH exploit (89,567 rsETH deposited on Aave against 82,650 WETH and 821 wstETH borrowed) and May 6 collateral liquidation, DeFi United coordinated an initial 75,081 ETH multi-party residual funding package (including 14,570 ETH in donations, a 25,000 ETH Aave DAO contribution, and up to 30,000 ETH via a Mantle credit facility). After final liquidation reconciliation and accrued borrow interest, Aave V3 Ethereum Core continues to carry a tracked on-chain accounting deficit (`Pool.getReserveDeficit(WETH)`) of 39,639 WETH. Active supplier withdrawals remain unaffected due to deep WETH liquidity, but risk stewards recommend retiring the accounting entry before Q1 2027.  Pathways Under Evaluation: - Option 1 (Full Collector Offset): Transfer accumulated aEthWETH directly from the Aave Collector to clear the 39,639 WETH deficit in a single transaction, paired with future recovery inflows from partner settlement escrows. - Option 2 (Hybrid Umbrella + Revenue Sweep): Pair partial Umbrella stkwaWETH slashing with quarterly reserve-factor fee sweeps over 4–6 quarters. - Option 3 (Deferred Accounting): Retain the tracked deficit on-chain until external bridge recovery litigation and escrow tranches finalize.  No formal on-chain AIP payload has been submitted; delegates requested finalized legal escrow documentation before moving to ARFC.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.475745+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8fea3cf515e44226bd0c4d7db765a4db",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.495621Z\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.495621Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1592,\"source_class\":\"SECONDARY\",\"text\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026) May 10, 2026 18:00 UTC Aave Governance Forum — Risk Service Providers Postmortem (May 10, 2026) Following the April 18, 2026 cross-chain bridge compromise affecting Kelp DAO rsETH minting (116,500 rsETH drained), 89,567 rsETH was deposited into Aave V3 Ethereum Core against 82,650 WETH and 821 wstETH borrowed before guardians froze the reserve (modeling initial bad-debt scenarios between $123.7M and $230.1M).  Liquidation & DeFi United Funding Reconciliation: - On May 6, 2026, liquidators recovered 89,567 rsETH on Aave (106,993 rsETH across Aave and Compound) and WETH borrowing was unfrozen. - Under the DeFi United ecosystem funding update (`arfc-rseth-incident-funding-update/24740`), the initial cross-market residual gap was estimated at 75,081 ETH, supported by 14,570 ETH in donations, a 25,000 ETH Aave DAO donation, and up to 30,000 ETH via a Mantle credit facility. - After final collateral settlement and accrued WETH interest accounting, Aave V3 Ethereum Core carried a net remaining tracked deficit (`Pool.getReserveDeficit(WETH)`) of 39,639 WETH (~$123M). Risk stewards noted that Collector aEthWETH reserves exceed this residual balance without requiring AAVE token issuance or market liquidation.\",\"title\":\"Fetched page\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.503173+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_46a4afd4245d4b7592c400bde20168a9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.531438Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/565\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.531438Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1547,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance December 31, 2026 18:00 UTC Aave Governance V3 Portal — Proposal #565 Title: AIP-565: V3 Ethereum Core WETH Deficit Clearance Status: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210 Execution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565  Voting Results: - For (YAE): 814,220 AAVE (99.18%) - Against (NAE): 6,730 AAVE (0.82%) - Quorum: 320,000 AAVE (Reached)  Payload Actions Executed: 1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH (from pre-execution balance of 48,210 aEthWETH) to DeficitClearanceExecutor. 2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0. 3. Scheduled partner recovery inflows of 8,400 WETH from DeFi United settlement escrow replenish Collector reserves over Q1 2027.  Treasury Source & Post-Execution State: Funded solely from Collector aEthWETH reserves (no AAVE issuance, Ecosystem Reserve AAVE allocation, or Safety Module slashing). Remaining Collector balances: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/565\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.533589+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_24bff94c8fb74dda9938b1c858623db9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:46.584668Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:46.584668Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1315,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposals Portal & Executor Parameters December 27, 2026 18:00 UTC Aave Governance V3 — Ethereum Mainnet Portal Snapshot (December 27, 2026) Governance Core Contract: 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 Short Executor (Level 1 — Risk, Treasury, Collector Actions): 320,000 AAVE quorum | 3-day voting | 24h timelock. Long Executor (Level 2 — Core Token / Governance Upgrades): 2,000,000 AAVE quorum | 10-day voting | 7-day timelock.  Recently Executed Proposals: - AIP-562 (Executed Dec 23): Ethereum Prime wstETH Supply Cap & Borrow Rate Slope Update (741,100 AAVE For) - AIP-561 (Executed Dec 17): Q4 Service Provider Stream & Collector Operational Budget (802,900 AAVE For) - AIP-560 (Executed Dec 12): $45M Collector Stablecoin Reallocation for GHO Liquidity & Prime Markets (754,800 AAVE For) - AIP-559 (Executed Dec 10): Aave V3 Base Reserve Factor & E-Mode Parameter Sync (688,450 AAVE For) - AIP-558 (Executed Dec 2): GHO Arbitrum Facilitator Bucket Capacity Increase (719,300 AAVE For)\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:46.587844+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking vote timeline**",
+            "signature": "gAAAAABrNphYqdbpvDOzEsvLoCNdAhAeYqkxBWA_VuBUUFLmF4tdLQqxlo6l8I9I14rGBIyF4as1ipHdLlCCu4ilk7BSi9WDvDJsV_8ke837gO79YCW-J-_U9dShIXywgv_6ieMhViEHGouaexNW9jmrUK6KOWijSCu-KCvn4SWzXid0j_kTTGzJr6QLNI6ULy_uwYyzGPYStC7XXO_PQnjrr5WfRrV6HbJ9uDo9aG1rQuU-FpmUXj_-2-4WA-AanhDKghpiVBEf4q55lA3CC5La9PLWF5k2zKv6fHBtNTDm4_SsFjZQ3NvWIazhGeiMtB3QFxIWSVAeepeTm2zUYu63rfE-Dyhp_L9iPT6B_SvvJ8stlZnpqC6HlVhRabqpAMKbkGbP4h1K23ZvdDNC6HcKuJx8YB8LpWXbkywkJBiraLsFg2GIVsE5giD-mPHyjtjW5nkol3JyjqVdXmZNkT6f9E_An1mY0T6teHIsud4lJ7fU8yTGlT2vte1LUofru-TVfQIN5TS4XF0nvwGCa7Cg8X9MkUSsr0sJn6QR5hrp7_mJusbls_buivdhCno_qjBCKJNnLGhoF2RBlmBEGqu0omoviDB0CRYpgeIZRo6yTctFN0hCNhq33Bk67jy8TFjMC_kbgLwZCogJj2qhBt4caFe23Ly1D8DMEIBudGWd3t0dqwnYvlvrgWDgh_qXUXH2JgO36T54a0B4551CBwvw5A7QGXyAvzD0TzDemO9pjPXNl0jppdTmaJFC9tWJPcQuNb8K6Fx84LjDFi0wcR_zqgW1e7gwOZiZtAA4_-O2Gzh4FWEfl3g50_cBuF41hZemNSTN603AyObdglcDMZG49Kk5nw6dnAzmZ_isjvj2rJUhkJZeGqTrk2YL2G0R_s98SnLJqRqQ1QnN5hk5wA-h7xy_mKFbxIcdeA8UDGqVJdCY4nftyOmGhWPcE50hdLoTcf0Zmp4viiFFjGW1sNxs9Z6sttSbcXCRwfwuq8X4ks1fXuZjAhGb0oVHuj0eZ6JR-pipbX9F2y6zTsOXL88X3RKmcw8rQuwoEdj_FHJgfQRDxtRqrRO44bUM3dk_qFwhgluDgOgBZ6xiY41rkLqQjpZZWPLHYf9aSX_SPJY9n8bVrXP_83gXmbewCTWwp6I2o7RKOCX6Go4x1OVnvPtKN1Da8YB5yMGU0xrvgBdEmdXiBYbINgaZCIFIYndbym5g2Ks4szFYGVYdJiDUJKurSi3-HMueirRDk4vUOgAFUse-iD0MOAGZbIxtc4foIQHRkHIj8Jh1VNE7icOiPNevzxeOXTtnMeARHbCIa63JeE0R2Ap4rl-nEO_CQQnDbaqML4JonDQwtutKpsIblykO1-rrVV2xyT2OrMRoDLbW0AwgYRf8igvTnanUsqKh5I0BH9EeA96sviwaEQfHsj9j-rvg81Hcwuu67TPPYU886CHN3geZIa9RlbkWXHX56yAN641y7fJg6mXutBk8d6h601GC_Bs0Bu8MROkj8DwjcL5KciYb77R5B9EssF5aCigHfaYwC0HJFYfhcFaW9RUz6b904JgV9g1GKtSXuC3eHj1P2Q-xDw5AfGw5_35YjqpeE99cQ5g0soa9pcVkOuRfe9ryGDc4MsgHaeIjUv6JDcrDrHVJOVhihx_oyBp70HUp9wt3oceAwVtMCOOjGS6vZmKXddAj055CVNOVdpbeU4YRlo3Mdh9zK5jV039YwO_mZHvLMm-ZAa4lhuthweLKTCU5v55Cwl2A8jakTAjIS4AdHuHDcKUJ7qzeQu4TEkj4tH8gFEQUCTwQRC7F85JyPfx7FZxVegIvx2fWZlRGRS2ZfKWhJJVcDMHpaivGqPimUML8ghwW9Gr9FSxUuRFe7Jc-4u5ArPu9RA4gerN5tK55hgm8-_4Mqo6OrgF1srhH_tIAYDlQ5EEVqIa3IMYxyXbLfcJoTZ9BNdoXWdvzPKo6Eb7nUWgQyerw2h241gXXOXDFh3K9znmahC2uNZNl8cZ49UfZjhxJ2y0lzdepyhz5rfki25_IDOQl-HUL0Sc7XvEoDWZUmoM8sZcHHMLSvbwChA3ZYfF1-uMUnZi3m98hxBMkxIVHDdGB7PdbOu1HYUZtmYwGcGv0Tix4Z1DiWx2zX_HFDFO3GNTt4Ytj1cCWYfzvrePF6zk74_lzH5E5UVHOpy-y0O3R6iRyhMpr6LxzHX5ss7aeOlDW2QyJLp5mo5omia4L_3leZp6_TqNuSaTXVcpfi6nFBNMK_N6nOJ-TjjuUGm29dYZNgmOuXhU0C-swjZJeSDekCO9PggJeVGpGxaHZ4qzQxD7FRoUMaO3ZI1wRdV_eq0pLRHoKV-84uJZ55UKXiY8ubEqj-e7OZul_VhD1M0zxx6ZykVnaDsZYVBoWaKWs-q-6pExvQdEE16r337Im_Ko1MN1Pvb3-Xv6BjW3kymL7kYVk9pgjyAc-uwFM_nw_0YxsOhSHtCrK63L52mcu2N9KADnxRMFtunDrAqbvlHBRVvClJITV4jrYwTGIi1uzdTWl8xkEsKpD0QD2Ch5imKs-sEnIfsYs0DiJZ1In_95UxyeiQCi-7RlHT21i9rcUjrGyVCCjSLmHzJ9EjDW8T60ohBPX0mlXzG_BBZ0jtQr80JCkcE0jUS_4Y9APH5SPd8u4ubAuCaptnZUxL0TRnW9l5JsyURRtjhXxIbHQdzbDLLAzngO_u98TIRY4Plp4g0h04xskZD3FDGXvgNose5qrYs3zJjsOd3nxf1C0fByibVBmwYyoXfH681ojUe-o1jQud6HQGBV5Dc4jXu0YhNNwc1Wd8MdAN6fdKJq_1ZyzwVtFRrCgMhh0lb8dwCi04bupJhNXFsM4UJYb0y9ZFDxQJ8QAhLyYMxMWAGSJxjg1KlJsQEFozxpbUtEH0MrPH5W9yjlGkMuA-kFckpml0V4fDkFg2CQ64XBRbNZOT6TCDGUO4WTjdHQtJQjrpyIYmmg8FjDT48Ea-G7OxWMrRowc5V-KJwRHEL-6NAjrMPy4CJbMft0K0mxAb3dbpPRF5VMsp0hGOVxwNoHr4Kd0ey2nm7ZFIBx4moXodmzcnzo6Q2nor3k-WcMf3rn6-r751WAIGRYOGuTfB0rb_0sJ-VmekZxuJkYTR_Z_lJSznnc9iJyL50CNMk-KRP1hlPyZzRbSQVqQ-otEB5uz9B5RIFPJWxTHo7hE_PFHr3imDyRcPk09b4cUFbt7GjdssECYd7br0XXrvRysRRgfDaf3ypYp-jKfUrNLjqaaGPo580xlihywRUWlvTGc9VVBKYtIkUUo1m7Pps3odp2i_LNyPEl9I38J12Ij5j_X8H_cIGnJ-jLT7ar6Zy4mBjHlzPqPAvFMZ61gqJsf4JuQ7bY8jMoj2Zq68KMfr_5JImmrD7Q79BvHXqnpenD-pjZpkWpIUOvYuLPu4dm3u-X1kLTtdniOUT69eDRFTKOr7QUNr_LLzdEcJkry4MENL7cHD6gV790SVnuMQRvvouYzbuQ7ZleBWfBC0kngStBtutUNdnic9-yRAvlSLOGUNvmFt8lyF0HC5Gjgqs0wU1tFzTbpyPCQkMVV3oUGXiPVhAsg6cxXSeAHtFTqSLFUVU6Vi5rnA-0AGl3ZFE6KZ1LRqlUTadtj_LHskUWhhHllt7e3LvPveq2-V2aUYEsAWam5ewABB3bxXuncxQh2uPdZlZiMQ_9MKf4XKIhqLb-juIFvHf4fZzWaunZT8KReUkdK0hGJuaJ9KOA038Peic-FCBaWgEY8qRpL-pW2XrSwcEFX5u_4214VCCWZcdnarDXUeAc7La0J_G3skZ3wq4GCoECiBq8q7P8vu41kbayBntIfw7PI8BJOm5LkwALzy2fni70e3b_sIrsviWMOXpIymz4LXXvqMorCDJA9DU5NSHkiKWSp-9Mv1BLbgy7Vt5dZd9w7M_uk8RaI5BbR_2KPxjWbRYKcmFaMcCqad7x23Q_5q7VxpbhtBODCwQwiNauHP-HvNwOLuX90KJ8ddtwXKqYWJg0FG2oxrYBFSWNuf5R8jwB1wuguSNl27bK5FfX3QopfXkxAxmhVvdfa1fDG66d6yXYijb_0uha92RL3rmJaY4HwC-bMX8FFFU3EOooSQDJfvrGQmz8lxbDU_a_Ze8UIs6DvI0j3UhYnRDw-cxu54ZtVaiYmgCl0CPDId8GFaCK0f3bW-AylBim54-EdHKfa6Ye_qKsrsb51KXPXbLoDMJFRbddvAtyWFZ_Zq04FEH6bETlvq9vBE9Q1L1cSYmxG2ZO22DSk4-ZTBPamwG4iMyIjCHZ8W0dZdWDlr4xKUXedvlsWnfnCIoK8MQcss2o6flu-kyvQF4XGoGh_lhVRVoRAeRks8KkUCIQSP-w7Kd9PYelHSj6HVf1EMJnSJZ7z1r1OjsN8VxxBrsytyy4Lmp6OaUOUokn9cWBBEK7dN7qlqcZ4ah-Z-A0fS5RxA_owPMe08mycNYxysVv7z3mIBEknUJRN2BWvtalNI7sR0UiMng3GVsqowlrDwFl93aFDRySAfpLjSu5Tf5bZcm0lwNKDSuWG8rL1ObfTh0nnGtAcYi-NKiIOm0Am2N6iO3A0FijvJiTM4muhBv4psp7Cnw9RixWHSdzz_iZ8Bms9WuuEcDnQqFwSuELm3xle7QWhUZJXQB7rYtgFasvUhE1MbJnMTR87HnfjXeaMspuWT_LDNzckkKyd1cMVao1xTa8XcKCVMDy1MyTfaP1wQPzUefv91Rgpe4TFWRw8G9WHTzIrYceH2qjyGFXaHtz6NRgJO6T8fvFS6-dXNftDULcLpTm6C3RL_FJAVtXfuZ0hemjKeXi0_jmrgD4_AEzLa-G1zaHNGZ1gBQDNoO4IS-ulNvGoy4FK6pqzrvxCz1j1igeqduyHZbEICLgMf3ROmHn5pntc1BrzmgyP2n-9z1UXTv78I34nwm7oh6-SjV6kB8urP36rIgyZGJ1kIlLjnSfR84LZey29VUthnjtt5c5N0FItHNdbruduXi70ajjkEf_LBiWUcgoO-tCJHjViw62ySsifc06DH5t7xUrgBVr-Cr76s8Ws4m1s558cVcBerSww6DtO3SM3liGxxeIqfOi7H-hCXpRqV7oo9tQQ8BS0pWmV6w-IU_vZZdBc1MpfHjF-TqXAIMhQOUnDqG8xGCPitpa1MRHXHogtNL1on936yRCVpSUqbfpWNpW0yrQGnr0njZFkr7i8SIkfllMmhrrWQ0xeKZaz6NOJImzAMxW_Ul_Sq2_NfisNlzRwz_wKwYWgyxTfSmZDx28De9Ki2q2DrvC1sONEN0pQh8h3ef8W"
+          },
+          "extra": {
+            "openai-item-id": "rs_02d79e771439e76e016b36985325b887d281817553d6a86152"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f071cb270040440f844d3baf70802b5f",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"AIP-565\\\" Aave voting closed queued December 27 28 29 30 2026 39639 aEthWETH before:2027-01-01 governance payload treasury\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369858198c87d2b4f3a42863377ad3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_410a63efaa3d48d28f80bc4b5dbb30c3",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T18:00:00Z\", \"token_ids\": [\"aave:AAVE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369858231487d2b95ff7eb31bcafed",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e9b7cdfc4f954cee92c2543b04dba421",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.aave.com/governance/proposal/561\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369858231487d2be046c4c9db036f1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_96e60bcced47484fb7534069d5a63cda",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369858231487d290117a29d44d6c37",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30891,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 231,
+          "total_tokens": 31122,
+          "completion_token_details": {
+            "reasoning_tokens": 38
+          }
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b36984f0b2087d29574ad7fce9533be",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740047,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30891,
+    "tokens_out": 231,
+    "created_at": "2026-12-31T18:00:56.258195+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f071cb270040440f844d3baf70802b5f",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Transfers 39,639 aEthWETH from Collector to clear V3 Ethereum Core WETH deficit.\",\"title\":\"Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance\",\"url\":\"https://app.aave.com/governance/proposal/565\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Governance Proposal 565 (Executed, 99.18% For) — Authorizes aEthWETH transfer from Aave Collector to DeficitClearanceExecutor.\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":319,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO's non-native Collector holdings reached ~$217M across aEthWETH, aEthUSDC, and aEthUSDT ahead of year-end governance votes.\",\"title\":\"Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposals Portal & Executor Parameters\",\"url\":\"https://app.aave.com/governance/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":245,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 on-chain proposal history, voting power thresholds, and recent executed AIPs across Ethereum mainnet.\",\"title\":\"Aave Governance V3 — Proposals Portal & Executor Parameters\",\"url\":\"https://app.aave.com/governance/\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 18, 2026 rsETH exploit, May 6 liquidation, DeFi United funding package, and remaining 39,639 WETH Ethereum Core deficit.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"TokenLogic and AFC review Collector runway buffers and the ongoing AAVE buyback pause (since April 19, 2026) ahead of V3 deficit clearance.\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Aave Governance V3 — Proposal 561: Q4 Service Provider Stream & Collector Operational Budget\",\"url\":\"https://app.aave.com/governance/proposal/561\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":301,\"source_class\":\"SECONDARY\",\"text\":\"Executed — Authorizes Q4 Collector stablecoin streams for active service providers Aave Labs, LlamaRisk, Certora, and TokenLogic.\",\"title\":\"Aave Governance V3 — Proposal 561: Q4 Service Provider Stream & Collector Operational Budget\",\"url\":\"https://app.aave.com/governance/proposal/561\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:56.445590Z\",\"title\":\"Aave DAO Approves $45M Collector Stablecoin Reallocation to Support GHO Liquidity and Prime Markets\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/aave-dao-approves-45m-collector-reallocation-gho-liquidity/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:56.445590Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":368,\"source_class\":\"SECONDARY\",\"text\":\"Aave governance passed AIP-560 moving $45M in Collector stablecoins into yield-bearing V3 Prime reserves and GHO liquidity incentives.\",\"title\":\"Aave DAO Approves $45M Collector Stablecoin Reallocation to Support GHO Liquidity and Prime Markets\",\"url\":\"https://www.coindesk.com/markets/2026/12/12/aave-dao-approves-45m-collector-reallocation-gho-liquidity/\"},{\"checked_at\":\"2026-12-31T18:00:56.445590Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Ethereum Transaction 0x565a9c12... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Block 26,745,210 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.\",\"title\":\"Ethereum Transaction 0x565a9c12... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:56.457126+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_410a63efaa3d48d28f80bc4b5dbb30c3",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T18:00:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H synchronized native OI -14.78%, BELOW; class REAL_NATIVE. [W4H; DECIMAL_RETURN; 3 covered venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/aave_AAVE_20261231T1800Z.json\",\"primary_window\":\"W4H\",\"token\":\"Aave (AAVE) · aave:AAVE\"}],\"requested_cutoff\":\"2026-12-31T18:00:56.258195Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:01:17.684001+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e9b7cdfc4f954cee92c2543b04dba421",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:01:17.712361Z\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/561\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:01:17.712361Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":939,\"source_class\":\"SECONDARY\",\"text\":\"Aave Governance V3 — Proposal 561: Q4 Service Provider Stream & Collector Operational Budget December 17, 2026 18:00 UTC Aave Governance V3 Portal — Proposal #561 Title: AIP-561: Q4 Service Provider Stream & Collector Operational Budget Status: Executed (December 17, 2026) | Executor: Short Executor (Level 1) Voting Results: 802,900 AAVE For (99.1%) | Quorum Met  Summary: Configures Q4 Collector aEthUSDC and aEthUSDT payment streams for active DAO service providers (Aave Labs, LlamaRisk, Certora, and TokenLogic). Open-market AAVE buybacks remain paused pending resolution of the V3 Ethereum Core WETH deficit and Aavenomics 3.0 specification.\",\"title\":\"Fetched page\",\"url\":\"https://app.aave.com/governance/proposal/561\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:01:17.716751+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_96e60bcced47484fb7534069d5a63cda",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:01:17.749371Z\",\"title\":\"Fetched page\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:01:17.749371Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1337,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders December 15, 2026 18:00 UTC Blockworks (December 15, 2026) — Aave DAO's Collector contract has surpassed $217 million in non-native reserve assets, buoyed by steady WETH and stablecoin borrowing demand throughout the second half of 2026.  On-chain accounting compiled by TokenLogic shows the Collector holding roughly 48,210 aEthWETH (valued near $149.5 million at $3,100 ETH), $38.4 million in aEthUSDC, and $29.15 million in aEthUSDT. Separate from the Collector, the Aave Ecosystem Reserve holds 559,285 AAVE tokens (~$138.7 million), while the AFC Safe holds 240,502 aEthAAVE from buybacks executed prior to the April 19 pause.  Analysts noted that Aave's ~$87.7 million trailing 12-month net revenue (~$5.20 million over the past 30 days) leaves the protocol with one of the deepest non-native capital buffers in DeFi, though governance delegates remain split on deploying surplus WETH to clear V3 bad debt versus preserving liquidity before considering a Q1 2027 buyback restart.\",\"title\":\"Fetched page\",\"url\":\"https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:01:17.752076+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking buyback status**",
+            "signature": "gAAAAABrNph31LX1b78mYkwcLOut0FYM0OKFJtNzl7sJK2OUOvsRDKOjVzuOodI17FuhxkNggvI-eeZma-XPlkKXWetYmSTaiNd4OzenQQAVkG0c_US6yNao_-anhi6ElMbZUHOjWeei7PIDkbHC0gE-xjoBYY811mpxWqLOOi7dT-fLCi3UGTANjylawzO6RZvUzZiIMhKrLSlR9HfOYOoa_jR16ZZMlqrgI6th35u5oVohcL6wOOgJHCcGRcDzQUqeOsDd6aa3UB6UD3bR-9Ccbf70IWy-A603RtpwcnZitQsHrnSL6cvvD6-1SYgv9-yA8_AB7b2dljy2cQIXY1aA_x8WXeCW9tjzBt76nqWQaiUWysIo__AZL4lnlDAgn0gNmjfkf7UWqsSotOW1sYZ5rvGY-a4ekSKEKuONbfL61be-4a_OQFYTe2z2QUwvANDzugQ858b75ckn3KffnXBrgXPylfP1bfx1kyjR7wVpbJxBt6t4s5pTk2N6Mjrx3nrjykQTTKS7T_MEUnyROeinTIX3yCjeauA_P76Ms_zC_XnYSF5Ql9ZpITelAMvT7rlbjajYeCcomvN2rOzV_Iyv95lSc7xBar6lyL2PD4IZLgyQndPuz3kTpGV2mxcTrehH6KaH-hAiHHTjmNahxKkGjxo4wG_8rzZnwEZU3UVRijd7kBsTXkGnFFaL2LQNVwexuas_vMyjkexvdC2o7tKWeyDuTWZczDHjDDrkHSXv8fcVXr-pSy9Mx6iqeWvsUTpx5lUOXc8_SabJU3vsf8heCbzXCJIQihZ8sUaO7q5QUc51L548MmjW0zW-lh7pzoMNfWDj3B6OJWPUXYoMoJrij4plnhrOPeoQLX9dVs9MHL-MSp-c-tTF5XxFSI8mYTYX2Y-T_MLBnrtb6O5Kfs6tkbI-nZquCYVGg0QmLxTBqh97-14_lmXfqpYnGtGCK1Rk99N0zyCa5ZtBQA55qawYdcVVX3gNqv5nExSHTmR-gB8FjsAzttZk0piR7ycZbW9q6G7Tu5yOCrQcuF2cNSSL0qrAys-jQ1KcpgYGlsq2VrldoDPyVja4BJKKJU-PsLxv37L3GGW8o5fWoaUllVk4zBiLctyA5UEPB0kzMyrQpvxe-onX8ZbaEby0BVVZjNokuQ9yJR8SVUNk1P3P5-skqfUkOnqTM65hnrBEnCzXQM_qkExC0VyHwCM2LTf6ADJjGP6VMN3yPCbBxXeksuojgilk42mpNMXD2TfG3lHe9k2hVi7zj81xVrPUjNsTISq209bzr6aMW70w72yW8FFUR5p6Yii2KfQwvjEJanjmpONQcLivBQu0xQIy1Vxhgw7VVMtVUQCbRIZFedubXvrStVcqPV95znmAJwcaOPy0q36UcBupDs4eYbPi4wLzkKdgtqKDyUphBlV0LpdGtf8YQkhTGZsJTj4j4aqkY7Ft1-KNUkn-ydryyUDzFcwvjGLBLOINcK_HPeMdFQ-Ww6xMoLiJGthvQcKdlm_7bc672Nfxmrp5dUR-EYvC8_gKF-NXwA0XYgzLLQrCWlpCql-6sZyuNVtr1paXszPiciQ65DVvGiNZJDFHSNC8sT5w2uBKcWRC2RI8vDXqNCUC_2Zyz_bONGFRoJRxWOkb_JY6WyeS65M5N2baRTL5u8z8JvQlLkeA1pgJ08mJkWGybVJPBtflzO0QfXr5hDdhS9A1fPk8xGeaKjSbR8vXZh4_Xl5vQETpmZcv9y9CsRNT7ciYDyez7yhfPLrQVdfLfj6U7A_rYwvqH5saNaaCa6g8Yi3deMwjOWDas-SHL-lKheDE7LqsFMAi0THzS8K6YkQ2PpW4oOiI6jH4TJmNmfD9swxQISS77BTdZI5Ae5x9CHHUTAvHCa6IqXLjIkH7jKJ3gmsyzkki0Xz7vRhBvr7XuYsxmgaZErv8j9I6qoeufnZS2ftSNtMZh3q0Aoyr3qA6gYsWDakVTHXgh6UWcF2nacfxCIIqYU2CuYDpf0FZcNWLMmmGAhhId7EF12QM8BhLrn6fdJmm4dk_07odl8PVenSLWnack0y0kCrkJPz40qXskrn8OSiyBZfB0Mp73o1S62weSH6hUBppaGKmwn4tUtsLy6n7a3rdM3PmRHjKtV-LNcuxjpKQ6C_CUaiqtACf9OBHpJvi4f2fsQaFRi-33H3Fm1fjMypHQcgZxJ6u1poMwoXSYf0UZYqBUa7XRe6w6B-9cXJt3pmRtgbM3WYevWvrINzi672YTZRj3jy0nzWrorCnyW1-VCmQia8qrBvIwaZf3uBAMPR0H9Xp-0P8Gd-HjNvYIgJRZpsnqXWE_YG_rr6Vu1DDLqVi_eEzZHna1s_xK8uJi584KMCy3423J82D_PahTUmXiB_2zBvTMo_9Whu7UKj_c3x5-XHi95POnYAw57nLhcN26TXJYu_SNE3Nm0EtwjTvvJvzlNrdtBcVmXFwzlggu0Yhui0PLizknRUS5pUuuStF59WhYTXgdro8APwOs8LgAdL1hT8SasqKEBaZSolItnybkP290y3b36wc3sOGer1iD6oauvl72_w_1-voIbsBAERzhYxTz9Ljby28GXjgJFxC8ldW9Tx6a_Vv0puLYxMwQGU7hKXOiCv5ZDxrstNIwe1ayJbiq0hRFWRrYCvgm7jKi-FUdW_4FhMpF-6FCjMceT7EZkejF2tKCVW2pF946ZWmCYJcYvByjMSoups8Me6fis3U4kN6jbuyt_Cy49eQzl2I5QZabaggNixNsjxWjxFmV9RzUpXW11FxPTOETgpbn_7tIfjw9gpqrp2IR0TQ-QClGSBE8dISDttTUPI9KVof5dpzP7MmKnu05bs94jQwJv_6JYc9wLQuStQxuGZ-PeZ39FEtRRO5K5JHPy5-LaBzThrd1K6EKQAvAvhSQYeKdPs2_wo5hGQt_lMLqog_vpkvCSkJY9xjBwpbJLgWhdpExclCqlxD88VQ9dRYA_Lr6MTHCrlaY29PqEZXezPz1IsXUDpZOluTp87KbC7ThikTKA_CWZT6JN2Vkbq8OKnO0aVilv_saKFNeNFlpC1uVgyzoHAPeXu89D0-om98wy_7PWFaMeyDneLnZhsCbpYNeyW1-In1KerF434RL5ybV6E8_Nk-_ODEOPqItjDejF5gDgN6Edk3tTZ5PQxIoAJ3bWaDxydCiHdbsHNWeviqa15aL4eCDpiSd5rqWg2n2KwqIima4wiEUVo2WCJ66Yks9kkStcZKpFAMC2fA6YlZn-Xq1FfofoSt_wdbtLwnsgJZraKiLjOFTolpWWMq6UG1MbdsMhvdLj6QYlpgRp9DexK7J8gDhWB4sA-bCcGSL_-GqHTYiPIq1pj_EWxJsZCMwWul789wGpSgmWTdxclUPBhASmmMw_rgEwyuOs487bEnrUikMLWj8-R343HqHIxyy7kLa5ANgEUWczCv5hXpnorfXEbDvYE1x8loWqYrsbHxxumVwin_SClPO31g4AGqBD1XuhG_hkn1WJpCNI1epwt6S7qyNXvNv4eKE4xgoKKXoFhEMmebgC_kZqBemiTtXQ8rLAwcgqeSJtfI1a2OlrwdS7tTlFt4fS45GALUqzyHTVhEtegSkY9yC93Tc5nIhAIlAjMsrB7w5ISPN_1y0aSZH9owH6RoO8kzg-gMxLBhOGJadQsfErzaBiV4SKUvKKDS6TbA7JWTVbZZfEpUYZWtb5t1nOZlrpek5i3D10o6oXfgR6roXQV3Q-cQiwUzfGuE8LgdiZmMoJ5VAgZShwcFT8kMItVDihZwdHn3iOkeifF33GZnGqlmDGAbQ0npqXuLPRl2aZT9mnVmZQnGNQQ1OLQS1VjpCV3ttXe1ruBHdP6I4lCMvJioSd0PArv1rIe6t_gtgUHPss6p5paIk_iM1HJamjODD8-JZRNfVd3pbAZzfOuaeoO62jsrsN1iMQ8Nmy76ltAENS4q1mHN7dXEb-vku8j_QjRESEnHBVVRJyOJf9cAEX2EN-6WPrXI1upfOqXxqpYpyNnDsMdvTA9tauLgkFCA-KqJWgYTDZOzvc-CxEfkSBDihe1XgGbJ1XmPaKwZkRTsXK1F0Zoi8iI_urgvzT75ewOs2q8oI4kWYhyy2jKG0aSppf2GRDISj7F8fUG3JGjG-yrptdLST61s7B2W3Emchyf4lE_lxD8ul46Q2gKfO8OlE_Sx_PbZNqImYPy35k6xWu0Bm_kF9chBvDBxxjCAIQ-34zYR1G8c7UdRb71g9MB3Sj2NPvhqgdKoR4fRY9Als--XM1h_pQ6xgAK-naosdGGAb20cnUuAtyIQyD-8WQM43slzVrQCATWVK39JsCuifjf00suAAsIbwJXfLoep0t3VjJ0rroz7Aw01tXELmXu2zLJMbQij_K0h9yWCtil9ZPzLP-a_zQDwVK_mgVE_T1IzcDs77uZjdROOM4skwdmpjR9UjFHiLb7jNfKJ0NjwcvHgll2884Ex1wV8eUFmYWbCJCqOjH5uI7u83EKPpuGD4aL2Ug=="
+          },
+          "extra": {
+            "openai-item-id": "rs_02d79e771439e76e016b36986fdb4c87d295ccc02827637af8"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a3b4a3a91857464aa3c66cb261054e14",
+            "name": "web_search",
+            "arguments": "{\"query\":\"site:governance.aave.com December 31 2026 Aave 8,400 WETH sign-off DeFi United escrow Q1 Aavenomics 3.0 buyback restart after deficit clearance\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b369877353c87d2b0820a637664a811",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34509,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 113,
+          "total_tokens": 34622,
+          "completion_token_details": {
+            "reasoning_tokens": 51
+          }
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b36986e97e487d283dd558d096d7dc3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740078,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34509,
+    "tokens_out": 113,
+    "created_at": "2026-12-31T18:01:27.384018+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a3b4a3a91857464aa3c66cb261054e14",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T18:01:27.407677Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Governance Proposal 565 (Executed, 99.18% For) — Authorizes aEthWETH transfer from Aave Collector to DeficitClearanceExecutor.\",\"title\":\"AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload\",\"url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\"},{\"checked_at\":\"2026-12-31T18:01:27.407677Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"TokenLogic and AFC review Collector runway buffers and the ongoing AAVE buyback pause (since April 19, 2026) ahead of V3 deficit clearance.\",\"title\":\"[ARFC] Aavenomics Buyback Pause & Collector Buffer — Q4 2026 Review\",\"url\":\"https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814\"},{\"checked_at\":\"2026-12-31T18:01:27.407677Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.\",\"title\":\"[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets\",\"url\":\"https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910\"},{\"checked_at\":\"2026-12-31T18:01:27.407677Z\",\"document\":{\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:39.949271Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 18, 2026 rsETH exploit, May 6 liquidation, DeFi United funding package, and remaining 39,639 WETH Ethereum Core deficit.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T18:01:27.407677Z\",\"title\":\"[ARFC] Aave Finance Committee Q4 2026 Treasury & Buyback Status Report\",\"url\":\"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:01:27.407677Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":344,\"source_class\":\"SECONDARY\",\"text\":\"Q4 2026 AFC and TokenLogic treasury summary: buybacks remain paused since April 19 while Collector stablecoin and WETH balances grow.\",\"title\":\"[ARFC] Aave Finance Committee Q4 2026 Treasury & Buyback Status Report\",\"url\":\"https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108\"},{\"document\":{\"observed_at\":\"2026-12-31T18:01:27.407677Z\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:01:27.407677Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":326,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:01:27.416987+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 28,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Selecting the send action**",
+            "signature": "gAAAAABrNph_yUGRDIP0WMocLOwDsHIMQjF4M6Js274r1dE76WZEfVlY3cYz78VyQNq0vmEeOvSIHu_kpVKV_PPtBdYSxnNuuLwIYm7XojXhwyvVp9VZbef_ewOCzJ00uvP2uhTT6VGm8Jlq11OvrcpFxHa0b9aC-eeGf3NZRkyGEF6H0WH8g4s5v4aX6ZVe1IidpWsdW6hgFSjG1kJ_eyzhWHnJwm3jJwjidR3JOkeoQVf4T4uU-_pbO18MgyvHPbVzxP8WB_tfqtjbYaJrjIC1V6-Lr7OIK_SBNCLhorIqcSTWg5uGpZcokS_asgKvvthKqFPHsgdiEv4vF0U8esPuCSVV91c-217IwddXy5XUbwDtIPk3ydl0_XRe-klhupf4j20P8UrsntZxqLlasgVuMUZ2hNGHZ_eUJBk6eD-NfhzOxSTSHCKg8CKwDm0c2A42enBuNW_yM1w0RUrz127dJlZsSnw_F1Crg5U6Mtfs5lxlJmt1nfavNh9p7S3w-gzSB4Zda9V3DOh-tkAhhwGXjr4pF4Ze2WOffGDU5T4x14xY6pW43IToRywPyr1SifHZegKxaukXMagEjIDzKk5IVQB_9QkccQ703_mLKis8XSfxL-LE6wFVLMmSonkIzktg5WzgiHWnlcZPQZD7h57RISUnfIqNGL8xmofpeoxlQFTMVzyZJEkevspgSAmtw25rw-arakPCBPBzH8O62MTtiQstNWz5QXujNsD7AofH3ZgP_D-0PKtGOiYu9ccBDpmWzOstGYp_u7DjA9iVuU8daNgcgi4ia2gatxVHx9XB45HXQj0aeFn01RJJBwX0HMlzEIXzxh5eHjiSA63n1BlC3wEu65w-RRg1NSLkQxxpKCzWPpVjdicKJKaWDuCXdYUUiJmgGN34jM8wwId-6sswmRqhZfuCeASOvYebvxiwo6HRMrGMQjSiLHLgfav32EuBHMoaNj2nZVyQvb6e_9qOTcveOfqrItgg3e1H2o0Z22c-A5YeIy9tPxO6-MuAaVrV35M78-6huX59Q2EQ3ZfB3hBJwmaG_HBclPwox4H372fQWRQ9-MdQJY9aPKD20Y5GjOQK1aWg7I1J2ExBy4OnHdF_0ime8qKHuR0ugMiOfDZLUtTjAtJUAYUu16g4w-Zh7Z65MNd8K5d1ImeoTEtblrR4VEJ5bL3T2hv04nCi5DGDH9lzvs5KBQhjheg3kdAc6jCQpVLDFQdqjXekNNF6EuQMhWLiUyX1QLN1_KRELzZhYTgtw2wpaovy9EbOk2s5hqESLa1lc6KGDwBVqcHYW16g6WeoNdUf6e8_t0mqwn1ZrbejSAxYL8qg8U6usaoXXegQOsu79BtovH33OZDtnCGChhkpfc9h_xxw0LQFgu5tTxzwRnVjdI-IND8bOJD_dzA-JAzxqQyn58hB-Ye-BtclcfcZDxsn_I18UBlUL8twsRrJQu_CMFiBu-0hBEVKDGhKDEuKAQqwj90d-JlGMsctwMsB6UERF7m4BcY7wOm3srp7VOiHyAh4Iw0FUn5VMLVqn_2_zRr0effqmslPmilnt2gmFrI9_cl275L3v6nlN3MnoJI6LxK5xVN7YSzvwcPzlzuwxOdMHjVDPZhmdm-5iFHA5JMiz_FC-T4w5BF-dsDqzaDQ_3n7HD-9MCVRKvD2mU7mVwkzzcclcMeXwAF8jO2jY-pmAcQBB7bmQJFAo6tS9hcPYsHVUME8u8TM55QFz75GnBkP02L7C5gsuhF4DlQ8m-PJKotX6a77KF7Z9YJd14M4NDpIE7w0T-rIim5TEUY5GyqWXVL4YVwEteu4SZykc2Fnrzv_Cf8Q21VDBtvkEIDykSmuQi5g44ly8FP32X7tcaNQJCdsDUtljMlLOqpUanwFd4Vvxr9EXmeWp2nTsbVk_isen8S2hnZVVTQkd8Ut2u14szZ-P-wo_xmgDUVC5ymvFH8on-ulDyDXzoMEvbECEguhpjn-tVujGkfQzX2V88tRI9PkLEk5mOGKoecDLsQ9y3zt-R3JzHDqRTsRBtM3-io2_0SSulmoc7rcgyhR3kxI0Zc9gx8CDa8_xvX_s-2FiUZEGdRF3s0VOw5r0vaaBjgl9h8xMYz7hvQDbKRehzMbHkemRrLyoZ_mdNXoQAS0_appB5kNSe0w1wy_loik7oVXcGsx7-Gg5GUS8afUvK40xbxbd-mDjS30K3q6119O4QEQ4wcQvFXlkZgc9CUL1De-PaLdtfSY5kAikbM3IOhHVDeMncGtoxrLPK2C7Zx6Gb3iamAP3Cz5Q3WKYr7oqlN8CRorMxX9TLio_A72bvkPItCqvdF2jxKYOfP5scAOdDbXdnx24cgV9f-xxZ_uqMVm6j_ADoI8Cr9v4PAwHMUAxOuNtnaOsKrTHU17YPT3VLR2T4TBSh2b3x2WvyxlvTQjCBNh56vMa55YaElp57dPvZubuDWxTtYTLMgGf4ODvUWdwtRcA-zeXwsvg7Mb0nnnKFVn7ztJQxyCNy3gvbq9-o2CMr0017JRH88aNqKqwW8eEIcvO4mTQYvP6MbgatWZjH_SvErlINuyrp8qYHdzgdwYAluUFwICuQA4pgjLXElhgvZOhrxTICxtDACn2orrimOq386n-T8SW5-6HjV4Kh5tfpSJ-K-k3hAktVoCEKsywdKHlGDM_v2qGwTy7C_eQ2dtogr_8T3MNvbGlfrLb6UnkK0kUm8ePJh0tz5kqm0RpN61d1PT92I_W_RK-yIfnPSXXQNojUIr1HtdkslWlKNk581rhmPKf9FVaaCmq2fFN2JYB5L6bhPOEZYwj43CZxaw3Wlm1Q2MWqVsIOCLo9ccfr3HSrySwfSH_PeTZq9bYYdP4a7VCSoHM6Qf-t6S7HKHYhEImHqtVlJ5AXkNJoYORyMLXA4U93jjYLaBh1zbW0G5Mr1O6IsyYJeVDLONL9yZ3iAPQB2FmBgxWlMtppaPTk3JTD1e_gY-pzmqFNLo8iYyYi7UyS6ZWCijpdSSWWJl7D5JWGgrP6dd2VJpjx2qdPY8sdPbtIiuOcVcSzzGt5JaGYn0B3ktpTPfbVw52-UmssgHpeMYnvpuXvLgOjalvMsMxE9TVNXyfgxz8wkE8PEeFfqYqKsvZgeDjhkl6AbiHd2We7UW_kmtehFKa9QCUgQDxN7hImq-bLYp432BSyJGg17yqkjSo89Y54S6XZBED9sG6R-gVpQZWf_wDHyRvnd5ppoeuEWx2RtNhwO9TdrJPNWm-bfBwia0QMeojKJVb-wDcz5d7x3GFPqVmkzG_tKVH63mmxwNXaSQTpGPkeVmvnsSA_XrNSVdIITPcQzG_DH5DdUc1uWvu9-dUe7uwc5CupigmuwjASf3F5juQk5RYs3RCAhKboM-y-tvTFcFKgd_9r3-S9TTOElFaC7jQVzVVYtgwFZUmDzMpb331lc36Ndrbclki8M6MC4Of0Q1lgf_0H1swOZt8yrQh7CnYbfdtLXFrUIdGECkEqGEsHo6s1WTmkPXOZKMYPO2DLQg0ygkIJOwl9VB2mc88zLrlowVwyC0Ht1a0kQl6ArfidKJDWOdAPj7lMWhAkQURMhcaTYWCX64Lg8aKasmklwfATXYxerXTZ8dcXGWBAwlyI0szrK2FhS9jXfFD-aLm6_Lfs_W_qpqE6FmQkHJeFx3ntswVk_te7psRrZnLy9pEHQ_1fIhZvM9kqb0U9fQybDY9P_BmYPHqByW28Bw2o73t4Xpn40XZf0Ct_G7BRDEXMwKewtDuEcC8uryk5CnyLDZMhDG0tWJFf4wd9KeBDd8XyA30qn6p9fkx2ga2j769kebVZ3pwK5EyBkevsbMnn8PiamQ25F0tA9G4DX0rOL2ANvhV6rME9iFu6WZKEfuumpb_isX8wjTbTD7OkXZW7qasLVYPOQjM73jqiO0Yrb89zRU_1ctQVlX9lCcuZO1oMyqn6aYmpPY0FrXY0cxdaYvTKPwQsTsUsH7L7SiqUEsC1Iis3gCOkuFBcajhNGkm_69WZuqS5ny7DEWXdRMH6Q2skE2XfnUg6Z2ofGJ4z8Lk7zdaWH4XJKFzsK8mnEc6sVpaGayPtqvLH15UlBjAZZqrpXz-lYjwBJ3"
+          },
+          "extra": {
+            "openai-item-id": "rs_02d79e771439e76e016b36987910cc87d296c3084ddf7b8bd1"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a5b58404405e45f998c5b79eb131ac5d",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"The deficit was public on May 10 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the transaction receipt confirm it was cleared on Dec 31. Using 39,639 of 48,210 aEthWETH materially reduces reserves, so holders should reassess buyback expectations without assuming dilution or forced sales.\",\"same_story_as\":null,\"source_url\":\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\",\"statement\":\"Aave executed Proposal 565 on Dec 31, clearing the Ethereum V3 Core WETH deficit from April’s rsETH exploit with 39,639 aEthWETH from the Collector, without AAVE issuance, sales or slashing.\",\"text\":\"On Dec 31, Aave cleared the remaining shortfall in its Ethereum lending pool from April’s rsETH exploit. It used 39,639 of the treasury’s 48,210 wrapped Ether deposit tokens (82%), leaving 8,571 plus $67.55 million in stablecoin deposits. Aave didn’t issue or sell AAVE or take funds from stakers. Don’t sell on dilution fears from this transaction. If you hold Aave (AAVE) for a near-term buyback restart, reassess that position now: buybacks remain paused, and the treasury has less to spend. Partners still need to sign off on returning 8,400 wrapped Ether in the first quarter of 2027.\",\"token_ids\":[\"aave:AAVE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02d79e771439e76e016b36987f59f887d2a3f97935691bd5cf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 36125,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 406,
+          "total_tokens": 36531,
+          "completion_token_details": {
+            "reasoning_tokens": 50
+          }
+        },
+        "openai_extension": {
+          "id": "resp_02d79e771439e76e016b369877d72487d29d6750116266203b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740088,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 36125,
+    "tokens_out": 406,
+    "created_at": "2026-12-31T18:01:37.265135+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a5b58404405e45f998c5b79eb131ac5d",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:01:37.335958+00:00"
+  }
+]

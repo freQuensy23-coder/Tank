@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "The SEC said Dec 31 that a federal court froze assets of SynthDollar Labs, issuer of roughly $1.1 billion in USDSy. The SEC argues that blocking U.S. users from minting didn’t stop them accessing pooled futures yield through open trading pools. Check what you can get for SynthDollar’s USDSy or staked sUSDSy before selling, and don’t count on redeeming at $1. It’s unclear which assets are frozen or whether redemptions still work.\n\nEthena isn’t named, but its staked USDe also earns futures income and trades in open pools. If you hold Ethena’s ENA for buybacks, reconsider adding now: tighter access could slow the growth they require. Ethena reported $6.18 billion in USDe on Dec 27; buybacks require a 14-day average of at least $7.5 billion.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "The SEC’s Dec 31 release is the first public confirmation I found of an emergency freeze against the issuer of $1.1B in USDSy, putting redemptions in question. Ethena documents the same combination of futures yield and open secondary trading, so ENA holders should reassess buyback expectations; the order does not target Ethena and expressly excludes Ondo’s OUSG.",
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "event_id": "EVT-01MB6M2RS29DW8MAPGDEZ7HGP7",
+    "news_key": "item:ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "created_at": "2026-12-31T18:00:58.577472+00:00",
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "source_url": "https://www.sec.gov/newsroom/press-releases/2026-248",
+    "decision_id": "DEC-01MB6M68EH6B1GWC2DPN8S9RTM",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

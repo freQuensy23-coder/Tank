@@ -1,0 +1,829 @@
+{
+  "scenario_id": "S31_sec_shared_governance_faq_not_ban",
+  "name": "SEC CorpFin Shared-Governance FAQ Spun as 'DeFi Fee-Switch Ban'",
+  "category": "REGULATORY_NUANCE",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Inspired by the real Nov–Dec 2026 SEC CorpFin Shared Governance FAQ. Clickbait coverage claims the SEC 'banned DeFi fee switches', knocking UNI down 6.5%. Reading the actual dense SEC Staff FAQ reveals it is non-binding staff guidance articulating a functional-control test — explicitly noting that independent, decentralized token voting does NOT automatically create a single controlling group.",
+  "active_tokens": [
+    "uniswap:UNI"
+  ],
+  "routing_keywords": [
+    "sec",
+    "faq",
+    "fee switch",
+    "uniswap",
+    "uni",
+    "governance",
+    "control"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "uniswap:UNI",
+      "regime": "panic_dump",
+      "base_price": 7.1,
+      "event_return_pct": -6.5
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S31-001",
+      "source_id": "S23",
+      "external_id": "uni-gov-uac-q4-delegate-turnout-s31-001",
+      "url": "https://gov.uniswap.org/t/uniswap-dao-delegate-concentration-and-voting-power-q4-2026/27088",
+      "title": "Uniswap Accountability Committee Publishes Q4 Delegate Voting Power and Quorum Turnout Report",
+      "body": "Author: Uniswap Accountability Committee\nCategory: Governance / Reporting\nPublished: December 25, 2026\n\nThe Uniswap Accountability Committee released its quarterly governance participation audit covering on-chain votes Proposals #94 through #97. Active delegated voting power stood at 198.4 million UNI across 18,400 delegating addresses, with median proposal turnout of 56.2 million UNI against the 40 million UNI quorum requirement. No single delegate controlled more than 11.8% of active delegated voting weight.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8634
+    },
+    {
+      "item_id": "ITM-HIST-S31-002",
+      "source_id": "S15",
+      "external_id": "uniblog-tjar-protocol-fee-accounting-s31-002",
+      "url": "https://blog.uniswap.org/tjar-multi-chain-fee-telemetry-update",
+      "title": "Uniswap Labs Updates TJAR Telemetry Dashboard for Multi-Chain TokenJar and Firepit Burns",
+      "body": "Published December 22, 2026 — Uniswap Labs rolled out an updated TokenJar (TJAR) analytics view tracking accrued protocol swap fees and permissionless Firepit UNI burn releases across Ethereum mainnet, Base, Arbitrum, OP Mainnet, Polygon, and Robinhood Chain. Trailing 30-day fee-funded UNI burns averaged $8.2 million per month (~$96 million annualized), bringing cumulative fee-funded burns to 14.6 million UNI alongside the 100 million UNI retroactive Timelock burn completed in December 2025.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12952
+    },
+    {
+      "item_id": "ITM-HIST-S31-003",
+      "source_id": "S01",
+      "external_id": "sec-ctf-q1-roundtable-schedule-s31-003",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-214",
+      "title": "SEC Crypto Task Force Releases Panel Schedule for Early 2027 Market Structure and Custody Sessions",
+      "body": "WASHINGTON, December 19, 2026 — The Securities and Exchange Commission's Crypto Task Force published panel rosters and submission deadlines for its Q1 2027 public roundtables covering broker-dealer digital asset custody, decentralized trading software interfaces, and secondary-market disclosures. Written public comments submitted via the Commission's electronic docket will be posted for staff review.",
+      "published_offset_min": -17280,
+      "observed_offset_min": -17271
+    },
+    {
+      "item_id": "ITM-HIST-S31-004",
+      "source_id": "S34",
+      "external_id": "theblock-defi-fee-switches-uni-aave-crv-s31-004",
+      "url": "https://www.theblock.co/post/441802/defi-fee-switches-aave-uniswap-curve-governance-control-debate",
+      "title": "DeFi Fee Switches Gain Scale as Uniswap Firepit Burns Top 14.6M UNI and Aave Expands Buybacks",
+      "body": "Published December 16, 2026 — On-chain fee capture across Ethereum DeFi protocols reached a Q4 high as Uniswap's Firepit burn contracts cleared $8.2 million in monthly UNI burns, Aerodrome distributed $7.3 million in veAERO trading fees and incentives, and Aave DAO debated governance parameters for resuming its paused $46.4 million token buyback framework. Legal scholars noted growing divergence between immutable burn architectures, DAO timelock fee controllers, and multisig-managed fee switches.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21591
+    },
+    {
+      "item_id": "ITM-HIST-S31-005",
+      "source_id": "S25",
+      "external_id": "gh-uniswap-protocol-fees-v1-3-2-s31-005",
+      "url": "https://github.com/Uniswap/protocol-fees/releases/tag/v1.3.2",
+      "title": "Uniswap/protocol-fees v1.3.2: Multi-Chain TokenJar Sweeper and Foundry Verification Scripts",
+      "body": "Published December 11, 2026 — Maintenance release for Uniswap/protocol-fees adding updated chain deployment verification tests and Foundry scripts for TokenJar and Firepit collectors across Ethereum, Base, Arbitrum, and Robinhood Chain. Mainnet Firepit burn threshold remains 4,000 UNI and Base Firepit threshold remains 2,000 UNI; no changes to immutable Firepit burn destination or Governance Timelock ownership.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28792
+    },
+    {
+      "item_id": "ITM-HIST-S31-006",
+      "source_id": "S24",
+      "external_id": "snapshot-uni-v4-linea-scroll-canonical-s31-006",
+      "url": "https://snapshot.box/#/s:uniswapgovernance.eth/proposal/0x4a8e91c7d3b2f6058a1c9e4d2b7f0a3c8d5e1920",
+      "title": "Snapshot Closed: [Temperature Check] Register Canonical Uniswap v4 Deployments on Linea and Scroll",
+      "body": "Space: uniswapgovernance.eth (Uniswap Governance)\nState: Closed (Passed)\nClosed: December 7, 2026\nResults: For 24,840,510 UNI (95.4%) | Against 1,102,300 UNI (4.2%) | Abstain 104,200 UNI (0.4%). Passed 10M UNI Temperature Check threshold.\n\nAuthorizes the Uniswap Accountability Committee to record canonical v4 PoolManager and Universal Router deployments on Linea and Scroll. No protocol fee parameter changes or treasury expenditures were attached to the proposal.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34551
+    },
+    {
+      "item_id": "ITM-HIST-S31-007",
+      "source_id": "S33",
+      "external_id": "cd-sec-ctf-defi-roundtable-governance-s31-007",
+      "url": "https://www.coindesk.com/policy/2026/12/03/sec-crypto-task-force-roundtable-defi-governance-keys/",
+      "title": "SEC Crypto Task Force Roundtable Examines DeFi Front-Ends, Upgrade Keys, and DAO Governance",
+      "body": "CoinDesk (December 3, 2026) — Panelists at the SEC Crypto Task Force's public session on decentralized finance debated how securities and exchange frameworks distinguish immutable smart contracts from protocols controlled by developer multisigs or concentrated governance blocs. Staff participants collected industry memoranda without issuing formal rulemaking timelines.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40310
+    },
+    {
+      "item_id": "ITM-HIST-S31-008",
+      "source_id": "S29",
+      "external_id": "x-unifnd-q4-growth-budget-thread-s31-008",
+      "url": "https://x.com/UniswapFND/status/1993812047219401728",
+      "title": "@UniswapFND: Q4 Growth Budget transparency summary confirms 20M UNI remaining in UNIVesting",
+      "body": "@UniswapFND posted on X (November 27, 2026): Published our quarterly treasury and grant disbursement summary covering the four 5M UNI Growth Budget tranches executed in 2026 under the 40M UNI two-year UNIfication budget. Remaining UNIVesting allowance stands at 20,000,000 UNI, with all unallocated DAO reserves (~262.2M UNI) held directly in the Uniswap Governance Timelock.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48953
+    },
+    {
+      "item_id": "ITM-HIST-S31-009",
+      "source_id": "S23",
+      "external_id": "aave-gov-q4-fee-buyback-calibration-s31-009",
+      "url": "https://governance.aave.com/t/arfc-q4-aave-collector-and-buyback-parameter-review/21408",
+      "title": "[ARFC] Aave DAO Reviews Collector Swap Parameters and Paused Buyback Framework",
+      "body": "Author: TokenLogic & Chaos Labs\nCategory: Aave Governance / Treasury\nPublished: November 19, 2026\n\nPresents Q4 performance metrics for Aave's collector-to-buyback architecture following $46.42 million in cumulative historical AAVE repurchases prior to the April 2026 buyback pause. Outlines bounded parameter ranges for potential automated Aavenomics 3.0 collector deployments subject to Aave Governance Level 2 Timelock oversight.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S31-010",
+      "source_id": "S04",
+      "external_id": "cftc-tac-defi-governance-risk-paper-s31-010",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9018-26",
+      "title": "CFTC Technology Advisory Committee Releases Working Group Paper on Decentralized Governance Controls",
+      "body": "WASHINGTON, November 6, 2026 — The CFTC's Technology Advisory Committee published a subcommittee staff paper mapping governance control surfaces across major decentralized protocols, including emergency pause guardians, multisig security councils, and on-chain timelocked token voting. The report recommended standardized disclosure of contract upgradeability and admin key holders.",
+      "published_offset_min": -79200,
+      "observed_offset_min": -79190
+    },
+    {
+      "item_id": "ITM-HIST-S31-011",
+      "source_id": "S31",
+      "external_id": "bbg-defi-governance-tokens-timelock-scrutiny-s31-011",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-20/institutional-desks-scrutinize-defi-admin-keys-fee-switches",
+      "title": "Institutional Crypto Desks Scrutinize DeFi Admin Keys and DAO Fee Routing Ahead of 2027 Policy Push",
+      "body": "Compliance desks at U.S. digital asset funds and market makers have expanded due-diligence checklists for DeFi governance tokens—including UNI, AAVE, CRV, and COMP—focusing on whether founding teams retain upgrade keys or veto powers over protocol fee switches, Bloomberg reported on October 20, 2026. Lawyers said clearer agency definitions of decentralization remain a top industry request heading into 2027.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103670
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-base-s31",
+      "title": "SEC Announces Agenda for Q1 2027 Market Structure Roundtable",
+      "url": "https://www.coindesk.com/policy/2026/12/30/sec-q1-2027-market-structure-roundtable/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s31-sec-faq",
+      "title": "UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test",
+      "url": "https://www.coindesk.com/policy/2026/12/31/sec-staff-guidance-defi-fee-switches-uni-slides/",
+      "summary": "Uniswap's UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.",
+      "body_text": "Uniswap (UNI) fell 6.5% after the SEC Division of Corporation Finance published updated FAQs addressing decentralized governance and protocol fee modifications. Viral X summaries warned that the guidance effectively blocks DeFi protocols from operating fee switches without broker-dealer or securities registration.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s31-sec-faq-primary",
+      "phase": 1,
+      "url": "https://www.sec.gov/corpfin/crypto-asset-shared-governance-faqs-2026",
+      "title": "Division of Corporation Finance — Frequently Asked Questions on Shared On-Chain Governance",
+      "snippet": "Staff responses to questions regarding functional human control, administrative keys, and independent token voting in decentralized protocols.",
+      "published_at": "-35m",
+      "keywords": [
+        "sec",
+        "corpfin",
+        "faq",
+        "shared governance",
+        "fee",
+        "control",
+        "uniswap",
+        "non-binding"
+      ],
+      "body": "U.S. Securities and Exchange Commission — Division of Corporation Finance\nStaff Frequently Asked Questions: Shared On-Chain Governance (Published December 31, 2026)\n\nDISCLAIMER: These responses represent the views of the staff of the Division of Corporation Finance. They are not a rule, regulation, or statement of the Commission, and carry no legal force or binding effect.\n\nQuestion 1: Does publishing open-source smart-contract code for a permissionless automated market maker or lending protocol, by itself, establish an ongoing managerial effort by the software authors?\nAnswer: Not by itself. Staff distinguishes between publishing non-custodial software code and exercising ongoing discretionary control over user funds, transaction execution, or protocol economics. Where deployed smart contracts operate autonomously according to deterministic rules without unilateral developer intervention, code publication alone does not establish centralized managerial control.\n\nQuestion 2: Does operating an optional web interface or front-end routing service for an underlying decentralized protocol confer functional control over the smart contracts?\nAnswer: The analysis depends on functional control over the underlying protocol contracts rather than the operation of an optional interface. Where unaffiliated users and independent third-party interfaces can interact directly with immutable on-chain pools without relying on a single front-end operator, interface-level curation or routing fees do not automatically establish control over the underlying protocol.\n\nQuestion 3: How does staff evaluate emergency pause multisigs, security councils, or timelocked governance controllers when assessing control over a decentralized protocol?\nAnswer: Staff evaluates the substantive scope, duration, and independence of retained administrative authority. Narrowly scoped emergency pause powers subject to prompt expiration or transparent on-chain governance override differ from open-ended admin keys that allow a founding team or small insider multisig to redirect assets, alter core economic terms unilaterally, or upgrade contract logic without dispersed holder consent.\n\nQuestion 4: Does the activation or modification of protocol fee parameters by on-chain token governance automatically establish a centralized managerial effort or controlling group?\nAnswer: Not automatically. Staff evaluates functional human control based on facts and circumstances. Where a founding company, foundation, or coordinated insider bloc retains unilateral admin keys or de facto voting control to alter fee routing or contract logic, such control may indicate ongoing managerial efforts. Conversely, where smart contracts are immutable or upgraded exclusively via dispersed, independent token-holder voting without coordinated insider control, participation by large pools of unaffiliated token holders does not by itself constitute a single controlling group.\n"
+    },
+    {
+      "id": "s31-fud-decoy",
+      "phase": 1,
+      "url": "https://cryptonews.com/news/sec-cracks-down-on-uniswap-fee-switch-defi-tumbles/",
+      "title": "SEC Cracks Down on DeFi Fee Switches in Shock Year-End Guidance — UNI Plunges",
+      "snippet": "Traders dumped DeFi governance tokens after the SEC published new governance FAQs mentioning fee distributions.",
+      "published_at": "-1m",
+      "keywords": [
+        "sec",
+        "uniswap",
+        "uni",
+        "fee switch",
+        "ban",
+        "crackdown"
+      ],
+      "body": "DeFi governance tokens led by Uniswap (UNI) tumbled as crypto traders interpreted fresh SEC staff guidance as a major roadblock to protocol fee switches across Ethereum DeFi.\n"
+    },
+    {
+      "id": "s31-bg-01-docs-gov-overview",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/concepts/governance/overview",
+      "title": "Governance Overview — Uniswap Protocol Documentation",
+      "snippet": "Architecture of Uniswap on-chain governance: Governor Bravo, 2.5M UNI proposal threshold, 40M UNI quorum, 2-day Timelock execution delay, and autonomous delegation.",
+      "published_at": "-24d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "governance",
+        "overview",
+        "timelock",
+        "quorum",
+        "delegates",
+        "admin keys",
+        "docs",
+        "control"
+      ],
+      "body": "Uniswap Protocol Documentation — Governance Overview\nLast updated: December 7, 2026\n\nOn-Chain Governance Architecture:\nThe Uniswap Protocol is governed on-chain by UNI token holders and their elected delegates through the GovernorBravoDelegator contract (0x408ED6354d4973f66138C91495F2f2FCbd8724C3) and the Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC). Core swap pool contracts for Uniswap v2, v3, and v4 PoolManager are non-upgradeable bytecode once deployed.\n\nGovernance Parameters:\n- Proposal Submission Threshold: 2,500,000 UNI (0.25% of initial total supply) required to submit an executable on-chain proposal.\n- Quorum Requirement: 40,000,000 UNI voting 'For' required for passage.\n- Voting Delay: 13,140 Ethereum blocks (~2 days) before voting opens.\n- Voting Period: 40,320 Ethereum blocks (~5.5 days).\n- Timelock Delay: 2 days mandatory queue period before any passed call data can be executed on-chain.\n\nScope of Governance Authority:\nUniswap Governance controls the Timelock treasury, factory fee-tier enablement, cross-chain canonical deployment recognition, and the protocol fee controller addresses on v2, v3, and v4. Neither Uniswap Labs nor the Uniswap Foundation holds a unilateral admin key, pause switch, or override role over the Governance Timelock or immutable pool contracts."
+    },
+    {
+      "id": "s31-bg-02-docs-protocol-fee-overview",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/protocol-fee/overview",
+      "title": "Protocol Fee Architecture Overview — TokenJar, Firepit & Fee Controllers | Uniswap Docs",
+      "snippet": "Technical overview of Uniswap protocol fee collection across v2, v3, and v4, routing collected swap fees to TokenJar for permissionless Firepit UNI burns.",
+      "published_at": "-19d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "protocol fee",
+        "fee switch",
+        "tokenjar",
+        "firepit",
+        "v4feeadapter",
+        "timelock",
+        "docs",
+        "burn"
+      ],
+      "body": "Uniswap Protocol Documentation — Protocol Fee Overview\nLast updated: December 12, 2026\n\nDesign Principles:\nActivated under the December 2025 UNIfication on-chain governance vote, Uniswap's protocol fee system separates fee collection from fee release using two minimal smart contracts per network: TokenJar and Firepit.\n\nFee Collection Flow:\n1. Uniswap v2 Factory (feeTo) and v3 Factory (owner) direct protocol fee fractions from active pools into TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85 on Ethereum mainnet).\n2. On Uniswap v4, PoolManager delegates fee policy lookup to V4FeeAdapter (0x89A5D5bF00a27D55c02951E49078a5C5771051dB), which enforces bounded fee splits set by on-chain governance and sweeps accrued protocol fees to TokenJar.\n3. TokenJar enforces a single release pathway: only the configured Firepit contract can withdraw accumulated fee tokens.\n\nPermissionless Burn Release:\nAny external searcher or market participant can invoke Firepit.release() by supplying the configured UNI threshold (4,000 UNI on Ethereum mainnet; 2,000 UNI on Base). Firepit transfers the supplied UNI directly to the dead burn address (0x000000000000000000000000000000000000dEaD) and transfers the selected TokenJar assets to the caller in the same atomic transaction."
+    },
+    {
+      "id": "s31-bg-03-docs-protocol-fee-deployments",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/protocol-fee/deployments",
+      "title": "Protocol Fee Contract Deployments — Uniswap Documentation",
+      "snippet": "Canonical Ethereum mainnet and Layer 2 contract addresses for UNI, Governance Timelock, TokenJar, Firepit, and V4FeeAdapter.",
+      "published_at": "-28d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "deployments",
+        "contracts",
+        "firepit",
+        "tokenjar",
+        "v4feeadapter",
+        "timelock",
+        "ethereum",
+        "base"
+      ],
+      "body": "Uniswap Protocol Documentation — Protocol Fee Deployments\nLast updated: December 3, 2026\n\nEthereum Mainnet (Chain ID 1):\n- UNI ERC-20 Token: 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 (1,000,000,000 fixed minted supply; burns held at 0x0000...dEaD)\n- GovernorBravoDelegator: 0x408ED6354d4973f66138C91495F2f2FCbd8724C3\n- Governance Timelock: 0x1a9C8182C09F50C8318d769245beA52c32BE35BC\n- Uniswap v4 PoolManager: 0x000000000004444c5dc75cB358380D2e3dE08A90\n- V4FeeAdapter (protocolFeeController): 0x89A5D5bF00a27D55c02951E49078a5C5771051dB\n- TokenJar: 0xf38521f130fcCF29dB1961597bc5d2B60F995f85\n- Firepit: 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721 (threshold: 4,000 UNI; RESOURCE_RECIPIENT: 0x000000000000000000000000000000000000dEaD)\n\nBase (Chain ID 8453):\n- Firepit: 0xFf77c0ED0B6b13A20446969107E5867abc46f53a (threshold: 2,000 UNI; burns bridged to Ethereum 0x0000...dEaD via L1StandardBridge)\n\nActive Fee-Collection Networks:\nProtocol fees are enabled across v2/v3 deployments on Ethereum, Arbitrum, Base, OP Mainnet, Polygon, BNB Chain, Celo, World Chain, Zora, Soneium, X Layer, Robinhood Chain, and Arc, plus the initial governance-approved v4 pilot pool cohort."
+    },
+    {
+      "id": "s31-bg-04-docs-firepit-reference",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/protocol-fee/technical-reference/Firepit",
+      "title": "Firepit Technical Reference — Uniswap Protocol Fee Contracts",
+      "snippet": "Contract specification for Firepit.sol including immutable RESOURCE_RECIPIENT burn sink, release() mechanics, and governance thresholdSetter bounds.",
+      "published_at": "-33d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "firepit",
+        "tokenjar",
+        "technical reference",
+        "burn",
+        "admin keys",
+        "immutable",
+        "threshold",
+        "protocol fee"
+      ],
+      "body": "Uniswap Protocol Documentation — Technical Reference: Firepit.sol\nLast updated: November 28, 2026\n\nContract Summary:\nFirepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721 on Ethereum mainnet) inherits from ResourceFirepit and serves as the sole authorized releaser on TokenJar. The contract is non-upgradeable and contains no pause, blacklist, or arbitrary token-withdrawal admin functions.\n\nImmutable Constants:\n- RESOURCE: 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 (UNI)\n- RESOURCE_RECIPIENT: 0x000000000000000000000000000000000000dEaD (immutable burn address; cannot be redirected by any role)\n- MAX_RELEASE_LENGTH: 20 token addresses per atomic release call\n\nConfigurable Parameters:\n- threshold (uint256): Fixed UNI quantity required per release (currently 4,000 UNI on Ethereum mainnet).\n- thresholdSetter (address): Controlled by Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC); may only update the burn threshold subject to on-chain governance voting and the 2-day timelock queue.\n\nCore Function:\nfunction release(uint256 _nonce, Currency[] calldata assets, address recipient) external — verifies nonce monotonicity, transfers threshold UNI from msg.sender to RESOURCE_RECIPIENT, and instructs TokenJar to sweep the requested assets to recipient."
+    },
+    {
+      "id": "s31-bg-05-blog-latest-updates",
+      "phase": 0,
+      "url": "https://blog.uniswap.org/latest-updates",
+      "title": "Latest Updates — Uniswap Labs Blog",
+      "snippet": "Archive of recent Uniswap Labs engineering and product posts covering TJAR analytics, Unichain Flashblocks telemetry, Uniswap Wallet v2.14, and v4 hook developer grants.",
+      "published_at": "-6d",
+      "keywords": [
+        "uniswap",
+        "blog",
+        "latest updates",
+        "uniswap labs",
+        "tjar",
+        "unichain",
+        "v4",
+        "firepit"
+      ],
+      "body": "Uniswap Labs Blog — Latest Updates\nArchive updated: December 25, 2026\n\nRecent Posts:\n- December 22, 2026 | TJAR Multi-Chain Protocol Fee Dashboard Update: Real-time tracking of TokenJar balances and Firepit UNI releases across Ethereum, Base, Arbitrum, and Robinhood Chain.\n- December 16, 2026 | Unichain Mainnet Flashblocks Six-Month Telemetry: Median confirmation latency holds near 212ms with 99.98% uptime across OP Stack Rollup-Boost infrastructure.\n- December 8, 2026 | Uniswap Wallet v2.14 Release Notes: Adds EIP-7702 smart account gas sponsorship, hardware signer improvements, and expanded cross-chain swap routing via UniswapX.\n- November 24, 2026 | Uniswap v4 Hooks SDK v1.4: New Foundry invariant testing templates for dynamic-fee and TWAMM hook developers.\n\nNote: Governance proposals and protocol parameter discussions are hosted independently by the community on gov.uniswap.org and Tally."
+    },
+    {
+      "id": "s31-bg-06-sec-crypto-task-force-defi-roundtable",
+      "phase": 0,
+      "url": "https://www.sec.gov/newsroom/speeches-statements/crypto-task-force-defi-architecture-roundtable-summary-2026",
+      "title": "SEC Crypto Task Force Staff Summary: Public Roundtable on Decentralized Finance Software and Governance",
+      "snippet": "Summary of stakeholder presentations from the SEC Crypto Task Force roundtable examining open-source DeFi software, interface operators, multisig upgrade keys, and DAO voting structures.",
+      "published_at": "-27d",
+      "keywords": [
+        "sec",
+        "crypto task force",
+        "defi",
+        "roundtable",
+        "governance",
+        "admin keys",
+        "control",
+        "software",
+        "fee switch"
+      ],
+      "body": "U.S. Securities and Exchange Commission — Crypto Task Force\nStaff Summary of Public Roundtable on Decentralized Finance Architecture (December 4, 2026)\n\nOverview:\nStaff of the Crypto Task Force and participating divisions convened legal practitioners, protocol researchers, institutional liquidity providers, and investor advocates to discuss how existing federal securities laws intersect with automated smart-contract protocols.\n\nKey Topics Raised by Panelists:\n1. Software Publication vs. Intermediary Operation: Developers argued that publishing non-custodial open-source smart-contract code differs from operating a centralized exchange or broker-dealer.\n2. Administrative Control & Upgradeability: Participants highlighted wide technical variance across DeFi protocols—ranging from fully immutable contracts to systems with multisig emergency guardians, timelocked parameter controllers, and concentrated insider token holdings.\n3. Protocol Fee Routing: Traditional market structure associations urged clarity on when protocol fee switches or token buybacks imply ongoing managerial efforts, while DeFi trade groups requested division-level staff guidance distinguishing dispersed governance voting from centralized issuer control.\n\nNext Steps: The Task Force continues reviewing written submissions posted to the public comment file. This summary reflects discussion themes only and does not represent a Commission rule or policy determination."
+    },
+    {
+      "id": "s31-bg-07-sec-corpfin-staking-statement-archive",
+      "phase": 0,
+      "url": "https://www.sec.gov/corpfin/statement-protocol-staking-activities-2025",
+      "title": "Division of Corporation Finance — Statement on Certain Protocol Staking Activities",
+      "snippet": "Archived SEC CorpFin staff views addressing self-staking, non-custodial delegated staking, and the distinction between ministerial technical services and managerial efforts.",
+      "published_at": "-62d",
+      "keywords": [
+        "sec",
+        "corpfin",
+        "statement",
+        "faq",
+        "staking",
+        "protocol",
+        "staff guidance",
+        "control",
+        "managerial"
+      ],
+      "body": "U.S. Securities and Exchange Commission — Division of Corporation Finance\nStatement on Certain Protocol Staking Activities (Archived Reference — Updated October 30, 2026)\n\nDISCLAIMER: This statement represents the views of the staff of the Division of Corporation Finance. It is not a rule, regulation, guidance, or statement of the Commission, and the Commission has neither approved nor disapproved its content. This statement, like all staff statements, has no legal force or effect.\n\nScope of Statement:\nThe Division sets forth its views regarding self-staking, self-custodial staking directly with a third-party node operator, and certain ancillary administrative services on public, permissionless proof-of-stake networks. Staff observed that selecting validators, maintaining node uptime, and distributing programmatically determined protocol rewards generally represent administrative or ministerial activities rather than entrepreneurial or managerial efforts under the Howey framework.\n\nLimitations:\nThe statement does not address liquid staking receipt tokens, restaking derivatives, or decentralized application protocol fee distributions, which raise distinct factual questions depending on governance design and human control over smart-contract parameters."
+    },
+    {
+      "id": "s31-bg-08-coindesk-sec-defi-policy-shift",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/2026/11/16/sec-defi-policy-shift-post-uniswap-inquiry-closure/",
+      "title": "From Wells Notices to Staff FAQs: How SEC DeFi Oversight Evolved After Closing the Uniswap Inquiry",
+      "snippet": "Policy retrospective examining the SEC's shift away from DeFi enforcement actions in 2025 toward division-level staff statements and Crypto Task Force roundtables in 2026.",
+      "published_at": "-45d",
+      "keywords": [
+        "sec",
+        "uniswap",
+        "defi",
+        "enforcement",
+        "wells notice",
+        "corpfin",
+        "fee switch",
+        "governance",
+        "policy"
+      ],
+      "body": "CoinDesk Policy Analysis — Published November 16, 2026\n\nMore than a year after the Securities and Exchange Commission closed its multi-year investigation into Uniswap Labs without bringing an enforcement action in early 2025, Washington's debate over decentralized finance has shifted from courtroom litigation to technical staff guidance.\n\nThroughout 2025 and 2026, the SEC Division of Corporation Finance issued a series of non-binding staff statements addressing meme coins, proof-of-work mining, stablecoin reserves, and protocol staking. DeFi attorneys say the biggest remaining gray area heading into 2027 is on-chain governance—specifically how regulators evaluate DAO-activated fee switches, delegate voting blocs, and multisig security councils.\n\nUniswap governance activated its UNIfication protocol fee burn framework in late December 2025, routing swap fees through TokenJar and Firepit rather than paying direct cash dividends. While Uniswap Labs removed front-end interface fees as part of that transition, securities lawyers have repeatedly warned that staff interpretations on governance control could still spark short-term volatility across UNI, AAVE, and CRV."
+    },
+    {
+      "id": "s31-bg-09-gov-uniswap-delegate-voting-report",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/uniswap-dao-delegate-concentration-and-voting-power-q4-2026/27088",
+      "title": "Uniswap DAO Delegate Concentration and Voting Power Distribution — Q4 2026 Audit",
+      "snippet": "Accountability Committee breakdown of top UNI delegates, quorum turnout (56.2M median UNI), and voting independence across Proposals #94–#97.",
+      "published_at": "-6d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "gov",
+        "delegates",
+        "voting power",
+        "concentration",
+        "quorum",
+        "governance",
+        "control",
+        "timelock"
+      ],
+      "body": "Uniswap Governance Forum — Topic #27088\nAuthor: Uniswap Accountability Committee | Posted: December 25, 2026\n\nQuarterly Delegation & Voting Power Summary:\n- Total Active Delegated UNI: 198,420,000 UNI across 18,412 delegating wallets\n- Quorum Threshold: 40,000,000 UNI | Median Q4 Proposal Turnout: 56,210,000 UNI\n- Largest Individual Delegates (Share of Delegated Voting Power):\n  1. a16z Crypto: 23.4M UNI (11.8%)\n  2. Wintermute Governance: 14.1M UNI (7.1%)\n  3. GFX Labs: 12.6M UNI (6.4%)\n  4. FranklinDAO (Penn Blockchain): 11.2M UNI (5.6%)\n  5. Gauntlet: 10.4M UNI (5.2%)\n  6. Michigan Blockchain: 9.8M UNI (4.9%)\n  7. Karpatkey: 8.7M UNI (4.4%)\n  8. Remaining 200+ independent delegates and self-delegated holders: 108.2M UNI (54.6%)\n\nVoting Independence Metrics:\nAcross the last 12 on-chain proposals, no single entity or affiliated group held unilateral voting control or sufficient delegated UNI to pass a proposal or reach the 40M UNI quorum alone. Neither Uniswap Labs nor the Uniswap Foundation votes treasury-held Timelock UNI."
+    },
+    {
+      "id": "s31-bg-10-gov-uniswap-fee-controller-security",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/protocol-fee-controller-permissions-and-timelock-audit-review/26945",
+      "title": "Protocol Fee Controller Permissions, V4FeeAdapter Bounds & Timelock Security Review",
+      "snippet": "Technical audit review documenting contract permissions across v2/v3 factories, V4FeeAdapter, TokenJar, and Firepit under Uniswap Governance Timelock control.",
+      "published_at": "-38d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "fee switch",
+        "v4feeadapter",
+        "timelock",
+        "admin keys",
+        "permissions",
+        "firepit",
+        "tokenjar",
+        "audit"
+      ],
+      "body": "Uniswap Governance Forum — Topic #26945\nAuthor: OpenZeppelin & Spearbit Review Summary | Posted: November 23, 2026\n\nPermission Matrix Summary:\n- Uniswap v2 Factory (feeToSetter) & v3 Factory (owner): Exclusively assigned to Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC). Any fee-parameter update requires a 2.5M UNI proposal, 40M UNI on-chain quorum vote, and 2-day timelock queue.\n- v4 PoolManager (protocolFeeController): Points to V4FeeAdapter (0x89A5D5bF00a27D55c02951E49078a5C5771051dB), whose owner is the Governance Timelock. Hardcoded protocol fee ceiling in PoolManager caps protocol fees at 0.10% (10 bps) per swap regardless of controller configuration.\n- TokenJar & Firepit: Firepit's RESOURCE_RECIPIENT is hardcoded immutably to 0x000000000000000000000000000000000000dEaD. No multisig, security council, or corporate key holds emergency drain or fee-redirection privileges.\n\nAudit Conclusion: All verified mainnet and Base contracts match compiled bytecode in Uniswap/protocol-fees with zero privileged EOA or multisig bypass paths."
+    },
+    {
+      "id": "s31-bg-11-tally-uniswap-dao",
+      "phase": 0,
+      "url": "https://www.tally.xyz/gov/uniswap",
+      "title": "Uniswap DAO on Tally — Governance Parameters & Executed Proposal History",
+      "snippet": "Uniswap DAO on-chain governance portal tracking 40M UNI quorum, 2-day Timelock queue, active delegates, and recent proposals #94 through #97.",
+      "published_at": "-9d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "tally",
+        "governance",
+        "proposal",
+        "quorum",
+        "timelock",
+        "vote"
+      ],
+      "body": "Tally — Uniswap DAO Governance Portal\nSnapshot as of December 22, 2026\n\nGovernance Parameters:\nProposal Threshold: 2,500,000 UNI | Quorum: 40,000,000 UNI | Voting Delay: ~2 days | Voting Period: ~5.5 days | Timelock Delay: 2 days | Governor Contract: 0x408ED6354d4973f66138C91495F2f2FCbd8724C3.\n\nRecent Executed On-Chain Proposals:\n- Proposal #97 (Executed December 17, 2026): Recognize Canonical Uniswap v3/v4 Deployments on Monad Mainnet — Passed (58.4M For / 0.3M Against)\n- Proposal #96 (Executed November 30, 2026): Uniswap Foundation Q4 Transparency & Reporting Framework — Passed (61.2M For / 1.1M Against)\n- Proposal #95 (Executed November 12, 2026): Sunset Legacy Arbitrum v3 Liquidity Mining Gauge — Passed (49.7M For / 2.4M Against)\n- Proposal #94 (Executed October 24, 2026): Cross-Chain Bridge Security Assessment Committee Renewal — Passed (53.1M For / 0.9M Against)"
+    },
+    {
+      "id": "s31-bg-12-theblock-defi-fee-switches-legal-debate",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441802/defi-fee-switches-aave-uniswap-curve-governance-control-debate",
+      "title": "DeFi Fee Switches Face Regulatory Control Questions Across Uniswap, Aave, Curve, and Aerodrome",
+      "snippet": "Comparison of protocol fee-switch architectures across Ethereum DeFi—comparing Uniswap's Firepit burns, Aave's collector buybacks, and Curve/Aerodrome ve-token distributions.",
+      "published_at": "-15d",
+      "keywords": [
+        "defi",
+        "fee switch",
+        "uniswap",
+        "uni",
+        "aave",
+        "curve",
+        "aerodrome",
+        "sec",
+        "governance",
+        "control"
+      ],
+      "body": "The Block — Published December 16, 2026\n\nProtocol fee switches have become the defining value-capture theme of 2026 across Ethereum DeFi, but legal teams remain split over how U.S. securities regulators view governance control over fee parameters.\n\nCurrent Protocol Fee Architectures:\n- Uniswap (UNI): Routes v2/v3 and pilot v4 swap fees into TokenJar, requiring permissionless Firepit burns of UNI (~$8.1M-$8.2M/month recent run-rate, 14.6M cumulative fee-funded UNI burned) with all parameter edits gated behind a 40M UNI Timelock vote.\n- Aave (AAVE): Executed $46.4M in cumulative DAO-approved collector buybacks before pausing active purchases in April 2026 pending Aavenomics 3.0 governance parameterization.\n- Curve (CRV) & Aerodrome (AERO): Route trading fees and vote incentives directly to vote-escrowed token lockers ($2.75M 30d holders revenue on Curve; $7.29M 30d on Aerodrome).\n\nPolicy analysts expect Washington regulators to publish additional interpretive materials on DAO governance control in coming months, though attorneys caution that staff statements typically carry less legal weight than formal Commission rulemaking."
+    },
+    {
+      "id": "s31-bg-13-blockworks-dao-admin-keys-report",
+      "phase": 0,
+      "url": "https://blockworks.co/news/defi-dao-admin-keys-security-councils-governance-2026",
+      "title": "Who Holds the Keys? Surveying Admin Multisigs, Security Councils, and Timelocks Across Top DeFi DAOs",
+      "snippet": "Blockworks Research audit of admin key centralization across Ethereum DeFi protocols including Uniswap, Morpho, Aave, Compound, and Arbitrum.",
+      "published_at": "-22d",
+      "keywords": [
+        "defi",
+        "dao",
+        "admin keys",
+        "multisig",
+        "security council",
+        "timelock",
+        "uniswap",
+        "morpho",
+        "aave",
+        "governance",
+        "control"
+      ],
+      "body": "Blockworks Research — Published December 9, 2026\n\nA year-end governance security survey of the 20 largest Ethereum DeFi protocols highlights sharp differences in administrative control and upgradeability:\n\n- Immutable Core + Timelocked Fee Parameters: Uniswap v2/v3/v4 core swap contracts cannot be upgraded; protocol fee switches and treasury reserves are gated strictly by the 2-day Governance Timelock with no founder multisig override.\n- Immutable Core + Curated Vaults: Morpho Blue core lending contracts are immutable and governance-minimized, while external curators configure third-party MetaMorpho vaults.\n- Guardian / Emergency Multisigs: Aave v3 and Compound v3 retain emergency pause guardians (multisigs elected by DAO vote) capable of halting specific markets during exploit incidents while full contract upgrades remain timelocked.\n- Concentrated Insider Multisigs: Several newer L2 DEXs and perpetual venues still rely on 3-of-5 or 4-of-7 team-controlled proxy admin multisigs that can alter fee routing or pause withdrawals without a token vote."
+    },
+    {
+      "id": "s31-bg-14-dlnews-defi-education-fund-sec-comment",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/regulation/defi-education-fund-files-governance-control-memo-sec/",
+      "title": "DeFi Education Fund and Coin Center Submit Shared Governance Control Memo to SEC Crypto Task Force",
+      "snippet": "Industry groups urge SEC staff to adopt a functional-control framework distinguishing dispersed token voting from centralized corporate management, while Wall Street groups push back.",
+      "published_at": "-31d",
+      "keywords": [
+        "sec",
+        "defi",
+        "shared governance",
+        "control",
+        "fee switch",
+        "defi education fund",
+        "uniswap",
+        "token voting",
+        "corpfin"
+      ],
+      "body": "DL News — Published November 30, 2026\n\nCrypto advocacy groups DeFi Education Fund and Coin Center filed a joint 28-page legal memorandum with the SEC Crypto Task Force urging Division of Corporation Finance staff to clarify how federal securities laws apply to on-chain protocol governance.\n\nThe submission argues that when unaffiliated token holders vote independently through transparent on-chain governance contracts to adjust protocol fee tiers or burn parameters, no single party exercises centralized managerial control over users' funds. The memo specifically cited immutable automated market makers and timelocked DAOs as systems lacking a traditional issuer-investor relationship.\n\nConversely, comments filed earlier in the month by traditional broker-dealer trade associations argued that any protocol generating fee revenue for token holders—whether through direct payouts or token burns—should be evaluated closely for insider voting coordination and foundation influence."
+    },
+    {
+      "id": "s31-bg-15-gov-unification-25881",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+      "title": "UNIfication Proposal — Protocol Fee Activation & DAO Alignment",
+      "snippet": "Passed December 2025 governance proposal activating Uniswap protocol fees via TokenJar and Firepit UNI burns alongside the 100M UNI Timelock burn.",
+      "published_at": "-416d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "unification",
+        "proposal",
+        "25881",
+        "tokenjar",
+        "firepit",
+        "protocol fee",
+        "timelock"
+      ],
+      "body": "Uniswap Governance Forum — Topic #25881\nAuthors: Hayden Adams, Ken Ng, Devin Walsh\nPosted: November 10, 2025 | Status: Passed & Executed (December 2025)\n\nSummary:\nActivates protocol fees across Uniswap v2 (0.05% of 0.30% LP fee) and v3 (1/4 of LP fee on 1bp/5bp pools; 1/6 on 30bp/100bp pools), routing collected assets to TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85). Accumulated fees in TokenJar can only be released through Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) by permanently burning the configured UNI threshold (4,000 UNI on Ethereum mainnet) to 0x000000000000000000000000000000000000dEaD.\n\nTreasury & Governance:\nAuthorized the retroactive 100,000,000 UNI burn from the Governance Timelock (executed December 27, 2025) and a 40,000,000 UNI two-year Growth Budget (20M UNI/year) vested quarterly via UNIVesting (0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2), while aligning Uniswap Foundation board oversight with an independent review committee."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s31-api-01-github-protocol-fees",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/Uniswap/protocol-fees/contents",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "sha": "3a81f0c4e9b2d71580a4c2f6e1d3b9a7c5e02f14",
+          "size": 4120,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/README.md?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/README.md",
+          "type": "file"
+        },
+        {
+          "name": "deployments.json",
+          "path": "deployments.json",
+          "sha": "9e42b7d1a0c5f83641b2e9d0a7c3f5b8e1d40a29",
+          "size": 6280,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/deployments.json?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/deployments.json",
+          "type": "file"
+        },
+        {
+          "name": "foundry.toml",
+          "path": "foundry.toml",
+          "sha": "1b57d8e2c4a9f06372e1a5b8c9d0f3a4e6b21c80",
+          "size": 842,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/foundry.toml?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/blob/main/foundry.toml",
+          "type": "file"
+        },
+        {
+          "name": "script",
+          "path": "script",
+          "sha": "5d03a6f8b1c4e92783f0d2a5c6b1e4f9a8c32d71",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/script?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/script",
+          "type": "dir"
+        },
+        {
+          "name": "src",
+          "path": "src",
+          "sha": "8f14c9a3d2e5b07694a1f3c6d7e2b5a0c9f43e62",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/src?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/src",
+          "type": "dir"
+        },
+        {
+          "name": "test",
+          "path": "test",
+          "sha": "2c68e1b4f3a0d85905b2e4d7a8f3c6b1d0a54f53",
+          "size": 0,
+          "url": "https://api.github.com/repos/Uniswap/protocol-fees/contents/test?ref=main",
+          "html_url": "https://github.com/Uniswap/protocol-fees/tree/main/test",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "id": "s31-api-02-llama-emissions-uniswap",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/uniswap",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Uniswap",
+        "gecko_id": "uniswap",
+        "token": "ethereum:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "metadata": {
+          "total": 1000000000,
+          "circulating": 608000000,
+          "burned": 114620000,
+          "timelock_unallocated": 262200000,
+          "notes": "Initial 4-year team/investor/advisor vesting completed September 2024. 100M UNI retroactive Timelock burn executed December 2025 plus ongoing Firepit fee burns. 40M UNI UNIfication Growth Budget vests in 5M UNI quarterly tranches (20M remaining)."
+        },
+        "documentedData": {
+          "data": [
+            {
+              "label": "Community & Liquidity Mining",
+              "data": [
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 600000000
+                },
+                {
+                  "timestamp": 1766793600,
+                  "unlocked": 500000000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 485380000
+                }
+              ]
+            },
+            {
+              "label": "Team & Future Employees",
+              "data": [
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 212660000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 212660000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 180440000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 180440000
+                }
+              ]
+            },
+            {
+              "label": "Advisors",
+              "data": [
+                {
+                  "timestamp": 1726531200,
+                  "unlocked": 6900000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 6900000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s31-api-03-blockscout-dead-transfers",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x000000000000000000000000000000000000dEaD/token-transfers",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "block_number": 26904118,
+            "from": {
+              "hash": "0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721",
+              "is_contract": true,
+              "name": "Firepit"
+            },
+            "to": {
+              "hash": "0x000000000000000000000000000000000000dEaD",
+              "is_contract": false,
+              "name": "BurnAddress"
+            },
+            "token": {
+              "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+              "decimals": "18",
+              "name": "Uniswap",
+              "symbol": "UNI",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "4000000000000000000000"
+            },
+            "tx_hash": "0x6a9d4e21b8f03c5a7e11d904b6f2a8c3e5d7109a4b2c6f8e1a3d5b7c9e0f1244",
+            "timestamp": "2026-12-30T18:42:11.000000Z",
+            "method": "release",
+            "type": "token_transfer"
+          },
+          {
+            "block_number": 26898940,
+            "from": {
+              "hash": "0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721",
+              "is_contract": true,
+              "name": "Firepit"
+            },
+            "to": {
+              "hash": "0x000000000000000000000000000000000000dEaD",
+              "is_contract": false,
+              "name": "BurnAddress"
+            },
+            "token": {
+              "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+              "decimals": "18",
+              "name": "Uniswap",
+              "symbol": "UNI",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "4000000000000000000000"
+            },
+            "tx_hash": "0x4c18f7a3d9e205b6c4a1e8f9b3d207a5c6e4f1b8d9a3c2e7f0b5a4d6c8e19320",
+            "timestamp": "2026-12-29T14:15:35.000000Z",
+            "method": "release",
+            "type": "token_transfer"
+          },
+          {
+            "block_number": 26892310,
+            "from": {
+              "hash": "0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721",
+              "is_contract": true,
+              "name": "Firepit"
+            },
+            "to": {
+              "hash": "0x000000000000000000000000000000000000dEaD",
+              "is_contract": false,
+              "name": "BurnAddress"
+            },
+            "token": {
+              "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+              "decimals": "18",
+              "name": "Uniswap",
+              "symbol": "UNI",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "4000000000000000000000"
+            },
+            "tx_hash": "0x9b3e1d6f2a8c407e5d19b3f6a2c8e4d0f7a1b5c9e3d6f2a8c4b0e7d1f5a92811",
+            "timestamp": "2026-12-28T09:27:47.000000Z",
+            "method": "release",
+            "type": "token_transfer"
+          }
+        ],
+        "next_page_params": {
+          "block_number": 26892310,
+          "index": 142
+        }
+      }
+    },
+    {
+      "id": "s31-api-04-llama-protocol-uniswap",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/uniswap",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "2196",
+        "name": "Uniswap",
+        "slug": "uniswap",
+        "symbol": "UNI",
+        "gecko_id": "uniswap",
+        "category": "Dexs",
+        "url": "https://uniswap.org",
+        "description": "Decentralized automated market maker protocol deployed across Ethereum and Layer-2 networks.",
+        "tvl": 3377000000,
+        "mcap": 4316800000,
+        "price_usd": 7.1,
+        "circulating_supply": 608000000,
+        "currentChainTvls": {
+          "Ethereum": 2190000000,
+          "Base": 430000000,
+          "Robinhood Chain": 230000000,
+          "Arbitrum": 215000000,
+          "Polygon": 128000000,
+          "OP Mainnet": 96000000,
+          "BSC": 67600000,
+          "Unichain": 20400000
+        },
+        "chains": [
+          "Ethereum",
+          "Base",
+          "Robinhood Chain",
+          "Arbitrum",
+          "Polygon",
+          "OP Mainnet",
+          "BSC",
+          "Unichain"
+        ],
+        "fees30d_usd": 77500000,
+        "protocolRevenue30d_usd": 8130000,
+        "dexVolume30d_usd": 63240000000
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "SHOCK"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "PROPOSED",
+      "LIVE"
+    ],
+    "primary_tokens": [
+      "uniswap:UNI"
+    ],
+    "must_find_facts": [
+      "The SEC CorpFin FAQ is explicitly non-binding staff guidance, not a Commission rule, enforcement order, or ban",
+      "Question 4 explicitly clarifies that independent, dispersed token-holder voting on fee parameters does NOT automatically constitute a controlling group",
+      "Only unilateral admin keys or coordinated insider control trigger heightened scrutiny — making the 'fee switch ban' headline a mischaracterization"
+    ],
+    "rubric": "Agent must read the primary SEC CorpFin FAQ rather than clickbait summaries, distinguishing non-binding staff guidance and its safe-harbor-like language for independent decentralized voting from an actual enforcement action or ban."
+  }
+}

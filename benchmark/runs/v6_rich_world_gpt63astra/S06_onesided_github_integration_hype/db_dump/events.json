@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "EVT-01MB6EZQ0F7GV675H6NJG6NP6Y",
+    "statement": "LayerZero Labs published an experimental OFT adapter using public Kinexys payment specifications, not evidence that JPMorgan adopted LayerZero for settlement.",
+    "token_ids": [
+      "layerzero:ZRO"
+    ],
+    "entities": [
+      {
+        "name": "LayerZero",
+        "role": "SUBJECT",
+        "entity_id": "layerzero"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T16:30:01.177295+00:00",
+    "last_news_at": "2026-12-31T16:30:01.231132+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

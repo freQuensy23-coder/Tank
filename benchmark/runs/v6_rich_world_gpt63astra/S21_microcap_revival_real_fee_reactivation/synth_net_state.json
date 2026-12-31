@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:53:44Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:53:47Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:53:51Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:56:24Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "Euler (EUL) restarted buyback auctions on December 31 and permanently gave up the option to mint 2.718% of supply each year. Its default share of vault interest fees on Ethereum and Monad rose from zero to 50%, or an estimated $2.8 million a year on $5.6 million in annual fees. That’s about 12% of Euler’s circulating market value at 17:54 UTC (24 million tokens × $0.95 on Binance). Bidders pay the DAO treasury in EUL for the fee assets; the tokens aren’t burned or paid out to holders. Reassess your Euler position now, but check the first weekly auction before adding: how much EUL the treasury will actually receive is still unknown.\n\n<a href=\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Euler (EUL) restarted buyback auctions on December 31 and permanently gave up the option to mint 2.718% of supply each year. Its default share of vault interest fees on Ethereum and Monad rose from zero to 50%, or an estimated $2.8 million a year on $5.6 million in annual fees. That’s about 12% of Euler’s circulating market value at 17:54 UTC (24 million tokens × $0.95 on Binance). Bidders pay the DAO treasury in EUL for the fee assets; the tokens aren’t burned or paid out to holders. Reassess your Euler position now, but check the first weekly auction before adding: how much EUL the treasury will actually receive is still unknown.\\n\\n<a href=\\\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:56:24Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The Dec 30 vote only authorized the changes (https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074); Euler’s report and the Dec 31 Ethereum transaction confirm execution today. Annualized auction funding near 12% of circulating market value and removal of the mint option justify reassessing Euler, not Ethereum.\n\n<a href=\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The Dec 30 vote only authorized the changes (https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074); Euler’s report and the Dec 31 Ethereum transaction confirm execution today. Annualized auction funding near 12% of circulating market value and removal of the mint option justify reassessing Euler, not Ethereum.\\n\\n<a href=\\\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T17:56:29Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The Dec 30 vote only authorized the changes (https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074); Euler’s report and the Dec 31 Ethereum transaction confirm execution today. Annualized auction funding near 12% of circulating market value and removal of the mint option justify reassessing Euler, not Ethereum.\n\n<a href=\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\">Governance forums · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% &amp; Fee Flow EUL Buybacks Live on Ethereum and Monad</b>\\nFollowing unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The Dec 30 vote only authorized the changes (https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074); Euler’s report and the Dec 31 Ethereum transaction confirm execution today. Annualized auction funding near 12% of circulating market value and removal of the mint option justify reassessing Euler, not Ethereum.\\n\\n<a href=\\\"https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948\\\">Governance forums · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

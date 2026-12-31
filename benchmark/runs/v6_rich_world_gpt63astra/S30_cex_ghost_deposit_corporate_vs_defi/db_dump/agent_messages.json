@@ -1,0 +1,805 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-J15MCXDZQEM35BJ1CZNSAKC4Q0",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-J15MCXDZQEM35BJ1CZNSAKC4Q0"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6G0V699EYV5R4Y07345GS8\",\"last_activity_at\":\"2026-12-31T16:48:06.926567Z\",\"last_decision\":null,\"statement\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\"}],\"possibly_about\":[{\"entity\":\"Coinbase · coinbase\",\"named\":\"in the title\"}],\"recent_items\":[],\"tokens\":[]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"source\":\"The Block · S34\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"}],\"decisions\":[],\"entities\":[\"Coinbase · coinbase\"],\"event_key\":\"EVT-01MB6G0V699EYV5R4Y07345GS8\",\"known_to_us_at\":\"2026-12-31T16:48:06.610104Z\",\"milestones\":[],\"statement\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"tokens\":[]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:48:04Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:18 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:06.926567+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_48c74b618023470386720e1dbda5bdbd",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36874aa08487d28434dde55772cc78",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c76c1ef0e90b437fb9d2fbcfb6b09e0b",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"coinbase\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36874e06e487d2aa5844d4e83800aa",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7a37252a9ffa4ef48f3fd9994b211529",
+            "name": "bash",
+            "arguments": "{\"command\": \"ls -l /workspace/token-context/ | grep -Ei 'coinbase|cbbtc|:SOL\\\\.|:USDC\\\\.' \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36874e06e487d2acf6dd113d920c5f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9a0dc418e65f47a086d8521453284630",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://status.coinbase.com/api/v2/incidents.json\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36874e06e487d283dedf5846d2e45a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_689975a578c54fa291d572d043f3fe77",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Coinbase Solana deposit\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36874e06e487d29419523674c0a450",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8115,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 187,
+          "total_tokens": 8302,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_009dfe74b6c311be016b36874968a887d2903b6b026668e7c2",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735689,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8115,
+    "tokens_out": 187,
+    "created_at": "2026-12-31T16:48:14.15901+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_48c74b618023470386720e1dbda5bdbd",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1005,\"source_class\":\"SECONDARY\",\"text\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows December 31, 2026 16:48 UTC On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:14.170988+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c76c1ef0e90b437fb9d2fbcfb6b09e0b",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Coinbase\"],\"competes_with\":[\"each other\"],\"entity\":\"Coinbase · coinbase\",\"kind\":\"EXCHANGE\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Coinbase\"],\"official_sources\":[\"S14\"],\"tokens\":[]}],\"instruments\":[],\"tokens\":[],\"x_accounts\":[{\"entity\":\"Coinbase · coinbase\",\"handle\":\"CoinbaseMarkets\",\"role\":\"OTHER\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:14.182551+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9a0dc418e65f47a086d8521453284630",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:14.189477+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_689975a578c54fa291d572d043f3fe77",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1005,\"source_class\":\"SECONDARY\",\"text\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows December 31, 2026 16:48 UTC On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:48:04Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T16:57:20.350174Z\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T16:57:20.350174Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T16:47:20.350174Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Coinbase restored normal Solana deposit and withdrawal confirmation times on December 16, 2026 after elevated on-chain slot congestion caused a 42-minute indexing lag on SOL and SPL token deposit queues, including Solana USDC and cbBTC transfers. Pending inbound transactions credited automatically once RPC validator nodes resynced.\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:14.195997+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7a37252a9ffa4ef48f3fd9994b211529",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "\n[exit 1]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:14.476823+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5ce90bae8e4a4728b4f59a2bd80de5f7",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Coinbase $87.5 million Solana deposit vulnerability Coinbase security statement USDC cbBTC incident December 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36875042c887d2b50954dfc94e290d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f94eb41970e347f9bbd445748e3f4148",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://status.coinbase.com/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368752805887d2a2a371e89cc27a8e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fe1565e2b8c34f728d6752a3fafb1ed6",
+            "name": "bash",
+            "arguments": "{\"command\": \"ls -la /workspace/token-context/\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368752805887d2b9992a8888356c78",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_61f336cd74544ad4915ca698b42ab5cd",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"87.5\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368752805887d288858ad3aa80a6a3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12326,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 129,
+          "total_tokens": 12455,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_009dfe74b6c311be016b36874ede6087d2a6e2d0c4482319ee",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735695,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12326,
+    "tokens_out": 129,
+    "created_at": "2026-12-31T16:48:18.647945+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5ce90bae8e4a4728b4f59a2bd80de5f7",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Today we identified and patched a software bug in our Solana deposit-processing system that resulted in $87.5M in unauthorized withdrawals.\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Status — System Operational Overview & Incident History\",\"url\":\"https://status.coinbase.com/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Real-time operational status for Coinbase.com, Coinbase Advanced, Ethereum, Base, and Solana sends/receives, plus resolved incident logs.\",\"title\":\"Coinbase Status — System Operational Overview & Incident History\",\"url\":\"https://status.coinbase.com/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":361,\"source_class\":\"SECONDARY\",\"text\":\"A 42-minute Solana RPC indexing backlog delayed inbound SOL, USDC, and cbBTC deposit credits on Coinbase before operations returned to normal.\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Solana (SOL & SPL) Network Deposits and Withdrawals — Coinbase Help\",\"url\":\"https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/solana-network-deposits-and-withdrawals\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":374,\"source_class\":\"SECONDARY\",\"text\":\"Documentation on Solana deposit confirmation thresholds, SPL token crediting pipelines (USDC, cbBTC), and withdrawal processing on Coinbase.\",\"title\":\"Solana (SOL & SPL) Network Deposits and Withdrawals — Coinbase Help\",\"url\":\"https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/solana-network-deposits-and-withdrawals\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Centralized Exchange Hot-Wallet Incidents Account for Bulk of 2026 Crypto Losses, Chainalysis Says\",\"url\":\"https://www.theblock.co/post/441605/exchange-hot-wallet-exploits-2026-chainalysis-review\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":362,\"source_class\":\"SECONDARY\",\"text\":\"Annual security review tracks exchange hot-wallet key compromises, signer phishing, cross-chain laundering, and monitoring upgrades across 2026.\",\"title\":\"Centralized Exchange Hot-Wallet Incidents Account for Bulk of 2026 Crypto Losses, Chainalysis Says\",\"url\":\"https://www.theblock.co/post/441605/exchange-hot-wallet-exploits-2026-chainalysis-review\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Wrapped BTC (cbBTC) SPL Token — Solana Explorer\",\"url\":\"https://explorer.solana.com/address/cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":310,\"source_class\":\"SECONDARY\",\"text\":\"Solana SPL token mint cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij (cbBTC). Supply: 1,385.20 cbBTC, 8 decimals, active across Kamino and Orca.\",\"title\":\"Coinbase Wrapped BTC (cbBTC) SPL Token — Solana Explorer\",\"url\":\"https://explorer.solana.com/address/cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks\",\"url\":\"https://www.coinbase.com/cbbtc\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":278,\"source_class\":\"SECONDARY\",\"text\":\"cbBTC is an ERC-20 and SPL token backed 1:1 by Bitcoin held in Coinbase custody. Canonical contracts across Ethereum, Base, Arbitrum, and Solana.\",\"title\":\"Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks\",\"url\":\"https://www.coinbase.com/cbbtc\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Q3 2026 results: $1.92B net revenue, $284.5B assets on platform, $8.61B cash and equivalents, and Base / cbBTC ecosystem expansion.\",\"title\":\"Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:18.74253+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f94eb41970e347f9bbd445748e3f4148",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.762318Z\",\"title\":\"Fetched page\",\"url\":\"https://status.coinbase.com/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:18.762318Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1219,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Status — System Operational Overview & Incident History December 29, 2026 16:48 UTC Coinbase Status — All Systems Operational Snapshot updated: December 29, 2026 22:00 UTC  Component Status: - Coinbase.com Website & Mobile App: Operational - Coinbase Advanced Trade & API: Operational - Ethereum (ETH & ERC-20) Sends/Receives: Operational - Base Network Sends/Receives: Operational - Solana (SOL & SPL) Sends/Receives: Operational - Wrapped Assets (cbBTC) Wrapping & Unwrapping: Operational  Recent Past Incidents: - December 16, 2026 — Resolved: Delayed Solana (SOL & SPL) Deposit Confirmations. Root cause traced to upstream Solana RPC slot lag during peak network traffic; all queued deposits credited within 42 minutes. - December 2, 2026 — Completed: Scheduled Settlement Database Maintenance. Brief 18-minute delay on batch ERC-20 withdrawal broadcasts; trading remained unaffected.\",\"title\":\"Fetched page\",\"url\":\"https://status.coinbase.com/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:18.794956+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_61f336cd74544ad4915ca698b42ab5cd",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Today we identified and patched a software bug in our Solana deposit-processing system that resulted in $87.5M in unauthorized withdrawals.\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1005,\"source_class\":\"SECONDARY\",\"text\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows December 31, 2026 16:48 UTC On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:48:04Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:18.812818+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fe1565e2b8c34f728d6752a3fafb1ed6",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "total 212\ndrwx------ 2 1001 1001   480 Dec 31 16:48 .\ndrwx------ 4 1001 1001    80 Dec 31 16:48 ..\n-rw-r--r-- 1 1001 1001  7140 Dec 31 16:48 0x:ZRX.md\n-rw-r--r-- 1 1001 1001  7798 Dec 31 16:48 1inch:1INCH.md\n-rw-r--r-- 1 1001 1001  9876 Dec 31 16:48 aave:AAVE.md\n-rw-r--r-- 1 1001 1001  7609 Dec 31 16:48 aerodrome:AERO.md\n-rw-r--r-- 1 1001 1001  9015 Dec 31 16:48 avalanche:AVAX.md\n-rw-r--r-- 1 1001 1001  7084 Dec 31 16:48 bitcoin:BTC.md\n-rw-r--r-- 1 1001 1001  9195 Dec 31 16:48 cow:COW.md\n-rw-r--r-- 1 1001 1001  8064 Dec 31 16:48 curve:CRV.md\n-rw-r--r-- 1 1001 1001  7802 Dec 31 16:48 ethena:ENA.md\n-rw-r--r-- 1 1001 1001  7464 Dec 31 16:48 ethereum:ETH.md\n-rw-r--r-- 1 1001 1001  8816 Dec 31 16:48 euler:EUL.md\n-rw-r--r-- 1 1001 1001  8615 Dec 31 16:48 hyperliquid:HYPE.md\n-rw-r--r-- 1 1001 1001  7700 Dec 31 16:48 layerzero:ZRO.md\n-rw-r--r-- 1 1001 1001 10630 Dec 31 16:48 lighter:LIT.md\n-rw-r--r-- 1 1001 1001  7781 Dec 31 16:48 morpho:MORPHO.md\n-rw-r--r-- 1 1001 1001  7706 Dec 31 16:48 near:NEAR.md\n-rw-r--r-- 1 1001 1001 10279 Dec 31 16:48 ondo:ONDO.md\n-rw-r--r-- 1 1001 1001  9165 Dec 31 16:48 pancakeswap:CAKE.md\n-rw-r--r-- 1 1001 1001  6961 Dec 31 16:48 plasma:XPL.md\n-rw-r--r-- 1 1001 1001  7248 Dec 31 16:48 quant:QNT.md\n-rw-r--r-- 1 1001 1001  7193 Dec 31 16:48 uniswap:UNI.md\n-rw-r--r-- 1 1001 1001  8996 Dec 31 16:48 world:WLD.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:19.027134+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_06a3768f58cb494b9faf45359a8feb50",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36875513ec87d2be4c05bd79ef4162",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f7de50e3609d45479e87c50f41f9e684",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coinbase.com/cbbtc\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368758569887d2b6e35dab8471e500",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_449f42d841404284bef81df1d9fc2294",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368758569887d2bb586c7272e728d7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_dcab15919cf34f85863f9539cdc93316",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/bitcoin:BTC.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368758569887d2b0ce454fb2bf9ecf",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5a36f10c755b41e889bb03e24705ddab",
+            "name": "bash",
+            "arguments": "{\"command\": \"grep -inE 'coinbase|cbbtc' /workspace/token-context/*.md\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368758569c87d292c3df76a2a2c63c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 17062,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 180,
+          "total_tokens": 17242,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_009dfe74b6c311be016b368753bfcc87d2b66ca049f6ce7631",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735699,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 17062,
+    "tokens_out": 180,
+    "created_at": "2026-12-31T16:48:25.51182+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_06a3768f58cb494b9faf45359a8feb50",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:25.530423Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:25.530423Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1164,\"source_class\":\"SECONDARY\",\"text\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog December 31, 2026 16:48 UTC Coinbase Security Update By Jeff Lunglhofer, Chief Security Officer  Earlier today our monitoring systems detected irregular withdrawal patterns traced to a software defect in our internal Solana deposit-crediting pipeline. Exploiting the defect, attackers were able to credit unbacked Solana deposit entries across a set of accounts and withdraw approximately $87.5 million in digital assets (primarily USDC and cbBTC) from Coinbase hot wallets.  Actions Taken: - The deposit-processing defect was isolated and patched the same day. - All involved accounts have been frozen and flagged with industry analytics partners and law enforcement. - Core custody infrastructure, cold storage vaults, private keys, and customer balances were not compromised; the loss is absorbed by Coinbase corporate funds. \",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:25.540768+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f7de50e3609d45479e87c50f41f9e684",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:25.548457Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/cbbtc\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:25.548457Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1567,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks December 27, 2026 16:48 UTC Coinbase Wrapped BTC (cbBTC) — Transparency & Architecture Reserve Snapshot: December 27, 2026  Overview: cbBTC is a tokenized representation of Bitcoin issued by Coinbase and backed 1:1 by native BTC held in segregated Coinbase institutional custody vaults. When eligible customers withdraw BTC from Coinbase to a supported smart-contract network, cbBTC is minted directly to the destination address; when cbBTC is deposited back to Coinbase, the corresponding token supply is burned and credited as native BTC.  Canonical Token Contracts: - Ethereum Mainnet (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf - Base (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf - Arbitrum One (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf - Solana (SPL Mint): cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij  Cross-Chain Supply Breakdown (December 27, 2026): - Total Native BTC Held in Custody Reserves: 47,912.80 BTC - Total Circulating cbBTC Across Networks: 47,910.45 cbBTC (Ethereum: 41,492.10 | Base: 4,582.65 | Solana: 1,385.20 | Arbitrum: 450.50) - Reserve Ratio: 100.00% | On-chain mint/burn roles restricted to Coinbase custody multisig authorities.\",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/cbbtc\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:25.553292+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_449f42d841404284bef81df1d9fc2294",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:25.556244Z\",\"title\":\"Fetched page\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:25.556244Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1164,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations November 15, 2026 16:48 UTC Coinbase Investor Relations — Q3 2026 Shareholder Letter Highlights Published: November 15, 2026  Financial Summary (Three Months Ended September 30, 2026): - Total Net Revenue: $1.92 billion, supported by institutional trading volume, stablecoin revenue share with Circle, and custodial fee income. - Corporate Balance Sheet: Ended Q3 2026 with $8.61 billion in cash and cash equivalents, $1.24 billion in corporate USDC treasury holdings, and $1.69 billion in crypto assets held for investment and operations. - Assets on Platform: Reached $284.5 billion across retail, Coinbase Prime institutional custody, and spot ETF custodial mandates. - Product Updates: Highlighted rapid adoption of Base Layer 2 settlement volumes and cbBTC liquidity across Ethereum, Base, and Solana DeFi markets.\",\"title\":\"Fetched page\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:25.562364+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5a36f10c755b41e889bb03e24705ddab",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "/workspace/token-context/aerodrome:AERO.md:5:3. **Conversion: 1 old AERO → 1 new AERO; 1 VELO → 0.044 AERO. Split is 94.5% Aerodrome (2.01B) and 5.5% Velodrome (117M). veAERO/veVELO → sAERO. One-way, no deadline.** Source: https://aero.xyz/aero-upgrade/. Method: page fetch; matches Crypto Briefing https://cryptobriefing.com/coinbase-aero-velo-token-migration/.\n/workspace/token-context/aerodrome:AERO.md:23:21. **Coinbase migration window Nov 2–4, 2026 (announced 2026-10-01), no fee; VELO trading wound down.** Source: https://cryptobriefing.com/coinbase-aero-velo-token-migration/.\n/workspace/token-context/aerodrome:AERO.md:24:22. **Aero Lite live on Arc 2026-09-16; launch date and Robinhood Chain/Arbitrum additions announced 2026-09-25; Coinbase Tokenized Stocks on Aerodrome 2026-08-24.** Source: https://aero.xyz/articles/aero-lite-is-live-on-arc/, https://aero.xyz/articles/aero-launch-update-all-systems-go/, https://aero.xyz/articles/coinbase-tokenized-stocks-launch-on-aerodrome/.\n/workspace/token-context/ethena:ENA.md:25:23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n/workspace/token-context/hyperliquid:HYPE.md:26:   - Activated 2026-08-26; Coinbase is treasury deployer, Circle is technical deployer.\n/workspace/token-context/morpho:MORPHO.md:11:9. **Base cbBTC/USDC market (id 0x9103c3…1836): supply 1,906.7M USDC, borrow 1,620.5M USDC, fee 0, borrow APY 5.42%** — eth_call `market(bytes32)` (0x5c60e39a) on Base plus Morpho API (blue-api.morpho.org/graphql), 2026-11-10.\n/workspace/token-context/morpho:MORPHO.md:23:21. **2026-09-22: Coinbase launches fixed-rate loans on Midnight; Coinbase variable-rate Morpho loans at $1.4B+ active against about $3B collateral** — https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight.\n/workspace/token-context/morpho:MORPHO.md:24:22. **2026-10-13: Brian Foster (ex-Coinbase) named Head of GTM; deposits above $17B (ATH); 80+ contributors; Paul Frambot is co-founder and CEO** — https://morpho.org/blog/morpho-appoints-coinbase-institutional-veteran-brian-foster-to-lead-next-phase-of-global-growth.\n/workspace/token-context/morpho:MORPHO.md:25:23. **2026-11-06: Coinbase Borrow adds PAXG via a USDC|PAXG Morpho Blue market on Base; the integration totals about $3.4B collateral and $1.7B+ active loans** — https://morpho.org/blog/coinbase-and-morpho-bring-gold-backed-loans-to-millions-of-users.\n/workspace/token-context/plasma:XPL.md:14:8. **All priority fees go to the block coinbase 0x000000000000000000000000000000000a11b005.** For blocks 37,381,759/763/764, sum(gasUsed×(effectiveGasPrice−baseFee)) equaled the coinbase balance change exactly. Obtained with eth_getBlockReceipts + eth_getBalance at N and N−1 on rpc.plasma.to.\n/workspace/token-context/plasma:XPL.md:15:9. **The coinbase is a Gnosis Safe v1.4.1 (masterCopy 0x29fcb43b…c762) with 8 owners, threshold 5 and nonce 7.** Obtained with eth_call getOwners/getThreshold/VERSION/nonce on rpc.plasma.to.\n/workspace/token-context/plasma:XPL.md:16:10. **The coinbase Safe has never sent XPL out. Its 7 execTransactions (2025-09-16 → 2025-11-12) are swapOwner calls plus one MultiSend, and it has no internal transactions.** Obtained from the Etherscan V2 API, chainid 9745, txlist and txlistinternal.\n/workspace/token-context/plasma:XPL.md:17:11. **Coinbase Safe balance: 1,167,425.6 XPL now.** Growth: +730.5 XPL over 24h, +9,689 over 7d, +83,804 over 30d, +248,146 over 60d. Obtained with archive eth_getBalance at block offsets of 86,400 / 604,800 / 2,592,000 / 5,184,000."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:25.844317+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_dcab15919cf34f85863f9539cdc93316",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# BTC — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. Chain tip was block 975,305 at ~14:25 UTC and 975,307 at ~14:35 UTC on 2026-11-10. — https://mempool.space/api/blocks/tip/height ; https://bitcoin-rpc.publicnode.com (`getblockchaininfo`). Both queried directly.\n4\t2. Theoretical issued supply at block 975,305 = 20,110,331.25 BTC (95.76% of 21M). — Computed from the halving schedule. Matches `totalbc` = 2,011,033,125,000,000 sat at https://api.blockchain.info/stats (fetched).\n5\t3. CoinGecko circulating supply = 20,110,225 BTC; price $73,653; market cap $1,481.19B; ATH $126,080 on 2025-10-06; -30.8% over 1 year; -11.3% over 30 days (last_updated 2026-11-10T14:31Z). — https://api.coingecko.com/api/v3/coins/bitcoin (fetched).\n6\t4. BTC dominance = 59.6% of total crypto market cap ($2.477T). — https://api.coingecko.com/api/v3/global (fetched).\n7\t5. The current subsidy is 3.125 BTC/block. The next halving is at block 1,050,000, 74,695 blocks away: about 2028-04-12 at 600 s blocks, or about 2028-05-22 at the recent 646.7 s average (estimate). — Computed. Block time is from https://mempool.space/api/v1/difficulty-adjustment (timeAvg 646,705 ms).\n8\t6. Annual issuance is about 164,250 BTC, an inflation rate of about 0.82%/yr. — Computed (3.125×144×365 ÷ supply).\n9\t7. Miner reward over the last 144 blocks (975,162–975,305) = 453.175 BTC, of which fees = 3.175 BTC (0.70%), across 580,178 tx. — https://mempool.space/api/v1/mining/reward-stats/144 (fetched).\n10\t8. Last 1,008 blocks: reward 3,172.46 BTC, fees 22.46 BTC (0.71%). Last 4,320 blocks: reward 13,578.12 BTC, fees 78.12 BTC (0.58%). — https://mempool.space/api/v1/mining/reward-stats/1008 and /4320 (fetched).\n11\t9. DefiLlama Bitcoin fees: $201,094 (24h, day 2026-11-09), $1,587,505 (7d), $6,266,791 (30d), $78,852,189 (1y). Revenue = $0. Calendar-year fees: 2024 $937.6M, 2025 $173.4M, 2026 YTD $65.5M. — https://api.llama.fi/summary/fees/bitcoin?dataType=dailyFees and dataType=dailyRevenue (fetched; yearly totals aggregated from totalDataChart). Cross-checked against item 8: 78.12 BTC × ~$78k ≈ $6.1M.\n12\t10. Block 975,305 (F2Pool): subsidy 312,500,000 sat, fees 7,109,161 sat, 3,528 tx. — `getblockstats` on https://bitcoin-rpc.publicnode.com plus https://mempool.space/api/v1/block/<hash> (both fetched and consistent).\n13\t11. Difficulty = 148,364,561,003,867. The record is 155.97T at block 921,312 (2025-10-29). The next retarget at block 975,744 is estimated at -7.16% (~2026-11-13). — https://mempool.space/api/v1/difficulty-adjustment and /mining/hashrate/3y (fetched).\n14\t12. Hashrate: current ~960.6 EH/s, 30-day average ~1,028.5 EH/s, peak daily average ~1,305.7 EH/s on 2025-10-25. — https://mempool.space/api/v1/mining/hashrate/1m and /3y (fetched).\n15\t13. Pool share over the last 7 days (912 blocks): Foundry 24.8%, AntPool 20.1%, F2Pool 16.1%, ViaBTC 9.3%. — https://mempool.space/api/v1/mining/pools/1w (fetched).\n16\t14. Lightning: 16,237 nodes, 32,674 channels, 3,794.5 BTC capacity. The snapshot is dated 2026-08-30. — https://mempool.space/api/v1/lightning/statistics/latest (fetched).\n17\t15. Strategy held 850,364 BTC as of 2026-11-08, at an aggregate cost of $64.16B and an average of $75,456. It bought 1,036 BTC for $81.9M (avg $79,012) on Nov 2–8 and repurchased $188.3M of STRC. — https://www.sec.gov/Archives/edgar/data/0001050446/000119312526452693/mstr-20261109.htm (primary 8-K, fetched).\n18\t16. Strategy Q3 2026: 848,517 BTC as of Oct 25, a $20.91B gain on digital assets, $19.12B net income, $2.04B of STRC repurchases, and USD assets of $5.07B. — https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000047/mstr-20261029x8kxex9912.htm (primary, fetched). The CFO change (Kang → Virasteh, 2027-01-01) and the -3.7% YTD BTC yield come from a secondary source: https://bitcointreasuries.net/news/strategy-reports-record-dollar21-billion-q3-operating-income-as-cfo-steps-down (found via search, not fetched).\n19\t17. Strategy sold 5,553 BTC ($349M) in July–August 2026. US spot ETFs added 79,800 BTC ($6.2B) in Q3 2026, against 41,300 BTC mined. Long-term holders cut balances by 248,000 BTC. Fees were 0.67% of miner income in Q3. — https://www.21shares.com/en-us/insights/bitcoin-etf-inflows-q3-2026 (fetched).\n20\t18. US spot ETFs held ~1.293M BTC on 2026-10-08 (IBIT ~806,038). — Single secondary source found via search: https://pluang.com/en/news-feed/blackrocks-ibit-kuasai-62-persen-bitcoin-spot-etf (not fetched; treat as unverified).\n21\t19. ETF flows: October 2026 ≈ -$515M net; Nov 2–6 ≈ -$1.28B net; IBIT +$665.16M on 2026-10-19. — https://www.simplemining.io/insights/post/bitcoin-market-report-october-2026 ; https://www.kucoin.com/news/flash/bitcoin-price-rebounds-on-nov-11-2026-amid-etf-outflows-and-market-volatility ; https://www.theblock.co/news/markets/2026-10-20-blackrock-ibit-bitcoin-etf-665-million-421102. All from search summaries; Farside blocked a direct fetch. Trackers differ.\n22\t20. Bitcoin Core maintainers: the trusted-keys file has 5 fingerprints. \"sedited\" was added 2026-01-08 and \"glozow\" was removed 2025-09-18. — https://raw.githubusercontent.com/bitcoin/bitcoin/master/contrib/verify-commits/trusted-keys and the GitHub commits API for that path (fetched). The mapping of the remaining names (fanquake, hebasto, achow101, ryanofsky) to fingerprints is from public knowledge and was not checked key by key.\n23\t21. Bitcoin Core 32.1 was published 2026-10-27/28, alongside 31.2, 30.4 and 29.5 (GitHub release timestamps 2026-10-28). Three CVEs were disclosed on 2026-10-28. v32.0 was tagged but never formally released. — https://bitcoincore.org/en/blog/ and https://api.github.com/repos/bitcoin/bitcoin/releases (fetched). The point about v32.0 comes from secondary sources found via search.\n24\t22. The BIP-110 chain split happened at block 961,632 on 2026-08-08. 2.53% of blocks signalled, against a 55% threshold. The minority chain mined 2 blocks and stalled, with ~99.85% of hashrate staying on Bitcoin. — https://miningdisrupt.com/bips/110 (fetched). Corroborated by search results (Jimmy Song substack, CleanSky).\n25\t23. The CLARITY Act failed Senate cloture 49–50 on 2026-09-15. — https://www.dlapiper.com/en/insights/publications/2026/09/senate-fails-to-advance-the-clarity-act and Orrick (search summaries; the DLA page was blocked by Vercel when fetched).\n26\t24. Democrats won both chambers in the 2026-11-03 midterms. BTC dipped to ~$75.7K, then recovered to ~$79.3K. — https://www.bankless.com/read/news/crypto-holds-steady-as-democrats-sweep-congress (fetched; it cites AP).\n27\t25. The Mt. Gox deadline was extended to 2027-10-31 (sixth extension, published 2026-10-20). About 34.4k BTC remain in linked wallets (Arkham estimate). — https://cointelegraph.com/news/mt-gox-creditor-repayment-deadline-extended-2027 (fetched).\n28\t26. The 2026 YTD low is $59,073 on 2026-06-05, below the ~$60k February low. — https://rosetta.to/u/intothecryptoverse/bitcoin-sweeps-the-february-2026-low and https://learn.backpack.exchange/articles/bitcoin-crash (search summaries only; verify against CoinGecko's market_chart).\n29\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:26.085656+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking withdrawal issues**",
+            "signature": "gAAAAABrNoddIQMnbQTzz4tLY2pL3Vba6Vsued-avu4wBi3ZY859Eh7JwlgV3QRlblwqwH1tQ3oDqEG99aMOGyFZI1O00MA-4-sVUfdwxyh6ufEs-q9rojA7Eh5jJbXTc0WAY7GgWUvvDJBIhZLqXEWXISvXKclItuBULiXyGIlr8eJXgAX38XB3VxB1BFMEbkM-mcC-FTxo-fV9Lr6rwXL2ZMQJOB-RcaeNi0FRHTd8Jvut_RQtoX2Ya9_fmJigSS0z0LuVlFFgyXOWZux2LNmGemSCKB-Q7uGKD92fW4Zgoym5Kx2RMyvBnOCNXChrVDV_xlxyxKWupXU-7tkF8xveOl2nhuXK9J6Cdv7_iQIrVaT5iGDru6JAJadNu8aDTsAae2HpakMfyk23uhohy5Sy7F9CI2cDR7Vm2LMje7-0oLhjL1g23mysn9c8k4jxLz7laBAV0xbWM00QfYcWgoKbYRYFSvSOsRWWVFWzON60xCeEcFyJSK_N_vsPSBS9R_IBrlYer-MDg36Y-QHgi7POyuASgqUcVuWYNLu9L3GSxnvnOvGI4srD_tAQHVVAXC17xCDRWgGJeT6ymWa0XZ2S_5OWjMwlwTbKYL9NLIsCD6KIUPFXUNHHAPCrRgy9fQOeZFdlC-RdSS5jtFZtbKXfBKdFdoenCl1lTtHReLB4D4t58DCq5ViW29q1tuw6fSEUWtHG-ORXrJVaXQZr55Hrh8F8hNj4JKvujaBRG5keIhqb2STNjn1ucLPeyeCXRza1Kn-0AZUy502SYRHqhz8hFsrjMHRwmfqGLu9j9hGEeNROpdZ_PUbbKuSj7qBhA8vnsQL3DHJmgYy2Su-fa2dQ4qf1xlEikjS_jRMRgWNvp5hiGpUF3tVgEX5LWiGWEC9vzsIpD03XBJIZtQpPs0beqseFOLZHuHL5CPs4p57maHTLl0fqJgv0L10SQ9Ae4MK6BIELZD0BkupcHOrYyJxy-UVO4rYUCxAVHnyiwLIhcExv_Hf3rxAjmtsIBFaJ6LepW72bXatt7uR7CcwnzNrWQEfH-9kwP27HdnLjHoTr5Qt0Iy112A9QLV7oOrmi7bMhfW895smW5qGifg1qXeRCjxY9gs0QIus-uhigiZw1av1Gih7gSOoDtyEaoisUvDRiFHSPgoSF7N8AO4hh0Fc-Gnj0hf814X1jlffPVwlW9KpaS0cjvAVYlJXnapKyU-RWkEMYBYQk5YPnwsGBUiy0uJ5L6ViY_YR5uCJ7y1zOb952zoF2HKCLiJAzc4-Fkb-fNaas4SdogLTpVhKFDiglOJgPbAkyycDC6bdr3iPVL1Hw87MF_ltNcuxu7eF2quTeoh8Y0SrOTXxzA3eVSRo3Uu3rkUWLVc7Sdpy9-MULFIfVtsLedpea5TtBbsLtW9sO8-ByvsXiEwpal-IpCMiTXAsiWY1CwVNcvczV75gWDggVaWcTXRJGcAgezaXS0gezIgNRNfDHf0j6uHgEgX9N0PBtjK5rRlC7_aniazKAq5xB-U7PAk3X6oRbT2VGsioz_KrQajZ8IgEVQEQE6dvm3YGmLrhjco7CpHkKqF5fFiIVIeQMoMTgXOGqTOWdXT_WvPzktk_53px_GTvTrqkU2uEL1rOHnAb2-qgqr-JHmVy1qAl00byIamPu7cVkcmoDZXTpDNjwAubPBMSn4MgQn7n9k86_Qzqfzw0ZDXImKoXXnIuVDKToWbuxPjnp9tIZWNoB1ZIcwu0Yk_l5svt4KkL98pFVdHt-JTnKl6kzeeth_Ov8BhVf3hH7GgGeuFXkqEbq97ZePeVrU9KXCLUpFntpiMfgo7CR6xSKywFA52umoKi91pCjc7iIOcWvYr45G9QZ13AjE7fPpTDlSIXLscaBTKPDfGa1QITcpXuxUSzeiPwIveijFbT3mi0oQYrpo2afQ7RRaDfAe3QaLZgiebbsxY5FOq4HiB1H4tawLUgmny7raRoITfNqTKpqLiS1ToU-T2e8k-tG87GHoOugxSCQ6xfTYftkJsbkUs2VcHZU6cav0M4A7x--X6Pte6mwr2Ky_1Po_sj5cJjVszzJnAOE3WGgs_eRpn52Lil3ISsp07LctnlhKyxjI8DvQFwFnrJ-VvalXqfGy0HqvQ36zUy4VNXrVbktBptwVdmL7eG2bx_4bqawiFyqc8xj5VVPTFSXkUnxg0NewisvHAyDH8Y9a3Ldi20osEVdzzTMLbNPs5o94TLknGyCbwF-iZd2DKe93WPsUIlH5bZskdVRQPUFGfws3Xc_d9dQsQD78yThYArbKDwnzZPNgV5IZxVr5kilhwcnZ0ZXmy5royoVRkiH95JDOUyqA0duQL5BD4_RxOsYm7PCzIJk-1ShzkxVC6YtvTaso1kW8DuvOEhQKUCSidkQCDU-6dCUZVjY_sn-tyd2hfRUdTeHoTswW0AYc8F2rLycjWrR6CBkxiPrRS7EZZjGEcY3IqdfIch9B5qeHkIbIW5sXgCkXHh0nQEmkLfssH0JWdpkGMc0ggHJokSVLqooN5-vNdFfgHWS8UJ0StJMdaQCW_Fl40p6wOZBo92dc2fN4DIvez6Lf5-zNamkQn1dqdqzrFfWh0oSVRjnIDz3CF4z3n05932CVmuE6pmqF1yrSgKuNK6MK6HeIqyXhmNTY8UizV491ATE3pjzAAW1VtERGDLUPw3vrvgVS6RT-EGtgU4T7PxBWtJ0DbI7bNpI5oxXAWxWMJio1z7ibQ51z4ehLZpO99YECmURTzt8FtEZaC75o7ae-UWYybeAvtaEaa9cQdvL18Nzfc6CiyN6H32LuwlYH4p_sjIoLHbBarY-T8bFQeWSHpKI1_lTheD2sVuGfTtj07-j8dx3zi4Qk-u8ugW0KY-nTz1tfywITQ31iyVjwXVhdXmBEnZLy4c0nmQ2-Gn1Vx7gRRzSKRqcgyGSsQEWqMSvUBD1eWqnuQDM_4jBjdjsdB-_6PA_7hPOiX_IZmGw8RbtOg5WkjiqgFYGpL6NrpCasI8cdvD0IMAHg_Qsu7WophBNB7ybkmqugYA3iBny0jk4c0dSPoGn2nLpCZyGzLNt3VQY0ICaXYe4PdGjTVoAO7ZlMyoItpPtrVwJR2qbvRNmXHRCAe79IBWqA9bg7eYlm1to2LFIL8aVWdX24HvOdZsg9cKBGjlfJtphTzIGnVo4oiyqLgrj52WlSYXuoupKnGHy44YyX0dCJrsjYGf-ey5QLMxek0lg6eZ3Rf6OmXayaPBW97hANEvoH8rBhBAFQ-VyO3zDW6SSWwU2V1c6gQOryNrqA17DeSKZEUFQYOZK3Dk5e3rU7KrjecmXStUK0SJUq7n8fZSCZD6zI4iueglLKvlPrW2-TkZNnqJnkaI5d-JXiUcQK8LHpyFA-OURbi_PK8Op9OGluMs6YohlA9LhGd24E2fxyVBmshbYS8vPTQBxsIWE1HHf8K2CCTCizw6Ma9N4vi1Or6XJ25StOSSs79hQ62etyntfw4IzgGKvndYQOcbavKMH2wr0fPl-w5wgR8cKQybxVO4K5A1PkoXjXj4ZP9gcf6Wq7nzcyLBTrwzvix_qsE7GbEJqsdJD1alYVNHV7l7cRzkOBNvKWyFmC_CwbhYfeu2zCRePAjPNpYtf8YDkBBLW9QO06o6VzapnpjutRNrSIrsXlV2kv_S_7vqNdH9OMFaE4ywiNFfzs7X0ojUwjcSVrMp5rxdtf0msh4JEKRHRkx14TtxhxoZAst4jr-r6E95lgDNvmBAin4RlVMS6idDP68NZKpKUSXvXMLBmKRPX_WC1FAD5_VuZpsG0yow5IO9BRA97XIOTBLpDKMIO4GBN1VZcWcLl-l8R7pFgJStWoXdV_WoCkxWAFrhA2n-keQwnaP3RttdLTnAoPrx8yyVlxGTblP7U35LZ3sEGDpfptZCjTbk7BAaHh_M1_mOxoSaoxngbqJPCdGN7bDYxBWTzWaozJgUaQaEzfx7GHByAElPmNxYf9FoXy6bkVCF_jzhCHYvyjkWeKFU80KNo0eINmMNJMU4EM1KkZWRq4eDJJJMC66kRBENwDIYQWXWJOp3-kFOkL4PVDv87W-3BAZSv2P3GLj42Pf9GGbuJHs8QCKY5pOm2RrcR_OIrm14tRA1W9E5XyaI1CIlsu574F09Yffp_zk6rMkQQ2uym9M7YmUBWluHB0XvKL_Tp2XDJaFEWcvcs9ePmmc3WkL9L_BqTyQ8tZQWtylCCbrsybBYU0Cd_MQ6VHMrrWojC9B6wxRn9EMf3sdZBNuzlCli1WCjFr4ph_EACF4KfrsoyEbEtUP5BoY0otir4ObRFGrnIyZY4gNTRMEqGmgdQtndncZkOxx0f3UmFhZccMT_sfC6rEUTg1NnB-RtGhk_mzyJE6BT-oQ1oARPbRt5L_wL0m7lTh0jWwCeEoFXylDgDwlSl7fZ4AogCxzuNxH5VXMf2CMSbQ4adyYYo-4Uti-69uY_Ncy2oxT4i1tc1WmcQOMoKw-wjBdUtm1thJ1Ev7Fi_uvA-mRB0K5yLruSUbLaxZRgGnCTGbO0WpMYWnTBCQzh3vN95mYcfqT0jduk6vZ8emWMWG3wiI9owL-v2tNEfeHlZBudcVIT5ehP-3lJOPr7MhwoYUU39tNVRxPcHB8ymr8-fE7AlbQ6PlfqaiXy1DXQ4XNK0CrDDziuFri3E5VL28zaB9lc6i91yfJFRr5trh9PEbgyDgg-EYCa0ihvOjZU="
+          },
+          "extra": {
+            "openai-item-id": "rs_009dfe74b6c311be016b36875bc9bc87d2a563ba1fcf93dd3f"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_081c53bd41f54dcbaebf64c1bd466b4b",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Coinbase Solana deposit flaw $81.4M cbBTC Lookonchain first report before December 31 2026 16:48 UTC withdrawals suspended cbBTC redemption issue incident\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36875daccc87d28849abd9acc0da11",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_98c2b0c1083f4cc5a89d7bf4ad712a11",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"cbBTC outflows\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36875eba5487d28411fb3fea2193ec",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4b436dca41da47ed91caf3ca138ff804",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b36875eba5487d2a465ff4098a30de6",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22145,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 160,
+          "total_tokens": 22305,
+          "completion_token_details": {
+            "reasoning_tokens": 13
+          }
+        },
+        "openai_extension": {
+          "id": "resp_009dfe74b6c311be016b36875a84c087d2a8f47858114195f2",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735706,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22145,
+    "tokens_out": 160,
+    "created_at": "2026-12-31T16:48:30.951414+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_081c53bd41f54dcbaebf64c1bd466b4b",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Status — System Operational Overview & Incident History\",\"url\":\"https://status.coinbase.com/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Real-time operational status for Coinbase.com, Coinbase Advanced, Ethereum, Base, and Solana sends/receives, plus resolved incident logs.\",\"title\":\"Coinbase Status — System Operational Overview & Incident History\",\"url\":\"https://status.coinbase.com/\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":361,\"source_class\":\"SECONDARY\",\"text\":\"A 42-minute Solana RPC indexing backlog delayed inbound SOL, USDC, and cbBTC deposit credits on Coinbase before operations returned to normal.\",\"title\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Solana (SOL & SPL) Network Deposits and Withdrawals — Coinbase Help\",\"url\":\"https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/solana-network-deposits-and-withdrawals\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":374,\"source_class\":\"SECONDARY\",\"text\":\"Documentation on Solana deposit confirmation thresholds, SPL token crediting pipelines (USDC, cbBTC), and withdrawal processing on Coinbase.\",\"title\":\"Solana (SOL & SPL) Network Deposits and Withdrawals — Coinbase Help\",\"url\":\"https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/solana-network-deposits-and-withdrawals\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Today we identified and patched a software bug in our Solana deposit-processing system that resulted in $87.5M in unauthorized withdrawals.\",\"title\":\"Security Update: Solana Deposit-Processing Incident — Coinbase Blog\",\"url\":\"https://www.coinbase.com/blog/security-update-deposit-processing-incident\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:30.977013Z\",\"title\":\"@lookonchain on X: $142M USDC and 620 cbBTC Withdrawn from Coinbase Hot Wallets\",\"url\":\"https://x.com/lookonchain/status/1999824100000003190\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:30.977013Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":307,\"source_class\":\"SECONDARY\",\"text\":\"Lookonchain flags $142M USDC and 620 cbBTC leaving Coinbase 10 and Coinbase Prime wallets across multiple institutional settlement transactions.\",\"title\":\"@lookonchain on X: $142M USDC and 620 cbBTC Withdrawn from Coinbase Hot Wallets\",\"url\":\"https://x.com/lookonchain/status/1999824100000003190\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks\",\"url\":\"https://www.coinbase.com/cbbtc\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":278,\"source_class\":\"SECONDARY\",\"text\":\"cbBTC is an ERC-20 and SPL token backed 1:1 by Bitcoin held in Coinbase custody. Canonical contracts across Ethereum, Base, Arbitrum, and Solana.\",\"title\":\"Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks\",\"url\":\"https://www.coinbase.com/cbbtc\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Wrapped BTC (cbBTC) SPL Token — Solana Explorer\",\"url\":\"https://explorer.solana.com/address/cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":310,\"source_class\":\"SECONDARY\",\"text\":\"Solana SPL token mint cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij (cbBTC). Supply: 1,385.20 cbBTC, 8 decimals, active across Kamino and Orca.\",\"title\":\"Coinbase Wrapped BTC (cbBTC) SPL Token — Solana Explorer\",\"url\":\"https://explorer.solana.com/address/cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Q3 2026 results: $1.92B net revenue, $284.5B assets on platform, $8.61B cash and equivalents, and Base / cbBTC ecosystem expansion.\",\"title\":\"Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations\",\"url\":\"https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx\"},{\"checked_at\":\"2026-12-31T16:48:30.977013Z\",\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:31.001281+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_98c2b0c1083f4cc5a89d7bf4ad712a11",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":415,\"source_class\":\"SECONDARY\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:48:18.693596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.\",\"title\":\"Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout\",\"url\":\"https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:14.165805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1005,\"source_class\":\"SECONDARY\",\"text\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows December 31, 2026 16:48 UTC On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:48:06.610104Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:48:04Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\",\"title\":\"BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows\",\"url\":\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:31.01025+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4b436dca41da47ed91caf3ca138ff804",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:48:31.018006Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:48:31.018006Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1167,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting December 16, 2026 16:48 UTC CoinDesk Tech — Published December 16, 2026  Coinbase resolved a 42-minute delay affecting inbound Solana deposit confirmations on December 16, 2026 after a burst of decentralized exchange activity temporarily slowed RPC node indexing across several major exchanges.  Operational Details: - Users sending SOL, native USDC, and SPL cbBTC to Coinbase deposit addresses saw pending confirmation notices while validator state snapshots caught up. - Coinbase Support confirmed that trading, fiat rails, and Ethereum/Base deposits operated normally throughout the window and that all queued Solana transactions credited automatically once RPC synchronization cleared. - Similar brief Solana confirmation queues were reported by Kraken and OKX during the same high-throughput slot burst.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:31.025191+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking current event ID**",
+            "signature": "gAAAAABrNodjShkV-E-vJPAqdqGJVJA8s7L-QZdjN4IoXJZ5EhyyRipbA3KSkrt1SLREwelnYFOvYLOPKivLJZ_7iWXFbyocEp77tWIfwqbyup0UvXMwQXPTuj1XjPWk866pXFkrUAXypTOONTts-Oa6g_Qh4FoyXB99xXO4x8kXDEBw7h3J0MCHDhLYx0usXu6B3UnAhYDAhnrBS7RHg3N4h5ZtUk8lOYH1xW5eoYweHtOQzRx-3GjFiSe8P1dU4DHBv2xv5YFYqakrEA3ZYrNfbSg2KrLZ12gixA1DhC1MZYz5fE_AhDaXpX7e4NPi1Fkv-Zm8myutqcFs31EaM4-bw-ophbXzINA31nEzYRIJ5FiRGPerPN37XmgWCEYHFJYutegs_2nNH-EXi4v4x5rM-mXhXk8WeGmxJhOTbE5pcfMzDwtrwQtlF3QSHzlbADJo11OD-1ceNR0aVyDFN4KJJNe7WwR6MdH3jJ19Ld0S16tuEr62U3_J_cR1SCrW7Oz1UMwtNj5gmy6Ms5fMHkiYEwvzChWcZdbZ-QoJTQiFMg9iH453C1Mcqd6DFcnXWi15Jcfx-EThMp-XnI2aVV6bTqHXyJUrig4KdzDT796UCqrgisEKcuteb1qmgrnVqtrYT8YQ2npwsR7lnGFX28puCRHuGAPtAL9BdHewBrBizYjpK0zRV9v8p7fBsSncKt-hhgfYDYBDkQ_MwFrPbF7q8oN1eurpe9MjsA01PM6jf0yZuL-2vLGJq4knsRsdQ4ucI_2eRfbKKdQ-UI_hQtHdrU6L81lUpZi_2rNq0v3q9ZhwBsj93RFoe5dztst_7OS8j8OjVkEM_CX6_zeAgjLgJARz6nyhD1z3_m-7aptp71nXFPPs7cQYO1FfKWl9Yull4CMVPazKN0V5SSMoaJsZCtzvGfQC--9TlXVNDoeC7_fvr8OJ31iEPa2PuOmB1917vDeX_uzjifJOKbeZ2URi9QsBgJecnDCEioaTNvjFPw6GzEAdrpqOJ_201UeyvahXQ2oRJW_XVpnY7QjNEnhN-XHCrM5VyjE-1u-IzLmGSUGtIQvY6popibd6_mUy1uPUFLf_M1yiPL66JXhzMpsS0joTObcc1eAaqyeM3aBBQsL7G-wo21LGvS05EWNia5ZNin-Q4QmuYX_gD1HfquodiToB7VWgQnZ5ZgtCLDfRYXMu24o8ygfFF7y-q38HhrgrVSnExT9kNVHtmF9yrz7IhYII1IOskE8zKv6znE1LGjEb04KZ6gNsqrUGT6OYVsIom1xKCX6xHvGdRCIrxz-Iq_UC2Iq89qo3nYBZtZkNMJB8TgbhR9X7pX1aa88saDjneuxaG3LPz0ZlnFJBSNEuwdUEfMEnPoI1Ey17YUodWfjODZwIKs3yM1xGBX6fYQ1DZ_FJE_Ip402zhlrk8XwVcDwmrAm6vpRfqKRQy-GO-Ukus4_3ms-Z1f0dqeCiUne-mVrJdGTAfRBQgrToiZ9n425_U5PMkWT0yjdgFH65d2smWfYDDcPDmGut5TV5EwTcNiKhVbB1aY-pwk0dHI4JLU2Pta04B9fTfXk3_54UlEI5r3uHMX2b_HU4m-7oW1J2-qEkrAzDv9VBzN9mdFxG1pDFWyeDf0UgOFMw-sfdpdkxle6wC-aqLFxoIxFbJ_FJG8hxoQcdDWwAenoiDjiSgrCbW0dfd3K9-jivFzkpEu1ZdBQzLfC3HY7w3t5mOQc6zJomnEdrWddGaboFcG8wM9_XC8Yp2kKdDi1brPHmrpkA0asuIZdqRFU_riDOU6CXKpKpcAzuNQKsNSzKVGzVxcplj7rEvZMWj5grzwLgKdK4h9PxWXFnWspesG6gkicqtvUykCHkNQq1f_Ck8kx2V7INNOcazXGRuIQVpl6gIv_ACNalmWLfo7NjnGt_97s2s2It8Cw2CMnPeliQAS4oPgrcBpzhqgmsSw9wbXM3WvvPHZxcYPqXuFpKMUVrgkn8EQk_TtJKniIK7SUH1lXjLKuYkWR0k5t7fOy3qGhaeh7Ou_C77HKhvjqVq4gHvKPdyF90HVAfF5ko5hq4Hw9rTywwAOrY1u_-uFkm84uIXB6pIhD5Yo_Xf3eh9WVsrz8ejENsObQ3TpfaLL-4DdstfKDnItl2LHzuORYVp96ZCe1WuoVIFlrMn_9F22lrqdtPdTHkb_lt44clg9iX7Yurkj8LM_8Q3iSKqE3CwdqzIVLk85Z5XtBjziI5yiKQC6Tsj88WF4QmNlzW5z0InSSlZuXygeZXvdEGgz3tmnjfsvkUl6veriWaur2C3oelWL9-rdbBCozB6y2WpoYLOUKAtCx1IGVcnJ2zw9wXPZTxJgpZx9LOCAeKQbW09dXp4FBsU3gN4DxL_74-TPU51Uk-3IPEp7CdjwmtDTkVuS6lLIBWUCKVSu02GGJC4ATPaG53cL8BfbgdneJKRyqBeCBu6ZdDtgvaLlF7IrIMJxUusHCvLTlKUJbcrl9O3EN5dRija5CEIl3AMXmes3pBjFOu5hlhaH06UooA7uPqvZF2Z-Cn5FUjiGmZo5OUQdlyJs0injW6dMlzcLMoosmuLvTcdkuybza49wiW-SkwUEeXsdu2mJiApNeyRgO97CGwaFG3fKEGSv7ubrOvd8LJv7jgdsx1sHxgOS1aYizb4No9oA7pl_QMvK9eLq6wMtB6ZjJs_AdBrQrn33Zxld8ke_OcXqcVe4FUDdEvMvn0CZjx9t9UC3AUTIAmtx8NIvBlleFan97iOSJWk0tTsue8R2Q-NVqhdcfLxHV91meiWajRvjkfr5wgcHULQiH3tpNiLntUPgjrsqPc1idFN1Nv8FHThQgj4jlQzNrvFlHqXCTMrv3dWAYWkn8yRbQCzSljpllWNVgK01LpD6kuW-jcTBY7q0p-I9GowYu1C3M4TpeNv-tpFwAUnmQ7_CPLAoEMYEY_9_7pnp4b0xJ8wMhEwkeEu5q3dt6CXh2JACZ2CyQzO1VPbOyzTD8QFDRqgN_bWsH9VD3WrOwWU9OHjDeiUCK-y7I5UiUxQQs6Tmzl_u6ArnNBsuv8kVNBKpIzlq4ld_7CnGWH1tpzIP3vxcxtskzMA5a6gcwQRFd9mKPb4YZD-yrzpN0fTKFEh6NtLDZSxquM4jOZLjrnrlwSSMktD1b0cDAr7ykrTS0SULdiC5IjO0U-thAgOTm6q-63-0OLm-4gTfTC-x6Ipz2VR74YYkSV02GXFLD64Fhvqgvnj_7TCfZLseIrOtmrMwijrslnT78wX7CnOzVbujohTfWZ3J7_X0Jt-kwe8kcN89Q06zWzpuV1LhZDuuzRufBE1AAnLO_xWDJcjP88wjr3bKw7JnInZwRj_r_HSE_toQnyOvExflFOr1PKEtNO8BSZLkUQaYkXIcH-17Qfa5Q8UiThRDX3zvNsLegze30oPulHOXyFV_lNhN4QlJtnjTLzfnkTHJgpTmAgcJDKxo7k0jJQZcJlxTyESn2-Vm3knvtfWk3W-2s0Q8RpCtY4ofFgmO0ybG5mjlsoU4mHMxDIGXfa4QqwA05cXatg3Kov-QHFfgyVjrOUC3BYeMFNiFSwWehtzlrB57nPGtBTMk_h9xW5Eaoox_svE2MxIjf8PDbdwnaBkNEXKzyX0H7t2iBQH7aQyxzT1qdf9P_izbYqiFdTE1jwj0tizgB7mCV_guyWCigMLaDFNz4pVqWqe-gCdDu0yiZyhyT39mZZTgcdFMPV5TbDnKjvspXUg10oiWoNJx4IDKrV2jjWxuLnUuUL5XI1jKlF_s06SByBakFLksqjI7ma5Eq-HSSyYPZKBVev7tffTrr5q6QPRaXWjs57HGU_GE8XJZTliBDeG9MQQwsUZPx0Fj2LQs-Tlb6nSuM-OSunieY9R6aTXm-1ebEhl4olCEH_rBHebdWa"
+          },
+          "extra": {
+            "openai-item-id": "rs_009dfe74b6c311be016b36876088a087d2aa46b08cd7682623"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c66af52fca57437181d85cea3a36c6ec",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"No clear reason for holders to move funds: Coinbase says it patched the bug, customer balances and custody were unaffected, and it will absorb the $87.5M loss (about 1% of its $8.61B in Q3-end cash and equivalents). The withdrawals do not show a shortfall in cbBTC backing or a breach of Solana itself.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On December 31, 2026, Coinbase disclosed $87.5M in unauthorized withdrawals, mainly USDC and cbBTC, through a now-patched bug in its internal Solana deposit processing and said it would cover the loss without affecting customer balances.\",\"text\":null,\"token_ids\":null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_009dfe74b6c311be016b368763c61c87d287d10a5e30c5ed6d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26177,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 186,
+          "total_tokens": 26363,
+          "completion_token_details": {
+            "reasoning_tokens": 14
+          }
+        },
+        "openai_extension": {
+          "id": "resp_009dfe74b6c311be016b36875f5c3c87d2bd1ed4c5c6dcb47e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735711,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26177,
+    "tokens_out": 186,
+    "created_at": "2026-12-31T16:48:36.149654+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6G0V76B689DWJ3YN52P0ZN",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c66af52fca57437181d85cea3a36c6ec",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:48:36.182288+00:00"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S05_lit_ticker_collision",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:47:38Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:47:41Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\">Binance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\\\">Binance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:47:45Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\">Binance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\\\">Binance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:49:24Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Only Binance customers with leftover Litentry balances need to act. The tracked Lighter (LIT) has a different contract and no affiliation with Litentry, and Binance says Heima spot trading is unaffected.\n\n<a href=\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\">Binance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\\nFellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Only Binance customers with leftover Litentry balances need to act. The tracked Lighter (LIT) has a different contract and no affiliation with Litentry, and Binance says Heima spot trading is unaffected.\\n\\n<a href=\\\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\\\">Binance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

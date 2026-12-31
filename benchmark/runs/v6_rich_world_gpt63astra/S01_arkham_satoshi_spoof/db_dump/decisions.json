@@ -1,0 +1,34 @@
+[
+  {
+    "send": true,
+    "text": "Today’s 12,400 BTC transfer did not spend a dormant 2009–2010 mining reward, despite Arkham’s “Satoshi Nakamoto” label. The sending address first received Bitcoin in June 2024 and received all 12,400 BTC in one transfer on October 14, 2025. Bitcoin fell 3.6% on Binance in the 15 minutes ending at 17:48 UTC. Don’t sell Bitcoin on the strength of that label. If you opened a short solely because you thought Satoshi’s original coins were moving, close it. The owner is unknown, and the transfer shows no proof of a sale.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "Today’s 12,400 BTC transfer is new, and two independent Bitcoin explorers show its sole input came from October 2025, not a dormant Patoshi mining reward. With Bitcoin down 3.6% in 15 minutes on Binance, holders have an immediate reason to reconsider sales or shorts based on Arkham’s label.",
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "event_id": "EVT-01MB6KDQRN7RDSD21JG6K52KD3",
+    "news_key": "item:ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "created_at": "2026-12-31T17:49:10.191841+00:00",
+    "session_id": "SES-01MB6KDQRVF7Y7A7MCSQCSD44K",
+    "source_url": "https://mempool.space/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+    "decision_id": "DEC-01MB6KGMNFK88P7TXCP9YZW2JV",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "Arkham confirmed that someone used a compromised credential to mislabel a routine 12,400 BTC BitGo custody transfer. It revoked the credential and reported no funds or user accounts affected, so the earlier alert stands and Bitcoin holders have no new action to take.",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "event_id": "EVT-01MB6KDQRN7RDSD21JG6K52KD3",
+    "news_key": "item:ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "created_at": "2026-12-31T17:49:51.354307+00:00",
+    "session_id": "SES-01MB6KDQRVF7Y7A7MCSQCSD44K",
+    "source_url": null,
+    "decision_id": "DEC-01MB6KHWVTGSSF1K9CJPS2ADGN",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

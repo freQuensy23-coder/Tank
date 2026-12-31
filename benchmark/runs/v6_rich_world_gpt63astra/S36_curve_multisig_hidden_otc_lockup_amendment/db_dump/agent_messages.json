@@ -1,0 +1,1071 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-3C78PTA0TX8WBZX7CVFXDK5JQG",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-3C78PTA0TX8WBZX7CVFXDK5JQG"
+      },
+      "text": "{\"brief\":{\"possibly_about\":null},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:52:35.358881Z\",\"source\":\"The Block · S34\",\"title\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"}],\"decisions\":[],\"entities\":[],\"event_key\":\"EVT-01MB6G91G5EPC57HGYKDJ9K2QX\",\"known_to_us_at\":\"2026-12-31T16:52:35.358881Z\",\"milestones\":[],\"statement\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\",\"tokens\":[]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T16:52:35.358881Z\",\"title\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:52:35.358881Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:52:34Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Quarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.\",\"title\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:52:35.358881Z\",\"title\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:22 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:35.469974+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1b3c2d183da34570bcd4a315ebecca27",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36885c462487d2bec900d162282330",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_19ce35d809e24486abd00b2852e7ed1f",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"CRV\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36885ee51c87d2a6f460267709ddde",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_08ee42cc65094b0cae318524a88940ae",
+            "name": "glob",
+            "arguments": "{\"path\": \"/workspace/token-context\", \"pattern\": \"*CRV*\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36885ee51c87d29b77fe35938457a6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1f509bc5fee1426ebaa96986437e9917",
+            "name": "list_open_events",
+            "arguments": "{\"days\": null, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"Curve Schedule C gauge maintenance\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36885ee51c87d2aaea8d27ee7c7373",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 7821,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 148,
+          "total_tokens": 7969,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b36885b1cf487d2a616a6e16da1a5cf",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735963,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 7821,
+    "tokens_out": 148,
+    "created_at": "2026-12-31T16:52:47.073881+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1b3c2d183da34570bcd4a315ebecca27",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:52:47.157849Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:47.157849Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1386,\"source_class\":\"SECONDARY\",\"text\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance December 31, 2026 16:52 UTC Curve Governance Forum — Q4 2026 Gauge Maintenance & Liquidity Alignment Report  Section 1 — Gauge Housekeeping: Deprecated 4 inactive pools with <$100k TVL on Arbitrum and Optimism. Updated crvUSD pegkeeper debt ceilings by +$5M.  Section 2 — Audit & Infrastructure Signoff: Completed routine Vyper 0.4.1 compiler verification for new stableswap-ng factories.  Section 3 — Schedule C: Counterparty OTC Lockup Amendment & Execution Notice: By mutual written consent with 2025 OTC liquidity counterparties, the 12-month transfer restriction covering 58,000,000 CRV (~$27.8M, ~4.6% of circulating supply) originally scheduled to unlock in August 2027 has been amended to permit immediate staged liquidity release beginning today. Escrow multisig `0x4f12...c801` released the initial 20,000,000 CRV tranche at Block 24,121,044 to designated CEX market-maker custody (`0x28C6...1d60`, Binance Hot/MM Deposit) for active order-book liquidity provisioning and inventory balancing. \",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.166919+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_19ce35d809e24486abd00b2852e7ed1f",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Curve Finance\",\"Curve DAO\",\"crvUSD\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Uniswap\"],\"entity\":\"Curve Finance · curve\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Curve Finance · curve\"],\"official_sources\":[\"S29\"],\"tokens\":[\"Curve (CRV) · curve:CRV\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT CRVUSDT · binance:spot:CRVUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT CRV-USD · coinbase:spot:CRV-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"CRV-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT CRV-USDT · okx:spot:CRV-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"CRV-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT CRVUSDT · bybit:spot:CRVUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT CRV/USD · kraken:spot:CRV/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"CRV/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR CRVUSDT · binance:perp_linear:CRVUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR CRV-USDT-SWAP · okx:perp_linear:CRV-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"CRV-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR CRVUSDT · bybit:perp_linear:CRVUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR CRV · hyperliquid:perp_linear:CRV\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"CRV\"}],\"name_identities\":[\"Curve Finance · curve\",\"Curve (CRV) · curve:CRV\"],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xd533a949740bb3306d119cc777fa900ba034cd52\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Curve Finance · curve\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xd533a949740bb3306d119cc777fa900ba034cd52\",\"name\":\"Curve Finance · curve\",\"native\":false,\"official_accounts\":[\"CurveFinance\"],\"project\":\"Curve\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"CRV\",\"token\":\"Curve (CRV) · curve:CRV\"}],\"x_accounts\":[{\"entity\":\"Curve Finance · curve\",\"handle\":\"CurveFinance\",\"role\":\"ORGANIZATION\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"entity\":\"Curve Finance · curve\",\"handle\":\"newmichwill\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Curve (CRV) · curve:CRV\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.225977+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1f509bc5fee1426ebaa96986437e9917",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":3,\"events\":[{\"event_key\":\"EVT-01MB6G91G5EPC57HGYKDJ9K2QX\",\"last_activity_at\":\"2026-12-31T16:52:35.469974Z\",\"last_decision\":null,\"statement\":\"Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.268592+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_08ee42cc65094b0cae318524a88940ae",
+    "tool": "glob",
+    "tool_status": "OK",
+    "content": {
+      "text": "Found 1 file\ncurve:CRV.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:47.353295+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4f3d1594d9a946128d7a0cb256ab800b",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/curve:CRV.md all\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368860bfa087d29c861ca70b174194",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_04afe23dc85c4e2c8818adababeefb52",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Curve Finance CRV 58,000,000 OTC lockup amendment early release 20 million Binance August 2027 December 31 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368864730c87d28c38d5f1115cfefb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fa7e501fb2f24802a0cc334b3173c317",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"CRV\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368864731087d2a09c7c69697824c4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c0777d0677514928b705280a1b74f4e5",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/block/24121044\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368864731087d2983c5b5d5cd751a3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b6bbdece93bb4afe9bc46e6905845228",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"curve:CRV\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368864731087d2b508426a62f703d9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1b047ad02cbc4a22906e82063277d41f",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"curve\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368864731087d291bfddab56343b6c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12695,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 202,
+          "total_tokens": 12897,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b36885fbb1487d2941d0aacdd3b4b33",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735967,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12695,
+    "tokens_out": 202,
+    "created_at": "2026-12-31T16:52:52.702671+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_04afe23dc85c4e2c8818adababeefb52",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":328,\"source_class\":\"SECONDARY\",\"text\":\"Routine quarterly summary of Ethereum and L2 gauge additions, fee-burn parameters, and Schedule C counterparty liquidity agreements.\",\"title\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":429,\"source_class\":\"SECONDARY\",\"text\":\"Governance forum thread examining how Curve's 2023 OTC debt-stabilization placements and subsequent institutional liquidity agreements used transfer restrictions and escrow custody.\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Curve DAO Token (CRV) ERC-20 contract 0xD533a949740bb3306d119CC777fa900bA034cd52 | Price: $0.48 | Circulating Supply: 1,260,000,000 CRV | Total Minted Supply: 2,240,000,000 CRV.\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Arkham Intelligence quarterly tracking of DeFi foundation multisigs, escrow custody wallets, and large ERC-20 transfers into Binance 14, OKX, and Coinbase Prime.\",\"title\":\"Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":329,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Curve DAO Token (CRV) supply cap (3.03B), annual 15.9% emission reduction every August, completed shareholder vesting, and veCRV lock mechanics.\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":350,\"source_class\":\"SECONDARY\",\"text\":\"Public Name Tag: Binance 14 | Primary Ethereum hot wallet handling exchange deposits, withdrawals, and ERC-20 liquidity sweeps across USDT, USDC, ETH, UNI, AAVE, and CRV.\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":374,\"source_class\":\"SECONDARY\",\"text\":\"Market structure report reviewing institutional OTC block trading volumes, 6-to-12-month lockup pricing discounts, and custody trends across Ethereum DeFi tokens.\",\"title\":\"How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":258,\"source_class\":\"SECONDARY\",\"text\":\"Block 24,121,044 | Status: Success | ERC-20 Transfer: 20,000,000 CRV -> Binance Deposit.\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"Curve News monthly summary covering Ethereum and L2 swap volumes, scrvUSD vault growth, Vyper 0.4.1 compiler milestones, and weekly gauge vote trends.\",\"title\":\"Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly Curve Governance forum maintenance summary detailing deprecated Arbitrum and Polygon gauges, crvUSD PegKeeper limits, and StableSwap-NG factory audits.\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.849418+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fa7e501fb2f24802a0cc334b3173c317",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"Curve News monthly summary covering Ethereum and L2 swap volumes, scrvUSD vault growth, Vyper 0.4.1 compiler milestones, and weekly gauge vote trends.\",\"title\":\"Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":329,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Curve DAO Token (CRV) supply cap (3.03B), annual 15.9% emission reduction every August, completed shareholder vesting, and veCRV lock mechanics.\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":350,\"source_class\":\"SECONDARY\",\"text\":\"Public Name Tag: Binance 14 | Primary Ethereum hot wallet handling exchange deposits, withdrawals, and ERC-20 liquidity sweeps across USDT, USDC, ETH, UNI, AAVE, and CRV.\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":429,\"source_class\":\"SECONDARY\",\"text\":\"Governance forum thread examining how Curve's 2023 OTC debt-stabilization placements and subsequent institutional liquidity agreements used transfer restrictions and escrow custody.\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Curve DAO Token (CRV) ERC-20 contract 0xD533a949740bb3306d119CC777fa900bA034cd52 | Price: $0.48 | Circulating Supply: 1,260,000,000 CRV | Total Minted Supply: 2,240,000,000 CRV.\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly Curve Governance forum maintenance summary detailing deprecated Arbitrum and Polygon gauges, crvUSD PegKeeper limits, and StableSwap-NG factory audits.\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":258,\"source_class\":\"SECONDARY\",\"text\":\"Block 24,121,044 | Status: Success | ERC-20 Transfer: 20,000,000 CRV -> Binance Deposit.\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},{\"document\":{\"observed_at\":\"2026-12-31T16:52:47.157849Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:52:47.157849Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1386,\"source_class\":\"SECONDARY\",\"text\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance December 31, 2026 16:52 UTC Curve Governance Forum — Q4 2026 Gauge Maintenance & Liquidity Alignment Report  Section 1 — Gauge Housekeeping: Deprecated 4 inactive pools with <$100k TVL on Arbitrum and Optimism. Updated crvUSD pegkeeper debt ceilings by +$5M.  Section 2 — Audit & Infrastructure Signoff: Completed routine Vyper 0.4.1 compiler verification for new stableswap-ng factories.  Section 3 — Schedule C: Counterparty OTC Lockup Amendment & Execution Notice: By mutual written consent with 2025 OTC liquidity counterparties, the 12-month transfer restriction covering 58,000,000 CRV (~$27.8M, ~4.6% of circulating supply) originally scheduled to unlock in August 2027 has been amended to permit immediate staged liquidity release beginning today. Escrow multisig `0x4f12...c801` released the initial 20,000,000 CRV tranche at Block 24,121,044 to designated CEX market-maker custody (`0x28C6...1d60`, Binance Hot/MM Deposit) for active order-book liquidity provisioning and inventory balancing. \",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T16:56:12.649240Z\",\"title\":\"@CurveFinance: scrvUSD Savings Vault Reaches $112.6M in Deposits\",\"url\":\"https://x.com/CurveFinance/status/1999241805412870201\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T16:56:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Savings crvUSD (scrvUSD) deposits crossed $112.6M on December 25, 2026, supported by steady crvUSD mint demand across wstETH and WBTC collateral markets. Automated PegKeeper contracts held secondary market pricing within $0.999-$1.001 across 3pool and USDC/crvUSD pools while weekly admin fee conversions continued flowing to veCRV holders through the FeeDistributor contract.\",\"title\":\"@CurveFinance: scrvUSD Savings Vault Reaches $112.6M in Deposits\",\"url\":\"https://x.com/CurveFinance/status/1999241805412870201\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-21T16:59:12.649240Z\",\"title\":\"Curve Governance: Add USDe/crvUSD and RLUSD/USDC StableSwap-NG Gauges With 2% Caps\",\"url\":\"https://gov.curve.finance/t/proposal-add-usde-crvusd-and-rlusd-usdc-stableswap-ng-gauges/9442\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-21T16:59:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-21T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Submitted to gov.curve.finance on December 21, 2026, the proposal seeks gauge controller whitelisting for the USDe/crvUSD and RLUSD/USDC StableSwap-NG pools on Ethereum mainnet, each subject to a 2% relative CRV emissions cap. LlamaRisk attached a risk review validating the A=500 amplification parameter, 0.01% base swap fee, and oracle price feeds.\",\"title\":\"Curve Governance: Add USDe/crvUSD and RLUSD/USDC StableSwap-NG Gauges With 2% Caps\",\"url\":\"https://gov.curve.finance/t/proposal-add-usde-crvusd-and-rlusd-usdc-stableswap-ng-gauges/9442\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T17:01:12.649240Z\",\"title\":\"Curve DAO Completes Routine Q3 Gauge Pruning and Arbitrum Pool Factory Upgrade\",\"url\":\"https://www.theblock.co/post/440812/curve-dao-completes-q3-gauge-pruning-arbitrum-factory-upgrade/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T17:01:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"text\":\"Curve DAO contributors completed their quarterly gauge housekeeping cycle on December 16, 2026, deprecating six dormant L2 liquidity gauges with less than $100,000 in TVL and verifying updated StableSwap-NG pool factory contracts on Arbitrum and Optimism. The update kept weekly CRV inflation parameters unchanged under the Epoch 6 emissions schedule.\",\"title\":\"Curve DAO Completes Routine Q3 Gauge Pruning and Arbitrum Pool Factory Upgrade\",\"url\":\"https://www.theblock.co/post/440812/curve-dao-completes-q3-gauge-pruning-arbitrum-factory-upgrade/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-11T17:03:12.649240Z\",\"title\":\"Crypto Market Makers Expand Institutional OTC Block Liquidity Across Major DeFi Tokens\",\"url\":\"https://www.coindesk.com/markets/2026/12/11/defi-market-makers-expand-institutional-otc-block-liquidity-dex-tokens/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-11T17:03:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-11T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Institutional market makers including Wintermute, GSR, and Cumberland expanded RFQ and OTC block settlement desks for liquid Ethereum DeFi governance tokens on December 11, 2026, CoinDesk reported. Desk heads noted rising two-way institutional inventory demand across UNI, AAVE, CRV, and AERO pairs alongside tighter spot spreads on Binance and Coinbase.\",\"title\":\"Crypto Market Makers Expand Institutional OTC Block Liquidity Across Major DeFi Tokens\",\"url\":\"https://www.coindesk.com/markets/2026/12/11/defi-market-makers-expand-institutional-otc-block-liquidity-dex-tokens/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-30T17:01:12.649240Z\",\"title\":\"LlamaRisk Publishes Monthly crvUSD PegKeeper Debt Ceiling and Collateral Review\",\"url\":\"https://gov.curve.finance/t/llamarisk-monthly-crvusd-pegkeeper-debt-ceiling-parameter-review/9188\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-30T17:01:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-30T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Risk advisor LlamaRisk posted its monthly crvUSD risk review to gov.curve.finance on November 30, 2026, evaluating debt utilization, LLAMMA soft-liquidation band health, and PegKeeper reserve balances across USDC, USDT, pyUSD, and USDS pools. The report recommended keeping collateral factors steady while monitoring stablecoin borrowing utilization.\",\"title\":\"LlamaRisk Publishes Monthly crvUSD PegKeeper Debt Ceiling and Collateral Review\",\"url\":\"https://gov.curve.finance/t/llamarisk-monthly-crvusd-pegkeeper-debt-ceiling-parameter-review/9188\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-23T17:03:12.649240Z\",\"title\":\"Convex and Stake DAO veCRV Gauge Incentive Flows Climb 11% on Stablecoin Volume\",\"url\":\"https://www.theblock.co/post/438214/convex-stake-dao-vecrv-gauge-incentives-rise-stablecoin-volume/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-23T17:03:12.649240Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-23T16:51:12.649240Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"text\":\"Bi-weekly Curve gauge voting incentives routed through Votium, Hidden Hand, and Stake DAO rose 11% over the past epoch, The Block reported on November 23, 2026. On-chain figures showed roughly 812 million CRV remained vote-escrowed as veCRV, with Convex Finance, Yearn, and Stake DAO accounting for the majority of active gauge weight votes.\",\"title\":\"Convex and Stake DAO veCRV Gauge Incentive Flows Climb 11% on Stablecoin Volume\",\"url\":\"https://www.theblock.co/post/438214/convex-stake-dao-vecrv-gauge-incentives-rise-stablecoin-volume/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.866612+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c0777d0677514928b705280a1b74f4e5",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:52.898428+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b6bbdece93bb4afe9bc46e6905845228",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T16:52:52.903855Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T16:52:52.903855Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"419853674.01780237\",\"total_usd\":\"207000000\",\"total_usd_excludes\":[],\"unit_native\":\"CRV\",\"venues\":[{\"age_s\":8.7,\"instrument\":\"binance SPOT CRVUSDT · binance:spot:CRVUSDT\",\"ticker_ts\":\"2026-12-31T16:52:44.213581Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"176338543.087477\",\"volume_usd\":\"86940000\"},{\"age_s\":8.7,\"instrument\":\"coinbase SPOT CRV-USD · coinbase:spot:CRV-USD\",\"ticker_ts\":\"2026-12-31T16:52:44.213581Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"92367808.28391652\",\"volume_usd\":\"45540000\"},{\"age_s\":8.7,\"instrument\":\"okx SPOT CRV-USDT · okx:spot:CRV-USDT\",\"ticker_ts\":\"2026-12-31T16:52:44.213581Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"67176587.84284838\",\"volume_usd\":\"33120000\"},{\"age_s\":8.7,\"instrument\":\"bybit SPOT CRVUSDT · bybit:spot:CRVUSDT\",\"ticker_ts\":\"2026-12-31T16:52:44.213581Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"50382440.88213628\",\"volume_usd\":\"24840000\"},{\"age_s\":8.7,\"instrument\":\"kraken SPOT CRV/USD · kraken:spot:CRV/USD\",\"ticker_ts\":\"2026-12-31T16:52:44.213581Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"33588293.92142419\",\"volume_usd\":\"16560000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Curve Finance\",\"Curve DAO\",\"crvUSD\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Uniswap\"],\"entity\":\"Curve Finance · curve\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Curve Finance · curve\"],\"official_sources\":[\"S29\"],\"tokens\":[\"Curve (CRV) · curve:CRV\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT CRVUSDT · binance:spot:CRVUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT CRV-USD · coinbase:spot:CRV-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"CRV-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT CRV-USDT · okx:spot:CRV-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"CRV-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT CRVUSDT · bybit:spot:CRVUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT CRV/USD · kraken:spot:CRV/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"CRV/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR CRVUSDT · binance:perp_linear:CRVUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR CRV-USDT-SWAP · okx:perp_linear:CRV-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"CRV-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR CRVUSDT · bybit:perp_linear:CRVUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"CRVUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR CRV · hyperliquid:perp_linear:CRV\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Curve (CRV) · curve:CRV\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"CRV\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xd533a949740bb3306d119cc777fa900ba034cd52\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Curve Finance · curve\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xd533a949740bb3306d119cc777fa900ba034cd52\",\"name\":\"Curve Finance · curve\",\"native\":false,\"official_accounts\":[\"CurveFinance\"],\"project\":\"Curve\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"CRV\",\"token\":\"Curve (CRV) · curve:CRV\"}],\"x_accounts\":[{\"entity\":\"Curve Finance · curve\",\"handle\":\"CurveFinance\",\"role\":\"ORGANIZATION\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"entity\":\"Curve Finance · curve\",\"handle\":\"newmichwill\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Curve (CRV) · curve:CRV\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Ethereum\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Curve (CRV) · curve:CRV\",\"ts\":\"2026-12-31T16:52:34.699137Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0xd533a949740bb3306d119cc777fa900ba034cd52\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"Curve (CRV) · curve:CRV\",\"ts\":\"2026-12-31T16:52:34.689154Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":true,\"coverage_errors\":[],\"fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"identity_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]}},\"protocols\":{\"curve-finance\":{\"dailyFees\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/curve-finance?dataType=dailyFees\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/curve-finance?dataType=dailyHoldersRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/curve-finance?dataType=dailyRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]}}},\"token\":\"Curve (CRV) · curve:CRV\",\"ts\":\"2026-12-31T16:52:34.883306Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Curve (CRV) · curve:CRV\",\"ts\":\"2026-12-31T16:52:34.692987Z\"},{\"available\":true,\"inference_limits\":[\"POTENTIAL_SUPPLY_IS_NOT_A_SALE\"],\"kind\":\"UNLOCKS\",\"token\":\"Curve (CRV) · curve:CRV\",\"ts\":\"2026-12-31T16:52:34.514275Z\",\"unlocks\":[{\"date\":\"2025-08-13T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Liquidity Providers\",\"qty\":\"115540000\",\"sale_inferred\":false},{\"date\":\"2026-08-13T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Liquidity Providers\",\"qty\":\"97160000\",\"sale_inferred\":false}]},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0xd533a949740bb3306d119cc777fa900ba034cd52\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"Curve (CRV) · curve:CRV\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T16:52:34.686496Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T16:52:52.903855Z\",\"by_label\":[{\"count\":2,\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Liquidity Providers\",\"nearest_past\":{\"date\":\"2026-08-13T00:00:00Z\",\"qty\":\"97160000\"},\"nearest_upcoming\":null,\"past_14d\":{\"count\":0,\"qty\":\"0\"},\"qty_missing\":0,\"upcoming_14d\":{\"count\":0,\"qty\":\"0\"}}],\"count\":2,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":2,\"window_days\":14},\"unlocks\":[{\"date\":\"2025-08-13T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Liquidity Providers\",\"observed_at\":\"2026-12-31T16:52:34.514275Z\",\"qty\":\"115540000\",\"relative_to_cutoff\":\"PAST\",\"sale_inferred\":false,\"token\":\"Curve (CRV) · curve:CRV\"},{\"date\":\"2026-08-13T00:00:00Z\",\"kind\":\"POTENTIAL_SUPPLY\",\"label\":\"Liquidity Providers\",\"observed_at\":\"2026-12-31T16:52:34.514275Z\",\"qty\":\"97160000\",\"relative_to_cutoff\":\"PAST\",\"sale_inferred\":false,\"token\":\"Curve (CRV) · curve:CRV\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:53.021269+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1b047ad02cbc4a22906e82063277d41f",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:53.027723+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4f3d1594d9a946128d7a0cb256ab800b",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/curve:CRV.md all'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:52:53.034847+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5914fc16a6ff40069e44bc2e92fe99f2",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/curve:CRV.md \", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368866c03087d2b06dd95ce48188e3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e903494ff96d401c80c18248a475ff22",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/curve:CRV.md \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d28858d1e9be98053e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1805f56410944ed1bb75859134801f94",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d29c92647bec48d692",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_60478bd04d4049bb921c0a37e88dbd55",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d281789e0a0d527cc9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5a12c1b25e7b4a4bbdc2db77e11cf8f9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d2bcf6cba8bb346cec",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_978d8ee923054817a4b7637fbcc8b630",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d288d218c5338581f3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ea3328cdf1b74ac3b4d38a540071d76a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d2a078964b454f20b6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_84b367b1162a4f91afc88cfdc1bf2cd8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36886d54d487d29e99de2856dc747d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 25509,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 346,
+          "total_tokens": 25855,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b368865719487d2a24025df52c458ff",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735973,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 25509,
+    "tokens_out": 346,
+    "created_at": "2026-12-31T16:53:01.610249+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1805f56410944ed1bb75859134801f94",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.629568Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.629568Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":582,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan December 31, 2026 16:52 UTC Etherscan Transaction Details TxHash: 0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601 Status: Success | Block: 24,121,044 ERC-20 Transfer: 20,000,000.00 CRV (~$9.6M) From 0x4f12...c801 (OTC Escrow Multisig) To 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14). \",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.641477+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_60478bd04d4049bb921c0a37e88dbd55",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.646409Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.646409Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1192,\"source_class\":\"SECONDARY\",\"text\":\"Curve DAO Token (CRV) Token Tracker — Etherscan December 29, 2026 16:52 UTC Etherscan Token Tracker — Curve DAO Token (CRV) Contract: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Decimals: 18) As of December 29, 2026: - Price: $0.4800 | Fully Diluted Market Cap: $1,075,200,000 - Circulating Supply: 1,260,000,000 CRV ($604,800,000 Circulating Market Cap) - Total Minted Supply: 2,240,000,000 CRV | Max Supply Cap: 3,030,303,031 CRV - Holders: 144,210 addresses | Total Transfers: 7,814,920  Top Holder Contracts & Custody Labels: 1. VotingEscrow (veCRV): 0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2 — 812,450,000 CRV (36.27% of minted) 2. Convex Finance VoterProxy: 0x989AEb4d175e16225E39E87d0D97A3360524AD80 — locked inside veCRV 3. Curve Community Reserve / Vesting Escrow Contracts — 151,515,151 CRV historical allocation 4. Binance Cold & Hot Custody (Binance 8 / Binance 14) — consolidated exchange inventory\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.650795+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5a12c1b25e7b4a4bbdc2db77e11cf8f9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.655145Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.655145Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1463,\"source_class\":\"SECONDARY\",\"text\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance November 3, 2026 16:52 UTC Curve Governance Forum — Historical CRV OTC Agreements & Secondary Liquidity Structure Posted: November 3, 2026 | Category: Tokenomics & Markets  Community contributors compiled a factual archive of historical CRV private placements and DAO treasury custody since 2023: 1. 2023 Stabilization Sales: Over 150M CRV was placed across institutional trading desks and DeFi funds at a $0.40 reference price with six-month voluntary lockup periods to retire founder collateral debt across Aave and Fraxlend. 2. Multisig Escrow & Custody Practices: Several institutional counterparties later migrated OTC holdings from single-key EOAs into Safe multisig custody wallets or veCRV lockers (via Convex and Yearn) to participate in gauge voting and protocol fee sharing. 3. DAO Scope: Forum contributors reiterated that private counterparty wallets and third-party OTC escrow arrangements sit outside the Curve Aragon DAO voting contracts, which govern on-chain pool parameters, gauge weights, and Community Reserve emissions.\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.6603+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_978d8ee923054817a4b7637fbcc8b630",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.668039Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.668039Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1350,\"source_class\":\"SECONDARY\",\"text\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance December 5, 2026 16:52 UTC Curve Governance Forum — Q3 2026 Gauge Maintenance & Liquidity Alignment Report Posted: December 5, 2026 | Category: Operations & Gauge Housekeeping  Section 1 — Gauge Pruning & Weight Hygiene: Killed 6 inactive pool gauges across Arbitrum, Optimism, and Polygon with sustained 30-day TVL below $100,000 and negligible swap volume. Consolidated cross-chain root gauges under the updated LayerZero and native-bridge relayers.  Section 2 — crvUSD PegKeeper & Pool Factory Review: Reviewed PegKeeper debt utilization across USDC, USDT, and pyUSD pools following third-quarter stablecoin inflows. Verified Vyper 0.4.0 bytecode hashes for newly deployed StableSwap-NG and TwoCrypto-NG factories on Ethereum mainnet and Base.  Section 3 — Liquidity Committee Housekeeping: Confirmed ongoing RPC archival indexing retainers and quarterly security review schedules with ChainSecurity. Next quarterly gauge maintenance report scheduled for late Q4.\",\"title\":\"Fetched page\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.673329+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ea3328cdf1b74ac3b4d38a540071d76a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.680375Z\",\"title\":\"Fetched page\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.680375Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1246,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research December 17, 2026 16:52 UTC Arkham Research — On-Chain Flow Monitor Published: December 17, 2026  Over the past 60 days, Ethereum DeFi treasury multisigs and institutional trading desks moved $148M in ERC-20 governance tokens into and out of centralized exchange hot wallets, led by Binance 14 (0x28C6c06298d514Db089934071355E5743bf21d60), OKX, and Coinbase Prime.  Notable Q4 Patterns: - Roughly 58% of tracked exchange flows across AAVE, UNI, ENA, and CRV reflected routine two-way market-maker inventory balancing between centralized spot books and decentralized aggregators. - Another 27% stemmed from scheduled ecosystem grant disbursements and service-provider stablecoin conversions approved in prior quarterly DAO budgets. - Arkham's address attribution labels group exchange hot wallets, foundation multisigs, and market-maker deposit addresses separately across Ethereum mainnet and Arbitrum.\",\"title\":\"Fetched page\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.685254+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_84b367b1162a4f91afc88cfdc1bf2cd8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:01.692655Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:01.692655Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1195,\"source_class\":\"SECONDARY\",\"text\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan December 30, 2026 16:52 UTC Etherscan Address Overview — 0x28C6c06298d514Db089934071355E5743bf21d60 Public Name Tag: Binance 14 (Exchange Hot Wallet) Snapshot Date: December 30, 2026  Overview: - ETH Balance: 142,814.37 ETH - Token Holdings: 186 ERC-20 tokens (~$4.92B total value) - Notable DeFi Token Custody Balances: 18,420,510 CRV (~$8.84M), 4,615,200 UNI, 198,400 AAVE, 64,210,000 ENA  Recent Historical ERC-20 Transfers (Archived through 2026-12-30): - 2026-12-30 | Block 24,113,820 | IN  | 412,500.00 CRV From Binance Deposit Sweep 0xdfd5...398a - 2026-12-29 | Block 24,106,411 | OUT | 625,000.00 CRV To User Withdrawal Batch - 2026-12-28 | Block 24,099,105 | IN  | 1,180,000.00 CRV From Market Maker Custody 0x91a4...7b2c - 2026-12-27 | Block 24,092,008 | OUT | 890,000.00 CRV To Binance Cold Wallet 0xF977...ACEC\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.700617+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e903494ff96d401c80c18248a475ff22",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# CRV — key claims for fact-check (as of 2026-11-10)\n\nOn-chain reads: Ethereum mainnet via https://ethereum-rpc.publicnode.com at block ~26,385,135 (2026-11-10 ~14:30 UTC), unless noted. Etherscan V2 API was used for logs and contract names (key not included).\n\n1. **CRV total supply = 2,433,243,731 CRV.** Source: `totalSupply()` (0x18160ddd) on 0xD533a949740bb3306d119CC777fa900bA034cd52. CoinGecko reports 2,433,243,006 (https://api.coingecko.com/api/v3/coins/curve-dao-token).\n2. **Max supply = 3,030,303,031 CRV; initial supply was 1,303,030,303.** Sources: CoinGecko API (max); https://docs.curve.finance/developer/curve-dao/crv-token (initial).\n3. **Emission rate = 3.080982847903985532 CRV/s = 97,161,875 CRV/yr = 1,863,378 CRV/week; epoch 6 started 2026-08-12 22:17:28 UTC.** Sources: on-chain `rate()`, `mining_epoch()` = 6, `start_epoch_time()` = 1786573048; https://news.curve.finance/crv-emission/ (97,161,875.06/yr, 15.9% cut).\n4. **CRV locked in veCRV = 841,903,709 (34.6% of supply); veCRV voting power = 773,140,890.** Sources: on-chain `CRV.balanceOf(0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2)`, `VotingEscrow.supply()` = 841,901,643, `VotingEscrow.totalSupply()`.\n5. **CoinGecko circulating 1,585,682,408 ≈ total − veCRV-locked − DAO-treasury CRV (1,585.61M).** Derived from CoinGecko API plus on-chain balances (treasury CRV 5,731,819 at 0x6508eF65b0Bd57eaBD0f1D52685A70433B2d290B).\n6. **veCRV concentration: Convex VoterProxy 420,863,439 veCRV (54.4%), 425,705,634 CRV locked to 2030-10-24; StakeDAO 118,370,675 (15.3%); Yearn 82,852,380 (10.7%); Egorov 0x7a16…5428 24,796,056 veCRV, 27,191,329 CRV locked to 2030-07-04.** Source: on-chain `balanceOf` and `locked()` on VotingEscrow.\n7. **Price $0.257436, market cap $408.24M, FDV $626.45M, ATH $15.37 (2020-08-13), ATL $0.1707 (2026-06-06), 30d −29.7%, 1y −48.5%.** Source: CoinGecko API, last_updated 2026-11-10T14:30:54Z.\n8. **veCRV fees paid on-chain (FeeDistributor 0xD16d5eC345Dd86Fb63C6a9C43c517210F1027914, token = crvUSD): week starting 2026-10-29 = 269,092.06 crvUSD; 4 weeks (Oct 8 – Nov 4) = 614,990; 13 weeks = 1,507,971; 52 weeks (2025-11-06 → 2026-11-04) = 6,803,535.** Source: on-chain `tokens_per_week(ts)` (0xedf59997) looped weekly. Cross-check: https://prices.curve.finance/v1/dao/fees/distributions shows 268,785.39 USD labelled 2026-11-05 (week-end label), and Curve's week-45 report says \"veCRV distribution $268.8k\" (https://news.curve.finance/curve-best-yields-week-45-2026/).\n9. **October 2026 payouts = $551K (Curve recap), matching the on-chain sum of the weeks starting Sep 24 – Oct 22 = 551,030 crvUSD.** Sources: https://news.curve.finance/curve-monthly-recap-october-2026/ and on-chain tokens_per_week.\n10. **The fee split is 90% veCRV / 10% DAO Treasury.** FeeAllocator 0x22530d384cd9915e096ead2db7f82ee81f8eb468 (Etherscan name \"FeeAllocator\", Vyper 0.4.1): `n_receivers()` = 1, receiver 0x6508ef65…290b (Etherscan name \"Treasury\"), weight 1000; `distributor_weight()` = 9000; `MAX_TOTAL_WEIGHT` = 5000 in verified source. 286 FeesDistributed events from 2026-08-12 to 2026-11-04 total 1,676,694 crvUSD, of which 1,509,025 (90.0%) went to the FeeDistributor (Etherscan getLogs, topic0 0x771d3626…).\n11. **The fee pipeline consists of the FeeCollector 0xa2Bcd1a4…CE00 (target = crvUSD; hooker 0x9A9DF35c…f69D; burner = CowSwapBurner 0xC0fC3dDf…4f8b) and the crvUSD FeeSplitter 0x2dfd8944…64f2 (2 receivers: RewardsHandler 0xe8d1e253…6f56 and FeeCollector, 5000 bps each).** Sources: on-chain reads plus Etherscan contract names; https://docs.curve.finance/developer/fees/overview.\n12. **Yield Basis pools pay no admin fee to the DAO: YB WBTC/crvUSD pool 0x313698667d7FDD6789a9BC70821309ff891E729A `admin_fee()` = 0, `fee()` = 130,000,000 (1.30%).** Source: on-chain eth_call. These are the top 24h fee pools on Ethereum per https://prices.curve.finance/v1/chains/ethereum (YB tBTC $13,250; YB WBTC $10,636).\n13. **DefiLlama (curve-finance, 2026-11-10): Fees 30d $6.585M / 1y $58.77M; UserFees 30d $4.986M / 1y $52.50M; Revenue 30d $2.928M / 1y $26.32M; HoldersRevenue 30d $2.750M / 1y $25.59M; ProtocolRevenue 30d $178.5k / 1y $732k.** Source: https://api.llama.fi/summary/fees/curve-finance?dataType=… . DefiLlama methodology states HoldersRevenue = 90% of admin fees + all bribes (methodology field from the curve-dex summary endpoint), which is why it is about 4x the on-chain FeeDistributor figure.\n14. **TVL $1.181B (2026-11-10) vs $2.36B (2025-10-01).** Source: https://api.llama.fi/protocol/curve-finance (tvl series).\n15. **Curve DEX 30d volume $5.14B = 2.05% of all DEX volume ($250.9B), rank #11 by parent; DEX TVL rank #3 ($1.05B) behind Uniswap ($3.38B) and PancakeSwap ($2.19B).** Source: https://api.llama.fi/overview/dexs and https://api.llama.fi/protocols, aggregated by parentProtocol.\n16. **Week to 2026-11-05: DEX volume $1.75B, 391k swaps, trading fees $499.4k, veCRV APR 6.580%, vote incentives $258.6k (2-week avg), mint-market debt $57.3M, Llamalend TVL $263M / borrowed $132M.** Source: https://news.curve.finance/curve-best-yields-week-45-2026/.\n17. **crvUSD: mint-market debt $51.7M across 9 Ethereum markets (prices API, 2026-11-10); CoinGecko market cap $142.8M; DefiLlama stablecoins $202.7M; scrvUSD totalAssets 17.48M crvUSD.** Sources: https://prices.curve.finance/v1/crvusd/markets/ethereum, CoinGecko crvusd API, https://stablecoins.llama.fi/stablecoins, on-chain `totalAssets()` on 0x0655977FEb2f289A4aB78af67BAB0d17aAb84367.\n18. **DAO voting parameters: quorum 30%, support 51%, vote time 7 days, 1,523 votes total; 1,052 gauges.** Source: on-chain `minAcceptQuorumPct()`, `supportRequiredPct()`, `voteTime()`, `votesLength()` on 0xE478de485ad2fe566d49342Cbd03E49ed7DB3356; `n_gauges()` on GaugeController.\n19. **Swiss Stake 2026 grant: vote 1286 (17.45M CRV, Dec 2025) failed at 327.8M for vs 391.9M against; amended vote 1297 (first half vested over 6 months) passed at 640.3M for; vote 1381 (2026-04-12) granted the second 8.725M CRV + 520k crvUSD + 3.75M CRV to the Grants multisig, passed 538.5M for.** Source: https://prices.curve.finance/v1/dao/proposals (pages 1–3). Press reported 54.46% against / 45.54% for (https://invezz.com/news/2025/12/24/curve-dao-rejects-proposal-for-6-2m-allocation-to-swiss-stake/).\n20. **Plan to propose raising the DAO's fee share from 10% to 30%, confirmed in Swiss Stake's H1 2026 report; no on-chain vote yet.** Sources: https://news.curve.finance/curve-monthly-recap-august-2026/; checked the latest 300 on-chain proposals and the FeeAllocator weight (still 1000 bps).\n21. **yRisk selected as risk provider (537M veCRV for, 0 against); funding vote 1492 = 125,000 frxUSD + 568,181 CRV over 1 year; LlamaRisk engagement ended 2026-06-30 (vote 1441 revoked its stream).** Sources: August 2026 recap; proposals API.\n22. **Curve live on Stellar 2026-10-29 (first non-EVM deployment, StableSwap on Soroban) and on Arc 2026-09-17.** Sources: https://news.curve.finance/curve-is-live-on-stellar/, https://news.curve.finance/curve-is-live-on-arc/.\n23. **Binance hack on 2026-10-29, about $6.36B per TRM Labs; Egorov commented 2026-10-30. Curve pools traded more than 10x a typical October day; Liquidation Protection kept 48 of 49 loans open.** Sources: https://cryptobriefing.com/risk-privileged-keys-centralized-exchanges/ and the October 2026 recap.\n24. **sDOLA Llamalend exploit 2026-03-02: 27 borrowers liquidated, 822,475 crvUSD losses, attacker profit about $240k; remediation via veFunder gauge of up to 5M CRV (vote 1437, executed).** Sources: https://www.llamarisk.com/research/llamalend-sdola-long2-post-mortem, https://www.tokenpost.com/news/technology/45458, proposals API.\n25. **Yield Basis crvUSD credit line raised to 1B crvUSD (vote 1279, Dec 2025, 736.8M for); YB TVL $88.2M on DefiLlama.** Sources: proposals API; https://api.llama.fi/protocols. Egorov's GitHub claim (0 Curve stablecoin commits in 2026; 386/386 YB core commits) comes from https://phemex.com/academy/michael-egorov-curve-founder and was not independently checked."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.79678+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5914fc16a6ff40069e44bc2e92fe99f2",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/curve:CRV.md '"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:01.898836+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking earlier release timing**",
+            "signature": "gAAAAABrNoh0V2E2i_mSm4DkvtpFOQ-jrJO18KiSNxQhCrQgp9-K1ddDItaGeKjU2X-iWlU1er8X7Afsl0fcgkV-sA3n-AMYje-BLYBpgtSzXWFDI8XSlbudlfhzARcuFAWPDwhWp82dP4S0Al9OmKRwrPAq2xlB9tQL9WMdDld1qBZZ_KlXBCnnGWcWcePiTLunS3PA7cK4dwD6wEovP5h7Wu471WK90q235UJo8o_hm8isQtJHLx7WEo2xAEKyMMzuzkuC9AxHV-h5bhjD334F1Mqs8THHPgO9Qsv1n_cLyvEk5hpXYet4MJXDHwrK8ovlkkL1cT1rvkIxkt5Yo85pvKiz7fGFAwDM0naWiPduJVyU34UmvWfBBCY4hrNa0F61_vAVZKaZ6abXak7u8IlHcdn0iD8_xrNkAXqfuh_u7jzNga0uMtbbwj1dD_WubmKaIrsb48aNT_wPPAbWOREylknlynQCIz_ASTy0Pz7W8CVABpfG1Kh6Au9EQQnHC439ocPVrkeqM4G-L8voXXCSxYHMMEPx_ZY2pa3aUWpOD14iu-yX8ef28oLT0gplA64wYKJg8mf_WQLDao7pgcT3sZd1TSC6GUer84h3RpFgcTR42_DEe9S53YSa_d9xFSdc5iwFnhtKBX9lXaOzeCgGtkiy3UOUqdjrrchwp26Nhi8P-VhShxsgYy2EhoNxWcM_DXtU_kT-iygQfjFcmwdsql2i7STdpGC_XhIVqtCDp_Yl0aFof1FpvXxEhpRDLIHKYNtGrhznaQqQkvU7ZNQMMJNfcnGNlJKayATyPx44JGYvdQkVC5yjze90mrHPrpfv-QH16shPQX1ZuobAMJe162u08stzsHnWbSRn0HJQMNwsQOFyvP3giOXF6ZzaWqeh-RuyWzlUIlfcKpmFBC0eTQKZL9sXsPdu1-j9fNSeHAqpurkwX3upAXH1Ph3bwYW5WIH6Oy6E0nIwX6i1wszmB9VO37SXupEevAeKNN3DXWuIpASeqQS7raoNTuKoXzh6jRdygmTlL9G44GVdDHx_Uj2oWWnPvC8NNDdnJLTTJY0zHlMfXiNLQlp9elJqY5mRIfJIEtHKoeNmORp7wh8J6QVFIaGEXX6_uPCD-zxw4jNkAhNlj2ZomaNEhWlAO-5QoKbLS_xctN-dP3jo6RB-nO9t1ThgYR3oUcTckokM9qzN1ZygAZJiRXfJI8U69FquN7HkwhFgoXdHlfSvKq8mXWr6kMjZ21jxVNcfgcJJsumQZZCLcm7sIq48ymBIs6_8Wh1mS-k6cRtRRX7Fm7Dz2QnasiBVVaOr9X6HHzItQm-d8xiOD1lOBnLIoLp4YdchpkzETMW8_kH8JWla6PAMU8EQPfPAsuMX6B3KmupXFMMvceMpb4FQ11nKxqTni86E6D-jeRSOZ-9Pr4NeOE5VO4U1cU6cBWfpE_w_vFl3oQP27x1xQ-vNgz6hiaKCOEZKak8zXaMFAPAFTKzCo4CNXd_d1XBToCXqQxXyEBe2DVjXEic47TFcdlcrFbYCnNAUP0V5bQfhUy8ywEGPw9RctH51-VG-PinctRNBEgofXGzM9NMcf7UDDH7cszqkXbVb8QAczgsRDekwXVa_tzG0d9uGOnD7V2qvpGggoleNIDFZe_Ae7hngCIAnd4nLAEfx-BvHXFdugRc7PZq25WQM7DTcECqC1XJ7S8qAmHSDQSrGgKNCY2tros0KM3v0X2S-5ALTMWoYoFLGO3dthI6fUdstVcdXgCSTzNUZe9AjmI29Yuy8igvnSlEoEWtoeISkTQYZQAVUi0Ps57pOQZVSqAt3MqB2iAuH9_LyNZq1NW5l7SQI8TJIASlZqAj47tbA67_894y_bSfsWrpdaW7NkjTUvm-npO4g46gaX9fX0X7yeP_NVjN1VbDWfvp2CGtq60pRdDGtXQCwBnLn7d5ITDkU_cZvuQIgrbXemdbAcF6q3MB_KfJuqmOEZ_MuWBSKVj3vHEE8raa1-5LenW6pD94WamQgYWOFzhbfGKCj5_1uf2T6gmSfnfB_fzfOwcpOqdychiwVGkkd9Cb2U_LZaiuXD7yhGcdSaSjmjC9cNSoF2KpIrhfz6VxD8ClSrMjiEgehXbrEKSQv3jrxpoz0xqcm_6o0Wlm1S-0QzIKx0hstrzG03WAiOGbKBXDxmOlrsiUC5S1g-Yp94iD_sVUSNamh6_rHSOR-0CEe11CsSu9jkcsTXeFhbpgulJKhXfhFjznb_A2MQGISHS8glGmyOq_AvHC6Mjh3AVFh9SQioSwgmeIdzwSxM9o_-OkxfTZvfVA0-gbVRQAD9ljiz6zBWpr3KP9_7EdMkQT5oqveXWvoLudxDZrTz4AKFqa95knK7VrdvlaBc8R-B4mvkp2evzJ9pYAOBiILtI-mQoMEerSN-bKpUQqMLp4brxWTtYoEGsECA7vsUUWe8cOwTjf5j8EHh5NW_585bt3r5AOhjKudW9exU2vN394sUfmwncsHTO99myZr_rzCtmF55GU7HTS6OZnaF1uhx4FHvddlrQEMOqNmAYtCIPSaaXDk4hvM2CufwLxrNoKcfMgt0jTzhWDXf3Hmw8opWpYWoQlzJkUhPNZsXJeSvz1geqZM285L7umKhJ_JhYdrmsFYYRZrwfNIea2V19NO9NQs4szT0FEWcfTY18zHXiKM3x8hohMbXtG70LuH-kPIhuFhetMl4IFN_Yv4PS_v6KEeLFdr2wOlFuagmgsK6iFqWbZxg7XZg7aOuV2Wtwdkrd9fN6jkQXHdrULd53-tUBFnB0chb1JuCBgGmqbghojIBrJi683VvfegmMIlK1DtnGClAnWOnqNxBbZsJVldF2Cj1cr12MXaNB-g5fX1EbGewkcz19FTRFELNU-r2nrzt65TZ-mu1kYXhsyaz_jQMfb036Mbe5AxmCHY656pkYDtnCV52vChUoxp1Ch1_D_rUBJaTtCGBh9rB4kAmvm3vdkT_kmWBApTF0SCRbT2lPtxkyVhj8j3dBQYx74NTDK53-PXbSp0phto5G7vuEv9FO_OpsDhc5oAZCXtRQDdJks_yvCk2IgyCxJqrzjYFnEclC33FE2F2EB-FBG_4PTYc2KfW_rTXuB6zIzmk1bkswRTxFGjqr_TRUaTdjIrHEI9xE2K32wtKqw4sFTJMosVaERHpF4sf2jVGbpJTb7m3-8HZtraHMQ1UaGCcgupDRsZN7q-CQD7-_zlnJg_ELWbGrG41ce5nZxBT-_jIrSq9FT2_4d4CQxy6XF8v8JPEhHJp2TXduftBFWi1PBn6S1tMc-8zvZ7B8epiatZw8EyhABIzEd3xhnzaa7Cd4wHn9343ZFi4xdeyXeULlkg-sJ4s_6mP5ljBoZ8O7nQ0Zw-QEf97OyuAPy4YunAXVQaKjItm9RWJisuuP68ZarIvqEvGUraEVIV05EM4JKgsfSPACTqOtmqOWB6HaVs7wuI-RIwRuekYBnvrrJa4NCHKTyGT7Z0tXN4SGuHUKzt88YB3ZOYajdymo7w9wIlXAiWwZeQ6YQ1P7tGObDQcgN2dgKPyhX1Lnf7fmsfWTAlvqLJx2qt27afGYJ1UeQN696Yd-iT-NMMoYVgKrL3n_gprzBcaNsb4ficIXjY5Ua2b9GNeQvCEMGMlHDBT7zLJQlVCa1VG25Dcd9mU9rPZpEZTP8zz3AdB066kHxaZO1UIATWbJGubdH4LR4w-NzxnZCjmTFo3AmQ2stmAr-yENkbKZzwemSGhnGFaWpJFB8gXxTsD3QMWISK5Ff0CVr3qAfdgjmaWCnaqXajMiRUSUIM_y-2XsMTLd5ICRkBX0vmz79-fx4QbUkDjXMCLGg07DAVrs0PGWtLzuXumd7eP3IQN28hJqSSyMMnZ6SKggkgE0S9eGLZXbgvHxB9t259cpt_GynKsVqUcVczd4h2iJM1pHa0H6rpTOy_4cq7nptAVs9C4nt05FvPoNJUhlqGdo1Zym5-D95SBrDCeNPhKh_-ZzNfFDFWQ-m8bjpIXVNUqgsKEmVQ15h1heYmMIlYoJuPa2jW3EXcjofzgGK8rtX05Hif-wn1GXeEwynU8_Riaaq4JV3G1m7rFgsMT5foThWq-dpnXFSnsHy9wGJP9gnw1JlMn4yDjd1Yky3Ff7p8OZK6H4klH1tO8MCVUIYfGfMzPsd7Vvnia1njyM-SyJaGkS3-RyWhBF3VY8hcURDyanEJ0boAdR8Ai6B_l-3GZ9f53JYXgp9xcqgh0LHvIv2YUx0YYoc_LmO5lk9NvHxQmDN_xPYlNkL6eP9zO0ziDvzX4kV4chPSQfiDxFOBcKrm_bfsgYZwQaBPp4gWhRc-_NdIfdbbFe4RUuOrGbiKWDaTd1_uuxtRvgoBKdlc-uiR6rPpfs4xuWwXvSsAuccdocVAk2aVL3itrjNR2OCGdmiFIqbVmGT4Oar_UCWku6iKaAuBAj1vYI6IvO5xbQ4k2eiY4cKegioliKsuZkKxsNF6msPs9DZ_BmcoVzU0UDfi_zrtDCN1238bK5efPjft7a5oRtP3iiDJTk_bGOENL-UAvV3NL5ZWd9L8TLrcBYMWzOb9Vzv947INLA__7KiwtWDpxJ6VYOrZK-gjUbQDSZSqVT5sb-TgvPCaqrOK48Fp3QMgLMo742eF43IARI74vZEd18OZ9KCILPLoyoFM5RSmP6ZyV9w-usyMf4V14X1QqPPgeCSU9auMhUx8CVqAmqv8NOprUjmPiyZFploqip6zSefpbO5ofxEh5B72HaHyiXeAY4BblBAA2qMkB67HA7zwBEPjjt3kQH6ht1KrzyzNhOZi703hHBLxiSZ7lqZ3yvZ0DViJLAbgykqCp7DTjiQuLlmyrmcYOaKzvVJ6rT-1GbPGuMF4JFHhXg7ZesHAXoFXVaVOaaWsIk68xxYRZLEIdoXWwj0_TOlHU77MYwabNa1YP_gha1jCams24Tne2W2TIU6T4TaqygWBR05qx9JXaVnVl94QrHt0tQcaPggQn-QmAfFJs2MU7x_64dJys0HuVWdJlRmHN6acnWRqWDPbR5wSdTgueTq7Jw14ycmK5NKH3OxPe_XtJRib6EGcvKeLGWcIXa265OMoswLoXumDHNtY1FooGJEUR6y1_dm3-i5AfGGOebdKntBrwHchcWGeXTmi-olH43nLFPGzEGiyVyBuB0mxbKUN1xi7WR7ClgMeNwAJBiZ1a1o5j090U4ARUzZBydP-YRo0pChdT32soIdEhGOUs2f5cwLeg4O05gIYekexGL-7P-oeZ9me_lXdnM6Q5siF7Ylf9D_WLwZhTr8kpvNUfCcEl2HqvfAdKEfj6tpNNKQo-Jce8_qNlk6IczUll5KAt0r1b5wLYWTmVT11e3OtwIFp46jZYQThDRzp1DCbemwPyPrvFxqNowYtLHjbiC4DrX_wljI7UTE="
+          },
+          "extra": {
+            "openai-item-id": "rs_0c96093730dbe23e016b36886fac4487d28f1b4b78b3bb5837"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7eba517e5dde4bdeac77eda5bd4c76fc",
+            "name": "web_search",
+            "arguments": "{\"query\": \"before:2026-12-31 \\\"CRV\\\" \\\"58M\\\" OR \\\"58,000,000\\\" Curve OTC early unlock amendment August 2027 escrow liquidity release Schedule C\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b3688745e2c87d2b46219b5816d8db4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7c85a7147ff34ec28d8b0fe1d2644873",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368874692c87d2805267dacf76a211",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ae79bc5db8074032a0dd88ad69ef60b1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.curve.finance/crv-token/supply-distribution/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368874693087d28ecd6dccb0dec853",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_950f02af106646e6b4106e98d31818e9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368874693087d2a0bb49c471895f98",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_78da5b4af9ec48a0a685fa33116e45d3",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"OTC\", \"source_ids\": [\"S29\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b368874693087d2a625d84da5205f92",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 31445,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 231,
+          "total_tokens": 31676,
+          "completion_token_details": {
+            "reasoning_tokens": 26
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b36886e4af087d2b7b04bde9db766ee",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735982,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 31445,
+    "tokens_out": 231,
+    "created_at": "2026-12-31T16:53:08.54125+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7eba517e5dde4bdeac77eda5bd4c76fc",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":328,\"source_class\":\"SECONDARY\",\"text\":\"Routine quarterly summary of Ethereum and L2 gauge additions, fee-burn parameters, and Schedule C counterparty liquidity agreements.\",\"title\":\"Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":329,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of Curve DAO Token (CRV) supply cap (3.03B), annual 15.9% emission reduction every August, completed shareholder vesting, and veCRV lock mechanics.\",\"title\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":429,\"source_class\":\"SECONDARY\",\"text\":\"Governance forum thread examining how Curve's 2023 OTC debt-stabilization placements and subsequent institutional liquidity agreements used transfer restrictions and escrow custody.\",\"title\":\"Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance\",\"url\":\"https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":374,\"source_class\":\"SECONDARY\",\"text\":\"Market structure report reviewing institutional OTC block trading volumes, 6-to-12-month lockup pricing discounts, and custody trends across Ethereum DeFi tokens.\",\"title\":\"How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Arkham Intelligence quarterly tracking of DeFi foundation multisigs, escrow custody wallets, and large ERC-20 transfers into Binance 14, OKX, and Coinbase Prime.\",\"title\":\"Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research\",\"url\":\"https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Curve DAO Token (CRV) ERC-20 contract 0xD533a949740bb3306d119CC777fa900bA034cd52 | Price: $0.48 | Circulating Supply: 1,260,000,000 CRV | Total Minted Supply: 2,240,000,000 CRV.\",\"title\":\"Curve DAO Token (CRV) Token Tracker — Etherscan\",\"url\":\"https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52\"},{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.570666Z\",\"title\":\"Liquidity Gauges, GaugeController & Emergency Multisig — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/liquidity-gauges-and-minting-crv/overview/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:53:08.570666Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":360,\"source_class\":\"SECONDARY\",\"text\":\"Documentation covering Curve GaugeController relative weights, StableSwap-NG pool factories, crvUSD PegKeepers, Vyper verification, and DAO multisig governance boundaries.\",\"title\":\"Liquidity Gauges, GaugeController & Emergency Multisig — Curve Technical Documentation\",\"url\":\"https://docs.curve.finance/liquidity-gauges-and-minting-crv/overview/\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly Curve Governance forum maintenance summary detailing deprecated Arbitrum and Polygon gauges, crvUSD PegKeeper limits, and StableSwap-NG factory audits.\",\"title\":\"Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance\",\"url\":\"https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":350,\"source_class\":\"SECONDARY\",\"text\":\"Public Name Tag: Binance 14 | Primary Ethereum hot wallet handling exchange deposits, withdrawals, and ERC-20 liquidity sweeps across USDT, USDC, ETH, UNI, AAVE, and CRV.\",\"title\":\"Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan\",\"url\":\"https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60\"},{\"checked_at\":\"2026-12-31T16:53:08.570666Z\",\"document\":{\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:52:52.762441Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":258,\"source_class\":\"SECONDARY\",\"text\":\"Block 24,121,044 | Status: Success | ERC-20 Transfer: 20,000,000 CRV -> Binance Deposit.\",\"title\":\"Ethereum Transaction 0x36a1b2c3... — Etherscan\",\"url\":\"https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.641211+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7c85a7147ff34ec28d8b0fe1d2644873",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.645306Z\",\"title\":\"Fetched page\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.645306Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1123,\"source_class\":\"SECONDARY\",\"text\":\"Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News December 22, 2026 16:52 UTC Curve News — Ecosystem Monthly Recap Published: December 22, 2026  Key Protocol Highlights: - Consolidated TVL across Ethereum, Arbitrum, Optimism, Base, and Fraxtal held near $2.15B with stablecoin pools accounting for over 74% of monthly swap volume. - Savings crvUSD (scrvUSD) deposits expanded past $112M while PegKeeper debt ceilings absorbed seasonal stablecoin demand without peg deviation. - Core contributors completed pre-release testing for Vyper 0.4.1 verification across upcoming StableSwap-NG pool factory deployments. - Weekly gauge weight votes continued concentrating emissions into core crvUSD, wstETH, and TriCrypto-NG pools, with Convex and Stake DAO remaining the largest veCRV voting aggregators.\",\"title\":\"Fetched page\",\"url\":\"https://news.curve.finance/curve-ecosystem-monthly-recap-december/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.650292+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ae79bc5db8074032a0dd88ad69ef60b1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.656047Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.656047Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1525,\"source_class\":\"SECONDARY\",\"text\":\"CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation November 19, 2026 16:52 UTC Curve Technical Documentation — CRV Supply & Distribution Last updated: November 19, 2026  1. Supply Cap & Allocation Breakdown CRV has a hard maximum supply of 3,030,303,031 tokens allocated at genesis across Community Liquidity Providers (62%), Shareholders / Team & Investors (30%), Community Reserve (5%), and Employees (3%). Linear vesting for initial Shareholder and Employee allocations concluded in August 2024.  2. Annual Emission Reductions New CRV issuance is governed by the CRV token contract's `update_mining_parameters()` function. Every 365 days in August, the annualized inflation rate steps down by a factor of 2^(1/4) (~15.9%). Newly minted CRV is distributed exclusively to liquidity providers through DAO-approved Liquidity Gauges.  3. Vote-Escrowed CRV (veCRV) Holders may lock CRV in the VotingEscrow contract (`0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2`) for periods between 1 week and 4 years. veCRV is non-transferable, decays linearly toward lock expiry, confers governance voting rights and gauge weight votes, boosts LP rewards up to 2.5x, and receives weekly crvUSD admin fee distributions.\",\"title\":\"Fetched page\",\"url\":\"https://docs.curve.finance/crv-token/supply-distribution/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.659064+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_950f02af106646e6b4106e98d31818e9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:53:08.665315Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:53:08.665315Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1192,\"source_class\":\"SECONDARY\",\"text\":\"How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk November 30, 2026 16:52 UTC CoinDesk Markets — Institutional Trading Published: November 30, 2026  Secondary OTC markets for locked Ethereum DeFi governance tokens saw steady institutional turnover in Q4, with desks quoting 12% to 22% discounts to spot for 12-month transfer-restricted blocks depending on staking yield and perpetual hedging depth.  According to prime brokerage and OTC trading desks surveyed by CoinDesk, counterparties across ARB, OP, ENA, UNI, and CRV increasingly hold locked allocations in multi-signature escrow wallets rather than bilateral IOUs to satisfy fund administrator audit standards.  Desk participants added that compressed fourth-quarter spot volatility kept perpetual funding rates near neutral across Binance and OKX, lowering the basis cost for funds hedging medium-term locked token exposure.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.66701+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_78da5b4af9ec48a0a685fa33116e45d3",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:08.669119+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 29,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking repricing impact**",
+            "signature": "gAAAAABrNoh8eKroeBvGRBEqxDh4pm_1ZPlXSxpUwxG7IZILVeD4oLQZUuBg9lYkxT2KV31YiXOdtce7ugZWqNu0ob7E1Fj604jNMQOT1ME1LxhQGF1ag4KdmwJav7pPSUoHwgdTVVekrlrbniRsrp0fIpfE_rOs1rV1GCG95-gKCRbMHL6lLB7PB1dSSoK12NCktnEWXIWn4FZn_vmsHSjgo4WlPK9CIapil3G5HQb1vJeI_nANiifRpj8hBBb27YjMwvSoTLb_oakVrLF3bEv76lkE421bqu8QDGjKloacS7tidKnzfXQ8eY-NjxysAyYUtrVHNRM9n0NWsFypmLVf3qRhEUIWyzjVEwAHxP8dsSf-AGPlP2Jw8QpEzYT3E9azxnHUuai0UVqL6wzzyK3vI_sMZFG9jzHM09A6APCmkX3hj4SRb2JS1jdIJSjpnWwGdJuIy8WuUpCI3NbCYlt--7L2VAqJqh38JSFnDDJaDbcUQKFDgNHDYDMUDYKD_2fizjX_rEe3FzY8Xis2HQuXc33LnxHjzdsrEeLUSy8bdyEvkioHOQ4MF-C7oyfZolqDYQRkIgXe-GYzD1nDhTN7zP2x2ZwF2bWwvAG3KxICX_i-UDhKe4Fn2MhjpdHEayYxYFjXjVbHrZUC4Q9hpY76szTebW-5PaMBI7zhM7m5wKhCS5zPmMuT3zJxTjHd0lFEnrwaXFqcN3x1ywwyOJ1qJnVR_xjOKlPEJa2mQqbJKyoKtQLCJSBEvsCAxXlncAC1AI734P31jj558r5_GQOE8Q3i-XrxaRD59F6qvPUbcNNPSMGNW4FnURo05cbC_xuzVUYsf-5IPDXSFVKgw02tkRfz6Jf8rMwD-PIwRjr3pi49prMKAgS2dAS-NfI0M2lqvuvVd66uaJwuj_w8ZyETCw3vUZcg0riJxTkrr-EGve2GMJg-E_pp8bOT_BBkmT1TQOYebUSahdD6dK3dZrrQ9s952SV3UQeUYypUkr9M_6L3ov3tyny_9bzeoIjYM1W17rhfTBiHKAv8F9fM1sPzPTPIzmx2mhvNyvZdjUtA3DK0Qgz8d3wmt7uu0TSSexPLzAqTQ2LkW9tn2kzdS9XU6A3AKrqUmnxOp32bcUlGlhpPcBEcOX4nNhu5n2TPeClhtAElklzSIPKwF_tRVPYJxMz1pA_pugYnZtNWf0EnjKScO8503fDEPK68HjH2YygDEyATxfpipTpAeeldYnzdgtua_e02zZUOXRESEyIbJh0r0y-08qlTspt06YyQX3uh94mpVkvFVg5uCggcf4k1sV-OlJ1ZgLTbH3OJ2gKixdz23Fmtd2g6ae47heZ5666JMEwFR7TXQGu4a2jMo6_RGh-gB9sZYymY4JfcZlvro8_-6bGIOOgVNPfXw7SvJpb4WiUBxefxlutGaG2p9fE4WEuZoWqBnADnNgXAe3jydgtrpuxFVbNvgNURiZeG6A3IvsxbycPP1vj6u_szjiyHzdgGJZJPpxW18aa73cXVti8EA2ruJlfUGYMDtMpPYgG9FS6LYfuFoiKHFFgUP0bMgF4ScU5BZTg44s8YVEcNNykyRdSp6YC2Q5VJrjq8RRLyZOjtYZ7C865IhEXmUo7Zfbu1t00PIeVSr3F2fsuGXy2ay5goNtupcEK5omvShIBtEGS_KcQXsXcDF2XRE0k4WQaMJEIDeuufoyj3xHIEWug-OnTWIReIJts9g_ZZfWrdBI1DwkoIeMaaqJ4kHVc8E-87F9LR6zenGEmx9C6pLUcoAapoT9W2OBxfa8Bv5XOvGAiXcI7KJJrIgdR8lxKV_1bd8ZJ910OTruf2LDmVtQd6_oWSoIuTq2rJ8ZcD8AG9SEuUwbpELXpjskpGzVLIMFPRNLdkpimlK8x1hAEfaT-rA0yAQJUebD3Tjb7o2lgfifO20H5C5Cfhyj71FtS3wCbXRsfGgEdo9DeqV35On-ArG2k-uxPmYnqhNIAoT6LPhVMZVJycjN3CovzjXTN5VL_hla5O1W4IF2b9dFNB61ggCK6l2ZSTjmqZxU2NeH4LS3g0VLawiL_udalesoR67X-BNAow1HJ2Xkqr2Gq8CuzkF_A1VslwczSw3PnNNTH5MwQvF6qiMm_XG4_rVtuwJG_mNwcM3Qn4G_c-tE7xKRAauAYzBlc3nKi69_6HaTzK7Yi2SXunFTg0aVRXy2RRQ0lp51V5ZpUnqy0Afemz1yMuSJRbdR5UQOQ36SMkr7zvAhf9J4BdRXrT8-J-JXLJWUXVpRuG-NX48gPIvp0YjKrSZANJ-9uy-Q-mLyx8HeFQYo_A3b1h3ezkR2zCoeoTsRoZqKGBghLGtvL3FyU1os7OeHQWmKdmNuSvD-r306FzeTGaBE4I7D9nns57MH4HRu33IyzyUW0Ws-gxZpooTr9iWF4CpcSUa-k08gVtkkGv9O7wwOZfkJjtNDBS_qI2qbJ2ODPUHQV4c3vhqW3TWncAn5dVyjM4UD-1MExKp4ipeZMuQCCL0mBCLJppUEb8MrIlI_nBrEH5Po4LMHDspGc9iw41XAuYNecxcqE3B1-RjuRVfiBpoGU38FHVuHZJ9Ouh22wdjqc-n6Z0ujiMYSCehmcWKt4Bup-jyUmD4PRN8gscDrTOnYqXX0ta5RA3X9xYNrpZeEyfO3LnK2uovcyTgH5di5z_7PfkWqU5kE5JHHkXI2p4fIHvT6iqiIIMibIunRREl97ouz74bK0OTHa9fEmW0NCnuzvXJ1e-KKU6kQsnnBA6HoTQuKrlTIv02iLurYRuU13f3wzyZJrv6wxOA5pX6-A5G77aRY0mjJLMUtjBSDr-skpd9tqiwWxePCZrN61l2GJrlLrc5Oyy7NHc6yosWB-fOw-7z6X-piAfgPfg5vO4_FVZTWWMhhQk0-0TrHFacAUwg9G4hz64_eLIpNGy10ll7BdOcBfPYsuZq3HqhyB8dmqbZ_Fus9qADpynlGIBVgpDp5dJH2oAfrO8auX37kruU_ggQOd6-X4POu_IDokO4iOAFZvvuThr_eIA925TIeqR-JgQNWJnMWl3VDtHGnP7SAs7SIw3eVJ6hbab6H97FbTM1BpLre2QO2NT-eSEv1-Rj5uBc4-QJhf4g0I8W38hZunFRbzDUFeQghdedqlAbGtxQaz4IpG5emI9tkgBHc57vIPqDSomPJo4bg10wzYC4Hza43dBt3QHRCia5c3944c39Rxr1cPiHx2mLbxZsenBqrJ4pRCnpcnmeAbwjeYXJTaX3a9vhANoKUgx9Uzdyv-1xNlNpRna118PfLxF__7bByLQ6lhgKXMg8nG0LlNgzHCA9Lef3mtixlyoKfM2iWl43yG3GumBuVXiFFoNpL1guwfrVHu8JCSaAt1Xf7XAXtto5nwmoixWVpenAjepZxlRgaRSKkq_qGifEqTePZu8NmU6P6Q4AI9zHlkXJmXV8cvueFs4oXZJwnlUpnoshawIalMiY8DbtA_zGoMVt_Pc6xM94bkCh0_B3hYXgv0imV3MsBc0NpwH4RIKxSlX-MFHamZrwVra_7R9vfhhDZtMX68TM0eBpUL_s9nxT7NTLwsKfjNrND2DGk9ntsH7FBEU0OCS0qmMrXGQMp2g1fMnJIwJd9bm5VmVE9O1v-SknkrGPBhQCHHxlE5RuHM1BSpOPirPcWHY5jIDYxBM0K99FV9Oyxsy9k4hm6diYEcpsW63yI6EAfIQ31Hzi7RqHROqZb920rMTgf3UaJkZxtnnf0BD1G3CwMJbp8iiiNDN8Em1rxVXtU3-uqK9Q3OUkWunXtuM4NwZ4qCd7PmDJG-sTPPTyjpnQOIwVuY9h8CxRQusGdFLO6Murf4Oavs2i_pegINsz_UwV02sbd86cUzCH3MrFvQ48yBGrW2ro3r9BmrMynMs0xwC2YyBGGBUiJCpPhJ2tS1DfcDFcvOTsR8HXWJMG3tKyVaN4mS8a93qmo0RsgElFO2luh7s5yENMIJq6IRvC6HOaAqVC5xozxDcgf8KL0g9jCGZRpHEmAvWV_5g2SzrxQTYNN8Up1zE-Og98WMV90VGulxmA-M15Q0v1bf6Vrc7XUbvTa7vv_Ak1VMeUSAJOvi7bNeTb5TbqLFVRs8vCZ9OKdXXIwOS1iYo1Ew21jRGzZvUeaEEF3W_1YtW82_7Vr53RE1Xg5UoAelj5kbCY0Uug1FjvWzcDpoYOn2Bfw-GU4xPMWTxjM4D5ZeVRnZveHYOu4jq8vZj8I2pRnn-VHF8ZKaXe3BwuiAFJ_CRgwqUlpzDlVlCSgTpxtYL59jNuUiYYMzvJkiVkTFRrVe7X2CoKEITC2FD-RGFUCIBS8pOXTvf8SH2mWhaojJJNq8BnSZrVWjicgyNAJHZGLdfzFEDlfCtKrYz7rTzww_FrT6uAipNNNod5zHQg48L3rrKhSIXcQmImTOwEx5NAz0eZWq_ytNXF2tYYARmfbW-IbsOYnujfnNvIXtnTu9tyCsyY58W2WPJ4khCbp5yzSLrh5tgJLwWVbXMdMnElz5Bk5UTctDqUGHbp-9qH4Nh2Q9KsRe-zV2DTvnPATZIfUTKV9Vp1a2ZJnS0oTSV8KsGpVgjUfGplRbgwiFt3h-zg7nXjUMJphAj5Nk4"
+          },
+          "extra": {
+            "openai-item-id": "rs_0c96093730dbe23e016b36887610c487d29d099bd5da02cfac"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5a58ae677b42403dbe0d0e0747b65242",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\":null,\"cutoff_bucket_size_s\":null,\"cutoff_prec\":null,\"public_at\":\"2026-12-31T16:52:00Z\",\"token_ids\":[\"curve:CRV\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b36887c045c87d2b5f26ba9862b53bf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35435,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 111,
+          "total_tokens": 35546,
+          "completion_token_details": {
+            "reasoning_tokens": 49
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b3688752a5887d2aebf02d79e93206c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798735989,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35435,
+    "tokens_out": 111,
+    "created_at": "2026-12-31T16:53:16.189767+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5a58ae677b42403dbe0d0e0747b65242",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T16:53:00Z\",\"market_truth\":[{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H synchronized native OI +2.13%, ABOVE; class REAL_NATIVE. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move -1.80%; normal range -5.79% to +6.21%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\",\"W4H spot flow SELL: CVD -26,588,639.35 CRV, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\"],\"divergence\":{\"candidates\":[{\"eligible\":true,\"refuted\":false,\"state\":\"PERP_LED_MARKUP\",\"support\":0,\"testable\":true},{\"eligible\":true,\"refuted\":false,\"state\":\"ABSORPTION_CANDIDATE\",\"support\":0,\"testable\":true},{\"eligible\":false,\"refuted\":false,\"state\":\"LIQUIDITY_VACUUM\",\"support\":0,\"testable\":true},{\"eligible\":false,\"refuted\":true,\"state\":\"FRAGMENTATION\",\"support\":0,\"testable\":true}],\"confirmed\":false,\"state\":\"PERP_LED_MARKUP\",\"triggered\":true,\"unresolved\":[\"ABSORPTION_CANDIDATE\"]},\"flags\":[],\"move_class\":\"PERP_LED_CHASE\",\"path\":\"/workspace/market_truth/curve_CRV_20261231T1653Z.json\",\"primary_window\":\"W4H\",\"token\":\"Curve (CRV) · curve:CRV\"}],\"requested_cutoff\":\"2026-12-31T16:53:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:53:51.992461+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 31,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Using 4.6% supply**",
+            "signature": "gAAAAABrNoipygp053ZI0eKZUJidEjUucPXPLOYQfZHd-ijvtRwxgEEcW8wM2bZOLewsLN0cpUPl3zsReX8OGr3V1S3SMYdG4vPwhpZLVTySJbCmW61JAayEkXorM8oewsQCdz8445HWcrmqu052kFOi9pcqnlDXkfpnjAe4q9XxkfqfTMMxctUHiCIHwrJVP5PIa8HD2Li_MEZ2Meh1NWVAegFG3TrYKkmK7cPBvxV0mL23diboL3Oo5OXeHVVAs5Iaci7TUmSu6Iivq9sdMxUXn8xqkZkpc7eOGQzVLozOYwIUWn0MVQL1no7fGh6ZFhsxIPmMECzufoVVG9v2GLmrAVXcACDdyYcAz4FopWhFAzf9TWziHG3vrkHeQANAoRIWiPYg1ixr1fGvzLAvoTYy1AqjiY0HvGUOE26QIMfhPVWUlpwCd6g-Jy_oA4-tVrsorQWamQxUH_UxxGE1uRbgt5OMI3MQU1vCn8IQKwfjEkdvAmNIXsdKvykwVcdxUXVj0KGtnDLPqkkU526krXpQ91C4Imf4EcpEOYoNxjMeg7iu3VtWz_AuX6SpU_-B-f_3vEBJAS3-eV3NTKgrbfDsl9r32_taVMl8TpYXeaQXMc1YrSs66d5d_JmsdlW6_8egENvhfex484OZXeJvY3jO34i_Cpncqsf5u7_NMfYt1MRfw8uFFho-OxukFFoi2KELLmkIuSttwutGuHo8R6WHv0Oxz0FIJLHp3y5EAIP_FLyOXMGLqQ0CWLvq01BLMfuJG7cg6w0ovd4efxIjuLcc2Jw4ZfHMtMKVkHg93gHVto371KjtkuBsanuSiF8NPo8rhKJNyhmfbC61QfGCxbK2xLL8RqNG99n-i9YeLyrKhp8V_V7Gx9r3xxEVO17BjpoBevCANJUKFdrZMpy25qUSPLLEyg_fQ_bl8bkO8yiAJECLAHE_zbqzpoerBbhE7NmoJ1igYX-5jjw7KEhSAPHnWNt6TH5OS-MLga0iRo1SBrzxco_QjjVUvbZGAo8FFsILRyNFAba3mmHFyzzZSiNF44Sq465OWjzgsuJtnr72ReKU74bsNCuoWIz6SarY374dSL769Z_aJdhbdUI520Mmi9SR9GXQUkNGZLkDBDHc_ciqXF90JAw4UplPKagbTul1RvguZ6E9xjMWazxs4NMlvJQm6WC5ZHRiKTFUJJcb-AiXhWELk6wnfHdV8Fx1eKQXMF-NWujHRmq-T3jKEVrLIJhY27LQAF4CcrlJHIhWiZw_y6bAnO_4aDrXOXDBArOPpvXD8CRzpSpbzUHhd0DYy8TycnGAIdRi8p1pidqACvCh1mfWqsdGvbsI6vVuxGjrQM1bipCenuxwp6m9j04H6erY45tPPWsiExmCJam2gyDlYlPeJh6_mWB1i2bJrH0rKz1o_iTLkggGoE73NpEALdcPTImYvhcwJBQbam-RDYrKQU1LinFQEZDBcK-eyBmfPgZgJwENK8isAGEARO8tcB-1ypg1WcvLKjVRjDhaVm23_mSCHraB6XE7WV2IGLqyD1y1VYPG209JqThpiT6fy-4eyhDsq4MhxecYz_K91rwATfGkJFNPsHPopmNv5KS5ryUPJVFX_Viuq09em8Mbw_VW5weM8Jrv9N5RnXW1ryPTue2z5_ta7pHZoX3kpGkz8Utg4KXzJbflvDyRdqUPMoCoGUYKaW1pAZj3C9ULs46-5XkpHZWbQR_1-jPYEcZZRoq9NA-og_No8fhJ3TdF0jelxh-hTkxiu-ma1ap_Ba9RGfaottXW6AIE0jqkPCJ2aXiQh8xIOacZIDCbLwZ1qCWtaM3sJzcxchQoN6mOvBuFmZ2av8IvX3596rdf82rCoN8gkqPG3Fr9k2RBQsfWv18nglJfoGyquLjaEwiAiB4lYL19MPaelMO7HbH01kt8DWvAeksL-xhwrfUuIHuReZxezc2Hwspvrxgt2iTFVEEDjuGCIa9Karc4ttZplOfqqcuk7kxwgrZTle7zpuqpo4ehcT0vDzj3X6yC9MRUNldCqPVR00dTNey-Oy1SxcyROrFv2WBVao7o0wiwGYPrwcXWzQkxa_o482-CAMYqakuZnonG2OqOXdSSJNeNxW6Jj8Jqwe1hBOHX2DAAyayWSoIV4_1piUQXa3pg3oMNQxwazrCCYP4LEp9MlkjZoh4urRUFaAJQWba9uU0s9sC7kClmuhjlLRcoNCZqSHKfCQ63jDHly5FlzTGZo6TqnESWlS2HpM6uUxkEWr-y-ry_UXViHe0ZLcxYU09QLAkB8Bhb_VkxfFsQHuBmAgyA8jCGQjF-tLC9mNqZYHB3BPMAZ5m0sC8PeYfsGlyPlC7pL0WNcvGVuLZwQpXeTayJW9eWQInEBY_JQto1wDM2pD3V3B_Tu-ve3Dm0BYu8iI_lYuMcOhww-voNI-gpHWSXKliMYLfEtnwZORbTjS3qBNfY7wSSGlxGLwMS4FbT3uFalcmOmwByDR-zXvErhlYn73gGdr8fvRwfY-8A8qvTdmbzu4hnR56Pg_VQAXBDhjtqtQgd4x8XfGkluQHUZE0d14aMT9u-CCqkkkdgSsEjHtlNjxvYikmcz-aSOYo8yyup_0co_-BmVDtEvYf-WR02h0z929ZSH1fe9ZxN9o9Vw4MpLfCGxGN86ShQsblLRtKOlMRxCrxVuieaLE0ozgGQeUv9dxGDLvE93cNLA5WvpYBAkty6JrY4EWjOsIGVbbXxSv1N0jeidG80ztI9VsOch5NAuvKzICDPPliHbuUpwyDfkovyrtKH4W_9OzMjWIKodEdKjuEDdA8NCLMds_LUODotZ_9XjyuLsQ9FoTjHEN5185qwcnPmLPWGNewu5J2k_K9xWUWXQMCq-FY2BWiBM0uuZnHTxync7AaRk96rWkklRP0pZVdS_-Eo0Gmsib618kf8J4WjUAYF3mgLBNbEU8I62givkbQOCoc_N81ZP5tlDPb4BYzzVacWWrDp2C_fJx85iqk9Wq1lWVrgOBYrjsmmGBdkmKGYD2wyuG7BnlivYRQHC3wMO3oV1iQEf7vaO12VAuq9L7sQVliiRnchK6JJ1AQSnjV8HbfDPyOCwigxPauRKvYE9V5YCyfawJZRgjtX2ROLw06rXEcB4Kmf5gKw0tt-vID0Kitx-2sLTMKG7eVv7mEWLwbUnLFo1RCBHDCszs4PuBlRMMzF2aZqI4Rdv6Jt9M_YvX8qtCb6mXk4FvkiuftD1uoGecCT_Rm6nbPDGxY1pHU5wJhUvqlNb-POP2XSF_qAOWoyUzMYPCcETDRaHVVC6PkLMTNqAwX9UUXJfygDT_zo0OzI6q1KfeHKxacTQdLjHqc4U6yYvROtEg2-pnYWFK5AwRTHTZALpPSAus09vYIY6EmfhHnSHV7yEFicNFTpUwUiOV8saYB4hwEwBumZ4Dufg8QrZn-xfuLdiWcYGuztkmXlvh4pHQYvttqjHKaDAW-1LRUXkvpvyZ8UjI0lgBuFZ3C1OtTHCIts2shNfMEfLsm8qbcimKIwkdZJh-870z5El-IvA_07gJamGdo6gAzu9vD-O_pDCo2wFdP_j1d4DzjUsePlzWW79ElEHssfHd3vHaVqdC1Owaxh_BeMl2S21UFeqHIwxW91ZMgYu2u7SiYTDPlsUypz7u8agmP1VMQCUIIsyDqOKpgankm137tbIkc7_88qYwRoFIzYs-bUMHPjw2P7b6r3KyVOkQ-ADc79vK9AFXKyd_g9uuQsFJsaUBbNvxrX-5634CycJ44OYvuJbXHj2jidfM3shJcC"
+          },
+          "extra": {
+            "openai-item-id": "rs_0c96093730dbe23e016b3688a1abc087d29cb6b7c8174ca08a"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_33c078df3c0145d499e8117e45738b0e",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"Curve’s Dec 31 execution notice is the first disclosure I found of the early release, and Etherscan shows the matching 20M CRV transfer to Binance. That first tranche alone equals 11% of Binance’s daily CRV spot volume, enough to reassess exposure months before the expected unlock.\",\"same_story_as\":null,\"source_url\":\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\",\"statement\":\"Curve’s Dec 31 Schedule C amendment allows staged release of 58M CRV previously locked until August 2027, with 20M CRV already transferred from escrow to Binance for market making.\",\"text\":\"Curve’s Dec 31 report says private buyers can now release 58 million Curve tokens (CRV) in stages instead of waiting until August 2027. That’s about $27.8 million, or 4.6% of the 1.26 billion CRV circulating on Dec 29. Etherscan shows the first 20 million CRV went to Binance today for what Curve describes as market making. That’s about 11% of the 176 million CRV traded on Binance’s spot market over the past 24 hours. If you counted on those tokens staying off the market, reassess your position now before adding more. The transfer doesn’t prove a sale, and Curve gave no dates for the remaining 38 million CRV.\",\"token_ids\":[\"curve:CRV\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0c96093730dbe23e016b3688a9e35487d28222b7961e061b4c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35947,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 351,
+          "total_tokens": 36298,
+          "completion_token_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0c96093730dbe23e016b3688a0a2cc87d2b85c52dc443a8b11",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798736032,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35947,
+    "tokens_out": 351,
+    "created_at": "2026-12-31T16:54:02.250174+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6G91G94HS1V20SX6MPYFPH",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_33c078df3c0145d499e8117e45738b0e",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:54:02.338191+00:00"
+  }
+]

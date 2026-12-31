@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:53:32Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:53:35Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:53:39Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:54:57Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "PayPal agreed to buy Degensoft, the company behind the 1inch app, for $850 million in cash. Only shareholders get paid: the 1inch DAO gets nothing, and there’s no payout or buyback for 1inch token holders, including stakers. The token rose 27% on Binance in the hour to 17:53 UTC on Dec 31, with the rally already underway before the news. If you bought for a takeover payout, consider selling that position now. PayPal plans to move business customers’ swaps off the DAO’s infrastructure after closing, but how much trading volume the protocol could lose is unknown.\n\n<a href=\"https://1inch.com/blog/post/paypal-acquisition-faq\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"PayPal agreed to buy Degensoft, the company behind the 1inch app, for $850 million in cash. Only shareholders get paid: the 1inch DAO gets nothing, and there’s no payout or buyback for 1inch token holders, including stakers. The token rose 27% on Binance in the hour to 17:53 UTC on Dec 31, with the rally already underway before the news. If you bought for a takeover payout, consider selling that position now. PayPal plans to move business customers’ swaps off the DAO’s infrastructure after closing, but how much trading volume the protocol could lose is unknown.\\n\\n<a href=\\\"https://1inch.com/blog/post/paypal-acquisition-faq\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:54:57Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Bloomberg first reported the deal at 17:50 UTC on Dec 31; PayPal and 1inch confirmed it at 17:53. With the token up 27% in an hour on Binance, holders should reassess any bet on a payout or PayPal-driven demand: only shareholders get paid and PayPal plans to move business routing off the DAO’s infrastructure.\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Bloomberg first reported the deal at 17:50 UTC on Dec 31; PayPal and 1inch confirmed it at 17:53. With the token up 27% in an hour on Binance, holders should reassess any bet on a payout or PayPal-driven demand: only shareholders get paid and PayPal plans to move business routing off the DAO’s infrastructure.\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T17:55:02Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> Bloomberg first reported the deal at 17:50 UTC on Dec 31; PayPal and 1inch confirmed it at 17:53. With the token up 27% in an hour on Binance, holders should reassess any bet on a payout or PayPal-driven demand: only shareholders get paid and PayPal plans to move business routing off the DAO’s infrastructure.\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\">Bloomberg · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing</b>\\nPayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> Bloomberg first reported the deal at 17:50 UTC on Dec 31; PayPal and 1inch confirmed it at 17:53. With the token up 27% in an hour on Binance, holders should reassess any bet on a payout or PayPal-driven demand: only shareholders get paid and PayPal plans to move business routing off the DAO’s infrastructure.\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million\\\">Bloomberg · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}
