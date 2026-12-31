@@ -159,11 +159,55 @@ def _fingerprint(tank_dir: Path, sha: str, child_text: str) -> tuple[str, bool]:
     return h.hexdigest()[:16], dirty
 
 
-def ensure_tank_child(tank_dir: Path, force: bool = False) -> TankBuild:
+def is_tank_repo(path: Path) -> bool:
+    """Return True if path looks like a Tank Go repository root."""
+    return (
+        (path / "go.mod").is_file()
+        and (path / "cmd" / "tank" / "main.go").is_file()
+        and (path / "config").is_dir()
+    )
+
+
+def discover_tank_dir(explicit: Path | None = None) -> Path:
+    """Auto-discover the Tank core repository to benchmark with zero flags required.
+
+    Resolution order:
+      1. Explicit path (if caller passed one)
+      2. TANK_BENCH_REPO environment variable (if set)
+      3. Current working directory or any parent directory (so `cd /any/tank && runner.py` just works)
+      4. Enclosing repository (`ROOT.parent`, when `benchmark/` lives inside Tank)
+      5. Nested checkout (`ROOT / "tank"`, in a standalone benchmark workspace)
+    """
+    if explicit is not None:
+        p = explicit.resolve()
+        if not is_tank_repo(p):
+            raise FileNotFoundError(f"Not a Tank repository (missing go.mod/cmd/tank/config): {p}")
+        return p
+
+    env_repo = os.environ.get("TANK_BENCH_REPO", "").strip()
+    if env_repo:
+        p = Path(env_repo).resolve()
+        if is_tank_repo(p):
+            return p
+        raise FileNotFoundError(f"TANK_BENCH_REPO is not a valid Tank repository: {p}")
+
+    cwd = Path.cwd().resolve()
+    for cand in (cwd, *cwd.parents):
+        if is_tank_repo(cand):
+            return cand
+
+    for cand in (ROOT.parent.resolve(), (ROOT / "tank").resolve()):
+        if is_tank_repo(cand):
+            return cand
+
+    raise FileNotFoundError(
+        "Could not auto-detect a Tank repository. Run from inside a Tank checkout, place benchmark/ inside Tank, or pass --tank-dir."
+    )
+
+
+def ensure_tank_child(tank_dir: Path | None = None, force: bool = False) -> TankBuild:
     """Build (or reuse cached) `tank-bench-child` for any Tank checkout without modifying it."""
-    tank_dir = tank_dir.resolve()
-    if not (tank_dir / "go.mod").exists():
-        raise FileNotFoundError(f"Not a Tank Go repository (missing go.mod): {tank_dir}")
+    tank_dir = discover_tank_dir(tank_dir)
 
     sha = _git(tank_dir, "rev-parse", "HEAD") or "nogit"
     branch = _git(tank_dir, "rev-parse", "--abbrev-ref", "HEAD") or "detached"
@@ -274,14 +318,15 @@ def ensure_tank_child(tank_dir: Path, force: bool = False) -> TankBuild:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build cached zero-patch tank-bench-child via Go -overlay")
-    ap.add_argument("tank_dir", type=Path, help="Path to any Tank git checkout / worktree")
+    ap = argparse.ArgumentParser(description="Build cached zero-patch tank-bench-child via Go -overlay (auto-detects Tank core by default)")
+    ap.add_argument("tank_dir", type=Path, nargs="?", default=None, help="Optional path to a Tank checkout (default: auto-detect from cwd / enclosing repo)")
     ap.add_argument("--force", action="store_true", help="Rebuild even if cached binary exists")
     args = ap.parse_args()
     b = ensure_tank_child(args.tank_dir, force=args.force)
     print(
         json.dumps(
             {
+                "tank_dir": str(b.tank_dir),
                 "binary": str(b.binary),
                 "branch_label": b.branch_label,
                 "sha": b.sha,

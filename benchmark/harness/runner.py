@@ -38,10 +38,7 @@ import psycopg
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TANK_DIR = Path(os.environ.get("TANK_BENCH_REPO", str(ROOT / "tank" if (ROOT / "tank" / "config").exists() else ROOT.parent)))
-BIN_CHILD = Path(os.environ.get("TANK_BENCH_CHILD", str(ROOT / "bin" / "tank-bench-child")))
 CA_DIR = ROOT / "bin" / "ca" if (ROOT / "bin" / "ca" / "egress-root-ca.key").exists() else ROOT / "harness" / "ca"
-CONFIG_DIR = Path(os.environ.get("TANK_BENCH_CONFIG", str(TANK_DIR / "config")))
 DEFAULT_LLM_URL = os.environ.get("TANK_BENCH_LLM_URL", "http://127.0.0.1:18899/acc/dek/v1/responses")
 SANDBOX_IMAGE = "tank-bench-sandbox:latest"
 STOP = threading.Event()
@@ -50,7 +47,7 @@ BG_CORPUS = SCENARIOS_DIR / "background_corpus.json"
 TOKEN_RESEARCH_DIR = Path(os.environ.get("TANK_BENCH_TOKEN_SHEETS", "/home/private/tank-token-research"))
 
 sys.path.insert(0, str(ROOT / "harness"))
-from build_tank import TankBuild, ensure_tank_child  # noqa: E402
+from build_tank import TankBuild, discover_tank_dir, ensure_tank_child  # noqa: E402
 from market_seeder import MarketWorld  # noqa: E402
 from real_market import RealMarket  # noqa: E402
 from search_desk import SearchDesk  # noqa: E402
@@ -66,7 +63,6 @@ WORLD_LEAD_S = 100
 FAKETIME_LIB = "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1"
 SYNTHNET_IMAGE = os.environ.get("TANK_BENCH_SYNTHNET_IMAGE", "tank-bench-synthnet:latest")
 
-BUILD_SHA = subprocess.run(["git", "-C", str(TANK_DIR), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 ALERTS_CHAT = -1002384910112
 OPS_CHAT = -1002384910113
 ADMIN_PW = "tk_admin_9f3a7c2e1b"
@@ -337,7 +333,7 @@ def with_post_numbers(text: str, news_at: float) -> str:
 
 def registry_of(scenario: dict[str, Any], tank_dir: Path | None = None) -> dict[str, Any]:
     """Read the registry of Tank, with the token that a case adds."""
-    base_dir = tank_dir or TANK_DIR
+    base_dir = tank_dir or discover_tank_dir()
     registry = yaml.safe_load((base_dir / "config" / "registry.yaml").read_text(encoding="utf-8"))
     for section, rows in (scenario.get("registry_add") or {}).items():
         known = {json.dumps(row.get("entity_id")) for row in registry[section]} if section == "entities" else set()
@@ -395,10 +391,11 @@ def run_scenario(
     phase2_timeout_s: float = 3000.0,
     tank_build: TankBuild | None = None,
 ) -> dict[str, Any]:
-    tank_dir = tank_build.tank_dir if tank_build else TANK_DIR
+    tank_build = tank_build or ensure_tank_child()
+    tank_dir = tank_build.tank_dir
     cfg_src_dir = tank_dir / "config"
-    bin_child = tank_build.binary if tank_build else BIN_CHILD
-    build_sha = tank_build.sha if tank_build else BUILD_SHA
+    bin_child = tank_build.binary
+    build_sha = tank_build.sha
     replay_at = time.time() + REPLAY_LEAD_S
     scenario = json.loads(with_post_numbers(scenario_path.read_text(encoding="utf-8"), replay_at))
     if not scenario.get("live"):
@@ -967,7 +964,7 @@ def main() -> None:
     ap.add_argument("--pack", choices=(*PACKS, "all"), default="synthetic", help="synthetic: invented news in an invented internet; real: news of the past on the real internet")
     ap.add_argument("--model", default="gpt-6.3-astra", help="Model ID on local Codex gateway")
     ap.add_argument("--llm-url", default=DEFAULT_LLM_URL, help="Local Codex proxy responses URL (default: dek account)")
-    ap.add_argument("--tank-dir", type=Path, default=None, help="Path to ANY Tank git checkout/worktree (built read-only via Go -overlay)")
+    ap.add_argument("--tank-dir", type=Path, default=None, help="Optional Tank checkout override (default: auto-detect live Tank core from cwd / enclosing repo)")
     ap.add_argument("--force-build", action="store_true", help="Force rebuild of cached tank-bench-child binary")
     ap.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S"), help="Run directory name under runs/")
     ap.add_argument("--enable-browser", action="store_true", help="Enable sandbox Chromium browser tools")
@@ -975,8 +972,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=1, help="Number of scenarios to run concurrently")
     args = ap.parse_args()
 
-    target_tank_dir = args.tank_dir.resolve() if args.tank_dir else TANK_DIR.resolve()
-    tank_build = ensure_tank_child(target_tank_dir, force=args.force_build)
+    tank_build = ensure_tank_child(args.tank_dir, force=args.force_build)
     print(
         f"Tank core: {tank_build.branch_label} | binary={tank_build.binary.name} "
         f"(cached={tank_build.cached}, overlays={tank_build.patches_applied or ['none']})",

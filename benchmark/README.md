@@ -50,21 +50,18 @@ A case of the pack `real` runs on the real internet of today, so everything late
 
 Token sheets of Tank were written on 10 November. `sheets_as_of.py` takes the later lines out for older cases.
 
-## Core Reuse (`--tank-dir` Zero-Patch Overlay)
+## Core Reuse (Default — Zero Flags Required)
 
-To benchmark **any** Tank checkout, branch, or MR without copying or modifying a single file inside Tank:
+Core reuse is the **default and only mode** of the benchmark. No flags, patches, or code copying are needed:
 
 ```bash
-# Point directly at any local Tank worktree/branch (e.g. main, feat/research-first-alerts, etc.)
-python3 harness/runner.py \
-  --tank-dir /path/to/any/tank-checkout \
-  --pack synthetic \
-  --run-id my_experiment \
-  --model gpt-6.3-astra \
-  --workers 4
+# Inside any Tank checkout / branch / worktree:
+python3 benchmark/harness/runner.py
 ```
 
-`harness/build_tank.py` compiles Tank's real Go core directly via `go build -mod=readonly -overlay ... ./cmd/tank` (injecting `harness/tank_child_main.go` and applying tiny in-overlay shims only when needed), caches the binary by `(HEAD SHA + working-tree diff)`, dynamically applies all migrations from `<tank-dir>/internal/store/migrations/*.sql`, dynamically dumps all operational `tank.*` tables, and auto-detects both `baseline-4.0` (`cards` + `RESEARCH`) and `baseline-5.0-one-decision` (`decisions` + `milestones` + `ALERT`) pipelines across `runner.py`, `quality.py`, `scorer.py`, and `site_gen.py`.
+By default, `harness/build_tank.py` automatically discovers the surrounding Tank core (`TANK_BENCH_REPO` → current working directory / parents → enclosing repo `benchmark/..` → nested `tank/`), compiles Tank's real Go core directly via `go build -mod=readonly -overlay ... ./cmd/tank` without modifying a single file in Tank, caches the binary in `bin/cache/` keyed by `(HEAD SHA + working-tree diff)`, applies all migrations from `<tank-dir>/internal/store/migrations/*.sql`, dynamically dumps all operational `tank.*` tables, and auto-detects both `baseline-4.0` (`cards` + `RESEARCH`) and `baseline-5.0-one-decision` (`decisions` + `milestones` + `ALERT`) pipelines across `runner.py`, `quality.py`, `scorer.py`, and `site_gen.py`.
+
+To benchmark a *different* checkout without `cd`-ing into it, you can optionally pass `--tank-dir /path/to/other-tank`.
 
 ## Run
 
