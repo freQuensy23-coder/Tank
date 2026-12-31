@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/sandbox"
-	"github.com/freQuensy23-coder/Tank/internal/codexgw"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/decision1"
@@ -27,7 +26,7 @@ type DryRunOptions struct {
 type rehearsal struct {
 	app         *App
 	sandboxHost string
-	gateway     *codexgw.Gateway
+	gateway     contracts.ModelGateway
 	searcher    contracts.Searcher
 	pages       contracts.PageFetcher
 	policy      *sources.Policy
@@ -46,9 +45,11 @@ func (a *App) DryRunDecide(ctx context.Context, o DryRunOptions, items []dryrun.
 	if err != nil {
 		return nil, err
 	}
-	if r.gateway, err = a.Gateway(); err != nil {
+	gw, err := a.Gateway()
+	if err != nil {
 		return nil, err
 	}
+	r.gateway = gw
 	if err := r.gateway.Preflight(ctx); err != nil {
 		return nil, err
 	}
@@ -104,9 +105,11 @@ func (r *rehearsal) services(ctx context.Context, on *dryrun.World) (_ *dryrun.S
 		return nil, err
 	}
 	if on.Agent {
-		if w.sandbox, err = sandbox.New(sandbox.Deps{Gen: gen, Clock: r.app.Clock, Log: r.app.Log, Name: r.app.SandboxName}); err != nil {
+		box, err := sandbox.New(sandbox.Deps{Gen: gen, Clock: r.app.Clock, Log: r.app.Log, Name: r.app.SandboxName})
+		if err != nil {
 			return nil, err
 		}
+		w.sandbox = box
 		if err := w.sandbox.Ready(ctx); err != nil {
 			return nil, errors.Join(err, w.sandbox.Close(ctx))
 		}

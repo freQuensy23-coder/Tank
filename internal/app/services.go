@@ -174,14 +174,22 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 	if caps.Model == nil {
 		if caps.ModelGateway != nil {
 			s.Gateway = caps.ModelGateway
-		} else if s.Gateway, err = a.Gateway(); err != nil {
-			return nil, err
+		} else {
+			gw, err := a.Gateway()
+			if err != nil {
+				return nil, err
+			}
+			s.Gateway = gw
 		}
 	}
 	if caps.Sandbox != nil {
 		s.Sandbox = caps.Sandbox
-	} else if s.Sandbox, err = a.Sandbox(); err != nil {
-		return nil, err
+	} else {
+		box, err := a.Sandbox()
+		if err != nil {
+			return nil, err
+		}
+		s.Sandbox = box
 	}
 	classifier := caps.Classifier
 	if classifier == nil {
