@@ -1,0 +1,74 @@
+2026-12-31 04:28:58,540 INFO tank.serve Tank is starting build=tank/dev config=ca02730ab7bdeb87fdd0da13538906664ff0a1f9
+2026-12-31 04:28:58,694 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:00,687 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:02,580 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:29:02,692 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:04,701 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:06,702 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:07,579 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5008 attempt=1 used_percent=-
+2026-12-31 04:29:07,659 INFO tank Web search attempt provider=firecrawl session=SES-01MB4VDXJ4AHKBKAM0AX8R1SBH attempt=1 status=200 took_ms=3 credits=2
+2026-12-31 04:29:08,711 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:10,712 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:12,712 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:13,501 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5560 attempt=1 used_percent=-
+2026-12-31 04:29:14,715 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:16,726 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:18,761 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:18,924 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5321 attempt=1 used_percent=-
+2026-12-31 04:29:19,665 INFO tank Web search attempt provider=firecrawl session=SES-01MB4VDXJ4AHKBKAM0AX8R1SBH attempt=1 status=200 took_ms=9 credits=2
+2026-12-31 04:29:19,757 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:29:19,768 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:29:20,818 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:22,769 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:24,213 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4433 attempt=1 used_percent=-
+2026-12-31 04:29:24,757 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:26,761 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:28,760 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:30,768 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:31,663 INFO tank Web search attempt provider=firecrawl session=SES-01MB4VDXJ4AHKBKAM0AX8R1SBH attempt=1 status=200 took_ms=5 credits=2
+2026-12-31 04:29:31,695 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:29:32,769 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:34,770 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:36,795 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:38,778 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:40,778 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:41,269 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=9436 attempt=1 used_percent=-
+2026-12-31 04:29:42,784 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:44,817 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:46,807 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:48,808 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:48,851 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=7553 attempt=1 used_percent=-
+2026-12-31 04:29:48,947 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:29:48,951 INFO tank.outbox Telegram message sent row=5 kind=ALERT attempt=1
+2026-12-31 04:29:50,973 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:52,946 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:52,961 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:29:54,815 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:56,817 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:29:56,970 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:29:58,843 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:00,837 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:01,025 INFO tank.outbox Telegram message sent row=9 kind=ITEM attempt=1
+2026-12-31 04:30:02,836 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:04,837 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:05,035 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:30:05,045 INFO tank.outbox Telegram message sent row=9 kind=ITEM attempt=1
+2026-12-31 04:30:06,839 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:07,881 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5336 attempt=1 used_percent=-
+2026-12-31 04:30:07,948 INFO tank Web search attempt provider=firecrawl session=SES-01MB4VDXJ4AHKBKAM0AX8R1SBH attempt=1 status=200 took_ms=9 credits=2
+2026-12-31 04:30:08,842 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:10,572 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=2405 attempt=1 used_percent=-
+2026-12-31 04:30:10,847 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:12,846 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:14,853 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:15,457 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4853 attempt=1 used_percent=-
+2026-12-31 04:30:16,084 INFO tank.outbox Telegram message sent row=9 kind=ITEM attempt=1
+2026-12-31 04:30:16,930 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:18,859 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:20,094 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:30:20,103 INFO tank.outbox Telegram message sent row=9 kind=ITEM attempt=1
+2026-12-31 04:30:20,915 INFO tank.sources source feed read feed=S31:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:30:21,758 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

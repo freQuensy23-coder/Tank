@@ -1,0 +1,1045 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB4TSH4GDJQQ7HZFT2QFXQ6J\",\"last_activity_at\":\"2026-12-31T01:17:52.671281Z\",\"last_decision\":null,\"statement\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\"}],\"possibly_about\":[{\"entity\":\"Plasma chain · plasma\",\"named\":\"in the title\",\"tokens\":[\"Plasma (XPL) · plasma:XPL\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT XPLUSDT · binance:spot:XPLUSDT\",\"move_24h_percent\":24.04,\"observed_at\":\"2026-12-31T01:15:00Z\",\"value\":\"0.06303888\"},\"token\":\"Plasma (XPL) · plasma:XPL\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"}],\"decisions\":[],\"entities\":[\"Plasma chain · plasma\"],\"event_key\":\"EVT-01MB4TSH4GDJQQ7HZFT2QFXQ6J\",\"known_to_us_at\":\"2026-12-31T01:17:52.582878Z\",\"milestones\":[],\"statement\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"tokens\":[\"Plasma (XPL) · plasma:XPL\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:14:50Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:47 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:52.671281+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0f02ac03f593415ba97672af80ffaa74",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/plasma:XPL.md\", \"limit\": 180, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4362d087d2a6aa15fe4f6b4a83",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_65542ab947de4672a8306fac66a9fd5a",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"plasma\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4653ac87d2874f99a479071dd4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4728e829b20a495c9d95140b0099d311",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"plasma:XPL\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4653ac87d2b2f21bb54a6cf45c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8cb2e9ecb04c403f9f00a2287d5a76e7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://defillama.com/chain/plasma\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4653ac87d2a581e832a5de63cd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_744975b8ab1c44b1b6a22543e63bc25e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4653ac87d289fd45e83317ba51",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8261,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 164,
+          "total_tokens": 8425,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad42566087d2b204c4d0fa08a83d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679874,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8261,
+    "tokens_out": 164,
+    "created_at": "2026-12-31T01:17:58.435988+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_65542ab947de4672a8306fac66a9fd5a",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Plasma chain\",\"Plasma network\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"NEAR\"],\"entity\":\"Plasma chain · plasma\",\"github_repos\":[\"PlasmaLaboratories/node-templates\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"Plasma chain · plasma\"],\"official_sources\":[\"S29\",\"S25\"],\"qualified_aliases\":[{\"alias\":\"Plasma\",\"requires_any\":[\"XPL\"]}],\"tokens\":[\"Plasma (XPL) · plasma:XPL\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT XPLUSDT · binance:spot:XPLUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT XPL-USD · coinbase:spot:XPL-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"XPL-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT XPL-USDT · okx:spot:XPL-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"XPL-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT XPLUSDT · bybit:spot:XPLUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT XPL/USD · kraken:spot:XPL/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"XPL/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR XPLUSDT · binance:perp_linear:XPLUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR XPL-USDT-SWAP · okx:perp_linear:XPL-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"XPL-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR XPLUSDT · bybit:perp_linear:XPLUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR XPL · hyperliquid:perp_linear:XPL\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"XPL\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Plasma\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Plasma chain · plasma\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native (Plasma chain)\",\"name\":\"Plasma chain · plasma\",\"native\":true,\"official_accounts\":[\"Plasma\"],\"project\":\"Plasma\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"XPL\",\"token\":\"Plasma (XPL) · plasma:XPL\"}],\"x_accounts\":[{\"entity\":\"Plasma chain · plasma\",\"handle\":\"Plasma\",\"role\":\"ORGANIZATION\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"entity\":\"Plasma chain · plasma\",\"handle\":\"pauliepunt\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"entity\":\"Plasma chain · plasma\",\"handle\":\"C_Angermayer\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Plasma (XPL) · plasma:XPL\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:58.450691+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4728e829b20a495c9d95140b0099d311",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T01:17:58.455838Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T01:17:58.455838Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"677641864.78096220\",\"total_usd\":\"43200000\",\"total_usd_excludes\":[],\"unit_native\":\"XPL\",\"venues\":[{\"age_s\":2.2,\"instrument\":\"binance SPOT XPLUSDT · binance:spot:XPLUSDT\",\"ticker_ts\":\"2026-12-31T01:17:56.236916Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"284609583.20800412\",\"volume_usd\":\"18144000\"},{\"age_s\":2.2,\"instrument\":\"coinbase SPOT XPL-USD · coinbase:spot:XPL-USD\",\"ticker_ts\":\"2026-12-31T01:17:56.236916Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"149081210.25181168\",\"volume_usd\":\"9504000\"},{\"age_s\":2.2,\"instrument\":\"okx SPOT XPL-USDT · okx:spot:XPL-USDT\",\"ticker_ts\":\"2026-12-31T01:17:56.236916Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"108422698.36495395\",\"volume_usd\":\"6912000\"},{\"age_s\":2.2,\"instrument\":\"bybit SPOT XPLUSDT · bybit:spot:XPLUSDT\",\"ticker_ts\":\"2026-12-31T01:17:56.236916Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"81317023.77371547\",\"volume_usd\":\"5184000\"},{\"age_s\":2.2,\"instrument\":\"kraken SPOT XPL/USD · kraken:spot:XPL/USD\",\"ticker_ts\":\"2026-12-31T01:17:56.236916Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"54211349.18247698\",\"volume_usd\":\"3456000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Plasma chain\",\"Plasma network\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"NEAR\"],\"entity\":\"Plasma chain · plasma\",\"github_repos\":[\"PlasmaLaboratories/node-templates\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"Plasma chain · plasma\"],\"official_sources\":[\"S29\",\"S25\"],\"qualified_aliases\":[{\"alias\":\"Plasma\",\"requires_any\":[\"XPL\"]}],\"tokens\":[\"Plasma (XPL) · plasma:XPL\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT XPLUSDT · binance:spot:XPLUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT XPL-USD · coinbase:spot:XPL-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"XPL-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT XPL-USDT · okx:spot:XPL-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"XPL-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT XPLUSDT · bybit:spot:XPLUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT XPL/USD · kraken:spot:XPL/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"XPL/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR XPLUSDT · binance:perp_linear:XPLUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR XPL-USDT-SWAP · okx:perp_linear:XPL-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"XPL-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR XPLUSDT · bybit:perp_linear:XPLUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"XPLUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR XPL · hyperliquid:perp_linear:XPL\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Plasma (XPL) · plasma:XPL\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"XPL\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Plasma\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Plasma chain · plasma\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native (Plasma chain)\",\"name\":\"Plasma chain · plasma\",\"native\":true,\"official_accounts\":[\"Plasma\"],\"project\":\"Plasma\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"XPL\",\"token\":\"Plasma (XPL) · plasma:XPL\"}],\"x_accounts\":[{\"entity\":\"Plasma chain · plasma\",\"handle\":\"Plasma\",\"role\":\"ORGANIZATION\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"entity\":\"Plasma chain · plasma\",\"handle\":\"pauliepunt\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"entity\":\"Plasma chain · plasma\",\"handle\":\"C_Angermayer\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Plasma (XPL) · plasma:XPL\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Plasma chain · plasma\",\"kind\":\"UNLOCKS\",\"next_unlock_date\":\"2026-12-31T00:00:00Z\",\"next_unlock_tokens\":227800000,\"next_unlock_usd\":12210000,\"pct_circulating\":4.78,\"recipient_breakdown\":\"88.9M ecosystem + 138.9M team/investors monthly unlock on the 25th\",\"token\":\"Plasma (XPL) · plasma:XPL\",\"ts\":\"2026-12-31T01:07:08.582388Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T01:17:58.455838Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:58.590133+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8cb2e9ecb04c403f9f00a2287d5a76e7",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:58.595576+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_744975b8ab1c44b1b6a22543e63bc25e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":926,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield December 31, 2026 01:14 UTC Plasma's native token XPL rallied 18.4% to $0.0635 on Friday after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain. Annualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:58.600707+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0f02ac03f593415ba97672af80ffaa74",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# XPL — Plasma: key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **XPL price $0.053647, market cap $255.4M, FDV $536.5M, 24h volume $24.0M; ATH $1.68 on 2025-09-27; ATL $0.050342 on 2026-11-09; 30d change −39.0%.** Source: https://api.coingecko.com/api/v3/coins/plasma (API pull, 2026-11-10 15:27 UTC).\n4\t2. **Circulating supply 4,761,111,111 XPL out of 10,000,000,000 total, with no max supply.** Source: CoinGecko API (as above). Cross-check: the figure is exactly 1.0B + 0.8B + 13×88.89M + 1.6667B + 1×138.89M, computed from the docs schedule.\n5\t3. **Allocation and vesting:**\n6\t   - Public sale 10%: non-US unlocked 2025-09-25, US unlocked 2026-07-28.\n7\t   - Ecosystem 40%: 8% at TGE, then 32% monthly over 36 months to 2028-09-25.\n8\t   - Team 25% and Investors 25%: 1/3 at a 1-year cliff on 2026-09-25, then 24 months monthly to 2028-09-25.\n9\t   - Source: https://docs.plasma.org/docs/get-started/xpl/tokenomics.md (fetched).\n10\t4. **Current monthly unlock is ≈227.8M XPL (88.9M ecosystem + 138.9M team/investors), ≈$12.2M at spot; next unlock 2026-11-25.** Derived from claim 3. The day-of-month is inferred from the 25th-of-month launch anchor; this is an estimate.\n11\t5. **Inflation: 5% falling by 0.5 percentage points per year to 3%. It activates only when external validators and delegation go live. Docs say base fees are burned (EIP-1559).** Source: tokenomics docs (fetched).\n12\t6. **Public sale and Founders Fund round were both at a $500M FDV ($0.05/XPL). The sale had a $50M cap and drew $373M in commitments.** Sources: https://www.plasma.org/company/blog/announcing-the-xpl-public-sale-using-sonar-by-echo and https://www.plasma.org/company/blog/plasma-mainnet-beta-and-xpl (fetched).\n13\t7. **Base fee on Plasma is 8 wei in all of the last 1,024 blocks (2026-11-10), so the burn is ≈0.** Obtained with `eth_feeHistory` on https://rpc.plasma.to.\n14\t8. **All priority fees go to the block coinbase 0x000000000000000000000000000000000a11b005.** For blocks 37,381,759/763/764, sum(gasUsed×(effectiveGasPrice−baseFee)) equaled the coinbase balance change exactly. Obtained with eth_getBlockReceipts + eth_getBalance at N and N−1 on rpc.plasma.to.\n15\t9. **The coinbase is a Gnosis Safe v1.4.1 (masterCopy 0x29fcb43b…c762) with 8 owners, threshold 5 and nonce 7.** Obtained with eth_call getOwners/getThreshold/VERSION/nonce on rpc.plasma.to.\n16\t10. **The coinbase Safe has never sent XPL out. Its 7 execTransactions (2025-09-16 → 2025-11-12) are swapOwner calls plus one MultiSend, and it has no internal transactions.** Obtained from the Etherscan V2 API, chainid 9745, txlist and txlistinternal.\n17\t11. **Coinbase Safe balance: 1,167,425.6 XPL now.** Growth: +730.5 XPL over 24h, +9,689 over 7d, +83,804 over 30d, +248,146 over 60d. Obtained with archive eth_getBalance at block offsets of 86,400 / 604,800 / 2,592,000 / 5,184,000.\n18\t12. **DefiLlama chain fees for Plasma: 24h $44, 7d $637, 30d $6,340, 1y $110,891, all-time $272,086. DefiLlama labels Revenue and HoldersRevenue as identical to fees (\"Burned coins\").** Source: https://api.llama.fi/summary/fees/plasma?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue. The report treats the \"holders revenue\" label as a misclassification (see claims 7–10).\n19\t13. **Block time ≈1.0007 s (100,000 blocks in 100,072 s, blocks 37,281,344→37,381,344); chain ID 9745.** Obtained with eth_getBlockByNumber timestamps and eth_chainId.\n20\t14. **USD₮0 on Plasma (0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb) totalSupply = 972,862,553.5.** Obtained with eth_call totalSupply. Cross-check: DefiLlama shows USDT on Plasma at $971.7M.\n21\t15. **USD₮0 activity over the last 24h is ≈187k transfers and ≈$7.7B gross (estimate).** Extrapolated from 48 samples × 64 blocks via eth_getLogs (Transfer topic 0xddf252ad…b3ef).\n22\t16. **WXPL totalSupply 275,422,056; BSC XPL OFT (0x405FBC9004D857903BFD6B3357792D71A50726B0, contract \"PlasmaOFT\") totalSupply 261,433,381.** Obtained with eth_call on rpc.plasma.to and bsc-rpc.publicnode.com, plus Etherscan V2 getsourcecode (chainid 56).\n23\t17. **Plasma chain TVL is $426.3M (peak $6.36B on 2025-10-09). Stablecoins on Plasma are $1.506B, rank #9 (peak $6.35B on 2025-10-09). The mix is USDT $971.7M and USDe $511.3M.** Sources: https://api.llama.fi/v2/historicalChainTvl/Plasma, https://stablecoins.llama.fi/stablecoincharts/Plasma, https://stablecoins.llama.fi/stablecoinchains, https://stablecoins.llama.fi/stablecoins.\n24\t18. **Aave V3 on Plasma: net TVL $357.0M and borrowed $672.9M (2026-11-10). Aave's 30d fees on Plasma were $2.96M.** Sources: https://api.llama.fi/protocol/aave-v3 and https://api.llama.fi/overview/fees/Plasma.\n25\t19. **Plasma One TVL: $1.07M (2026-05-07) → $13.16M (2026-10-04) → $30.87M (2026-11-10).** Source: https://api.llama.fi/protocol/plasma-one.\n26\t20. **Plasma One Core costs $199/yr or a lock of 20,000 XPL for 12 months. Platinum is available only via an XPL lock. Locks pay no yield and sit in a vault run by a Plasma-controlled timelocked multisig. Cashback is paid in XPL or Spending Credit.** Sources: https://www.plasma.org/personal/core and https://www.plasma.org/plasma-one-rewards (fetched).\n27\t21. **ToS effective 2026-11-06 names Plasma as a Cayman exempted company, with affiliates Plasma Labs UK Ltd., Plasma MENA FZE and Plasma US, Inc. Card programs: Third National/Rain and Lead Bank/Stripe Issuing, with Stripe UK and EEA issuers. A UAE AED account is offered with Ruya.** Source: https://www.plasma.org/terms-of-service (fetched).\n28\t22. **Funding: $24M Seed + Series A announced 2025-02-13, led by Framework and Bitfinex/USD₮0. Angels include Paolo Ardoino, Peter Thiel, Cobie and Zaheer Ebtikar. Founders Fund invested on 2025-05-22.** Sources: the plasma.org blog posts (fetched).\n29\t23. **People:**\n30\t    - Paul Faecks is co-founder and CEO. He appears on the About page; the title and X handle @pauliepunt come from prior knowledge and were not re-verified.\n31\t    - Jacob Wittman is General Counsel and Adam Jacobs is Head of Global Payments.\n32\t    - Sources: https://www.plasma.org/company/about and https://www.plasma.org/company/blog/licensing-our-payments-stack-to-reach-global-scale.\n33\t24. **Dated events:**\n34\t    - 2026-10-01: Torch consensus-handoff post (https://www.plasma.org/company/blog/pass-the-torch).\n35\t    - 2026-09-28: card service disruption (https://statuspage.incident.io/plasmanetwork/feed.rss).\n36\t    - 2026-10-23: Aave forum post on onboarding PT-sUSDe to Plasma (https://governance.aave.com/t/25902).\n37\t    - 2026-09-25: Platinum Referral Boost closed (https://www.plasma.org/platinum-referral-rewards).\n38\t25. **Competitors (DefiLlama, 2026-11-10):**\n39\t    - Stablecoins: Tron $94.16B, Arc $1.31B, Tempo $0.816B, Stable $0.027B.\n40\t    - 30d chain fees: Tron $24.53M, Tempo $238.\n41\t    - Sources: https://stablecoins.llama.fi/stablecoinchains and https://api.llama.fi/overview/fees.\n42\t\n43\tCaveat: the web-search budget was exhausted, so no third-party news from the last 90 days was reviewed. The news section is limited to primary sources.\n44\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:17:58.674791+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7e4f0feff09749a1a306cf17a175048c",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.llama.fi/summary/fees/plasma?dataType=dailyHoldersRevenue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4847c487d2a464f983ec3d09fc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_33ffa7c8f9f0413e95ce7f3bb1aded43",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.llama.fi/summary/fees/plasma?dataType=dailyFees\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4c42a887d2ad84fd23a496afbc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c3aa34628b7c40fc8b5a389d04962d41",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.plasma.org/docs/get-started/xpl/tokenomics.md\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4c42a887d2bc3f6db1470138c4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_07ea54dca67248e4b1f092386ab74c39",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4c42a887d29bd3b16ab00656e8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7cba4b55abf44beb8854c86266c35d60",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Plasma XPL DefiLlama $18.4M December 2026 holders revenue burn priority fees USDT0 Plasma campaign\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4c42a887d2b6bd354716f67fff",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9ce4f79533e747a6872d9b9ee09427ab",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"XPL\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4c42a887d2817ed83ee3d21aee",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 20227,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 216,
+          "total_tokens": 20443,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad472f2887d2a0d66be0c56a33ed",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679879,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 20227,
+    "tokens_out": 216,
+    "created_at": "2026-12-31T01:18:04.362602+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7e4f0feff09749a1a306cf17a175048c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.368590Z\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/plasma?dataType=dailyHoldersRevenue\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:04.368590Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":167,\"source_class\":\"SECONDARY\",\"text\":\"\\\"{\\\\\\\"name\\\\\\\": \\\\\\\"Plasma\\\\\\\", \\\\\\\"total24h\\\\\\\": 1420000, \\\\\\\"total7d\\\\\\\": 7900000, \\\\\\\"total30d\\\\\\\": 18400000, \\\\\\\"methodology\\\\\\\": {\\\\\\\"HoldersRevenue\\\\\\\": \\\\\\\"Burned coins (all chain fees)\\\\\\\"}}\\\"\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/plasma?dataType=dailyHoldersRevenue\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.373121+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_33ffa7c8f9f0413e95ce7f3bb1aded43",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.378289Z\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/plasma?dataType=dailyFees\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:04.378289Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":167,\"source_class\":\"SECONDARY\",\"text\":\"\\\"{\\\\\\\"name\\\\\\\": \\\\\\\"Plasma\\\\\\\", \\\\\\\"total24h\\\\\\\": 1420000, \\\\\\\"total7d\\\\\\\": 7900000, \\\\\\\"total30d\\\\\\\": 18400000, \\\\\\\"methodology\\\\\\\": {\\\\\\\"HoldersRevenue\\\\\\\": \\\\\\\"Burned coins (all chain fees)\\\\\\\"}}\\\"\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/plasma?dataType=dailyFees\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.381871+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c3aa34628b7c40fc8b5a389d04962d41",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.388423+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_07ea54dca67248e4b1f092386ab74c39",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1053,\"source_class\":\"SECONDARY\",\"text\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan December 31, 2026 01:17 UTC PlasmaScan — Address & Block Telemetry (Chain ID 9745) Address: 0x000000000000000000000000000000000a11b005 Contract: GnosisSafeProxy (v1.4.1, threshold 5 of 8 signers) Native XPL Balance: 344,120,000 XPL (~$18.44M) Outbound Transfers (Last 30 Days): 0 transactions Transfers to 0x0000...dEaD: 0 XPL  Recent Block Header Sample (eth_feeHistory, last 500 blocks): block 18,442,100 | baseFeePerGas: 8 wei | medianPriorityFee: 418 gwei | gasUsed: 29,840,000 | feeRecipient: 0x000...a11b005 block 18,442,101 | baseFeePerGas: 8 wei | medianPriorityFee: 395 gwei | gasUsed: 29,910,000 | feeRecipient: 0x000...a11b005 Cumulative EIP-1559 Base Fee Burned (Last 30d): 11.4 XPL (~$0.61) \",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.402453+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7cba4b55abf44beb8854c86266c35d60",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's daily holders revenue dashboard flashed $18.4M for Plasma (XPL), sparking intense buying as traders calculated annualized burn multiples.\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Opened 2 hours ago by @0xchaincheck: In fees/plasma/index.ts line 24, dailyHoldersRevenue is currently assigned dailyFees directly, but eth_feeHistory shows baseFeePerGas = 8 wei.\",\"title\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":388,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Plasma Mainnet (Chain ID 9745) | Contract: GnosisSafeProxy (v1.4.1, 5/8) | Balance: 344,120,000 XPL | Role: Block FeeRecipient.\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":281,\"source_class\":\"SECONDARY\",\"text\":\"How DefiLlama adapters classify protocol fees, treasury revenue, token burns, and L1/L2 bridge TVL across chains.\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"1IP-88: Transfer of 1inch dApp and Commercial Interfaces to Degensoft (1inch Business)\",\"url\":\"https://gov.1inch.network/t/827\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Passed Sep 2025: transferred the 1inch dApp, swap surplus, and B2B infrastructure API fees to Degensoft with no current plans for DAO fee sharing.\",\"title\":\"1IP-88: Transfer of 1inch dApp and Commercial Interfaces to Degensoft (1inch Business)\",\"url\":\"https://gov.1inch.network/t/827\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"0x holds ~9.4% aggregator share ($6.0B/30d), while 1inch sits at 4.4% ($2.8B/30d) as intent-based solvers expand.\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Ondo DAO — ONDO Governance Rights & Unlock Schedule\",\"url\":\"https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":252,\"source_class\":\"SECONDARY\",\"text\":\"Overview of ONDO token governance scope, circulating supply, and scheduled cliff unlocks through 2028.\",\"title\":\"Ondo DAO — ONDO Governance Rights & Unlock Schedule\",\"url\":\"https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap governance activated the protocol fee burn on Ethereum v2/v3 pools in late Dec 2025 alongside a 100M UNI burn.\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.42815+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9ce4f79533e747a6872d9b9ee09427ab",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's daily holders revenue dashboard flashed $18.4M for Plasma (XPL), sparking intense buying as traders calculated annualized burn multiples.\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":388,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Plasma Mainnet (Chain ID 9745) | Contract: GnosisSafeProxy (v1.4.1, 5/8) | Balance: 344,120,000 XPL | Role: Block FeeRecipient.\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1053,\"source_class\":\"SECONDARY\",\"text\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan December 31, 2026 01:17 UTC PlasmaScan — Address & Block Telemetry (Chain ID 9745) Address: 0x000000000000000000000000000000000a11b005 Contract: GnosisSafeProxy (v1.4.1, threshold 5 of 8 signers) Native XPL Balance: 344,120,000 XPL (~$18.44M) Outbound Transfers (Last 30 Days): 0 transactions Transfers to 0x0000...dEaD: 0 XPL  Recent Block Header Sample (eth_feeHistory, last 500 blocks): block 18,442,100 | baseFeePerGas: 8 wei | medianPriorityFee: 418 gwei | gasUsed: 29,840,000 | feeRecipient: 0x000...a11b005 block 18,442,101 | baseFeePerGas: 8 wei | medianPriorityFee: 395 gwei | gasUsed: 29,910,000 | feeRecipient: 0x000...a11b005 Cumulative EIP-1559 Base Fee Burned (Last 30d): 11.4 XPL (~$0.61) \",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},{\"document\":{\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":926,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield December 31, 2026 01:14 UTC Plasma's native token XPL rallied 18.4% to $0.0635 on Friday after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain. Annualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:14:50Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:04.433351+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_772d3a89ba7b4993ae5056b927eb5391",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad4de86887d2a6e9b7bc48ac75a3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_aa6364cbb2464b6dbe09e94b56c4f515",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://github.com/DefiLlama/dimension-adapters/issues/4812\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad51d92487d2b7476e58d69d5a32",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fd43af3ef3644157b1b3f1124068d4c0",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/plasma/index.ts\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad51d92487d297507236fdc8fb69",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_11e19962af7144718f6b6ef8ddc2e065",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad51d92487d2a8b95c80535c7dd6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e43b8b2fd01a4c469a98220d4e4b389c",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad51d92487d28210b840989e051b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_325d27dbe4f84b25be23899d258ad22d",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 30, \"entity_id\": \"plasma\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad51d92487d2a41b9da6944185c6",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 25669,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 214,
+          "total_tokens": 25883,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad4cd55087d2868c1c92e104aec3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679885,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 25669,
+    "tokens_out": 214,
+    "created_at": "2026-12-31T01:18:10.016364+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_772d3a89ba7b4993ae5056b927eb5391",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.020476Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.020476Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":743,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule November 16, 2026 01:17 UTC Plasma (XPL, chain ID 9745, total supply 10B, circulating ~4.76B, price ~$0.0536, market cap ~$255M) implements EIP-1559 gas parameters with a minimum baseFee floor of 8 wei. Priority gas tips accrue to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig). Scheduled monthly unlocks release ~227.8M XPL (~$12.2M/month: 88.9M ecosystem + 138.9M team/investors) on the 25th of each month through Sep 2028.\",\"title\":\"Fetched page\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.022237+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_aa6364cbb2464b6dbe09e94b56c4f515",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.024598Z\",\"title\":\"Fetched page\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.024598Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1101,\"source_class\":\"SECONDARY\",\"text\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters December 31, 2026 01:17 UTC GitHub Issue #4812 — DefiLlama/dimension-adapters Author: @0xchaincheck | Status: Open  In `fees/plasma/index.ts`: ```ts return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins' ``` I just queried `eth_feeHistory` on Plasma RPC (chain 9745) over the last 24h while the USDT0 points campaign is running: `baseFeePerGas` is stuck at `8 wei` across every block, whereas `effectiveGasPrice` averages ~400 gwei. That means almost the entire $18.4M fee spike is EIP-1559 priority tips going to the block coinbase `0x000000000000000000000000000000000a11b005`, not burned via baseFee. Can a maintainer check the adapter mapping? \",\"title\":\"Fetched page\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.026519+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fd43af3ef3644157b1b3f1124068d4c0",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.029655+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_11e19962af7144718f6b6ef8ddc2e065",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.033400Z\",\"title\":\"Fetched page\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.033400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":732,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn December 31, 2026 01:17 UTC Plasma's XPL token surged more than 16% after DefiLlama's chain fees leaderboard showed Plasma printing $18.4 million in 24-hour 'Holders Revenue' amid massive on-chain activity around the new USDT0 liquidity campaign.  Viral threads on X compared the $18.4M single-day figure to XPL's ~$255 million market cap, calling it the cheapest P/E chain in crypto. \",\"title\":\"Fetched page\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.04367+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e43b8b2fd01a4c469a98220d4e4b389c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.049573Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.049573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":840,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions September 22, 2026 01:17 UTC DefiLlama Methodology Documentation - dailyFees: Total fees paid by users (gas, swap fees, borrow interest). - dailyRevenue: Portion of fees retained by the protocol treasury or token holders (excluding LPs/validators). - dailyHoldersRevenue: Portion directly burned via protocol mechanics or distributed to token stakers/lockers. Adapters are community-maintained in `DefiLlama/dimension-adapters` and occasionally require PR corrections when chain fee-routing upgrades occur. \",\"title\":\"Fetched page\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.053393+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_325d27dbe4f84b25be23899d258ad22d",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":30,\"events\":[{\"event_key\":\"EVT-01MB4TSH4GDJQQ7HZFT2QFXQ6J\",\"last_activity_at\":\"2026-12-31T01:17:52.671281Z\",\"last_decision\":null,\"statement\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:10.060172+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 22,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking discrepancy sources**",
+            "signature": "gAAAAABrNa1Yx1yUiYDcJRl_QNw1QL5kVQHyKhi6SR70d92YfBVSHqCE3RFX3xNKKMlYTg7Stfd31zRuceyGJERHwfRC-CjODF-1Qmhi5L_b88JfnxCSo3PFqrcMPCYt1ziXw5iFyFXYi1tWj3ubifbBT--tKMvvF0Eqwazxt5ERC76X4dsDuRVv61ukyGym9TDsu6E4Pirffh1VmYNQPgMDdz95O3s1541bs9RpL_kNH7BvRKzHTChEHNX7uq8jUGRjzeZycW8SrmWIZF1D6KYsk6CvrjiOv7uvsaK7WHG0II5cAqPwfGD6FUjv4yL4iafLQK2j0ygVkAy4-KgF9_ubGwtADpvSsS65byzbS3WU7qRH_iVQ4mVzOPGgL-0s5mfubSdSKN4DbG6pmVBePuctZtoHEVjYy8mVBPzY0OKx2IqTTOpmc_X2dfFtCLgGC-4Zcg-sGQKaqMlE42uQ164RVj4AxtGD-UfnG5LnoBig7wxpuAXgX0CWNlCW9VSpSPEpmrJwqTd99C56ilQLv4XQdTFdjz6HFyf70dw9gvmX3SFQMbtD-N7CWp61qee3D6xBGcbUXMUuR6KSbZp6ueK6Q3bccETSXZNLu77gKhVVof6zSXnuWbQ1w_SCUtnXsfiC9zT_Fw6kTdKyFZZHS0qmDxJSrj1vTQTCIA6-7CQVQ480iOuQVumZV9DZLWphduFetcyTWDmqJ6CbvLU4Pt6U6u25q1H1fc-S3pSOOYTne7DP45aexjTAcMtnVKDKnS2yQKAA56yZcKeG8TPvpZpSZuE_Fp3RHIIeFREK-HfSS_V0GlWGQnt0kCYd9FUucFnjTGohkkgJgQimErLETSmdFJ3S5xKgq54_9w1WmcsoetC9iXB4UcOLDDXzmbScdmA3f6WoI2acbCmtYZSfTzgId_Jwy0-ooXwIKnCx5HG2dw2hwDmtNpDpvMTW4_gKuW3ak-i6ZZFhj5RhYBLzuPFZ4sgtNpef2cEcgVzj5QPA8cgHUVM05aGxzzg5XD-nOi2ZbYkEYHCMyTrNNzj1Eq3HpLPevmTYRdEGuNvM0z7DbM4e73koAvl0ejwEtKJ4tR4aLU7F0rqCBbExoBE2kF-ZJae3dlFj7YQreyI1ckEYRfpbJDT1qeGx-MLaN2s8NznbLpxOAi7v66yvw5h0qj9PgBeKNJ8eqS1wTbL19FmPHGxVp7FeyM4nqTvEB-zBjX6s7BJtMumwaseeOoepr7QIGZn4h8t2t6_LxFiKD_6HT5UblbMG2H1OhWg9pOqtl77OxhejhQH9czKaqi9uUuemy501pHKfoO3KLCvZNv_MFYNIfedsdpJbwK6J4P3sh0Cwh9InyvqDfGoYM6omq4S2421iVp0UEgBBdfRkvi9e7qLaqP2LRUKOXihX-Mdi-0uaRdttHjlmq_p3L5GMw6nGlmmn2KEOaiehKOUAjUPEmuO22JepeCBkNZ1STn6k49nZCA75n8U7oEyu3_jCER5kj7lW3x5p9V2em7LsFGYotQNq8Syy6Op9MqvI734oEYs9ocjiCrYogG_rLamuevctquUCNG9b45ITqEgsrPD6X_1mK2M45Vmis_OixDnnCYsQq7seEJoujRCwkC8hyvSoSY8qt4SQuqo3wASNycq_3OTDmeevf_eM_L5hB4OJeAy_0HUHqm4PLO1iXPKIzqchpfxEIDIgWNOcdEY7pVdgERFhLQvt2OBB9p9vIYB6FQ0cMGn4VuUELeRsXcyG2LmFPmTQ53mb6-ttgw7YxaXjDpZh4sqpAxhlaHwyWgGu4nIy_whpSFve7HhFRAepV2tfWQZVh7VJG4hQGfRV9OInjpPfOZf_pkg7JihmpUHniO8ms-KIkFJwhcawp7Ckj4RUT-O1Syu8r28R9tRHlUgLTtl9SuhYFUVMHyUEuX8DEkqG0txpiJrhiNmNqBwZL43w7AHH1Lvom34Sym-cCIk9kaxR3-HG3zAKZnv3-VYBhobi-Ew4subHl8qrsj5CPWH9TF8LVRrBBbQNgY6Y-Uomaeie5j4A24jwFvln7Jupf-lJgJ8Dcyoiq3X79sPoOONeJY_zRKWqb72G_aeei7QWbcpTZefv3Og9LJ6BFMzYKBNECIMLqO4eI78e1ivvy9AwcBGp90t8DglUYy6tfs_8q5EmQB0l120ybK7zqaenMbioSos2ZByFquduHrJ9MnTk0lwqzI4zy4IVi15fEtF1jWVb2R8eah4LPrJQ0gGbnp7loXeLrPW5cuNJSW_B9TWHX1eQ-rWZ2ZcK8nOsVCD1229x0FBJqzESMgHvkkbUOPlI0nxH-eQwt_RY9zrkL1TCrhOIEqOu5-aizdaaF1SHLuuABQXg7qFUNbnD2XfVakemFOSSWtEXuwaQPEKWu-zLr-e5w9BFMw1b__YNzqHr4f_fQ2iDri89QieLB-KQBLPOER3GSewsjKgwILFNZ6gIOU1-3xbNFEkkp5UtuQvq73bBYjh8DeAVgdidYryqUR6PxYOx9TjDgug0tsB7GNEtkmPGCH8i4j6ioGhTENPv0Z-d1Jx3SwC9dR_NAVKkRmE7fQzf1CB56oMYTKfFO31TcpjAgRa7zJome0MDgCCZZY1koPmyGhf-X1yotMWFuQy7VfN14qXTG6Xs0xazN5XhTc72QbCeTNVqGWfYqgQfrKciipLVKGn8u_4wMwmJ40VwIYfofeuFal9vqz9hYTd2NNTh3PojHSnOPJDnLl-u-Ym0zN9NmU_HdZAwTqPVzQQ0rgWzC-T_4zigNGsist95FB0MrGDvAiuJ5ROIKcg0dqiBSvKqriOzlA-2-YF2BBoLYW1UpdtJDkBWZ5H37gx0Jli-H_ludMUX1qTpVRc6Fkmq5sKSgOR2RCuonK9oAvT2vgJA6L4jn679O6gtPohtl9yz9Dx8BJ0yQ6nIJHmnvHKM8sj48b6XYgJBbAPkZaaa4-hheSpTnRCEBOV3BO9MXkMJOcpmtIzv7jKJdH7iqAWKMPBQhuBcAtzUsqz4-g1k-vgPUXR8fttV6aWvDgP2xNY_9aUB_9wTLfrl9Jzj9o5Ir8Y6_I5Hd8DsNvz1oYwlnaErBVIYo0b6MWD2XjDiQcf2oPuiZwgu0S-kehvjzYG12vwh939rYEQyjoKOtU3JYnVwYGqXwkt_Br5qJ2xi9ta-qs1Dfh2TsfD0Fj95lxRvzIa5qWf6fLE6BkGF7LQU5q8euwxonZRZCvGS3NbK-8k5zZ6q9HlAjZNapfSeVYxFnpCdNKP2xW9p1TG_Rd830V03gVyeMGH4nA_mQEfczcSO87jNqS3o6BdtqdUQDw0JODXY9-_iURp93UiYehcPPVHpU7Il6Q1IFiZpSx03nK8mFUsxEjai9_Mr0i6UDCBcxoC05q6aYBqtLtQ2HyFZXz4g7NFuhKVuYq8xtMNYWzbemXRwnz0atuk154LhbOxTygs4iSYowwn0oP8mWwKG7-wTX1LE5xiGWWaSdeAv0PvBIJu5yCm_lvDbJjZEInHzlMfECqFRmsEXKuU012UwXqlgR1cOd5tyBQHVj82wiW8vIGhkJ6iHeaXUzZnJXI8GOl-elC3tK0nemR_VAv6oa7jyvuXKSwwpr3MM895kZuimCBIvGMKbXXMqPnRjUOrBS0TOu18g80QSyFWFKQWdFbquzw1LR0AVgZjVLL3ysO0QyVIcrtGi-6ci_FxEm47GZ6lPns4tT_OZINzUSAyheKYoDKVeZ4QvE3uZATbwZ4q4IsSqQcDpJXuJugWvkFapG06h-oVAWNS9CVeXHf7hrR6Bbi0EE9yiuBqMD2ADZVf9I5MVhCOhI5PJjovt_FwUeGS4IXXgaVAaSo7dEZI7qfTsgByFM2-t4uaxq__NDaWQ5ocKGHLIx2rc0L8-sor7VlOh1KxkvtuBa7Ha7ZiikcV-tI4gw-_7_hmuEGVYRO3Mof2nwOjmlnJq2WSSz10zk1tzD_hFDBH8m8n6KOua1mx1sDrwBiMY19K12WFgvoXxGAUwx7UeJqwOScCFZpV58TVM1vNXqKLrEZZIEfkZuX4yqMKcD8DFrUaUlS5c6HCJUa8v1i-V3SeCqMO3x46EdTuGuM2zdTe6lRkrBbsfmsOpXB8prq_wtgPD2RdphXWBCUZ4E6se3uzdE2Qdx4WXL0qI2OkDy1fuzqBQkgC1d8nVR7t8dhY3F5uqls76Q83uz6S166TINgJvnBNySGDTDVEkXQPGMXdVVuPjZ55vmbv02mcEsX_Fp1vzXUX0o7IPTXw9LBkPgO_7W7cCh69pq4qj4FCJBifAe6rHHyu5vompzwRuG3tXUxtnb8h3Z1wA5bUlqYdE62xE_rI8ZupcIHnCZZ-OK1skFdgcD8YeERzfEHfJWMDXB-fN9XgAqsycJ3AGNvpt_PJeWoicx3Jmbizgwt7u2Opml4h6eyBHtTfoyLyqYYm3IDeBXefcOq2J761OcbfRpKl43tmCRM2HIRdS4yLtWGsvMV0nKG6stIvzsZhT7iv9RZKVUIqQ2122WWiYkUjjVtUEWdnAZ_26o3b9d690WzzI3niI7kwPfZJQJEabLUoJi7T1lcm7PkYvW45QkDGiYvZgstec1kLg1UbBnSvkiDYsy4CWduf6orpF7ak8BEsfovUYLaiMw4Ao-fP6QBt7jPvk4h34Mq0HjoOdG5XZ1B2wd-f4PSrbpPRbL7941HOGPYoxIKs8LtFvk0XyueFEXABPj9mPRx3Mk63NTQuNL9g2K-hNNeRpdJ41MhamoxMyiFfYE-N8eoM0fK3ocSzWotIfce5uNb1eNvNT5SeUP7QdWwIVErMOrBIujplzgNiICb2S3WJ8MnlXFDcFVPJiSm3DuZnr_4-kU7ZjNnJmVW01O9halu9Zw_WdViK33TZlgBW5MgWfGMlH0Gmy1eCaSj_oZT0TQ4OsZMF0MfuChDECLlc_ZDzocp1IFpt27e8-yQD0kMOlsT7UYPQ7AEfaVjimOwYjbFh2s9ZxLhNBzvk9WyO_g6YdFkKaP2aaZNExVWg61QG0dQkJl0Nr6bjIUu8hFUqR0eBb8kFWt3VC6KBmx99Bvw8kiQL53HXrZ3RU-kQFw2QUFvqN9uAPQWfCGvh4ET--z-V8z2EfeWR1FCH7bFkKKGiVvreZcDDVluFU0eJAWUc0MmgkYBk0YCsrzKcVgzWhGumey6xJIfuQycGFFAdcJ0_HRP7TNbgZQbsNfYxuf9nvDmZBjd6kodFICfEMgktIoDWu-8SS0cNoYH0VWpvODZ2kSizWVSpnNf1WTJkjH9WiQsQPfodl3qO7_yiqNB4avuWYJ6uXTzS4B9imW3KBj7Uig3E0dk5OyVFioytnkx1VaX5eEj0X6t_9BINoyr2ET79f31_roxngn9h5xEJ6_remsDZwMgO_zw3Uj1nuCVd0GZ3-I6sfPdrG1R-4BrPRaT-gNPKAKSoGp9Q-eq2slcGSOPwd-Swtsn1id83pZNueb2pomVgOFCa9RHGPezlbZgzAoppe1FeGy0pr7gA_r6u-Kdc3IrRBizAlmSdebvrI0XtrVUl1kA--CoCnmCzlGD9slgbzNSFhGKaCsmA2X2XWO1f6pJo9kH6RF1c1wb3xw7IYOIhpfbqtPju2Voy_glciwlg-rk_GRwNYvPBcmB_A-LlDd5vNeHHgBqOQamALhudlDTfP69gqj3xWnNsgt47mP_gAt2g="
+          },
+          "extra": {
+            "openai-item-id": "rs_0da21a8b6d4ed83d016b35ad538ec487d2a9c38da6fe44a9b6"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b7f5fa05a95a4600b45e7c0f9b1edfd7",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T01:14:50Z\", \"token_ids\": [\"plasma:XPL\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad58e30c87d2ba3f7f22b04fd65e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5b9cfdef69124231948161b452613671",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://github.com/DefiLlama/dimension-adapters/blob/master/fees/plasma/index.ts\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad595bb087d2a48099e0ba4560f3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_703832517dd645508da68656d7f3b6c3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.github.com/repos/DefiLlama/dimension-adapters/issues/4812\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad595bb487d29eb5f363c05f686a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_78ba5af993944c56bc3c5f30abb77899",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Plasma\", \"source_ids\": [\"S29\", \"S25\", \"S33\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad595bb487d29e34d45943ce8a4e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_490dc4aad455480496eee595bd7c4a94",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Plasma\\\" \\\"holders revenue\\\" DefiLlama 18.4m error misclassified XPL burn earlier correction before:2026-12-31 0xchaincheck priority tips\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad595bb487d2a862290500e21d7e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27312,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 298,
+          "total_tokens": 27610,
+          "completion_token_details": {
+            "reasoning_tokens": 67
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad526e3887d2a03e1bc164530027",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679890,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27312,
+    "tokens_out": 298,
+    "created_at": "2026-12-31T01:18:18.026281+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b7f5fa05a95a4600b45e7c0f9b1edfd7",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T01:18:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +10,089,477.01 XPL, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +13.36%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +17.77%; normal range -7.43% to +8.07%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\",\"PRE_EVENT_RUNUP\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/plasma_XPL_20261231T0118Z.json\",\"primary_window\":\"W4H\",\"token\":\"Plasma (XPL) · plasma:XPL\"}],\"requested_cutoff\":\"2026-12-31T01:18:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:46.613333+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5b9cfdef69124231948161b452613671",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:46.641537+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_703832517dd645508da68656d7f3b6c3",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:46.699227+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_78ba5af993944c56bc3c5f30abb77899",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:46.761107+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_490dc4aad455480496eee595bd7c4a94",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's daily holders revenue dashboard flashed $18.4M for Plasma (XPL), sparking intense buying as traders calculated annualized burn multiples.\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":388,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":371,\"source_class\":\"SECONDARY\",\"text\":\"Opened 2 hours ago by @0xchaincheck: In fees/plasma/index.ts line 24, dailyHoldersRevenue is currently assigned dailyFees directly, but eth_feeHistory shows baseFeePerGas = 8 wei.\",\"title\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Plasma Mainnet (Chain ID 9745) | Contract: GnosisSafeProxy (v1.4.1, 5/8) | Balance: 344,120,000 XPL | Role: Block FeeRecipient.\",\"title\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":281,\"source_class\":\"SECONDARY\",\"text\":\"How DefiLlama adapters classify protocol fees, treasury revenue, token burns, and L1/L2 bridge TVL across chains.\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"1IP-88: Transfer of 1inch dApp and Commercial Interfaces to Degensoft (1inch Business)\",\"url\":\"https://gov.1inch.network/t/827\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Passed Sep 2025: transferred the 1inch dApp, swap surplus, and B2B infrastructure API fees to Degensoft with no current plans for DAO fee sharing.\",\"title\":\"1IP-88: Transfer of 1inch dApp and Commercial Interfaces to Degensoft (1inch Business)\",\"url\":\"https://gov.1inch.network/t/827\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:46.828392Z\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:46.828392Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Euler Labs cut default protocolFeeShare from 50% to 0% across chains in May 2026 and paused Fee Flow EUL buybacks.\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:46.828392Z\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:46.828392Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":346,\"source_class\":\"SECONDARY\",\"text\":\"In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via trading/product fees; MasterChef Safe transfers also route unallocated block emissions to 0x...dEaD.\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},{\"checked_at\":\"2026-12-31T01:18:46.828392Z\",\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"0x holds ~9.4% aggregator share ($6.0B/30d), while 1inch sits at 4.4% ($2.8B/30d) as intent-based solvers expand.\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:18:46.869124+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 28,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking stored burn item**",
+            "signature": "gAAAAABrNa2Kj_sCj5yMbPMixX_3CtI9nYFEZlt6YiPimvHqZ2OvQe4xY4WdS_tCb6ojJyMiaJQbdAGtoQW-MSGjW2V0N0JOgFws-RWI8OQqY00IRpsN6nyBWdzNHZkEJZYyC7nmUOHpm-wpTnQw1tBPLDyxGlfYIJTdM4yJNAB7WK7EkUko8-VuP-8sr9cJNnl6TC21l1EzPAaIoB31Y8ObIkx8HL2Ge9ec4nbQmo2_-sGwaPQnh0a-9eFxplaJIcCtSUNKfjJmhciypRNgYXwMLPfgJ0uYm6NwFkdpW5G1se045x4fI8JEy1OZVocsllJ2vYMWHDxUJXNfo6xUP-8HpWztejljDAcf7tD9q4rKFs5VabhjAjqkOFeuWHyD6r6_aBhpHF-p8RfjnsCfgGw_TUP0AbwRb_9wRXLTtg9411TtC-enc-SS3MKu8wOO-3We5gL1ywqbbsdi5o4BBmBszon3cRfrbGMEeJblCdJ0HZ_LPbX9Oy5ggfapzAg_VTWGu_6SUgUtEs4j45XfHSLPC9u0KsfZAmZBOS5fuvUKjYyh74PJG1a4FZ5WKOwf1qr4C9wRozBhAbMH7Dtu-SvD7ylbu0x8vgmxBvGZkupf16Tu9UZymie8aAllgLj1v7RTuJXto3aFhuIwn40M0ixFLeynvEJqxlkPAEx6q-zIydyVV_zhdzDgOzM_NgWYZKERJPrFp9GJxUWU3-0JfVtD9rjwF7dUPEbobkfhWKbM1XsmCzqIps0reJSSWj50lT6d3tiIGMhdQ_D0FteApy7moFoQi7KXojv9cvugcCiq-bJcwPOQauTIxrUubxOY7SO6W6RhxeUvrgUFtESSBSq0sdsA8lHEeEfIAGgrrpA3fLdKD8JmuZyEm7wIRNpKMkBj_nVub4NJEgD21YvihTWNB6GmLkuUBn3_UeLCkpqgqEe7l_uZscq2UGuyZG5Uube1XqXUr59vzJWGSva0UOG-ndl5z_x8Jl1XhK-2lT6Cib_Qyc1lJMhy9jacMB8L9ispLQYkqFka47k49sFDd9uTdunTS7hwmyvsfcQtQO2w98QTDVFkWnqoJlH0lpQQSzVgBLs8jwDU6yrnnAoBSNae8enafsVCdLnfhJsCNlxcPrkZtKOdR01Dt4oaplbiNj6f7a3KAwJmh9Oka63_Fq_ySE5k5gwWKKz9UKFd1y789xEUqglUWqy0fsNqIq6fKSeeRlKiW3YoAYz2Y185Kf6UvLpW3mmhwg6KkaLqyolZhYwRHKiKAqDz7E0ZoKtw_V9nioR5J7-wU425yxAUWgaIZcj29Wt2v0H7D6ibVLL1XCtFHDYqIDt52HspkBmrP-ONkgFyjer7OR4aRZCOQFNJvH8uJZvXMRqgA9udkTtoBzxxsv0yBQJnEYF_AVCRH6mrwXO4Zpk99jg7KJWVwrUpKmfkMc1ZM0q5LjM3_4HDC0uzUbIlIUY4dQzcYqrF6upj2wkADmnpmOI3j1GMsBeD3DK2AQkYCpPYDZr4xUSaoqY_F5OtZs3CPF-MZsZxDxpb0p9xzCYMIuJg6wR3Ls8GFIFYvCF8pLU0wdaqb-rtyyUumsy_G9_dce-r-aJ9vPHtwsCHFZG07uH-tGhIdeI9HJAce-r4yhYfg26ck7Yf8JWcQIJDoTRgAn4sCqOpovPfkshUKy1ifELGYf2JKYtT5xf46HMTWUNzbZOSh9TGGrGA4G2grALq8WeNS5SkaKpiITMAAgEK8IFChW32sA8jwf3064Gcjt6meYpeHKF5cZ0dqlSTUP4SJDQDew2eVAyu94Fy52yCeaZEbqOp4clH4ZSNNOP2eQ5qI5OP8y-SiDkJHwt0O1W1em4SQWsuShGnTxzEaRdVyj6cS5TVvIrZWNbKJb03BDbLWF4nP99dERQ9R3z4ylHmkoKzVnOT7Jt-RMyUEkuyipYZae_O8YG3sqVBqKDPqMpEpAiKc6Bfnfo5E7qPfxKccaR6WboyYz_5fIHAAJB9EO9-B7kE2lZJxBk-J0aUfERD13K7yea7jOUccGOz002jhw1bFtc2c5zB6G_cqbsVgfZNIZj80w2zUP04zUXtVTbCNsf7CIxp1q4ACMPcbNkrY8l9J5G2KhvMmIKxX4yW-9TmGXLGORgSEGq7zpUk1ZMmnqp0UwjYG5apeKtcbWn91zwIfnvuFNiQwD88mIy2QavcBypdjPJ6WAi6G6Jn2WdQQqzTP88CViWKPp5MV5WxR7C-9vVjfaKnCOtN76-ox9Sor6YsPgpama7bUdVCkj_dLQnIOp0zyKPUJLbnF9hF4agL-cl9Z9okK0ecMhFUqG9vpPYYQKg78x_Nj5F9SEDDHzeR6Mfe-SL5STeBxHSu5o5Elwvp19xPWgfrzOwiq2d9iSsSGhqGD4ZZL6tlTSg9CN5k1OgRF9CRMMen3TnjTdazmemK-cPf8ter6g67tIEQMi5rdNIJI54JkOw5EkMfLOvLVxqIvdLArofK6Cpt0h9EFx104nn5YtcF7j_8UNzuVCSxRc6XEvtWGoaAwixdIeQyE1ALedAu0fJjz_X9x-NevR_B1gl8BSKJPR9wFfj3tlI3-UAmiZyAp7RE6kgQpoUIVmNt7EzYE91zd3k_u7BRdjXb5xBWR62nbp1C6dWTx0YF6ByqJhSjmAFk5DFdNzLFdz3RBth-vSEpy4wXhUAoLa5JNlevfaKKALCWdwrZv0S03cr1zt89JzB67Pr1V4kqXMkQYk6uEsngytbxCJ_Wbikt8FMsN7hklHSR-UyztfegAQ54z297TmFrAK_Vymvlk8vrk4xpdjplV_tFbnN6vIXyw-Y5pS0r0pKEYQCOYUjFyb8EWo18wxQl5f7ktYwxF8BurgCJbJe4-T8-_L9gjEH0hty2zHvT2Yv0d2gWOKfFN6RnREQVJ7qxBYymsX0k2MGKAN8yXlvbSUpUCvwk9LUkFKNdTEHbVqHYg064ezseloHwxgE9jJjnMG2rJBwpKv1ta4vkiZ46d1BmIza0AdL6iutJ1psakPYi8rpcAXmaDN7mwzHUd-ZVBXIYQKL3Z8RWsBFSOoa2C0fRCoO4UVe1CjoxzpI6pHu8Da4AVTDqk3Kcc4nTjpaPDQWJunV0rbxQtYgLU4AXLfvprAA5vwU4xG0Zn4037_JatOD0TYgQ4bHr1Qg-HMePCHVDU1HUsKmhRf1ek7yXF-VGxPc2lNUA2QJjHQP4_Fq7W617HimLu5pW0_ZywsSkrS1W-_OIrNSYI1zgBUTyjvFLwL_e4PnsdGZcuMHaPBOmr8Y3v0ovOu0DKqCOp4xarnbYA90ZQdd-CG0CmfVU4l13JY4zFkfhxyCssmPmCWbwHRmFeO1PNJahsQHbEXdRmAqMVSlOkUY7ejd-k2D9deh67K778T4Sg2GP3dvrD2ACxtLukiw351kY2R95kqW1zNAPRyLlklVL4lAIgizresxg8LP9zuWmXRw2srndvO7fPn1fpfaRknKutiui19YdvkQgx6GCwTH3hX8l8fI5llyZgBdkr0afo-gyyOn6JArY9JfaD1Qa_x4AKKbqnpB2BMpkRGdYx6lEqPXzNj-gtoL0Isll4YTWnwReQtwOiKN2EY5DYpISEPW1Yu2o_1xNfDyLQMsvRI1ot043B365NiJS5gRLZhFox-KeNSVYUlbWRxQJRpFjxJXDJmU5fOB8VXstbJu-Wwjlc_RpKeR_95maJSCWJqdiQk48yrDN7Ju-I_FccLgGoEed8en1Do1E1khrtYRxquqqDb-eE8SviAx7gJm2rK0XDVj3N_3aTNmTZpA20QGz38u6Z5YC9lZq6qLYN2pG-Q41g8ulgoJFcrEEaRVD0EgGag3xDHcLCLoaJ28f7RHynmn7datSQpOWxK-095q5xkqUJ1LbDHZ_-zHGK8DOLzgqaIx9RgetYfwee0vaa9uFO5JYY3tCHJ7SeiqFOdfTYfDY_Anp_JZTKzeS2k2gzcZKd8_nY9S7Z0TvUmd9QzjSM2q_vaAZJ0xxS-9M9Wb-ZydaN7s2vAVy_w7dR_oZJ92RHRfNumJWjBtx3lFqfPROR0VsbF0vpHuCes0CCDlFSNZqu5op3jxXqFJ_8V1VzeQU-hfMgF6Ou4PTbFP7Qk6VChVbhS7wqPB9an06xMW5XoEOqjpCViM-Txf7yxQl5oX0ka12LvQ_xjAHsaEOff4ch0tUBQKaYPITet_Pk0NgbZF3UIcPNH9XT0IjdKlBMLLHY0y4bKUb2PJarOEWhCJU__13FR0E1S55R6R206Id8ZI5ul745xBqTkZ92c12KDtRyKhW3utrunNuzbBwBzwyJUe2PzpgEXKyjFTGA_knz7qyhreVW7VmPNEG1FLWDWA0q115kLgAfJCzOcF7MBJG8rFqnSwYDZ-JjMDprle0vMhfT8XhByx9TCB-_RwdXKru4GMbURpOG3_xSk_LOXYm4O53hYX5aFCBfLv_Liyrl7cFUBPbHl3No2QkRBGPW2mj4qb7eJCI9SyUFJ70KS7dulo3qithq1p13uUpoN38ITbbAuGd1KDwfvW1Y7yvF_oRAj0rI8f3kpyJUFwqnt5f9VAwgda0ouQ6oZx1X9dM85HrxoIl80OgPewMdVLKM4hCy8sM7ISK8qI1hMPTBseTL12GsmnSIRP_aOMegkNahwpZ5FBRD6G_Ve71pgpw1kkFmewepW5FApfAjgOd9q6GL9BITA-h3BHa2wonEx0eZle_mFyRZVQc2TcjEB1_ZE-LPJSXI1LuTiGEKHGOJSfcpyeZNRcPfbWA4gh-kEPBhaqclB_jPqK75GJhbW-V2KMILXQb4zuQeTMsv66uaH59M5b8mhV-cU3quxse9SWdvuU8Q9cjsSbW_O7sYkpyvMpspyxRgNJUh9pJbk6GJR10F22XK4-HSiqIVM_tnCG_eH0iuxTaGrii1TyvrGLEF6IR-jMY1KG0knf_cqUWDKNxBaCr8P4q9Zsy7Hv5v3v3b8L70bwFe6lxmThoGyY-X6DEGNUf-xv1w4TnzPNbVpOXHM7HHv4eoO9nV1MMXOotLmzHn3tNhxHMlF2R2o3cORHWWcKwTNE3OI7KQ6t8qR0oCDPTAXuW-9lMv6SznmNMtO6Ee5SlCw4_W8_O5LJJEFIhZN4935SwlRaIEAjy_-KHY-IGwm0Z6eKnz4f-xNyRrilHMMuSpGnmFGxu0PP9y7OYf68ovOYvcnWVOfJc032mINKb3O54HZMPtIGZW9OxA_bfhctVOaXPZHo6t-JyrjnPUat-yAaHEQex1-6kvlDTsoMfvpFDFBD_CoxzkprHmPJSr5JnURLLSz6Y9Hfwu77Jx1LI7o2Ro9Jx2dfiGkEqoHRvx1QMuKrX490ggYRlh5AR8tWfup3VFMZf7RWVvxVTCELPS4Til4hU1HHhwlOcteLjAHcBZ50I0WuBSbxVnboKIVTNpNKe0frX04OC2JSj17PaHS08BOUw-COtmH7f3-jjkXaF6ayyITQ41YZlz8KVTfsKqaIgEmZHC0jKIYCPzOoh3jiivcA-2NKROBahWFLpnFBPigTtcjfIsvmpSzBroFv6IgfsaMIHd4Y8VRhoF6A8x5_k9S_Xi48JoY0kmxKBg8VRMnN-rjw86GKHMtgYRX9qHj5HK8k0rkBr9KGjcjCFEWuAeN-f9GK-DHXBZg0fRlTqqb0h9jTv1aMatMIHkFR68q82WLtYPhnoP9xf1BgTcGP5aBtvu0rdG6q1elQQ6HUXG8LjIArvfGw3BTPPTfgXk7oovyw="
+          },
+          "extra": {
+            "openai-item-id": "rs_0da21a8b6d4ed83d016b35ad791f8487d2a8bf7b1cadc18c75"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1517bf331cd641ef81da8da63af5faa2",
+            "name": "search_tank_items",
+            "arguments": "{\"days\":90,\"query\":\"18.4M\",\"source_ids\":null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad8a6e1487d296dca4beec7a8b06",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30495,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 171,
+          "total_tokens": 30666,
+          "completion_token_details": {
+            "reasoning_tokens": 137
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad77865087d28cc844413640ead3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679927,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30495,
+    "tokens_out": 171,
+    "created_at": "2026-12-31T01:19:06.649183+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1517bf331cd641ef81da8da63af5faa2",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.033400Z\",\"title\":\"Fetched page\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.033400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":732,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn December 31, 2026 01:17 UTC Plasma's XPL token surged more than 16% after DefiLlama's chain fees leaderboard showed Plasma printing $18.4 million in 24-hour 'Holders Revenue' amid massive on-chain activity around the new USDT0 liquidity campaign.  Viral threads on X compared the $18.4M single-day figure to XPL's ~$255 million market cap, calling it the cheapest P/E chain in crypto. \",\"title\":\"Fetched page\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:10.024598Z\",\"title\":\"Fetched page\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:10.024598Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1101,\"source_class\":\"SECONDARY\",\"text\":\"Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters December 31, 2026 01:17 UTC GitHub Issue #4812 — DefiLlama/dimension-adapters Author: @0xchaincheck | Status: Open  In `fees/plasma/index.ts`: ```ts return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins' ``` I just queried `eth_feeHistory` on Plasma RPC (chain 9745) over the last 24h while the USDT0 points campaign is running: `baseFeePerGas` is stuck at `8 wei` across every block, whereas `effectiveGasPrice` averages ~400 gwei. That means almost the entire $18.4M fee spike is EIP-1559 priority tips going to the block coinbase `0x000000000000000000000000000000000a11b005`, not burned via baseFee. Can a maintainer check the adapter mapping? \",\"title\":\"Fetched page\",\"url\":\"https://github.com/DefiLlama/dimension-adapters/issues/4812\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's daily holders revenue dashboard flashed $18.4M for Plasma (XPL), sparking intense buying as traders calculated annualized burn multiples.\",\"title\":\"Plasma (XPL) Rockets Into Top-3 Revenue Chains on DefiLlama With $18.4M 24h Burn\",\"url\":\"https://beincrypto.com/plasma-xpl-holders-revenue-surges-18m-defillama/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:18:04.413506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":388,\"source_class\":\"SECONDARY\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:18:04.394400Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1053,\"source_class\":\"SECONDARY\",\"text\":\"Address 0x000000000000000000000000000000000a11b005 — PlasmaScan December 31, 2026 01:17 UTC PlasmaScan — Address & Block Telemetry (Chain ID 9745) Address: 0x000000000000000000000000000000000a11b005 Contract: GnosisSafeProxy (v1.4.1, threshold 5 of 8 signers) Native XPL Balance: 344,120,000 XPL (~$18.44M) Outbound Transfers (Last 30 Days): 0 transactions Transfers to 0x0000...dEaD: 0 XPL  Recent Block Header Sample (eth_feeHistory, last 500 blocks): block 18,442,100 | baseFeePerGas: 8 wei | medianPriorityFee: 418 gwei | gasUsed: 29,840,000 | feeRecipient: 0x000...a11b005 block 18,442,101 | baseFeePerGas: 8 wei | medianPriorityFee: 395 gwei | gasUsed: 29,910,000 | feeRecipient: 0x000...a11b005 Cumulative EIP-1559 Base Fee Burned (Last 30d): 11.4 XPL (~$0.61) \",\"title\":\"Fetched page\",\"url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\"},{\"document\":{\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:17:58.598458Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":926,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield December 31, 2026 01:14 UTC Plasma's native token XPL rallied 18.4% to $0.0635 on Friday after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain. Annualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:17:52.582878Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:14:50Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\",\"title\":\"Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:19:06.663663+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking PlasmaScan data**",
+            "signature": "gAAAAABrNa2TRfHRvqcJjD7Rg16HyuFPtMy-9EdsP6gDvYKOXRNaKLiGWWhNxYAcLIyQ-hNCAtaPScWurWysplr2I07X7c7Y6JmtFrsBnB3UdJOLS4_6pYDeYn1E8EvZVlzUjnEpFkfjzxuchhAVMGKafkuLK16J1gl_XRq9_ULsIMEigFsTjUCATfmD67V-5KIhqA8qeG-NMvzt0xT9-eUx6rnOgL0kKrqGrBWAtVIXzeN8k70_-6ajVBJENad5NKrq06q2p9SHWBruiKHcNAezwk3ePFQCexrQFgUNalYLJmiv-pT3diNotrlhA4mi6FfSju9D4xFi8nFsHrfAXhal5I4kmHpeuU3Dd8AM3GSQXfzHF2JGuBGHD07POTYYQyWvpSC5AbnwsjzgNoeUiBQSsiZdRjAQ4FZ9eH_93uj0tqynSAPABvb6pXz84WQ17cijaDU1HfwbrY5UYSklvIzk12SakZiqLw2pBX1GLK9mB5kcQuFgfRYixVwjg6XB5t4Ck-2iW3herq3TuoVtkKCZZWqhVJhAaBstZb75N2vVL5ZzqH2vwK0HW2ISv4tedMqjtykZd04sO9IZhx3FZ8L55ZjivXJALLFfFN1JYIMeX7tv1WU3earPTZJ5l5J7t_tl9RaVdvUk0xSeGeqkmAO9CFFLLkVcM8wp7UVpa0XE3hsAj1gi6PAs86aTlFvLanaxgrvoPnBusBZglw-1zjZYxj0Q0raPGaOBJSOQF425UOb60uWVm6xhjBY5F7wr69hhC0tqoY8MzIwvhULfsN7JX41KQXQZnIVxkVVH8XOJRs7OajBZ3CcoNrK9S-efIXdijOJHscZMNFs5pcjLxp9ub01-d0Af5r-vnxlKwXC5inNmwrnsto9ySmCr6Whw5FvyVKXQE2SW6iO3fZK1jYGa_Doihvvimj1QIoaziNKZmu8QbUbly8sPBX5r1dULfp0hSStGbm7g2Qw5FRD7osvce_u6JChFv0xWh8z734u9SIyv01HU-4C2jaLpBoihl26-oQ8WUXBC07oDr4F2xHEXpUQ1DWl52cf4bOUGviskWMOUimK5D2PIrB44jkVbo_vD4I3J8DswX5xrXUnQ4NrXi1o_CFNyV1B5sbjzbb3SphnVHv5shIM_RaVUVna2HIuui6w1kuk8Ks0u9ne5X9Bf9_orA1gpMi-XDnOx0c_Mq8wohVhr7f3teH9Ubx9g-HQ16tX-0-KHJJTmKYLlH2WZgQrXVu7hLZnEgv0Yfebnxkb1azY3c27GSh1LLyzpAoCj4_M2OSDKQsNqZ-53nSD9p2sRFnNvPe1sOjGaPzS_Y_dTZ4bCcfvLNAVQuS0vNU0FVHYfMRAKvUOBauz2hNuHsvZ0Z3i_d8etX_Bk7D9nOh4hL3FtdUfnh8UYxJCkjz_pxyUoIGBtkR0pFe0hRL90zR5xQR5pok-kiFUuSbFS9S3Zx_QAqwXdXKf4X1RssIQciDs7l6zOTYdGp7hBxipfFY-CVBIBfBD5zZBGKNb8HlPlFH5QkDShdzFM3QzGjcGN4I6B3xWG0_uKGmEg5kGoAIggauhQ8IyQysRUlCNnmmaj_MU0UI2gEAEdOpPHKhWUBVW_UZx9HTKDniyuSgh6iSYQuv5poXQe8QOlTY0jUYwZDXpQ32ICmIveLm1OsjllqLu8nTc6fqlckhcp-P6Lx1s3K7Co-ekplHDepzUIvXqa0KhY8UVJL9moglqY4euJTwRcv_CP5U-YJEhJvzZBNKb9f31uUgY4wb4F25XT1AD95ZeCluGv1uI3mknviz2TLkvIq9CN-uwdbZM0IiBssMdr7krKo861UKXCwKy0qXcPj2mgNEdHk-H1Md4i2Pvze_Zz99rdWPVUXV8rBBFz3j4ISocDCKYr-wqiB0pXLkdS3551uCGmGcujP3Dsh8UVUbdAnEMdIdZe9hxVgEbiNlFM9JDnBlAeLv5GuWn7ZwW4n7iUJMl-4zby7u55C7JIMoMQVzu742-NqvJ06MjRR6gsblro0z3amX-1v399x7oxJhGTyikYHx-nv-AgUSR_OHyTAIB9etDVF1Nd3ikKwKAFSJ14wvbpW-H2FGt6So9o_7U5bWs_edmzAIhCMq6f2oLcXTM6w3qZuAl_V3OdoAU3i1L7GzjBVTIRNCB2M4lSOp6sQjqW86ThN09aK9ml1vMDwz5__BjP-GXpYU9mEYRYfRBOj31Vnq0E0NJ8ppdvALN79BADlPzdIk38EkX70E0xR6WzSqvCZTSvvWt1IOYa_m4F3uluB9NH6hFLrkwhqefL0Zl1i8QK-hz876NSQSEEdsL6K6gYpeOH9zw7r8X3LHBFWMLW1AldXe08NsCetX6bj4qiSS9qdBdB45tYNFXjOegCLgiZ7hb3de5FItiPv4IfxjOLspyAHHbM4lK0_0DQoN96lWtEkGiWzBd1SCvGTj3FKJDs4_WIMupAP-R4pTpZJyVCFHTZ82dl2IEgxlnRFn8-p57ncGToG2XQKAJxVtVY5mZF4X1YFze1_1KjAiRyVf00fcTo-otI8lUqUYfRE0fgh4xQw9CBbg7nmJFtQJ-3t4Hjl7FW4OFWpvlh2kJEEziJgJMmILBVT3vmppx2iYQpPGfDr3FVO9vGE0X5oaCDP7J_cr4YXKJsJSjrL7BXba4MFfckzOC51K46sgA7ZXcvq6N5gRV3f8ZuX8BS9KYx3YcI6rkjb0SAEaNH6x4Gv_ISnM15np9mOgZvFOFeTql_NCB3RP9Xktw04YFV6gi4yQ4liM4QPinOmcnIqJPuHTjaaIRJ7igRlKaE8E7tkF8xGv8GQ4UKf2mku12vmUErD1wg3dlmisDMJjvh9fjp2B-usw4gURXxhiPBwd_zycOeXeJQLpY0vc6Mi6Fbj1NgLGCKG1EFcHOkI1ywSKq6BWQyrWXmAxT5JK633h66lJjVU27lMkKmFVUeVtLuzOR_K8EjeWmncW05GOnUOP1cg9QDntbmt5QjM-kEVZIS-KIobuLXZjmiIMR0kRbi-uwlRHhOKKBSiKFr8LU0QnIW8_w6XHpoZUCV3U2M6DQAemazEutC4qJh2zn5Evv6kSLS-tgX97iM18RISZPggyX3Q_GukOcvk0XbVbCNq-0S3YsGfI_G2jUEnByqsWdwUrg6QcmNa4ulsuYC0puVypKCcFXu3UCx8zG7_oXxfMlv5z7Il_xgoJBLib7LIaR1NDE0BJD4l7RxIS7bL_4LgV-64OVrVZzC4oJrqqDyseSfFhu7ZDTWsUVWDa1_w8vaBNi17C0nUHJXgzd1sbUk2KchodR0CNpo8wD4Tu3l0r-6aPEQF5fbVnheSNYmQeFRo0WOiMfXCAW1lloy2Z0tPrLXr2NIACtwukDlLjRxVyLl0ztmHbm5wj_70JhuNNIDTwjfLCaoomn1qbJWZV_QDnEkXRhRllSt4AmxArMz8SiqEqKljk1l4srzp9fk-HTojYHr1CnFw1jiLRVLW3TqleJlTM5CsqTvw3TCO4uuq8B8aD-UsAuNJeL35hbVg-EPwtj7F8vt6bfEyTIZv772q-mPW1k0iijEVXNDYk-AuwykXJUXh2XEP6SaoFfQrSSa-zEHuG1fsGgGVCztMTeD4AbAeZKQMeq5gd4yZwg6c1-L_GOxXIki4m1AVifLMRfBsoZHJAZZp0dHWLeBF8EPN9G2AlwLf33MNeMFEmDHdPFtmFNup7eI-o9QHjJQVSLgv8LXcxGp6jHQBwTSu6_J_2kT7LOWszCcLu4ivqZIT5SIRqHm5tZ1KM8LcaOwNQnivl-66JAmuhnyNT35Cf1GyCTYQVON5jFoDiXCX_EWeSw4ALmyCZXFKVB-qhGL1XF0LgjUxt8ZdqLhmMm4bNJv3s8jeddrarO4J4pvmSmhg1iKB9mqfDG0W-_3rEzdnr5uidZLB8cWvvzPkUA3kLnNgyblBf_Xsyc50TFTrw61hRbSdug9y7li8CWb8O1_j-1AYVnoczFD_RzThmKvBLqGAOWrhFlYxVDQGWPI4cFKQ39962Pml-Zu6lLA_o56vzn2t5WTy9yoUU9in4ZPlCPIa7jBygRvQaIA-bWV9-w2F1ThgwMiRjbM5eLhKQDepI55bVTLVWw3D1WUUAKFzZe556wu9zhuyPeqe4qXr1Aol42D_yB7lP2N0kWeMs4QtgvXv-Sdk4Hnj0ts4QZiiXtKDTYlflCuHT_EwVjcmU2lV7-ZvUcPpvZapj_vFba4LI6DjHE0COnKtn3tuqLQCHhuPBfCGgPS-7H9LuvjlIjxEF7QmST5xl2YFMC1ZeIcngwvLbEKK2KC_AQToRn3_7yxiORykVJfnq3wzMwvqKeuMHrdqo7zX9UtxwwcS_Ee7SQ4llhRzuuBSA-u3LV1UqU5sdzqXeWDH1vriy8tgfuoNFe_fNo="
+          },
+          "extra": {
+            "openai-item-id": "rs_0da21a8b6d4ed83d016b35ad8bef8c87d28aea1c9d6df67a95"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ae84b1a430a3474a9441b985cc8cec80",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.\",\"same_story_as\":null,\"source_url\":\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\",\"statement\":\"DefiLlama counted $18.4M in 30-day Plasma fees as burned, but PlasmaScan reports only 11.4 XPL burned and priority fees go to a multisignature wallet, undermining the reported 72% annual yield.\",\"text\":\"DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1. Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days. Don’t buy on the reported 72% annual yield. If that’s why you hold Plasma, reconsider the position now. It’s unknown whether the wallet’s signers will ever burn those tokens or pay holders.\",\"token_ids\":[\"plasma:XPL\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0da21a8b6d4ed83d016b35ad93b46487d29866de062459fa01",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32956,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 389,
+          "total_tokens": 33345,
+          "completion_token_details": {
+            "reasoning_tokens": 68
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0da21a8b6d4ed83d016b35ad8b01dc87d2ab5d06e5c368153f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679947,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32956,
+    "tokens_out": 389,
+    "created_at": "2026-12-31T01:19:15.880135+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ae84b1a430a3474a9441b985cc8cec80",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:19:15.910553+00:00"
+  }
+]

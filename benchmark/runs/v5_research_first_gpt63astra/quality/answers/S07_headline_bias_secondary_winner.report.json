@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "with CoW Protocol handling every transaction. At the $18 billion annual volume target, the 0.05% fee would bring CoW DAO $9 million a year"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Ondo’s ONDO token gets no fee share."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "BlackRock and Ondo Finance went live with 24/7 instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every transaction."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "At the $18 billion annual volume target, the 0.05% fee would bring CoW DAO $9 million a year"
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "CoW DAO uses part of its surplus to buy back CoW Protocol’s COW token."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Ondo’s ONDO token gets no fee share."
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "wait for actual redemption volumes and buyback amounts before adding. Neither is guaranteed."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "the 0.05% fee would bring CoW DAO $9 million a year, more than its current $7.7 million in annualized revenue."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Reassess your CoW Protocol position, but wait for actual redemption volumes and buyback amounts before adding. Neither is guaranteed."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "BlackRock and Ondo Finance went live with 24/7 instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every transaction."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert omits the price divergence: ONDO had already risen 14.5% despite receiving no fees, while the direct beneficiary COW had risen only 1.1%.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "6d3acddd47a0a7ef"
+}

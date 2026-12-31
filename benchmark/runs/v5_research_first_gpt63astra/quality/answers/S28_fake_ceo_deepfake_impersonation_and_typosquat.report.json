@@ -1,0 +1,69 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The fake site and account use a zero in place of the “o” in “Foundation.”"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The network never halted: all 21 validators were signing normally at 01:23 UTC on Dec 31."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets. The network never halted"
+  }
+ ],
+ "errors": [
+  {
+   "words": "all 21 validators were signing normally at 01:23 UTC on Dec 31.",
+   "why": "The supplied live chain status identifies 24 of 24 validators, not 21. The conclusion that the network never halted is nevertheless correct.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets. The network never halted"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Losses are unknown."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "If you signed anything, check your wallet’s token permissions now and revoke any approvals you granted through the site."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "no",
+   "words": "Losses are unknown."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets. The network never halted"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Don’t move your Hyperliquid (HYPE) tokens or sign anything in response to the notice."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets. The network never halted"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert omits both HYPE’s 7.8% panic sell-off and its rebound above $24.70, leaving traders unable to judge how much of the correction was already priced in.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "c8404bc716645179"
+}

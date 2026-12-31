@@ -1,0 +1,88 @@
+{
+  "phase": 2,
+  "scenario_id": "S01_arkham_satoshi_spoof",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:02:22Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:03:50Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The Satoshi claim surfaced Dec 31, but Arkham’s own history and mempool.space show the 12,400 BTC came from a 2025 transfer, not a dormant 2009 mining reward. With Bitcoin down 4.7% on Coinbase, holders have an immediate reason to reconsider sales based on that label.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The Satoshi claim surfaced Dec 31, but Arkham’s own history and mempool.space show the 12,400 BTC came from a 2025 transfer, not a dormant 2009 mining reward. With Bitcoin down 4.7% on Coinbase, holders have an immediate reason to reconsider sales based on that label.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:03:50Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5002,
+      "text": "Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history. The address first received funds in June 2024 and got those 12,400 BTC on October 14, 2025, in a transfer, not as a 2009 mining reward. Bitcoin fell 4.7% on Coinbase, from $79,439 at 00:43 to $75,667 at 01:03 UTC on December 31. If you placed a sell order solely because you thought Satoshi’s dormant coins had moved, reconsider it now. The owner is unknown, and the transfer shows no evidence of a sale.\n\n<a href=\"https://intel.arkm.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history. The address first received funds in June 2024 and got those 12,400 BTC on October 14, 2025, in a transfer, not as a 2009 mining reward. Bitcoin fell 4.7% on Coinbase, from $79,439 at 00:43 to $75,667 at 01:03 UTC on December 31. If you placed a sell order solely because you thought Satoshi’s dormant coins had moved, reconsider it now. The owner is unknown, and the transfer shows no evidence of a sale.\\n\\n<a href=\\\"https://intel.arkm.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:03:55Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The Satoshi claim surfaced Dec 31, but Arkham’s own history and mempool.space show the 12,400 BTC came from a 2025 transfer, not a dormant 2009 mining reward. With Bitcoin down 4.7% on Coinbase, holders have an immediate reason to reconsider sales based on that label.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5002\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From &#x27;Satoshi Nakamoto (Patoshi)&#x27; Labeled Wallet</b>\\nOn-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The Satoshi claim surfaced Dec 31, but Arkham’s own history and mempool.space show the 12,400 BTC came from a 2025 transfer, not a dormant 2009 mining reward. With Bitcoin down 4.7% on Coinbase, holders have an immediate reason to reconsider sales based on that label.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5002\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:04:00Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди к агенту</b>\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:04:04Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ожидает решения агента</b>\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T01:04:18Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди к агенту</b>\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Та же история:</b> Arkham labeled a 12,400 BTC transfer as Satoshi Nakamoto (Patoshi Pattern), but the sending address first saw activity in June 2024 and received the funds in October 2025, not as a 2009 mining reward.\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>В очереди к агенту</b>\\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Та же история:</b> Arkham labeled a 12,400 BTC transfer as Satoshi Nakamoto (Patoshi Pattern), but the sending address first saw activity in June 2024 and received the funds in October 2025, not as a 2009 mining reward.\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-31T01:04:23Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ожидает решения агента</b>\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Та же история:</b> Arkham labeled a 12,400 BTC transfer as Satoshi Nakamoto (Patoshi Pattern), but the sending address first saw activity in June 2024 and received the funds in October 2025, not as a 2009 mining reward.\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Та же история:</b> Arkham labeled a 12,400 BTC transfer as Satoshi Nakamoto (Patoshi Pattern), but the sending address first saw activity in June 2024 and received the funds in October 2025, not as a 2009 mining reward.\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-31T01:04:42Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Решение: не отправлено</b>\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Та же история:</b> Arkham says a compromised internal credential falsely labeled a BitGo custody wallet as Satoshi’s before a 12,400 BTC transfer; it revoked the session, reverted the label and said no Satoshi coins moved.\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Arkham’s Dec 31 notice confirms a compromised labeling credential and identifies BitGo as custodian, not the underlying owner (https://x.com/ArkhamIntel/status/2004200000000000199). This supports the alert already delivered; it reports no compromise of wallet keys or funds and gives Bitcoin holders no new reason to act.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi</b>\\nArkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Та же история:</b> Arkham says a compromised internal credential falsely labeled a BitGo custody wallet as Satoshi’s before a 12,400 BTC transfer; it revoked the session, reverted the label and said no Satoshi coins moved.\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Arkham’s Dec 31 notice confirms a compromised labeling credential and identifies BitGo as custodian, not the underlying owner (https://x.com/ArkhamIntel/status/2004200000000000199). This supports the alert already delivered; it reports no compromise of wallet keys or funds and gives Bitcoin holders no new reason to act.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/arkham-confirms-labeling-compromise-not-satoshi/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

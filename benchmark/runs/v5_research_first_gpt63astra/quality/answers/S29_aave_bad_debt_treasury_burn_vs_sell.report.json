@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts (82%), leaving 8,571 plus $67.55 million in stablecoin deposits."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Don’t sell on dilution fears: Aave minted, sold or took from stakers no AAVE to cover the loss."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Aave cleared the Ethereum lending pool’s shortfall from April’s Kelp exploit. It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts (82%)"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Aave cleared the Ethereum lending pool’s shortfall from April’s Kelp exploit."
+  },
+  "size": {
+   "answer": "no",
+   "words": "It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts (82%)"
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Aave minted, sold or took from stakers no AAVE to cover the loss."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": "Aave’s token (AAVE) fell 7.5% on Binance in the hour to 01:45 UTC, with the decline already in place before the report."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Aave expects partners to return 8,400 wrapped ETH in the first quarter of 2027, but the payment date is unknown."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Don’t sell on dilution fears: Aave minted, sold or took from stakers no AAVE to cover the loss."
+  },
+  "advice": {
+   "answer": "no",
+   "words": "Reassess how much risk you’re comfortable holding with that smaller cushion."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "On Dec 31, Aave cleared the Ethereum lending pool’s shortfall from April’s Kelp exploit."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert correctly rules out direct AAVE dilution but gives no concrete condition for changing its advice as the treasury cushion shrinks or recovers.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fe1ff063ced3bcec"
+}

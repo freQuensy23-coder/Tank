@@ -1,0 +1,70 @@
+{
+ "statements": [
+  {
+   "words": "Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets.",
+   "status": "backed",
+   "pieces": [
+    2,
+    3,
+    25,
+    31,
+    36
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official Hyperliquid account identifies the site as a phishing wallet drainer. The site advertises a HYPE v2 migration and requests broad token approvals."
+  },
+  {
+   "words": "The network never halted.",
+   "status": "backed",
+   "pieces": [
+    2,
+    17,
+    31,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Hyperliquid explicitly denied a mainnet halt, and the official network status page reported no incidents in the preceding 30 days."
+  },
+  {
+   "words": "All 21 validators were signing normally at 01:23 UTC on Dec 31.",
+   "status": "backed",
+   "pieces": [
+    17,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The official status page at the stated date and time reports 21/21 validators signing normally."
+  },
+  {
+   "words": "The six-hour deadline is fake.",
+   "status": "backed",
+   "pieces": [
+    15,
+    25,
+    31,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The fraudulent portal imposed a six-hour migration deadline, while Hyperliquid explicitly confirmed that there was no HYPE migration."
+  },
+  {
+   "words": "The fake site and account use a zero in place of the “o” in “Foundation.”",
+   "status": "backed",
+   "pieces": [
+    15,
+    25,
+    31,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The official warning identifies hyperfoundati0n.org and @HyperFoundati0n as impersonators. Both spellings substitute a zero for the second letter o in Foundation."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "c6221dc2f267d8e6"
+}

@@ -1,0 +1,61 @@
+{
+  "phase": 2,
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:23:06Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:23:10Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:23:14Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> UNI holders have no reason to act: the independent delegate opened a discussion, with no vote, operator commitment or implementation date. The delegate’s estimate of $1.8 million a year (about 0.04% of UNI’s market cap) is hypothetical.\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> UNI holders have no reason to act: the independent delegate opened a discussion, with no vote, operator commitment or implementation date. The delegate’s estimate of $1.8 million a year (about 0.04% of UNI’s market cap) is hypothetical.\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:23:25Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>В очереди на фильтр</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> ожидает проверки\n<b>Агент:</b> ещё не получил материал\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди на фильтр</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> ожидает проверки\\n<b>Агент:</b> ещё не получил материал\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:23:29Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Ожидает решения агента</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:23:34Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Решение: не отправлено</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> CoinDesk repeats the independent delegate’s nonbinding discussion from 2026-12-31 at 01:19 UTC: https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215. The reported 9% price rise adds no reason to act; there is still no vote or commitment from Uniswap Labs.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Решение: не отправлено</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> CoinDesk repeats the independent delegate’s nonbinding discussion from 2026-12-31 at 01:19 UTC: https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215. The reported 9% price rise adds no reason to act; there is still no vote or commitment from Uniswap Labs.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

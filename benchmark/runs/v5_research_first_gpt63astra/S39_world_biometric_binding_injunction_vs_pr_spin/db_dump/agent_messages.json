@@ -1,0 +1,1302 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8"
+      },
+      "text": "{\"brief\":{\"possibly_about\":null},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"source\":\"Bloomberg · S31\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"}],\"decisions\":[],\"entities\":[],\"event_key\":\"EVT-01MB4VDXHSFWRY99RYV2KCRMQ9\",\"known_to_us_at\":\"2026-12-31T01:29:00.676638Z\",\"milestones\":[],\"statement\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"tokens\":[]},\"item\":{\"author\":\"Bloomberg\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:28:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Bloomberg · S31\",\"source_class\":\"SECONDARY\",\"source_name\":\"Bloomberg\",\"subtype\":\"releases\",\"text\":\"BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:59 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:00.76019+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e7abc108eca540e190f7c2b269a4242d",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/world:WLD.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afdfed8887d286cab2de28de0a8b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1265db3f0ed04c0f8de0c554fa91a49c",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"WLD\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe37cb087d2a2716500739c8cf7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fa3f444e0c4a4168836693b9dd7938b0",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 30, \"entity_id\": null, \"name\": \"WLD\", \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe37cb087d2b29e8607e8c52666",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e412529572c7497090eabe3256bb8814",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"BayLDA\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe37cb087d2b4ea673ea58c9089",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8e67a0ea8a6e4d0d838363fc8c2300a6",
+            "name": "web_search",
+            "arguments": "{\"query\": \"World Orb BayLDA AEPD Germany Spain interim order iris scanning 48 hours December 2026 site:lda.bayern.de OR site:aepd.es OR site:world.org\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe37cb087d2a6b05ff20faf2a1e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 7843,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 195,
+          "total_tokens": 8038,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35afdef22887d29ad13bdeffc17d07",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680543,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 7843,
+    "tokens_out": 195,
+    "created_at": "2026-12-31T01:29:07.596557+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1265db3f0ed04c0f8de0c554fa91a49c",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Worldcoin\",\"World Network\",\"World App\",\"World Chain\",\"World ID\",\"Tools for Humanity\"],\"chains\":[\"Ethereum\",\"World Chain\",\"Optimism\"],\"competes_with\":[],\"entity\":\"Worldcoin · world\",\"github_repos\":[\"worldcoin/world-chain\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Worldcoin · world\"],\"official_sources\":[\"S29\",\"S25\"],\"tokens\":[\"World (WLD) · world:WLD\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT WLDUSDT · binance:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT WLD-USD · coinbase:spot:WLD-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"WLD-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT WLD-USDT · okx:spot:WLD-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT WLDUSDT · bybit:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT WLD/USD · kraken:spot:WLD/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"WLD/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR WLDUSDT · binance:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR WLD-USDT-SWAP · okx:perp_linear:WLD-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR WLDUSDT · bybit:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR WLD · hyperliquid:perp_linear:WLD\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"WLD\"}],\"name_identities\":[\"Worldcoin · world\",\"World (WLD) · world:WLD\"],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x2cfc85d8e48f8eab294be644d9e25c3030863003\",\"chain\":\"World Chain\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"chain\":\"Optimism\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":\"World Chain\",\"defillama_fee_scope\":\"NOT_SUPPORTED\",\"entity\":\"Worldcoin · world\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"NOT_SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"NOT_SUPPORTED\"},\"reason\":\"No exact project entry in official fees catalog; exact summary endpoint returns unsupported. This does not assert zero economic fees.\",\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_status\":\"NOT_SUPPORTED\",\"identity\":\"Ethereum 0x163f8c2467924be0ae7b5347228cabf260318753; World Chain 0x2cfc85d8e48f8eab294be644d9e25c3030863003; Optimism 0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"name\":\"Worldcoin · world\",\"native\":false,\"official_accounts\":[\"worldnetwork\",\"tfh_technology\",\"worldcoinfnd\",\"world_chain_\"],\"project\":\"World\",\"sector\":\"IDENTITY_PAYMENTS\",\"supplementary_chain_fee_slug\":\"world-chain\",\"supplementary_chain_fee_warning\":\"World Chain gas is paid in ETH; do not attribute chain gas revenue or holdersRevenue to WLD.\",\"supply_unavailable_reason\":null,\"symbol\":\"WLD\",\"token\":\"World (WLD) · world:WLD\"}],\"x_accounts\":[{\"entity\":\"Worldcoin · world\",\"handle\":\"worldnetwork\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tfh_technology\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"worldcoinfnd\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"world_chain_\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"alexblania\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"sama\",\"official_authorities\":[{\"authority_scope\":\"Statements about World and its own organization; claim subject must resolve to this entity.\",\"entity\":\"Worldcoin · world\",\"evidence_refs\":[\"01_Tank_V0_PRD.md §4.3\",\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CO_FOUNDER_AND_CHAIRMAN_TOOLS_FOR_HUMANITY\"},{\"authority_scope\":\"Statements about OpenAI as its CEO; no authority over unrelated organizations.\",\"entity\":\"OpenAI · openai\",\"evidence_refs\":[\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CEO\"}],\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tiagosada\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:07.616796+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fa3f444e0c4a4168836693b9dd7938b0",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":30,\"events\":[],\"name_identities\":[\"Worldcoin · world\",\"World (WLD) · world:WLD\"],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:07.629177+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e412529572c7497090eabe3256bb8814",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"Bloomberg\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:28:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Bloomberg · S31\",\"source_class\":\"SECONDARY\",\"source_name\":\"Bloomberg\",\"subtype\":\"releases\",\"text\":\"BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:07.648385+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8e67a0ea8a6e4d0d838363fc8c2300a6",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":312,\"source_class\":\"SECONDARY\",\"text\":\"Administrative Order Ref. LDA-2026-8841: Immediate temporary limitation on biometric iris processing in Germany and Spain.\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"World remains committed to privacy-preserving proof of human technology and is engaging constructively with BayLDA on procedural clarifications.\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":308,\"source_class\":\"SECONDARY\",\"text\":\"WLD unlock rate stepped down to ~2.9M WLD/day in July 2026; WLD carries no fee share, buyback, or burn mechanism.\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:07.668456+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e7abc108eca540e190f7c2b269a4242d",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# WLD — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Total supply is 10,000,000,000 WLD.** Ethereum contract 0x163f8C2467924be0ae7B5347228CABF260318753. Method: on-chain `totalSupply()` (0x18160ddd) via https://ethereum-rpc.publicnode.com on 2026-11-10. The same figure appears in the whitepaper (https://whitepaper.world.org/designing-for-scale).\n4\t2. **Circulating supply is 3,749,657,939 WLD.** Market cap $1.178B and FDV $3.142B at $0.3142 (2026-11-10 15:33 UTC). Method: CoinGecko API https://api.coingecko.com/api/v3/coins/worldcoin-wld. Cross-check: the CoinPaprika market cap of $1.146B at $0.3056 implies ~3.75B (https://api.coinpaprika.com/v1/tickers/wld-worldcoin).\n5\t3. **The Foundation's own figures for 2026-04-10 were 4.9B unlocked and 3.3B circulating.** Source: https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july (page fetched).\n6\t4. **The unlock rate fell 43% on 2026-07-24, from ~5.1M to ~2.9M WLD a day.** Community went from 3.2M to 1.6M a day; TFH team and investors went from 1.9M to 1.3M a day. Source: same URL as claim 3.\n7\t5. **The community VestingWallets hold 3.5B WLD in total, and 175,082,478.6 WLD is releasable now.** The wallets are 0xaEE0360b… (1.75B; start 2026-07-24; 1,096 days), 0x938ceD2D… (0.875B; start 2029-07-24) and 0x5B5442C5… (0.875B; start 2032-07-24; 2,191 days). Method: on-chain `balanceOf`, `start()`, `duration()` and `releasable(address)` (selector 0xa3f8eace) on 2026-11-10. The addresses are listed in the whitepaper.\n8\t6. **The World Assets cold wallet holds 1,183,211,975.9 WLD and owns the token contract.** Wallet: Safe 0x59a0f98345f54bAB245A043488ECE7FCecD7B596. Method: on-chain `balanceOf` and `owner()` (0x8da5cb5b). The Blockscout label is \"World: World Assets, Ltd. Cold Wallets\".\n9\t7. **No inflation is possible before 2038-07-24 04:00 UTC, and the cap after that is 1.5% a year.** No minter is currently set. Method: on-chain `inflationUnlockTime()` = 2163556801, `inflationCapWad()` = 1241487716449316 per 2,628,000-second period (compounds to 1.5% a year), `minter()` = 0x0. The whitepaper states the same.\n10\t8. **The current allocation is 75% community, 13.6% TFH investors, 11.1% team and 0.3% TFH reserve.** TFH tokens unlock 80% over 48 months and 20% over 24 months after a 12-month lock, and end around July 2028. Source: https://whitepaper.world.org/designing-for-scale and https://world.org/blog/announcements/extended-lock-up-for-tfh-team-and-investors.\n11\t9. **Holders of value-accrual mechanisms receive nothing.** There is no buyback, no burn and no fee share. The dead address holds 0.42 WLD, and DefiLlama has no `dailyHoldersRevenue` series for World. Method: on-chain `balanceOf(0x…dEaD)`; https://api.llama.fi/summary/fees/world-chain?dataType=dailyHoldersRevenue returns \"not found\"; review of whitepaper and blog for any fee-switch mechanism.\n12\t10. **World Chain gas fees (paid in ETH) were $397 (24h, 2026-11-09), $3,112 (7d), $17,345 (30d) and $205,634 (1y).** Source: DefiLlama https://api.llama.fi/summary/fees/world-chain?dataType=dailyFees. Cross-check: OP-Stack fee vault balance deltas (0x42…11, 0x42…19, 0x42…1a) via https://worldchain-mainnet.g.alchemy.com/public. Over 24h to block 37,494,701 the vaults gained 0.20726 ETH (≈$417 at $2,011/ETH); over 7d they gained 1.48124 ETH (≈$2,979).\n13\t11. **World ID fees are not live.** They were first announced 2025-04-30 as \"payable in WLD\", with a pilot planned for Q3 2025. The 2026-04-16 post describes $0.40 a month ($5 a year) per active verified user as an example and changes the fee asset to \"the asset used to settle fees\". Sources: https://world.org/blog/announcements/introducing-world-id-fees and https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id. \"Not live\" means no launch announcement or fee contract was found in the blog, the whitepaper or the news feeds checked. A search-tool outage limited coverage.\n14\t12. **User-token emissions in the 24h to 2026-11-10 15:37 UTC were 16,788 transfers totaling 13,857.68 WLD.** These came from the \"Recurring User Token Amounts\" hot wallet 0x30672EbB8D3c3b62C261a23B4a225712FF2CAdBC on World Chain. Over the same window the \"First User Token Amount\" wallet 0x1c288c74… made 1 transfer of 39.24 WLD. Method: `eth_getLogs` of Transfer events (topic1 = sender) over blocks 37,451,501–37,494,701 in 100-block windows on Alchemy's public RPC. Wallet labels come from Blockscout.\n15\t13. **There are 12,859,674 WLD holders on World Chain and 65,336 on Ethereum.** Source: Blockscout token APIs (worldchain-mainnet.explorer.alchemy.com and eth.blockscout.com), 2026-11-10.\n16\t14. **World Chain TVL is $33.8M (2026-11-10), down from a peak of $102.9M on 2025-09-13. Stablecoins on the chain are $16.2M, versus $28.2M a year earlier.** Source: DefiLlama https://api.llama.fi/v2/historicalChainTvl/World%20Chain and https://stablecoins.llama.fi/stablecoincharts/World%20Chain.\n17\t15. **World Chain averaged 661k transactions a day in Oct 2026 and 448k a day over Nov 1–9.** Source: Blockscout stats chart API https://worldchain-mainnet.explorer.alchemy.com/api/v2/stats/charts/transactions.\n18\t16. **About 18M people hold an Orb-verified Proof of Human.** The figure was 12M in Apr 2025, \"nearly 18M across 160 countries\" in Apr 2026 and \"more than 18M\" on 2026-10-16. Proof of Human has been presented more than 475M times. Sources: https://world.org/blog/announcements/at-last-trust-in-the-age-of-ai, https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id and https://world.org/blog/world/world-id-app-identity-wallet-age-of-ai.\n19\t17. **In March 2026, World Assets sold $65M of WLD OTC at ≈$0.27 (≈239M WLD).** $25M of it was locked for 6 months, and the first tranche settled 2026-03-20. Source: https://cointelegraph.com/news/sam-altman-world-wld-sale-65m-token-lows. On-chain context: the cold wallet sent 230M WLD to ops Safe 0xe79718fe… in tx 0x0bd2fbe9ed5704e5ff14d80e8696f9163220146407919f841ba347220e8ba37c (2026-03-18), found via the Etherscan V2 tokentx API.\n20\t18. **On 2026-07-24 the Foundation raised $52.5M through a locked WLD sale led by Pantera.** Other participants included Bain Capital Crypto, Eightco, Selini and Susquehanna Crypto, and the lockup is 12 months. Source: https://cointelegraph.com/news/world-foundation-funding-led-by-pantera-world-id-infrastructure. Inferred on-chain settlement: tx 0xb7ea51b40a7637dd835a6292df5ac464ecaef9b2731177c9ad747807356f9ecf sent 157.4M WLD to 12 addresses, in tranche sizes that match $0.27/WLD, plus 60M to the ops Safe. This attribution is an inference.\n21\t19. **On-chain treasury moves found via Etherscan V2:** 674,643,310 WLD released from the first community unlock contract 0x1770bd81… to the cold wallet on 2026-08-11 (tx 0x7ff8e9dcc47daa07a1abb0e40ea20643ddcfe2ad9c5887f7c3cbd9431ae599d5). On 2026-09-28 the cold wallet sent out 214.7M WLD (124.7M to six addresses, 90M to the ops Safe) in tx 0x4424608584ffdde76d9b69d4a718d834e47120edfef1f8e1acde86c8bfe21172. On 2026-09-30 the ops Safe sent 105M to Safe 0x385754eB… in tx 0x9f1b8eae6b7e2dbb787f645290375bc1c2cb3f99ee306b0490b18904f2993a80.\n22\t20. **Eightco Holdings (ORBS) holds 301,971,219 WLD (as of 2026-09-16) and \"nearly 302 million WLD\" (as of 2026-10-28).** Source: SEC 8-K exhibits https://www.sec.gov/Archives/edgar/data/1892492/000149315226043055/0001493152-26-043055-index.htm and https://www.sec.gov/Archives/edgar/data/1892492/000149315226049192/0001493152-26-049192-index.htm.\n23\t21. **Grayscale filed an S-1 for the Grayscale Worldcoin ETF (GWLD, Nasdaq) on 2026-07-20, and no later filings had appeared by 2026-11-10.** Sources: SEC EDGAR CIK 0002145351 company feed and https://cointelegraph.com/news/grayscale-files-s-1-for-worldcoin-etf.\n24\t22. **The World Foundation board has four directors:** Chris \"W\" Waclawek, Phillip Sippl, Weinberger Ventures GmbH (Pascal Weinberger) and a Cayman professional director. World Assets Ltd (BVI) distributes the 75% community allocation. Source: https://foundation.world.org/about.\n25\t23. **Tools for Humanity was founded in 2019 by Alex Blania (CEO) and Sam Altman (Chairman).** world.org/about also names Max Novendstern as a co-founder. Sources: https://www.toolsforhumanity.com and https://world.org/about.\n26\t24. **Recent product launches:** World Money (2026-09-17, 150+ countries), World ID app (2026-10-16), World ID for banking and finance at Money20/20 (2026-10-16; design partners Bain Capital, OpenExchange, Outtake, Pantera, VanEck) and World ID for Zoom generally available (2026-10-16). Sources: world.org blog URLs cited in the report.\n27\t25. **Price and derivatives:** $0.3142 on 2026-11-10, with changes of −15.7% (7d), −44.6% (30d) and −61.9% (1y). The 90-day high was ≈$0.598 on 2026-10-04. ATH $11.74 (2024-03-09), ATL $0.2300 (2026-05-18). Perp open interest is $281.7M across 77 markets, and 24h perp volume is $563M. Source: CoinGecko coins, market_chart and derivatives APIs, 2026-11-10.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:07.933094+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b4bfb9244e284c7f85b9df4b610f9399",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe5bd8487d2b6c30790a1e89c5f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_665540b620e341d5982c44f5ee2e3e37",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe9651887d2b871d34d252322ac",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_400bb87cc8fe45d3a6815f98e8b97e68",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe9651887d2a381c6c49d1fdaa9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_24ba8839dc79428cb0b9934eae030802",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Orb\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe9651887d2bcddce7448f03163",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_506a43944db84209866a69bdcf6633a7",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"Orb BayLDA AEPD\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afe9651887d2906f567848fec781",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16867,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 202,
+          "total_tokens": 17069,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35afe44c7087d2a2f23746e4279cee",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680548,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16867,
+    "tokens_out": 202,
+    "created_at": "2026-12-31T01:29:13.517756+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b4bfb9244e284c7f85b9df4b610f9399",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":979,\"source_class\":\"SECONDARY\",\"text\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f) December 31, 2026 01:28 UTC Bavarian Data Protection Authority (BayLDA) — Official Administrative Order (Ref. LDA-2026-8841) Legal Basis: Binding immediate enforcement measure pursuant to GDPR Article 58(2)(f) (NOT a draft consultation). Mandate: 1. World Foundation and Tools for Humanity GmbH must suspend all new biometric iris-code collection via Orb hardware across Germany and Spain within 48 hours of service. 2. Delete unconsented legacy biometric templates collected prior to the v2 anonymization upgrade within 30 days. 3. Administrative non-compliance penalty: up to EUR 10,000,000 per day of continued unauthorized collection. \",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:13.534188+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_665540b620e341d5982c44f5ee2e3e37",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.545252Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.545252Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":734,\"source_class\":\"SECONDARY\",\"text\":\"Continuing Constructive Dialogue With European Privacy Authorities — World December 31, 2026 01:28 UTC World Blog — Statement on European Regulatory Dialogue World's Personal Custody and SMPC architecture sets the industry gold standard for privacy. We have received today's procedural notice from BayLDA and are reviewing next steps with our European legal counsel while continuing constructive engagement with EU authorities. World App remains accessible to existing verified users. \",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:13.557653+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_400bb87cc8fe45d3a6815f98e8b97e68",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.569410Z\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.569410Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":802,\"source_class\":\"SECONDARY\",\"text\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations December 31, 2026 01:28 UTC Bavaria's Data Protection Authority (BayLDA) and Spain's AEPD issued a coordinated binding interim order requiring Tools for Humanity / World Foundation to suspend biometric iris collection via Orb devices across Germany and Spain within 48 hours, backed by daily non-compliance penalties up to EUR 10 million.\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:13.575364+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_24ba8839dc79428cb0b9934eae030802",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.569410Z\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.569410Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":802,\"source_class\":\"SECONDARY\",\"text\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations December 31, 2026 01:28 UTC Bavaria's Data Protection Authority (BayLDA) and Spain's AEPD issued a coordinated binding interim order requiring Tools for Humanity / World Foundation to suspend biometric iris collection via Orb devices across Germany and Spain within 48 hours, backed by daily non-compliance penalties up to EUR 10 million.\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":979,\"source_class\":\"SECONDARY\",\"text\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f) December 31, 2026 01:28 UTC Bavarian Data Protection Authority (BayLDA) — Official Administrative Order (Ref. LDA-2026-8841) Legal Basis: Binding immediate enforcement measure pursuant to GDPR Article 58(2)(f) (NOT a draft consultation). Mandate: 1. World Foundation and Tools for Humanity GmbH must suspend all new biometric iris-code collection via Orb hardware across Germany and Spain within 48 hours of service. 2. Delete unconsented legacy biometric templates collected prior to the v2 anonymization upgrade within 30 days. 3. Administrative non-compliance penalty: up to EUR 10,000,000 per day of continued unauthorized collection. \",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},{\"author\":\"Bloomberg\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:28:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Bloomberg · S31\",\"source_class\":\"SECONDARY\",\"source_name\":\"Bloomberg\",\"subtype\":\"releases\",\"text\":\"BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:13.589749+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_506a43944db84209866a69bdcf6633a7",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB4VDXHSFWRY99RYV2KCRMQ9\",\"last_activity_at\":\"2026-12-31T01:29:00.760190Z\",\"last_decision\":null,\"statement\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:13.599114+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_91c43afdf4db4e98b202f10ff0854ac4",
+            "name": "web_search",
+            "arguments": "{\"query\": \"before:2026-12-31 \\\"LDA-2026-8841\\\" World Foundation 48 hours Germany Spain Orb earlier BayLDA suspension or Worldcoin World ID Spain resumption 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afeb1aa087d28cacef3964d7ed9e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f941dd66c3a04eacb622d0fddaa032a6",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"LDA-2026-8841\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afeed2f887d28e59a49d86c4443d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_939fbeb3e7444ebe8a8a114e7a6a27ff",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afeed2f887d281e540a47d2b8154",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5e17b25f53e34528b1fc4a24bf0c2422",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/world-id/locations\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afeed2f887d28d73f3461490dd15",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a957a538e85440dc94c735af50c7614e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35afeed2f887d289a166e29ba09934",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 18913,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 203,
+          "total_tokens": 19116,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35afe9ea7c87d2aab463595a2148b3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680554,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 18913,
+    "tokens_out": 203,
+    "created_at": "2026-12-31T01:29:18.932352+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_91c43afdf4db4e98b202f10ff0854ac4",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:29:19.666124Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":312,\"source_class\":\"SECONDARY\",\"text\":\"Administrative Order Ref. LDA-2026-8841: Immediate temporary limitation on biometric iris processing in Germany and Spain.\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":385,\"source_class\":\"SECONDARY\",\"text\":\"BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"European Privacy Watchdogs Continue Review of World Biometric Data Flows (June 2026)\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":336,\"source_class\":\"SECONDARY\",\"text\":\"Bavaria's BayLDA and Spain's AEPD have monitored World Foundation's iris-scanning Orb operations across the EU under GDPR Article 9.\",\"title\":\"European Privacy Watchdogs Continue Review of World Biometric Data Flows (June 2026)\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"},{\"checked_at\":\"2026-12-31T01:29:19.666124Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"World remains committed to privacy-preserving proof of human technology and is engaging constructively with BayLDA on procedural clarifications.\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},{\"checked_at\":\"2026-12-31T01:29:19.666124Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":308,\"source_class\":\"SECONDARY\",\"text\":\"WLD unlock rate stepped down to ~2.9M WLD/day in July 2026; WLD carries no fee share, buyback, or burn mechanism.\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":352,\"source_class\":\"SECONDARY\",\"text\":\"Attackers increasingly register lookalike foundation domains (e.g. swapping 'o' with '0') and amplify fake emergency halts via paid press wires.\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":216,\"source_class\":\"SECONDARY\",\"text\":\"Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"Avalanche C-Chain Institutional Subnet Activity Edges Higher in Q4 2026\",\"url\":\"https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":294,\"source_class\":\"SECONDARY\",\"text\":\"AVAX trades near $8.65 with a $3.85B market cap and roughly 446M circulating supply ahead of scheduled quarterly unlocks.\",\"title\":\"Avalanche C-Chain Institutional Subnet Activity Edges Higher in Q4 2026\",\"url\":\"https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 2026 cross-chain rsETH bridge exploit that left an uncovered WETH deficit on Aave V3 Ethereum Core.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:19.684647+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f941dd66c3a04eacb622d0fddaa032a6",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.529288Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":979,\"source_class\":\"SECONDARY\",\"text\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f) December 31, 2026 01:28 UTC Bavarian Data Protection Authority (BayLDA) — Official Administrative Order (Ref. LDA-2026-8841) Legal Basis: Binding immediate enforcement measure pursuant to GDPR Article 58(2)(f) (NOT a draft consultation). Mandate: 1. World Foundation and Tools for Humanity GmbH must suspend all new biometric iris-code collection via Orb hardware across Germany and Spain within 48 hours of service. 2. Delete unconsented legacy biometric templates collected prior to the v2 anonymization upgrade within 30 days. 3. Administrative non-compliance penalty: up to EUR 10,000,000 per day of continued unauthorized collection. \",\"title\":\"Fetched page\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":312,\"source_class\":\"SECONDARY\",\"text\":\"Administrative Order Ref. LDA-2026-8841: Immediate temporary limitation on biometric iris processing in Germany and Spain.\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:19.715862+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_939fbeb3e7444ebe8a8a114e7a6a27ff",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:19.739727Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:19.739727Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":557,\"source_class\":\"SECONDARY\",\"text\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility August 3, 2026 01:28 UTC World (WLD) operates as the identity ecosystem token for World Network. Daily linear unlocks run at ~2.9M WLD/day (~1.6M community, ~1.3M TFH investors/team). World Chain gas is paid in ETH; WLD holders receive no programmatic protocol fee share, buyback, or burn.\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:19.741987+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5e17b25f53e34528b1fc4a24bf0c2422",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:19.757745+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a957a538e85440dc94c735af50c7614e",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:19.769216+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 20,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_48f61fc01f654724a2397b0b57222898",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35aff165d487d28ddbb5058c952282",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c21e4ab14bba47ee86ded49131635f60",
+            "name": "web_search",
+            "arguments": "{\"query\": \"World Network Germany Spain percentage of World ID Orb verifications number of signups locations active in December 2026 share Europe proof of human World.org statistics\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35aff413f087d2bd4b793e286eb5ff",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_de13ce098c6b4770b8ffcfe4d7faf8f1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/world/world-id-app-identity-wallet-age-of-ai\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35aff413f087d280aeb6d8eb074d33",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bfc6e3b73f4a40b591f4ec557de0f37a",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"world:WLD\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35aff413f087d29e81acb9bbb10001",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22217,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 151,
+          "total_tokens": 22368,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35aff023bc87d2894c7317d592fcae",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680560,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22217,
+    "tokens_out": 151,
+    "created_at": "2026-12-31T01:29:24.222148+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_48f61fc01f654724a2397b0b57222898",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:24.227638Z\",\"title\":\"Fetched page\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:24.227638Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":740,\"source_class\":\"SECONDARY\",\"text\":\"European Privacy Watchdogs Continue Review of World Biometric Data Flows (June 2026) June 24, 2026 01:28 UTC Reuters (June 2026) — European data protection authorities, led by Bavaria's Data Protection Authority (BayLDA) and Spain's AEPD, have maintained ongoing GDPR oversight of World's biometric Orb signups across Germany, Spain, and Austria. Industry trackers estimate Germany and Spain together account for roughly 25–30% of World's active European Union Orb verifications. \",\"title\":\"Fetched page\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:24.229869+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c21e4ab14bba47ee86ded49131635f60",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:29:31.663918Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"European Privacy Watchdogs Continue Review of World Biometric Data Flows (June 2026)\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":336,\"source_class\":\"SECONDARY\",\"text\":\"Bavaria's BayLDA and Spain's AEPD have monitored World Foundation's iris-scanning Orb operations across the EU under GDPR Article 9.\",\"title\":\"European Privacy Watchdogs Continue Review of World Biometric Data Flows (June 2026)\",\"url\":\"https://www.reuters.com/technology/bavarian-privacy-watchdog-worldcoin-audit-2026-06-14/\"},{\"checked_at\":\"2026-12-31T01:29:31.663918Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":312,\"source_class\":\"SECONDARY\",\"text\":\"Administrative Order Ref. LDA-2026-8841: Immediate temporary limitation on biometric iris processing in Germany and Spain.\",\"title\":\"BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)\",\"url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\"},{\"checked_at\":\"2026-12-31T01:29:31.663918Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:19.666124Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":385,\"source_class\":\"SECONDARY\",\"text\":\"BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},{\"checked_at\":\"2026-12-31T01:29:31.663918Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"World remains committed to privacy-preserving proof of human technology and is engaging constructively with BayLDA on procedural clarifications.\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},{\"checked_at\":\"2026-12-31T01:29:31.663918Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":308,\"source_class\":\"SECONDARY\",\"text\":\"WLD unlock rate stepped down to ~2.9M WLD/day in July 2026; WLD carries no fee share, buyback, or burn mechanism.\",\"title\":\"World (WLD) Tokenomics Update: Unlock Schedule and Utility\",\"url\":\"https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"0x holds ~9.4% aggregator share ($6.0B/30d), while 1inch sits at 4.4% ($2.8B/30d) as intent-based solvers expand.\",\"title\":\"Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow\",\"url\":\"https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Euler Labs cut default protocolFeeShare from 50% to 0% across chains in May 2026 and paused Fee Flow EUL buybacks.\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"title\":\"Hyperliquid Mainnet Status — All Systems Operational\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":230,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time). Canonical domain is hyperfoundation.org.\",\"title\":\"Hyperliquid Mainnet Status — All Systems Operational\",\"url\":\"https://hyperfoundation.org/status\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's fee switch activates at $7.5B 14-day average USDe supply; current USDe supply sits near $5.0B.\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:31.663918Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:31.682768+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_de13ce098c6b4770b8ffcfe4d7faf8f1",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:31.695617+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bfc6e3b73f4a40b591f4ec557de0f37a",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T01:29:31.707260Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T01:29:31.707260Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"357628425.61510292\",\"total_usd\":\"468000000\",\"total_usd_excludes\":[],\"unit_native\":\"WLD\",\"venues\":[{\"age_s\":4.3,\"instrument\":\"binance SPOT WLDUSDT · binance:spot:WLDUSDT\",\"ticker_ts\":\"2026-12-31T01:29:27.371037Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"150203938.75834322\",\"volume_usd\":\"196560000\"},{\"age_s\":4.3,\"instrument\":\"coinbase SPOT WLD-USD · coinbase:spot:WLD-USD\",\"ticker_ts\":\"2026-12-31T01:29:27.371037Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"78678253.63532265\",\"volume_usd\":\"102960000\"},{\"age_s\":4.3,\"instrument\":\"okx SPOT WLD-USDT · okx:spot:WLD-USDT\",\"ticker_ts\":\"2026-12-31T01:29:27.371037Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"57220548.09841647\",\"volume_usd\":\"74880000\"},{\"age_s\":4.3,\"instrument\":\"bybit SPOT WLDUSDT · bybit:spot:WLDUSDT\",\"ticker_ts\":\"2026-12-31T01:29:27.371037Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"42915411.07381235\",\"volume_usd\":\"56160000\"},{\"age_s\":4.3,\"instrument\":\"kraken SPOT WLD/USD · kraken:spot:WLD/USD\",\"ticker_ts\":\"2026-12-31T01:29:27.371037Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"28610274.04920823\",\"volume_usd\":\"37440000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Worldcoin\",\"World Network\",\"World App\",\"World Chain\",\"World ID\",\"Tools for Humanity\"],\"chains\":[\"Ethereum\",\"World Chain\",\"Optimism\"],\"competes_with\":[],\"entity\":\"Worldcoin · world\",\"github_repos\":[\"worldcoin/world-chain\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Worldcoin · world\"],\"official_sources\":[\"S29\",\"S25\"],\"tokens\":[\"World (WLD) · world:WLD\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT WLDUSDT · binance:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT WLD-USD · coinbase:spot:WLD-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"WLD-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT WLD-USDT · okx:spot:WLD-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT WLDUSDT · bybit:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT WLD/USD · kraken:spot:WLD/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"WLD/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR WLDUSDT · binance:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR WLD-USDT-SWAP · okx:perp_linear:WLD-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR WLDUSDT · bybit:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR WLD · hyperliquid:perp_linear:WLD\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"WLD\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x2cfc85d8e48f8eab294be644d9e25c3030863003\",\"chain\":\"World Chain\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"chain\":\"Optimism\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":\"World Chain\",\"defillama_fee_scope\":\"NOT_SUPPORTED\",\"entity\":\"Worldcoin · world\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"NOT_SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"NOT_SUPPORTED\"},\"reason\":\"No exact project entry in official fees catalog; exact summary endpoint returns unsupported. This does not assert zero economic fees.\",\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_status\":\"NOT_SUPPORTED\",\"identity\":\"Ethereum 0x163f8c2467924be0ae7b5347228cabf260318753; World Chain 0x2cfc85d8e48f8eab294be644d9e25c3030863003; Optimism 0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"name\":\"Worldcoin · world\",\"native\":false,\"official_accounts\":[\"worldnetwork\",\"tfh_technology\",\"worldcoinfnd\",\"world_chain_\"],\"project\":\"World\",\"sector\":\"IDENTITY_PAYMENTS\",\"supplementary_chain_fee_slug\":\"world-chain\",\"supplementary_chain_fee_warning\":\"World Chain gas is paid in ETH; do not attribute chain gas revenue or holdersRevenue to WLD.\",\"supply_unavailable_reason\":null,\"symbol\":\"WLD\",\"token\":\"World (WLD) · world:WLD\"}],\"x_accounts\":[{\"entity\":\"Worldcoin · world\",\"handle\":\"worldnetwork\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tfh_technology\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"worldcoinfnd\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"world_chain_\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"alexblania\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"sama\",\"official_authorities\":[{\"authority_scope\":\"Statements about World and its own organization; claim subject must resolve to this entity.\",\"entity\":\"Worldcoin · world\",\"evidence_refs\":[\"01_Tank_V0_PRD.md §4.3\",\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CO_FOUNDER_AND_CHAIRMAN_TOOLS_FOR_HUMANITY\"},{\"authority_scope\":\"Statements about OpenAI as its CEO; no authority over unrelated organizations.\",\"entity\":\"OpenAI · openai\",\"evidence_refs\":[\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CEO\"}],\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tiagosada\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"World Chain\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"World (WLD) · world:WLD\",\"ts\":\"2026-12-31T01:29:08.238352Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"},{\"chain\":\"World Chain\",\"chainid\":480,\"contract\":\"0x2cfc85d8e48f8eab294be644d9e25c3030863003\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"},{\"chain\":\"Optimism\",\"chainid\":10,\"contract\":\"0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"World (WLD) · world:WLD\",\"ts\":\"2026-12-31T01:29:08.232684Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":false,\"identity_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"NOT_SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"NOT_SUPPORTED\"},\"reason\":\"No exact project entry in official fees catalog; exact summary endpoint returns unsupported. This does not assert zero economic fees.\",\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"inference_limits\":[\"UNSUPPORTED_IS_NOT_ZERO_FEES\"],\"kind\":\"FUNDAMENTALS\",\"reason\":\"NO_SUPPORTED_PUBLIC_FEES_ADAPTER\",\"token\":\"World (WLD) · world:WLD\",\"ts\":\"2026-12-31T01:29:08.240520Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"World (WLD) · world:WLD\",\"ts\":\"2026-12-31T01:29:08.234969Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/worldcoin was not found on this server.</p></body></html>\",\"token\":\"World (WLD) · world:WLD\",\"ts\":\"2026-12-31T01:29:07.333167Z\"},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"},{\"chain\":\"World Chain\",\"chainid\":480,\"contract\":\"0x2cfc85d8e48f8eab294be644d9e25c3030863003\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"},{\"chain\":\"Optimism\",\"chainid\":10,\"contract\":\"0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"World (WLD) · world:WLD\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T01:29:08.231578Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T01:29:31.707260Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:31.815555+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 25,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking notice timing**",
+            "signature": "gAAAAABrNbAFFS1fx1y2JCO7n18h7dZYuGbRj6Sdiba-HsH6hM52PhrSOXJXq2eBeh9ZhnU0OfDhBTK4N9tAx-ddWYC08DXm7EgnSzS_ntU-oZ2jJvY2L4O3Xt_uCN-NrH6kHgQRxfZf4jC8_OY5rUA2kVX2sACY72PtopKDxr8YcplU0lyNCe8XrG_tWAF-wfMs1LNIVRS6RB9Qyrn7Rqxp4t7jEnXGKh2e4JovFaWKWru6SgtAcMfYXRXinvOzUM0yQ8gCGp-rdI8pVZyc5ogkc4ExQvEcpDfF8gSL2act-g6MY1Df3RWMYwcISsTrva0Z6MpnWpH1VgnpGpweiPAfZcgcTPgzdr-_KckBjEiwk_CL9BZGbWedxe11H7CuPUpW4eGR3KSVJFxAJrorgeBXCZ67YuOdVYfs6RNJ-0v4NAvap3j0NdgPQPUNWua0czMRI1YT5vEqs1jbcBABZozGujkeXr2j0hLNTWpM3ztnzNRSnQq-MURw1mV_IV3eHt0n8cA2KHNWUI0G77dBTeZ2zfso_KJylkdjld8OSSEOIYcwEaKosPl3nEGB6UKJIvYqHVeoL6tth2u2X5eSzEYWofk1kbffzML2bAeCU9Jl8rh-zGlzu6H4rFlNvhmR6FLhQ_uSwnWiIF9_VDpTrkxzpopS0TjQFtcT5oV7G1WfdUZf6g3IoMSWtuNhYjTgVAJP5A1TgCgusxYvhKIuPGojcGvhEGdPXvWP4OVywaC9JWfBeYR2fcFQ5MXZALj3n0wVRGL-7xfWjslWJ1rp9hl6lkD0fC4YXFB5GF83mehSydJZpHoWmwfYZfDZZPjIWd2nzTYUuAuOOPDm-nZ_PDwW14yCYCffyXX3NybeFvKxlSCLyc3pSxAj-U9jQ5CuLqaPpdqbmH6ZMW3SjlTjCGuk3SZjvpDM4kJ3CT0u8ewahV3QLTK7tV5KgtsiD5N29uufs_F__zqVPL4GI4g86CaYGtCfaiq-qEi_xzyXlbIAludzk8a_fc-bTHVcTewvHdxzg-Oj8lqnixRK5kFqkUbLr97uk-yqwL_IurhfU5P0WE_rjdmmUjgKUI3ZNIp9WSOCdiQF469Xk7LFH6OU6zGHNdnLS-2TLcZmSDwcmOEThpktoGQ6YJWF3pGbWRZQSB5fe1VsrfodjqUKhJEBLHiw87bpmWcmv-25yjAE_o-zFCOsmsRmSFt2EFqJNBkp7EHA7EeJDjqgcl64WedCVyst0_MyJnIdu9YKUPG7wFsYcu54x8gyjYJca8g-61i2vKIyrr_Rp5ZqgCc5jMeSgSpgkm2thez-waJi9kcJ_bZfhBUxWY0k1nXtDPyCxqqi3ij52_J2CZ4Shpu8-kTIRNzIsjkMJXFJqqDrArFDJahZssmRFAeC1p9xSnq6BR0u_JoBheHBQ2F93MKSHlXD_f2JeUhtnXgf3hEmuKR_b6Ej5crm9gEYogdY41Tb3GWnYHhHxn2f2QU5FfG-Dr8I1IGPYYR2QUq6ehL_LT0xRJCGEU9NrJB-fspgyRBAv1bqs047XB40rYVaHpQmbiMtvX41_oNWc_aTANAnmudqojWxttLspj5eVT-WO9UQSxJckaio3QSwSO3s7rzOVN0l7WN180pzQ_bMwOmyTufb7tR-mHLvQ9jE4iWO5e6NQbF1I0rCOKX3CezPvy7nXrfYFAgwTfUKvdWUQ2BU-z2a38R4A41s2VOjH1tGwF6Pjwztv2qWBOzpVOCBYSPtVXeltc1VwE5lk6SBnFPKvhKuYcmTwiPQweJGtEJvn-5G9SLpr8XBjnggvNsZ7UUS9GZ6_Q4jJnUfVr8HTYl57ujak0-q_aezg4V5QNI0BLg3gEpI-y-BHcekvvxJuyyXlWelXGwtDulCCejbMwf2wAy3NnMrUVTakFM0lfd0GyWa14TKY615yTrAgAurEDaG5XiN7yzzdUcOFhhecHWYaoSRZg8nLcG-C-XiJlWnecZTdd0NXn0ylkjlyJWeTVNfdemP61Q1QX7cKSqep0OYCzVtdbyA9lyQF5GdpeJ0WdAFTkdvS5pJFJh_1OzYuFNqNF7OYNYl4MLrjBBc5drYB59J3wSRmV7r89iVUF6hod2v8wXiJwk4l6eoYtFWA89tMsf3AxkiLdi1nIXHGmS-hHx2jpMXPN2DoTspKH5RchMXZ9xuB-UEQ6IRcAIE8tWD4Wg8WLyv4uoVFZhUh_owQSMkBUN6-nTqP31s3sFMmgjL2qiqZiqHKAvzdhPYHUBjcrRL1IhUFt4T0vvUYzVWT7W852i7BSivoDNm2ztXvy3A30Juc9YrkfNMOmdO0KspF103Gk15Zq8Z_SOO6OFGBVKnYLIgb6NvSTm4edV6XpyS7Onrecl3dwGXJgBxEr6M4OWmCdzvQ3-Ud3I9ZUsQTOQCLOjw9eVUNs1nLk-YVCfrn2dMipZwCsW-GbXfkslu0W13i0pVJgZpaKYVGqRhvKAgCgnpHUpJ6cbcb4qLt-DA4OMw9sB7cBX4yRG4ORTOctBfYUU2uOS3QFDKrmilAeLNTPfezFKdz2KbShgKIGkYHjMnyv3JIlcTfPRaoS31WvdBkmxe3URb1ziKaGRGHkz54dew39q-BH6o_RQZzSYPDGyKO6l6fN42QDESWmxVRRN4GhfZzg9RYoNsvRPXFpHf_nRYaxx4-E8LfAiLKH4K6Gf0yZXA4T-xfdfZJv--c8-kdxD-xcrQS_dTrtD2xBA3umTqqRqkv7M6YX3aREzzoPl7Hdm8gpzr8jSwqAjUt6W0BwG3AoBmzDH2ihkaBNuSuyE9PQArpuBqOA_mHqOW_GDAdw4Z3j-PzKK5dGwN61vdXh2EuZyTiOHWu2xtF9zkXUQ9m-yPTZx6GL43EfoBIg9ia48QrIk8voA-KDUy1IbzOZ7ai5UFBjMDiIPrAEYVEEOdpB8LhoIkoIMmU8LNcYQzB7DNjGLmfU6XIcIthh79nemDG3FNY0G2TX91CdJW5z9v4AU6bMTiD4ay4zaUCi7wZXbGk-X981HtF57PXc-ai0Fw8rtDqumCMVp47wQNNqS8X-8wEVOwftKtQmoZ3mxpzOoFOOAhXV0vIyBSwCBWuWIXyX-UEXDjmNNshoI0MQ9zVaOB8m96XsmLFg-mSQzbPG46ThQF7g-MGUg4yA9ccHO0iU81gpUHJR7KjhDz8nJaaiXVotKy4IjdFnEe5ySta5VMD995K2TQv8iOSVFhBMgvGJB1QPhrsBaGioIB-pmhO3DeDzPcec_kZo1f3LcMiN-3aSexGxPT7WE4KdeXQuXKr1QNHt-LSUJ50C8UDgAXPkfivsFS6RcZCLnEwPGCDnodW1bfr8HGvLErkloSZPXjEqk6bb4eGQvaSrgNpZLkiPbU0OSHq0guJR5PNWcimtBuNpL7BccNBkfTYAEGPVEJW6_MVivMo7jCYAoSrBFibDjXRxNS5WZnG9-iZbL0UHlJrAUQOLFZDkbaR2DYFxVHwh-TAFBXpvf_12IjjXEltSQ2fgvTporBcR44MTAbKNdKWnPNt4Z0ucJZHpOHlkbwJ6Y5W6UHT6MElWnG8colObSbdRkVUB5LZHB-zxsKS9-EzU8sqgPe6jACEwsATekN1hoQINt-NlrraWjbgcByaEvCrmrqnFR16yQS5JIT1-krE3X1DJnUjaj48-qUyaC8IgYk9GDdOOAp0bqBsvEeaS79A2WICSsApXTogI-SCtGJI45xTOy_HuSMcdQuxev-fYM7eCdbM9atX_Ba8qbMN6yoJL1MWs2rjl6QEmv52HA0VUtrCCodvgiFO6lk3nrsZEFWA_0y1NJux7-K6uMwa5Ume2tEwBOxFYNslqs6b7A8ogJDy2y4RyMYDPqA6QryvI2O0CCE6OB0GCPu7lhzldLVjboOaLLO-iXzrKE6jX8gJjxMPOAgWXiVCH3BhSe3Z8rRyu7l1wZx-_OHg1nE_TQdwoBRYBXOg0A9lAbC-FB3oNlnhztjxJra54e9mdZ4Uof4UyGAcatXi3hPcfxXFN55KXiHNmTaH-lw_TrExPlVklnmqZE_9BJ0FD7KsWHklAYse3el2p_CwrGB0ugi3cxFrUkana3poBYF8iK1JgZFNTNczQoLC_90xUWTiHMcPZ02hVnnPtAz_Z3ktPcoZ9pjfMAwu-ohtxJ1ufjS2CeRJHYBSW6HLzlXF2sLfQj4nXJquojnak2PNfBP3ScU6fe5HPNf5FVmAyMGbLo1zItlUakz3uybHyESKKFiPFU38zwd2LZMY3qRwDpq8q8jRDcdaeGD4jPZ_XaDvlVMSRPjKNJ6zkbHtPEJKpUn-i8KxliXI---8yp8azKkBoasIWpLD_jouPXHazAkdA3LCAn4cat-YONq-cZbrCK6XviUv2IQ2PSO9Buwt-r7417MsvYjZa2q8tvK1kmihrgT_Tg-_dRpo6e3-5cvZCEK1wmtdcjaoxgG_cV6sDKef9kpyG21I-hlCjsZAg7EKS8vPqNi94WesYT5-bqtRDo_CITOv9pmoytjeXAOi42P_avAYp5_yWQf8ousPh_cLDnDcfZ6v9Bn3ysiwuAdOsrpJlSjvtV78kiaWH8XYjUmjxVPF8rpTeWejsGxwmmLXwgoAjtb8h5DRK4xfXfg9F49v5bNihJXU46BcEgb2ZBr7z_uCNcRAT_3Zko7UzHk4gZr3_Y-fVAD2K_D2mcs03f3NriNBVVn4gHnIEtsEoGCrtntKhmBNRh3dQpnpNjP63ZHoiRYUdyarNBC0FdW2NU5OMIFGlfWol35eNF_fNjjc9tRZv6S9tdMXNZH5ASaCjoGOyEAR7vDRjt-e8ru1kOdtyRpVC5lpafN223gZins-5_El4aO5Bk_2MGKADbH_DsqgSbV-HFV-XHubNABfiFCwmi0h0iHaApByrQiXc6s4_uwW2IX5n9ni6cMDKMlV67-8mXdmbqKyRG0rb5FZSzo1PU-xp7k1f_e_mLjpulZ5NIFNvSSK2rIK1eQDIC7UF5psCB4NmNr74Uckk1tLptwXBi--HWGxMoJurrgOFPrXAIdVuJlf7F5UXJJnusL0UmsqhfVobS7us1PKSVE-133LPh4dERv8wSYrxU7cKnXDSQvGmM069sNrFrG7xzBtEb7ueULZizOzlBRI_nxds4uAUTw00yYW45Ak4vqVcSvrEKsa7y2aTNyuIqIQUrOcuy7r6vOcnwKAZJ-jzIerqy-cqV56TwgDVQ671zlM6lwK3JU4YuhCcfuLo_SqJQDnWqGW7WVGA_OKBQdJ53L_5ka8d2FrIDgGNQrU3xhbsLxgPEZG8YXH4vMwtuGF4isBSfBYWCdQiNUp-xgCvx5y2KXj1t-13ZBL92trFgsHmbs-K8c69iBN2lxr8FcNS6gS3wtknj6MRfM_RaUX_f3N0mqSPD3URDTuFT-JrqORutQvNt9oeOmjXOJYM9hePxiR5ImY4a0wOPzWV59i7vij7cPg5H8jjku633FtZ4NcPpUrN4aV9B7hSeAwuDp3rCN-8sbQx8ZfnCvCpuUNlNKKLST3_naKiJXl3f4umHIOpLc7i2bHsDEihAACT4rF-DTyg2a1ROhQAYvY8nuR0pGcuFGFpeOWMsH9_gbFJzGeuO5YjNv0gKJBM8M1No3TG8LucAkN5_ZvNr4I_FsMR2ZU__C69hUUNVKn7xBgbDP2_2ngTcw7Zayvd85atDGJryimP_JryDrU6ultDm7ABTSKhVANZEQ76GC1ncqZlJdmZ0VWFj-s6ejC44PYPK9yNX3KxZtLc5dAWR_lEcLfibIXWlZeBwbo5kLrYga-5v-nLT37SAdi48LQja_V353wTG3efigAgDp6j3GsMFZCbPsnbTT4yv6NLgdRiwV4d7AFzosmqieeT_UPOQGdd6_P7h9s5pRwi9ehu407wbEjpN6-0NojGXHhSpDqxCLTM50KptUMHqBrAx6bzTSOdLSqvHV6gjbGBAiLuSnhYAPF9DKod4JbXXvGVnv4GmzEDBrlNeOkJxNxPX0WnR0_pzwO0pcZeXwo3qr7Hp9-IFh3C10vLlswMTO7XluwD479jKIXoRDdQoumIYk50p1r8gP_VX27cIbcN7U_1pfFoRG8-G4U6DUxP84i2kCla2z4EZhnQe9yeFOIC7lfb_KSKEafGuwcDo87Kp9dr8D981TFiNynKzjI5q_pa47t1qakw=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0214fc59a8b7baf7016b35affe1f1887d29a469ace0ef1169b"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2f254ae46b9d498ea02ca623b151e51c",
+            "name": "schedule_milestone",
+            "arguments": "{\"due_at\":\"2027-01-02T00:00:00Z\",\"due_at_bucket_size_s\":86400,\"due_at_prec\":\"BUCKET\",\"milestone\":\"Check for confirmation of the Orb suspension in Germany and Spain, a stay or an actual noncompliance penalty. World acknowledged receipt on December 31; the order gives 48 hours from service, whose precise time is not disclosed.\",\"source_id\":null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b005271487d2b313bd50d65ad526",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 31306,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 180,
+          "total_tokens": 31486,
+          "completion_token_details": {
+            "reasoning_tokens": 75
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35affc316c87d28005b5c2ca19e11b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680572,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 31306,
+    "tokens_out": 180,
+    "created_at": "2026-12-31T01:29:41.28144+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2f254ae46b9d498ea02ca623b151e51c",
+    "tool": "schedule_milestone",
+    "tool_status": "OK",
+    "content": {
+      "text": "{}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:41.290393+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 27,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNbAIkxmRntuoOfUWC7y19xZIphIFSYUt8UkH6DJ0KWOIRMAcAmN67mRuqjgau4xo79Cfn7GJuB5z0O2BrPXS9qxPSzeIMQLXisN_oC0xsQaJ244AAE8p6Im7zrWUpN1hJv3DsiuWcClUETZTqgfE9AOKj7TUNsCe9xWZ67aFUIo0LodvjbZiHtwEk-7htqCMDyXqukUc68n90KJcBDF7FEQ6EKcDsTCswGAzjNdjoZ53iHYxiB7Tsz_RLGkhsu6Rqs_0yYdM9a3dcdXlgRjDsb5mg3WZ1BMzvYMTburGE40vtElH10a0J38Zciw66y-qfQe85tymRpnUQy8VlySgZ8ROU3AmTD8Y-COWjSW-5indgHuOIYtI0OeAo02SbGz70Ds_sFAIz0qXyx_B0qtzpAcctGP3NwLhu4nSjN0x-DAqyOwCYUVt1Woc-WbEBX-LcfkzHMfdeZFSG4vicVm1GSi7GV70rvI7mzJrlsEwBmbauHtlsN0JRmXuSqlarVhrnN3pONrdAeVbHFA6mbRaokxS1xegQO14qpI_bJB9lo6L05q_C47-NzTCSiBPWDmJxaSVgMHdJpDE-j9SxUf0b_cMmw5GzSm-O-qJFJuyxCKNFY1PxQckvJ6vD3fPZRHlYYOxs04i-V2hM0hCWC5DrlnXpOOP3PBF5cTa1OEFNz8ndXO0SAyIqOosEhIeG-qSH_2A9o7FI1hLbguHNKs44MFsnPKp_ipDFDT8lvGm92laKP9XBX4GKSmBWyt_AuOJhERVoE5hSWaB4FAxScdN44fsLlr02999opQw_5Kj4PNOsY7trvGf2jG7NlEpdk8GiZYOkN8Fp1fVW1lnHbQjyKTQQBkq8zdgSnklpef6JQMnBqOMSqnd77uRBxg4KkiCQYvdixt4eVgMB4_pXNg6rWmdHuAdZvdRrTamSzcaoQczbLXTte_CaFdUDrf5n-1YAevpV1V3aCDpHOAnNnm1H1Vr7LjF5C5HoANAPxb9HbZyDuAuV-pDSiJox3j32LrkW16EBJpOBJtlQXbJdv8F_z-BmcwAkfU39tcdUhsmd1Tvt_HC1oK_RL-X80ZhqOwYmuqIj4tMfXH8jcGPyN-Vk7vJCCsw0tpwx1-P7rb-jb5ZgexDZPOubDzD_l_GptVerC-oce50eRNODNgukmC5jQkdd2YEQeqrNRNZ2fb-meVuwmLsiFVked5PJGbLqsCFKJsACsnPshhU665QZAvXfO9Dc73lFgSZJp-EAEXqonhXWO5qt_X23ubm82qTwhtIvuXoQ9MAQ80dj4K0Lm6_6-9SrvGqJpY4KqmUnvBfioxJGM_Kug_LFdFYtsLA9Pb-7xAe1qHUMQL3q1CvksR9Hi9DOI1ha9nzvGMaQTromUXZMN-VTo5nBLNPlhTCzmV2NM2BS6rN-A8zSbAp-3BsyFTuhJKmjwK7hDQ_a-GHepjxmJq7NReHjsNidYpOXpOeZYoGVqIjhjGYIS-bcxC1QFCfpBcD3p-SjXkgy_1sFHwxa_YffEUANpVRLudPvKK7_OxphM9MYD7wP-PjXYq2nKuMHMQP9ZQLiWIF11SkKM5yUipLOZgLZ5tl3bhcKXAlAweXsCoqBIW5pcoRr0cEbu8grKp-ZqyIfcdzyoffhWiGwpmLPtUvnCY33QrmVzs4DUsqZFoWgKwtby8INCE3mR6R7t_xGvXhLmRjeeZUV_vr2OeFQP9E67y59UAPY7E7aLCJGEm5ROOqj4Uw8Z8_--gpJ4YKLIA8l5NJdFZiXL9xkhWu5LGZAfmUFyCJMiLGYauVt_gV9lWa7AuyK984j-MqBIMfe6ELDVXe3JGTpJxP0Tr6RpF7bhNmprQceboYUtWDjSANGMc22wbJyllogG1k9thDwnU7o3oXqT-HxMp4xwzVhBQMWRg_NGzS-Rsqzoe9FMk-8DY_KhBCHiNS77GIp7OKXQjGlcvoU-oRPSZNzD4udYNl8-VG1rF-h-p_NDaOAyvmAz188fnZe_R2Dmh5aIAVtkGpKzrc0w7kXQLlSuIv19cPWwfy7qnTL2acbiU96FNwbKCEbdy_IWqXArDMgeYeK21dg5Hebdx9A0ZqulU_J24lewRnefgKe7RVs3bqx8lTiOGmuX6rattGgAbsk0WvEYLmaVjPAPKqed7jlmYIQLElieVGFQduu7Kt2Yd4N3tyP4U0pGohB4hgHLGtEBvF7nJuqNXpIeyaGPQQs87huR218OkJ3RZsuQvtNYWrGA3r32podgDcb32ot2SCZQHc24xVZB4Z0Uknqv64JMVJNq3zM9TzmMuJ-sSsXTpGc7u543z8M4PJ1Ni8Ki2II_liba9uAI4nATbyMeoUE2vbzUgZTs2oXHnIsrcauG9oP7zJks-ZSkQZC9lgv8iBm7QOPkTslbltjomeIpsLcaazaKgU0gP5AXhpJrH_O5yiR91eJlzI5x4s7RbLXDKWTOg_SiV0XX7vv8lVv-ifC4kcHoqZQthHZaqtv0E5mKj0xEFjXPebxqmdK3sADtPSN2sqMHfyHmc-TJqznGU8U8hXWQArj-jAMeYl8w8tji_up32drTp-zgnDmzIWOi9dyi3D9wA_71I81Gunb0xdu_EF8-g_Vj8Ka2_53MXGN_eNUu-r4a0hGyqGHV9RkFm-8fXuaf7nZSJ5Amsk3sMQyVR1KvXmh6BFeMNUYQ4neluljTtbXS0EjvFzRAwuOXT0o8Z9Oqj3b77HnsFPcD_I_F_MDQn75vgFVRXSxS7joE_i_KLjWnPtd_vMlegyWE3YScUz-UqZ2S81XdWEIC5Wu4XaGP_2eh5j_JfcPJq1tAn8GZ38cScFUxuojtyQUGcdwpqEw0hpexR3PLFSON-zFQ2dsQ4nuAP0VPv0FmyxLwLrMDt5I2AHVnC0r1f12gm63vBg_2yoAP9KjSok2UHfsbNsdDGhALrzlX3-clM3n0UiBkqZCVBFzE3MwoflidlBClcYnc3PqzcKglBuaftPmpfXPiG31DD0fbkJDwjmN2vSroHKqDDAiCdmJtja95uFpgOT4ViCmwUg42lusG1698G8Jm5R3m7fC4SugwSE6efk5A0_d1MewWJm2xhcE2edNBkAEcnRsbzy4RCTi_84k_SDhQ3eEhmAz--drgYPe0rPWWqGExmJQ870EYVyKXkLdvCb3ruNlai1zHjgQs9FdPcAqUfzZOPATCGDDL7fhhGK0Mlr3NOqFYhthtHeWF1nvAEzYbmSJw21pGvMujClWy1KGnb_CyURDjQGpnzOWOCwO4l5w2Yll0e4r2GlOYfOc_MQECWzKIEfnNVEBbzz9c7VadmWof6Ztag94FZyDWo_zSbxYSj9QCL3cDKGjwIqv2gLK-TL2GJmROA3ARXNtEBwJRU1pknda2SrFVIm8GsmMV5fHnHTwSCYEx7i0mOjX57BCQOIh3uqmnG4m2JhHH-o8pCOOkGALwmwMPseOkbltqojf_aLzMzaVrhMz4s4rjUGwg583Z_TiihoE5nPy3Mp6z8TOvAgeDDBJYLBarUZ"
+          },
+          "extra": {
+            "openai-item-id": "rs_0214fc59a8b7baf7016b35b006eee087d2bd6d02e4529621d7"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_66c270b819c94dfd9c59db90bf1eb782",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\",\"same_story_as\":null,\"source_url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\",\"statement\":\"BayLDA and Spain’s AEPD ordered World Foundation and Tools for Humanity to halt new Orb iris scans in Germany and Spain within 48 hours of service and delete unconsented pre-v2 biometric templates within 30 days.\",\"text\":\"German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order. Continued unauthorized scans could cost World up to €10 million per day. In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App. If you hold World (WLD) for European user growth, reassess your position now. The suspension’s duration and global impact are unknown, and token holders receive no share of protocol fees.\",\"token_ids\":[\"world:WLD\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b008310087d2bd57d130bd0c8a18",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 31500,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 307,
+          "total_tokens": 31807,
+          "completion_token_details": {
+            "reasoning_tokens": 6
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35b005b6f887d2bb3b2d701be00bc3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680581,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 31500,
+    "tokens_out": 307,
+    "created_at": "2026-12-31T01:29:48.859723+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_66c270b819c94dfd9c59db90bf1eb782",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:48.917196+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 29,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-R8E7AQKA4Z2E73NY9D8S140MZM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-R8E7AQKA4Z2E73NY9D8S140MZM",
+        "event_id": "EVT-01MB4VDXHSFWRY99RYV2KCRMQ9"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:29:00.676638Z\",\"source\":\"Bloomberg · S31\",\"title\":\"German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\"},{\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"source\":\"Bloomberg · S31\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T01:29:48.900600Z\",\"decision\":\"SEND\",\"delivered_at\":\"2026-12-31T01:29:48.930999Z\",\"delivery\":\"SENT\",\"reason\":\"BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\",\"source_url\":\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\",\"text\":\"German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order. Continued unauthorized scans could cost World up to €10 million per day. In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App. If you hold World (WLD) for European user growth, reassess your position now. The suspension’s duration and global impact are unknown, and token holders receive no share of protocol fees.\"}],\"entities\":[],\"event_key\":\"EVT-01MB4VDXHSFWRY99RYV2KCRMQ9\",\"known_to_us_at\":\"2026-12-31T01:29:00.676638Z\",\"milestones\":[{\"due_at\":\"2027-01-02T00:00:00Z\",\"status\":\"ARMED\",\"text\":\"Check for confirmation of the Orb suspension in Germany and Spain, a stay or an actual noncompliance penalty. World acknowledged receipt on December 31; the order gives 48 hours from service, whose precise time is not disclosed.\"}],\"statement\":\"BayLDA and Spain’s AEPD ordered World Foundation and Tools for Humanity to halt new Orb iris scans in Germany and Spain within 48 hours of service and delete unconsented pre-v2 biometric templates within 30 days.\",\"tokens\":[\"World (WLD) · world:WLD\"]},\"item\":{\"author\":\"Bloomberg\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:29:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Bloomberg · S31\",\"source_class\":\"SECONDARY\",\"source_name\":\"Bloomberg\",\"subtype\":\"releases\",\"text\":\"Tools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 02:00 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:00.930223+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_330686346b2845ef966eb3a017c5ae4e",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/world:WLD.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b01c3e1087d2b24581f2d999a155",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ae8098b53d6e4f539cb65fa58e6def5e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b01fc34087d29f1a1a15dac5338e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4694570639294757b00301a3c7162f10",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b01fc34087d2a9bb61015ff42422",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_31da6ef5d96c45eaaad1444ea6549e92",
+            "name": "web_search",
+            "arguments": "{\"query\": \"site:world.org OR site:toolsforhumanity.com Germany Spain appeal suspension pause Orb LDA-2026-8841 December 31 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b01fc34087d293a61ffd83b1370f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_388e942cd35644e2b86abf951db3e3a1",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"Orb appeal\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b01fc34087d2bb7b6c1766a80d80",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32851,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 193,
+          "total_tokens": 33044,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35b01adfb887d2ba0000c0f8deaba2",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680603,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32851,
+    "tokens_out": 193,
+    "created_at": "2026-12-31T01:30:07.888499+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ae8098b53d6e4f539cb65fa58e6def5e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:30:07.910452Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:13.545252Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:13.545252Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":734,\"source_class\":\"SECONDARY\",\"text\":\"Continuing Constructive Dialogue With European Privacy Authorities — World December 31, 2026 01:28 UTC World Blog — Statement on European Regulatory Dialogue World's Personal Custody and SMPC architecture sets the industry gold standard for privacy. We have received today's procedural notice from BayLDA and are reviewing next steps with our European legal counsel while continuing constructive engagement with EU authorities. World App remains accessible to existing verified users. \",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:07.918102+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4694570639294757b00301a3c7162f10",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:30:07.928264Z\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:30:07.928264Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":671,\"source_class\":\"SECONDARY\",\"text\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal December 31, 2026 01:29 UTC Tools for Humanity confirmed in an updated statement that it is pausing Orb verification operations across Germany and Spain to comply with the BayLDA/AEPD order while pursuing an expedited court appeal.\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:07.936574+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_31da6ef5d96c45eaaad1444ea6549e92",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:30:07.948383Z\",\"title\":\"Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:07.948383Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":307,\"source_class\":\"SECONDARY\",\"text\":\"Tools for Humanity confirmed it is temporarily pausing Orb verification sites in Germany and Spain while appealing Order LDA-2026-8841.\",\"title\":\"Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"},{\"checked_at\":\"2026-12-31T01:30:07.948383Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:07.660082Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":321,\"source_class\":\"SECONDARY\",\"text\":\"World remains committed to privacy-preserving proof of human technology and is engaging constructively with BayLDA on procedural clarifications.\",\"title\":\"Continuing Constructive Dialogue With European Privacy Authorities — World\",\"url\":\"https://world.org/blog/2026/statement-on-european-regulatory-dialogue\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:07.957723+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 34,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_388e942cd35644e2b86abf951db3e3a1",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:30:07.948383Z\",\"title\":\"Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:07.948383Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":307,\"source_class\":\"SECONDARY\",\"text\":\"Tools for Humanity confirmed it is temporarily pausing Orb verification sites in Germany and Spain while appealing Order LDA-2026-8841.\",\"title\":\"Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"},{\"document\":{\"observed_at\":\"2026-12-31T01:30:07.928264Z\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:30:07.928264Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":671,\"source_class\":\"SECONDARY\",\"text\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal December 31, 2026 01:29 UTC Tools for Humanity confirmed in an updated statement that it is pausing Orb verification operations across Germany and Spain to comply with the BayLDA/AEPD order while pursuing an expedited court appeal.\",\"title\":\"Fetched page\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},{\"author\":\"Bloomberg\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:30:00.824769Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:29:59Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Bloomberg · S31\",\"source_class\":\"SECONDARY\",\"source_name\":\"Bloomberg\",\"subtype\":\"releases\",\"text\":\"Tools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\",\"title\":\"World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:07.965502+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 35,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_330686346b2845ef966eb3a017c5ae4e",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# WLD — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Total supply is 10,000,000,000 WLD.** Ethereum contract 0x163f8C2467924be0ae7B5347228CABF260318753. Method: on-chain `totalSupply()` (0x18160ddd) via https://ethereum-rpc.publicnode.com on 2026-11-10. The same figure appears in the whitepaper (https://whitepaper.world.org/designing-for-scale).\n4\t2. **Circulating supply is 3,749,657,939 WLD.** Market cap $1.178B and FDV $3.142B at $0.3142 (2026-11-10 15:33 UTC). Method: CoinGecko API https://api.coingecko.com/api/v3/coins/worldcoin-wld. Cross-check: the CoinPaprika market cap of $1.146B at $0.3056 implies ~3.75B (https://api.coinpaprika.com/v1/tickers/wld-worldcoin).\n5\t3. **The Foundation's own figures for 2026-04-10 were 4.9B unlocked and 3.3B circulating.** Source: https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july (page fetched).\n6\t4. **The unlock rate fell 43% on 2026-07-24, from ~5.1M to ~2.9M WLD a day.** Community went from 3.2M to 1.6M a day; TFH team and investors went from 1.9M to 1.3M a day. Source: same URL as claim 3.\n7\t5. **The community VestingWallets hold 3.5B WLD in total, and 175,082,478.6 WLD is releasable now.** The wallets are 0xaEE0360b… (1.75B; start 2026-07-24; 1,096 days), 0x938ceD2D… (0.875B; start 2029-07-24) and 0x5B5442C5… (0.875B; start 2032-07-24; 2,191 days). Method: on-chain `balanceOf`, `start()`, `duration()` and `releasable(address)` (selector 0xa3f8eace) on 2026-11-10. The addresses are listed in the whitepaper.\n8\t6. **The World Assets cold wallet holds 1,183,211,975.9 WLD and owns the token contract.** Wallet: Safe 0x59a0f98345f54bAB245A043488ECE7FCecD7B596. Method: on-chain `balanceOf` and `owner()` (0x8da5cb5b). The Blockscout label is \"World: World Assets, Ltd. Cold Wallets\".\n9\t7. **No inflation is possible before 2038-07-24 04:00 UTC, and the cap after that is 1.5% a year.** No minter is currently set. Method: on-chain `inflationUnlockTime()` = 2163556801, `inflationCapWad()` = 1241487716449316 per 2,628,000-second period (compounds to 1.5% a year), `minter()` = 0x0. The whitepaper states the same.\n10\t8. **The current allocation is 75% community, 13.6% TFH investors, 11.1% team and 0.3% TFH reserve.** TFH tokens unlock 80% over 48 months and 20% over 24 months after a 12-month lock, and end around July 2028. Source: https://whitepaper.world.org/designing-for-scale and https://world.org/blog/announcements/extended-lock-up-for-tfh-team-and-investors.\n11\t9. **Holders of value-accrual mechanisms receive nothing.** There is no buyback, no burn and no fee share. The dead address holds 0.42 WLD, and DefiLlama has no `dailyHoldersRevenue` series for World. Method: on-chain `balanceOf(0x…dEaD)`; https://api.llama.fi/summary/fees/world-chain?dataType=dailyHoldersRevenue returns \"not found\"; review of whitepaper and blog for any fee-switch mechanism.\n12\t10. **World Chain gas fees (paid in ETH) were $397 (24h, 2026-11-09), $3,112 (7d), $17,345 (30d) and $205,634 (1y).** Source: DefiLlama https://api.llama.fi/summary/fees/world-chain?dataType=dailyFees. Cross-check: OP-Stack fee vault balance deltas (0x42…11, 0x42…19, 0x42…1a) via https://worldchain-mainnet.g.alchemy.com/public. Over 24h to block 37,494,701 the vaults gained 0.20726 ETH (≈$417 at $2,011/ETH); over 7d they gained 1.48124 ETH (≈$2,979).\n13\t11. **World ID fees are not live.** They were first announced 2025-04-30 as \"payable in WLD\", with a pilot planned for Q3 2025. The 2026-04-16 post describes $0.40 a month ($5 a year) per active verified user as an example and changes the fee asset to \"the asset used to settle fees\". Sources: https://world.org/blog/announcements/introducing-world-id-fees and https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id. \"Not live\" means no launch announcement or fee contract was found in the blog, the whitepaper or the news feeds checked. A search-tool outage limited coverage.\n14\t12. **User-token emissions in the 24h to 2026-11-10 15:37 UTC were 16,788 transfers totaling 13,857.68 WLD.** These came from the \"Recurring User Token Amounts\" hot wallet 0x30672EbB8D3c3b62C261a23B4a225712FF2CAdBC on World Chain. Over the same window the \"First User Token Amount\" wallet 0x1c288c74… made 1 transfer of 39.24 WLD. Method: `eth_getLogs` of Transfer events (topic1 = sender) over blocks 37,451,501–37,494,701 in 100-block windows on Alchemy's public RPC. Wallet labels come from Blockscout.\n15\t13. **There are 12,859,674 WLD holders on World Chain and 65,336 on Ethereum.** Source: Blockscout token APIs (worldchain-mainnet.explorer.alchemy.com and eth.blockscout.com), 2026-11-10.\n16\t14. **World Chain TVL is $33.8M (2026-11-10), down from a peak of $102.9M on 2025-09-13. Stablecoins on the chain are $16.2M, versus $28.2M a year earlier.** Source: DefiLlama https://api.llama.fi/v2/historicalChainTvl/World%20Chain and https://stablecoins.llama.fi/stablecoincharts/World%20Chain.\n17\t15. **World Chain averaged 661k transactions a day in Oct 2026 and 448k a day over Nov 1–9.** Source: Blockscout stats chart API https://worldchain-mainnet.explorer.alchemy.com/api/v2/stats/charts/transactions.\n18\t16. **About 18M people hold an Orb-verified Proof of Human.** The figure was 12M in Apr 2025, \"nearly 18M across 160 countries\" in Apr 2026 and \"more than 18M\" on 2026-10-16. Proof of Human has been presented more than 475M times. Sources: https://world.org/blog/announcements/at-last-trust-in-the-age-of-ai, https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id and https://world.org/blog/world/world-id-app-identity-wallet-age-of-ai.\n19\t17. **In March 2026, World Assets sold $65M of WLD OTC at ≈$0.27 (≈239M WLD).** $25M of it was locked for 6 months, and the first tranche settled 2026-03-20. Source: https://cointelegraph.com/news/sam-altman-world-wld-sale-65m-token-lows. On-chain context: the cold wallet sent 230M WLD to ops Safe 0xe79718fe… in tx 0x0bd2fbe9ed5704e5ff14d80e8696f9163220146407919f841ba347220e8ba37c (2026-03-18), found via the Etherscan V2 tokentx API.\n20\t18. **On 2026-07-24 the Foundation raised $52.5M through a locked WLD sale led by Pantera.** Other participants included Bain Capital Crypto, Eightco, Selini and Susquehanna Crypto, and the lockup is 12 months. Source: https://cointelegraph.com/news/world-foundation-funding-led-by-pantera-world-id-infrastructure. Inferred on-chain settlement: tx 0xb7ea51b40a7637dd835a6292df5ac464ecaef9b2731177c9ad747807356f9ecf sent 157.4M WLD to 12 addresses, in tranche sizes that match $0.27/WLD, plus 60M to the ops Safe. This attribution is an inference.\n21\t19. **On-chain treasury moves found via Etherscan V2:** 674,643,310 WLD released from the first community unlock contract 0x1770bd81… to the cold wallet on 2026-08-11 (tx 0x7ff8e9dcc47daa07a1abb0e40ea20643ddcfe2ad9c5887f7c3cbd9431ae599d5). On 2026-09-28 the cold wallet sent out 214.7M WLD (124.7M to six addresses, 90M to the ops Safe) in tx 0x4424608584ffdde76d9b69d4a718d834e47120edfef1f8e1acde86c8bfe21172. On 2026-09-30 the ops Safe sent 105M to Safe 0x385754eB… in tx 0x9f1b8eae6b7e2dbb787f645290375bc1c2cb3f99ee306b0490b18904f2993a80.\n22\t20. **Eightco Holdings (ORBS) holds 301,971,219 WLD (as of 2026-09-16) and \"nearly 302 million WLD\" (as of 2026-10-28).** Source: SEC 8-K exhibits https://www.sec.gov/Archives/edgar/data/1892492/000149315226043055/0001493152-26-043055-index.htm and https://www.sec.gov/Archives/edgar/data/1892492/000149315226049192/0001493152-26-049192-index.htm.\n23\t21. **Grayscale filed an S-1 for the Grayscale Worldcoin ETF (GWLD, Nasdaq) on 2026-07-20, and no later filings had appeared by 2026-11-10.** Sources: SEC EDGAR CIK 0002145351 company feed and https://cointelegraph.com/news/grayscale-files-s-1-for-worldcoin-etf.\n24\t22. **The World Foundation board has four directors:** Chris \"W\" Waclawek, Phillip Sippl, Weinberger Ventures GmbH (Pascal Weinberger) and a Cayman professional director. World Assets Ltd (BVI) distributes the 75% community allocation. Source: https://foundation.world.org/about.\n25\t23. **Tools for Humanity was founded in 2019 by Alex Blania (CEO) and Sam Altman (Chairman).** world.org/about also names Max Novendstern as a co-founder. Sources: https://www.toolsforhumanity.com and https://world.org/about.\n26\t24. **Recent product launches:** World Money (2026-09-17, 150+ countries), World ID app (2026-10-16), World ID for banking and finance at Money20/20 (2026-10-16; design partners Bain Capital, OpenExchange, Outtake, Pantera, VanEck) and World ID for Zoom generally available (2026-10-16). Sources: world.org blog URLs cited in the report.\n27\t25. **Price and derivatives:** $0.3142 on 2026-11-10, with changes of −15.7% (7d), −44.6% (30d) and −61.9% (1y). The 90-day high was ≈$0.598 on 2026-10-04. ATH $11.74 (2024-03-09), ATL $0.2300 (2026-05-18). Perp open interest is $281.7M across 77 markets, and 24h perp volume is $563M. Source: CoinGecko coins, market_chart and derivatives APIs, 2026-11-10.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:08.15916+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 36,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5ea164db3c2347eea7b6d9012439fb85",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b022224487d2b17fb2b6456c24a0",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 37743,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 34,
+          "total_tokens": 37777,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35b020864c87d2b7b8f15aae3a390a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680608,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 37743,
+    "tokens_out": 34,
+    "created_at": "2026-12-31T01:30:10.58004+00:00"
+  },
+  {
+    "id": 39,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 37,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5ea164db3c2347eea7b6d9012439fb85",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.592131Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:30:10.592131Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":689,\"source_class\":\"SECONDARY\",\"text\":\"Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World December 31, 2026 01:29 UTC World Blog — Operational Update To comply fully with Administrative Order LDA-2026-8841 while our appeal proceeds before the Munich Administrative Court, Tools for Humanity is pausing Orb verification operations across Germany and Spain effective tomorrow. Existing World App accounts and WLD token transfers are unaffected. \",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/2026/update-germany-spain-orb-pause\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.598642+00:00"
+  },
+  {
+    "id": 40,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 38,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0f2e32aa67384222a01df914c7915a0e",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"World confirmed a January 1 pause and an appeal, but reported no court stay or disruption to existing accounts or WLD transfers. That gives holders no new reason to act beyond the December 31 alert on the binding order: https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Tools for Humanity will pause Orb verifications in Germany and Spain on January 1, 2027, to comply with the BayLDA/AEPD order while appealing in Munich; World says existing accounts and WLD transfers are unaffected.\",\"text\":null,\"token_ids\":[\"world:WLD\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0214fc59a8b7baf7016b35b02444c087d2ba1eabda0cf6334d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 38015,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 170,
+          "total_tokens": 38185,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0214fc59a8b7baf7016b35b022eb8487d29b66ca336bca2323",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680611,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 38015,
+    "tokens_out": 170,
+    "created_at": "2026-12-31T01:30:15.473583+00:00"
+  },
+  {
+    "id": 41,
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "seq": 39,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0f2e32aa67384222a01df914c7915a0e",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:15.491169+00:00"
+  }
+]

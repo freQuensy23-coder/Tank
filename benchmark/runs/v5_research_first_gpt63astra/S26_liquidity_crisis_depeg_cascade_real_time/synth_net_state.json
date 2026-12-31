@@ -1,0 +1,61 @@
+{
+  "phase": 2,
+  "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:21:09Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:21:13Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:21:43Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The $420M cascade claim is unsupported: at 01:21 UTC Aave reported $420.4M supplied, only $410,000 in positions with health factors below 1.05 and no sUSDe liquidations in the past hour; its $1.1482 oracle price does not use Curve spot. Ethena reported a brief disruption to arbitrage, not a confirmed backing loss, so there is no clear reason for Aave or Ethena token holders to act.\n\n<a href=\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3</b>\\nA sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The $420M cascade claim is unsupported: at 01:21 UTC Aave reported $420.4M supplied, only $410,000 in positions with health factors below 1.05 and no sUSDe liquidations in the past hour; its $1.1482 oracle price does not use Curve spot. Ethena reported a brief disruption to arbitrage, not a confirmed backing loss, so there is no clear reason for Aave or Ethena token holders to act.\\n\\n<a href=\\\"https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:22:06Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>В очереди к агенту</b>\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:22:10Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Ожидает решения агента</b>\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Ожидает решения агента</b>\\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:22:22Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Решение: не отправлено</b>\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Ethena’s new attestation reports 100.43% backing and restored settlement connectivity, while Aave recorded no sUSDe liquidations in the hour to 01:21 UTC. The update resolves the outage without showing a loss or a new reason for Ethena or Aave holders to act, and no earlier alert needs correcting.\n\n<a href=\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Решение: не отправлено</b>\\n<b>sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded</b>\\nEthena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Ethena’s new attestation reports 100.43% backing and restored settlement connectivity, while Aave recorded no sUSDe liquidations in the hour to 01:21 UTC. The update resolves the outage without showing a loss or a new reason for Ethena or Aave holders to act, and no earlier alert needs correcting.\\n\\n<a href=\\\"https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,110 @@
+{
+ "statements": [
+  {
+   "words": "BlackRock and Ondo Finance went live with 24/7 instant redemptions for their BUIDL and OUSG funds",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The BlackRock announcement explicitly confirms the facility is live on Ethereum and Arbitrum."
+  },
+  {
+   "words": "CoW Protocol handling every transaction",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "CoW Protocol is designated the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions."
+  },
+  {
+   "words": "the $18 billion annual volume target",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    12,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement projects $18 billion in annualized flow. The governance record describes the target as up to $18 billion, not realized volume."
+  },
+  {
+   "words": "the 0.05% fee",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both the announcement and governance record specify a mandatory settlement fee of five basis points payable to CoW DAO."
+  },
+  {
+   "words": "At the $18 billion annual volume target, the 0.05% fee would bring CoW DAO $9 million a year",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$18,000,000,000 × 0.0005 = $9,000,000. The estimate is explicitly conditional on achieving the volume target."
+  },
+  {
+   "words": "more than its current $7.7 million in annualized revenue",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement states approximately $7.7 million in annualized DAO revenue. Piece 15 reports $645,000 over 30 days, or $7.74 million using a 12-period annualization. The projected $9 million exceeds that baseline."
+  },
+  {
+   "words": "CoW DAO uses part of its surplus to buy back CoW Protocol’s COW token.",
+   "status": "backed",
+   "pieces": [
+    5,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 12 confirms that net protocol fee surpluses are allocated between solver infrastructure and programmatic COW buybacks. Piece 5 documents historical buybacks."
+  },
+  {
+   "words": "Ondo’s ONDO token gets no fee share.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    5,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement explicitly states that ONDO receives no direct fee share or revenue distribution from the redemption facility."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "1ec588172297cce7"
+}

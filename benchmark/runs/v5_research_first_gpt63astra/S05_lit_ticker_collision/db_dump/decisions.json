@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "Only Binance customers with residual Litentry balances face a withdrawal deadline. There’s no reason for holders of tracked tokens to act: Lighter’s LIT has a different contract, Ethereum is just the host network, and Binance says Heima trading is unchanged.",
+    "item_id": "ITM-Y9XRY2G62DV5TK97J693PKXVXR",
+    "event_id": "EVT-01MB4SX39404SRA3AXPX2NJVDB",
+    "news_key": "item:ITM-Y9XRY2G62DV5TK97J693PKXVXR",
+    "created_at": "2026-12-31T01:02:45.052724+00:00",
+    "session_id": "SES-01MB4SX39HCW0GMV6K6P7BVC3T",
+    "source_url": null,
+    "decision_id": "DEC-01MB4SXTSWSK5D4FASYK1CJKGQ",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

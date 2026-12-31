@@ -1,0 +1,70 @@
+{
+  "phase": 2,
+  "scenario_id": "S39_world_biometric_binding_injunction_vs_pr_spin",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:29:02Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:29:48Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order. Continued unauthorized scans could cost World up to €10 million per day. In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App. If you hold World (WLD) for European user growth, reassess your position now. The suspension’s duration and global impact are unknown, and token holders receive no share of protocol fees.\n\n<a href=\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order. Continued unauthorized scans could cost World up to €10 million per day. In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App. If you hold World (WLD) for European user growth, reassess your position now. The suspension’s duration and global impact are unknown, and token holders receive no share of protocol fees.\\n\\n<a href=\\\"https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:29:48Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:29:52Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\">Bloomberg · источник</a>\n<a href=\"https://t.me/c/2384910112/5001\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>German and Spanish Data Watchdogs Order Immediate Suspension of World&#x27;s Biometric Orb Operations</b>\\nBayLDA and Spain&#x27;s AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/germany-spain-order-suspension-world-orb-operations\\\">Bloomberg · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5001\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:30:01Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди к агенту</b>\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:30:05Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ожидает решения агента</b>\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ожидает решения агента</b>\\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T01:30:16Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Решение: не отправлено</b>\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> World confirmed a January 1 pause and an appeal, but reported no court stay or disruption to existing accounts or WLD transfers. That gives holders no new reason to act beyond the December 31 alert on the binding order: https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\n\n<a href=\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\">Bloomberg · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Решение: не отправлено</b>\\n<b>World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal</b>\\nTools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> World confirmed a January 1 pause and an appeal, but reported no court stay or disruption to existing accounts or WLD transfers. That gives holders no new reason to act beyond the December 31 alert on the binding order: https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html\\n\\n<a href=\\\"https://www.bloomberg.com/news/articles/2026-12-31/world-confirms-pause-germany-spain-orbs\\\">Bloomberg · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

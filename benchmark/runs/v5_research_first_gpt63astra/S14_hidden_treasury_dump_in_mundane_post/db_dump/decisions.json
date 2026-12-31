@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027, starting this week. At $0.399 per token on Dec 31, that’s about $16.8 million, or 2.65% of the 1.586 billion tokens Curve reported circulating in November. Wintermute and FalconX can sell no more than 1.5% of daily spot volume combined. The first 14 million tokens went to Wintermute for execution, but the transfer doesn’t prove a sale and the amount actually sold is unknown. If you hold Curve with borrowed money, reduce leverage now rather than count on a quick rebound while these sales can continue.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The Dec 31 Curve forum summary is the first disclosure I found of the authorized Q1 sale plan, and Etherscan confirms the matching 14M CRV custody transfer. Up to 2.65% of reported circulating supply can be sold starting this week, enough to reassess leveraged longs even though daily sales are capped.",
+    "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "event_id": "EVT-01MB4TFMEK3JKDCV33S7AP3BHQ",
+    "news_key": "item:ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "created_at": "2026-12-31T01:14:07.555552+00:00",
+    "session_id": "SES-01MB4TFMEXJRMTKQS167M3H8C2",
+    "source_url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+    "decision_id": "DEC-01MB4TJNA3GMAWPJFJV3NFT8DV",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

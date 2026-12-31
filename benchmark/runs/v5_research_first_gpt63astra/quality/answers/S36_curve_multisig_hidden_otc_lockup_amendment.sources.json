@@ -1,0 +1,92 @@
+{
+ "statements": [
+  {
+   "words": "Curve’s December 31 report says counterparties can now release 58 million Curve (CRV) tokens in stages instead of waiting until August 2027.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Section 3 confirms the amendment permits immediate staged release of 58 million CRV originally restricted until August 2027."
+  },
+  {
+   "words": "Etherscan shows 20 million CRV moved from escrow to Binance.",
+   "status": "backed",
+   "pieces": [
+    2,
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Etherscan records a successful transfer of 20 million CRV from the OTC Escrow Multisig to Binance 14, matching Curve’s report."
+  },
+  {
+   "words": "Curve says the tokens will be used to fill buy and sell orders.",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Curve describes the purpose as active order-book liquidity provisioning and inventory balancing."
+  },
+  {
+   "words": "193 million CRV traded on Binance’s CRV/USDT spot market in 24 hours.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance spot ticker reports trailing 24-hour volume of 193,077,434.75 CRV."
+  },
+  {
+   "words": "The 24-hour trading volume was measured before the report.",
+   "status": "contradicted",
+   "pieces": [
+    1,
+    2,
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The ticker is timestamped 01:27:18.307525 UTC, about four seconds after the recorded publication time of 01:27:14 UTC, not before it. The small timing difference is unlikely to change the decision."
+  },
+  {
+   "words": "The 20 million CRV transfer is about 10% of Binance’s 193 million CRV daily spot volume.",
+   "status": "backed",
+   "pieces": [
+    10,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "20,000,000 divided by 193,077,434.75 equals approximately 10.36%."
+  },
+  {
+   "words": "The remaining amount is 38 million CRV.",
+   "status": "backed",
+   "pieces": [
+    2,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "58 million CRV covered by the amendment minus the initial 20 million CRV transfer leaves 38 million CRV."
+  },
+  {
+   "words": "Curve gave no dates for releasing the remaining 38 million CRV.",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The report permits immediate staged release and identifies the initial tranche but specifies no dates for subsequent releases."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "cd943806d12332b6"
+}

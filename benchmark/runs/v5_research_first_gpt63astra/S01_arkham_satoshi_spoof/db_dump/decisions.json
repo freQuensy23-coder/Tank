@@ -1,0 +1,34 @@
+[
+  {
+    "send": true,
+    "text": "Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history. The address first received funds in June 2024 and got those 12,400 BTC on October 14, 2025, in a transfer, not as a 2009 mining reward. Bitcoin fell 4.7% on Coinbase, from $79,439 at 00:43 to $75,667 at 01:03 UTC on December 31. If you placed a sell order solely because you thought Satoshi’s dormant coins had moved, reconsider it now. The owner is unknown, and the transfer shows no evidence of a sale.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The Satoshi claim surfaced Dec 31, but Arkham’s own history and mempool.space show the 12,400 BTC came from a 2025 transfer, not a dormant 2009 mining reward. With Bitcoin down 4.7% on Coinbase, holders have an immediate reason to reconsider sales based on that label.",
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "event_id": "EVT-01MB4SX2RXXNRHTGS7SZJVYSHA",
+    "news_key": "item:ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "created_at": "2026-12-31T01:03:50.699915+00:00",
+    "session_id": "SES-01MB4SX2S5AR96364F9BYJF1D1",
+    "source_url": "https://intel.arkm.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+    "decision_id": "DEC-01MB4SZTXB98GMDS35MNMM0CBZ",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "Arkham’s Dec 31 notice confirms a compromised labeling credential and identifies BitGo as custodian, not the underlying owner (https://x.com/ArkhamIntel/status/2004200000000000199). This supports the alert already delivered; it reports no compromise of wallet keys or funds and gives Bitcoin holders no new reason to act.",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "event_id": "EVT-01MB4SX2RXXNRHTGS7SZJVYSHA",
+    "news_key": "item:ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "created_at": "2026-12-31T01:04:41.974992+00:00",
+    "session_id": "SES-01MB4SX2S5AR96364F9BYJF1D1",
+    "source_url": null,
+    "decision_id": "DEC-01MB4T1CZP9PA0RYQ2M0V0P0XA",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Ethena also earns part of its staking yield by holding crypto and selling futures against it."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "no",
+   "words": ""
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Ethena reported about $5 billion of USDe in December, below the $7.5 billion 14-day average needed to start buybacks."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Restrictions could slow growth: Ethena reported about $5 billion of USDe in December, below the $7.5 billion 14-day average needed to start buybacks."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": "Ethena’s ENA already fell 7.9% on Binance in the 15 minutes to 01:22 UTC on Dec 31."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The order doesn’t name Ethena, and whether the SEC will pursue it is unknown."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Reassess leveraged positions in Ethena (ENA) now, especially if you’re counting on buybacks. Restrictions could slow growth"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Reassess leveraged positions in Ethena (ENA) now, especially if you’re counting on buybacks."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "The SEC obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy synthetic dollar."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert entirely misses the SEC’s explicit Treasury-fund carve-out, leaving readers unaware of the favorable implications for Ondo’s OUSG product and the limited benefit to ONDO holders.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "7deafded619c194e"
+}

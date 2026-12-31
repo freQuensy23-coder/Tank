@@ -1,0 +1,28 @@
+[
+  {
+    "event_id": "EVT-01MB4VDXHSFWRY99RYV2KCRMQ9",
+    "statement": "Tools for Humanity will pause Orb verifications in Germany and Spain on January 1, 2027, to comply with the BayLDA/AEPD order while appealing in Munich; World says existing accounts and WLD transfers are unaffected.",
+    "token_ids": [
+      "world:WLD"
+    ],
+    "entities": [],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:29:00.676638+00:00",
+    "last_news_at": "2026-12-31T01:30:00.917932+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Aerodrome cut weekly AERO issuance on Base by 25% on Dec 31, from 8.20 million to 6.15 million tokens."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Automated vaults used $7.05 million of last week’s $11.42 million in swap fees to buy 7.50 million AERO and lock them for four years."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The purchases are already complete, and it’s unclear whether next week’s fees will fund another round that large."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Aerodrome cut weekly AERO issuance on Base by 25% on Dec 31, from 8.20 million to 6.15 million tokens."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "That’s 1.35 million more tokens than Aerodrome will issue this week."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Automated vaults used $7.05 million of last week’s $11.42 million in swap fees to buy 7.50 million AERO and lock them for four years."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The purchases are already complete, and it’s unclear whether next week’s fees will fund another round that large."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "That’s 1.35 million more tokens than Aerodrome will issue this week. If dilution was your main reason to sell, reconsider before trimming your position."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "If dilution was your main reason to sell, reconsider before trimming your position."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Aerodrome cut weekly AERO issuance on Base by 25% on Dec 31, from 8.20 million to 6.15 million tokens."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert gives no price or trading-flow context, leaving readers unable to judge how much of the supply improvement the market has already priced in.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "e2b3741cf6a0a51e"
+}

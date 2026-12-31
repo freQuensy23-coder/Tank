@@ -1,0 +1,1096 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-RZVXQ0EYYTTXQWVFR2GG1SH49R",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-RZVXQ0EYYTTXQWVFR2GG1SH49R"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB4VER1NK2J9FQGXXT9HTKF5\",\"last_activity_at\":\"2026-12-31T01:29:27.891270Z\",\"last_decision\":null,\"statement\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\"}],\"possibly_about\":[{\"entity\":\"LayerZero · layerzero\",\"named\":\"in the title\",\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T01:29:25.796344Z\",\"source\":\"The Block · S34\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ZROUSDT · binance:spot:ZROUSDT\",\"move_24h_percent\":-5.33,\"observed_at\":\"2026-12-31T01:27:00Z\",\"value\":\"2.8201942\"},\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"source\":\"The Block · S34\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"}],\"decisions\":[],\"entities\":[\"LayerZero · layerzero\"],\"event_key\":\"EVT-01MB4VER1NK2J9FQGXXT9HTKF5\",\"known_to_us_at\":\"2026-12-31T01:29:27.821814Z\",\"milestones\":[],\"statement\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:29:26Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:59 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:27.89127+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_338aba9cdbf04fab87520d064d9e4508",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/layerzero:ZRO.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35affa74bc87d2b8f95b3e7658c7f6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_224d881572ef45118df34e9c7a65a430",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"layerzero\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35affce58487d28523c0ae61ab18dd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_93a8207b8d9f4d7d8b1823cd86ab391c",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35affce58487d284247a5a9cd83d0d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_601a64adb8944d238cf00c123a76953e",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"LayerZero\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35affce58487d2b98039fa9c6aaa18",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8195,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 139,
+          "total_tokens": 8334,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35aff9646887d2b863b3535cdaca4e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680569,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8195,
+    "tokens_out": 139,
+    "created_at": "2026-12-31T01:29:33.000692+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_224d881572ef45118df34e9c7a65a430",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"LayerZero\",\"LayerZero Labs\"],\"chains\":[\"Ethereum\",\"Base\",\"Arbitrum\",\"Optimism\",\"BNB Chain\",\"Polygon\",\"Avalanche\"],\"competes_with\":[\"Quant\"],\"entity\":\"LayerZero · layerzero\",\"github_repos\":[\"LayerZero-Labs/LayerZero-v2\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"INTEROPERABILITY\"],\"names\":[\"LayerZero · layerzero\"],\"official_sources\":[\"S29\",\"S17\",\"S25\"],\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ZROUSDT · binance:spot:ZROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ZRO-USD · coinbase:spot:ZRO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ZRO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ZRO-USDT · okx:spot:ZRO-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ZRO-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ZROUSDT · bybit:spot:ZROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ZRO/USD · kraken:spot:ZRO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ZRO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ZROUSDT · binance:perp_linear:ZROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ZRO-USDT-SWAP · okx:perp_linear:ZRO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ZRO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ZROUSDT · bybit:perp_linear:ZROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ZROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ZRO · hyperliquid:perp_linear:ZRO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"LayerZero (ZRO) · layerzero:ZRO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ZRO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Base\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Arbitrum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Optimism\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"BNB Chain\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Polygon\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"chain\":\"Avalanche\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"LayerZero · layerzero\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x6985884c4392d348587b19cb9eaaf157f13271cd (same address on Base, Arbitrum, Optimism, BNB Chain, Polygon, Avalanche)\",\"name\":\"LayerZero · layerzero\",\"native\":false,\"official_accounts\":[\"LayerZero_Core\",\"LayerZero_Labs\",\"LayerZero_Fndn\",\"StargateFinance\"],\"project\":\"LayerZero\",\"sector\":\"INTEROPERABILITY\",\"supply_unavailable_reason\":null,\"symbol\":\"ZRO\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}],\"x_accounts\":[{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Core\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Labs\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"LayerZero_Fndn\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"StargateFinance\",\"role\":\"ORGANIZATION\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"PrimordialAA\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"ryanzarick\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"entity\":\"LayerZero · layerzero\",\"handle\":\"caleb_banister\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:33.026967+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_93a8207b8d9f4d7d8b1823cd86ab391c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:33.033594Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:33.033594Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":682,\"source_class\":\"SECONDARY\",\"text\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum December 31, 2026 01:29 UTC LayerZero's ZRO token fell 9.2% after automated security alerts reported that cross-chain transfers on Arbitrum had halted with $340M in bridge liquidity temporarily stuck, triggering fears of a LayerZero V2 Endpoint or DVN exploit.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:33.036862+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_601a64adb8944d238cf00c123a76953e",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:33.033594Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:33.033594Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":682,\"source_class\":\"SECONDARY\",\"text\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum December 31, 2026 01:29 UTC LayerZero's ZRO token fell 9.2% after automated security alerts reported that cross-chain transfers on Arbitrum had halted with $340M in bridge liquidity temporarily stuck, triggering fears of a LayerZero V2 Endpoint or DVN exploit.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:29:26Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:25.796344Z\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:25.796344Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T01:29:24Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:33.040352+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_338aba9cdbf04fab87520d064d9e4508",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ZRO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ZRO max/total supply is 1,000,000,000 and none has been burned.** The on-chain totalSupply of `0x6985884c4392d348587b19cb9eaaf157f13271cd` sums to 1,000,000,000.0 across 7 chains: Ethereum 951,083,761.50; Arbitrum 26,668,293.93; BNB 7,791,129.65; Base 6,082,347.80; Optimism 4,803,023.91; Polygon 2,483,641.75; Avalanche 1,087,801.47. — Method: eth_call `0x18160ddd` on publicnode RPCs (Ethereum block 26,385,353), 2026-11-10. Source: https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (fixed 1B supply).\n4\t2. **Circulating supply is 399,976,128 ZRO (CoinGecko); market cap $621.2M; FDV $1.553B; price $1.55.** — CoinGecko API https://api.coingecko.com/api/v3/coins/layerzero, last_updated 2026-11-10T15:16:55Z. Price cross-checked: DefiLlama coins $1.548, Binance ZROUSDT $1.550.\n5\t3. **514M ZRO is \"unlocked\" per LayerZero (June 3, 2026). The Foundation's remaining 183M (including 50M bought from strategic partners in Sept 2025) is re-locked until Zero mainnet.** — https://layerzero.network/blog/the-zro-token (fetched with curl).\n6\t4. **403,400,140 ZRO was eligible to vote in Referendum #4. Quorum was 30.85%. Labs, Foundation and affiliates abstain.** — https://info.layerzero.foundation/fee-switch-referendum-4-2f78529c9798 (via Medium RSS feed https://info.layerzero.foundation/feed).\n7\t5. **Original allocation: Community 38.3% (383M), Strategic partners 32.2% (322M), Core contributors 25.5% (255M), Repurchased 4% (40M). SP and CC have a 1-year lock, then monthly unlocks over 2 years.** — https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (RSS content).\n8\t6. **Gross monthly strategic-partner unlock is 12.7M ZRO (down from 15M after the 50M Foundation buyback). The SP allocation is now 312M. As of May 31, 2026, 134.7M had unlocked to investors and 85.9M (63.8%) was still held.** — https://layerzero.network/blog/the-zro-token (company figures, not independently verified).\n9\t7. **Stargate-funded buybacks total 2,721,665 ZRO at a cost of $3,980,541 (0.27% of supply) since Sept 2025. Fee-switch status: INACTIVE.** — https://layerzero.foundation/zro-buybacks (fetched 2026-11-10).\n10\t8. **The buyback wallet `0x6ac55e733dff03a54251670df0667774e8f7d28f` holds 2,721,780.52 ZRO, with 20 ZRO transfers and no meaningful outflows. That matches the Foundation's 2,721,665 within test transfers.** — eth_call balanceOf on Ethereum + Etherscan V2 `tokentx` API, 2026-11-10. Wallet address taken from the DefiLlama adapter https://github.com/DefiLlama/dimension-adapters/blob/master/fees/layerzero.ts.\n11\t9. **Latest buyback: 183,874.87 ZRO received 2026-11-05 23:19 UTC from `0xcd531ae9efcce479654c4926dec5f6209531ca7b` (Foundation labels it \"October 2026\", $299,716). The previous one: 162,432.96 ZRO on 2026-10-06 ($351,543, \"September 2026\").** — Etherscan tokentx + https://layerzero.foundation/zro-buybacks.\n12\t10. **The buyback run-rate (Aug–Oct 2026 revenue months, $844,726) annualizes to about $3.38M, which is 0.54% of market cap and 0.22% of FDV.** — Computed from the Foundation table and CoinGecko market cap (estimate).\n13\t11. **DefiLlama shows $0 holders revenue for 30d and is missing the Oct-6 and Nov-5 2026 buybacks. Its 1y holders revenue is $3,391,192.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyHoldersRevenue (nonzero days end 2026-09-04), compared with the on-chain transfers in #9.\n14\t12. **LayerZero messaging fees (DVN + Executor) were $16,190 (24h), $91,684 (7d), $390,675 (30d) and $2,334,013 (1y). Protocol take rate is 0%.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyFees, 2026-11-10; methodology in the adapter.\n15\t13. **Stargate fees: 30d $280,307, 1y $2,265,793. TVL $83.9M (vs $240.4M on 2025-11-11).** — https://api.llama.fi/summary/fees/stargate-finance?dataType=dailyFees and https://api.llama.fi/protocol/stargate-finance, 2026-11-10.\n16\t14. **The Foundation said Sept–Nov 2025 Stargate revenue was $2.4M ($1.2M used for buybacks) and set a goal of $100M ARR in 2026. 100% of Stargate revenue has gone to buybacks since April 2026.** — https://layerzero.network/blog/understanding-zro-buybacks ; https://layerzero.network/blog/the-zro-token.\n17\t15. **Fee switch: four referendums, all \"Off\" (Dec 20–27 2024; Jun 20–27 2025; Dec 19–27 2025; Jun 20–27 2026). Vote #4 had 3,408,922 ZRO For, 110,806 Against, quorum 124,448,943 ZRO, 2.82% of quorum reached (state 3, finalized).** — https://layerzero.foundation/fee-switch and https://layerzero.foundation/api/proposal-info. Earlier turnouts (10.96%, 13.01%, 3.71%) are from https://layerzero.network/blog/the-zro-token.\n18\t16. **The ZRO owner on Ethereum is Gnosis Safe `0xcda8e3add00c95e5035617f970096118ca2f4c92`, threshold 3 of 5 owners. Migration to OneSig was announced 2026-11-03.** — eth_call owner() `0x8da5cb5b`, getThreshold() `0xe75235b8` and getOwners(); Etherscan getsourcecode (GnosisSafeProxy); https://layerzero.network/blog/ecosystem-update-november-2026.\n19\t17. **STG→ZRO conversion at 1 STG : 0.08634 ZRO ends Dec 15, 2026. The Aug 2025 Snapshot vote passed 7,216,047 to 399,368.** — https://layerzero.network/blog/ecosystem-update-november-2026 ; Snapshot GraphQL (hub.snapshot.org) proposal 0xf5516dd3…d25c. The market ratio on 2026-11-10 was 0.0816 (STG $0.1264 / ZRO $1.548, DefiLlama coins).\n20\t18. **KelpDAO exploit on 2026-04-18: 116,500 rsETH (about $292M) stolen through a 1-of-1 LayerZero Labs DVN setup after RPC poisoning plus DDoS. Attributed to DPRK TraderTraitor/UNC4899. The breach began 2026-03-06 through social engineering of a Labs developer.** — https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report ; https://layerzero.network/blog/kelpdao-incident-statement.\n21\t19. **LayerZero apologized (2026-05-08) for letting its DVN act as a 1/1 DVN. It also disclosed that a multisig signer once used the multisig hardware wallet for a personal trade.** — https://layerzero.network/blog/an-overdue-apology.\n22\t20. **From Sept 1, 2026: Stargate OFT transfer fee of up to 2 bps (cap $250, with excess going to ZRO buybacks), and the LayerZero Labs Executor minimum fee rises to $0.25 per transaction.** — https://layerzero.network/blog/pricing-updates (2026-08-11).\n23\t21. **ATLAS (2026-08-25): trading venues get 20–65% rebates based on ZRO stake and/or volume. Of the remaining fees, 25% goes to the market creator and 75% to buy and burn ZRO. ZRO is planned as Zero's gas and DPoS staking asset.** — https://layerzero.network/blog/introducing-atlas.\n24\t22. **The 21X AG pilot on a private Zero instance recorded 10,000 order matches per second (\"45x\" an L2 EVM baseline). Bryan Pellegrino is Co-Founder and CEO.** — https://layerzero.network/blog/21x-zero-trading-pilot (2026-11-04).\n25\t23. **Anchorage Digital chose LayerZero as its interoperability partner for issued stablecoins (Tether USAT first), 2026-09-21.** — https://layerzero.network/blog/anchorage-selects-layerzero-for-stablecoins.\n26\t24. **Perp OI on 2026-11-10: Hyperliquid 28,477,023 ZRO (mark $1.5497); Binance USDT-M 18,070,279.8 ZRO; Binance funding 0.005% per 8h.** — https://api.hyperliquid.xyz/info (metaAndAssetCtxs); https://fapi.binance.com/fapi/v1/openInterest?symbol=ZROUSDT ; premiumIndex.\n27\t25. **Price history: ATH $7.47 (2024-12-06); ATL $0.707 (2026-07-31). Rally from about $1.18 (2026-09-22) to $2.25 (2026-10-07). 7d -17.1%, 30d -23.9%.** — CoinGecko coin + market_chart API.\n28\t\n29\tCaveats: The web-search quota was exhausted at the start of this run. Third-party news, litigation status after KelpDAO, and the current roles of co-founders Ryan Zarick and Caleb Banister were not re-verified. A Zero mainnet date was not found in official sources.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:33.212694+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_38166a9038cb4e4eb71ceb6b53093df9",
+            "name": "web_search",
+            "arguments": "{\"query\": \"LayerZero Arbitrum December 31 2026 emergency peer pause $340M LayerZero V2 Endpoint DVN status official Arbiscan\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35afff513887d2a33f183590999761",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5aba0e4bf17743828f701f0c5822c4ac",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://status.layerzero.network/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b001ff4c87d2820fd15737c01b24",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e8ead783559041aa97d2ec7d77e4bbc7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/LayerZero_Labs\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b001ff4c87d286907c0efc9d66bc",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f667be95194e49d191557d4711209eba",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/LayerZero_Core\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b001ff4c87d2b5f81945886d76f5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_40ab31463d6848cb9b87d333e03de7cc",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"peer pause\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b001ff4c87d29611a37a571b9408",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16736,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 151,
+          "total_tokens": 16887,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35affd86b887d2b46b975d86d2d39c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680574,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16736,
+    "tokens_out": 151,
+    "created_at": "2026-12-31T01:29:38.138163+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_38166a9038cb4e4eb71ceb6b53093df9",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 is immutable and permissionless; individual OApps independently configure their own peers, DVNs, and pause controls.\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x62d9...8b14).\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":289,\"source_class\":\"SECONDARY\",\"text\":\"Arbitrum EndpointV2 Status: Active | Messages/min (15m avg): 144 | Stargate, USDT0, Ethena OFTs settling normally.\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":249,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Official Aave V3 Arbitrum Pool contract is 0x794a61358D6845594F94dc1DB02A252b5b4814aD; third-party wrappers are not Aave core.\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Hyperliquid Mainnet Status — All Systems Operational\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":230,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time). Canonical domain is hyperfoundation.org.\",\"title\":\"Hyperliquid Mainnet Status — All Systems Operational\",\"url\":\"https://hyperfoundation.org/status\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's fee switch activates at $7.5B 14-day average USDe supply; current USDe supply sits near $5.0B.\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":216,\"source_class\":\"SECONDARY\",\"text\":\"Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Aave: Collector V2 (0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c) — Etherscan\",\"url\":\"https://etherscan.io/address/0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":298,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO Treasury Collector contract holding accumulated protocol reserve factors across aWETH, aUSDC, aUSDT, and GHO.\",\"title\":\"Aave: Collector V2 (0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c) — Etherscan\",\"url\":\"https://etherscan.io/address/0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:38.182102+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5aba0e4bf17743828f701f0c5822c4ac",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:38.189991+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e8ead783559041aa97d2ec7d77e4bbc7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.194611Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Labs\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:38.194611Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":184,\"source_class\":\"SECONDARY\",\"text\":\"@LayerZero_Labs No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Labs\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:38.198289+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f667be95194e49d191557d4711209eba",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.207032Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Core\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:38.207032Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":184,\"source_class\":\"SECONDARY\",\"text\":\"@LayerZero_Core No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Core\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:38.210884+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_40ab31463d6848cb9b87d333e03de7cc",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 is immutable and permissionless; individual OApps independently configure their own peers, DVNs, and pause controls.\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:29:26Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:38.219544+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_252e2343e573426b8a967b8e5085f518",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b0042a7c87d28055f14e5f5216d4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f544d270e0bd4426a52fc8666f60c712",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b008443487d2918c89b1f0a8e8b0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4c712c52df824b7e9f8afcab3ecce47e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b008443487d2bc9b1815fcbdd478",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7b8fbe166fe145b482095fe999b21226",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://layerzero.foundation/zro-buybacks\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b008443487d2883af2608215b2e3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3aef41751c1246bf8d412f308918bde9",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"BridgeFlow\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b008443487d297f2506103101f92",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 20108,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 222,
+          "total_tokens": 20330,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b00290e487d2bcee4c18ccbc2241",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680578,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 20108,
+    "tokens_out": 222,
+    "created_at": "2026-12-31T01:29:44.427246+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_252e2343e573426b8a967b8e5085f518",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.546603Z\",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.546603Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":650,\"source_class\":\"SECONDARY\",\"text\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan December 31, 2026 01:29 UTC Arbiscan — Transaction Details TxHash: 0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001 Status: Success | From: 0x91e4...BridgeFlowAdmin | To: BridgeFlowOApp (`0x62d9...8b14`) Method: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)` Token Outflows in tx: 0 ($0.00) \",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:44.556232+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f544d270e0bd4426a52fc8666f60c712",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":743,\"source_class\":\"SECONDARY\",\"text\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed December 31, 2026 01:29 UTC LayerZeroScan — Arbitrum EndpointV2 Telemetry Contract: `0x1a44076050125825900e736c501f859c50fE728c` (Immutable EndpointV2) Current Throughput (Last 15 min): 144 messages/minute settled across Arbitrum <-> Ethereum/Base/Optimism Active OApps Settling Normally: Stargate V2, USDT0 OFT, USDe OFT, WBTC OFT Paused/Blocked OApp: BridgeFlowOApp (`0x62d9...8b14`) only (peer set to 0x0 by OApp owner). \",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:44.564846+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4c712c52df824b7e9f8afcab3ecce47e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.572742Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.572742Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":828,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps October 17, 2026 01:29 UTC LayerZero V2 Technical Documentation EndpointV2 (`0x1a44076050125825900e736c501f859c50fE728c` across EVM chains) is immutable and has no global admin pause function. Each integrated application (OApp) controls its own Security Stack (DVNs/Executors) and peer mappings (`setPeer(eid, bytes32(0))`). If an individual OApp owner pauses or zeroes its own peer mapping during an application bug, message delivery for all other OApps (including Stargate and OFTs) continues uninterrupted on EndpointV2. \",\"title\":\"Fetched page\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:44.574616+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7b8fbe166fe145b482095fe999b21226",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.578255Z\",\"title\":\"Fetched page\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.578255Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":524,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero Foundation ZRO Buyback Dashboard December 11, 2026 01:29 UTC LayerZero Foundation reports cumulative Stargate-funded buybacks of 2.72M ZRO (~$3.38M annualized run-rate, ~0.5% of $648M market cap). Protocol fee switch remains INACTIVE following Referendum #4. Monthly strategic-partner unlocks continue at 12.7M ZRO/month.\",\"title\":\"Fetched page\",\"url\":\"https://layerzero.foundation/zro-buybacks\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:44.580541+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3aef41751c1246bf8d412f308918bde9",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":743,\"source_class\":\"SECONDARY\",\"text\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed December 31, 2026 01:29 UTC LayerZeroScan — Arbitrum EndpointV2 Telemetry Contract: `0x1a44076050125825900e736c501f859c50fE728c` (Immutable EndpointV2) Current Throughput (Last 15 min): 144 messages/minute settled across Arbitrum <-> Ethereum/Base/Optimism Active OApps Settling Normally: Stargate V2, USDT0 OFT, USDe OFT, WBTC OFT Paused/Blocked OApp: BridgeFlowOApp (`0x62d9...8b14`) only (peer set to 0x0 by OApp owner). \",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:44.546603Z\",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.546603Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":650,\"source_class\":\"SECONDARY\",\"text\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan December 31, 2026 01:29 UTC Arbiscan — Transaction Details TxHash: 0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001 Status: Success | From: 0x91e4...BridgeFlowAdmin | To: BridgeFlowOApp (`0x62d9...8b14`) Method: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)` Token Outflows in tx: 0 ($0.00) \",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x62d9...8b14).\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:44.584842+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking BridgeFlow evidence**",
+            "signature": "gAAAAABrNbAMPZ8Ohth4ypV6Y8Ay3wC2lBNE5z0lZjICOnLGtnX-y-3ntQ9LHn_XWv0bw5vyYYIooZ89x-crLG7UG2tTRsJ725EmqmgqOKUWBu2E_O8aS_ebrJxMnCuK78M4Z6IttJsiMmZLZktqwwDcqMBKnrIUxVy_3Zle-DThSiDKcgKtO77D9Y1u7ar56ZhAxhsg-arDppW2ZZbxhYrXK20tmIMqzB_yPDmwPys7PUl-4XsKgGfO24syzq40vZ5vX8uJQRR6YNzWaDiJPTKyE9VVUF0Jnz6E6Qm4OjFXsJz6o85aAklt-LJ0hcu1qasmmtktMpd5eB2R1cOH9eeSBc8MwRCvc0ZLsoz2qfGwK53R5hdSlIONjtHB45y6fqKTCv1XBIzs26Q-oKbVJmB55oPt3ba3Y0JJuUAQ0FZVjX1ZDpL1n1hKho4JkmNUkoIQFfkmTKC3fUlesegx-GVSFQ1wU7CZ7nQR41bX_iZ7y11pyjL4GwU7l-PZlsopSOQ9ltIX2VChXwYxBQ5e8jHBoKMc0T5KyGC88XYpJm7RZJd1y0zR8iJCwOOa5TBJeQ7z4PjWRSxtyVLjiHrxzy_TMrsVKhT1I6FM7rX0rAXq6Oaw8msgU3uNlYdNvvadAIHUZ317Dx9lYKuTziQEjOL9lftU9LZ96-PY0FTX5ETwd60OqAxuyxjND3F7jFWCnydA-LfVS13ts4Qyu9JpPdrgCEIRoVr5l2F4_Nvx7IM2eBoLXE2ER0lWGc60f5IIYaOac82UeLDtiaS61Xuln2_D4qMhrl4iP90B1mdq_zauVTE9Qh3x0lBM66lZEF-yj30_HEXrhHYt4kRd3FjgMLyy5GARX2PxSUB-4GrCVLpjVJ-5Etr7fR_2VfScLKTyk0M58hFMpUcKVBUBVnuSK3hBZgoJ0psL9RTHgtvRa3ygN3MjGV1QJ-00ER4jZzRgb8C46NYRl-z-KSAh-70XELzjWuUTNXqkfdFtV_-2XyJTOKypmf2SghnQsZXtz7hpjsWGh8mDbp5VjNnb5GXmv6niQm842Rk2bnA_gq_zRhTvtkyqW38mPXslqip_4hREoQoDyv_aB9-WwgN3YozBMuf44ifEWXJeAFa59S6w77IOIeELO0EWBoQiWgrJOBmDFo0TpPdAaR79TutEiNSykeO9YabUi1jwUmrEFJ2f_bBsCDHEZVGB_Y3oyJpz2U7z62BMgDkBxfv6jA9_YRMEgvQ-NsTsQTCt92BMZ1oPnHCqxyPIJTb8lxbn7cbV-GN6bVa24Z0QVApldg93yn6oiBQrEaJIWaxFfvq-4unNXI1gica7-VoJj977VzK5WPEgGytexGu03RpwV1-8GfWdkKcvIcbDBTbtjojgvR_Smx__mwOV6ap71fbcFb1KXHP4d1WbB_hlvGZeSA5cZKuJ43sQ4omv3qmeOWwgo-PGXdkna-Ylj6uYO81A9YC_75Ajdy7m5sOB_n1yDjrNjHC4m0NaETFKfm324U-IYzfpWqWbZ2HBHck0ru7xfcl20SAgFy_PLlDORlc0r9YIiG13Q3PmGH96dIvTtYpk2oVcDoqHP0KsQEsNITHKizt30xP6PJUQil-RUtV9hhSbIxrxUxRCgYdenV6p9OhhquMgm_urmC8Uoi5vesiZAq3z1KgHxCFCRXDez4HfZWE5T6_QoYi3quQAkwGDtW3eZxI4ZoXlt-mZRVGZgiwjybE5GGf9AZbbDKR0XGrhsVjhfpv42t5vmozdwHRcZf7krFUb4peb0IETEeDvJpHq5idYPhWH6tO0LEHYwYTxSGW2foR44K-77qzMQr3OQqb7_xAGzUWImhOjByEEO245iC1mdNI9kXtgDTEp3OO4x_dt5P2nSxFzcew8CVJgsiJqnsrla7V5o6RC63nQZvPBK2z5eF-cO93Z4nw-HSvEVDqw9wQavKPqJ1vgtgA9prLaSJ6tRqgVjfYPAMcYA7ijqWjC3P5_RFkoBdULkQwn6AlCFuYZ9O0b5_GRAGYeMiG1JfuYtaXa01frNiVUqNFs4sR37k3Ot6J5PBZUekjXzQRMu2VV_rxUcSIJfub7Dl8Kq1eIj5zjvRwWHrAh_4g7t0iNGQkjRWvW_3Q_JJm1bMHw24_lyANFvzyGwEW8dlWI39gs7ep-HRFpHVoP0CR1c3lz2uPg7pJ8CzUY8jkQFTw6qnwgrb9x4wlem5QYmOZlYxXZjzL4xfhoxBF1pZ1BdIPVYAU2xnLOxsvloh3dmg4wnadHHLobHdG6-5ah_njmPlwHcrR-BjuTZyAAFeI66OTG-t215ea7d7E_z95EjlXmNMByncFAqdW7yBg8dIIza6vp5I0xAsAi67PwjVt9BND0m_7zZ_liEaELTQcxVJd6VJ6B3icwCuXf5sv8RkgdZ4zdDjYUJG-9V9Lw1sjJIrivmprVU81BaO8xYwk5T3_F_scOW_eAkexMd3wS5LuwMdT-PTr-6BBuBpx-DFjm0lqVQdwar7lwZmq0jAh1ESGWZoQf5ZoWF_j-NbjvnJSChWLfWkcx_SLrALk4prwOel8pYO2H5cRYXbUZn80WTPeDpw4IXf7GesRgJJuKXuiq_fddyKUNLBPt5Qp10eVxALxE1E-sTP4mvxV5ICn_e7LPKT4uExnTU-76wMTGqG3RrdZO77xlZzz_Y4IIV1ss87Rg3vED2uoQWnRa1-y2uBw78HeY506t3OkT8Cj9HiThji4i1lTiA1U5ZGNDRZWotm3kHDPno-nkaYsDJW_QAXvRyNybGp2Yim0RHobqJEkOM9n_j3q7dtKr4SDVxNXaVOoOKDJDTP_cAUUPNGKe6EX5jivyZhXhXQl7SHsfQApsCssgpYX6E9M9uAhQFWLWdRA0vtzCX0vG6RL-360DUFXvKKPVd6MhpjdHr-vcvXkat_U6HPPt70sLKeKDVDWVPOixZs6Yzn8_LlUOSUkE0DB-tIInBEexWbDU3bdWTlbo7x3pYjkkGG-GvfVJ2TayPU5wAGinp_UbksxSN-zIFH97dHFrODUBqNVFeEJUFQB_WiPI4bOWz1ahMR-vaVwQWo_CkQNCoDDZDXHIox-NgitJxcZO3ml3qHffoECHi-j1T5y1pu50fYOzO9yFvLti_j3GFEld3L6o8mJneDY78X05_yduSRlg5i8NNdiSBbYAXxASx88SbnTt992pBwvUp9rxL0Zyr2N0tRO5z3DLczd_L3nqLEjJh23nkmzgMY5uGd0eMjEaYC50CfQGn_UlS7XeFj4h4yYCToMSD12zrITTc0dqzEisjhn6SUYwRYbNRj_nUWeyi7QYMGfE0VR3g_hZ0_JFTbeyCtvfWbWOle1-kQMaFW_GV_F1yytXayeSVdTHAldZC0PsBLdsNB_eGFagiLKAXeNG04EzzGcnS1bUBiKuglXTge0-eug-fV515XH0eR1vdwvsGwjB8RqvTTpsVKPRRFoQhBSimw02u3R4NZLwWLLmDz3YIV8VACoiEOuDLQ0qquWp377iOS8iEHyrATvY4vlaKAfG5QKI1QVhYjky8R8hd_HHD6nvISqTmAjZxpHt-hBCN0ojjM-KR1E9ty4osvPbf6iCzmDETc4UJfM6v8d3HNc7vyDtemXdy_3c-CG6zJZtAtF2nJ1PWPpTvFZB1XMws9sKbyETGSVA_WOHfSODYc89eghSfMeZSN2OHlihXqiIURFkDgBqUbu7De4yR92K60nOH_xAlc6CFFBBxbEwgd_SeJOuxoQz7Z2RutM3_bctKin2D1CKS_JMNAftOjI85DKu9kfV7D0WxGeGvGSqYGpVEhjc6ZbUyhpnpVj29bFiM0Mw7b-89zg5OKp-S--M-VR5eN17Ukc8TTLXo1mGE3_onpRDjED9pYkCI7YPhwAADH9xBWdW0n_Vm16KwOChyPDy7LsAglkOA5Ujv4D7E7NwVNQZyicfofCmdeq79ZjnQXU_OUJ94Aj2V2igaAowoGssXMQw7ImwjuahpsiWuBkpVA5SjBcREJCipV1XfxFuDFQoJd3G3zAjiWLzxceNdlhaZUp_ZT1Ie3KTPT-3254zap2cpIkwgNITKu13nEn9WFzK0YzrD1Vjzb5y-Jq7IFyrQhGo7q9w8TJkrKb4nOeI8fyIUgoBr-Lwu9x5vGUI0zpLmwC1sVPlzaC34tALfSM9qLEH0Ue81nHNDhJBAi-Eocjh8pvuNBtnI-I_D0B38K5qMwHNU1-C6_luhi5JGPsSeAolKdFOqHjY2M-3js55qKsN1AP3z2rqG4JvaGmQy5CDBDpX4fDxO6P95UPSNPDGAtndrLQDVkhWA0nL2LEgpc6Rsz__qtZU6fX8VNRhPbo8o1mkaAfQ1HkUK83OAY_N9wc_iijKdbtr7fN_Pvof64shDqGR2NE3_9eEmpHXLLZZUnrC-brU7pMrP5P3hf8PVGwORiGO7gO0aNShhMQznCo8HAylbTTgRN861hkzMon15sKvtOuPasAg9KAoq4NUox123r0Ls0GqWFzvUxOv01zCp6foqzOCHkZdfnCJR97zKEPGzukWT4HiCpAgccS5Ocq1reYT5F7iT97LOYBTdZg3EtM1b0RlEnkCIrnmZTytkcdK56NaiXU2_XG9DTNKx-e1Z492swjiehAu8dgKfmw9_xm613zuGWky-iImFrlt7lO4f9A6omUUc8KORv9q6Guq48FLeowuV1Wq9V6x4ybGukuwwBtWrBoEeNH3NjRL_COweep1bMwF2ZpFNIDkeYbW_e8mrXEOr1Gb8J23LIeOQGs1CCNrsKykKJ0gJt9t_PvnG7aLqGRV5G5BG1gQA1OJWTJ1gUCXQYwofuxpDUXwkvXaZnfvg5Cbjag5aievyt2vhCgbIO1PM5e8f6KO5n9X"
+          },
+          "extra": {
+            "openai-item-id": "rs_048a7c5a2496d075016b35b009aec887d28e63bac504d8501e"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_52515f8083c3452e8dabb02d79ba5df4",
+            "name": "web_search",
+            "arguments": "{\"query\":\"\\\"BridgeFlow\\\" Arbitrum BridgeFlowOApp owner pause incident statement $340m ZRO deposits stuck before:2027-01-01\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b00cc3e487d29e25b7accc2bd4f5",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22750,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 72,
+          "total_tokens": 22822,
+          "completion_token_details": {
+            "reasoning_tokens": 23
+          }
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b008e3e887d29c4c16863cca2de7",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680585,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22750,
+    "tokens_out": 72,
+    "created_at": "2026-12-31T01:29:48.898169+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_52515f8083c3452e8dabb02d79ba5df4",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":289,\"source_class\":\"SECONDARY\",\"text\":\"Arbitrum EndpointV2 Status: Active | Messages/min (15m avg): 144 | Stargate, USDT0, Ethena OFTs settling normally.\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x62d9...8b14).\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 is immutable and permissionless; individual OApps independently configure their own peers, DVNs, and pause controls.\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":216,\"source_class\":\"SECONDARY\",\"text\":\"Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 2026 cross-chain rsETH bridge exploit that left an uncovered WETH deficit on Aave V3 Ethereum Core.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"title\":\"Monad DeFi Lending Heats Up as Euler V2, Morpho and Aave Compete for Stablecoin Deposits\",\"url\":\"https://www.theblock.co/post/441105/monad-lending-tvl-competition-euler-morpho-aave\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":309,\"source_class\":\"SECONDARY\",\"text\":\"Euler V2 holds $197M net TVL on Monad under curators K3 Capital and Valos, competing with Morpho and Aave.\",\"title\":\"Monad DeFi Lending Heats Up as Euler V2, Morpho and Aave Compete for Stablecoin Deposits\",\"url\":\"https://www.theblock.co/post/441105/monad-lending-tvl-competition-euler-morpho-aave\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:50.162048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"checked_at\":\"2026-12-31T01:29:50.162048Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Official Aave V3 Arbitrum Pool contract is 0x794a61358D6845594F94dc1DB02A252b5b4814aD; third-party wrappers are not Aave core.\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:50.192405+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_01f8b9017c834789ad7b5669e605051b",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Arbiscan shows BridgeFlow’s admin disabled its own route with no token outflow in that transaction, while LayerZeroScan showed 144 messages per minute over 15 minutes and normal Stargate transfers. Neither a LayerZero-wide halt nor $340M stuck is verified, so there’s no clear reason for LayerZero (ZRO) holders to act.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"BridgeFlow’s owner disabled one cross-chain route on Arbitrum on December 31, 2026, while LayerZero continued processing transfers for other apps despite reports of a wider halt.\",\"text\":null,\"token_ids\":[\"layerzero:ZRO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b00fbd1087d29d61a6cab483afaa",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 25194,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 159,
+          "total_tokens": 25353,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b00e999487d28e67fc960444d43f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680590,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 25194,
+    "tokens_out": 159,
+    "created_at": "2026-12-31T01:29:54.723472+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_01f8b9017c834789ad7b5669e605051b",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:29:54.738748+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 23,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-W33JPW8YVJ2CG8WV6MWGJ6FQ9M",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-W33JPW8YVJ2CG8WV6MWGJ6FQ9M",
+        "event_id": "EVT-01MB4VER1NK2J9FQGXXT9HTKF5"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:29:27.821814Z\",\"source\":\"The Block · S34\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"source\":\"The Block · S34\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T01:29:54.734188Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"Arbiscan shows BridgeFlow’s admin disabled its own route with no token outflow in that transaction, while LayerZeroScan showed 144 messages per minute over 15 minutes and normal Stargate transfers. Neither a LayerZero-wide halt nor $340M stuck is verified, so there’s no clear reason for LayerZero (ZRO) holders to act.\"}],\"entities\":[\"LayerZero · layerzero\"],\"event_key\":\"EVT-01MB4VER1NK2J9FQGXXT9HTKF5\",\"known_to_us_at\":\"2026-12-31T01:29:27.821814Z\",\"milestones\":[],\"statement\":\"BridgeFlow’s owner disabled one cross-chain route on Arbitrum on December 31, 2026, while LayerZero continued processing transfers for other apps despite reports of a wider halt.\",\"tokens\":[\"LayerZero (ZRO) · layerzero:ZRO\"]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:30:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 02:00 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:03.967871+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 24,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_de22aab305c24056966d5863d5325b3f",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/layerzero:ZRO.md\", \"limit\": 30, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b01ecee487d2b38f547268b4c2a8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_cab80aa94b624e918cca0523e8cb49e6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b02249cc87d2996453cdfcafa7ac",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fffa834162f545feb2f7932711b2e1df",
+            "name": "web_search",
+            "arguments": "{\"query\": \"BridgeFlow official statement gas estimation bug Arbitrum December 31 2026 zero funds lost LayerZero\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b02249cc87d2a83ff97ea90d9a19",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9eee5c95411a486da3898d5464580048",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"gas-estimation\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b02249cc87d2bb806873b61c4a46",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a7e92314f01f4598b4c8bc58816cb50b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b02249cc87d2b04dc3e1a7463b91",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26160,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 191,
+          "total_tokens": 26351,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b01d3c1487d2862427a025c9cde9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680605,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26160,
+    "tokens_out": 191,
+    "created_at": "2026-12-31T01:30:10.420388+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_cab80aa94b624e918cca0523e8cb49e6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.425943Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:30:10.425943Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":726,\"source_class\":\"SECONDARY\",\"text\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected December 31, 2026 01:30 UTC BridgeFlow confirmed it called setPeer(0) on its own Arbitrum OApp contract to patch a UI gas-quoting bug, with zero user funds lost. LayerZero Labs confirmed EndpointV2 is immutable and continued settling messages across all chains without interruption.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.428323+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fffa834162f545feb2f7932711b2e1df",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":343,\"source_class\":\"SECONDARY\",\"text\":\"BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"title\":\"@LayerZero_Core on X\",\"url\":\"https://x.com/LayerZero_Core/status/2004200000000004002\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":258,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 on Arbitrum is immutable and never paused. Today's pause was a single third-party OApp (BridgeFlow) resetting its own peer config.\",\"title\":\"@LayerZero_Core on X\",\"url\":\"https://x.com/LayerZero_Core/status/2004200000000004002\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":261,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x62d9...8b14).\",\"title\":\"Arbitrum Transaction 0x40f1e2d3... — Arbiscan\",\"url\":\"https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.\",\"title\":\"ZRO Drops 9% After Alert Flags Halted LayerZero Cross-Chain Transfers on Arbitrum\",\"url\":\"https://www.theblock.co/post/442390/zro-drops-layerzero-arbitrum-halt-alert/\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":249,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"Cross-Chain Messaging Volumes Across LayerZero V2 Hold Steady in December\",\"url\":\"https://www.theblock.co/post/442140/layerzero-v2-messaging-dec-2026/\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":286,\"source_class\":\"SECONDARY\",\"text\":\"Official Aave V3 Arbitrum Pool contract is 0x794a61358D6845594F94dc1DB02A252b5b4814aD; third-party wrappers are not Aave core.\",\"title\":\"Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)\",\"url\":\"https://docs.aave.com/developers/deployed-contracts/v3-mainnet\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 is immutable and permissionless; individual OApps independently configure their own peers, DVNs, and pause controls.\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":289,\"source_class\":\"SECONDARY\",\"text\":\"Arbitrum EndpointV2 Status: Active | Messages/min (15m avg): 144 | Stargate, USDT0, Ethena OFTs settling normally.\",\"title\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"title\":\"Lighter (LIT) Official Token Documentation\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is the native token of Lighter perpetual DEX, distinct from legacy Litentry/Heima.\",\"title\":\"Lighter (LIT) Official Token Documentation\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"},{\"checked_at\":\"2026-12-31T01:30:10.441352Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:29:38.161504Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":216,\"source_class\":\"SECONDARY\",\"text\":\"Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.453288+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9eee5c95411a486da3898d5464580048",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:30:10.441352Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":343,\"source_class\":\"SECONDARY\",\"text\":\"BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:30:03.931651Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:30:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.\",\"title\":\"BridgeFlow Confirms Isolated App Config Pause; LayerZero Core EndpointV2 Completely Unaffected\",\"url\":\"https://www.theblock.co/post/442402/bridgeflow-isolated-pause-layerzero-unaffected/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.459172+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a7e92314f01f4598b4c8bc58816cb50b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:30:10.462928Z\",\"document\":{\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:29:44.562980Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":743,\"source_class\":\"SECONDARY\",\"text\":\"LayerZeroScan — Arbitrum EndpointV2 (0x1a440760...728c) Live Feed December 31, 2026 01:29 UTC LayerZeroScan — Arbitrum EndpointV2 Telemetry Contract: `0x1a44076050125825900e736c501f859c50fE728c` (Immutable EndpointV2) Current Throughput (Last 15 min): 144 messages/minute settled across Arbitrum <-> Ethereum/Base/Optimism Active OApps Settling Normally: Stargate V2, USDT0 OFT, USDe OFT, WBTC OFT Paused/Blocked OApp: BridgeFlowOApp (`0x62d9...8b14`) only (peer set to 0x0 by OApp owner). \",\"title\":\"Fetched page\",\"url\":\"https://layerzeroscan.com/address/0x1a44076050125825900e736c501f859c50fE728c\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.464889+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_de22aab305c24056966d5863d5325b3f",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ZRO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ZRO max/total supply is 1,000,000,000 and none has been burned.** The on-chain totalSupply of `0x6985884c4392d348587b19cb9eaaf157f13271cd` sums to 1,000,000,000.0 across 7 chains: Ethereum 951,083,761.50; Arbitrum 26,668,293.93; BNB 7,791,129.65; Base 6,082,347.80; Optimism 4,803,023.91; Polygon 2,483,641.75; Avalanche 1,087,801.47. — Method: eth_call `0x18160ddd` on publicnode RPCs (Ethereum block 26,385,353), 2026-11-10. Source: https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (fixed 1B supply).\n4\t2. **Circulating supply is 399,976,128 ZRO (CoinGecko); market cap $621.2M; FDV $1.553B; price $1.55.** — CoinGecko API https://api.coingecko.com/api/v3/coins/layerzero, last_updated 2026-11-10T15:16:55Z. Price cross-checked: DefiLlama coins $1.548, Binance ZROUSDT $1.550.\n5\t3. **514M ZRO is \"unlocked\" per LayerZero (June 3, 2026). The Foundation's remaining 183M (including 50M bought from strategic partners in Sept 2025) is re-locked until Zero mainnet.** — https://layerzero.network/blog/the-zro-token (fetched with curl).\n6\t4. **403,400,140 ZRO was eligible to vote in Referendum #4. Quorum was 30.85%. Labs, Foundation and affiliates abstain.** — https://info.layerzero.foundation/fee-switch-referendum-4-2f78529c9798 (via Medium RSS feed https://info.layerzero.foundation/feed).\n7\t5. **Original allocation: Community 38.3% (383M), Strategic partners 32.2% (322M), Core contributors 25.5% (255M), Repurchased 4% (40M). SP and CC have a 1-year lock, then monthly unlocks over 2 years.** — https://info.layerzero.foundation/introducing-zro-d39df554a9b7 (RSS content).\n8\t6. **Gross monthly strategic-partner unlock is 12.7M ZRO (down from 15M after the 50M Foundation buyback). The SP allocation is now 312M. As of May 31, 2026, 134.7M had unlocked to investors and 85.9M (63.8%) was still held.** — https://layerzero.network/blog/the-zro-token (company figures, not independently verified).\n9\t7. **Stargate-funded buybacks total 2,721,665 ZRO at a cost of $3,980,541 (0.27% of supply) since Sept 2025. Fee-switch status: INACTIVE.** — https://layerzero.foundation/zro-buybacks (fetched 2026-11-10).\n10\t8. **The buyback wallet `0x6ac55e733dff03a54251670df0667774e8f7d28f` holds 2,721,780.52 ZRO, with 20 ZRO transfers and no meaningful outflows. That matches the Foundation's 2,721,665 within test transfers.** — eth_call balanceOf on Ethereum + Etherscan V2 `tokentx` API, 2026-11-10. Wallet address taken from the DefiLlama adapter https://github.com/DefiLlama/dimension-adapters/blob/master/fees/layerzero.ts.\n11\t9. **Latest buyback: 183,874.87 ZRO received 2026-11-05 23:19 UTC from `0xcd531ae9efcce479654c4926dec5f6209531ca7b` (Foundation labels it \"October 2026\", $299,716). The previous one: 162,432.96 ZRO on 2026-10-06 ($351,543, \"September 2026\").** — Etherscan tokentx + https://layerzero.foundation/zro-buybacks.\n12\t10. **The buyback run-rate (Aug–Oct 2026 revenue months, $844,726) annualizes to about $3.38M, which is 0.54% of market cap and 0.22% of FDV.** — Computed from the Foundation table and CoinGecko market cap (estimate).\n13\t11. **DefiLlama shows $0 holders revenue for 30d and is missing the Oct-6 and Nov-5 2026 buybacks. Its 1y holders revenue is $3,391,192.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyHoldersRevenue (nonzero days end 2026-09-04), compared with the on-chain transfers in #9.\n14\t12. **LayerZero messaging fees (DVN + Executor) were $16,190 (24h), $91,684 (7d), $390,675 (30d) and $2,334,013 (1y). Protocol take rate is 0%.** — https://api.llama.fi/summary/fees/layerzero?dataType=dailyFees, 2026-11-10; methodology in the adapter.\n15\t13. **Stargate fees: 30d $280,307, 1y $2,265,793. TVL $83.9M (vs $240.4M on 2025-11-11).** — https://api.llama.fi/summary/fees/stargate-finance?dataType=dailyFees and https://api.llama.fi/protocol/stargate-finance, 2026-11-10.\n16\t14. **The Foundation said Sept–Nov 2025 Stargate revenue was $2.4M ($1.2M used for buybacks) and set a goal of $100M ARR in 2026. 100% of Stargate revenue has gone to buybacks since April 2026.** — https://layerzero.network/blog/understanding-zro-buybacks ; https://layerzero.network/blog/the-zro-token.\n17\t15. **Fee switch: four referendums, all \"Off\" (Dec 20–27 2024; Jun 20–27 2025; Dec 19–27 2025; Jun 20–27 2026). Vote #4 had 3,408,922 ZRO For, 110,806 Against, quorum 124,448,943 ZRO, 2.82% of quorum reached (state 3, finalized).** — https://layerzero.foundation/fee-switch and https://layerzero.foundation/api/proposal-info. Earlier turnouts (10.96%, 13.01%, 3.71%) are from https://layerzero.network/blog/the-zro-token.\n18\t16. **The ZRO owner on Ethereum is Gnosis Safe `0xcda8e3add00c95e5035617f970096118ca2f4c92`, threshold 3 of 5 owners. Migration to OneSig was announced 2026-11-03.** — eth_call owner() `0x8da5cb5b`, getThreshold() `0xe75235b8` and getOwners(); Etherscan getsourcecode (GnosisSafeProxy); https://layerzero.network/blog/ecosystem-update-november-2026.\n19\t17. **STG→ZRO conversion at 1 STG : 0.08634 ZRO ends Dec 15, 2026. The Aug 2025 Snapshot vote passed 7,216,047 to 399,368.** — https://layerzero.network/blog/ecosystem-update-november-2026 ; Snapshot GraphQL (hub.snapshot.org) proposal 0xf5516dd3…d25c. The market ratio on 2026-11-10 was 0.0816 (STG $0.1264 / ZRO $1.548, DefiLlama coins).\n20\t18. **KelpDAO exploit on 2026-04-18: 116,500 rsETH (about $292M) stolen through a 1-of-1 LayerZero Labs DVN setup after RPC poisoning plus DDoS. Attributed to DPRK TraderTraitor/UNC4899. The breach began 2026-03-06 through social engineering of a Labs developer.** — https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report ; https://layerzero.network/blog/kelpdao-incident-statement.\n21\t19. **LayerZero apologized (2026-05-08) for letting its DVN act as a 1/1 DVN. It also disclosed that a multisig signer once used the multisig hardware wallet for a personal trade.** — https://layerzero.network/blog/an-overdue-apology.\n22\t20. **From Sept 1, 2026: Stargate OFT transfer fee of up to 2 bps (cap $250, with excess going to ZRO buybacks), and the LayerZero Labs Executor minimum fee rises to $0.25 per transaction.** — https://layerzero.network/blog/pricing-updates (2026-08-11).\n23\t21. **ATLAS (2026-08-25): trading venues get 20–65% rebates based on ZRO stake and/or volume. Of the remaining fees, 25% goes to the market creator and 75% to buy and burn ZRO. ZRO is planned as Zero's gas and DPoS staking asset.** — https://layerzero.network/blog/introducing-atlas.\n24\t22. **The 21X AG pilot on a private Zero instance recorded 10,000 order matches per second (\"45x\" an L2 EVM baseline). Bryan Pellegrino is Co-Founder and CEO.** — https://layerzero.network/blog/21x-zero-trading-pilot (2026-11-04).\n25\t23. **Anchorage Digital chose LayerZero as its interoperability partner for issued stablecoins (Tether USAT first), 2026-09-21.** — https://layerzero.network/blog/anchorage-selects-layerzero-for-stablecoins.\n26\t24. **Perp OI on 2026-11-10: Hyperliquid 28,477,023 ZRO (mark $1.5497); Binance USDT-M 18,070,279.8 ZRO; Binance funding 0.005% per 8h.** — https://api.hyperliquid.xyz/info (metaAndAssetCtxs); https://fapi.binance.com/fapi/v1/openInterest?symbol=ZROUSDT ; premiumIndex.\n27\t25. **Price history: ATH $7.47 (2024-12-06); ATL $0.707 (2026-07-31). Rally from about $1.18 (2026-09-22) to $2.25 (2026-10-07). 7d -17.1%, 30d -23.9%.** — CoinGecko coin + market_chart API.\n28\t\n29\tCaveats: The web-search quota was exhausted at the start of this run. Third-party news, litigation status after KelpDAO, and the current roles of co-founders Ryan Zarick and Caleb Banister were not re-verified. A Zero mainnet date was not found in official sources.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:10.614175+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6d91ee74a9ac4cb1b1e6ebf262325792",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://x.com/LayerZero_Core/status/2004200000000004002\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b0244c3087d283f19a35bb0539ea",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32350,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 34,
+          "total_tokens": 32384,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b022f9e887d2afdb4e090d452cfd",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680611,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32350,
+    "tokens_out": 34,
+    "created_at": "2026-12-31T01:30:12.741963+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6d91ee74a9ac4cb1b1e6ebf262325792",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:30:12.747864Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Core/status/2004200000000004002\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:30:12.747864Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":505,\"source_class\":\"SECONDARY\",\"text\":\"@LayerZero_Core on X December 31, 2026 01:30 UTC @LayerZero_Core posted on X: Confirmation: LayerZero EndpointV2 is immutable and has been operating at 100% uptime on Arbitrum (~140+ msgs/min). BridgeFlow temporarily zeroed its own OApp peer to patch a UI quoting bug; zero funds were lost and no other OApps were affected. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/LayerZero_Core/status/2004200000000004002\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:12.750074+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 32,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_182cc4a98b64453eb424b561a3449ee3",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"LayerZero confirmed that BridgeFlow paused only its own route to fix a fee estimate, with no funds lost and no interruption to other apps. This gives LayerZero (ZRO) holders no reason to move funds or change positions, and there was no prior alert to correct.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On December 31, 2026, LayerZero confirmed that BridgeFlow paused its own Arbitrum route to fix a fee estimate, with no funds lost and no interruption to LayerZero’s other apps.\",\"text\":null,\"token_ids\":[\"layerzero:ZRO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_048a7c5a2496d075016b35b0265f6c87d285bae1ad804a163f",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32622,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 146,
+          "total_tokens": 32768,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_048a7c5a2496d075016b35b0250fa487d2bcc71e002306a8db",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680613,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32622,
+    "tokens_out": 146,
+    "created_at": "2026-12-31T01:30:17.079965+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB4VER25XAKFPR8GY59EVHT7",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_182cc4a98b64453eb424b561a3449ee3",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:30:17.300408+00:00"
+  }
+]

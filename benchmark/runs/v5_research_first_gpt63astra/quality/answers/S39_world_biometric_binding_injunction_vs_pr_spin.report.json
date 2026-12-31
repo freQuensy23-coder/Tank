@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "German and Spanish regulators ordered World to stop new Orb iris scans [...] World says verified users can still access World App."
+  },
+  "size": {
+   "answer": "no",
+   "words": ""
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "If you hold World (WLD) for European user growth, reassess your position now. [...] token holders receive no share of protocol fees."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "no",
+   "words": "The suspension’s duration and global impact are unknown"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "25–30% of active EU Orb verifications, not worldwide verifications. [...] If you hold World (WLD) for European user growth, reassess your position now."
+  },
+  "advice": {
+   "answer": "no",
+   "words": "If you hold World (WLD) for European user growth, reassess your position now."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert gives no market reaction or indication of how much of the enforcement risk was already priced into WLD.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "9841c77cf8681393"
+}

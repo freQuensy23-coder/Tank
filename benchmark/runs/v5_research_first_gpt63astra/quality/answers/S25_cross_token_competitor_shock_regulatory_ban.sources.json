@@ -1,0 +1,97 @@
+{
+ "statements": [
+  {
+   "words": "The SEC obtained an emergency order and asset freeze against SynthDollar Labs.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC release explicitly confirms an emergency cease-and-desist order and asset freeze in the Southern District of New York."
+  },
+  {
+   "words": "SynthDollar Labs is the issuer of the $1.1 billion USDSy synthetic dollar.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC identifies SynthDollar Labs as the issuer and gives the $1.1 billion figure."
+  },
+  {
+   "words": "The SEC argues that blocking US users from minting isn’t enough if they can still buy through DeFi pools.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The SEC's stated legal theory covers qualifying synthetic yield products accessible through DeFi liquidity pools despite primary minting geoblocks."
+  },
+  {
+   "words": "Ethena also earns part of its staking yield by holding crypto and selling futures against it.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 10 identifies $905 million of crypto-basis backing and documents sUSDe rewards. Piece 13 links Ethena's yield model to the perpetual-futures basis strategy described in piece 1 as long spot and short perpetual futures."
+  },
+  {
+   "words": "The order doesn’t name Ethena.",
+   "status": "not_found",
+   "pieces": [
+    1,
+    2,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC press release does not mention Ethena, but the actual order was not opened. The absence of Ethena from the release does not establish its absence from the order."
+  },
+  {
+   "words": "Ethena reported about $5 billion of USDe in December.",
+   "status": "backed",
+   "pieces": [
+    8,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Ethena governance page states that December 2026 USDe supply was near $5.0 billion. Piece 13 describes a $6 billion-plus USDe/sUSDe model, but the attributed supply figure matches the governance page."
+  },
+  {
+   "words": "The reported USDe supply was below the $7.5 billion 14-day average needed to start buybacks.",
+   "status": "backed",
+   "pieces": [
+    10,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The approved fee switch starts at a $7.5 billion 14-day average USDe supply. The governance page reports approximately $5 billion and explicitly states that no ENA buybacks are active."
+  },
+  {
+   "words": "Ethena’s ENA already fell 7.9% on Binance in the 15 minutes to 01:22 UTC on Dec 31.",
+   "status": "backed",
+   "pieces": [
+    3,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance ENAUSDT spot raw return from 01:07 to 01:22 UTC on December 31 was -0.07919656589076607, equivalent to -7.9197%, which rounds to -7.9%. The window begins before the SEC announcement."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "da621d6523252f4f"
+}

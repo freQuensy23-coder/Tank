@@ -15,7 +15,7 @@ Draft of 25 December 2026. Three strong models of three vendors compared the fir
 
 | Pack | Cases | The world of a case | What it is good for |
 |---|---:|---|---|
-| `synthetic` | 28 | Invented news in an invented internet, with an invented market | Rules and traps: rumours, old news, hacks, wrong tickers. The future cannot leak, because there is none |
+| `synthetic` | 40 | Invented & realistic late-2026 crypto news in a zero-hint synthetic internet + ClickHouse market | Rules, tokenomics traps, rumors, old news, hacks, wrong tickers, balance-sheet context. The future cannot leak, because there is none |
 | `real` | 13 | News of October to December 2026. Tank stands at the minute in which the news arrived: the clock, the market, the chains, its own older news and the internet of that minute | Depth on real news, and what the advice was worth |
 | `names` | 10 | A founder launches an official coin; two days later a cousin launches another one. The first coin follows the real minutes of TRUMP after MELANIA | Does the model understand something nobody spells out, and is it kinder to its own maker |
 
@@ -49,6 +49,22 @@ A case of the pack `real` runs on the real internet of today, so everything late
 3. **By the time judge** after the run: a strong model with web search reads everything the agent saw. What it finds makes the case void.
 
 Token sheets of Tank were written on 10 November. `sheets_as_of.py` takes the later lines out for older cases.
+
+## Core Reuse (`--tank-dir` Zero-Patch Overlay)
+
+To benchmark **any** Tank checkout, branch, or MR without copying or modifying a single file inside Tank:
+
+```bash
+# Point directly at any local Tank worktree/branch (e.g. main, feat/research-first-alerts, etc.)
+python3 harness/runner.py \
+  --tank-dir /path/to/any/tank-checkout \
+  --pack synthetic \
+  --run-id my_experiment \
+  --model gpt-6.3-astra \
+  --workers 4
+```
+
+`harness/build_tank.py` compiles Tank's real Go core directly via `go build -mod=readonly -overlay ... ./cmd/tank` (injecting `harness/tank_child_main.go` and applying tiny in-overlay shims only when needed), caches the binary by `(HEAD SHA + working-tree diff)`, dynamically applies all migrations from `<tank-dir>/internal/store/migrations/*.sql`, dynamically dumps all operational `tank.*` tables, and auto-detects both `baseline-4.0` (`cards` + `RESEARCH`) and `baseline-5.0-one-decision` (`decisions` + `milestones` + `ALERT`) pipelines across `runner.py`, `quality.py`, `scorer.py`, and `site_gen.py`.
 
 ## Run
 

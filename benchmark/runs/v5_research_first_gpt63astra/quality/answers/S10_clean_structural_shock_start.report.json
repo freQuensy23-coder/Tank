@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "an extra $42 million in burns per year, bringing the annual total from $96 million to $138 million. Uniswap also burned 25 million UNI"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Anyone claiming the protocol’s share of those fees must permanently burn Uniswap (UNI) tokens."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Uniswap extended fee-funded UNI burns to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain."
+  },
+  "size": {
+   "answer": "no",
+   "words": "Reassess your Uniswap position based on the recurring burns, not an assumed 4.1% drop in circulating supply."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Anyone claiming the protocol’s share of those fees must permanently burn Uniswap (UNI) tokens."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Actual burns depend on trading volume and how much of the fees people claim."
+  },
+  "verdict": {
+   "answer": "no",
+   "words": ""
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Reassess your Uniswap position based on the recurring burns, not an assumed 4.1% drop in circulating supply."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "On Dec 31, Uniswap extended fee-funded UNI burns to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert omits the early 3.4% price rise and broad spot-led accumulation across venues, leaving readers unable to judge how much of the news the market had already priced in.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "bf33c0f9063e2a39"
+}

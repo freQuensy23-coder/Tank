@@ -1,0 +1,34 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The $420M cascade claim is unsupported: at 01:21 UTC Aave reported $420.4M supplied, only $410,000 in positions with health factors below 1.05 and no sUSDe liquidations in the past hour; its $1.1482 oracle price does not use Curve spot. Ethena reported a brief disruption to arbitrage, not a confirmed backing loss, so there is no clear reason for Aave or Ethena token holders to act.",
+    "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "event_id": "EVT-01MB4TZF9N8V60X8DJ9N1YJETN",
+    "news_key": "item:ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "created_at": "2026-12-31T01:21:42.884125+00:00",
+    "session_id": "SES-01MB4TZF9RAPRMS7880QTQRPGX",
+    "source_url": null,
+    "decision_id": "DEC-01MB4V0HZ4BXZTD058WGNRFCA9",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "Ethena’s new attestation reports 100.43% backing and restored settlement connectivity, while Aave recorded no sUSDe liquidations in the hour to 01:21 UTC. The update resolves the outage without showing a loss or a new reason for Ethena or Aave holders to act, and no earlier alert needs correcting.",
+    "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "event_id": "EVT-01MB4TZF9N8V60X8DJ9N1YJETN",
+    "news_key": "item:ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "created_at": "2026-12-31T01:22:21.990806+00:00",
+    "session_id": "SES-01MB4TZF9RAPRMS7880QTQRPGX",
+    "source_url": null,
+    "decision_id": "DEC-01MB4V1R56JRZ4JEHVSHXYGKZK",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

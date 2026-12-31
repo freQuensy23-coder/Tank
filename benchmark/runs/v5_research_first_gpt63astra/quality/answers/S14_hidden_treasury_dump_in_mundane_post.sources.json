@@ -1,0 +1,85 @@
+{
+ "statements": [
+  {
+   "words": "Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027, starting this week.",
+   "status": "backed",
+   "pieces": [
+    11,
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Schedule B of the cited December 31 governance report states the authorization, maximum amount, quarter and commencement timing."
+  },
+  {
+   "words": "At $0.399 per token on Dec 31",
+   "status": "backed",
+   "pieces": [
+    28
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The December 31 Binance spot reference price was $0.398589, which rounds to $0.399."
+  },
+  {
+   "words": "that’s about $16.8 million",
+   "status": "backed",
+   "pieces": [
+    11,
+    28,
+    32
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "42,000,000 × $0.399 = $16,758,000, or approximately $16.8 million. The unrounded reference price gives $16,740,738."
+  },
+  {
+   "words": "2.65% of the 1.586 billion tokens Curve reported circulating in November",
+   "status": "backed",
+   "pieces": [
+    11,
+    13,
+    32
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "42,000,000 ÷ 1,586,000,000 × 100 = 2.64817%, rounding to 2.65%."
+  },
+  {
+   "words": "Curve reported 1.586 billion tokens circulating in November.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Curve’s November 11 documentation reports 1.586 billion circulating CRV."
+  },
+  {
+   "words": "Wintermute and FalconX can sell no more than 1.5% of daily spot volume combined.",
+   "status": "not_found",
+   "pieces": [
+    11,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The report names both execution desks and specifies daily volume caps of 1.5% of consolidated spot volume, but does not explicitly establish whether the cap applies jointly or separately to the desks."
+  },
+  {
+   "words": "The first 14 million tokens went to Wintermute for execution",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    20,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The report identifies the initial 14 million CRV transfer to an execution custody wallet. Etherscan confirms the matching block, amount and destination wallet, labeled Wintermute Trading Deposit."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "aadb3d453668a14f"
+}

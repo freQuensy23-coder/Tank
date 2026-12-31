@@ -1,0 +1,23 @@
+{
+  "scenario_id": "S10_clean_structural_shock_start",
+  "model": "gpt-6.3-astra",
+  "tank_branch": "feat/research-first-alerts",
+  "tank_sha": "ca02730ab7bd",
+  "tank_branch_label": "feat/research-first-alerts (ca02730a \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "elapsed_s": 206.3,
+  "llm_requests": 8,
+  "input_tokens": 225357,
+  "output_tokens": 5020,
+  "events_count": 1,
+  "cards_count": 0,
+  "decisions_count": 1,
+  "decisions_sent": 1,
+  "milestones_count": 0,
+  "watches_count": 0,
+  "sandbox_requests": 2,
+  "alerts_sent": 1,
+  "completed_at": "2026-12-31T01:11:55.213034+00:00",
+  "warning": null,
+  "error": null
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "No clear reason to act: the Avalanche Foundation can buy privately, skip any quarter or cancel, and plans to reuse the tokens rather than burn them. Even spending the full $60M evenly over four years would average about $41,000 a day, just 0.0055% of the $747M traded on five spot exchanges in the past 24 hours.",
+    "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "event_id": "EVT-01MB4T6EAR7TNQR0CY423QW48C",
+    "news_key": "item:ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "created_at": "2026-12-31T01:07:49.057112+00:00",
+    "session_id": "SES-01MB4T6EB3Z6FY3JY7V8T5V28A",
+    "source_url": null,
+    "decision_id": "DEC-01MB4T73P1QET1CS3V3YF2AC54",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

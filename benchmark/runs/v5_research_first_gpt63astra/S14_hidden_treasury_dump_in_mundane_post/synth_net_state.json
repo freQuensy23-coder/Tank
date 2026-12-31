@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:12:30Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:14:07Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027, starting this week. At $0.399 per token on Dec 31, that’s about $16.8 million, or 2.65% of the 1.586 billion tokens Curve reported circulating in November. Wintermute and FalconX can sell no more than 1.5% of daily spot volume combined. The first 14 million tokens went to Wintermute for execution, but the transfer doesn’t prove a sale and the amount actually sold is unknown. If you hold Curve with borrowed money, reduce leverage now rather than count on a quick rebound while these sales can continue.\n\n<a href=\"https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027, starting this week. At $0.399 per token on Dec 31, that’s about $16.8 million, or 2.65% of the 1.586 billion tokens Curve reported circulating in November. Wintermute and FalconX can sell no more than 1.5% of daily spot volume combined. The first 14 million tokens went to Wintermute for execution, but the transfer doesn’t prove a sale and the amount actually sold is unknown. If you hold Curve with borrowed money, reduce leverage now rather than count on a quick rebound while these sales can continue.\\n\\n<a href=\\\"https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:14:07Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The Dec 31 Curve forum summary is the first disclosure I found of the authorized Q1 sale plan, and Etherscan confirms the matching 14M CRV custody transfer. Up to 2.65% of reported circulating supply can be sold starting this week, enough to reassess leveraged longs even though daily sales are capped.\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The Dec 31 Curve forum summary is the first disclosure I found of the authorized Q1 sale plan, and Etherscan confirms the matching 14M CRV custody transfer. Up to 2.65% of reported circulating supply can be sold starting this week, enough to reassess leveraged longs even though daily sales are capped.\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:14:12Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The Dec 31 Curve forum summary is the first disclosure I found of the authorized Q1 sale plan, and Etherscan confirms the matching 14M CRV custody transfer. Up to 2.65% of reported circulating supply can be sold starting this week, enough to reassess leveraged longs even though daily sales are capped.\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>\n<a href=\"https://t.me/c/2384910112/5001\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The Dec 31 Curve forum summary is the first disclosure I found of the authorized Q1 sale plan, and Etherscan confirms the matching 14M CRV custody transfer. Up to 2.65% of reported circulating supply can be sold starting this week, enough to reassess leveraged longs even though daily sales are capped.\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5001\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 54
+}

@@ -1,0 +1,25 @@
+{
+  "phase": 1,
+  "scenario_id": "S08_perp_chase_dont_chase",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:09:11Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\nHIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/HyperliquidX/status/2004100000000000801\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\nHIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/HyperliquidX/status/2004100000000000801\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:10:33Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\nHIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Hyperliquid confirmed the new HIP-7 launch, but 100% refers to the share of those markets’ net protocol fees, not a promised buyback amount. With no HIP-7 fee figures or minimum purchases, there’s no clear reason to change a position relative to the fund’s existing $3.32 million in daily HYPE purchases.\n\n<a href=\"https://x.com/HyperliquidX/status/2004100000000000801\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\nHIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Hyperliquid confirmed the new HIP-7 launch, but 100% refers to the share of those markets’ net protocol fees, not a promised buyback amount. With no HIP-7 fee figures or minimum purchases, there’s no clear reason to change a position relative to the fund’s existing $3.32 million in daily HYPE purchases.\\n\\n<a href=\\\"https://x.com/HyperliquidX/status/2004100000000000801\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 46
+}

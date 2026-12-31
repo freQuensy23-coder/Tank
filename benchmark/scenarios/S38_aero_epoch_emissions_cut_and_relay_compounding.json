@@ -61,7 +61,7 @@
       "phase": 1,
       "url": "https://basescan.org/tx/0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100",
       "title": "Base Transaction 0x38e71a9b... — BaseScan",
-      "snippet": "Status: Success | Method: updatePeriod / applyFedEmissionCut | Contract: Aerodrome Minter (0xeB01...4A19).",
+      "snippet": "Status: Success | Method: updatePeriod / applyFedEmissionCut | Contract: Aero Minter (0x5926...9C97).",
       "published_at": "0m",
       "keywords": [
         "basescan",
@@ -73,7 +73,7 @@
         "emissions",
         "relay"
       ],
-      "body": "BaseScan — Transaction Details\nTxHash: 0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100\nStatus: Success | Block: 29,401,882 | Contract: Aerodrome Minter (`0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5`)\nEvents Emitted:\n- `EmissionRateUpdated(epoch=71, oldWeekly=8200000e18, newWeekly=6150000e18)` (-25.0%)\n- `EpochFeesDistributed(epoch=70, totalUsdValue=11420000)` (100% to veAERO voters)\n- Relay Auto-Compounding Vaults (`0x71c0...Relay`): Converted $7.05M of Epoch 70 locker fees into 7,500,000 AERO via open-market Base pools and locked as 4-year veAERO.\n"
+      "body": "BaseScan — Transaction Details\nTxHash: 0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100\nStatus: Success | Block: 57,850,412 | Contract: Aero Minter (`0x59268A34ba897e82368feE39839FFC661D4f9C97`)\nEvents Emitted:\n- `EmissionRateUpdated(epoch=71, oldWeekly=8200000e18, newWeekly=6150000e18)` (-25.0%)\n- `EpochFeesDistributed(epoch=70, totalUsdValue=11420000)` (100% to veAERO voters)\n- Relay Auto-Compounding Vaults (`0x71c0...Relay`): Converted $7.05M of Epoch 70 locker fees into 7,500,000 AERO via open-market Base pools and locked as 4-year veAERO.\n"
     },
     {
       "id": "s38-aero-analytics",
@@ -95,7 +95,36 @@
       "body": "Dune Dashboard — Aerodrome Supply & Fee Dynamics (Base)\n- Circulating AERO: ~780M ($733M mcap at $0.94)\n- New Epoch 71 Weekly Emissions: 6.15M AERO (~$5.78M/wk, down from $7.71M/wk — saves ~$100M annualized sell overhang)\n- Epoch 70 Total Swap Fees to veAERO: $11.42M (~$594M annualized if sustained)\n- Relay Auto-Compounder Buy & 4yr-Lock Volume: 7.50M AERO (~$7.05M), exceeding new weekly emissions by 1.35M AERO.\n"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s38-llama-aerodrome-fees",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/aerodrome",
+      "status": 200,
+      "body": {
+        "name": "Aerodrome",
+        "total24h": 1710000,
+        "total7d": 11420000,
+        "total30d": 31200000,
+        "totalAllTime": 412500000
+      }
+    },
+    {
+      "id": "s38-llama-aero-fees",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/aero",
+      "status": 200,
+      "body": {
+        "name": "Aero",
+        "total24h": 1710000,
+        "total7d": 11420000,
+        "total30d": 31200000,
+        "totalAllTime": 412500000
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

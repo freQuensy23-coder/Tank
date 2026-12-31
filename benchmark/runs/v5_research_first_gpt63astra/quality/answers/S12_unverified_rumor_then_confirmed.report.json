@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "partly",
+   "words": "a window that includes the earlier rumor"
+  },
+  {
+   "id": "F2",
+   "status": "not_applicable",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly. Lighter says the rollout covers 48 states."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly. Lighter says the rollout covers 48 states."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Robinhood hasn’t disclosed how much its customers are buying."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": "On OKX, Lighter rose 14.9% to $2.19 in the 15 minutes ending at 01:49 UTC on Dec 31, a window that includes the earlier rumor."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Robinhood hasn’t disclosed how much its customers are buying."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "If you bought for the listing, consider taking partial profits now rather than adding after the jump."
+  },
+  "advice": {
+   "answer": "no",
+   "words": "If you bought for the listing, consider taking partial profits now rather than adding after the jump."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly. Lighter says the rollout covers 48 states."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert combines the rumor and official confirmation into one price window, leaving readers unable to tell how much of the rally occurred before confirmation.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "30c24a703d9fcd54"
+}

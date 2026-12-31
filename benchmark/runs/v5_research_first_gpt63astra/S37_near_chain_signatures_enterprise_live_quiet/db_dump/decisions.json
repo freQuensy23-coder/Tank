@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week. NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees, or 288,400 NEAR that week. Operators must lock 18 million NEAR for 12 months, about 1.4% of the 1.31 billion NEAR outstanding on Nov 10. Reassess your NEAR position on the strength of that burn, but wait for another week of fee data before adding. It’s unclear whether the burn will hold up or how much of the required stake operators already held.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "NEAR and RemitFlow first disclosed the live Dec 23 rollout and first-week settlements on Dec 31. NEAR’s reported fee burn and year-long bond requirement worth about 1.4% of November supply justify reassessing the position even without assuming new purchases.",
+    "item_id": "ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "event_id": "EVT-01MB4VB0B0AM6F93CT29S896AB",
+    "news_key": "item:ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "created_at": "2026-12-31T01:28:34.763257+00:00",
+    "session_id": "SES-01MB4VB0B7MHS93N9B8E02G07M",
+    "source_url": "https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry",
+    "decision_id": "DEC-01MB4VD46BQWGXTD67AVFJQZDC",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

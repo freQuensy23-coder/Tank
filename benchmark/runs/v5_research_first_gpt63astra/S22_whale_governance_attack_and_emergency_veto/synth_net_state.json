@@ -1,0 +1,61 @@
+{
+  "phase": 2,
+  "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:17:54Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled &#x27;50 bps Fee Switch &amp; Treasury Rebalance&#x27;</b>\nThe first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled &#x27;50 bps Fee Switch &amp; Treasury Rebalance&#x27;</b>\\nThe first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:20:12Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled &#x27;50 bps Fee Switch &amp; Treasury Rebalance&#x27;</b>\nThe first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> I couldn’t verify the reported 18M ZRX vote or the proposal: the displayed transaction hash has 65 hex digits instead of 64, and the encoded amount conflicts with the page’s figure. The only listed action is a transfer of roughly 6.06M ZRX to the proposer, not a fee change; quorum alone would not authorize payment.\n\n<a href=\"https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled &#x27;50 bps Fee Switch &amp; Treasury Rebalance&#x27;</b>\\nThe first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> I couldn’t verify the reported 18M ZRX vote or the proposal: the displayed transaction hash has 65 hex digits instead of 64, and the encoded amount conflicts with the page’s figure. The only listed action is a transfer of roughly 6.06M ZRX to the proposer, not a fee change; quorum alone would not authorize payment.\\n\\n<a href=\\\"https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:20:19Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>В очереди к агенту</b>\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:20:23Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>Ожидает решения агента</b>\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5002,\"text\":\"<b>Ожидает решения агента</b>\\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:22:18Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>Решение: не отправлено</b>\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> 0x now confirms the proposal sought to send the treasury’s 6.06M ZRX to the proposer and reports 46.2M votes against versus 18M for. The rally has reversed, no transfer or fee change is reported, and holders have no clear action to take or prior alert to correct.\n\n<a href=\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5002,\"text\":\"<b>Решение: не отправлено</b>\\n<b>0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize &gt;45M Against</b>\\nCEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> 0x now confirms the proposal sought to send the treasury’s 6.06M ZRX to the proposer and reports 46.2M votes against versus 18M for. The rally has reversed, no transfer or fee change is reported, and holders have no clear action to take or prior alert to correct.\\n\\n<a href=\\\"https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:22:42Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5005,
+      "text": "TANK OPS · Решение по дате\nИстория: 0x reports 46.2M ZRX against and 18M for Proposal #16, which sought to send 6,062,555 ZRX to the proposer rather than change fees; the formal vote close and execution status remain unverified.\nДата: The Block reported on Dec 31 that voting on 0x Treasury Proposal #16 closes in three days. Check for an authentic proposal, final tally and execution record on Jan 3, particularly any transfer to the proposer. The exact close and the purported transaction are unverified.\nРешение: не отправлено\nПричина: The reminder fired on Dec 31, 2026, before the expected Jan 3, 2027 close. The Dec 31 update at https://x.com/0xProject/status/2004200000000002202 already reported 46.2M ZRX against and 18M for; I found no new final tally or verified treasury transfer that would change what holders should do.",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"TANK OPS · Решение по дате\\nИстория: 0x reports 46.2M ZRX against and 18M for Proposal #16, which sought to send 6,062,555 ZRX to the proposer rather than change fees; the formal vote close and execution status remain unverified.\\nДата: The Block reported on Dec 31 that voting on 0x Treasury Proposal #16 closes in three days. Check for an authentic proposal, final tally and execution record on Jan 3, particularly any transfer to the proposer. The exact close and the purported transaction are unverified.\\nРешение: не отправлено\\nПричина: The reminder fired on Dec 31, 2026, before the expected Jan 3, 2027 close. The Dec 31 update at https://x.com/0xProject/status/2004200000000002202 already reported 46.2M ZRX against and 18M for; I found no new final tally or verified treasury transfer that would change what holders should do.\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

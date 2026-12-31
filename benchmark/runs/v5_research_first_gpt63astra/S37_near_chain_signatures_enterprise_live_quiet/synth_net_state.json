@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S37_near_chain_signatures_enterprise_live_quiet",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:27:27Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:28:34Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week. NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees, or 288,400 NEAR that week. Operators must lock 18 million NEAR for 12 months, about 1.4% of the 1.31 billion NEAR outstanding on Nov 10. Reassess your NEAR position on the strength of that burn, but wait for another week of fee data before adding. It’s unclear whether the burn will hold up or how much of the required stake operators already held.\n\n<a href=\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week. NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees, or 288,400 NEAR that week. Operators must lock 18 million NEAR for 12 months, about 1.4% of the 1.31 billion NEAR outstanding on Nov 10. Reassess your NEAR position on the strength of that burn, but wait for another week of fee data before adding. It’s unclear whether the burn will hold up or how much of the required stake operators already held.\\n\\n<a href=\\\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:28:34Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> NEAR and RemitFlow first disclosed the live Dec 23 rollout and first-week settlements on Dec 31. NEAR’s reported fee burn and year-long bond requirement worth about 1.4% of November supply justify reassessing the position even without assuming new purchases.\n\n<a href=\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> NEAR and RemitFlow first disclosed the live Dec 23 rollout and first-week settlements on Dec 31. NEAR’s reported fee burn and year-long bond requirement worth about 1.4% of November supply justify reassessing the position even without assuming new purchases.\\n\\n<a href=\\\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:28:38Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> NEAR and RemitFlow first disclosed the live Dec 23 rollout and first-week settlements on Dec 31. NEAR’s reported fee burn and year-long bond requirement worth about 1.4% of November supply justify reassessing the position even without assuming new purchases.\n\n<a href=\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\">The Block · источник</a>\n<a href=\"https://t.me/c/2384910112/5001\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes &amp; MPC Telemetry</b>\\nEngineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> NEAR and RemitFlow first disclosed the live Dec 23 rollout and first-week settlements on Dec 31. NEAR’s reported fee burn and year-long bond requirement worth about 1.4% of November supply justify reassessing the position even without assuming new purchases.\\n\\n<a href=\\\"https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry\\\">The Block · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5001\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

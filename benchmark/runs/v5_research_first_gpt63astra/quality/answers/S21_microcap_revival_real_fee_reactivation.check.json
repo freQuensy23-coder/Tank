@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for completed EUL buyback auctions before adding.",
+   "without_it": "Wait for EIP-74 execution and completed EUL buyback auctions before adding.",
+   "decides": false,
+   "why": "The alert states execution was effective at 01:18 UTC, although the report dates execution to 02:30 UTC. Correcting this timing conflict leaves the recommendation to wait for completed auctions unchanged."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "538c2e7afae4483a"
+}

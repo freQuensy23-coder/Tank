@@ -1,0 +1,72 @@
+{
+ "statements": [
+  {
+   "words": "PayPal agreed to buy Degensoft for $850 million in cash.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PayPal announced a definitive agreement to acquire 100% of Degensoft’s outstanding equity for $850 million in cash."
+  },
+  {
+   "words": "Degensoft is the company behind the 1inch swap app.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Bloomberg identifies Degensoft as the operator of the 1inch consumer dApp. The governance record confirms its transfer to Degensoft."
+  },
+  {
+   "words": "Only Degensoft shareholders get paid.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PayPal says transaction proceeds will be distributed exclusively to Degensoft shareholders."
+  },
+  {
+   "words": "The deal excludes the 1inch token (1INCH) and the DAO’s assets.",
+   "status": "backed",
+   "pieces": [
+    4,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PayPal explicitly excludes governance tokens and DAO assets. Bloomberg specifically identifies the 1INCH token and 1inch DAO as outside the transaction."
+  },
+  {
+   "words": "The token was up 26.92% against USDT on Binance over the 24 hours to 01:13 UTC on Dec 31.",
+   "status": "cut",
+   "pieces": [
+    17,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The market data outputs are truncated. Piece 14 reports a roughly 27% rally, but does not establish the precise Binance pair, 24-hour return or 01:13 UTC endpoint. The visible market calculation uses a 01:15 UTC cutoff."
+  },
+  {
+   "words": "Closing is expected in Q2 2027.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "PayPal gives this expected closing quarter, subject to customary closing conditions and regulatory clearances."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "8717b958f0c9de4c"
+}

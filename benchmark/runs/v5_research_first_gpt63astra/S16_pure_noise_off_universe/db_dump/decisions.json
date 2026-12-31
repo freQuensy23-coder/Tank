@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "Bybit confirmed a spot listing for ZorbaAI (ZORB), a Solana meme token outside Tank’s registry. The notice mentions Ethereum only to deny an affiliation and gives holders of ETH or any other tracked token no reason to act.",
+    "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "event_id": "EVT-01MB4TJJ5K8BM6ACEJE38859KX",
+    "news_key": "item:ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "created_at": "2026-12-31T01:14:16.241225+00:00",
+    "session_id": "SES-01MB4TJJ6MPP7K5JQNACAY9T4A",
+    "source_url": null,
+    "decision_id": "DEC-01MB4TJXSHGPC0KCDB5HA62SS7",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1. Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days. Don’t buy on the reported 72% annual yield. If that’s why you hold Plasma, reconsider the position now. It’s unknown whether the wallet’s signers will ever burn those tokens or pay holders.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.",
+    "item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM",
+    "event_id": "EVT-01MB4TSH4GDJQQ7HZFT2QFXQ6J",
+    "news_key": "item:ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM",
+    "created_at": "2026-12-31T01:19:15.903467+00:00",
+    "session_id": "SES-01MB4TSH4RY3KSGXCKFR07ZQDY",
+    "source_url": "https://plasmascan.to/address/0x000000000000000000000000000000000a11b005",
+    "decision_id": "DEC-01MB4TW2DZZJYY0YYQPQYYGRHK",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

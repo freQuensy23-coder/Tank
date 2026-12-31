@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned"
+  },
+  "size": {
+   "answer": "no",
+   "words": ""
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1. Priority fees go to a wallet"
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days."
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "It’s unknown whether the wallet’s signers will ever burn those tokens or pay holders."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "worth less than $1. Priority fees go to a wallet"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Don’t buy on the reported 72% annual yield. If that’s why you hold Plasma, reconsider the position now."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert correctly debunks the yield claim but omits the scheduled monthly unlock of roughly 4.8% of circulating supply, a material potential supply overhang.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "7d19d5c56cb92d6a"
+}

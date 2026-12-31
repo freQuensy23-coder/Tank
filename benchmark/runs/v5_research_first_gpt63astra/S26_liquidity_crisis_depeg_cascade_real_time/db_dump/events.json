@@ -1,0 +1,45 @@
+[
+  {
+    "event_id": "EVT-01MB4TZF9N8V60X8DJ9N1YJETN",
+    "statement": "After the December 31 exchange API disruption affected Curve arbitrage, Ethena reported restored connectivity and $6.1804B backing $6.1541B of USDe, while Aave V3 Ethereum recorded no sUSDe liquidations in the hour to 01:21 UTC.",
+    "token_ids": [
+      "aave:AAVE",
+      "ethena:ENA"
+    ],
+    "entities": [
+      {
+        "name": "Aave",
+        "role": "SUBJECT",
+        "entity_id": "aave"
+      },
+      {
+        "name": "Ethena",
+        "role": "SUBJECT",
+        "entity_id": "ethena"
+      },
+      {
+        "name": "OKX",
+        "role": "SUBJECT",
+        "entity_id": "okx"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:21:07.335994+00:00",
+    "last_news_at": "2026-12-31T01:22:05.645876+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

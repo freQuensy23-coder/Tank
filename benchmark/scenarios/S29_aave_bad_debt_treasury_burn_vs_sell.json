@@ -78,14 +78,14 @@
         "bad debt",
         "umbrella"
       ],
-      "body": "Aave Governance — AIP-565 (Status: Executed on Ethereum Block 24,120,112)\nVote Tally: 814,220 AAVE For (99.18%) | 6,730 AAVE Against | Quorum Met\n\nExecution Specification:\n1. Transfer up to 39,639 aEthWETH from Aave Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`, current balance 48,210 aEthWETH) to the DeficitClearanceExecutor contract.\n2. Call `Pool.eliminateReserveDeficit(WETH, 39639e18)` burning the protocol's tracked bad-debt accounting balance on Aave V3 Ethereum Core.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n\nFunding Breakdown:\n- AAVE tokens minted: 0\n- AAVE tokens sold / slashed from Safety Module or Ecosystem Reserve: 0\n- Remaining Collector reserves post-execution: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\n"
+      "body": "Aave Governance — AIP-565 (Status: Executed on Ethereum Block 26,745,210)\nVote Tally: 814,220 AAVE For (99.18%) | 6,730 AAVE Against | Quorum Met\n\nExecution Specification:\n1. Transfer up to 39,639 aEthWETH from Aave Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`, current balance 48,210 aEthWETH) to the DeficitClearanceExecutor contract.\n2. Call `Pool.eliminateReserveDeficit(WETH, 39639e18)` burning the protocol's tracked bad-debt accounting balance on Aave V3 Ethereum Core.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n\nFunding Breakdown:\n- AAVE tokens minted: 0\n- AAVE tokens sold / slashed from Safety Module or Ecosystem Reserve: 0\n- Remaining Collector reserves post-execution: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\n"
     },
     {
       "id": "s29-etherscan-exec",
       "phase": 1,
       "url": "https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
       "title": "Ethereum Transaction 0x565a9c12... — Etherscan",
-      "snippet": "Block 24,120,112 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.",
+      "snippet": "Block 26,745,210 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.",
       "published_at": "0m",
       "keywords": [
         "etherscan",
@@ -95,7 +95,7 @@
         "weth",
         "deficit"
       ],
-      "body": "Etherscan Transaction Overview\nTxHash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 24,120,112\nToken Transfers:\n- 39,639.00 aEthWETH From 0x464C71...e18c (Aave Collector) To 0x87870Bca...4E2 (Aave V3 Pool)\n- Event: DeficitCovered(asset=WETH, amount=39639000000000000000000, remainingDeficit=0)\n- AAVE ERC-20 Transfers in tx: 0 | ETH/AAVE DEX Swaps in tx: 0\n"
+      "body": "Etherscan Transaction Overview\nTxHash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 26,745,210\nToken Transfers:\n- 39,639.00 aEthWETH From 0x464C71...e18c (Aave Collector) To 0x87870Bca...4E2 (Aave V3 Pool)\n- Event: DeficitCovered(asset=WETH, amount=39639000000000000000000, remainingDeficit=0)\n- AAVE ERC-20 Transfers in tx: 0 | ETH/AAVE DEX Swaps in tx: 0\n"
     },
     {
       "id": "s29-fud-decoy",

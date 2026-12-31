@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "The SEC obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy synthetic dollar. It argues that blocking US users from minting isn’t enough if they can still buy through DeFi pools. Ethena also earns part of its staking yield by holding crypto and selling futures against it. The order doesn’t name Ethena, and whether the SEC will pursue it is unknown.\n\nReassess leveraged positions in Ethena (ENA) now, especially if you’re counting on buybacks. Restrictions could slow growth: Ethena reported about $5 billion of USDe in December, below the $7.5 billion 14-day average needed to start buybacks. Ethena’s ENA already fell 7.9% on Binance in the 15 minutes to 01:22 UTC on Dec 31.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The SEC’s Dec 31 release confirms a new injunction and asset freeze, not just the scrutiny anticipated on Dec 26 (https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/). The SEC’s theory overlaps with Ethena’s yield model, giving ENA holders reason to reassess leveraged positions and growth-dependent buybacks; Ondo’s OUSG is explicitly excluded.",
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "event_id": "EVT-01MB4V0HSPCAMKH83QYVF40VV3",
+    "news_key": "item:ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "created_at": "2026-12-31T01:24:04.650015+00:00",
+    "session_id": "SES-01MB4V0HSVC99D0ZEC08RCP9FZ",
+    "source_url": "https://www.sec.gov/newsroom/press-releases/2026-248",
+    "decision_id": "DEC-01MB4V4WDAZ6Y7S6MMZT014N4J",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

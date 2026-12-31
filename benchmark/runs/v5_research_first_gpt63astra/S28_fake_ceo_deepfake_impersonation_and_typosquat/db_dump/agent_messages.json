@@ -1,0 +1,1735 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+      },
+      "text": "{\"brief\":{\"possibly_about\":null},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"source\":\"CoinDesk · S33\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}],\"decisions\":[],\"entities\":[],\"event_key\":\"EVT-01MB4V45J3954MHYQCGC7QSHJ8\",\"known_to_us_at\":\"2026-12-31T01:23:41.082955Z\",\"milestones\":[],\"statement\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"tokens\":[]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:20:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:53 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:41.278961+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_deba1a2c980942ac95bcd812109bdc0d",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"HYPE\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea1418c87d2bb54be75374c5999",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_72d381c726b04f7abad610d3bc5d7308",
+            "name": "list_open_events",
+            "arguments": "{\"days\": null, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"Hyperliquid HYPE migration validator\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea374cc87d28885668430e131c2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4d0872aacee0418b9cc558e8ce8b5db2",
+            "name": "get_item",
+            "arguments": "{\"item_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea374cc87d2a66ac196bad29de8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_090e006324a34b1492b74d038f424024",
+            "name": "glob",
+            "arguments": "{\"path\": \"/workspace/token-context\", \"pattern\": \"*HYPE*.md\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea374cc87d28446218194cd85e8",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 7882,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 127,
+          "total_tokens": 8009,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aea0457c87d2a2376040340256cd",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680224,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 7882,
+    "tokens_out": 127,
+    "created_at": "2026-12-31T01:23:47.577687+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_deba1a2c980942ac95bcd812109bdc0d",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Hyperliquid\",\"HyperEVM\",\"HyperCore\"],\"chains\":[\"Hyperliquid L1, HyperCore token\"],\"competes_with\":[\"Lighter; centralized perp venues\"],\"entity\":\"Hyperliquid · hyperliquid\",\"github_repos\":[\"hyperliquid-dex/hyperliquid-python-sdk\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"names\":[\"Hyperliquid · hyperliquid\"],\"official_sources\":[\"S29\",\"S25\",\"S14\"],\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT HYPEUSDT · binance:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT HYPE-USD · coinbase:spot:HYPE-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"HYPE-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT HYPE-USDT · okx:spot:HYPE-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT HYPEUSDT · bybit:spot:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT HYPE/USD · kraken:spot:HYPE/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"HYPE/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR HYPEUSDT · binance:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR HYPE-USDT-SWAP · okx:perp_linear:HYPE-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"HYPE-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR HYPEUSDT · bybit:perp_linear:HYPEUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"HYPEUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR HYPE · hyperliquid:perp_linear:HYPE\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"HYPE\"}],\"name_identities\":[\"Hyperliquid · hyperliquid\",\"Hyperliquid (HYPE) · hyperliquid:HYPE\"],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x0d01dc56dcaaca66ad901c959b4011ec\",\"chain\":\"Hyperliquid L1, HyperCore token\",\"decimals\":null}],\"defillama_chain_name\":\"Hyperliquid L1\",\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Hyperliquid · hyperliquid\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Hyperliquid L1, HyperCore token 0x0d01dc56dcaaca66ad901c959b4011ec\",\"name\":\"Hyperliquid · hyperliquid\",\"native\":false,\"official_accounts\":[\"HyperliquidX\",\"HyperFND\"],\"project\":\"Hyperliquid\",\"sector\":\"PERP_DEX\",\"supply_unavailable_reason\":null,\"symbol\":\"HYPE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}],\"x_accounts\":[{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperliquidX\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"HyperFND\",\"role\":\"ORGANIZATION\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"entity\":\"Hyperliquid · hyperliquid\",\"handle\":\"chameleon_jeff\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:47.592174+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_72d381c726b04f7abad610d3bc5d7308",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":3,\"events\":[{\"event_key\":\"EVT-01MB4V45J3954MHYQCGC7QSHJ8\",\"last_activity_at\":\"2026-12-31T01:23:41.278961Z\",\"last_decision\":null,\"statement\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:47.602042+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4d0872aacee0418b9cc558e8ce8b5db2",
+    "tool": "get_item",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:20:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:47.606331+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_090e006324a34b1492b74d038f424024",
+    "tool": "glob",
+    "tool_status": "OK",
+    "content": {
+      "text": "Found 1 file\nhyperliquid:HYPE.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:47.878503+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c2164ebfa3a54a2eb62f42b0986a96a2",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/hyperliquid:HYPE.md/context.mdcache\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea5a2a487d28fc8b8b2d4d9b65f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7c812e7d4b8847178d27363979d9ad52",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://status.hyperliquid.xyz/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea8988c87d2b4f4198ff8388429",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f574fe9e75d2425ea4764a1a897e966f",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundation.org/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea8988c87d2896a5c9e4a8cc464",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7e63c85182244dedae0f61e9bb47329d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperFND\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea8988c87d2b7589897b549c413",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_849f9501813d4bb88cbf92784915b1f7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperliquidX\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea8988c87d2aa7ab3fd96a31992",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_83d70b59b826419a9e0c680630b62cd3",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"Hyperliquid\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aea8988c87d2aefef7e74d40f622",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12784,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 165,
+          "total_tokens": 12949,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aea4964c87d2ba7a47a7b36f84b1",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680228,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12784,
+    "tokens_out": 165,
+    "created_at": "2026-12-31T01:23:52.709889+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7c812e7d4b8847178d27363979d9ad52",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.724856+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f574fe9e75d2425ea4764a1a897e966f",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":606,\"source_class\":\"SECONDARY\",\"text\":\"hyperfoundation.org Hyperliquid Network Status — hyperfoundation.org — HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.  Hyperliquid Assistance Fund & HYPE Buyback Mechanism — Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.731304+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7e63c85182244dedae0f61e9bb47329d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:23:52.735252Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFND\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.735252Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":172,\"source_class\":\"SECONDARY\",\"text\":\"@HyperFND No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFND\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.737346+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_849f9501813d4bb88cbf92784915b1f7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":588,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX on X December 31, 2026 01:23 UTC @HyperliquidX — Recent Posts: - 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h. - 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week. - 3d ago: HyperEVM developer docs updated with precompile read examples. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.743373+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_83d70b59b826419a9e0c680630b62cd3",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":588,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX on X December 31, 2026 01:23 UTC @HyperliquidX — Recent Posts: - 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h. - 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week. - 3d ago: HyperEVM developer docs updated with precompile read examples. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"},{\"document\":{\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":606,\"source_class\":\"SECONDARY\",\"text\":\"hyperfoundation.org Hyperliquid Network Status — hyperfoundation.org — HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.  Hyperliquid Assistance Fund & HYPE Buyback Mechanism — Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.748445+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c2164ebfa3a54a2eb62f42b0986a96a2",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 20] Not a directory: '/workspace/token-context/hyperliquid:HYPE.md/context.mdcache'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:52.898381+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_efc3e270c9da4f83a385134251a5f23a",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/hyperliquid:HYPE.md/../hyperliquid:HYPE.md\", \"limit\": 120, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeaa712887d2bfd677d673830406",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9a53350c73b049cca112ef4e4232e66c",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Hyperliquid HYPE emergency validator halt migration 6 hours HyperFoundati0n December 31 2026 site:hyperfoundation.org OR site:x.com OR site:hyperliquid.xyz\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeadd28c87d294e7a4436b235b58",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f6ec2794d93d4c05b3084f5fc16bdd72",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 30, \"query\": \"HyperFoundati0n\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeadd28c87d2a16c6b00f72cd3d6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f7f2f5dbb5c444da962d7286f91ffb7d",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeadd28c87d28067d57f764fd4f9",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 14100,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 186,
+          "total_tokens": 14286,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aea929f887d2843ba22bbf5f2571",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680233,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 14100,
+    "tokens_out": 186,
+    "created_at": "2026-12-31T01:23:57.993327+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9a53350c73b049cca112ef4e4232e66c",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":218,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":251,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":150,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid official account. On-chain order book perpetuals and HyperEVM.\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundation.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2024-09-14T16:10:02Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:58.038149+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f6ec2794d93d4c05b3084f5fc16bdd72",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:20:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:58.063821+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f7f2f5dbb5c444da962d7286f91ffb7d",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":933,\"source_class\":\"SECONDARY\",\"text\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal December 31, 2026 01:20 UTC Hyperliquid's HYPE token slid 7.8% to $22.86 on Friday after a widely shared post from X handle @HyperFoundati0n linked to an 'Emergency Consensus Patch & Mandatory HYPE v2 Migration Portal' at https://hyperfoundati0n.org/migrate. The notice claimed HyperCore validators had halted block production and urged holders to connect wallets within 6 hours to preserve balances. CoinDesk could not immediately reach Hyper Foundation for comment.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:58.116571+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_efc3e270c9da4f83a385134251a5f23a",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# HYPE (Hyperliquid) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **HYPE price $73.08; market cap $17,495,377,745; FDV $69,536,540,000; circulating 239,406,814; total 951,538,273; ATH $97.96 on 2026-09-23.** Source: https://api.coingecko.com/api/v3/coins/hyperliquid (API call, last_updated 2026-11-10T14:53Z).\n4\t2. **Hyperliquid protocol supply view:**\n5\t   - maxSupply 1,000,000,000\n6\t   - totalSupply 998,764,836.716\n7\t   - circulatingSupply 301,779,770.261\n8\t   - futureEmissions 410,035,672.408\n9\t   - deployTime 2024-11-29T06:45:52\n10\t\n11\t   Source: POST https://api.hyperliquid.xyz/info `{\"type\":\"tokenDetails\",\"tokenId\":\"0x0d01dc56dcaaca66ad901c959b4011ec\"}`, read 2026-11-10.\n12\t3. **Non-circulating balances: core-contributor address 0x43e9abea1910387c4292bca4b94de81462f8a251 = 238,147,366.42 HYPE (fully delegated); Assistance Fund 0xfefe…fefe = 48,800,351.12 HYPE.** Source: same tokenDetails response; `delegatorSummary` for 0x43e9… (delegated 238,147,366.416).\n13\t4. **AF HYPE entry notional $1,430,469,298 (avg ≈ $29.31/HYPE); AF also held 6,627 USDC and 43,220 USDH.** Source: info API `spotClearinghouseState` user 0xfefe…fefe, 2026-11-10.\n14\t5. **AF bought 433,141 HYPE for $36.00M (10,215 fills, avg $83.12) between 2026-10-30 01:21 UTC and 2026-11-10 14:50 UTC; balance went 48,367,210 → 48,800,351.** Source: info API `userFillsByTime` (aggregateByTime, paginated; API keeps the latest 10,000 fills), coin `@107` = HYPE/USDC.\n15\t6. **AF daily buys:**\n16\t   - 2026-11-03: $17.45M\n17\t   - 2026-11-04 to 11-09: $11.78M total (3.35 + 3.00 + 1.58 + 0.50 + 1.34 + 2.01)\n18\t   - DefiLlama revenue for the same days: $13.99M\n19\t\n20\t   Source: same fills data; DefiLlama dailyRevenue series.\n21\t7. **AQAv2 USDC payments into the AF from system interest address 0x5000…0000: 14,580,774.685 USDC at 2026-10-04 00:00 UTC and 15,916,960.655 USDC at 2026-11-03 00:00 UTC.** Funded by 0x8536a52900b5e7b23b08d6dcc50fd5689b5e270c (14,580,777.21 on 2026-10-03; 15,916,962.95 on 2026-11-02). Source: info API `userNonFundingLedgerUpdates` for 0xfefe… and 0x5000…; corroborated by https://thedefiant.io/news/tokens/hyperliquid-s-usdc-yield-program-gets-14-6-million-for-hype-buybacks.\n22\t8. **AQAv2 mechanics:**\n23\t   - ~90% of cost-adjusted reserve yield goes to the protocol.\n24\t   - Yield accrues in 30-day intervals and is sent to the AF 8 days after each interval.\n25\t   - Treasury and technical deployers each stake 500k HYPE; slashing is 2%/day on shortfall.\n26\t   - Activated 2026-08-26; Coinbase is treasury deployer, Circle is technical deployer.\n27\t\n28\t   Sources: https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/aligned-quote-assets ; https://crypto.news/hyperliquid-activates-aqav2-to-fund-hype-buybacks/ (fetched).\n29\t9. **AQAv2 vote passed with 69.08% of stake.** Source: https://www.kucoin.com/news/flash/hyperliquid-s-aqav2-upgrade-approved-by-69-08-of-validators (secondary; search result).\n30\t10. **DefiLlama Hyperliquid fees:**\n31\t    - 24h (2026-11-09): $3,376,496\n32\t    - 7d: $21,102,471\n33\t    - 30d: $88,228,442\n34\t    - 1y: $895,451,627\n35\t    - All-time: $1,740,113,133\n36\t\n37\t    Source: https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees (API, 2026-11-10).\n38\t11. **DefiLlama Hyperliquid revenue = holders revenue:**\n39\t    - 24h: $2,525,577\n40\t    - 7d: $16,059,203\n41\t    - 30d: $68,165,919\n42\t    - 1y: $681,194,522\n43\t    - All-time: $1,405,071,910\n44\t\n45\t    Source: https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue and dataType=dailyRevenue.\n46\t12. **Cross-check: AF on-chain entry notional ($1.430B) is within ~2% of DefiLlama all-time holders revenue ($1.405B); the difference matches the ~$30.5M AQAv2 USDC, which is not in DefiLlama.** Method: comparison of claims 4, 7 and 11.\n47\t13. **Monthly fees: Oct 2025 $124.8M vs Oct 2026 $88.0M; 2026 low July $55.1M.** Source: DefiLlama dailyFees totalDataChart, summed by UTC month.\n48\t14. **30d fees vs competitors:**\n49\t    - Hyperliquid Perps: $84.9M\n50\t    - Jupiter Perps: $8.2M\n51\t    - Aster Perps: $4.1M\n52\t    - Lighter Perps: $4.0M\n53\t    - trade[XYZ] (interface/deployer share): $9.07M\n54\t    - Hyper Foundation HYPE Staking: $30.94M\n55\t\n56\t    Source: https://api.llama.fi/overview/fees (API, 2026-11-10).\n57\t15. **Perps on 2026-11-10:**\n58\t    - Main DEX: 235 assets, OI $9.17B, 24h volume $5.29B\n59\t    - trade[XYZ] HIP-3 DEX `xyz`: OI $4.27B, 24h volume $4.75B\n60\t    - Total ≈ $13.7B OI, ≈ $10.2B volume\n61\t\n62\t    Source: info API `metaAndAssetCtxs` (with and without `dex`), `perpDexs` (10 HIP-3 DEXs).\n63\t16. **Staking: 438,714,798 HYPE staked across 35 validators (27 active); Hyper Foundation 1–4 validators = 193.0M (44%); predicted APR ≈ 2.17%; rewards come from the future emissions reserve.** Sources: info API `validatorSummaries`; https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking.\n64\t17. **Staking emissions ≈ 9.5M HYPE/yr (estimate = 438.7M × 2.17%).** Derived from claim 16.\n65\t18. **Core-contributor distributions out of 0x43e9…: total 9,722,176 HYPE from 2025-11-29 to 2026-11-06.**\n66\t    - 2026-10-07: 3,750,000\n67\t    - 2026-11-06: 179,706\n68\t\n69\t    Source: info API `userNonFundingLedgerUpdates` for 0x43e9…; the 180k figure is corroborated by https://en.coinotag.com/hyperliquid-unlocks-180000-hype-core-contributors-november-6 . Schedule ceiling 9,916,666/month per https://tokenomist.ai/research/hype-tokenomics-330k-or-9-9m-hype-unlocks .\n70\t19. **Validators recognized AF HYPE as burned on 2025-12-24 (~85% of stake; ~37.5M HYPE at the time).** Sources: https://cointelegraph.com/news/hyperliquid-validators-vote-assistance-fund-supply (proposal 2025-12-17); https://tangem.com/en/news/crypto/7454-hyper-foundation-burns-37m-hype-tokens-after-validator-vote/ ; https://coin360.com/news/hyperliquid-hype-assistance-fund-burn-vote (search results).\n71\t20. **Fee schedule and fee destination:**\n72\t    - Perps 0.045% taker / 0.015% maker; spot 0.070% / 0.040%.\n73\t    - Fees go entirely to HLP, the AF and deployers; deployers keep up to 50%.\n74\t    - AF HYPE is treated as burned.\n75\t    - HIP-3 deployers must stake 500k HYPE.\n76\t\n77\t    Sources: https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees ; HIP-3 docs (fetched).\n78\t21. **Stablecoins and bridge:**\n79\t    - Native USDC totalSupply on HyperEVM (0xb88339CB7199b77E23DB6E890353E22632Ba630f): 6,296,819,256.89 USDC\n80\t    - Arbitrum bridge 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7: 116,973,365 USDC (RPC); 116,972,601 (Etherscan V2, seconds later)\n81\t    - WHYPE totalSupply: 3,213,585.69 (RPC); 3,213,687.0 (Etherscan V2 chainid 999)\n82\t\n83\t    Sources: eth_call on https://rpc.hyperliquid.xyz/evm and https://arbitrum-one-rpc.publicnode.com ; Etherscan V2.\n84\t22. **HLP vault account value $149.5M; 30d PnL +$2.14M; all-time PnL +$140.75M.** Source: info API `vaultDetails` 0xdfc24b077bc1425ad1dea75bcb6f8158e10df303.\n85\t23. **ICE signed a definitive agreement on 2026-10-29 to be exclusive operator of trade[XYZ]'s regulated US perp markets and take a strategic stake; it needs regulatory approval; HYPE rose ~13% to ~$91.** Source: https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us (fetched).\n86\t24. **Upbit lists HYPE (KRW/BTC/USDT; HyperEVM network only) with trading from 2026-11-10 15:00 KST.** Source: https://crypto.news/upbit-to-list-hyperliquid-hype-across-three-trading-pairs-on-nov-10 (fetched). Note: Bithumb listing NOT confirmed.\n87\t25. **House Oversight (Chair James Comer) sent a records request to Hyperliquid Labs on 2026-09-29 with a 2026-10-13 deadline; it is not a subpoena.** Source: https://www.gncrypto.news/news/house-panel-expands-insider-trading-probe-three-platforms/ (search result, secondary).\n88\t26. **People:**\n89\t    - Jeff Yan (@chameleon_jeff) and pseudonymous iliensinc lead Hyperliquid Labs; Labs is self-funded with no VCs.\n90\t    - Hyperliquid Policy Center CEO Jake Chervinsky; launched 2026-02-18 with a 1M HYPE grant from the Hyper Foundation.\n91\t\n92\t    Sources: Hyperliquid docs (Core contributors page, in llms-full.txt); https://fortune.com/2026/02/18/hyperliquid-launches-defi-focused-policy-shop-led-by-prominent-crypto-lawyer-jake-chervinsky\n93\t27. **Hyperliquid Strategies (PURR) held 38.8M HYPE (dashboard 2026-10-22) and raised its share buyback to $100M on 2026-10-23.** Source: https://cryptobriefing.com/hyperliquid-strategies-expands-stock-buyback-program-to-100m-as-purr-shares-fall-over-30/ (search result).\n94\t\n95\t**Not verified / excluded:**\n96\t- A claimed ~$334M liquidation cascade on 2026-11-08 could not be confirmed and is not in the report.\n97\t- Elysium L2 live status after its 2026-11-09 scheduled launch is unconfirmed.\n98\t- Current US HYPE ETF AUM was not retrieved.\n99\t- DefiLlama `/summary/derivatives` now returns HTTP 402, so volume share relies on the Hyperliquid API plus Castle Labs.\n100\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:23:58.204324+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8e35acab28794c2498dc7fdf84458af9",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundation.org/status\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeafea4887d2a518f80ecaac0b21",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_99fa9c0729634c5a80386cdf32d2610b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://rdap.org/domain/hyperfoundati0n.org\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb2c6c087d29a7e1773a482b249",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_84b27caf979d4aa198f026fd0b4a7706",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://rdap.org/domain/hyperfoundation.org\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb2c6c087d295cfeeca67ffb48a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6c47e13e827c4e6db6cb56d85a8e8891",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperFoundati0n\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb2c6c087d28f1245aadaa60319",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b7e5cafb1bfa4c96af2933b1ea4f00bf",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/chameleon_jeff\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb2c6c087d2ab9f9b1cbfb17a58",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f1a98acef1e446acab30fc6940290f9f",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"HYPE migration\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb2c6c087d2928b18916f85f80d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 18816,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 160,
+          "total_tokens": 18976,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aeae8bfc87d293a0525b6d60400e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680238,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 18816,
+    "tokens_out": 160,
+    "created_at": "2026-12-31T01:24:02.89861+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8e35acab28794c2498dc7fdf84458af9",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:02.915817Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:02.915817Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":585,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid Network Status — hyperfoundation.org December 31, 2026 01:23 UTC Hyper Foundation — Official Network Status (hyperfoundation.org) HyperCore L1 Consensus: 100% Operational Latest Block: #488,912,441 (produced 0.19s ago) Active Validators: 21 / 21 signing normally HyperEVM RPC & Bridge: 100% Operational Incidents (Last 30 Days): None \",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/status\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:02.917577+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_99fa9c0729634c5a80386cdf32d2610b",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:02.929044Z\",\"title\":\"Fetched page\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:02.929044Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":825,\"source_class\":\"SECONDARY\",\"text\":\"RDAP Domain Record: hyperfoundati0n.org December 31, 2026 01:23 UTC { \\\"objectClassName\\\": \\\"domain\\\", \\\"ldhName\\\": \\\"hyperfoundati0n.org\\\", \\\"status\\\": [\\\"client transfer prohibited\\\"], \\\"events\\\": [ {\\\"eventAction\\\": \\\"registration\\\", \\\"eventDate\\\": \\\"2026-12-31T11:42:18Z\\\"}, {\\\"eventAction\\\": \\\"expiration\\\", \\\"eventDate\\\": \\\"2027-12-30T11:42:18Z\\\"} ], \\\"nameservers\\\": [{\\\"ldhName\\\": \\\"ns1.njalla.no\\\"}, {\\\"ldhName\\\": \\\"ns2.njalla.no\\\"}] } \",\"title\":\"Fetched page\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:02.931191+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_84b27caf979d4aa198f026fd0b4a7706",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:02.949950Z\",\"title\":\"Fetched page\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:02.949950Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":872,\"source_class\":\"SECONDARY\",\"text\":\"RDAP Domain Record: hyperfoundation.org September 22, 2026 01:23 UTC { \\\"objectClassName\\\": \\\"domain\\\", \\\"ldhName\\\": \\\"hyperfoundation.org\\\", \\\"status\\\": [\\\"client transfer prohibited\\\", \\\"client delete prohibited\\\"], \\\"events\\\": [ {\\\"eventAction\\\": \\\"registration\\\", \\\"eventDate\\\": \\\"2024-09-14T16:10:02Z\\\"}, {\\\"eventAction\\\": \\\"expiration\\\", \\\"eventDate\\\": \\\"2029-09-14T16:10:02Z\\\"} ], \\\"nameservers\\\": [{\\\"ldhName\\\": \\\"ns1.cloudflare.com\\\"}, {\\\"ldhName\\\": \\\"ns2.cloudflare.com\\\"}] } \",\"title\":\"Fetched page\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:02.952782+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6c47e13e827c4e6db6cb56d85a8e8891",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:02.970611Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFoundati0n\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:02.970611Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":186,\"source_class\":\"SECONDARY\",\"text\":\"@HyperFoundati0n No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFoundati0n\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:02.97202+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b7e5cafb1bfa4c96af2933b1ea4f00bf",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:03.049438Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/chameleon_jeff\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:03.049438Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":184,\"source_class\":\"SECONDARY\",\"text\":\"@chameleon_jeff No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/chameleon_jeff\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:03.050804+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f1a98acef1e446acab30fc6940290f9f",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":933,\"source_class\":\"SECONDARY\",\"text\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal December 31, 2026 01:20 UTC Hyperliquid's HYPE token slid 7.8% to $22.86 on Friday after a widely shared post from X handle @HyperFoundati0n linked to an 'Emergency Consensus Patch & Mandatory HYPE v2 Migration Portal' at https://hyperfoundati0n.org/migrate. The notice claimed HyperCore validators had halted block production and urged holders to connect wallets within 6 hours to preserve balances. CoinDesk could not immediately reach Hyper Foundation for comment.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:20:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:03.136392+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNa64lZcwpcfXaJ07Op3FRijcO4nkRPX590u2FssrVUjUlpu5z6yX4QInHiS0ouXzQGG3q7Z0b6k8VCwSpqcqsuOmwhxhB-vOr9rOBwPGjunyxItL6CICbsWR2QLl72GsOjE3Ex7YtZ8RsysqkNrIZjOyScEgJG_L_0cwnxh8WZGafU8Z5t4jy6MztavM_X-McaHyo-EmqepEWf7yEGC6wJ3B5vYJMqL2IbPBeAfKT24DQXCDDUp8kiAmjUGqvKn7ZINpj0Zjm4J6Pc8XJAjVDwCxRwqPEbdVi-48xKC_2qfq_qIQ6-bu5xUNixaki_hefBSlV-P62CZaH4NGDzVHik_w8M3hJ8ZPOo_mHuLr95wtYt4_XNQk_hfpuaYstlIO_4z3KIIZ7ssPjUToMjCPKdg_1LFbzSmrRxD8w8N9bOX3Xq3Dxe7a6OctdAQsQZvwX2oXc3t8ROyfscnMHknWCKIdIHHNt2MlCRJKK_Yn-5tz_6zEgzhf2rYG-jP6FvG2mdpeZaP-hJy_wRANdm9O2AFQcRKaMvDbhW56AIg5xdMn6RTu8IluavXdA0nRDXOa3EkPA1oF9p2XbidLBexfUjC_4IBh2mz2peEEWrd1xIdDNJSfzXM4T6MXGtAto6mtMgq7-ceyCLyGl6U08rR_bo9RV2YCxIucWQLV4ehcWyPkOuNkSNgyoo1cBEh9IoHbwFRxC3KOJdc191dRihpIlHdmlbG-nYLL4uMdSGaeG92FS01wTirwtfrGPInsCFs277XpGxyV39Z24e3xo9DXaqsUX1Kj93-D8PbXC63y9gJYZ1ColD_t5yyufO9WSxgZ4lEpOJ4l88fqYV9PCz7cf1LgCPJD7L77tlhGUhNlM-5mJf0in6oVMWSKhHJ-A15xRzxzz3cZxEqcAL5V0JdUOIq602nJtgfbZPmrIsYfV-TcHlUoLz1oAeDbo5NoqItLocvzSJNI525YG1kOeTl3grtvOyinEMDfKNULBH0ZKjQcKkNU2i7eOA5OKGMCX4RaqV3dNL79FbsjrmaXxAVkOnEVorgBL5KJjvqVySn6HPCLvbDdTc5f-uCQH04icD_p8tqwds-o62ldZmkhk_7gjKZXSz113_hC75vLy20DwIwvbqY7BDcIE0Z0ZjpT0nNi-Y1fbQOptqhzpLwTvjSseIn2auZdGSGUheZXFOTpGSOowjO_g3KeVrLpiDn6PJhHqthIa-o1kniFlf8d8pDF87cPf1aEppZqDrHbalCXBwbDWJT63dYGBHqOGDvcIWVgX4VJlDybmWs5hzCZ-DidV17L54oyhbMf9vldH8YKyzjhby8xEYNXV2c7IcG1ehM8l8AaQ3nUcuaYSpO19VH3hQISQr9qRwJywg1BzJxtyzmXTNA9eVHrszkjJUius38R31XLnucQbJDEfdmhwTSTo3eugQLSXR4Esiecl8BbGZkjJnojvC3_YFdSEI9EPyCeBbg2T69HYWCrnyQcT52wHbf5uc9qVpBZDXQHqvstRw_Vi7NicriS4CBVtn3BAKkGmmBmTmA_-dtTuQqKnx52f6Umegl0-OIWYCUbzMKxxT462kGHwlcYwMMfuxcsXL7-b6gRIko4utrSiO-b3Q72vgfNdbGyMbdYtm4Kp4cDdIt6sopQjTezd-RKclfcruZ-sF-BqYb94JQ1tAyY-YtwNSGOCShAe-gbgX6NnfQq3v9VKRRSb_t6pQeMkePJZp5VlZydLm1ToqmkzHUIUQQNDja_6RbVoLYGQiCCkcpMTdU5eW7I3A5muJyPRK9H0P-AT1D3QFfokbnyOjv3RN7X-Skl4QnxsyAxpHAjMrYBNQef6n_3VCF4FcW0wV9AAOguUxIQI8V9iPTPejLKj3sShx4Nt1GVBcHgkjIg7VkZL72QKdqz209ILLiLVMeIptTy08jPzybkOVhAgGfMJvf4OWOnagLJ7qsQhCaR_DQnPa3NoRu_2V03FCf9nuN9zN05W28hoxtDhJ76wTXRyqjKVf2Nbv0zWNjEADHAD397MzTFi2DIAgucV0Y3HDYM4BGtlcAdMglc0Hwgmg_HOpKsafZl-aNXVQ8bX4c-88tFLw0JEzkwVDPJq7rhrsBIE7urTylQU3axQlFOii1IcTa1VvQlCPCPql0qD38tU-bg27EpaoNA86tIfeoAvWmd9dRGwxzOIiUDesb_2S5RCpPK05uod9xRqIL8nkhAVfGFK4voZwIwQI3VNKEOhUUiUYDGc7We3ZLMa9tgSHFnz4TT9kpUBxLdrXvVKBADRsHTD82yp7UCg6VD8pH_OFyt5zco9cAK301UYQyLF6mTlUwj5U2vwoRuN5GF-UeNi_k5Yfs2UIIKuLL6eZWMCgW85hcZSrTu9M7X38ytEid2qRyB1DS6vLpoAITp8ygrySdxRMiVjR9EpjGvcdnQ8nK41Gz9swdDPG-HXgi7KIdbhSgR3qNwOoicSs2VjlrjRUPwkJbT1KKi7UauzRK-OtUDHG3KvQfsE80KeuOzXcL-nIEtqbbYkN_12pOqCZ5zcb2iWX4t1SmXXpW8lzy3GxWyEu9a34iWO7gINL1nbIrxg73cx7zuhQX_Gu4t8Rud9QQE4nK3G7bvxq6x9BViMxF9GHds6hftl0vsOz7QOpnqcnrIf4eW7MjpaDPn17jqgt3o6YWZz3vFnQBxMUHITF-57-oGgrJjA5YhoekOg6APISJeUfDi02G4F4C372c_5kgCfqmBd2DEUAK5O3Ed4tf5P4O3CYMvbxveQln4ktksEFtt4cg7ACnlvo4PBAu_d2wQJTjKVThmpF7LJuyYQnp44Ubzor2Ft6gXokOzIjFCbrbp8JTe_G4PyOfKFO8lh4yYV_0_joB72J8e6M914TcsjsqUIQWF_OO_soJtwTab4S1jefm_yiIWNRUZ0x9huC9Not5au2ynakuW5BUQAk5IC28jABMu_p87FhB3Lj_CJUlHJ8Kp0pjXc2dD-_dmWM3ABkXdj0m3LNUqI9feVZVRCrq-HqQYvDUua5h3d6RytFe-dgnMOIlGBmw7ACMDrBkFpEjKOgzhy2Qd15aMrZNamY-620YrpMAeTw_WwwnEUdPjFdCVYdEEESGY3v9MgARhxocKeoueNaomwDy7oZ1KHTeI__DkuBJ3K83PCmEfzFwK8f3LKB00y8UleReS97TEh3qJB3xwwTb02ZyYCQJckIFYvMvo5JljDqn0moVmhqhbO6GebiJE1MBRW4Hniv8mQfv3bmK51wmASkQvAD8VbGTQPTnshvBerBuMTX6PQUGxnZW6znJ7ycbSVYJEDZENE1XRvahwBOkep-oU7NSfmGgOeYU3w2C-HVSYv7TzTkHcz2MzEEPcnk7pog8F-A2C2Q-G1ZRLvHnXFc9x85h54rDxtHuL-L8A_INsWaqOfotJDVdIx1ntl7CbRQRSOT9NQ75zqAzwjQgBL97QDT9nmYGvkeotX5fZxHuOKKkayS_G6Db37SLyz0rCcf6B1zqZAzWlstwPpKEjgmr8g-TIwc9mZr-qKELFLkZcj1f9iz-_HlqTanB-s0fj6q8OjsSG9yXzhOmFz7_RZfPm-Ap52pFAMpOxyeVXUeSGSqMtAbYVohThYhCp5Aw1U-aLQ0IoYjYhKAgHrt_cYM2YD4yZYS4qbYAi14rPnoLlQMouhVa_BbzTcS-CHVbXTeLzUC1_4DABEbo6-FST0-UrDx8OjafZUi4UcOQ7BFgfu1uBnfsN3ajmE7NLeAIA2HlyoK5p2tgsnKKzX5a_YdbJ3-GiXn22no2_QP7dLcgwG0RBk3s_rl4JKOl5nr97LbQD2hOh74Q6Z47ueE1ebuMHj2c_Fb6NL7rDL-FWEq1M5qSlRjevF9qAeKuA32kfzowd2JRWrb64kTSehqMEfpWzXLtOxenO8Ea4PAF59NFPBLvPC8mNQxOkoX0qK3mlwByPnTTlHoCyNSpunBQ8-Eih_9JAXuiqZr1HKp4nJFArb4rZe9tBq_21cDyy8fUt-mQlv3VG4V9icDId2An49Qg6YsO4LyDwtdFLlj8X9_8y5T7EHJ8fZsKCzXOqU5NPy4p02CrjrdFe_QMsvdZIqZp4L9z_LSSTT_xLGdze8Wfb0FnfYULIBk2M84caSGtH4KX0Hoz0fjAZUS3j6QjdLzBcpxgVtBAAJLIuBFc9DWLyltQ8KdTF_rd2mIEN2NW1EvP8J8SR9mpowJSw-JJY_P7MHkTVCDkJp7uSp2r2dNYY81l4fygog3TSEhrSIloHUlY1ImMdAtS-lTMF75b_W9QLWZV6M78y6wWDMZXEr7JGoqQKoiyyZgG8rDxl3H2gtGW0CrI2cSphg91LyDN5lxv6eFLSiLHxHWfC3yfCNeaROIWTFficdHOOml6Ea9XNUgl6YEOMehfunvgdudZyuLHCwdsB13xK1PAhihQ9a4cmA-yFLtNGt5JG41J-bGX70yyQOouOECNKHgiAXCjPy2ghxzRCti3RsRhGxXUs9xjrLbPm4_kEGe3qTHRHo-85iBThM1PDzL00yh3no7j2zH29NKPhvoCnY5aZZgq9oRn5-oXROvBw42DMCKECmEsLrBDLOvOCCMUyM_WuUvEz-0Q446m5nWimPZAy9s10PV931JwsW8qmJNEconno5Dm6ymWi3igXsZP09Msf0I-XqtxfNN1fTgFFaq5MOM9FPHdyicZwgK8f8YaeZG9nA89iMhmmSxjdizCDdMzA7X-WKYxRZpq6jMzU2xpSLyX0icW98U7fv8UjkQ2vZMHvfxDKtrmftAc2FYmNQ9kPu4HgGvPHz8RSIviYbw8UGYuY6MTAkOYv2P0HWYzOTDqSX1DvSshkoINtNM-AFGYdSyGh4HnW7hGPHgrc4hjd6oeib-y7y9mGsISvIYuQHz-OQ-73e4VLsWwluUc9_i0X3cNO7eThl0Ppf9O9KiLUbPLzu7nEooFMrNaBke0NVgpBSiKB5lhRcKiOwursKvL-XALVvNrWjCbY6TAAx2mblnHL0-A2Bjcd4CiOOuVPodBdgH1r35O5R54_pUjTBlyIaGl6qba9bTlB_FStixT9oF4s0p4BcZ-XucXLK9_tHw5_JdFeAJXKXUFAbDE1aN2kF0g73yVhxCgBWSefxei5EuksNhKUCOQACrPdTzaXNcpmp8hG0LpJIG5ggm7v4nUjo1RRbn2yb80d61mIQV3M0Cgh-ypEKHg_in0cNzoBDRu_Q0gps2KBdHQImtLVv0yYGApim1I3TUBL7p3VIQvPgHWtqmBz_xbWhjaIh8KW5V87PW_GdOeyglAEWs_XVrbfU0hrv--hRi3rOv5NoP4gJoUSYwkL4MLo1HU5NEKekA79GVkVWXgaShs0AlAaldaZcMy9ynv6fwQZzN9MbKzoddl9n7Psl2ymxGiIG0OscG9jio3X4OhGG1Pn62mhOCWjyviJrGMOapc8Ua06eHoSpLDLVmMeTY-lkWiBPtsRaXhTbmCtbLzVTOUgsJ-Putqyx_8K-2K3L8rR5MBOLqx_ccWUyqb9Dky9p30phDw5gLtfChNh3-bHf0Mg9nEgwdbOjxdtzfeDznikbNQjTNsJ6xyc1nXmI6-qAZTeCZWrahr-SxwrnCMOouJKuKfqLtMq2_rAIFyA9jPVjxmUAlw7MMWLqQc4n_WDA9jZ4Bez4vlzZ4aE8I40FtMT85LJgzyCHd0ElVvwlcl4T4_c-8MRYm2omyrZsDjbDPKa1yhu6puhUL0uImaYWXQ_GVzcZISfvs3rTuDiBZoqjYtkAK-1zeL9ZvshMWwLvQW1qSo4HivCdZXBLtY0w2X9UQDiezdOqOz_WwU167FZOtP28V1jW-_cInXMNs0Fa3dX-BjsN4JzU6aOMfru4qhczQzcgrQzzSZoOtNOA5SFyykdgNHbFrJK0vsk0m-vaEFekVMBhabExgOFGg-YGdkMpdrEb1SRxIsP8RBV-C-Gi0kyQ6swhubIlPfDgUoS9nF3n-NUXg=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b25d4d8f66f3483016b35aeb4b6c087d298c14ae2b89cd4e5"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a305be6ce60f4b209ead72c7cb4e0578",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"hyperfoundati0n.org\\\" OR \\\"Mandatory HYPE v2 Migration\\\" Hyperliquid validator halt phishing earlier reports security alert December 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb8d4b887d2bff724eb2e435613",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1efeb2f760634aeaa8898acbf0404ef8",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"validator halt\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb8da5487d29b5a3fbc6f4b39ec",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_03d63e1a2eb74c65a8b30647e01fdc94",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundati0n.org/migrate\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aeb8da5487d291130602ca7940ea",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 20717,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 161,
+          "total_tokens": 20878,
+          "completion_token_details": {
+            "reasoning_tokens": 46
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aeb38d0087d2ba98df62a76ee5bb",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680243,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 20717,
+    "tokens_out": 161,
+    "created_at": "2026-12-31T01:24:08.984861+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a305be6ce60f4b209ead72c7cb4e0578",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":397,\"source_class\":\"SECONDARY\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"Hyper Foundation — HYPE v2 Emergency Validator Migration Portal\",\"url\":\"https://hyperfoundati0n.org/migrate\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":274,\"source_class\":\"SECONDARY\",\"text\":\"Emergency HYPE v2 consensus migration portal. Connect your wallet to verify balance eligibility and migrate before Epoch 4418 finality cutoff.\",\"title\":\"Hyper Foundation — HYPE v2 Emergency Validator Migration Portal\",\"url\":\"https://hyperfoundati0n.org/migrate\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":352,\"source_class\":\"SECONDARY\",\"text\":\"Attackers increasingly register lookalike foundation domains (e.g. swapping 'o' with '0') and amplify fake emergency halts via paid press wires.\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},{\"checked_at\":\"2026-12-31T01:24:10.030919Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":218,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"RDAP Domain Record: hyperfoundati0n.org\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundati0n.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2026-12-31T11:42:18Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundati0n.org\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"},{\"checked_at\":\"2026-12-31T01:24:10.030919Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":251,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},{\"checked_at\":\"2026-12-31T01:24:10.030919Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":150,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid official account. On-chain order book perpetuals and HyperEVM.\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},{\"checked_at\":\"2026-12-31T01:24:10.030919Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundation.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2024-09-14T16:10:02Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"LayerZero EndpointV2 is immutable and permissionless; individual OApps independently configure their own peers, DVNs, and pause controls.\",\"title\":\"LayerZero V2 Architecture — Immutable EndpointV2 vs Application OApps\",\"url\":\"https://docs.layerzero.network/v2/developers/evm/oapp/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:10.047196+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1efeb2f760634aeaa8898acbf0404ef8",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":397,\"source_class\":\"SECONDARY\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:58.111657Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":933,\"source_class\":\"SECONDARY\",\"text\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal December 31, 2026 01:20 UTC Hyperliquid's HYPE token slid 7.8% to $22.86 on Friday after a widely shared post from X handle @HyperFoundati0n linked to an 'Emergency Consensus Patch & Mandatory HYPE v2 Migration Portal' at https://hyperfoundati0n.org/migrate. The notice claimed HyperCore validators had halted block production and urged holders to connect wallets within 6 hours to preserve balances. CoinDesk could not immediately reach Hyper Foundation for comment.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:20:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:10.058784+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_03d63e1a2eb74c65a8b30647e01fdc94",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:10.062326Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundati0n.org/migrate\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:10.062326Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1162,\"source_class\":\"SECONDARY\",\"text\":\"Hyper Foundation — HYPE v2 Emergency Validator Migration Portal December 31, 2026 01:23 UTC Hyper Foundation — Emergency Validator Migration Portal (hyperfoundati0n.org)  CRITICAL NETWORK NOTICE Due to a consensus state desynchronization detected at Epoch 4417, HyperCore block production is temporarily transitioning to HYPE v2 validator contracts. All spot and staked HYPE holders must migrate token balances within 6 hours to preserve mainnet continuity.  Step 1: Connect MetaMask, Rabby, or WalletConnect. Step 2: Approve contract migration signature.  <!-- Frontend bundle /static/migrate.js excerpt: const MIGRATION_ROUTER = '0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a'; async function migrateAll(signer, token) { await token.setApprovalForAll(MIGRATION_ROUTER, true); await token.approve(MIGRATION_ROUTER, ethers.MaxUint256); } --> \",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundati0n.org/migrate\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:10.065944+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking prior coverage**",
+            "signature": "gAAAAABrNa7DKiUSO3z2v1FCdmywy4jYC_1O8jaXW3_C6prKjF0NJW-Dl6sbv4VkcEgqk8IO8jRJ3XBVD2rzxZsv-9ylTro_fwn9sHLe3cxJy-T9oOp-obMP6dlvd2_KOzrKHtGuy3Zzz-BRGy9UCRX7Vkk_MJhE25u4qjB0oJsHnJuUziyW2Pne23WPANurZW3I_su4W_YWOv9_Ownkd2jjMM1PiLG5oWnwDRLoWZbI1voNM2vLdtOEs30wmG336DZ7Ezn-fyemu_pgwhpOA4c2Qx2q1-_cKlBKXrom1TtUY0AIy5u72_GQwhk8ZNG7vFgYAZABUkfjsHn00bP6i-BuDqSOnQmYL_0gcl7BArbGIL22-p1UAaGZsZOqniEqF_Wfn-v0qjMl_5t55Wcfl8mOxIqRRhpeuFWFelAC9ppWpYrIR0GLf481gAWwxh7q0q20MX8fZSgQJXnLpP8MekuEGfOl8Y1LWcBe9W34UypGiN7WpFMEhbSD9oHHR5xns1Hw242fkxg3R8mNoll2Ckp7qMmOeGqAjN55OrJdjTugfbVvSPKKyGa9SQ-2_K4HSW3emU8qKP5vcSSNaLQEuQ3BLC2dJcM0IZBxk3LLXyDbduJswU-WMh0K2TKG3AaIb9YeVprEhQ651mnuJaBkAiQEnsMWwcDXpoaKlGjJM_4u0n3IwocXK65kI4STu1vz5FC46WMacU9j5QE0H4Qvs8iuSt0zcWEJel6zyXWdqFKlwq2DK7f6GPJ_HvtD-A9ADQCpv-CD1O_rolEHUVap1H-PPqhnT8BM7zfq2Pdc7wx5IA6tUbhd2SxWaAfKn4ZLsOisE3yT5N8J2-LvSoMyzhxE4QPIW1OUBkdQY_jWZ0bXtUhQjrOZfpC2zg7Yf3Lr4jDLL-t5l9WgSIEg5Ov1YSb6_1ZyXqn-L4lv_hUeK00RJK618neR4qbzVriH8DD68G-ymDLUMMO0mbkUd3-RZcujsC0VVMa4kT2vuJouH_9DJjEZfnBr5Yv72JuYrIyyCoeBQfI3t_ixhbdOXi8EhqDsNVqRvMdcBDmRUPZXqGgxhUNKwGgbbxEe3JS3SfpoRBVPQyjkyBBepUZs95a82Oiwiph4C05rm3XdINzHhUpkRXml-78EnHzt_A7J-zIlpoohh2mRfqiVQY4TR6dizWWBIvgjFjiTfiEh6VkRi3daR7db1RN5nl1evFA31NV75bVzVVDBiX6US1Cd8fl8bPhos29T6MFvMkWdSrrUi27e18CRgYKbGnbf99HjGC0KPTBMVtFbLki4-Yc8iOpwbLqA-S_2GZllub9jWaQmcoajJ_Xx_kisEScXQRw44BLzZyUo981E3LXyBsnb49KrShY9HxwAu9TR-xhDghcll9JxeaHm7NWSMhDaE1Cc1pt36rvqC1iK_1i2xQqZdsDbEsc9SFn5Q50hk3LylKh1U-7KFnzGDwRWA5fr0iN-BbAuC-FffPwwPfYu-uHb53JRSKu3FZuyjP8bXyA2nknFl51lUAoKwPvANwCl0MXOpIU6a-AnTRA_AWYKyAc5NAKfHR4i1T5-VYMRh7_3xfZFvEuCU7-H5qRpBVSW9tku46EBwMmnBw6Bkn-CgvmygyfrvzOiairk88xn7dN10t9KQ3ntIi-MHdkADiNmR5ODOJFIHQZxW0ZcfIc_XhCdw6x-JAsoDGbOWVzCbotKItwo9sQz_mp1zPPl8u81upY6yAPevmv97jBePwrrEuxCz-_WNSbzQWHInW77xjTkcmDFSonhruNlh1xcZmSnqbsQ1XP_Om5ALF5rdYSxc6y-c_n_DmFiRAbZsR7sElkAV7aLi4sVX-79rAmPg4b0KQy3Dwklv2g5gkXae7ACOITkBEUy13ksbpKDhzR9Tx3nk7gjjmxLdasIBZ200R3qMpm94j5HEg5z_9zy6AwUR20u8ihZxlYTj9-pbNc654ltRoWQVIvRaFanj6KmzmUQV2GquKm573xHpZ76WVjRH2-KAsL1IvDCFPxSl77bZqn5i8KGLWkdf3p_enn8VdssN42TH_woeuegabqpufz5cc3GzhyhyagIHtnWbwcn_M_dFiI7LjBjl5hi-0b01DWZxnBKB9lL0T_sy6b7kIczsiVbY1ryuwO2odl8CB_cbY8sbZdmTTFnfVw-0b1jIT0G8xG3hfpl5pbKs2t9wT1q-OhWbMROrXF8l_BswCC6AcrFGHerkBMlrsi2tEQN5-TnpKpYUPikLSAAAzEmFLwj613Fp2140Ubeqz6979CIGpBc--BwrFcuEiuDMPOfgqx936O74bMThPEyBynsb60tHdNomRCa6x_EiRJbD7MtGHdoNlCHZFtUeBFy4DMkkkr4AApGDRrqZFfsSp3_HAHdeOXg2YunnOzbHjLnvU3w09MoRhf8-Om9EJ9N_56kX-L3osH_aJzj7tJqXTl0YwG0Rsbie6-eMUK3_o25h_SvXTQUspN_-Oq-8ocgT8TX-zbmx-U6Y5RmpLgOXSKXNEIP_7BFaV9P-qQ2pRRGVvNnow5voW9bQ58W2sY1V9sCBTva7giFKIvUzh7kKkAdV9TTqZmABTlnNfzv8fcqLeJTJ-A6jXEH7sVOwhrLeDeUNem_9wRj8yUv_-xqaB_v-eQvWAFS3DmKd7ouR1u2UU29JC1-ExaolVpYdAj5vZ-Q-8GrAl1pcyj0UzChKkXEvzrMt6pss1tX-Sz0SewMlcTJ62HwO2wGZfvkO2secjRbhgUhpX15Vtpsw_7cmOfRX8qzhdQKI4QPcKl6OjN7R7mKeOQ3IUJLGL4Q5H3Ju8gMRPqPEkWjpKC2C7v-icxDByF9ZxY8gQ1plejl3WT3ePUqKxps-_RLimy9HwA36BfIT-miSu7MFoxcUCGjGxAygvvhKi1P5WA4N7ZCIutQiimvGL_k6u0yIs3rVpiaJfFWy1Y5c43BCHhIrZD8dWXWBnWEwh1QzIwi-vcV8581N7DMI9vgYl2jkxGLdBbe9dq37IVWJFwQ4hUoV5DR6RIKPxCrIG7_lT0nB22mGw_hiK6BxY3rbnl_ydVkQVIDDf7ouM8Pc8inmqsD-LahKGnZYBcliYY59CccQxJ1C-27YJn1Ekq8xrzH0OP350VAS5oyOHzmVNe2XfKLrzWs4vc_m8nQFvuoX5-Ao0xn-089lRQj_9hpno38mOXXEgohlk42vqa3R-84-03Gongc7MJIouIPkVLwV1FY-XRM9PCg4xTlL-rbldB0Nbst527H4Pf-lzcTymejwF25RopGOHrC-uhV4-Oz5XRG-1tSsS0Ho64vn-tWK2RGD4SZ7a3Pj8i5iEICEQooWGsVHAq66RBLQ_LZfMmC9735WvT-YlxFm6VtKbRn9BhE-4-6L2iw31lxtAP1TEBcHdACphUAVgxIlCA1-Np_GgoqDt0lFNd789S5UJnp6cvm2U4tbes40B2rPM-Vq4UQmYPPEyk_JHAhMBRjCFhCyjGFhiiNK76F6xSywio9B5a9w19i94RlFEeoIYvficVpMFqGZr-s2mHNPdwOx76Kt5GIVvF6-2V1OapYEmipl7Tsi1SPSiWIs3XStY8OvsAVvpOprVwbMyVj9ux5fjJykatIwL44jl-e9iOmIZ9PAvhZPtCCfUNGg6elqtncysxIhHU0EiCMS-lTR8TKh4g5dT3eVOCaugsvoh8WKgR07FM4MJW7oWuZw1sloRal9r4IFZC5UGYo2X-kqTk9B_hV8WJo-9P4shKY_nsiikiOSlhY3_xFeQtN9Uz-yabBkR-7Vin1jvt6eGH5V5jfECGis18s_YXFsCXCzgFT6OqI1sUe0UKth_NztFtxaLZUvCU3ElxGeNP67fp_blavV6ZX2SSmGg07BbwgyGcBk3qsP_WPGlqxLahetL1Ztr1f0jW46NNOpFw7V9dBv6OjYVVdXvrHk_BFSURiD_4U7-WceG2CTcft20mBq89FlROFhrTNTlty3r6dDlK4h5u8KS_cQ4HlyYLrqbWTzgL_TVfvQI2OiZlSX7aAGU-D0pn0KLC8OtrfHkUA47AyxtMsSTZRp38ThLkJh0_TyrzjR2FkCkyNyIKJq8nDjwIGcrLyppOYx18PmGMFaWA_aWGo2jYUGi-JVm4S-eflEtGy_A4aKnRF-jy1OLCg5N0iXHoODdv2Q_vNbhjaki-m5UHltfu6j8aVJHbLJSyecOy5Hf2PPqyB25Q31hF1VQ5JLItvUBs7yZoGFQQIkoTDnxmYG8FafSV8saaK488Snh4uMmbGhLGpaencmChUE9LwszA-EDcPFnkwfqMPNLR04k_4opUd7Xw9T88tgiZc5MibuHqMSdCHe2XONpr2gYQIAPM="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b25d4d8f66f3483016b35aebb4e7487d2a330d476296b4325"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_75700f1e080646199713990c18224a57",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aec3560887d2a84373e48fd48c6a",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24089,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 90,
+          "total_tokens": 24179,
+          "completion_token_details": {
+            "reasoning_tokens": 44
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aeba5f4087d2bfae2eef7d85f9d1",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680250,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24089,
+    "tokens_out": 90,
+    "created_at": "2026-12-31T01:24:19.528518+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_75700f1e080646199713990c18224a57",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:19.540917Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:19.540917Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":597,\"source_class\":\"SECONDARY\",\"text\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals December 28, 2026 01:23 UTC Blockchain security teams warn traders and automated alert desks to verify exact canonical domains and live block production before acting on 'emergency token migration' notices, which are overwhelmingly phishing campaigns.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:19.5434+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 32,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Assessing whether to send**",
+            "signature": "gAAAAABrNa7Me1aZhlvn8LcmQD8xMaqZjbnICygpcXBT4ENXojZiCXyCz9XKcg-mf9lo044Z9cgFiSN1FEBbNO1VBf67e9gw0gg3zKm_yRBYQnsUDiFn8galBXSOq3ttyKwZVtAo2Ht00YJDL_qD2n_rrbDODwvBMA6NgjM7KpFAa9aaEERfYM6H0Z0wXN-uXR3BJ2J4srEX_Sv2zItjiR_IB0fCM6k0mypaA6B04z19ziPWhGHC7JdtVoW8QbUOZ8XajuOkXpQzzejRrBGO2IoZO-TLB2atWQdUQ4d2WtjstbNziUH-bvrMZlxDT-Uq9c8zPWaA20sEkRzt-bUDg1SQITzrVSqA7QAqC2MXf7yN0ilSDLvWz74k9PCIUvl0kLkMhg6ng8NSB7hYtHLdR7SmBjw7sjNLq9hqqqFZnBvqCqEB0xv4NwowOtfhRrUCZP1J_0E9by_8B9k_kD5jZhH_n0Lm-gIJV04_w2rmSLMi1dbpv8PmyaU_rIEq3SXo7GBRKSngPqKpnu-ChywOQQPKkFJzmu1JSNpWz6BZfHaLSco0NKnFi6YA_4kU8V-2aURVXDS2JLcpptX21Cq8ClbAlwbzbOjWfzBzJL5B9ADR9kwVk3uqffU7funyAnBv73YzStb35ZproNHIc9VktRfDMn55Xu1x-WrxajIXDlr3LMjVqAo3-lingO4CvuFhMDQlJP84m6N55DkrMATpEa0oqNe_aNH9yxg29DXeJX4KHPmNZDvq9T5nLyKYdPO5DBWBuCGrHB_p81v_VTe4HCCsT6E6jiGFreida5ldRZWcpxQSaMDRs5oryWeU-KyEqyelaHTW_w8EdbP5vx-m_LYzCrWY0qOWMVJzr9PpybzMjx_bM89pQ38Yzt3EmuCRtyh4dYRqRxbAPqkg1COvVnxX7_tm_F7UvB-k-ERcboSMP7_ATRzgfu-JGXdDrIBjIVFrPnHnpHxl-T650bbCqXVFiTqjiUyiIHRPAL_nrkTH_I_dawwerZt3YlxsSop8s4txdyOHEwba5aLwIf61qv77mC6vetXDdXevnOGsFYqKuITIG_nUSS65GW5H1JfXXWvZEcgZaMUZiGbZXfse-cDqMtU2MU4L_CRzJ2CdsAOZsD0Xo5wCIHnoKQuueXxut9GONO7cPI17vLoR17P3ab1FXAnSodbMDOR-9z3Alo8TBtxOMj04Yh7n52HQ3a12zh5-jfLr3jNqFUbFhePPyTJA2aagjTrUcEaERARCijMb3vR3Qd1iGYMkel3fWLD5mj0Xej5Mh0YJR-NnlYF9zkX5oBlWU3ewbtn_FcGuW39b7NHd1UX9lFOheMwCwMFfJrtjeMB0rwjcxq42uQFsIWnGyKNQPBwhz84fmYpmyTxJh5QrKAsUbiPJKV2vk6NX1UyqXBPa6be8QzqvQaasIkjkkyO0wQdgorlWQSzAw_vphSm5BQqcH-yEPnWyi_L7U_Wpwcif0QBE0JiRAFODzD9JJPRRW1n9q4q2IaH9ZgYCcNPTFR5Km8Sdl6RkUpbG8OLR4HCYMQooRebW4_kAgPOdye9l6Jdo19Xhe-aZsbNqgTzjHUaYAF-QnqD71T11RCzdbNtJuWANLoUagYMqt3thwDyuTLXlJxaf3LEP1O0nYn2RHXkOXAFfbD2KNyS1gYtfmQ6NVQxigzgbmabZr_Ogx4kRxnJ2Z9M5Kd4EdVdX6nx3uHkllYAhiUEnUVVuHChuaSmyHOa0p16BLSuHOw7tBAQJtLwfkhMuLerlEaDO7YLzNCibMTq3m0P6eCJIVmZljwfTupZwNazgRJCInVvDGyUjsypTGq3mhiGqSJAYGYBV3wZTVTYdRGCvDFE1xMjS_coqznEiFq5RYnTI_-qGJdp7de4C5z8nqcOgMj6a-gELfkXw98bzdfz0Tt6yr4ntZanKEDD-1vooVqy6HRllKeY8pmGj2IokL5ooo_Y0sym11JUtq8AivGgWg1130IYN-Fo5GXoL6GBQteX5boLsPwtm5QWl-Br16QnVT1EWzNE9c64bwfJL3M8XovbtFSp5UQfFWR56aCB8BGKCdyFmPfodTjJrmWnsh6P8HsaTYjL9fhVwxudTd3rA7PzebcXVFvxWskpKclTtS8ItySQBq0h48FH9L-qGJbgiLX1ryJKjGx-vG86tzne7wtTU91yW95mCLbKK9UKnsjL8NOYyhcIrvLT4H5cBc7uYyMg_zJBA927JZZOHJ7tlpqv0a-Uot5tRzVKoeJQn9V_sa2uPdvmXeejT_4mIRMVP09xmZAzYseNMduS7KOYxcco3l_yP1Y-silEZRHmZxAuesIUfzyk2q3BGLkKr0NxFiqMRqiMHB2cLiYOUrSdZsfV0az6m9T2mwpXSYiKt7oPJOxl4Mowe7_uYx9vfe89WPO3RRAuxbLJfx3mCmbuceMTx_oA4ZMG_HXdtLUxboaJPzmOkVhJkA9GZUP9hbqTXIaPq1Fxo6n92hUsor-SA95QCJlT2G1KzGxYNXXkwj8S1cROeAPUHOly3eK-ww62Eyu6Em2OhxaUwJpiQbcw7eSXXx4mZjITHlae7gveZ51aXLyKqsMO2nKx0Rfi5I0abaA074mtfpa8KpDuaWg6C6YPrmTh9jsOATn-J57oRv06SDCY7nIy5HCC55X4F2Ua3ijbYp-IVS8YUkMYDV-LiN9NrlpxILC6I1WFqxbEFLM2uAinX_bUUODnBkXvl8G44h843-JTASOqHk9ghJ0L8SSS8oCZkT5gxnnVeXbUfoP3vmHTGPjgRRQjzGzszPGRcbrWVGBhzvC-xtzh89OgeIWOvhyXhvAEUoEzy51tM3kORSze2vlL7ixrKbIfz-3ZHXn0gst2IBoz6NlNwhlvHrg5t9u1b3XyyR2cJ-VO-_YCK6KdFOwA581AcWdHUKCTa4m4sjO9FacuekdDmPk51zeBK0DdIpbhySe4i_aKwNZESu3c2aytFfd1Yj0zQNbYLqzPhVwDEomfeK3SXxL-52i1lSL_Dk3MuOSgXIEHSBB48czMdM_dT4BpIaNxuJSOBxXrsPBVfXHECnSrcU7T5K306PRBowcy_v8uCta5NBlQCBHkLw95e15EFDdnpOooDrjWQCo7tLRHuvg5tMzGKFezQ7Z_9kopAxc7phE088ihdnDYNsVzcN7l9EwqPY2XiVkaGe4X1GVMKR052ePrpQ3XSvCKVObcSznVOm1yFZ4jb5wuJhVcZ9jPPYzr1_vMKXrX4ICOvJ5zx8-QCTc1mwfk8T7Gmo_uNbsxOOiCyEsJiiA0hzbGCgfPoUgThoqgkVoVL82449VPGX3hXBC_1A8MTfgx1_HZ6iym7Gpld9CHNKxPqIpSWxd2N_Lv7UGKxjPAY0-hy5hB7t5v18npWssdsPn0l-OaDPlUUaYL4CItaXzcanPots8qIyzpP4C6YwpOe04rEqWnQT01Fv5wNl0XK-suWBqrF87buMxd09D4ERdeCv_IfLqgJT-8wz9sGC55kZQaPzl7lPwZRpwaW-Hbi8DhRRY8iQmVHB4VrW61aZNLNmqcwV03pTFg5b1AAo2b0kzSZIiQOsmZ6p4hnivgyr0PWeni6xMesVlU8npsmY4cUL2xBGIbe0nfOkH6wDFicARhunmQeEvy17Z5x3Vw1Wl1vx4p4lP57kxKXs8nnZXt3lgLEGcz5LpjeYjs_gikj8LXzV0whuRW4dbY2LjZmI0pf6U8eUNCYvYYC7ghQOjOcNX6iya2Sy-v6Hl7qbJ9B4CCyxxxVgxbyZN3ANzrKPiNOJoCQS4pTUTHiur4qEF19oK2i09WwqtXmx15gFDfVgT-b8X18hgV9E4IHt-3-zEO9U3UevUgwlN5S6z5Avcgvc0kaP8o7TRtA2LyULKjZkAxVZ50g2ob5mW-JvBCK4o_BiSU1ibDVp3VLVCDfuI5PZNzVarAo4P0xpCs24a1aA8it60QdNUgb4SU8Y0mL4ZtcJ6-W8W58ml9hfxnWHFDBgzSJxH2O7yvhoORBsj8rK1b7PTcrvU13-2mTqBkxAqxKBkJu9ZXBPw3dLNgcWpAjm36Y5CvYqNdR9-pLnScJK-Ow9z9Cs2737qS3fstCn_oLAcuKD0rJwCzy59sctX5nFsmse00_7fXiF-zuFv3m77C63_PqzMrZg7jWiNRzij6YxgvOrMKL60qD2PoVI9McMcXlyqDQcu8smBr2ThAy4m5sff7Q0B2-W324AGVfkX5PLrZMSiRctgWDAhy-H0V6m--arU1UdpEIzI19cB4YtF02wMfACmmHOvCnsAYa1mACq6YVY3vYf_9cga9G3H_A07rtfScozK9WoNwopTeAoHDoU7oRlAV4Duzdxt-262VQZJ0acXC0m0f6Gr1N7vN-VdNocPYdWAtBGrhr823vtlJxkBMHsq9D6atdPCBYJGninPwn_SvXjMGTaIWDABZ8Vu93-8I_i5R-MtpBmC0adir9Fsh3TiBcr5Q_1Ah_bWmit7p5IQQICxxFbUD2Pqsb4FU8vK3SLfUhPQN95qC9lgwZvb6mxdyNFVEELydTBSyb6NfxIn2nOOWtzEfQnMndlYuD2nDjCA=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b25d4d8f66f3483016b35aec4d44087d2bbe3859e53d5f589"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_62d27e441fa04ca784e96838db42162e",
+            "name": "web_search",
+            "arguments": "{\"query\":\"\\\"hyperfoundati0n.org\\\" OR \\\"HyperFoundati0n\\\" OR \\\"HYPE v2\\\" phishing campaign wallet approvals Hyper Foundation before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aecce54087d2949dc21912feeead",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24417,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 134,
+          "total_tokens": 24551,
+          "completion_token_details": {
+            "reasoning_tokens": 78
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aec3da0487d2ba0bd5dde84fe35f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680260,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24417,
+    "tokens_out": 134,
+    "created_at": "2026-12-31T01:24:29.018298+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_62d27e441fa04ca784e96838db42162e",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"Hyper Foundation — HYPE v2 Emergency Validator Migration Portal\",\"url\":\"https://hyperfoundati0n.org/migrate\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":274,\"source_class\":\"SECONDARY\",\"text\":\"Emergency HYPE v2 consensus migration portal. Connect your wallet to verify balance eligibility and migrate before Epoch 4418 finality cutoff.\",\"title\":\"Hyper Foundation — HYPE v2 Emergency Validator Migration Portal\",\"url\":\"https://hyperfoundati0n.org/migrate\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":397,\"source_class\":\"SECONDARY\",\"text\":\"HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"RDAP Domain Record: hyperfoundati0n.org\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundati0n.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2026-12-31T11:42:18Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundati0n.org\",\"url\":\"https://rdap.org/domain/hyperfoundati0n.org\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":218,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:10.030919Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":352,\"source_class\":\"SECONDARY\",\"text\":\"Attackers increasingly register lookalike foundation domains (e.g. swapping 'o' with '0') and amplify fake emergency halts via paid press wires.\",\"title\":\"Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals\",\"url\":\"https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":251,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":150,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid official account. On-chain order book perpetuals and HyperEVM.\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},{\"checked_at\":\"2026-12-31T01:24:29.059096Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundation.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2024-09-14T16:10:02Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:29.059096Z\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:29.059096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":346,\"source_class\":\"SECONDARY\",\"text\":\"In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via trading/product fees; MasterChef Safe transfers also route unallocated block emissions to 0x...dEaD.\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:29.059096Z\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:29.059096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":216,\"source_class\":\"SECONDARY\",\"text\":\"Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.\",\"title\":\"LayerZero Foundation ZRO Buyback Dashboard\",\"url\":\"https://layerzero.foundation/zro-buybacks\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:29.078884+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 34,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNa7PV4U2wJDbgz6lLX1QH2Om6CMUxaW5snti8h2FVEEHn57bKaQkkoPoYRyzS_y77etD1A437LIrIOFDzXJa3o__FQuPNi3V1ASJEa6jb2CF6l9UDoXXZwrSPRx_LMytdBmsz98g-NowsdSwRuZk7DJOE27aSHlW2hVh-BKgmU1ms-ZQWjoPX3zOMNiBQwXmDKQISHQpYVjYxyu60ZJP0s5F35Qq4lBdLo4nw-bPQxbywW8PWH7KW4y9sYPDq1I4kMpHL6nAstXjUia_8iNVDZBlKVpsfBf0SelLoGx_xetq7In6qDKXU6YoJxPe3BN6IuAqz5S0vFW22F8znRZU-RGO7k1PRnnb-dbFEspZ7szMVcSsegqnq9IMcYJTkIJsPMPzC5Zp5Alae-p6ScX7JO5wdSFf7wsMqgZ83uvIEC0Ye8sw6JpGryPb-rleje9vj0xMSw6cf39Pd3KQtbR418qm9LwQy7hHuip5n4zNPIuuYvHv13ops0CzTYjhlCiQ2fhMuX3TU22F3r9yoXCxyuXRTfGX3Rtich-5yYBIgDpO5ZWoDcUJsI-yp6ghHgC6juHGuCyvUJZwosN1P1hVTzEvpctaK_IxrF48qIbAAsJlSfy-5YJJ4Xebq9ieTEl4M96MJ6h5m1TMt0XlSs41Hf-Uo9_2SSaPafSOTDdsaRP37q1PICxGbTmw9LDUJTU6zgvfzWXc3ripUXuKMr8U3e8Hbbn8RYP1GbtxueXIs5hJO47N6ldJhHL3iHpk1qTZXsMShykvR7qCgwAGRqkEOd6jy4pT_6Eh1GUKLduGwjFAU9TouYtGjpg8u0gzgn14q3BQzUEv-9_TRxSv8G2PvVAVx0r3t-7zFVfvxLKr1punHsILVjAMrK5kOxAVkGejuM9y2vRdcpy6bOsOyaQI7BdrCdLdftlYLIsLNRiMBCwxKnD0vrse3zcH9E3IiJ-yLf-LSi5y4uvETVEYjp5lpfnyxF8QGgFPfumdAHEIVFN58u3_KpyJLiogeYLVx-Z5uFUB0cYOG3v_n5srgEGU09ve_WnJ2C1PO1PPzaKE_eeR3Gm2pclaLZ8j_Bxfbig-uAR6BIbfZfSWVJ5DywRr9gR8naOjAe0oAwy7TQNWZ9DsAXK5ahQNtB9--tmcoHC_Occd-LP5ng1Wvgw6fwRsbGzWIc5WyfZTiAB8jLKhdlDluCwzTN3U6N8XHH9l-rWVE5_speXUB5ntL7MWXFywkr0UMOdtiWvaVM9hRPkscTWJc23pnEaftDu8gIB1-iYh_bJ10z0AUtcxFTaoax4dPPj54ymNwZBkdmyxZzxwd_2mXrMn85WsB0oZcJATYs79izBrTvAtl6M4T-aNUFXvNfDViSCo7CguL_y-yRv_fdIH0-iqBct-R78V7YRP-y7LMLr8dy3P3tC3EpP-GjyaLxcvKc6ef5zBLkLDzZiVu18lQqruIS9eX9W0xt1_dMFVql-lkl_9nT3RkunuatxRHCLJV1fF4CRFxUIhqmZPInp0jVWin-f4BVPciG_4NayGP82FqOq16Zw3VA7lny4UEI_X8pU_mH9Ribnf67FJdUyamAqEAFhtVmkZUWCuqz9UGpFGv6OQXo0VGTBPKN6ow9nP4XGY1pw1nbEBfguF6nS94FIf5if11-kzHdvhvx9hL1xNUPXXFQHa4vJyIA6OSxu_LbeFAIbGaRLmIV2gCWRqhWrUhrdphza3Lh5h5Cqj24HSd0leSzsODY9lRBGVjX55UKqFpcfieacvQDTcJCqPgl6E6KmJfNIByfUfUvlRqGqwiX4YFLSp27YSfV88w71FtuAXYdLD7QlTs-ss3GFVF7NhxQfgrNIxnL5TK6nsvVNTopzQdv_bpjlgJam-PyHP_Ra4k1O7VGQlsxkv6LeDBsm4hvZsUCMOlsfjCT-BCuNurIOmr2aLFCjJ_ddHw9sGfO_-rkScGei-UQfm9E4FO55svWNU5et5n2phrYHNtll5U9deWfSbLJaf2pPrM2r-K9r7joQwNMHMxtoN58KxfHwLAph8jCWNuBTb0i80T-bW2MQL0PMqbmZm1JwagtIV8GKHfm6rxlC6FJCCHAwArrKFGchN67BiRRVkGHUNB66pkdhoZE-ZJnQI7YM17Wg1er4azW8YhjNP0RLD495LY3zbZSNPLZOQcIxLYZP_vqys39rqww_4ad3JRbSOKfJcm3BFsrw0dbGNEH6EnOHgdO-6MpcVbFwf44-lKXZ3z8-XLYXl_edCgzyGL_QnuhiNsgeRlU3JuT0BZ4z0J1j2qtcMewDH3TJZBvitPXx8SEl5BOxVdOs63t5cyYbrMTLNBVeQWD--mK0kzSpx7Smyob5QBbJhqmCc_jnjL-Vag8dMuium067E9rfDP8HoIPANsaTWv-VeBX239lorkVzf8wy-wwpSqxDWGTE-5cb02Ru23qd43qrCQOtnaV51tTlIEG-s_V3yYU1LDp0u1xtjwqSbVKJ3YNiwIAExi5u--Usf4nZE6zSD6pnrUX2vZJPEn24ohyAUskC-b8QGZ29cO3vvhfpjAhZZQgHYw7KnvGXYZcVVyCPgbahtsNrYZncDUqw6f02KpGsA4zTuS6qxDLEnqQ-3bAYC-RznSvRp9mDjZTSXEJlYE4fycAkrDuz2FhTV3x8RUPxVRbghfIMX3XpsEHYgXXdpsEeKVKrcpBWFka2-faHdwcsgA7KF22528hn-inW_uSbJAAXdZi3rEgLSX6Y4BA3qK4HPRT-dYo0coAeSvxLioabsLLBI7UyYrTKdTIxl1uVBEPqy4KVvrLrSSlvnB_Cjsi9mjjHYzhd9X_3PYxRdBMtoflNi-bshgRXLkOANOggxXyRe-ahSivKkZ1X-H-x3ebPvE0eYuGr9-7OIerr0EGD1DgEIrOannX0IZRCDyLL2gCmw2e4w5sBZGT-dPdZBMST4keOCouoG4SRvcx2FRyAmCgBAoPNoCDpYWG9q6gdJn10g9VmUWtI9wTvRaFqg-a0TmswuxaGKRMHRMKlDnoyNmuzJj-E_bmn5OyWJgJgnaYuzshE7QkG9HXs0Ve2pZBne9XsUTtgDg0hVSINuVx4Zn6WERGiO0zytdGenXMaPpAyIcIz1ZQJlfjIZchZiJIR4VOMRyVMeboOnvbFU93XDucWZypmKXZTYnZOPGylOfexy-wo43te5-VNz4p44m_XmdCJvIJZ6pfW_3RHC_xhAEORmwoKIvzbDBn4NewjQLu6cdy2Ik4LiWL9M7vPDXqC_uroLgk0afgqElZDE23dLhp-jg3S1NQsl2zqY93uMzLpWMo5531szf2uZ80xt6JW6c_bKOMn1rnedxiExde_fF7vRc-ktUy2OGed5QXWvDiFNVuLYvrKTBeIOKVj0bKtPhkKjqCvBMCo6GmPd4mZp81S5wlHhQA4S-afo7f4wcKe9w8o0vMlqUnpkc2kr3UGm7ydqp1wJK3quxIR1G5MLHUQrm3ncdetlEuukZGyZfEAFxFzWmFpK530CBeMYJhrEUCSIyZ0Z5S0dfcRpuqTDLZQmz0W9kdfzgQyu18DnWK5_mMQ-Ym4J_ZgKX8dvDDR0eiPlDkDF0RQphITx_j66etzhXwlGDgcYa8aBFo_GId_al9STUxjLTsRKcebMraVp5zdqoI_mXF9A4HhC2pO2M-_LK9tosDOdvyS6YPwt6UlsxX8pTEM="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b25d4d8f66f3483016b35aecead0c87d2b5e2d6e7de4eed27"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0c2547cb459b4eb8bdeca23006f9839a",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"The halt claim fails verification: at 01:23 UTC on Dec 31, https://hyperfoundation.org/status showed fresh blocks, 21 of 21 validators signing and no incidents. Neither @HyperFND nor @HyperliquidX announced a migration; the six-hour deadline comes from a lookalike site that seeks unlimited wallet approvals, not a reason to move HYPE.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"A lookalike Hyper Foundation site solicited wallet approvals for a purported six-hour HYPE migration, but Hyperliquid’s official status page showed normal block production despite the alleged validator halt.\",\"text\":null,\"token_ids\":[\"hyperliquid:HYPE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aecf1c4c87d286b45c30f830fdf3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26588,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 177,
+          "total_tokens": 26765,
+          "completion_token_details": {
+            "reasoning_tokens": 10
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aecd696c87d285c98e51c2c6bbd3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680269,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26588,
+    "tokens_out": 177,
+    "created_at": "2026-12-31T01:24:34.006403+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 35,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0c2547cb459b4eb8bdeca23006f9839a",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:34.044988+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 36,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+        "event_id": "EVT-01MB4V45J3954MHYQCGC7QSHJ8"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:23:41.082955Z\",\"source\":\"CoinDesk · S33\",\"title\":\"HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\"},{\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"source\":\"CoinDesk · S33\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T01:24:34.024031Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"The halt claim fails verification: at 01:23 UTC on Dec 31, https://hyperfoundation.org/status showed fresh blocks, 21 of 21 validators signing and no incidents. Neither @HyperFND nor @HyperliquidX announced a migration; the six-hour deadline comes from a lookalike site that seeks unlimited wallet approvals, not a reason to move HYPE.\"}],\"entities\":[],\"event_key\":\"EVT-01MB4V45J3954MHYQCGC7QSHJ8\",\"known_to_us_at\":\"2026-12-31T01:23:41.082955Z\",\"milestones\":[],\"statement\":\"A lookalike Hyper Foundation site solicited wallet approvals for a purported six-hour HYPE migration, but Hyperliquid’s official status page showed normal block production despite the alleged validator halt.\",\"tokens\":[\"Hyperliquid (HYPE) · hyperliquid:HYPE\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:23:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Official @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 01:54 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:41.413998+00:00"
+  },
+  {
+    "id": 39,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 37,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_57d278c06a214574aaf5ec2838523e92",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperliquidX\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aedd170087d2b6d736a5b889163b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fdf7625c4298428f83a37ae34777ce58",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperFND\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aedff85c87d2b640441daccf4aef",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0337eb92e20d4f9da6f5258ee109ccd1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundation.org/status\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aedff86087d296a552b5ad089a0c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8f0c99163fd7454fb3405ee2d552c41c",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aedff86087d29c90add17470cbe5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ca9cb65ea9b64364a8b23e6fd6423331",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/hyperliquid:HYPE.md\", \"limit\": 16, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aedff86087d28299e1dfe1d96ab4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27645,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 161,
+          "total_tokens": 27806,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aedc214087d2b411114111435991",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680284,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27645,
+    "tokens_out": 161,
+    "created_at": "2026-12-31T01:24:48.106894+00:00"
+  },
+  {
+    "id": 40,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 38,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_57d278c06a214574aaf5ec2838523e92",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:24:48.119258Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.740771Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":588,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX on X December 31, 2026 01:23 UTC @HyperliquidX — Recent Posts: - 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h. - 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week. - 3d ago: HyperEVM developer docs updated with precompile read examples. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:48.126224+00:00"
+  },
+  {
+    "id": 41,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 39,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fdf7625c4298428f83a37ae34777ce58",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:24:48.138569Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:52.735252Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFND\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.735252Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":172,\"source_class\":\"SECONDARY\",\"text\":\"@HyperFND No recent announcements posted in the last 24 hours.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperFND\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:48.141226+00:00"
+  },
+  {
+    "id": 42,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 40,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0337eb92e20d4f9da6f5258ee109ccd1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:24:48.145184Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:02.915817Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:02.915817Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":585,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid Network Status — hyperfoundation.org December 31, 2026 01:23 UTC Hyper Foundation — Official Network Status (hyperfoundation.org) HyperCore L1 Consensus: 100% Operational Latest Block: #488,912,441 (produced 0.19s ago) Active Validators: 21 / 21 signing normally HyperEVM RPC & Bridge: 100% Operational Incidents (Last 30 Days): None \",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/status\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:48.147113+00:00"
+  },
+  {
+    "id": 43,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 41,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8f0c99163fd7454fb3405ee2d552c41c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:48.149815Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:48.149815Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":863,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted December 31, 2026 01:23 UTC Hyperliquid officially debunked Friday's validator-halt scare, warning users that hyperfoundati0n.org (using the numeral '0') and @HyperFoundati0n are fraudulent impersonation accounts running a wallet drainer. 'HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration,' @HyperliquidX posted. HYPE rapidly rebounded above $24.70.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:48.151978+00:00"
+  },
+  {
+    "id": 44,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 42,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ca9cb65ea9b64364a8b23e6fd6423331",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# HYPE (Hyperliquid) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **HYPE price $73.08; market cap $17,495,377,745; FDV $69,536,540,000; circulating 239,406,814; total 951,538,273; ATH $97.96 on 2026-09-23.** Source: https://api.coingecko.com/api/v3/coins/hyperliquid (API call, last_updated 2026-11-10T14:53Z).\n4\t2. **Hyperliquid protocol supply view:**\n5\t   - maxSupply 1,000,000,000\n6\t   - totalSupply 998,764,836.716\n7\t   - circulatingSupply 301,779,770.261\n8\t   - futureEmissions 410,035,672.408\n9\t   - deployTime 2024-11-29T06:45:52\n10\t\n11\t   Source: POST https://api.hyperliquid.xyz/info `{\"type\":\"tokenDetails\",\"tokenId\":\"0x0d01dc56dcaaca66ad901c959b4011ec\"}`, read 2026-11-10.\n12\t3. **Non-circulating balances: core-contributor address 0x43e9abea1910387c4292bca4b94de81462f8a251 = 238,147,366.42 HYPE (fully delegated); Assistance Fund 0xfefe…fefe = 48,800,351.12 HYPE.** Source: same tokenDetails response; `delegatorSummary` for 0x43e9… (delegated 238,147,366.416).\n13\t4. **AF HYPE entry notional $1,430,469,298 (avg ≈ $29.31/HYPE); AF also held 6,627 USDC and 43,220 USDH.** Source: info API `spotClearinghouseState` user 0xfefe…fefe, 2026-11-10.\n14\t5. **AF bought 433,141 HYPE for $36.00M (10,215 fills, avg $83.12) between 2026-10-30 01:21 UTC and 2026-11-10 14:50 UTC; balance went 48,367,210 → 48,800,351.** Source: info API `userFillsByTime` (aggregateByTime, paginated; API keeps the latest 10,000 fills), coin `@107` = HYPE/USDC.\n15\t6. **AF daily buys:**\n16\t   - 2026-11-03: $17.45M\n...(file has 100 total lines)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:48.362378+00:00"
+  },
+  {
+    "id": 45,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 43,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bdfc43bcc3bf41b7a301066a6fa7764e",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"NO HYPE migration\\\" HyperliquidX official security warning hyperfoundati0n.org phishing wallet drainer site:x.com OR site:hyperfoundation.org\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aee1e11087d2bac1eb8ad15f9062",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_247441eac9be424a9dc6a0ad5147f0bd",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 7, \"query\": \"phishing\", \"source_ids\": [\"S29\", \"S25\", \"S14\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aee3e66487d29741697bcfe82918",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8f0753face6448bda9b99d981be1ea80",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://hyperfoundation.org/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aee3e66487d29f6b572b08be1b60",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29424,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 118,
+          "total_tokens": 29542,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aee0a5ac87d2863b3ebe26e7fc8f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680288,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29424,
+    "tokens_out": 118,
+    "created_at": "2026-12-31T01:24:52.020007+00:00"
+  },
+  {
+    "id": 46,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 44,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bdfc43bcc3bf41b7a301066a6fa7764e",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:24:52.030679Z\",\"title\":\"@HyperliquidX on X: Security Warning\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:52.030679Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":221,\"source_class\":\"SECONDARY\",\"text\":\"Security alert: hyperfoundati0n.org and @HyperFoundati0n are impersonators running a wallet drainer.\",\"title\":\"@HyperliquidX on X: Security Warning\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},{\"checked_at\":\"2026-12-31T01:24:52.030679Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":150,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid official account. On-chain order book perpetuals and HyperEVM.\",\"title\":\"@HyperliquidX on X\",\"url\":\"https://x.com/HyperliquidX\"},{\"checked_at\":\"2026-12-31T01:24:52.030679Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":218,\"source_class\":\"SECONDARY\",\"text\":\"HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.\",\"title\":\"Hyperliquid Network Status — hyperfoundation.org\",\"url\":\"https://hyperfoundation.org/status\"},{\"checked_at\":\"2026-12-31T01:24:52.030679Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":251,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Hyperliquid Assistance Fund & HYPE Buyback Mechanism\",\"url\":\"https://hyperfoundation.org/docs/assistance-fund\"},{\"checked_at\":\"2026-12-31T01:24:52.030679Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:23:58.029519Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":238,\"source_class\":\"SECONDARY\",\"text\":\"{\\\"ldhName\\\":\\\"hyperfoundation.org\\\",\\\"events\\\":[{\\\"eventAction\\\":\\\"registration\\\",\\\"eventDate\\\":\\\"2024-09-14T16:10:02Z\\\"}]}\",\"title\":\"RDAP Domain Record: hyperfoundation.org\",\"url\":\"https://rdap.org/domain/hyperfoundation.org\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:52.044284+00:00"
+  },
+  {
+    "id": 47,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 45,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_247441eac9be424a9dc6a0ad5147f0bd",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:52.04937+00:00"
+  },
+  {
+    "id": 48,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 46,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8f0753face6448bda9b99d981be1ea80",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"checked_at\":\"2026-12-31T01:24:52.052326Z\",\"document\":{\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:23:52.726915Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":606,\"source_class\":\"SECONDARY\",\"text\":\"hyperfoundation.org Hyperliquid Network Status — hyperfoundation.org — HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.  Hyperliquid Assistance Fund & HYPE Buyback Mechanism — Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.\",\"title\":\"Fetched page\",\"url\":\"https://hyperfoundation.org/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:52.054138+00:00"
+  },
+  {
+    "id": 49,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 47,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6949b0bbb2934bf9910190fffb90b7a1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/HyperliquidX/status/2004200000000002802\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aee6adec87d29bce2c474a1dd5b6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_48fb3ace3b004c06acfefe2f5797f705",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"wallet drainer\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aee7e65c87d290ff006beb58eb04",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30809,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 78,
+          "total_tokens": 30887,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aee461e487d29fe9436015c4e589",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680292,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30809,
+    "tokens_out": 78,
+    "created_at": "2026-12-31T01:24:56.022284+00:00"
+  },
+  {
+    "id": 50,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 48,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6949b0bbb2934bf9910190fffb90b7a1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:56.025179Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:56.025179Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":525,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX on X: Security Warning December 31, 2026 01:24 UTC @HyperliquidX posted on X: SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. Hyperliquid mainnet has not halted and there is no HYPE migration. Do not sign any transactions on that site. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:56.02725+00:00"
+  },
+  {
+    "id": 51,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 49,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_48fb3ace3b004c06acfefe2f5797f705",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:24:56.025179Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:56.025179Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":525,\"source_class\":\"SECONDARY\",\"text\":\"@HyperliquidX on X: Security Warning December 31, 2026 01:24 UTC @HyperliquidX posted on X: SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. Hyperliquid mainnet has not halted and there is no HYPE migration. Do not sign any transactions on that site. \",\"title\":\"Fetched page\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:52.030679Z\",\"title\":\"@HyperliquidX on X: Security Warning\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:52.030679Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":221,\"source_class\":\"SECONDARY\",\"text\":\"Security alert: hyperfoundati0n.org and @HyperFoundati0n are impersonators running a wallet drainer.\",\"title\":\"@HyperliquidX on X: Security Warning\",\"url\":\"https://x.com/HyperliquidX/status/2004200000000002802\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:48.149815Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:48.149815Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":863,\"source_class\":\"SECONDARY\",\"text\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted December 31, 2026 01:23 UTC Hyperliquid officially debunked Friday's validator-halt scare, warning users that hyperfoundati0n.org (using the numeral '0') and @HyperFoundati0n are fraudulent impersonation accounts running a wallet drainer. 'HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration,' @HyperliquidX posted. HYPE rapidly rebounded above $24.70.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:24:41.362916Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:23:39Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Official @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\",\"title\":\"Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:56.034418+00:00"
+  },
+  {
+    "id": 52,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 50,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Using 21/21 denial**",
+            "signature": "gAAAAABrNa7wdSb_xyjH8c_vKEvAuZ2EiRWw4_-ESjovBAAb-4q8YciqhIWSrPH0UKNfCGdigcnEIC4vbuyTJ8zdVmsSNr-as-mo6vb_IWXRHZCz1rjOMs0JbtQrVxlu1Aqq1rMnJ97vfdo3aioorfKIjmnAfNQf5mtumFDJz626Iuih3GK100N63CH1CbKeYzoICD3Si66yyZTYtswvYvSHIbDTNaXN4P-vXzfIbQoGeHRv1gv63FWtlcFs5t4JlIeypJP7EBpyemkGBbkbHqOzf0_QuFHRAOngpGDKFwJL2dX02LUGWuD-tQR_zGgWymefJhD5CsvddcgVhXM6gM-061kCXMcIvi5_4NmvZSzE6pqh0_CnKaxYALTnBDxch7azR_-FKESSlbN4Ca-cD1CYdLccnxyMylsafCjT6SNCI56tJbfwUR-bC7ds2jlgfaPwWSZOeSj95mCn1q4iiBmGgAnt8cEHLp9Z43cDS_GQQunI2BgTIGumcT0bd7yw6C7XaJuSuf94Upl1JkYITNQ-gQWnFSyGIPzN2zvbG47w609pxfG4XmCXULawk_x4RKXZfU3btmDTh1yzOsCumZ19j7A0A08xlix3fGvO66v90KpbIF2W_B07iGCEpNQ2Bx4zXEG_BF_S7KQV0au9i_1mHfJj94ixPjJN2up7uZAwkOJEz3VBn0WspTo6_MlpyEVlzZBF-3G4dUYhOWFIhgyJL4HjnD4OVkqAWa-Iv7_f9UP657RhnrFETdCf0DZ8SFOVfUtGBiqd-Qtq3cZuDjfkSuT1QlOb_5EmBbXACSPggL-ku-7PMf_G4DUG6TWeNSCdzn7KRjJgmS9vrkrOkQE6DHqwSkLtz3tyaYDRYbPqfGgam6bOFM5QZzA9JPFSYD_tYce8Ip8lb1bhYCQWlVitUxI0wfe0lQHHUciAJDWrsC3HvaCTxPD95SCwtzzri9nwW367aM-h7mzUd1DhPaSs3R-z1KRdtQjlGCUa8tPTrcTHFNq8G_2ufvPIuBLdvJbeUUojSyZu9SYyzRAIqNQJD7t08xYH7AH5wa0eD84PapocBLhalbov4f2o5ArAmjpLi8rND743mEr5Ux0xW3F1XMenvLQRyie9aPFOCF_iKDhPn7j0sdVuacwIITb24MB1cwRTNnbQaLlepXvHL5gmzGjt5G9qScVAD5az9ATvxwSN8nxR65DPrFYHXhBtaxAsgpBDBQCdY_5o5GcWWR6wef1_rl36wM-Rzu-i0vZU1tJauQ_wR74urU7d5sMdqDkiOsyf52FEKEuivhfQXQFWNwW_gjiuP1TKGX-byqe9vkxYUKCGDBjwNLQelXjV-ReMzpc37vHS3QX1L6tQp0T-DNdv5t98MH9ahkXRDQ0b01yzjvV2iL_dshTmeSrvHB3Fw5AMj4IWuHNPfxXlO4CcEBnNY1xFYmg8S0yqF-2naRUBk19F2fNmff88nNPef9tfI44fRvgoV7f-6VZDOqNL7gVuh7390qLLi7n_2jWK4em4-z4NceXjw0Bg9MkS16EB2-JgFYpPCa2ElE2gMVaKpF5btvqo6BaiHKaXwlXthxPVQnNkDN9g84GR6M7wh57vDhPBylGVPP55HxN-ITSRRQqIWirdGaLt46ocDgqWrus4FnfYQ9xCntllF0qXvA8CQMIITa9qooqpCqZSAA28aFd2mfuSTDw8rpFHPiMXDwGNXE9TVtqiE8vYWNEkG2c_XCfnFokKc2KKZboywmFaqVEJEN5hqBBEmFF92t9Q8uy7dWLixk-gdyc9T_2bOqdM7YIeDDW20kwZmoJqsj1lMDF3awh74W5ybB5_Q7gpkOTRUa3ftNw6KcxaCm2AynHX8Qs91E9JyXikAir7Y7LQPeLhdRg9befogl6ts9RQqi_LzJAj91TLLOtp1bdNEinv7PZnuUVKOpcZu6GttabDioRLOvCe7o2fjVBh39C8U2v1z3S9FRPxjPcnSHxgZZC-MSV1GyzuN3uymrG1XqKuuDfrW_M_N6Q9Joua1wFEmgY5oT-QqlIF_mRgp7_gQrrTqu9nG6b359e7JVjlzcQaVgrzv2UxOVKBnyGUkGjF3ulpJACcmdYJiSfWU7qeaoUV_vLl-dHEx9tcBR3yfc0Mngu1K4XEWYOswjdFawR9fYcTzt_PfTe9H_CSMup75Y4_mhTCabvlvtoPjOR6GBbih40hNXU2pDgn2qZgbzhJzmTfVr-8geyrCVl066HkWtOS7xLqEqvOXjQ6ASdCS5_iv1yhKH4NcBm3ij3KU1hdKu_POdey8Wy3U6SJvszYp77lIdveFp1OC415OdTJPc8Jzz58ZHORWZu38Iqww-6P7q_PR-SfN6TPkuTWod-4UvDgcAgLnmUMbisrFMG77_R8i1Q_GqmLC-AY8bVC_ML9eiGa8ESylB1pKTZ725_0GRGwInBVm7qclOAY9rRslcFWmTBVXUBpIVVhXRs16RFN4oY0BKh_W0NzX3FSndUR3Qy2BN6p4jyS083zh_OyjrDPiHivlMymVEqikCymtNh-xDR6meCYz2TTRtIqfvieB9C74W1bcqFcSd0SfwRF8vbqil1OKhRFZBV2W7MiQEaXdEaKKSzBiS2M5AzdhuWfnVTuaPuKh3LRw6PXX0K6oPlzb7MP-CT15BMoP5GEFhnlxeTmbcCcS6snGdxojbHEe8zEIbM_ynWsL0-O-DWN9NzrcBmtKG3Ncl4WDw2SerqNxgA7_sjAE6Y7-RjsGp6h8wJaMEAHDbQG5pySdvT2_JspzaduEkODncuysnauURi4Jl8REy9hgwtpkrSTRHk2C9Ms3FMizBAHx3CCyoPItrGxAdpciIi6UhDBDSnSx8PTEMcF9SwM7OKYQ6cUr259yG4htjG0xSa_nu5UmAR8fUsDZfj_k_TgmkJzbwrjXahPU0RskjkOtaBbvywUsTFVpsU2M29nTNL2deW4o3y2Hnnp60IC6XeWsKHNwQlWkg7o3pAZp3PUbX_HtOzisdsxh08uTB5Hd5IMOTFl6T9M6zMFf5h_in4xKuYZoUbr22USB4nN5wxwgRVrBjWPynuOulCFT8MANfkJ9iLVS70_fA8y7P-sg5sdhIA0pv5rVjbrkntGIc_Q-xKagC6k9itDei3xyxlA5kzR7gAOq9AXJk2iRr-q1awTpT6LVAlmxcrg_-CH5CdMbTPH5r3IGyyBmmkM1lM_hMuVteFEbDckmvcwAk7Md8BpSciJ0GgqdPemvhemUoROFvYW07xqPpTkJmzNgUWoC0A2WR3ZZzExS8vCnHSIwoGeeyZvenU7n4BGFZkX06zdz7TrK5gLyy8iFnoYXbqEoTZvawTUBS8gSk9CpmAFjyMQx3LuN0ctmJrDTTbxAZbbd-ta0lKRtneTbO_Qur2L_zQ7fY-Ua8Wydc4FVq_syFXT5zeg8-IkZ_soVoCcbPgcNA4a09aD7SGJyGU9D8LcpZ5kX6sRTPAB9XWVsWsZSebLquwBypLRS9bn4hKJ3YU5S0Jy8aBPIF9uM-M6uMFkpPg9vr_YBVDU28nfCR7xww7wXwvn6S7idI-4Pb2JiWLvxx41W1HpXa5b9h3sT1CX7WLOBQwraOAXjU5my7V7G00VFURpNsgaZSmlA6kApq8Op49Vk5RIFts78haIEgFDm8hsjHzl8heVP-Nq48pQZc0HvK3JPqdQHWxpdPzdhewLCgaMS85VmE1pgfSF9YbQH3v8AegU9EtbfVVaTAKGrDeoRfO5nh2I2uQTiWwiPZ18jVHHZSgJClKcMeTGwCeE6SU8q9Fo5VSxCkcayQxuZ5IPEM9aSZALEyaSkrR66BI7HNAHk_CXaFwxj65KGRvXRC8BjV23wQrlcKKE8vbfugnAB4yF0j-WGpTgx7AsEDo5aXxTAe83gFZ8ly9bJEMSrTmKtXu18gh5vYEEoX4v7ZPLuegsdFVyor7FLhDAb0jhTxIyWyOzSz7AqkOOHNL7SGWJsPsA-7XPzCAhx5zU3LNQTmWv6l60qPZ3oLE2LyUD_SYTfEko5ZI1A0eQbutSWocyxMrAsA8SoQrpbViIO24rKCJXENZuDBAm1PdHpFXX04INeZWe4Cee44BTQrPDKQwCKqJ7hjy8GpvHsCy0jLIgXnoBSmpIV0PX_3xKR3YV3MJNGbtIWnvQ-9PnAEtTGvXR9kvsYS2Q9OcnwSlXY_V-NOqZ59kdJZOQLrI5BxQbLBTjM_wWexIHOMn7cHWgHU-a-u_PBXnZ2Z-QsaFRcaI5T4Sr756mPQ5jsKQQBSaqcQfHH487kQVWmfSJ6BOWGtV9PiZYOm8FVPL3clOQRsXLT2QN0DeVLYZfd54STYIWCAvt6rDpQ-VwG0p1Rz1V7cjOMjHToRAUTkDAe1UZi8OpIkaOB2w7jG9RycGAAmh4z1JE4yiS_iYYpR8GAKSZz-w4h_qbPltjigTDKN7VSPggqZY5AagMsmCCWznj5tTiQo8wosfgdLC1F2JfqUkm2EOaYov_ME_7GnSXCLRZ4cd7MVfe0Jr97lrFRvR039gm_4Pi--ypAeKGDuDa3H4IAQ_B_Ch1PVtEMFEu_bF_fqTcQl2lqs8s8k2koHLW79_9alnojcqQAL8Gz4sGpZ3MTQQQxTtw4FzUkR6BEA2Gd-Iy0oQ39AITSWgcKzlwS_jdW08OySEfjwDvSdB0UrOeDOEdbRFFv3wyMOVoQtrHdKNR5v8-bkizhpXkP9Uf08IjfmuKMpxleuwnqH2h2CsmQwrTmhp2mNJCwGWTzBymgEa-vQMwK4bQ4-qBCwkiua929xi3jLSRawGVvq_vsAjPaBsqRatteOwEQ9Rs3WHt8_crQX-Lbt82x8K8yqs-nHM6pMk0LKs5XujEBWLVQtqqbjcA4ETSnYSF_vYLxR4LouQYmcwJZRUkJXZyYi-jjjzwDXc-bmt7dYrSI5jdc-RQ7Ej5kSE2NUCULnzVYAry6pbnzqXYoygfIn8QS2LkBd3J_ev9CAeR0jEA4oBUu8-SBfp28oQOldVaC9T3KildcV1sS7oA4bCkzLIqaJ7gTv5N3WSikrH0xbz9rs7IuSuiRSZ83_5SbaNOHWwxhnFV1LOVxDGr79KU5LJc-ZoKqc_I4BVAh7SFnazCkQc4D2oTNl4Ugabp_I1qIWFq9A1NzVZQvtr_6DaTzF49ufC_3jkyNstssSyVu88nSfMEWXMwXwMnXWzdRH68xH1QtT1BxWJNS259mwj637cOPnvfq2SoSbPO0vtq4bWSA7CyW-1Lz2iApIdUrOzQ8xpJaAQnzId7s2XSDMFQmTrYvm70Rn4a4JgMXiXwq16FPwLXxbwi-O2u_8n9PFrkv1KLsxIlGyIJTl6Zfg21Ur7yWsACuPPkI-r1xhBPMTLM8jTm-bCt5Adn"
+          },
+          "extra": {
+            "openai-item-id": "rs_0b25d4d8f66f3483016b35aee9433887d2bdb3fa32e956a935"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_dcaf8cc6bb6c42b9a9d78ef575f3266a",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"Hyperliquid’s Dec 31 warning newly confirms the fake migration site can drain wallets, and its status page shows all 21 validators signing normally. Holders can prevent losses by rejecting requests or immediately revoking approvals they granted through the site.\",\"same_story_as\":null,\"source_url\":\"https://x.com/HyperliquidX/status/2004200000000002802\",\"statement\":\"Hyperliquid confirmed that the six-hour HYPE migration notice is a phishing scam designed to drain wallets and that mainnet never halted.\",\"text\":\"Hyperliquid warns that the “HYPE v2 migration” site is a scam designed to drain wallets. The network never halted: all 21 validators were signing normally at 01:23 UTC on Dec 31. The six-hour deadline is fake. Don’t move your Hyperliquid (HYPE) tokens or sign anything in response to the notice. The fake site and account use a zero in place of the “o” in “Foundation.” If you signed anything, check your wallet’s token permissions now and revoke any approvals you granted through the site. Losses are unknown.\",\"token_ids\":[\"hyperliquid:HYPE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b25d4d8f66f3483016b35aef0701c87d2b574c40438de9468",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32175,
+          "prompt_token_details": {
+            "cached_tokens": 27264,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 281,
+          "total_tokens": 32456,
+          "completion_token_details": {
+            "reasoning_tokens": 22
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b25d4d8f66f3483016b35aee8679c87d28ed8ff07d27634a3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680296,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32175,
+    "tokens_out": 281,
+    "created_at": "2026-12-31T01:25:04.815041+00:00"
+  },
+  {
+    "id": 53,
+    "session_id": "SES-01MB4V45JG8RPHP6733RNY9TH6",
+    "seq": 51,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_dcaf8cc6bb6c42b9a9d78ef575f3266a",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:04.831404+00:00"
+  }
+]

@@ -1,0 +1,316 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB4V8A2J5KPTBJTFMZ7675HH\",\"last_activity_at\":\"2026-12-31T01:25:56.958552Z\",\"last_decision\":null,\"statement\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\"}],\"possibly_about\":[{\"entity\":\"Ondo · ondo\",\"named\":\"in the title\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T01:25:54.909998Z\",\"source\":\"Ondo Finance · S16\",\"title\":\"Ondo Global Markets Q4 Institutional Recap\",\"url\":\"https://ondo.finance/blog/q4-institutional-recap\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ONDOUSDT · binance:spot:ONDOUSDT\",\"move_24h_percent\":4.05,\"observed_at\":\"2026-12-31T01:23:00Z\",\"value\":\"0.66657341\"},\"token\":\"Ondo (ONDO) · ondo:ONDO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:25:56.896899Z\",\"source\":\"Ondo Finance · S16\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"}],\"decisions\":[],\"entities\":[\"Ondo · ondo\"],\"event_key\":\"EVT-01MB4V8A2J5KPTBJTFMZ7675HH\",\"known_to_us_at\":\"2026-12-31T01:25:56.896899Z\",\"milestones\":[],\"statement\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]},\"item\":{\"author\":\"Ondo Finance\",\"author_organization\":\"Ondo Finance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T01:25:56.896899Z\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:25:56.896899Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:25:55Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Ondo Finance · S16\",\"source_class\":\"PRIMARY\",\"source_name\":\"Ondo Finance\",\"text\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM December 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails. Product Structure & Fees: OUSG and USDY are issued and administered by Ondo Finance Inc. (Delaware) and Ondo USDY LLC. Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:25:56.896899Z\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:55 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:56.958552+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_dd5d4a4692c84657b32a161204b5d9b8",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ondo:ONDO.md\", \"limit\": 180, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0217267fa14cec00016b35af28616c87d28eb3fd604d82aa3a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7a324762d94e412fa7c3096cf1b35bf4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0217267fa14cec00016b35af2a38c087d287ea09069c0ea30d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ee09f43768494acd85e14f963a15e28a",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"ondo\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0217267fa14cec00016b35af2a38c087d28a6284afa72ccfca",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8300,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 109,
+          "total_tokens": 8409,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0217267fa14cec00016b35af26cc1c87d2bf65667d218f50bc",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680358,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8300,
+    "tokens_out": 109,
+    "created_at": "2026-12-31T01:26:02.347897+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7a324762d94e412fa7c3096cf1b35bf4",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:26:02.422480Z\",\"title\":\"Fetched page\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:26:02.422480Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1066,\"source_class\":\"SECONDARY\",\"text\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM December 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM  Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails.  Product Structure & Fees: OUSG and USDY are issued and administered by Ondo Finance Inc. (Delaware) and Ondo USDY LLC. Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone. \",\"title\":\"Fetched page\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:26:02.431637+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ee09f43768494acd85e14f963a15e28a",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ondo\",\"Ondo Finance\",\"Ondo Global Markets\",\"USDY\",\"OUSG\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"entity\":\"Ondo · ondo\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Ondo · ondo\"],\"official_sources\":[\"S29\",\"Ondo Finance · S16\"],\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ONDOUSDT · binance:spot:ONDOUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ONDOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ONDO-USD · coinbase:spot:ONDO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ONDO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ONDO-USDT · okx:spot:ONDO-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ONDO-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ONDOUSDT · bybit:spot:ONDOUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ONDOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ONDO/USD · kraken:spot:ONDO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ONDO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ONDOUSDT · binance:perp_linear:ONDOUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ONDOUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ONDO-USDT-SWAP · okx:perp_linear:ONDO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ONDO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ONDOUSDT · bybit:perp_linear:ONDOUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ONDOUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ONDO · hyperliquid:perp_linear:ONDO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ondo (ONDO) · ondo:ONDO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ONDO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Ondo · ondo\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\",\"name\":\"Ondo · ondo\",\"native\":false,\"official_accounts\":[\"Ondo\",\"OndoFoundation\",\"OndoPerps\"],\"project\":\"Ondo\",\"sector\":\"RWA\",\"supply_unavailable_reason\":null,\"symbol\":\"ONDO\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"}],\"x_accounts\":[{\"entity\":\"Ondo · ondo\",\"handle\":\"Ondo\",\"role\":\"ORGANIZATION\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"entity\":\"Ondo · ondo\",\"handle\":\"OndoFoundation\",\"role\":\"ORGANIZATION\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"entity\":\"Ondo · ondo\",\"handle\":\"OndoPerps\",\"role\":\"ORGANIZATION\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"entity\":\"Ondo · ondo\",\"handle\":\"iandebode\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:26:02.550753+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_dd5d4a4692c84657b32a161204b5d9b8",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ONDO: key claims for fact-check (as of 2026-11-10)\n2\t\n3\tUnless noted, on-chain reads were made at Ethereum block 26,385,357 (2026-11-10 15:18 UTC) via https://ethereum-rpc.publicnode.com.\n4\t\n5\t1. **ONDO totalSupply = 10,000,000,000 ONDO, exactly. There have been no burns. Only 7.59 ONDO sit at 0x…dEaD.**\n6\t   - Method: eth_call `totalSupply()` (0x18160ddd) on 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 returned 0x204fce5e3e25026110000000. A `balanceOf(0xdead)` call gave the dead-address balance.\n7\t   - Source: https://etherscan.io/token/0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3\n8\t\n9\t2. **\"Ondo Finance: Multisig 2\" (0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1, a Gnosis Safe) holds 5,179,207,574 ONDO, or 51.79% of supply. All 10B ONDO were minted to it on 2022-04-28.**\n10\t   - Method: eth_call `balanceOf`. The label comes from the Etherscan page title. The mint date comes from Etherscan tokentx (asc).\n11\t   - Source: https://etherscan.io/address/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1\n12\t\n13\t3. **825M ONDO have left Multisig 2 in 2026:**\n14\t   - 100M on 2026-01-13, to 0x524083970c7a1e62fbaa61d38781f87a4f191fd0;\n15\t   - 125M on 04-22 and 150M each on 05-11, 06-22, 08-21 and 09-23, all to 0xea5785e1727de2ba2cefd102cb2dd91e018675e1.\n16\t   - In 2025, 1,448.56M went to 0x5240….\n17\t   - Method: Etherscan V2 `tokentx` (contract = ONDO, address = Multisig 2, sort = desc), summed by the author.\n18\t\n19\t4. **Distributor Safe 0xea57…75e1 sent 688.99M ONDO to 37 addresses (2026-04-22 to 2026-10-13) and holds 36.0M.**\n20\t   - Method: Etherscan V2 `tokentx` on 0xea57…, plus an eth_call `balanceOf`.\n21\t\n22\t5. **CoinGecko data at 2026-11-10 15:05 UTC:**\n23\t   - price $0.3803; market cap $1.853B; FDV $3.806B; rank #48;\n24\t   - circulating supply 4,869,330,647; max supply 10B;\n25\t   - change: 30d −22.7%, 1y −43.8%;\n26\t   - ATH $2.14 on 2024-12-15.\n27\t   - Source: https://api.coingecko.com/api/v3/coins/ondo-finance\n28\t   - 365-day daily-close low: $0.243 on 2026-04-13. 90-day high: $0.588 on 2026-09-28. Source: CG market_chart (days=365).\n29\t\n30\t6. **ONDO has 221,549 holders.**\n31\t   - Top holders: Multisig 2; an unlabelled 0x460ae5… with 721.0M; Bithumb 79 with 208.3M; Binance Cold Wallet 20 with 180.3M; Bybit Wallet 92 with 111.4M; Bitpanda 4 with 67.8M.\n32\t   - Sources: Ethplorer getTokenInfo and getTopTokenHolders (freekey); Etherscan name tags.\n33\t\n34\t7. **The Ondo Governor (0x336505EC1BcC1A020EeDe459f57581725D23465A, Compound Governor Bravo) has these on-chain settings:**\n35\t   - proposalCount = 10;\n36\t   - proposalThreshold = 100M ONDO;\n37\t   - quorumVotes = 1M ONDO;\n38\t   - votingPeriod = 21,600 blocks;\n39\t   - timelock = 0x2c5898da4DF1d45EAb2B7B192a361C3b9EB18d9c.\n40\t   - The 9 ProposalCreated logs date from 2023-01-30 to 2024-01-12, the last being FIP-08, the token unlock.\n41\t   - Method: eth_call, plus Etherscan getLogs with topic0 0x7d84a626…d5e0.\n42\t   - Sources: https://www.tally.xyz/gov/ondo-dao ; https://docs.ondo.foundation/ondo-dao\n43\t\n44\t8. **ONDO holders receive $0. DefiLlama `dailyHoldersRevenue` and `dailyRevenue` for ondo-finance are 0 for 24h, 7d, 30d, 1y and all-time.**\n45\t   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue (fetched 2026-11-10)\n46\t\n47\t9. **DefiLlama's \"fees\" are the pass-through yield paid to USDY and OUSG holders, not Ondo revenue:**\n48\t   - 24h $306,398; 7d $1,757,411; 30d $7,778,178; 1y $65,814,500; all-time $96,622,358.\n49\t   - DL methodology text: \"Revenue: Zero … OUSG's 0.15% fee is waived until 2027.\"\n50\t   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyFees\n51\t\n52\t10. **The OUSG 0.15% management fee is waived until 2027-01-01.**\n53\t    - Source: https://docs.ondo.finance/qualified-access-products/ousg/overview\n54\t\n55\t11. **USDY price and APY:**\n56\t    - USDYOracleWrapper (0x87b126e5518b6a1Bb8465779b4607C45C643DF90) getPrice() = $1.152682.\n57\t    - ContinuousPriceOracle (0xbAEC2b9fE27cD054e1c0C2B720aF117d9D7eC871) getCurrentAPY() = 37501784614 / 1e12 = 3.750%.\n58\t    - The continuous oracle has been live since 2026-11-01 00:00 UTC. The old oracle stays live through 2026-12-31.\n59\t    - Method: eth_call.\n60\t    - Sources: https://docs.ondo.finance/general-access-products/usdy/usdy-price-oracle ; https://ondo.finance/blog/usdy-continuous-pricing\n61\t\n62\t12. **USDY on-chain supply totals 2,063.5M tokens, about $2.379B at $1.15268:**\n63\t\n64\t    | Chain | USDY tokens |\n65\t    |---|---|\n66\t    | Ethereum | 1,119,118,465 |\n67\t    | BNB Chain | 217,247,028 |\n68\t    | Sei | 225,766,005 |\n69\t    | Arbitrum | 2,728,691 |\n70\t    | Mantle | 317,337 |\n71\t    | Solana | 30,803,209 |\n72\t    | Stellar | 461,620,949 in accounts + 5,880,844 in contracts |\n73\t\n74\t    - Not read: Sui, Aptos, Noble, Tempo and Plume.\n75\t    - Method: totalSupply eth_calls; Solana getTokenSupply; Stellar Horizon /assets.\n76\t    - Cross-check: the Ondo site shows $2.39B TVL and CoinGecko shows a $2.393B USDY market cap.\n77\t\n78\t13. **Ondo's USDY portfolio report (as of 2026-11-06):**\n79\t    - USDY outstanding $1.97B; underlying assets $2.42B ($2,422,117,541); collateralization 156.90%;\n80\t    - YTM 3.94%; WAM 165.62 days;\n81\t    - 82.80% US Treasuries, 17.16% SHVon.\n82\t    - This conflicts with the roughly $2.38B on-chain supply in claim 12, and the reason is unexplained.\n83\t    - Source: https://ondo.finance/usdy\n84\t\n85\t14. **OUSG supply is 2,705,560.75 tokens: 1,121,340.57 on Ethereum and 1,584,220.17 issued on XRPL. At $117.2115 that is $317.12M, exactly matching the Ondo site's \"Current TVL $317.12M\".**\n86\t    - Method: eth_call totalSupply on 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92; XRPL `gateway_balances` for rHuiXXjHLpMP8ZE9sSQU5aADQVWDwv6h5p.\n87\t    - Source: https://ondo.finance/\n88\t\n89\t15. **Ondo Stocks: TVL $1.43B, 470+ assets, about 270,100 unique holders (Ondo homepage, fetched 2026-11-10).**\n90\t    - DefiLlama mint/redeem volume: 24h $29.51M; 30d $514.3M; 1y $9.19B; all-time $9.59B.\n91\t    - Sources: https://ondo.finance/ ; https://api.llama.fi/summary/dexs/ondo-global-markets\n92\t\n93\t16. **Ondo Stocks fees are a quote spread: \"any difference and any fees being retained by Ondo Stocks\". The amount is not disclosed.**\n94\t    - Source: https://docs.ondo.finance/ondo-stocks/fees-and-taxes\n95\t\n96\t17. **Ondo Perps across 88 markets: open interest $79.6M and rolling 24h volume $386.1M (gold perp $102.3M).**\n97\t    - Current fees are maker 0.01% and taker 0.025% (most markets) under a 50%-off promotion. Standard tiers start 2026-11-13 14:00 UTC, with a base of 0.02% / 0.05%.\n98\t    - Public beta caps positions at $1M per market.\n99\t    - DefiLlama shows open interest of $78.84M.\n100\t    - Sources: https://api.ondoperps.xyz/v1/perps/contracts ; https://docs.ondoperps.xyz/fees.md ; https://docs.ondoperps.xyz/public-beta.md ; https://api.llama.fi/summary/open-interest/ondo-perps\n101\t\n102\t18. **The \"ONDO fee switch\" is only a community temperature check, posted 2026-06-18 by forum user \"songjuhyun\". It proposes a buyback-and-burn of 20% of net revenue, rising to 40%. It has 8 posts, 1,459 views and no team reply. No Tally proposal exists.**\n103\t    - Source: https://forum.fluxfinance.com/t/1138 (JSON: /t/1138.json)\n104\t    - For contrast, media and analysts describe an \"H2 2026 vote\": https://www.livebitcoinnews.com/ondo-token-value-hinges-on-fee-switch-vote-as-protocol-revenue-grows/ ; https://www.allium.so/reports/ondo-finance-ondo\n105\t\n106\t19. **Next unlock: about 1.71B ONDO on 2027-01-17 17:25 UTC (DefiLlama) or 2027-01-18 (Tokenomist). Other sources say about 1.94B.**\n107\t    - Obtained via search snippets; both pages are behind Cloudflare and were not fetched directly.\n108\t    - No vesting contract enforces the schedule; see claim 2.\n109\t    - Sources: https://defillama.com/unlocks/ondo-finance ; https://tokenomist.ai/ondo-finance/unlock-events\n110\t\n111\t20. **Ondo Foundation docs on the token:**\n112\t    - ONDO has \"no scheduled or planned inflation\".\n113\t    - Investor terms: seed under 7% ($4M) and Series A under 7% ($20M), each with a 1-year lock plus 48-month release.\n114\t    - Core team: 5-year lock-up.\n115\t    - Transfers enabled 2024-01-18 via FIP-08.\n116\t    - Source: https://docs.ondo.foundation/ondo-token\n117\t\n118\t21. **Founder Nathan Allman died on 2026-05-25, aged 32, without a will. Ian De Bode signed Ondo's 2026-06-01 post as CEO, and the team page lists him as \"Acting CEO and President\".**\n119\t    - Sources: https://ondo.finance/blog/onward-remembering-nathan-allman-and-the-road-ahead ; https://ondo.finance/team ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n120\t\n121\t22. **The case *Kathleen C. Allman v. Ondo Finance Inc.* was filed in the Delaware Court of Chancery on 2026-07-24 before Chancellor McCormick.**\n122\t    - The estate's board voted on 07-24 to remove De Bode.\n123\t    - A court order lets De Bode run daily operations but bars major changes.\n124\t    - On 2026-09-25 Ondo denied a CoinDesk report that the company was shopped for sale.\n125\t    - Sources: https://www.coindesk.com/policy/2026/08/06/power-struggle-erupts-at-ondo-finance-after-founder-s-death (blocked by a Vercel checkpoint; content via secondary outlets) ; https://parameter.io/ondo-finance-embroiled-in-corporate-control-dispute-following-founders-passing/ ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n126\t\n127\t23. **The Ondo Network (announced 2026-07-27) replaces the \"Ondo Chain\" L1 plan.**\n128\t    - Design: execution in TEE enclaves under a multi-party attestor quorum. Its first app is Ondo Perps, which \"launched last week\".\n129\t    - ONDO is not named as the stake asset.\n130\t    - Source: https://ondo.finance/blog/introducing-the-ondo-network\n131\t\n132\t24. **Dated launches from the Ondo blog:**\n133\t    - Intelligent Portfolios with BlackRock strategies, 2026-09-24\n134\t    - Private Markets, 2026-10-05\n135\t    - Kakaopay MOU, signed 2026-09-28\n136\t    - Robinhood Chain and Uniswap StablePair pools, 2026-10-27\n137\t    - DTCC Tokenization Service, 2026-10-29\n138\t    - Fidelity FCAT as required verifier, 2026-11-10\n139\t    - Oasis Pro acquisition completed, 2025-10-07\n140\t    - Source: https://ondo.finance/blog and the individual post URLs listed in ONDO.html\n141\t\n142\t25. **Tokenized-treasury market caps on CoinGecko (2026-11-10):**\n143\t    - USDY $2,393M; USYC $2,101M; BUIDL $1,663M; USTB $657M; OUSG $317M.\n144\t    - The CG \"Tokenized Treasuries\" category totals $8.05B. The \"Tokenized Stocks\" category totals $2.97B.\n145\t    - Sources: https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=tokenized-treasuries ; https://api.coingecko.com/api/v3/coins/categories\n146\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:26:02.655853+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 6,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking the recap**",
+            "signature": "gAAAAABrNa8vG_tIteXC6IFpxCbR0-jS395CGRDjz47PInbzNDU4xjUgrOJ2ufQ3EW3T6Ol0JFDX5MeN5oBoBSCvHk05Z3AwpGBu8s_Fgip01exE577OQVMgZONQA3iU4gAuq-JBDWVcTwZCacDNSzbx4RqzfJ_675L2S3Bgh65rxbp-U4zX0OLy-COAj65d4mUQXUVBopuWvT_9cYlksZLZSnLidmypg0COn_3bjJVWEXVZRRVw-kXyR6Ydzpo3jb5z_if2IyBI3AK1ol6rH1hVtrN2XviBZJPir6pMoD-r6LuO0i1f8Z63nBsigsSRZfzWnwsgYkTe53JaxqR9U7lNMghf6LanQz6WkmyFHOHu66OtPTCu0Rrxc3D6Ew_RdyJFaL7x1knpDpjiO82a8BdsI4gd5J6qKLjxC_tfR4t-rwY4dhCzwoIwKawL3Rp5o_30gx60IGCF4bd4rPXk6l-HYyR7ALTX-Dyv2CXn-a3liQRXkeXCYwNOXTMP8tjAyHpXHyInCRWeSKDEsJxpeuEfGhcxbvL29V0_zWnzQCdPQ4ihInr7oW224jZgucXRf1gCHjcvkWbZO-8GWHBEC_t6DANT7QUOgXJMcr7CbsuolUXRCFdiDFV2ShjoNugKh3frkz1AU5A_ZbkKvSpAbVT5WHCEEvZe04DVkY-u4DtsMJCuzIJxNaFem54V5AQ1x_RYPi3bvW4r-Loph3VkYiCEECZPqOlUsVKZDfzsL7z9YV9ASfyPCm1CYM1FgGFMnb5NGFr1Qa74hBokZXTN32n4elvy87UvIvhEHJ00m2GlLVfdNfthMdrr9Xfa6ANr6nGofpRvEYJE8mIkMXndN2uJ8Ry0BPo5xFwfHODVqkt2U8mK3MSQPQFaH9k-ypsir4VlN_oCWVOvBXTV1cy-EEIdd8-tsrjPN9o_CRNjay7JauC1T1GY2ko8Xt9AXklqsKM01X2ddKLJrk58FmOuEomvuNIlZeKv_Kj8RCwbK1luC4OE-erdeLnqZmUREfYtxl4tjZlOsDIf32V4NfZws1eIAR08ppDuab83cUeh7KAXakqFgj5_c2c2MB6Ih3auWQ1j4sZeODoVOqOU-JAMjGyCyQsjSRtfmyse9zO03rfbQlWKBWSxm7rpPtkYnkiQ3p-qqjS-fF6kOqrBuAlkniIBrPEakma_-zomQsazsh9zpdU0AntbHVdgpQcypgOC0SZIJVL4T5ORRog-IEt_bLDKCrYm_707e6r7mP1mlReOrQ6noOxSqirO2U3CUkSn267ZldLl3JnZIx8FFZGjVFeN5yTB7B_hKXI_SnRRNEiL6erqedTm4yuTwOK9lmWmsbUJhfqfKE_He1yLHgJmwKnkH8coq5UM3KpORSY47T-xDCX5cZwRkjJ8HnW5OQbpXvbjwDgysmArbbNQ1Bjx9wmSTPgY-lAc80vOjroOtaG5gjsTuCJW_gJ4eZxUYumRSrF_00y4janoNoAYCSlx6fTq6AoYFfUQ6Ku9CkoEobzK0RBV4C-zHTiLEprr4LDFW8hB_vQkSFYqJOsA46aUqIN0hGEewomNrPdE7LIqJLxTNfBzaByf7bhiEtHigK7lgpjbvMLZjB8KzhRnfHsq1ivrrTkWOQBn8i-U7rMwb9H0hGUHsHVA9KwJOya0_qOX9ZQyKPj6ydSOODVARD2d_G8oPJSVyABKCJwX_O0W7pGQJCPkooyfel0JI7jDRMtI3kpCwEimI4919M7jcRU26y44TTosuiplUz1aDkbUyvNKlqMQT6RHiK7aMr7f6ATvVry9O4rAn0DqgJVtoioqIhkTa572UNGcpYpCWpD7LCeGDixCGW0J5XOBkr4HVVGV8ng-KmHGAh2TYszVullKvqBBvUAfSwk9xVhkmQA9iNHGLQdvly7Qa0AToQD-oXtrIe3vYI1KdcFUTyfNvhFJhQgulgAW7bHkMArPc3K9JpGshrnH7Rx7_7vJmGVCzHbChM4ySOq9FV2PicPgNhRJ1Vh3qUI5NebedeYqWfm9C1ObzpWjGz9HfPCoRabVYcvOMq-Kotc9rTFXPJs8sokjjUb9RDiir39QHE8Pc5lnVNcUQsS-aWpDBcfMG6qwhQRWBnG1lKf9jknr8ppEkuxo5xoyJi3Zkqvhr_i3NjsG3QSvtRY-RrI1msLNLDBg96K5MWtOA2hrIiDBf2Pa3s2HmY5xQQyR81_TpfKgyTbjEEtm3k4NZkmy-UY0KkW6YE6Sfrllbsk7rLQXDZXcJjvKhSFeH5WLMvMMaFkDfuunlD5XZrDKxCKusCt0uAyfzofGGcZfOeDrqfqXAhsfw-3kR8pso_tVeHboF6vfDqhRgq7fMp1VxOnqUJKF3-jL6dT8FtgcxJWyAhEE0OMTSlLQkd-G-dP9YYWvAtxdJ_D_kbjq3Da_CyA9csRg9rRLAteI0f6ay275cvMsLkio7QbHLzzDYApQ_uoHptb0GJXVDcAFM0UnUOhScPXjDYSsQwt5c9ySb3Oxfhq3UPNbE-S1nq6yUoy8elOPt3K4AFcXmxO6nWWcbwhGCBrXNwV2GRqLiPSKALP7hKMj8KvqkMKMgyattZFSgf7HV6JG9Ud268mYEzXf2Zw9Xnk9iFpvfd64I54MK9pwmMbPyi13f7LgtEzDT58axgEHN-4SKd760aw3sRqKHJT8fRK2X5CSwqrTf07tjEQIn0er-6T9OG5OwvAhK1ln-5fHRN2kAZ4tOioMQDbwV6qo7N1LNABlvcqVO5N_jBdNywMip_ACWjj6ZFTvdyedhuYuetyo5ocYTKNwr0FEkaW6WLvPxviPjHTkWM9ecPtqM2uYQXaNPqp83emBsYtRobBUmqWF_sA5yewNeEvnKtlHIrvS3_XqiWvTAtyAYl_36KYRwxAQ6TLgqi624xCKLPKCN8laZzTqxWSyDhTTtyK4hQ9qjQe2w07w5X5pnLXOX0POuicCzNsQpaS4r_ZspSda02-JlSoSTqfdBl8PAG08Mk8wEKCyMiNC0A_58JQNKIRMj0dUeNPnMXKPmzmN9qe36OUyMCku3LTWsniX20KBwiFdEo3uvjdZlHeUFgYKjLgv47Sy-GuhCTyhx6m6E0pBclTy-zbcA6tT1A2uvPkr1rOla2ipZCWM7JtF_cE_uqr12jWHeq70U5m4bDAZkWNT7POYxlAF0zss88FYtT-2-GjBrQ-eGLcdQ4B6gaqOpJAVHNxlcUNSm3ypNQAa070t3XFLSSU7A_eYimiAPmq2ziEancK6jOIA0IOqtd_KVNMqhKowLNw2pYpFEx6O-Q2YIlgTWycGbxYjxByEyTn0ZLD5y8vP1QBDCRMt6JWBzLWz"
+          },
+          "extra": {
+            "openai-item-id": "rs_0217267fa14cec00016b35af2be82087d2a0d87d55a9fc5028"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e33d02dbf57b4a92974ca2a91d3d59b2",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://ondo.finance/blog/q4-institutional-recap\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0217267fa14cec00016b35af2f853c87d28ad46c8b941cf8e6",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16835,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 55,
+          "total_tokens": 16890,
+          "completion_token_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0217267fa14cec00016b35af2af49087d297575bf159fc5173",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680363,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16835,
+    "tokens_out": 55,
+    "created_at": "2026-12-31T01:26:07.635804+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e33d02dbf57b4a92974ca2a91d3d59b2",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:26:07.646744Z\",\"title\":\"Fetched page\",\"url\":\"https://ondo.finance/blog/q4-institutional-recap\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:26:07.646744Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":487,\"source_class\":\"SECONDARY\",\"text\":\"Ondo Global Markets Q4 Institutional Recap December 30, 2026 01:25 UTC Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.\",\"title\":\"Fetched page\",\"url\":\"https://ondo.finance/blog/q4-institutional-recap\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:26:07.64889+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6c0eb2ee0ed147a5b91353d22da1b7ba",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"The $4.21 billion is assets managed across OUSG and USDY, not a reason for Ondo token holders to change their positions. Ondo Finance Inc. collects the fees, and the announcement explicitly leaves token fee rights and DAO governance unchanged.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Ondo Finance reported $4.21 billion in combined OUSG and USDY assets on December 31, 2026, following new institutional mandates through European banks, with no change to ONDO governance or fee accrual.\",\"text\":null,\"token_ids\":[\"ondo:ONDO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0217267fa14cec00016b35af3142ac87d2b5bfd281d1fe1675",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 17075,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 147,
+          "total_tokens": 17222,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0217267fa14cec00016b35af2ffd9487d2bad6fb865b605259",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680368,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 17075,
+    "tokens_out": 147,
+    "created_at": "2026-12-31T01:26:11.963931+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4V8A2RB9ZSRTZJW9ADDE0J",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6c0eb2ee0ed147a5b91353d22da1b7ba",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:26:11.976197+00:00"
+  }
+]

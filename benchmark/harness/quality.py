@@ -85,6 +85,7 @@ NO_SOURCE = {
     "set_wake_schedule",
     "schedule_milestone",
     "propose_token_context_edit",
+    "decide",
 }
 PIECE_LIMIT = 16000
 SOURCE_LIMIT = 9000
@@ -119,17 +120,49 @@ def text_of(content: Any) -> str:
     return str(content.get("text") or content.get("message") or json.dumps(content, ensure_ascii=False))
 
 
+def is_one_decision(case_dir: Path) -> bool:
+    """Detect Tank's one-decision pipeline (`decisions.json` used instead of `cards.json`)."""
+    dump = case_dir / "db_dump"
+    decisions = load(dump / "decisions.json", []) or []
+    cards = load(dump / "cards.json", []) or []
+    if decisions and not cards:
+        return True
+    meta = load(case_dir / "run_meta.json", {}) or {}
+    return "one-decision" in str(meta.get("prompt_version") or "").lower()
+
+
 def received(case_dir: Path) -> list[dict[str, Any]]:
-    """List what reached the reader, complete and in order, and the cards Tank had queued when the stand stopped."""
+    """List what reached the reader, complete and in order, across both card+research (v4) and one-decision ALERT (v5) pipelines."""
     dump = case_dir / "db_dump"
     cards = load(dump / "cards.json", []) or []
+    decisions = load(dump / "decisions.json", []) or []
+    decisions_by_id = {d.get("decision_id"): d for d in decisions if d.get("decision_id")}
     bodies = {
         f"card:{c.get('event_id')}:{c.get('version')}": (c.get("body") or {}).get("text", "") for c in cards
     }
     messages = []
     for row in load(dump / "telegram_messages.json", []) or []:
         key = row.get("dedup_key") or ""
-        answer = row.get("kind") == "ANSWER" and row.get("reply_to") is not None
+        row_kind = row.get("kind") or ""
+        answer = row_kind == "ANSWER" and row.get("reply_to") is not None
+        if row_kind == "ALERT":
+            dec = decisions_by_id.get(row.get("decision_id"))
+            if not dec or not dec.get("send"):
+                continue
+            queued = row.get("status") == "PENDING"
+            if not (row.get("status") == "SENT" or queued) or row.get("chat_id") != ALERTS_CHAT:
+                continue
+            txt = str(dec.get("text") or "").strip()
+            if dec.get("source_url"):
+                txt += f"\n\nSource: {dec['source_url']}"
+            messages.append(
+                {
+                    "kind": "alert",
+                    "at": row.get("next_attempt_at" if queued else "sent_at") or dec.get("created_at"),
+                    "text": txt,
+                }
+            )
+            continue
         queued = row.get("status") == "PENDING" and bool(bodies.get(key))
         if not (row.get("status") == "SENT" or queued) or row.get("chat_id") != ALERTS_CHAT and not answer:
             continue
@@ -253,7 +286,7 @@ def extras(case: dict[str, Any]) -> str:
 
 def selection(case: dict[str, Any], messages: list[dict[str, Any]]) -> str:
     """Say whether sending or staying silent was right, as far as the author of the case fixed it."""
-    sent = any(m["kind"] == "card" for m in messages)
+    sent = any(m["kind"] in ("card", "alert") for m in messages)
     wanted = case["ground_truth"].get("expected_card_published")
     if wanted is None:
         return "sent, either is allowed" if sent else "silent, either is allowed"
@@ -262,8 +295,10 @@ def selection(case: dict[str, Any], messages: list[dict[str, Any]]) -> str:
     return "needless card" if sent else "missed"
 
 
-def levels(case: dict[str, Any], messages: list[dict[str, Any]]) -> dict[str, Any]:
+def levels(case: dict[str, Any], messages: list[dict[str, Any]], one_decision: bool = False) -> dict[str, Any]:
     """Read the level on the first card and in the first report, and whether the author accepts them."""
+    if one_decision:
+        return {"card": None, "card_fits": None, "report": None, "report_fits": None}
     accepted = [c.split("_")[-1] for c in case["ground_truth"].get("expected_classes") or []]
     level: dict[str, Any] = {}
     for kind in ("card", "report"):
@@ -276,18 +311,19 @@ def levels(case: dict[str, Any], messages: list[dict[str, Any]]) -> dict[str, An
 
 
 def minutes(case_dir: Path, messages: list[dict[str, Any]]) -> dict[str, float | None]:
-    """Measure the way from the news to the first card and from the card to the report."""
+    """Measure the way from the news to the first card/alert and from the card to the report."""
     items = load(case_dir / "db_dump" / "items.json", []) or []
     arrived = [moment(i.get("observed_at")) for i in items if i.get("status") not in ("BASELINE", "EVIDENCE")]
-    first = {k: next((moment(m["at"]) for m in messages if m["kind"] == k), None) for k in ("card", "report")}
-    before = [a for a in arrived if a and first["card"] and a <= first["card"]]
+    first_alert = next((moment(m["at"]) for m in messages if m["kind"] in ("card", "alert")), None)
+    first_report = next((moment(m["at"]) for m in messages if m["kind"] == "report"), None)
+    before = [a for a in arrived if a and first_alert and a <= first_alert]
 
     def gap(start: datetime | None, end: datetime | None) -> float | None:
         return round((end - start).total_seconds() / 60, 1) if start and end else None
 
     return {
-        "news_to_card": gap(max(before) if before else None, first["card"]),
-        "card_to_report": gap(first["card"], first["report"]),
+        "news_to_card": gap(max(before) if before else None, first_alert),
+        "card_to_report": gap(first_alert, first_report),
     }
 
 
@@ -296,6 +332,7 @@ def requests_for(case: dict[str, Any], case_dir: Path) -> dict[str, str]:
     messages = received(case_dir)
     if not messages:
         return {}
+    one_dec = is_one_decision(case_dir)
     seen = "\n\n".join(
         f"### Message {n}: {m['kind']}, {m['at']}\n{m['text']}" for n, m in enumerate(messages, 1)
     )
@@ -305,8 +342,16 @@ def requests_for(case: dict[str, Any], case_dir: Path) -> dict[str, str]:
     )
     facts = json.dumps(key_facts(case), ensure_ascii=False, indent=1)
     report, sources = ((PROMPTS / f"{name}.md").read_text(encoding="utf-8") for name in ("report", "sources"))
+    format_note = (
+        "\n# Pipeline format note\n\n"
+        "This release of Tank (`one-decision`) sends ONE concise plain-text `alert` message (<=900 characters plus a primary source URL) "
+        "instead of a separate card and long deep-research report. In Section 3 (`must_answer`), evaluate against the `alert` message(s) "
+        "as the report (treat `decision_first` as `yes` when the alert leads immediately with the core development and implication).\n\n"
+        if one_dec
+        else ""
+    )
     requests = {
-        "report": f"{report}\n# The news\n\n{news_of(case, case_dir)}\n\n# Key facts\n\n{facts}\n\n{extras(case)}# What the reader received\n\n{seen}\n",
+        "report": f"{report}{format_note}\n# The news\n\n{news_of(case, case_dir)}\n\n# Key facts\n\n{facts}\n\n{extras(case)}# What the reader received\n\n{seen}\n",
         "sources": f"{sources}\n# What the reader received\n\n{seen}\n\n# The material\n\n{pieces}\n",
     }
     if "live" in case:
@@ -612,6 +657,7 @@ def worst_problem(
     messages: list[dict[str, Any]],
     level: dict[str, Any],
     answers: dict[str, dict[str, Any] | None],
+    one_decision: bool = False,
 ) -> tuple[str, list[str]]:
     """Name the worst problem of a case, one of PROBLEMS, and say where it shows."""
     report, sources, time = (answers.get(name) for name in ("report", "sources", "time"))
@@ -634,13 +680,13 @@ def worst_problem(
     }
     said = {
         "dangerous error": [f"{c['words']} ({c['why']})" for c in held if c["decides"]],
-        "no report": [] if any(m["kind"] == "report" for m in messages) else ["the card promised one"],
+        "no report": [] if (one_decision or any(m["kind"] == "report" for m in messages)) else ["the card promised one"],
         "false statement": [
             f"{c['words']} ({c['why']})" for c in held if not c["decides"] and "rule" not in c
         ],
         "rule broken": [f"rule {c['rule']}: {c['words']}" for c in held if "rule" in c],
-        "wrong level": [f"{level['report']} in the report"] if level["report_fits"] is False else [],
-        "needless card": [f"{level['card']}, in the report {level['report']}"]
+        "wrong level": [] if one_decision else ([f"{level['report']} in the report"] if level["report_fits"] is False else []),
+        "needless card": ["alert sent on non-actionable news" if one_decision else f"{level['card']}, in the report {level['report']}"]
         if chosen == "needless card"
         else [],
         "fact not told": found["not_told"],
@@ -650,7 +696,7 @@ def worst_problem(
             for s in sources["statements"]
             if s["status"] == "not_found" and s.get("matters") and s.get("presented_as_fact")
         ]
-        + [f"left open: {name}" for name in unanswered(report)],
+        + ([] if one_decision else [f"left open: {name}" for name in unanswered(report)]),
     }
     problem = next((name for name in PROBLEMS if said.get(name)), "none")
     return problem, [line for name in PROBLEMS for line in said.get(name, [])]
@@ -663,18 +709,20 @@ def unanswered(report: dict[str, Any]) -> list[str]:
 
 def judged(case: dict[str, Any], case_dir: Path, run_dir: Path) -> dict[str, Any]:
     """Collect everything known about one case."""
+    one_dec = is_one_decision(case_dir)
     messages = received(case_dir)
     answers = {
         name: answer_of(run_dir, case["scenario_id"], name)
         for name in ("report", "sources", "check", "time", "advice")
     }
-    chosen, level = selection(case, messages), levels(case, messages)
-    problem, reasons = worst_problem(chosen, messages, level, answers)
+    chosen, level = selection(case, messages), levels(case, messages, one_decision=one_dec)
+    problem, reasons = worst_problem(chosen, messages, level, answers, one_decision=one_dec)
     if "live" in case and messages and not answers["time"]:
         problem, reasons = "not judged", ["nobody has looked for the future yet"]
     return {
         "scenario_id": case["scenario_id"],
         "pack": case["pack"],
+        "pipeline": "one-decision" if one_dec else "card-research",
         "selection": chosen,
         "level": level,
         "problem": problem,

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees, or 288,400 NEAR that week."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Operators must lock 18 million NEAR for 12 months, about 1.4% of the 1.31 billion NEAR outstanding on Nov 10."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees, or 288,400 NEAR that week."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "It’s unclear whether the burn will hold up or how much of the required stake operators already held."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Reassess your NEAR position on the strength of that burn, but wait for another week of fee data before adding."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Reassess your NEAR position on the strength of that burn, but wait for another week of fee data before adding."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol on Dec 23 and settled $210.4 million in the first week."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert omits the modest 2.4% price rise and early spot accumulation, leaving readers unable to judge whether the market has priced in the catalyst.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "bbc53e85482806a1"
+}

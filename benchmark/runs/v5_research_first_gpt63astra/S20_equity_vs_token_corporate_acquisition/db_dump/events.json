@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "EVT-01MB4TMZYHGBYPS7NXWBD49CJF",
+    "statement": "PayPal agreed to buy all shares of Degensoft, the operator of 1inch Business and the 1inch app, for $850 million in cash, excluding the 1INCH token and DAO assets.",
+    "token_ids": [
+      "1inch:1INCH"
+    ],
+    "entities": [
+      {
+        "name": "1inch",
+        "role": "SUBJECT",
+        "entity_id": "1inch"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:15:23.951959+00:00",
+    "last_news_at": "2026-12-31T01:15:23.985444+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,611 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB4V6C175GZTB804FSKJWPR8\",\"last_activity_at\":\"2026-12-31T01:24:53.436554Z\",\"last_decision\":null,\"statement\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\"}],\"possibly_about\":[{\"entity\":\"Quant Network · quant\",\"named\":\"in the text\",\"tokens\":[\"Quant (QNT) · quant:QNT\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT QNTUSDT · binance:spot:QNTUSDT\",\"move_24h_percent\":17.02,\"observed_at\":\"2026-12-31T01:22:00Z\",\"value\":\"99.24395012\"},\"token\":\"Quant (QNT) · quant:QNT\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"source\":\"CoinDesk · S33\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"}],\"decisions\":[],\"entities\":[\"Quant Network · quant\"],\"event_key\":\"EVT-01MB4V6C175GZTB804FSKJWPR8\",\"known_to_us_at\":\"2026-12-31T01:24:53.379347Z\",\"milestones\":[],\"statement\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"tokens\":[\"Quant (QNT) · quant:QNT\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:24:51Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:54 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:53.436554+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f53c657d42844a9d9f0957cd8282e9ad",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/quant:QNT.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aee8968087d2a0f4d14ada87c195",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_19a8db2177f04a08a84182a0980bec3f",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": null, \"token_id\": \"quant:QNT\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aeeb689487d2b696034f04c83a74",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_85cc2521d1504dfaa9c9f85e6a29ce07",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aeeb689487d28d0be2148ffd7aa9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_532404240df04b479c45914159f895fd",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Nordic-Baltic\\\" central bank consortium wholesale CBDC interoperability Quant Network technology participants notice December 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aeeb689487d2b885e1dd6a209939",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8158,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 158,
+          "total_tokens": 8316,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d182dddaf78ecd7016b35aee75ab487d29aa9c78fa26e1c8d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680295,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8158,
+    "tokens_out": 158,
+    "created_at": "2026-12-31T01:24:59.536708+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_19a8db2177f04a08a84182a0980bec3f",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Quant Network\",\"Overledger\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"LayerZero\"],\"entity\":\"Quant Network · quant\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"INTEROPERABILITY\"],\"names\":[\"Quant Network · quant\"],\"official_sources\":[\"S29\"],\"tokens\":[\"Quant (QNT) · quant:QNT\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT QNTUSDT · binance:spot:QNTUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"QNTUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT QNT-USD · coinbase:spot:QNT-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"QNT-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT QNTUSDT · bybit:spot:QNTUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"QNTUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT QNT/USD · kraken:spot:QNT/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"QNT/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR QNTUSDT · binance:perp_linear:QNTUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"QNTUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR QNT-USDT-SWAP · okx:perp_linear:QNT-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"QNT-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR QNTUSDT · bybit:perp_linear:QNTUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Quant (QNT) · quant:QNT\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"QNTUSDT\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x4a220e6096b25eadb88358cb44068a3248254675\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"NOT_SUPPORTED\",\"entity\":\"Quant Network · quant\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"NOT_SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"NOT_SUPPORTED\"},\"reason\":\"No exact project entry in official fees catalog; exact summary endpoint returns unsupported. This does not assert zero economic fees.\",\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_status\":\"NOT_SUPPORTED\",\"identity\":\"Ethereum 0x4a220e6096b25eadb88358cb44068a3248254675\",\"name\":\"Quant Network · quant\",\"native\":false,\"official_accounts\":[\"quantnetwork\"],\"project\":\"Quant\",\"sector\":\"INTEROPERABILITY\",\"supply_unavailable_reason\":\"No unlock dataset published\",\"symbol\":\"QNT\",\"token\":\"Quant (QNT) · quant:QNT\"}],\"x_accounts\":[{\"entity\":\"Quant Network · quant\",\"handle\":\"quantnetwork\",\"role\":\"ORGANIZATION\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"entity\":\"Quant Network · quant\",\"handle\":\"gverdian\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Quant (QNT) · quant:QNT\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:59.565575+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_85cc2521d1504dfaa9c9f85e6a29ce07",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":756,\"source_class\":\"SECONDARY\",\"text\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program December 31, 2026 01:24 UTC QNT rallied 13.4% after crypto news outlets highlighted a procurement publication from the Nordic-Baltic Wholesale Settlement Working Group listing Quant Network's Overledger technology in its 2027 wholesale CBDC interoperability exploration.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:59.577926+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_532404240df04b479c45914159f895fd",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Nordic-Baltic Central Bank Working Group — Non-binding Preliminary Market Consultation (RFI) vendor registry.\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":306,\"source_class\":\"SECONDARY\",\"text\":\"QNT bulls point to Quant's inclusion in a Nordic-Baltic CBDC initiative as confirmation of sovereign Overledger adoption.\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":279,\"source_class\":\"SECONDARY\",\"text\":\"How enterprise gateway licenses lock QNT in treasury vaults for production Overledger deployments vs non-binding testnets/RFIs.\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Archive release from September 24, 2026: The Clearing House selected Quant Overledger for its institutional on-chain money pilot.\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"European Wholesale Settlement Sandboxes Publish Q4 Working Notes\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"European Wholesale Settlement Sandboxes Publish Q4 Working Notes\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin traded near $76,400 in mid-December 2026 as spot ETF net inflows moderated following October volatility.\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Ondo leads tokenized Treasuries with OUSG/USDY, though ONDO remains governance-only ahead of its annual cliff unlock.\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Ethena's fee switch activates at $7.5B 14-day average USDe supply; current USDe supply sits near $5.0B.\",\"title\":\"Ethena Fee Switch Thresholds and USDe Supply Status\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:59.603675+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f53c657d42844a9d9f0957cd8282e9ad",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# QNT — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **QNT contract is `0x4a220e6096b25eadb88358cb44068a3248254675` (Ethereum), 18 decimals, verified source `StandardToken`, Solidity v0.4.21; `mint()` restricted to crowdsale `0x398e41ac3d5972b4bac2320cd130c7a25ca446f7`.** Source: https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675 — Etherscan V2 `getsourcecode`; decimals via eth_call 0x313ce567.\n4\t2. **`totalSupply()` returns hard-coded 45,467,000 QNT (`uint256 totalSupply_ = 45467000e18`, not updated by mint).** Source: eth_call 0x18160ddd at https://ethereum-rpc.publicnode.com, block 26,385,381 (2026-11-10); contract source.\n5\t3. **Total minted = 24,431,259.03 QNT in 608 mint events, all on 2018-06-25.** Source: Etherscan V2 getLogs, Transfer topic0 with topic1 = 0x0, read 2026-11-10.\n6\t4. **9,550,896.84 QNT sit in the token contract itself (unrecoverable), incl. 9,545,765.95 QNT sent by wallet 0xf5e38bbedc78efea055e0c56035adb320e64c4bc on 2018-09-14 (tx 0x763f32a09916193139e03bd0c97967c7c9eb9e085d677e3940d8b726ea4c8605).** Source: eth_call balanceOf(token) block 26,385,423; Etherscan tokentx for the token-contract address.\n7\t5. **Effective on-chain supply ≈ 14,880,362 QNT (minted − stuck − 0.117 at 0xdead).** Own computation from claims 3–4 + balanceOf(0x…dEaD) = 0.117 QNT. Cross-check: CoinMarketCap total/max 14,881,364 (https://coinmarketcap.com/currencies/quant/, __NEXT_DATA__ fetched 2026-11-10).\n8\t6. **CoinGecko: total = max 14,612,493; circulating 14,556,178; CMC circulating 12,072,738 (self-reported).** Sources: https://api.coingecko.com/api/v3/coins/quant-network (last_updated 2026-11-10T15:20Z); CMC page. ~267.9k gap vs on-chain not reconciled.\n9\t7. **Price $184.95, mcap $2.692bn, FDV $2.703bn, 24h vol $62.3m, rank #37, ATH $427.42 on 2021-09-11, 30d −24.3%, 1y +121.6%.** Source: CoinGecko API 2026-11-10 15:20 UTC (coins/markets at 15:29 UTC gave $183.25, 1y +114.1%).\n10\t8. **Price path: $64.12 (2026-09-21) → $287.38 (2026-10-01); volume peak $1.49bn on 2026-09-28; $181.43 on 2026-10-24; 90d low $55.91 on 2026-08-19.** Source: https://api.coingecko.com/api/v3/coins/quant-network/market_chart?vs_currency=usd&days=365&interval=daily.\n11\t9. **Holders 196,261; top 200 non-contract addresses hold ~9.56m QNT; 31 exchange-tagged addresses among them hold ≥2.25m QNT.** Source: https://eth.blockscout.com/api/v2/tokens/0x4a22…/ and /holders (4 pages), 2026-11-10.\n12\t10. **Former company-reserve wallet 0xc5aef1adf58e895cd7cdc0fa50786f45ac14b420 received 2,559,754.71 QNT on 2019-06-08 and now holds 25,938.84 QNT; outflows 526k (2019), 804k (2020), 1,089k (2021), 113k (2022), 42k (2025).** Source: Etherscan tokentx/tokenbalance + RPC balanceOf, 2026-11-10. Attribution to Quant is inferred from mint-time flows.\n13\t11. **Published mainnet Overledger treasury contracts (Proxy 0x2ee1f353…4775, Factory 0x836fe8f5…7560, Deposit 0x83e9918d…6724, Rulelist 0xff42f979…814b) hold 0 QNT; Proxy/Factory/Deposit have only 6/2/2 txs, all on 2020-06-30.** Sources: https://raw.githubusercontent.com/quantnetwork/overledger-treasury-community/HEAD/Code/README.md (addresses); Etherscan tokenbalance + txlist, 2026-11-10.\n14\t12. **Treasury repo archived (pushed/updated 2026-02-06) with note \"technically been replaced by Quant Fusion\".** Source: https://github.com/quantnetwork/overledger-treasury-community (README + GitHub API `archived: true`).\n15\t13. **No buyback/burn/fee switch/governance exists; nothing reaches QNT holders (0 for 24h/7d/30d/annualised).** Source: token contract source; absence of any mechanism in docs; claim 11; DefiLlama has no QNT protocol (https://api.llama.fi/protocols, checked 2026-11-10).\n16\t14. **Overledger docs: QNT staking = \"locking QNT to earn rewards and unlock higher capacity tiers\"; QNT staked against public nodes is a routing factor; Staking chapter \"under construction … once the new testnet QNT Staking experience lands\" (updated 2026-05-21).** Sources: https://docs.overledger.dev/docs/overledger-gateway.md, /docs/connectors.md, /docs/staking.md.\n17\t15. **Flow Apps x402 payment gates may be priced in QNT, a stablecoin, or any ERC-20.** Source: https://docs.overledger.dev/docs/flow-apps.md §6.5.\n18\t16. **Fusion = OP-Stack optimistic \"multi-ledger rollup\"; data posted to a permissioned Besu chain; testnet chain ID 73073; mainnet listed \"active (production)\" with placeholder chain ID (docs updated 2026-06-26).** Source: https://docs.overledger.dev/docs/fusion-rollup.md.\n19\t17. **Quant Network Ltd FY to 30 Sep 2025: revenue £11,515,582 (FY24 £10,704,062); PBT £1,923,715; profit after tax £1,545,899; cash £7,867,037; headcount 44; R&D £445,714.** Source: full accounts filed 2026-07-06, Companies House 09798383 (PDF OCR'd): https://find-and-update.company-information.service.gov.uk/company/09798383/filing-history\n20\t18. **£11,494,031 (99.8%) of FY25 revenue (FY24: £10,167,731) came from \"other related parties … under common control of the ultimate controlling party\"; \"All revenue arose within the United Kingdom\".** Source: same accounts, notes 4 and 21.\n21\t19. **Group structure: immediate parent Quant Group Corporation Ltd (UK, formerly Quant Network Holdings Ltd); ultimate parent Quant Holdings Ltd (Cayman); ultimate controlling party Ogier Global Trustee (Jersey) Ltd as trustee of the Goulding Trust.** Source: FY25 accounts note 22; Companies House 12299977 filing history (PSC02, 2024-10-22).\n22\t20. **Gilbert Verdian: director of Quant Network Ltd since 2015-09-28 (company incorporated as Remitt Ltd, renamed 2017-06-02); Quant Group Corporation directors: Guy Dietrich, Kornelis Smit Jr (2021-03-22), Gilbert Verdian (2019-11-06), David Gregg Yates (2024-10-09).** Source: Companies House officers pages for 09798383 and 12299977.\n23\t21. **Verdian is \"Founder and Chief Executive Officer\"; Martin Hargreaves is \"Chief Product Officer, Financial Services\".** Sources: TCH press release on quant.network (via RSS feed https://quant.network/feed/); UK Finance conference post (2026-10-22).\n24\t22. **2026-09-24: TCH selected Quant for the On-Chain Money Initiative's interoperability, orchestration and transaction-management layer, with RTP/CHIPS connectivity; network expected H1 2027; Quant also TDaaS provider for TCH-connected banks.** Sources: https://quant.network/press-releases/the-clearing-house-partners-with-quant-to-advance-the-on-chain-money-initiative/ ; https://www.ledgerinsights.com/the-clearing-house-selects-quant-for-tokenized-deposit-interoperability/\n25\t23. **TCH initiative has a second track (Layer-2 blockchain) with no vendor/date announced (CEO David Watson at Sibos).** Source: https://www.ledgerinsights.com/at-sibos-the-clearing-house-ceo-maps-out-tokenized-deposit-architecture/ (2026-10-01).\n26\t24. **2026-09-24: GBTD (Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest, Santander; coordinated by UK Finance; Quant develops the platform) completed first live customer transactions (two remortgage completions with locked funds).** Source: https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/\n27\t25. **None of Quant's 10 latest official posts (2026-09-10 to 2026-11-06) mentions QNT.** Source: full-text scan of https://quant.network/feed/ fetched 2026-11-10.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:24:59.841489+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4d94bbba21104395a2f5a7d5208d84ad",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://ted.europa.eu/en/notice/2026-S-251-891402\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aeedce2487d293bd6e6940433190",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bd64c828545e467aa74a4d329a684fd2",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://quant.network/overledger/licensing-and-qnt-utility/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef1a01c87d286407376fcea2968",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d1dacec8061e43ffb32f30f3e877a91a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef1a01c87d2b7a56ae8761f375f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4467f3db0ff047af9da6ec83c9686859",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Nordic-Baltic\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef1a01c87d2b1e2b141bb197474",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3333080e91ea43e8a9fddc35f7cc1afa",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Overledger\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef1a01c87d29aa8aa0f9ae65d66",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_12551926647749eebf485b981d6782a7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef1a01c87d2ba902836f45d19df",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16972,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 208,
+          "total_tokens": 17180,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0d182dddaf78ecd7016b35aeec33c887d2b7ac74f669f3458f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680300,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16972,
+    "tokens_out": 208,
+    "created_at": "2026-12-31T01:25:05.733704+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4d94bbba21104395a2f5a7d5208d84ad",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.800386Z\",\"title\":\"Fetched page\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.800386Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1298,\"source_class\":\"SECONDARY\",\"text\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability December 31, 2026 01:24 UTC Tenders Electronic Daily (TED) — Prior Information Notice / Preliminary Market Consultation (RFI) Contracting Authority: Nordic-Baltic Wholesale Settlement Technical Working Group Procedure Type: Non-Binding Market Consultation (Request for Information — Stage 0) Committed Contract Value: EUR 0.00 (No procurement award or funding commitment)  Registered Technical Respondents Invited to Q1 2027 Informational Workshops (14 entities, alphabetical): Accenture, Chainlink Labs, Clearmatics, Fnality, IBM Consulting, Partior, Quant Network Ltd., R3, Ripple, Setl, SWIFT Innovation, Tassat, Tokeny, Worldline.  Legal Notice: Inclusion in this market consultation respondent list does not constitute vendor selection, contract award, production deployment, or financial commitment. Any formal Request for Proposals (RFP), if approved, would not be issued before H2 2027. \",\"title\":\"Fetched page\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.804933+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bd64c828545e467aa74a4d329a684fd2",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.874826Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.874826Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":688,\"source_class\":\"SECONDARY\",\"text\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility October 7, 2026 01:24 UTC Quant Network Documentation — Overledger Licensing Production enterprise licenses for Overledger require annual fiat-denominated fees converted into QNT locked in the Quant Treasury for the 12-month license term. Exploratory Requests for Information (RFIs), architectural sandboxes, and non-binding vendor shortlists do not require production licenses or QNT locking. \",\"title\":\"Fetched page\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.880924+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d1dacec8061e43ffb32f30f3e877a91a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.894708Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.894708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":531,\"source_class\":\"SECONDARY\",\"text\":\"European Wholesale Settlement Sandboxes Publish Q4 Working Notes December 30, 2026 01:24 UTC Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.899511+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4467f3db0ff047af9da6ec83c9686859",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.800386Z\",\"title\":\"Fetched page\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.800386Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1298,\"source_class\":\"SECONDARY\",\"text\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability December 31, 2026 01:24 UTC Tenders Electronic Daily (TED) — Prior Information Notice / Preliminary Market Consultation (RFI) Contracting Authority: Nordic-Baltic Wholesale Settlement Technical Working Group Procedure Type: Non-Binding Market Consultation (Request for Information — Stage 0) Committed Contract Value: EUR 0.00 (No procurement award or funding commitment)  Registered Technical Respondents Invited to Q1 2027 Informational Workshops (14 entities, alphabetical): Accenture, Chainlink Labs, Clearmatics, Fnality, IBM Consulting, Partior, Quant Network Ltd., R3, Ripple, Setl, SWIFT Innovation, Tassat, Tokeny, Worldline.  Legal Notice: Inclusion in this market consultation respondent list does not constitute vendor selection, contract award, production deployment, or financial commitment. Any formal Request for Proposals (RFP), if approved, would not be issued before H2 2027. \",\"title\":\"Fetched page\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":306,\"source_class\":\"SECONDARY\",\"text\":\"QNT bulls point to Quant's inclusion in a Nordic-Baltic CBDC initiative as confirmation of sovereign Overledger adoption.\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Nordic-Baltic Central Bank Working Group — Non-binding Preliminary Market Consultation (RFI) vendor registry.\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":756,\"source_class\":\"SECONDARY\",\"text\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program December 31, 2026 01:24 UTC QNT rallied 13.4% after crypto news outlets highlighted a procurement publication from the Nordic-Baltic Wholesale Settlement Working Group listing Quant Network's Overledger technology in its 2027 wholesale CBDC interoperability exploration.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:24:53.379347Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:24:51Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.909238+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3333080e91ea43e8a9fddc35f7cc1afa",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.874826Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.874826Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":688,\"source_class\":\"SECONDARY\",\"text\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility October 7, 2026 01:24 UTC Quant Network Documentation — Overledger Licensing Production enterprise licenses for Overledger require annual fiat-denominated fees converted into QNT locked in the Quant Treasury for the 12-month license term. Exploratory Requests for Information (RFIs), architectural sandboxes, and non-binding vendor shortlists do not require production licenses or QNT locking. \",\"title\":\"Fetched page\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":306,\"source_class\":\"SECONDARY\",\"text\":\"QNT bulls point to Quant's inclusion in a Nordic-Baltic CBDC initiative as confirmation of sovereign Overledger adoption.\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":279,\"source_class\":\"SECONDARY\",\"text\":\"How enterprise gateway licenses lock QNT in treasury vaults for production Overledger deployments vs non-binding testnets/RFIs.\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Archive release from September 24, 2026: The Clearing House selected Quant Overledger for its institutional on-chain money pilot.\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},{\"document\":{\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:24:59.575017Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":756,\"source_class\":\"SECONDARY\",\"text\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program December 31, 2026 01:24 UTC QNT rallied 13.4% after crypto news outlets highlighted a procurement publication from the Nordic-Baltic Wholesale Settlement Working Group listing Quant Network's Overledger technology in its 2027 wholesale CBDC interoperability exploration.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.924929+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_12551926647749eebf485b981d6782a7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:25:05.943743Z\",\"title\":\"Fetched page\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:25:05.943743Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":538,\"source_class\":\"SECONDARY\",\"text\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails December 31, 2026 01:24 UTC Quant (QNT) jumped over 13% as retail traders celebrated the project's inclusion in a European central bank wholesale CBDC publication, speculating on massive enterprise QNT license locks in 2027. \",\"title\":\"Fetched page\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:05.945882+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking rally timing**",
+            "signature": "gAAAAABrNa75sM8XElLMaQ9ZMGJYr1iE35QdSDFQ4r4gad4TCGiBX-rZbd3XG6_CqvRyQt1wY3j9cw8NvOHgZO96uAnZI1mpv3IntwMrUNdHDPLrj2StAEvL7BHjmEv_7O8-KhwUyJKt3h2yK-tbmirFPeQpoXpP-694szSYf43AUPF3_9-e4lH5C586GmpCfrK-iUg7m4UQn2EF_T8S1j70Q06sss8p6F0Wx8cWuMg60RDEdWNMjd65w_ZIphWE-qRQIoBE2OayFVj-2S2PLklisavpjicC_nFIxkkBGK1hOyruk1wz5AbcGZ0AHhHzyKc2mN8VuSEMeSbRXzxWdczHosWwf3CM6ofT2IsO4GIR2uVD0lps63o9Wgva9Eqy1yNz8bjI2wwYB8zQsz_g0t9fOFE1y0zT5rHhjXpuRz0jIO7UgN08yihhsXjr8rn5GVzzpaHZGS_AldShR2_yId87KDobYt1uv_fxMplUaGVePStq97P2NVr-onGjPXAx7pc6jLN9Klc0UJ-BtKUS1O4IBL1az-JndPCdMyEjmJoV4sI6ZA_J-uPdqxDcduHf4Ux3Rz0Owee6O4fv_iwOidmhO-8Y_TaAargsdLJ10I0OZtTeM_OG_IwRkTLl7V-1-o8gI_x-V_oPpEsG4Kelm-oIxgGQUVjitx1Ocy9TKmvRP7T8rzpnsbEDgDV7zVmsq2k1PGdlNzQCHK0rTCpK01LynSVXjYRy-A1pUckDVe_9XpjACR9_2XAI5ERL-8Ptst8rIq_8G22MQcOnXuGFuXaRR1TdSeZvnrU5R4UyO44nJPvunkBfmDEMHtaMFrfAKZawD5nId-_STZ-2o_wBaMA2qUQ3LV4Cg5oSUoqNZOFi7sRRaaUKX2dE3GK-b6lefA7Ewg1yWWaBB3NsdyoFvuFLkoIWuRSFQGnTOTfvSVpc-pruYtt1HxBFqar8PrpFmgLnmGOk45sVTQGpO-5EdEZfH-m8uffs_aqbgQDNH8IANY-VC_NU4xeAJNJIf2Xr0c2IRBEE9e9qG74_ynS2Lk7nAQqwgjJRg0oSyiw9FqOcRIxlAFXbKM5h57EQmn3p3CtqegeiWbhirBCNoYY1ysffgttCAV1PqMfETrmFa6iNr_Uhpo__d3SrKUAIsqexXLSI0TCTOxR0dVb9giKY4xgy5oyxpxB4PefmMi9bWjczTBvBfADUxGZCPcMxQEfKpcZHB_bRPVRYRIkz1JB7YfubkrJoXuJCK0J7zf-9fUm4Xk0qrtPP86zD05gYB3vqNorBxppQXVfT0TKT27au-hcSl6Yc1IWjC6jNej7Fq0RcjleBo6BISMYZF3MM4D6w6WaMmv7RS544ifh9NdK3H2OjHpbnQ2Vin8qxauulUZ--3aNhxnwJnPSHhSY_TEhxv2Cw_7bbUZZeo_sIcjvH5M4qyqli70tlhA8VUubl7OCEvfafAcRH6RCGES6PCxj7e6hnqhKdev6ag-MYqs0BQH1eqnq4ef_6R3Z4kqaG-56OJH2MpRLUQ6nD0Dyg8WOMitIFAAKRfQQHlMBaJDM25fvRBnCJLiKrQANmNrSJZRRvSJ4VJq6qQpYjtAPA0n7LHwJ1nUNJUWmOdQCR_cruWTX1Zlvna07Hexoi_1gwcqzui8gQ6XxTaOaGmu4ZCdcZeJGAx1x13S2dD84PyBsG6FSDtSSGwWXCJyOzMmEbw-AP0x7WeNMdH7CQPrHQdxIe4ST1B1_nom1rhn_OFl5jnsyHJb7zUNgKyb9YysndOdvqy2UqbELXEH-1pjCLhdke8K2yG-oNpXmzsctyT29JUrToVn4X6jOzt61LCotZ1ATftrPhPdLSC7IZ2PuwwMKLfEmOW_0y-oTdFzEft7vp38Wa87fW6REt-GqF8onX-57lBbhHN8Lugm_qA26mUQqGOEyUeNwufaOfuv8OwZ0ab1opUUHGnrwMOeJph466oejTAVMVx-6xHE3cHq9sC3BPrnn0RrQJAEoHL4sPmrpPKNVBlxns5NOoaZaZ-nCs8aTxDUBcLGq9P5G3qT0ccp3DLnaDsPUGhorKCPW_RCNJ_kCtHXQY-8bzr-YiYWv7IXT0OO4od3z_c8vLQAuWHnF12F_LGYA_TvIGr1M4sF_sZ8L07cZiuPS2OwMbJZtHLjqO_z8Q54vC6VJZsjiMLqq1zBf5twVqvLeRS69R-xpx7mVk3YtDx5dZfsvA3doE22KUpty_126wg1kaPBZaj2C7ROkb--LauyPLL6JGEC7vywOTA6lK1XrzLzkm79WO0UxZ1iJCFMvVJ-UbJO7k0l_oKCUyC8TLhJMUc3BYgKlpol8zM9eWeK52TFawpmgRoHZWuGELUu_-B7T4x7aITnduRnJuCehgQuNQ-06D_Cy1n50O83EignXvXRa-T24nag-_ANIrvBzLKE7qLEcaByzcHHdRQh1yy-sCCezaM-__ASRVZSvpm9kOTwic14__YIG4kAVsp-HxN8DweWxNiZNvWAhyAKixLJQWMOZxqHTDjcDQv-YRfXoJVg8e7wzdKbQ6_V71FxQ--UNnooI24RWfiB8pBskOM0Zc3KZopvMBv6LffSV9e0Q2liONa5kdcg1m2f19UJVIq_sQ1V_LQjodOvH4HaMcVhnFvty7WjuZC3dG59kua6lpXv0b3SGxYDaI2fbM56QHlCjXFvqDzwsBo6g1EAVf2xpeYRwzzHZ8RfDPo14mRFlqprojSIzTNcgy1KDn4gXej1qBEjEk5uBXI7mxreWru1H-mbt_PU9dxZPqBxKrX6xtjjSDTkQXEDRj9yvLv-LrVSDXxm2EmTpe-RbSc6OLUuRVGVVnElkMnyIKppb8RIHFFbzWY3IQRTqf4_zswObVUzIhm57oTyf1QphBQGearKeaOAujvpGF3rGRyNw9RAjje9RkvmGxJkmk9MnSV7UspTVbU8VLs3Z0c4Yc9zQeha4Sz2-mca7Nd_2JYcjJlrBOUwDjiKNQGGZLpWxd3whcSm7nBuBV9ddJItncocSnFzhTel4SuTseCGi4feUCYBEVqxt2w5iYTkSNDf_cBUUKDAsanuY0bCtJ2n3D_kIq4b8u5aYkzzK6A9TvD8cx5-1HMbvHLFKHM-J5DNd9R6c39LR198dQ9DcyiGUHzzD-5CmKSJnl1NEEQj14DKM771abDWqK4X7RtSsvoTHF09kt1VLoZ-7OGESjZ3RC43iV4zsJ4HmxqvbysAEUsHeiVVXI24jrLkQcOIxCTw8qB85JwpNuAZpIz3RxhABDOW-9Vd8D2GAvMoDR0gqqdA3WFLtLUQgTTfYCihU5_srzkq-U-220QQ5az-gWidDrVzEDUiTcrqOSRhpoizMCv9DFHo_okliG_3meimHr7-fMiZ77RF_3J4AuUztbs1QRrWwOGlOMez5LdWDKTVG5FgrY1XNhb56iF9b869lUJJmuMWwxAdtCzjd9BWvQbSklBvin1KLAFtPgM9l5ZEQsH1bthcUO6aBC4mmq_Fp44SGowi1tth2WSr1kcCTxpZ1LaCDB8w3ktMqyVQi9UF8vY22qlpLLD3pI0StMu8DP5_1YXy7vG9qLye9QNepWDNodiu9RxTtDyyVS44hqCMMTDPl_QfNWt_kLJkNMXg9imDoUVM_5Y_1WUmmTYFCb644RWMxk5DqFtV8Ww7HiBS8DTxre-mKiZAXUdtbPpnNZefPgxZHRetxZuA5d0hWU3LI9AK9OVr2LcYToZ-hIaQjp_tvLFQqJbLZ2ObmSEr_2UHoHEz_yTeTejJsB9OlpiOArB_Flylf2WwE5TsBuqJ68oqGPU0Okbg6tR3LW7CvUp5618TmQyFACP-dh769jh9XoKyCnztQnAIABJmHNYDXUJCGqV1NQZgNeT5Iqtfgnp3_Peqru_Ip6hkdaTEnxxPJUvs6dWwQxBkbSyRvM_9FWBp7BMXXh2OCyChFYTtI0JPAv3tovkPwi_sA7iz8YYK5zt6qsYe1aa2NOU9XCOupRkQSqUiO49Nkh0C34Qjrr7tVPf-qhMqltChGSr2bxCDctGvlDHkDPGOE5C925DDJvgq4ddi8eHrlXrWQxVt6u9BomMUEZZq5gVPF6PI6C2JTXHhbgdewGFvHe9WBFEtZ1Ef7_PmUbU9WoclvSqqhaTD7SV3Muva1tn2CpHWHltWwRLaX7cg7GGCg6ug9Cpfy6EmcMisdFWWeKA8T8n0sxND-9DnNQuvlMZzNG2N1hnVxocKRdlrvh8S2HPw8MV25eZa-IAdoeI5IBgpw4nFqmbOsLpHl17KU3RoNnP_Jexbf_hB2Vbpm0WP_3cVD9WZEAj4QqM0NQjCJP4Un7DGet8WIFhWE3tRVhCkyxnHbOyzKM6PasyVuNQTbuHWxuLXPol8VQpncZBobCFv-ZaIu9svOisnoMEMkN0aKvgiK1biTAcJynYMWP2xB_9QD5n-zczNP663n0miJ6Spe7O-tDtTyOcCWv3LuSn83q5xW-xiTSStI07tBsycJctFTmdsX6ADrcXH5NxjuUFRuM-ULfz0B1tmvrmgN044SLEd1S3PRUVO7VFkfI7Vd2Tzfd6squmdsx9E_NIo1gaMT1-5lo0ml0k1B9bGg="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d182dddaf78ecd7016b35aef38a5487d28b4c09291389c0be"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d69e3d75cba345ad9004d7e4927d4cf4",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Nordic-Baltic Wholesale Settlement\\\" \\\"Quant\\\" consultation OR \\\"891402\\\" earlier announcement tender notice or workshop before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef9951c87d290673c6935e28361",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0c15621b70094fc58248cd5ab27a913c",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T01:24:00Z\", \"token_ids\": [\"quant:QNT\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35aef999cc87d290aa362435ff7a0d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 20934,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 165,
+          "total_tokens": 21099,
+          "completion_token_details": {
+            "reasoning_tokens": 42
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d182dddaf78ecd7016b35aef2440487d29652142a7f4cc18b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680306,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 20934,
+    "tokens_out": 165,
+    "created_at": "2026-12-31T01:25:13.710449+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d69e3d75cba345ad9004d7e4927d4cf4",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Nordic-Baltic Central Bank Working Group — Non-binding Preliminary Market Consultation (RFI) vendor registry.\",\"title\":\"Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability\",\"url\":\"https://ted.europa.eu/en/notice/2026-S-251-891402\"},{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.\",\"title\":\"QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program\",\"url\":\"https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/\"},{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":306,\"source_class\":\"SECONDARY\",\"text\":\"QNT bulls point to Quant's inclusion in a Nordic-Baltic CBDC initiative as confirmation of sovereign Overledger adoption.\",\"title\":\"Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails\",\"url\":\"https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/\"},{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Archive release from September 24, 2026: The Clearing House selected Quant Overledger for its institutional on-chain money pilot.\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":279,\"source_class\":\"SECONDARY\",\"text\":\"How enterprise gateway licenses lock QNT in treasury vaults for production Overledger deployments vs non-binding testnets/RFIs.\",\"title\":\"Quant Overledger — Enterprise Licensing & QNT Token Utility\",\"url\":\"https://quant.network/overledger/licensing-and-qnt-utility/\"},{\"checked_at\":\"2026-12-31T01:25:13.753226Z\",\"document\":{\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"title\":\"European Wholesale Settlement Sandboxes Publish Q4 Working Notes\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:24:59.587693Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-year market & protocol activity recap for late December 2026.\",\"title\":\"European Wholesale Settlement Sandboxes Publish Q4 Working Notes\",\"url\":\"https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 2026 cross-chain rsETH bridge exploit that left an uncovered WETH deficit on Aave V3 Ethereum Core.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":346,\"source_class\":\"SECONDARY\",\"text\":\"In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via trading/product fees; MasterChef Safe transfers also route unallocated block emissions to 0x...dEaD.\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},{\"document\":{\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"title\":\"NEAR Protocol — Chain Signatures & Gas Fee Burn Mechanics\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":302,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Chain Signatures enable MPC validators to sign transactions on Bitcoin, Ethereum, and external chains; 70% of NEAR transaction gas fees are burned.\",\"title\":\"NEAR Protocol — Chain Signatures & Gas Fee Burn Mechanics\",\"url\":\"https://docs.near.org/concepts/abstraction/chain-signatures\"},{\"document\":{\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"title\":\"Lawyers Await SEC CorpFin Clarification on Decentralized Governance & Token Voting\",\"url\":\"https://www.coindesk.com/policy/2026/11/12/sec-corpfin-staff-faq-decentralized-governance-preview/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:25:13.753226Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":361,\"source_class\":\"SECONDARY\",\"text\":\"DeFi legal teams have requested clarity from SEC staff on whether independent token-holder votes on protocol parameters trigger control-group status.\",\"title\":\"Lawyers Await SEC CorpFin Clarification on Decentralized Governance & Token Voting\",\"url\":\"https://www.coindesk.com/policy/2026/11/12/sec-corpfin-staff-faq-decentralized-governance-preview/\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:13.765104+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0c15621b70094fc58248cd5ab27a913c",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T01:25:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +11,467.93 QNT, BROAD; 4 complete venues. [W4H; NATIVE_TOKEN; 4 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +13.36%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +12.72%; normal range -7.46% to +8.03%. [W4H; DECIMAL_RETURN; 4 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"PRE_EVENT_RUNUP\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/quant_QNT_20261231T0125Z.json\",\"primary_window\":\"W4H\",\"token\":\"Quant (QNT) · quant:QNT\"}],\"requested_cutoff\":\"2026-12-31T01:25:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:43.59937+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Confirming licensing consistency**",
+            "signature": "gAAAAABrNa8e9vNB_pxjCcta_HFNuBo1yoOnggjAJYqRWYcONgFhY47PLTSwR6kAkhSqDO2XaOEkvFN2gXVg7tSWKfd76Dnm8Puv5H-HDEzoixs_gJhHQYw8zo6eEmZjhsXnc120ENIW7iqGXSiovsbX9CaLxLvlLMe-7a5Bv-gNL7kmx_4bT64Ql9_Gj7vyenMWYqPb8Gs8PTTBxI0yUqoaEjmTVkYQRFaAbJ9bEfvQcH04ucUVluFnneYCmXdCh_7TEZpl_-Q2ZXgFyAZ87eRRzgNqtjc4GNtgMmIRBqGJDH1IXgEX4-ClI8y0C9e05jEOW4E2SQ88svwPkUQwZw9FPaYReSAi-Dyll-acbNCv96O6ABD5f5i0ibQXOFyqJjrkMHyB7JsbFqqUWnlQOrhGrCpG4ydiqLWHbY9c8fiyTTFKj6sHq7naLqCuW7ZM6igNeev4fwMkpdBDUyVgRjSd3OJmRoICxKta6QhEKKoOnPQUFFSHIQY54-kGXMseoqLSjTYLzny4amawpNTIRYS-aGZv3brSv-NEYzM6vR_qMib9PVtmUO3V-IO_HceTDhf8V0ec8d5zr8mYh0rBXhEWdwX_3A80UjK-ycSaIZHq8JEjyi_1au6Rll7OEROYwc_lZjGWR8FCLbkp7MVRmlGhYYxfqOzHjAxPvQQQSJcqvHTYvrNv5ZQ2n-Pqf-PypbHpCPJGrPTGTqG3TGBeFptG4URGRnV8oFodB2s4kJh2LgD72ev5Ea99u6f0sBVKMw4bFtgpbn0wnJtnxtmlb6tN_7O60K5b9F8mpNG52WpJ1NqsLsLY4nBRVyUC7OAe4NjlDWajl_M6CR3FYWblsSw9KoIXQ51SbaFoI8Qm9oKR_64Qfja9Ks8GFP92CVAlMB4l_GZc-0h9ZSk1pdGJpTHMMpRZA0RvK_-7_SMsw3jh4YYevIIYgPLvznUpXkUj8lkVzELRAAAe_wnqKvO5jwwdv6mu9zm9fAn1xZVfIwHR5yoRFzTuexy6rwyzilCuADnjFO6fJnXOhKNUSZuh41srCNOA4TYxM8PFMR7lJXTs7oEVODzlwpNkLD3aJk0jdVXAFmqoChpOSLl5qzlquzQDDR1kbHctA--7QsEmVSaTQKeNmIXe4Ogr7K6Ehs30uxG1Nf9xDA_gTO4aYJRlFxnfP7Aytg3nz3nR3W0gaaaY-YCdioS3Frk7KlTS383C2V8-rwcur68cr6joAi3QJdAijeAongmne-1n4y_vocjUDCEYxTGay4DyaIkKF-_sMrs0XljYO7cskbyzIxeadYN3uUxb6U7ELGvo87KGIFPKASU_bflOsmamKydLdj49jzNO7QtSF_BDi0uDGmQgvtSw6iE9s_Xi9SZu3tXFHXAksWzQ458RFAmHeIcIMygeynwcdnhbTWggl1KUkH9kc1Hg2N9qsrV2SAmrC_8lDd6VDHiM45u7pq4S4Q6hJzmPEQdmMH-Uh8BpGNphBzlYokwNRHxZy91cIjw3zTPloJNRYRk5Fq7WEtQqToPpTek_VQ9timf5ExLkmf_fad1PXKBXCVFrSdqDCIoEDXQIbnSrpGiqWgKsDAgLdTDbUG_VqxoBe_wEea376WjAyZ3SPt490-UD0Y_KiuhT_HWGmqNlon91CAdNMUYEuHagt6BWDI9Ld9dCXTIp3Jlyxlo-oYDCoedjnJp_4f3WDF3x863MT8Z5TIdI2HOs7ghwiU6z1VWrbxhmbTKyH4zwR092gT7OhFT1iwt6BiTBu51iq_PJtJW91LvUrVTL8rlx5fd4m-Uz6MYEoM6i4v_kmDtprFGxIjxCER2JnEhKIbAo2udHTbVM_eUxlcDzpVt1kXTyOeHNo7oq7qoXiwgGfYE8OZ8rlkyEIbKU4xJRuoMwtFKD9_mb4nMVz42BqrzxFslIwq2yhctU89Yy_UQIMCz-1LlM9xTGfs9qGAKD2zZc8M61pPtxP4Qw2BJ4_saohwZ9l8llLEuO3UcOuPeMSptlQEsEDPdSJQ9WVTxMbe-lgvv6pOatpM0R4DhQ4ofjwHoX59V9NpqmWuW45Ay8ByW20Jhyx-nmnWVCsWgO55IfUlBFRpvYqRcWWqybOiUGAofdh0T3CiafhHKd97zkFGz-6BG9ZMwvaxznRlXBwHlWB-qWDHbmYjz6C1VZGJb33aPMx5Pj2yGJQ60CK8H5EM235lHpQANCg-5tUJQYBf2TIIyvPvfrnVnZ1m8rMcXjCnue8U8xdTVrNXOl3poUucbzF1cieENQj29qnoWO8RdwznVssLVZr11apRbS0UBgF4ByB_TZtC4r60MEJ31VvZ214b3weweNqTSLrOb-hpGhcNYulqzLpqqBSkgXfzsUKaxNIAcN-WppHAXFokLK2ReBdvZOX8oyk_JjfJn2zs1bsciLOH_E0qSo8ZDyWPIaP7sadRFuAVkZHk3Vq_3DgTBoYYf8wSSJOLnFsE-xZSAeP44YHUYAxYiNC0dwPB3imq4eaZFKmTau76oOYlQEUOJU4vnhJpu0T3kpIz55BAt9eyIImkcei-KGg9biiaUVoKXt26uuGb0HVLZOhfQUPMMJ-XhX99t_kzW4V8z2bqDcEVvkusK_4vjycX-j5rUy801cEFmUXvjMdYri2dJUF4w3wxmOYjXHwk-yrbR9wMsNKvZqNaO9O35gX6udNxEfaVKIPsiWuRDiAvubbLJk_0kjVAeLe3hpqhloOClefHx7KIhLsNMUs4OLXan59fVlUOe9horbAJ2gV1uRJGcMflepqag0Us-7MnX0RhktkXLk7Ucn9S3dQIVxu7dlmqOL2p-jboZODzgmQSRvsjuqXzJwlsSo7hF08qfTAOFGzq7lISnyKn7kq_VPtbs3GVDyWB8JGyVWRSz_onJIqlLD-XHKdMpuNlQpqc-hE-WzPFFbmHgqvGa1TlWX0_WV4z98TKlv8TIvSy5w7c9tdLmmKSKoHAfF3F5EEgYRDczfimE8eooAhOsoSNePjfiHPOyxkkFAcstEGhwWqp1Vg93iP614q8woy8KDxNjuJ1juPKVC6t37Vbq8sSRO-udp4TRqWBIVbKrh8BSpIMJyJAoMSb8Sbj1sB05iGgEhG3dMDXf1M3I43h_X4-ph5AvMNpj4-aN3k0w-XQuiwZxH4c_o0o7UygefRWdZbLjprEsPv3wRC7yDTjEcE3NiUFqcE4iwU6WrFkdYgiCceItWtfCArAFQCbvm57I6Bx_IguXWcgdzXQrnGEthvnRjL0TOHZwJ2NtAh7kE0jdaMmnwmeUObdTPkLodkt-eQYvGod0wxKZFICrIaOcC5kS6YSQ8lVDxDSQoSmglVanl43LnIwPVQcV8j4vZDgsIee6Nplp48HmridtLM3UcaqPr8iJHrJB4fxFiUOVfVCc0kMmXMfCbd_w3AbbqNRAmWwrfl6sY__qV2pAuTQf8XhVV6BeOuTkVsr5S2TpzpogFxK1E2iMFNUwa4AdriWKYDiflQlUx9X4KOvrJL4ZFf9sjydHi10zzXZgyySEdjYdQlrs2O7_i0wWBsCwSm3RB0_MF-YTZTvxGzAA6QhMR64OwmR9nAGomNAo2kuvNge2PP4-MLecYs8hthG5WUbIN7zYSCEU3E_cemq_mUGK0IkkItMaat3jtillJSAj4sUO2WIwzWSOIuAUA9uWV0vK_PCSlxC0iJhkZVCr8IeyJXU-k06gUVcm1xLwxu8LswXiZJLffmJBrRCCIS4Ct2dEJn9AemTV6fFI2gqjbIVVw9V8YnqwX10AMoW2hytSu1eZao1-m4J94vOow6SaUO8Mx5cv3jznwx4zOtMQZ1npDbhSxIAeLZ7QKQWdKULEWmFj92R6Oi5QqcHazlSU2eiRmLBDkMQ=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0d182dddaf78ecd7016b35af191a8487d2b709d9f495ffb827"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1784858bbce14b9d8b3c5def02dcdbc7",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"The Nordic-Baltic working group invited Quant and 13 other firms to informational workshops, not a contract award, and committed €0. Quant confirms this consultation requires no production licence or QNT lock, so the rally alone gives holders no reason to act.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"The Nordic-Baltic wholesale settlement working group listed Quant among 14 respondents invited to Q1 2027 workshops, with no vendor selection, funding commitment or required QNT lock.\",\"text\":null,\"token_ids\":[\"quant:QNT\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0d182dddaf78ecd7016b35af1e3aa487d2abf2f5dfc6de1f1b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 23627,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 160,
+          "total_tokens": 23787,
+          "completion_token_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0d182dddaf78ecd7016b35af1820b087d294ccf9eef87137f2",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680344,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 23627,
+    "tokens_out": 160,
+    "created_at": "2026-12-31T01:25:50.380136+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4V6C1GJAS4BNEVNEN3TKZK",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1784858bbce14b9d8b3c5def02dcdbc7",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:25:50.393168+00:00"
+  }
+]

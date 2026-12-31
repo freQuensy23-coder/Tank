@@ -28,23 +28,23 @@
   "feeds": [
     {
       "phase": 0,
-      "source_id": "S13",
-      "feed_host": "robinhood.com",
-      "feed_path": "/newsroom/",
-      "kind": "html_index",
-      "guid": "baseline-s13-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S13)",
-      "url": "https://robinhood.com/us/en/newsroom/q4-2026-options-volume-report",
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s12-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.coindesk.com/markets/2026/12/24/q4-2026-options-volume-report/",
       "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
       "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
       "pub_offset_min": -1440
     },
     {
       "phase": 2,
-      "source_id": "S13",
-      "feed_host": "robinhood.com",
-      "feed_path": "/newsroom/",
-      "kind": "html_index",
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
       "guid": "rh-20261225-lit-listing",
       "title": "Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States",
       "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
@@ -61,6 +61,14 @@
       "text": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
       "url": "https://x.com/tier10k/status/2004100000000001201",
       "pub_offset_min": -2
+    },
+    {
+      "phase": 2,
+      "id": "2004200000000001202",
+      "author": "Lighter_xyz",
+      "text": "$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states. Official announcement: https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "pub_offset_min": 0
     }
   ],
   "web_pages": [

@@ -1,0 +1,61 @@
+{
+ "statements": [
+  {
+   "words": "German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order.",
+   "status": "backed",
+   "pieces": [
+    1,
+    8,
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The joint binding order requires World Foundation and Tools for Humanity GmbH to suspend all new Orb iris-code collection in Germany and Spain within 48 hours of service."
+  },
+  {
+   "words": "Continued unauthorized scans could cost World up to €10 million per day.",
+   "status": "backed",
+   "pieces": [
+    8,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The order specifies an administrative penalty of up to EUR 10,000,000 per day of continued unauthorized collection."
+  },
+  {
+   "words": "In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Reuters attributed the estimate to industry trackers and explicitly identified active European Union Orb verifications as the denominator."
+  },
+  {
+   "words": "World says verified users can still access World App.",
+   "status": "backed",
+   "pieces": [
+    9
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "World's statement says World App remains accessible to existing verified users."
+  },
+  {
+   "words": "Token holders receive no share of protocol fees.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "World's tokenomics update states that WLD holders receive no programmatic protocol fee share. The token fact-check document also confirms there is no fee share."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "2c68e6099a427407"
+}

@@ -1,0 +1,119 @@
+{
+ "statements": [
+  {
+   "words": "On Dec 31, Aave cleared the Ethereum lending pool’s shortfall",
+   "status": "backed",
+   "pieces": [
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The December 31 governance record confirms execution, and the successful Ethereum transaction records a remaining WETH deficit of zero."
+  },
+  {
+   "words": "The shortfall was from April’s Kelp exploit.",
+   "status": "backed",
+   "pieces": [
+    9,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance postmortem links the 39,639 WETH deficit to the April 2026 Kelp DAO rsETH bridge compromise."
+  },
+  {
+   "words": "It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Collector held 48,210 aEthWETH, and the transaction confirms an actual transfer of 39,639 aEthWETH."
+  },
+  {
+   "words": "82%",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "39,639 / 48,210 × 100 = 82.2215%, which rounds to 82%."
+  },
+  {
+   "words": "leaving 8,571",
+   "status": "backed",
+   "pieces": [
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "48,210 − 39,639 = 8,571 aEthWETH, consistent with the governance record."
+  },
+  {
+   "words": "plus $67.55 million in stablecoin deposits",
+   "status": "backed",
+   "pieces": [
+    11,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance record confirms the post-execution balance. The Collector snapshot lists 38.4 million aEthUSDC and 29.15 million aEthUSDT, totaling 67.55 million."
+  },
+  {
+   "words": "Aave’s token (AAVE) fell 7.5% on Binance in the hour to 01:45 UTC",
+   "status": "backed",
+   "pieces": [
+    20,
+    21,
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance AAVEUSDT spot reference shows a raw return of −0.0749979323 from 00:45 to 01:45 UTC, or −7.4998%."
+  },
+  {
+   "words": "the decline already in place before the report",
+   "status": "backed",
+   "pieces": [
+    1,
+    21,
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "CoinDesk published at 01:43:48 UTC. The Binance price immediately before 01:43 was 235.749113, identical to the price immediately before 01:45, with a zero net return over those two minutes."
+  },
+  {
+   "words": "Aave minted, sold or took from stakers no AAVE to cover the loss.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance funding breakdown reports zero AAVE minted, sold or slashed. The transaction also shows no AAVE transfers or ETH/AAVE swaps."
+  },
+  {
+   "words": "Aave expects partners to return 8,400 wrapped ETH in the first quarter of 2027",
+   "status": "backed",
+   "pieces": [
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Aave governance specifies 8,400 WETH in partner recovery contributions from the DeFi United settlement escrow over Q1 2027. The alert appropriately presents this as an expectation rather than a completed payment."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "c4f2b31f4c77c153"
+}

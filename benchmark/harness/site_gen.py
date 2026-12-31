@@ -1012,11 +1012,51 @@ def format_tool_step(
         if rows:
             details_html = _render_collapsible("View research report sections", _render_kv_table(rows))
 
+    elif tool_name == "decide":
+        dec = str(args.get("decision") or "").upper()
+        is_send = dec == "SEND"
+        text_val = str(args.get("text") or "")
+        is_corr = is_send and text_val.lstrip().lower().startswith("correction")
+        tag = "ALERT" if is_send else "DECIDE"
+        tag_tone = "publish" if is_send else "decision"
+        filter_cat = "decisions"
+        primary_parts.append(chip("decision", dec or "DECIDE", tone="ink" if is_send else "neutral"))
+        if is_corr:
+            primary_parts.append(chip("CORRECTION", tone="warn"))
+        if args.get("same_story_as"):
+            primary_parts.append(chip("same_story_as", str(args["same_story_as"])))
+        for tid in (args.get("token_ids") or [])[:4]:
+            primary_parts.append(f"<span class='tok-chip'>{esc(short_token(str(tid)))}</span>")
+        if status != "OK":
+            primary_parts.append(chip(err_reason or status, tone="fail"))
+        sub = args.get("statement") or args.get("reason") or ""
+        if sub:
+            primary_parts.append(f"<div class='step-subline'>{esc(truncate(str(sub), 220))}</div>")
+        rows = []
+        if args.get("statement"):
+            rows.append(("Statement", _inline_md(str(args["statement"]))))
+        if text_val:
+            rows.append(("Alert Text", render_markdown(text_val)))
+        if args.get("source_url"):
+            u = str(args["source_url"])
+            rows.append(("Primary Source", f"<a href='{esc(u)}' target='_blank' rel='noopener noreferrer'>{esc(u)}</a>"))
+        if args.get("reason"):
+            rows.append(("Operator Reason", _inline_md(str(args["reason"]))))
+        if args.get("token_ids"):
+            rows.append(("Token IDs", ", ".join(esc(str(t)) for t in args["token_ids"])))
+        if args.get("same_story_as"):
+            rows.append(("Same Story As", esc(str(args["same_story_as"]))))
+        if rows:
+            details_html = _render_collapsible("Inspect decide payload", _render_kv_table(rows))
+
     elif tool_name == "schedule_milestone":
         tag, tag_tone, filter_cat = "WATCH", "decision", "decisions"
-        primary_parts.append(chip("MILESTONE", args.get("name") or "scheduled", tone="ink"))
+        ms_name = args.get("text") or args.get("name") or "scheduled"
+        primary_parts.append(chip("MILESTONE", truncate(str(ms_name), 80), tone="ink"))
         if args.get("due_at"):
             primary_parts.append(chip("due", str(args["due_at"])[:16]))
+        if args.get("source_id"):
+            primary_parts.append(chip("source", str(args["source_id"])))
         if status != "OK":
             primary_parts.append(chip(err_reason or status, tone="fail"))
 
@@ -1251,8 +1291,8 @@ def build_trajectory_turns(sdir: Path) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
-def load_published_outputs(sdir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Load Tank cards from db_dump/cards.json and reassembled Deep Research from telegram_messages.json."""
+def load_published_outputs(sdir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Load Tank cards (`cards.json`), one-decision rows (`decisions.json`), and Deep Research (`telegram_messages.json`)."""
     cards: list[dict[str, Any]] = []
     cards_path = sdir / "db_dump" / "cards.json"
     if cards_path.exists():
@@ -1273,6 +1313,26 @@ def load_published_outputs(sdir: Path) -> tuple[list[dict[str, Any]], list[dict[
                 }
             )
 
+    decisions: list[dict[str, Any]] = []
+    dec_path = sdir / "db_dump" / "decisions.json"
+    if dec_path.exists():
+        raw_dec = json.loads(dec_path.read_text(encoding="utf-8"))
+        raw_dec.sort(key=lambda d: d.get("created_at") or "")
+        for d in raw_dec:
+            txt = str(d.get("text") or "")
+            decisions.append(
+                {
+                    "decision_id": d.get("decision_id") or "",
+                    "event_id": d.get("event_id") or "",
+                    "send": bool(d.get("send")),
+                    "is_correction": bool(d.get("send")) and txt.lstrip().lower().startswith("correction"),
+                    "text": txt,
+                    "source_url": d.get("source_url") or "",
+                    "reason": str(d.get("reason") or ""),
+                    "created_at": d.get("created_at") or "",
+                }
+            )
+
     research_docs: list[dict[str, Any]] = []
     tg_path = sdir / "db_dump" / "telegram_messages.json"
     if tg_path.exists():
@@ -1290,7 +1350,7 @@ def load_published_outputs(sdir: Path) -> tuple[list[dict[str, Any]], list[dict[
         if current_group:
             research_docs.append(_merge_answer_group(current_group))
 
-    return cards, research_docs
+    return cards, research_docs, decisions
 
 
 def _merge_answer_group(group: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1340,6 +1400,38 @@ def build_expected_vs_actual_rows(scen: dict[str, Any], spec: dict[str, Any]) ->
     gt = spec.get("ground_truth") or {}
     act = scen.get("actual_summary") or {}
     rows: list[tuple[str, str, str]] = []
+
+    if act.get("pipeline") == "one-decision":
+        exp_pub = "—"
+        if gt.get("card_policy"):
+            exp_pub = str(gt["card_policy"]).replace("_", " ")
+        elif "expected_card_published" in gt:
+            exp_pub = "SEND alert" if gt["expected_card_published"] else "DO_NOT_SEND (stay silent)"
+        dec_n = act.get("decisions_count", 0)
+        sent_n = act.get("decisions_sent", 0)
+        dec_badge = chip("SEND", f"{sent_n} alert{'s' if sent_n != 1 else ''}", tone="ink") if sent_n else chip("DO_NOT_SEND", "silent", tone="neutral")
+        rows.append(("Alert Decision", esc(exp_pub), f"{dec_badge} <span class='muted'>({dec_n} total decision{'s' if dec_n != 1 else ''})</span>"))
+
+        exp_tok_parts = []
+        if gt.get("required_mapped_tokens"):
+            exp_tok_parts.append("Required: " + ", ".join(gt["required_mapped_tokens"]))
+        elif gt.get("primary_tokens"):
+            exp_tok_parts.append(", ".join(gt["primary_tokens"]))
+        if gt.get("forbidden_tokens"):
+            exp_tok_parts.append("Forbidden: " + ", ".join(gt["forbidden_tokens"]))
+        act_toks = act.get("token_ids") or []
+        act_tok_html = " ".join(f"<code class='tok-chip'>{esc(t)}</code>" for t in act_toks) if act_toks else "<span class='muted'>None</span>"
+        rows.append(("Tokens Mapped", esc("; ".join(exp_tok_parts) if exp_tok_parts else "None"), act_tok_html))
+
+        ms = act.get("milestones") or []
+        exp_ms = "Milestone armed" if gt.get("expected_watch_armed") else "—"
+        ms_html = (
+            " · ".join(f"{esc(m.get('text') or 'milestone')} ({esc(m.get('status') or '')})" for m in ms)
+            if ms
+            else "<span class='muted'>None</span>"
+        )
+        rows.append(("Milestones", esc(exp_ms), ms_html))
+        return rows
 
     # 1. Event Recorded
     exp_ev = "Yes (event recorded)" if gt.get("expected_is_event") else "No (reject / non-event)"
@@ -3013,10 +3105,13 @@ def render_index_page(
             facts_cls = "status-pass" if (n_total > 0 and n_found == n_total) else ("status-partial" if n_found > 0 else "status-neutral")
             facts_html = f"<span class='badge {facts_cls} num'>{n_found}/{n_total}</span>" if n_total else "<span class='muted'>—</span>"
 
-        # Outputs summary
+        # Outputs summary (supports both v4 card+research and v5 one-decision alert)
         cc = act.get("cards_count", 0)
         rc = act.get("research_count", 0)
-        if cc == 0 and rc == 0:
+        ds = act.get("decisions_sent", 0)
+        if ds > 0 and cc == 0:
+            out_html = f"<span class='num'>{ds} alert{'s' if ds != 1 else ''}</span>"
+        elif cc == 0 and rc == 0:
             out_html = "<span class='muted'>Silent</span>"
         else:
             parts = []
@@ -3104,6 +3199,12 @@ def render_index_page(
                 c2r_list.append(q["minutes"]["card_to_report"])
         n2c_med = f"{sorted(n2c_list)[len(n2c_list)//2]:.1f}m" if n2c_list else "—"
         c2r_med = f"{sorted(c2r_list)[len(c2r_list)//2]:.1f}m" if c2r_list else "—"
+        is_one_dec_run = any(q.get("pipeline") == "one-decision" for q in qvals)
+        latency_str = (
+            f"Median latency: <strong>{n2c_med}</strong> news→alert"
+            if is_one_dec_run
+            else f"Median latency: <strong>{n2c_med}</strong> card / <strong>{c2r_med}</strong> research"
+        )
         src_rate = f"{(100.0 * backed_stmts / all_stmts):.1f}%" if all_stmts else "—"
         prob_chips = " ".join(
             f"<span class='badge {problem_class(k)}' style='margin-right:4px'>{esc(k)}: {v}</span>"
@@ -3113,7 +3214,7 @@ def render_index_page(
 <section class="panel" style="margin-bottom:24px" aria-label="Independent Reader Audit Summary">
   <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px">
     <strong style="font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Independent Reader Audit (quality.py)</strong>
-    <span class="muted num" style="font-size:12.5px">Reader facts told: <strong>{told_rf}/{all_rf}</strong> · Source-backed statements: <strong>{src_rate}</strong> ({backed_stmts}/{all_stmts}) · Median latency: <strong>{n2c_med}</strong> card / <strong>{c2r_med}</strong> research</span>
+    <span class="muted num" style="font-size:12.5px">Reader facts told: <strong>{told_rf}/{all_rf}</strong> · Source-backed statements: <strong>{src_rate}</strong> ({backed_stmts}/{all_stmts}) · {latency_str}</span>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:6px">{prob_chips}</div>
 </section>
@@ -3391,8 +3492,46 @@ def render_case_page(
     )
 
     # --- Section 4: Published Outputs ---
-    cards, research_docs = load_published_outputs(sdir)
+    cards, research_docs, decisions = load_published_outputs(sdir)
     outputs_blocks: list[str] = []
+
+    sent_decisions = [d for d in decisions if d.get("send")]
+    silent_decisions = [d for d in decisions if not d.get("send")]
+
+    for idx, d in enumerate(sent_decisions, start=1):
+        lbl = "CORRECTION ALERT" if d["is_correction"] else (f"TANK ALERT #{idx}" if len(sent_decisions) > 1 else "TANK ALERT")
+        badge_cls = "status-partial" if d["is_correction"] else "status-pass"
+        src_html = (
+            f"<div class='doc-kv' style='margin-top:10px'><span class='doc-kv-inline-label'>SOURCE</span> "
+            f"<a href='{esc(d['source_url'])}' target='_blank' rel='noopener noreferrer'>{esc(d['source_url'])}</a></div>"
+            if d.get("source_url")
+            else ""
+        )
+        reason_html = (
+            f"<div class='doc-kv' style='margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted)'>"
+            f"<span class='doc-kv-inline-label'>OPS REASON</span> <span>{_inline_md(d['reason'])}</span></div>"
+            if d.get("reason")
+            else ""
+        )
+        outputs_blocks.append(
+            f"<article class='output-doc'>"
+            f"<div class='output-doc-head'>"
+            f"<span class='output-doc-title'>{esc(lbl)}</span>"
+            f"<span class='badge {badge_cls}'>SEND</span>"
+            f"<span class='chip'>{len(d['text'])} chars</span>"
+            f"<span class='mono' style='margin-left:auto'>{esc(fmt_hms(d['created_at']))} UTC</span>"
+            f"</div>"
+            f"<div class='output-doc-body'>{render_markdown(d['text'])}{src_html}{reason_html}</div>"
+            f"</article>"
+        )
+
+    for idx, d in enumerate(silent_decisions, start=1):
+        outputs_blocks.append(
+            f"<div class='silent-notice' style='margin-top:8px'>"
+            f"<strong>DO_NOT_SEND decision #{idx} ({esc(fmt_hms(d['created_at']))} UTC)</strong>"
+            + (f"<div style='margin-top:6px'>{_inline_md(d['reason'])}</div>" if d.get("reason") else "")
+            + "</div>"
+        )
 
     for c in cards:
         tok_str = " ".join(f"<span class='tok-chip'>{esc(short_token(t))}</span>" for t in c["token_ids"])
@@ -3645,6 +3784,18 @@ def generate_site(
         out_dir = run_dir / "site"
     out_dir = out_dir.resolve()
 
+    # Auto-detect branch label from run_info.json if not overridden explicitly
+    run_info_path = run_dir / "run_info.json"
+    if (not branch or branch == "auto") and run_info_path.exists():
+        try:
+            ri = json.loads(run_info_path.read_text(encoding="utf-8"))
+            if ri.get("tank_branch_label"):
+                branch = ri["tank_branch_label"]
+        except Exception:
+            pass
+    if not branch or branch == "auto":
+        branch = "main (baseline-4.0)"
+
     summary = json.loads(scores_path.read_text(encoding="utf-8"))
     scenarios = summary.get("scenarios") or []
 
@@ -3735,7 +3886,7 @@ def main() -> None:
     ap.add_argument("run_dir", type=Path, help="Benchmark run directory containing benchmark_scores.json")
     ap.add_argument("--scenarios-dir", type=Path, default=None, help="Directory containing S*.json scenario specs")
     ap.add_argument("--out-dir", type=Path, default=None, help="Output directory (default: <run_dir>/site)")
-    ap.add_argument("--branch", type=str, default="main (c067e00b · baseline-4.0)", help="Target branch label")
+    ap.add_argument("--branch", type=str, default="auto", help="Target branch label (default: auto from run_info.json)")
     ap.add_argument("--alt-href", type=str, default=None, help="Optional navigation link href in header")
     ap.add_argument("--alt-label", type=str, default=None, help="Optional navigation link label in header")
     args = ap.parse_args()

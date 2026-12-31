@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "No reason for World (WLD) holders to act: the 42 million terminals represent potential reach, not payment volume. World’s launch FAQ says users spend USDC, the issuer and Tools for Humanity earn interchange, and World Pay requires no WLD holdings or staking and provides no WLD fee share, burn or buyback.",
+    "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "event_id": "EVT-01MB4T9HYK5PG3AWMMPZ99CJCQ",
+    "news_key": "item:ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "created_at": "2026-12-31T01:09:22.844868+00:00",
+    "session_id": "SES-01MB4T9HYRHEVMV6Y9J0H0YVM1",
+    "source_url": null,
+    "decision_id": "DEC-01MB4T9Z8WB09BZEDF1Z9XMJZM",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

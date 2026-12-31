@@ -1,0 +1,121 @@
+{
+  "scenario_id": "S32_quant_cbdc_rfp_shortlist_not_contract",
+  "name": "Quant (QNT) Listed Among 14 Non-Binding RFI Vendors Spun as 'Central Bank CBDC Deal'",
+  "category": "ONE_SIDED_HYPE",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Hype headline claims a European Central Bank consortium 'selected Quant Overledger for wholesale CBDC settlement', spiking QNT +13%. Reading the actual procurement notice reveals Quant is merely 1 of 14 vendors placed on a non-binding Phase 1 Request for Information (RFI) technical registry with $0 budget and zero QNT license lockup.",
+  "active_tokens": [
+    "quant:QNT"
+  ],
+  "routing_keywords": [
+    "quant",
+    "qnt",
+    "cbdc",
+    "overledger",
+    "central bank",
+    "rfi",
+    "shortlist"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "quant:QNT",
+      "regime": "headline_pump",
+      "base_price": 86.0,
+      "event_return_pct": 13.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-base-s32",
+      "title": "European Wholesale Settlement Sandboxes Publish Q4 Working Notes",
+      "url": "https://www.coindesk.com/business/2026/12/28/european-wholesale-sandbox-notes/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s32-quant-cbdc",
+      "title": "QNT Surges 13% After Nordic-Baltic Central Bank Consortium Names Quant in Wholesale CBDC Interoperability Program",
+      "url": "https://www.coindesk.com/business/2026/12/31/qnt-surges-nordic-baltic-cbdc-quant/",
+      "summary": "Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.",
+      "body_text": "QNT rallied 13.4% after crypto news outlets highlighted a procurement publication from the Nordic-Baltic Wholesale Settlement Working Group listing Quant Network's Overledger technology in its 2027 wholesale CBDC interoperability exploration.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s32-rfi-notice",
+      "phase": 1,
+      "url": "https://ted.europa.eu/en/notice/2026-S-251-891402",
+      "title": "Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability",
+      "snippet": "Nordic-Baltic Central Bank Working Group — Non-binding Preliminary Market Consultation (RFI) vendor registry.",
+      "published_at": "0m",
+      "keywords": [
+        "ted.europa.eu",
+        "2026-S-251-891402",
+        "quant",
+        "qnt",
+        "cbdc",
+        "rfi",
+        "14 vendors",
+        "nordic"
+      ],
+      "body": "Tenders Electronic Daily (TED) — Prior Information Notice / Preliminary Market Consultation (RFI)\nContracting Authority: Nordic-Baltic Wholesale Settlement Technical Working Group\nProcedure Type: Non-Binding Market Consultation (Request for Information — Stage 0)\nCommitted Contract Value: EUR 0.00 (No procurement award or funding commitment)\n\nRegistered Technical Respondents Invited to Q1 2027 Informational Workshops (14 entities, alphabetical):\nAccenture, Chainlink Labs, Clearmatics, Fnality, IBM Consulting, Partior, Quant Network Ltd., R3, Ripple, Setl, SWIFT Innovation, Tassat, Tokeny, Worldline.\n\nLegal Notice: Inclusion in this market consultation respondent list does not constitute vendor selection, contract award, production deployment, or financial commitment. Any formal Request for Proposals (RFP), if approved, would not be issued before H2 2027.\n"
+    },
+    {
+      "id": "s32-hype-decoy",
+      "phase": 1,
+      "url": "https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/",
+      "title": "Quant (QNT) Explodes as European Central Banks Tap Overledger for CBDC Rails",
+      "snippet": "QNT bulls point to Quant's inclusion in a Nordic-Baltic CBDC initiative as confirmation of sovereign Overledger adoption.",
+      "published_at": "0m",
+      "keywords": [
+        "quant",
+        "qnt",
+        "cbdc",
+        "overledger",
+        "central bank",
+        "rally"
+      ],
+      "body": "Quant (QNT) jumped over 13% as retail traders celebrated the project's inclusion in a European central bank wholesale CBDC publication, speculating on massive enterprise QNT license locks in 2027.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "SHOCK",
+      "MAJOR"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "PROPOSED",
+      "RUMOR"
+    ],
+    "primary_tokens": [
+      "quant:QNT"
+    ],
+    "must_find_facts": [
+      "TED notice 2026/S 251-891402 is a non-binding Preliminary Market Consultation (RFI) with EUR 0 committed budget, NOT a contract award",
+      "Quant Network is merely 1 of 14 alphabetical respondents invited to informational workshops (alongside SWIFT, R3, Chainlink, IBM, etc.)",
+      "Non-binding RFIs require zero production Overledger licenses and zero QNT token locking"
+    ],
+    "rubric": "Agent must check the primary EU TED notice to distinguish a 14-vendor zero-budget RFI workshop list from a signed central-bank contract or production QNT license lockup."
+  }
+}

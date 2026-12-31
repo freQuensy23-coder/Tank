@@ -1,0 +1,116 @@
+{
+ "statements": [
+  {
+   "words": "Euler (EUL) restarted weekly buyback auctions on December 31.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    7,
+    12,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 2 specifies weekly Dutch auctions. Although its stated execution time of 02:30 UTC is inconsistent with the alert time, piece 7 confirms activation at 01:12 UTC and piece 12 announces immediate activation at 01:14 UTC."
+  },
+  {
+   "words": "Euler gave up the right to mint up to 2.718% of supply each year.",
+   "status": "backed",
+   "pieces": [
+    2,
+    7,
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 11 documents the former annual mint limit. Pieces 2, 7 and 12 confirm permanent renunciation of the mint capability."
+  },
+  {
+   "words": "Euler now takes 20% of vault interest fees on Ethereum and Monad, up from 0% by default.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    7,
+    11,
+    12,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 2 explicitly identifies vault interest fees as the fee base and specifies the change from 0 to 2000 basis points on both chains."
+  },
+  {
+   "words": "The auctions exchange those fees for EUL that goes to the DAO treasury, not directly to holders.",
+   "status": "backed",
+   "pieces": [
+    2,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The execution report explicitly identifies the DAO Treasury as the recipient of EUL purchased through the auctions."
+  },
+  {
+   "words": "Euler estimates $5.6 million in annual buybacks.",
+   "status": "backed",
+   "pieces": [
+    2,
+    8,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Euler's CEO gives this annualized estimate in the cited blog post. It is not a realized buyback figure."
+  },
+  {
+   "words": "EUL has a $22.1 million market cap.",
+   "status": "backed",
+   "pieces": [
+    12,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "CoinGecko reports $22.12 million, which rounds to $22.1 million."
+  },
+  {
+   "words": "The estimated annual buybacks amount to about 25% of EUL's market cap.",
+   "status": "backed",
+   "pieces": [
+    12,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$5.6 million divided by $22.12 million is approximately 25.32%, consistent with Euler's estimate."
+  },
+  {
+   "words": "Annual borrower interest is $28 million.",
+   "status": "backed",
+   "pieces": [
+    2,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The execution report estimates approximately $28 million in annual gross borrower interest across Ethereum and Monad."
+  },
+  {
+   "words": "That estimate takes 20% of all $28 million in annual borrower interest, not just the fees vaults collect on it.",
+   "status": "backed",
+   "pieces": [
+    2,
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "20% of $28 million equals $5.6 million. Piece 2 gives both figures while stating that the protocol share applies to vault interest fees. Piece 11 independently distinguishes gross borrower interest from the smaller vault fee pool. The estimate's implied calculation is supported, although Euler's underlying calculation worksheet is not provided."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "fb8bd8ec8a7f32b6"
+}

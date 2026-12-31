@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB4TERYZ509GC0FV3HSCJ55N",
+    "statement": "The CFTC and Treasury proposed 105% collateral and disclosure standards for yield-bearing synthetic dollars offered directly to US retail customers, excluding Ethena’s current offshore USDe structure from the proposed domestic licensing mandate.",
+    "token_ids": [
+      "ethena:ENA"
+    ],
+    "entities": [
+      {
+        "name": "Ethena",
+        "role": "SUBJECT",
+        "entity_id": "ethena"
+      },
+      {
+        "name": "Commodity Futures Trading Commission",
+        "role": "SUBJECT",
+        "entity_id": "cftc"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:12:00.15195+00:00",
+    "last_news_at": "2026-12-31T01:12:00.223493+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

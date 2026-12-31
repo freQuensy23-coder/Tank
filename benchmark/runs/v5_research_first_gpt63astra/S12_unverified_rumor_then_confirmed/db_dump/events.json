@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB4W9296W6Y3EKNMD8V4Y244",
+    "statement": "Robinhood confirmed at 01:48 UTC on December 31 that Lighter (LIT) spot trading is live for eligible US customers; Lighter reports coverage in 48 states.",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "entities": [
+      {
+        "name": "Lighter.xyz",
+        "role": "SUBJECT",
+        "entity_id": "lighter"
+      },
+      {
+        "name": "Robinhood",
+        "role": "SUBJECT",
+        "entity_id": "robinhood"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:43:50.279546+00:00",
+    "last_news_at": "2026-12-31T01:48:57.017066+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]
