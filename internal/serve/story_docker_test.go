@@ -296,7 +296,8 @@ func TestWhatWaitedIsSentOnceAfterARestart(t *testing.T) {
 	closed.Store(false)
 	p = w.start()
 	w.until("the alert", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('ALERT', 'ITEM')`) == "2"
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('ALERT', 'ITEM')`) == "2" &&
+			w.text(`SELECT count(*) FROM agent_sessions WHERE turn_started_at IS NULL`) == "1"
 	})
 	p.stop()
 	if alerts := w.messages(alertsChat); len(alerts) != 1 {

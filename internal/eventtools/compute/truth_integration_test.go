@@ -68,6 +68,20 @@ func TestPort_test_replayed_market_truth_call_awaits_the_job_of_its_call_minute(
 	}
 }
 
+func TestAStoryOfThisMinuteIsMeasuredUpToTheCall(t *testing.T) {
+	w := scenario.New(t)
+	w.Clock.Advance(20 * time.Second)
+	shown := w.Accepted("get_market_truth", asked(scenario.Token))
+	if !w.Truth.Cutoffs[0].Equal(w.Clock.Now()) || shown["requested_cutoff"] != "2026-12-24T00:00:20Z" {
+		t.Fatal(w.Truth.Cutoffs, shown)
+	}
+	w.Clock.Advance(time.Minute)
+	w.Accepted("get_market_truth", asked(scenario.Token))
+	if !w.Truth.Cutoffs[1].Equal(testkit.Now().Add(time.Minute)) {
+		t.Fatal(w.Truth.Cutoffs)
+	}
+}
+
 func TestPort_test_market_analysis_boundary_rejects_collection_clock_precision(t *testing.T) {
 	w := scenario.New(t)
 	args := asked(scenario.Token)

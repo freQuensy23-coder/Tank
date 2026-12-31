@@ -133,6 +133,10 @@ func (s *Set) prepareTruth(ctx context.Context, call contracts.ToolCall, args re
 	if err != nil {
 		return nil, err
 	}
+	fresh := call.CalledAt.After(anchor.At) && !timeprec.MinuteFloor(call.CalledAt).After(anchor.At)
+	if fresh && !record.Truthy(args["cutoff"]) {
+		args["cutoff"], args[cutoffPrec] = timeprec.ISO(call.CalledAt), timeprec.Exact
+	}
 	stamp, err := boundary(args, call.CalledAt)
 	if err != nil {
 		return nil, err
