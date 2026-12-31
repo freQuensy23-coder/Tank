@@ -30,9 +30,7 @@ func View(s eventsdb.Snapshot) record.Record {
 	}
 	milestones := make([]any, len(s.Milestones))
 	for i, milestone := range s.Milestones {
-		milestones[i] = record.Record{
-			"text": milestone.Text, "due_at": timeprec.ISO(milestone.DueAt), "status": string(milestone.Status),
-		}
+		milestones[i] = MilestoneView(milestone)
 	}
 	return record.Record{
 		"event_key":      s.Event.EventID,
@@ -44,6 +42,14 @@ func View(s eventsdb.Snapshot) record.Record {
 		"decisions":      decisions,
 		"milestones":     milestones,
 	}
+}
+
+func MilestoneView(m rows.Milestone) record.Record {
+	view := record.Record{"text": m.Text, "due_at": timeprec.ISO(m.DueAt), "status": string(m.Status)}
+	if m.TokenID != nil {
+		view["token_id"], view["move_percent"] = *m.TokenID, *m.MovePercent
+	}
+	return view
 }
 
 func ShortView(e rows.Event, activity time.Time, last *bool) record.Record {

@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
@@ -26,15 +27,21 @@ func TestTheLastLineOfEveryMessage(t *testing.T) {
 		{contracts.Continue, contracts.WhyTimeLimit, "The time for research is over. Call decide now with what you know. " +
 			"What you could not confirm is a no. This turn ends at 2026-12-24 00:47 UTC."},
 	} {
-		got, err := instruction(c.kind, c.why, "Vote\n {ends_at} ends", endsAt)
+		got, err := instruction(c.kind, c.why, record.Record{"text": "Vote\n {ends_at} ends"}, endsAt)
 		if err != nil || got != c.want {
 			t.Errorf("%s %s\ngot  %s, %v\nwant %s", c.kind, c.why, got, err, c.want)
 		}
 	}
 	for _, kind := range []contracts.InputKind{contracts.UserQuestion, contracts.Continue, "OTHER"} {
-		if text, err := instruction(kind, "", "", endsAt); err == nil {
+		if text, err := instruction(kind, "", nil, endsAt); err == nil {
 			t.Errorf("%s has the text %q", kind, text)
 		}
+	}
+	got, err := instruction(contracts.Milestone, "", record.Record{"text": "Holders sell", "moved_percent": -5.6}, endsAt)
+	want := `The price moved -5.6% since you named "Holders sell". Find out why: see everything that came out since then, ` +
+		`also outside this story. Then decide. Time: until 2026-12-24 00:47 UTC.`
+	if err != nil || got != want {
+		t.Errorf("got  %s, %v\nwant %s", got, err, want)
 	}
 }
 

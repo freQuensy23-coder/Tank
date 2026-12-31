@@ -292,7 +292,7 @@ func (c *Case) readMessages(given record.Record) error {
 			return err
 		}
 		kind := contracts.InputKind(record.Str(row, "kind"))
-		read := message{at: at, kind: kind, item: record.Str(row, "item")}
+		read := message{at: at, kind: kind, item: record.Str(row, "item"), date: record.Str(row, "milestone")}
 		switch kind {
 		case contracts.NewItem, contracts.ItemAdded:
 			if read.item == "" || row["session_id"] != nil {

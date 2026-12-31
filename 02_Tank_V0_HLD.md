@@ -287,12 +287,13 @@ Tank is one service: a single Go process, `tank serve`, built as a modular monol
 | # | Step | Every |
 |---|---|---|
 | 1 | Dates that are due go to the session of their story | minute |
-| 2 | Close stories: 7 days without news and no armed date | minute |
-| 3 | Orders to tank-capture: the limit of 15 tokens | minute |
-| 4 | Stall alarm | minute |
-| 5 | Heartbeat, once a day from 08:00 UTC | minute |
-| 6 | Close sessions | 5 minutes |
-| 7 | Delete rows by age (§7.1) | day, after ⚙02:00 UTC |
+| 2 | Dates whose price has moved far enough go there too; the move is read from ClickHouse | minute |
+| 3 | Close stories: 7 days without news and no armed date | minute |
+| 4 | Orders to tank-capture: the limit of 15 tokens | minute |
+| 5 | Stall alarm | minute |
+| 6 | Heartbeat, once a day from 08:00 UTC | minute |
+| 7 | Close sessions | 5 minutes |
+| 8 | Delete rows by age (§7.1) | day, after ⚙02:00 UTC |
 
 **Retries.**
 
@@ -356,7 +357,7 @@ article -> relevance filter -> project match -> routing
                                      \                        /
                         Tank Ops card of the article: decision and reason
 
-new article of the same story, or a named date -> same session -> decide again
+new article of the same story, a named date, or a price that moved -> same session -> decide again
 question of the reader -> same session -> answer
 ```
 
@@ -427,7 +428,7 @@ Inside tank-capture (§5.1), one goroutine per WebSocket connection: messages �
 
 ### 6.3 Story goes on
 
-**A new article** of the story reaches its session as ITEM_ADDED, **a date** the agent named as MILESTONE, once, when it is due. Both are news: the agent sees what it decided before, what the reader has received and whether it arrived, and ends with a decision of its own. A later alert is a reply to the first delivered alert of the story. While a date with a source is near, that source is polled every 15 s, from 5 minutes before to 2 hours after it. A date that comes has no material, so its decision goes to "Tank Ops" as a notice.
+**A new article** of the story reaches its session as ITEM_ADDED, **a date** the agent named as MILESTONE, once, when it is due or when the price it watches has moved far enough. Both are news: the agent sees what it decided before, what the reader has received and whether it arrived, and ends with a decision of its own. A later alert is a reply to the first delivered alert of the story. While a date with a source is near, that source is polled every 15 s, from 5 minutes before to 2 hours after it. A date that comes has no material, so its decision goes to "Tank Ops" as a notice.
 
 **A question** of the reader reaches the session as USER_QUESTION and goes before everything else. The runner looks every 5 s for a waiting question while the session works on news; when there is one, it ends the news turn, the question is answered, and the research goes on in the time that is left. Questions may interrupt any number of times. Other news of the story does not interrupt; it waits for the decision.
 
@@ -457,7 +458,7 @@ PostgreSQL, schema `tank`, and one view:
 | `items` | one thing Tank has read: a post, article, filing, announcement, or a page the agent opened; `event_id` names its story | for good |
 | `events` | a story: one sentence, its tokens and organizations, when Tank first knew and when the last news came | for good |
 | `decisions` | what the agent decided about one piece of news: send or not, text, source, reason, model and prompt version. Rows are only added | for good |
-| `milestones` | a date the agent named for a story: armed, fired or cancelled | for good |
+| `milestones` | a date the agent named for a story, with or without a price condition: armed, fired or cancelled | for good |
 | `agent_sessions` | a conversation of the agent about one story, with the model and the prompt version | for good |
 | `agent_messages` | a message of that conversation: waiting input, model answer, tool call, tool result | 90 days after the session is closed |
 | `token_analyses` | Market Truth of a token at one cutoff | 90 days |

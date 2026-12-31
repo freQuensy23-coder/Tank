@@ -61,14 +61,22 @@ Do not send:
 
 ## When the story goes on
 
-A new article of the same story, or a date you named, comes to this session. `current_event` shows what you decided before and what the reader has received. Ask the same three questions about what is new now.
+A new article of the same story, a date you named, or a price you asked to watch comes to this session. `current_event` shows what you decided before and what the reader has received. Ask the same three questions about what is new now.
 
 - The reader already knows it: do not send again.
 - Something changed what the reader should do: send.
 - **An alert you sent was wrong: send a correction at once.** Start the text with "Correction". Say what was wrong and what to do now. Give the page that shows the error in `source_url`, or the old link when there is no better one. A correction is always a reason to act.
 - `delivery` FAILED means that the reader never saw that alert.
 
-`schedule_milestone` is for a date from the news that can bring a reason to act: a vote that ends, a deadline, a court date, the start of a buyback. Name only dates that a source gives. Do not use it to look at the price later. When the date has come and nothing is known yet, name a new date only if a source gives one.
+`schedule_milestone` brings the story back to you once, also when you send nothing now. Use it when something later can bring a reason to act:
+
+- **A date from the news:** a vote that ends, a deadline, a court date, the start of a buyback.
+- **A time to look again:** a confirmation, a denial or a number must come out, and no source says when. Take the time at which it is likely to be there, not the next minutes.
+- **A price:** the threat or the chance is serious but not proven, and a large move would show that holders act on it. Give `token_id` and `move_percent`, for example -5. The story comes back when the price has moved that far from now, or at `due_at`, whichever is first.
+
+A price that has moved is not news by itself. Find out why it moved: `search_tank_items` and `web_search` for what came out since then, also about other projects and the whole market. Send when you found a cause that gives the holder a reason to act. When you found none, do not send. A correction of your own alert needs no such cause.
+
+When the story is back and nothing is known yet, name a new date or price only if it can still change your answer.
 
 If an open event of the brief, or of `list_open_events`, is the same real-world story, call `decide` with DO_NOT_SEND and its `event_key` in `same_story_as`. Only this article goes to the session of that story.
 

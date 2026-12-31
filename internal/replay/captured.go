@@ -194,7 +194,7 @@ func (r *run) receiveNews(ctx context.Context, session rows.Session, now time.Ti
 		}
 		var err error
 		if m.item == "" {
-			err = r.receiveDate(ctx, m.at)
+			err = r.receiveDate(ctx, m.at, m.date)
 		} else {
 			err = r.receiveItem(ctx, session, m.kind, r.c.itemID(m.item))
 		}
@@ -213,11 +213,18 @@ func (r *run) receiveItem(ctx context.Context, session rows.Session, kind contra
 	})
 }
 
-func (r *run) receiveDate(ctx context.Context, at time.Time) error {
+func (r *run) receiveDate(ctx context.Context, at time.Time, name string) error {
 	return r.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 		due, err := eventsdb.DueMilestones(ctx, tx, at)
 		if err != nil {
 			return err
+		}
+		if name != "" {
+			priced, err := eventsdb.PricedMilestones(ctx, tx, at)
+			if err != nil {
+				return err
+			}
+			due = slices.DeleteFunc(append(due, priced...), func(m rows.Milestone) bool { return m.Text != name })
 		}
 		if len(due) == 0 {
 			return diverge(notFired)

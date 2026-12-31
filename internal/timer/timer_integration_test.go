@@ -90,7 +90,22 @@ type fixture struct {
 	*journal
 	env      *testkit.Env
 	sessions *sessions
+	market   market
 	timer    *Timer
+}
+
+type market struct {
+	percent float64
+	unknown bool
+	fail    error
+	asked   []string
+}
+
+func (m *market) Since(_ context.Context, token string, since, now time.Time) (float64, bool, error) {
+	m.asked = append(m.asked, token+" "+since.Format("15:04")+" "+now.Format("15:04"))
+	failed := m.fail
+	m.fail = nil
+	return m.percent, !m.unknown, failed
 }
 
 func newFixture(t *testing.T, steps ...workloop.Step) *fixture {
@@ -105,7 +120,7 @@ func newFixture(t *testing.T, steps ...workloop.Step) *fixture {
 func (f *fixture) restart(steps ...workloop.Step) {
 	f.Helper()
 	timer, err := New(Deps{
-		Store: f.env.Store, Gen: f.env.Gen, Clock: f.env.Clock, Sessions: f.sessions, Steps: steps,
+		Store: f.env.Store, Gen: f.env.Gen, Clock: f.env.Clock, Sessions: f.sessions, Moves: &f.market, Steps: steps,
 		Log: slog.New(slog.NewTextHandler(f.journal, nil)),
 	})
 	must(f, err)

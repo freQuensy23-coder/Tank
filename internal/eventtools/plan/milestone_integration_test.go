@@ -115,6 +115,49 @@ func TestPort_test_milestone_exact_escalation_window(t *testing.T) {
 	}
 }
 
+func priced(due time.Time, percent float64) record.Record {
+	args := milestone("Holders sell", due, "")
+	args["token_id"], args["move_percent"] = scenario.Token, percent
+	return args
+}
+
+func TestAPriceIsKeptWithItsDate(t *testing.T) {
+	w := scenario.New(t)
+	due := testkit.Now().Add(48 * time.Hour)
+	w.Accepted(milestoneTool, priced(due, -5))
+	w.Accepted(milestoneTool, priced(due, -5))
+	found := w.Milestones(scenario.Event)
+	if len(found) != 1 || *found[0].TokenID != scenario.Token || *found[0].MovePercent != -5 {
+		t.Fatalf("%+v", found)
+	}
+	w.Accepted(milestoneTool, priced(due, -10))
+	if got := statuses(w); !slices.Contains(got, rows.MilestoneCancelled) || len(got) != 2 {
+		t.Fatal(got)
+	}
+}
+
+func TestAPriceConditionThatMakesNoSenseIsRefused(t *testing.T) {
+	w := scenario.New(t)
+	soon := testkit.Now().Add(48 * time.Hour)
+	alone := priced(soon, -5)
+	delete(alone, "token_id")
+	const outOfRange = "move_percent must be from 3 to 90, or from -90 to -3"
+	for reason, args := range map[string][]record.Record{
+		"token_id and move_percent go together": {alone},
+		outOfRange:                              {priced(soon, 2.9), priced(soon, -91), priced(soon, 0)},
+		"A price is watched for at most 7 days: give an earlier due_at": {priced(testkit.Now().Add(7*24*time.Hour+time.Second), -5)},
+	} {
+		for _, one := range args {
+			if result := w.Dispatch(milestoneTool, one); result.Status != rows.ToolRefused || result.Reason != reason {
+				t.Errorf("%v: %+v", one, result)
+			}
+		}
+	}
+	if w.Count("milestones") != 0 {
+		t.Fatal(w.Milestones(scenario.Event))
+	}
+}
+
 func TestTwoDatesOfOneMilestoneAtOnceLeaveOne(t *testing.T) {
 	w := scenario.New(t)
 	soon := testkit.Now().Add(6 * time.Hour)

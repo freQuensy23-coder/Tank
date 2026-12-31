@@ -80,6 +80,7 @@ type message struct {
 	at   time.Time
 	kind contracts.InputKind
 	item string
+	date string
 }
 
 type call struct {

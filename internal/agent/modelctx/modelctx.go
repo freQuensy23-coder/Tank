@@ -14,7 +14,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 type ContractPort interface {
@@ -71,7 +70,7 @@ func (c *Context) Message(
 	for _, own := range []string{"milestone_id", "news_key", "spent_seconds", "used"} {
 		delete(message, own)
 	}
-	last, err := instruction(kind, news.Why, record.Str(message, "text"), s.TurnStartedAt.Add(c.limits.Left(news)))
+	last, err := instruction(kind, news.Why, message, s.TurnStartedAt.Add(c.limits.Left(news)))
 	if err != nil {
 		return "", err
 	}
@@ -110,7 +109,7 @@ func (c *Context) content(
 		}
 	}
 	if date := milestoneOf(story.Milestones, news.MilestoneID); date != nil && news.Kind == string(contracts.Continue) {
-		content["milestone"] = record.Record{"text": date.Text, "due_at": timeprec.ISO(date.DueAt)}
+		content["milestone"] = eventdom.MilestoneView(*date)
 	}
 	return content, nil
 }
