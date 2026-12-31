@@ -82,6 +82,23 @@ func TestLaterAlertsAnswerTheFirstDeliveredOne(t *testing.T) {
 	same(t, w.threads(), []any{nil, 501, 501, nil})
 }
 
+func TestAnAlertIsSentWhenTheFirstOneWasDeletedInTelegram(t *testing.T) {
+	w := newWorld(t)
+	first := w.publish("E1", "one")
+	w.run()
+	w.until(first, "SENT/1")
+	w.answers(func(c call, _ int) (int, string) {
+		reply, _ := c.body["reply_parameters"].(map[string]any)
+		if reply != nil && reply["allow_sending_without_reply"] != true {
+			return refuse(400)
+		}
+		return 0, ""
+	})
+	second := w.publish("E1", "Correction: one was wrong")
+	w.until(second, "SENT/1")
+	same(t, w.threads(), []any{nil, 501})
+}
+
 func TestTheThreadGoesOnAfterAMerge(t *testing.T) {
 	w := newWorld(t)
 	first := w.publish("E1", "one")

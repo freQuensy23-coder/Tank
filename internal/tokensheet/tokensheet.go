@@ -186,9 +186,9 @@ func (s *Service) Propose(
 	if event == nil {
 		return nil, fault.Value("Token-context changes must cite the current recorded event")
 	}
-	expansion := record.Truthy(args["user_requested_expansion"])
+	expansion := record.Truthy(args["reader_requested_expansion"])
 	if expansion && call.Trigger != contracts.UserQuestion {
-		return nil, fault.Value("Extra sections or additions require an explicit user follow-up")
+		return nil, fault.Value("Extra sections or additions require an explicit follow-up of the reader")
 	}
 	if !expansion && !slices.Contains(event.TokenIDs, tokenID) {
 		return nil, fault.Value("The current event must affect this token")
@@ -250,7 +250,7 @@ func checkReplacement(tokenID, before, after string, expansion bool) error {
 	}
 	if !expansion {
 		if pytext.Strip(before) == "" {
-			return fault.Value("Adding initial research requires an explicit user follow-up")
+			return fault.Value("Adding initial research requires an explicit follow-up of the reader")
 		}
 		if err := checkAutomaticEdit(before, after); err != nil {
 			return err

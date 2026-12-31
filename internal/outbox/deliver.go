@@ -173,7 +173,7 @@ func (l *lane) sendAnswer(ctx context.Context, row rows.TelegramMessage) (delive
 	if err := json.Unmarshal(row.Content, &content); err != nil {
 		return delivered{}, err
 	}
-	message := contracts.TextMessage{ChatID: row.ChatID, Text: content.Text, ReplyTo: row.ReplyTo, AllowMissingReply: true}
+	message := contracts.TextMessage{ChatID: row.ChatID, Text: content.Text, ReplyTo: row.ReplyTo, LongWait: true}
 	if len(content.Entities) > 0 {
 		if err := json.Unmarshal(content.Entities, &message.Entities); err != nil {
 			return delivered{}, err
@@ -202,7 +202,7 @@ func (l *lane) sendFile(ctx context.Context, row rows.TelegramMessage) (delivere
 	}
 	sent, err := arrived(l.Client.SendDocument(ctx, contracts.FileMessage{
 		ChatID: row.ChatID, Filename: content.Filename, ContentType: content.MIME, Content: data,
-		Caption: tgformat.UTF16Prefix(content.Caption, captionLimit), ReplyTo: row.ReplyTo, AllowMissingReply: true,
+		Caption: tgformat.UTF16Prefix(content.Caption, captionLimit), ReplyTo: row.ReplyTo, LongWait: true,
 	}))
 	sent.file = content.Path
 	return sent, err

@@ -225,7 +225,7 @@ func (h *Handler) route(ctx context.Context, asked question) (target, error) {
 			return target{}, err
 		}
 		to.session = &session
-	case rows.TelegramQuestion:
+	case rows.TelegramQuestion, rows.TelegramNotice:
 	default:
 		to.session = nil
 	}

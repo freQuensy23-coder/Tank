@@ -34,7 +34,7 @@ type TextMessage struct {
 	Text, ParseMode     string
 	Entities            []MessageEntity
 	ReplyTo             *int64
-	AllowMissingReply   bool
+	LongWait            bool
 	DisableNotification bool
 }
 
@@ -44,7 +44,7 @@ type FileMessage struct {
 	Content               []byte
 	Caption, ParseMode    string
 	ReplyTo               *int64
-	AllowMissingReply     bool
+	LongWait              bool
 	ReplyMarkup           json.RawMessage
 }
 

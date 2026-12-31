@@ -117,7 +117,8 @@ BEGIN
     SELECT item_id FROM tank.items WHERE status = 'WITH_AGENT' AND event_id IS NULL
     UNION
     SELECT r.item_id FROM tank.telegram_messages t CROSS JOIN LATERAL (
-      SELECT x.item_id FROM tank.event_items x WHERE x.event_id = t.event_id
+      SELECT x.item_id FROM tank.event_items x JOIN tank.items i USING (item_id)
+      WHERE x.event_id = t.event_id AND i.status <> 'EVIDENCE'
       ORDER BY x.created_at DESC, x.reading_id COLLATE "C" DESC LIMIT 1) r
     WHERE t.kind = 'CARD' AND t.status = 'PENDING' AND t.decision_id IS NULL) found;
 
@@ -181,7 +182,7 @@ BEGIN
       ORDER BY s.opened_at DESC, s.session_id COLLATE "C" LIMIT 1)),
     'alert:' || c.event_id || ':' || c.version,
     (SELECT x.item_id FROM tank.event_items x JOIN tank.items i USING (item_id)
-     WHERE x.event_id = c.event_id AND i.observed_at <= c.created_at
+     WHERE x.event_id = c.event_id AND i.status <> 'EVIDENCE' AND i.observed_at <= c.created_at AND x.created_at <= c.created_at
      ORDER BY i.observed_at DESC, i.item_id COLLATE "C" LIMIT 1),
     true, coalesce(c.body->>'text', ''), c.body->'source'->>'url', 'No reason was recorded.',
     coalesce(c.model, 'unknown'), coalesce(c.prompt_version, 'unknown'), c.build, c.created_at
@@ -195,7 +196,8 @@ BEGIN
   INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, send, reason, model, prompt_version, build, created_at)
   SELECT 'DEC-' || i.item_id, i.event_id, i.session_id, 'item:' || i.item_id, i.item_id, false,
     coalesce(nullif(regexp_replace(i.outcome, '^NO_EVENT: ?', ''), ''), 'No reason was recorded.'),
-    s.model, s.prompt_version, 'unknown', s.last_input_at
+    s.model, s.prompt_version, 'unknown', coalesce((SELECT max(m.created_at) FROM tank.agent_messages m
+      WHERE m.session_id = i.session_id AND m.kind = 'INPUT' AND split_part(m.dedup_key, ':', 2) = i.item_id), s.last_input_at)
   FROM tank.items i JOIN tank.agent_sessions s USING (session_id)
   WHERE i.status = 'DONE' AND i.event_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM tank.decisions d WHERE d.item_id = i.item_id)
@@ -261,7 +263,7 @@ BEGIN
   UPDATE tank.telegram_messages SET kind = 'CARD' WHERE kind = 'ALERT';
 
   -- H6 what the old release reads about a story and an article
-  UPDATE tank.events e SET class = 'LOW' WHERE e.class IS NULL AND EXISTS (SELECT 1 FROM tank.items i WHERE i.event_id = e.event_id)
+  UPDATE tank.events e SET class = 'LOW' WHERE e.class IS NULL
     AND NOT EXISTS (SELECT 1 FROM tank.event_items x WHERE x.event_id = e.event_id);
   UPDATE tank.items i SET outcome = 'NO_EVENT: ' || d.reason
   FROM tank.decisions d WHERE d.item_id = i.item_id AND NOT d.send AND i.status = 'DONE' AND i.outcome IS NULL

@@ -17,14 +17,21 @@ INSERT INTO tank.items (item_id, source_id, external_id, title, observed_at, sta
   ('ITM-5', 's', '5', 'running', now(), 'WITH_AGENT', 'SES-5', NULL, .9),
   ('ITM-6', 's', '6', 'junk', now(), 'DONE', 'SES-6', 'NO_EVENT: old news', .9),
   ('ITM-7', 's', '7', 'waits', now(), 'WITH_AGENT', 'SES-1', NULL, .9),
-  ('ITM-8', 's', '8', 'fresh', now(), 'NEW', NULL, NULL, NULL);
-INSERT INTO tank.event_items (reading_id, event_id, item_id, link) VALUES
-  ('OBS-1', 'EVT-1', 'ITM-1', 'ORIGIN'), ('OBS-2', 'EVT-2', 'ITM-2', 'ORIGIN'), ('OBS-3', 'EVT-3', 'ITM-3', 'ORIGIN');
+  ('ITM-8', 's', '8', 'fresh', now(), 'NEW', NULL, NULL, NULL),
+  ('WEB-1', 'WEB', 'w1', 'a page read for card one', now() - interval '10min', 'EVIDENCE', 'SES-1', NULL, NULL),
+  ('WEB-2', 'WEB', 'w2', 'a page read for card two', now() - interval '10min', 'EVIDENCE', 'SES-2', NULL, NULL),
+  ('ITM-9', 's', '9', 'told after card one', now() - interval '50min', 'DONE', 'SES-1', NULL, .9);
+INSERT INTO tank.event_items (reading_id, event_id, item_id, link, created_at) VALUES
+  ('OBS-1', 'EVT-1', 'ITM-1', 'ORIGIN', now() - interval '20min'), ('OBS-2', 'EVT-2', 'ITM-2', 'ORIGIN', now() - interval '20min'),
+  ('OBS-3', 'EVT-3', 'ITM-3', 'ORIGIN', now() - interval '9d'), ('OBS-4', 'EVT-1', 'WEB-1', 'STATE_UPDATE', now() - interval '5min'),
+  ('OBS-5', 'EVT-2', 'WEB-2', 'STATE_UPDATE', now() - interval '5min'), ('OBS-6', 'EVT-1', 'ITM-9', 'CORROBORATION', now() + interval '1min');
 INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content) VALUES
   ('SES-1', 1, 'INPUT', 'item:ITM-1', '{}'), ('SES-1', 2, 'INPUT', 'research:EVT-1', '{}'),
   ('SES-1', NULL, 'INPUT', 'item:ITM-7', '{}'), ('SES-1', NULL, 'INPUT', 'watch:CND-1', '{}'), ('SES-1', NULL, 'INPUT', 'telegram:77', '{}'),
   ('SES-2', 1, 'INPUT', 'watch:CND-6', '{}'), ('SES-2', NULL, 'INPUT', 'wake:CND-4:1', '{}'),
-  ('SES-4', 1, 'INPUT', 'telegram:5', '{}'), ('SES-5', 1, 'INPUT', 'item:ITM-5', '{}'), ('SES-6', 1, 'INPUT', 'item:ITM-6', '{}');
+  ('SES-4', 1, 'INPUT', 'telegram:5', '{}'), ('SES-5', 1, 'INPUT', 'item:ITM-5', '{}');
+INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content, created_at) VALUES
+  ('SES-6', 1, 'INPUT', 'item:ITM-6', '{}', now() - interval '3h'), ('SES-6', 2, 'INPUT', 'telegram:6', '{}', now());
 INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, due_at, expires_at, status, fired_at, created_at, every_min) VALUES
   ('CND-1', 'EVT-1', NULL, 'MILESTONE', 'ANALYST', 'vote', NULL, now(), now() + interval '2h', 'FIRED', now(), now(), NULL),
   ('CND-2', 'EVT-1', NULL, 'MILESTONE', 'ANALYST', 'unlock', NULL, now() + interval '3d', now() + interval '4d', 'ARMED', NULL, now(), NULL),

@@ -17,8 +17,7 @@ const (
 		"(c) what you would need to make progress (a missing credential, a corrected input, an upstream service to " +
 		"recover), then end the turn instead of looping; about news, decide first with what you know."
 
-	outputFiles = "Files you write under `/mnt/session/outputs/` persist after the session ends and are downloadable by " +
-		"the user from the session's Files panel. Use this path for final artifacts the user should keep (reports, " +
-		"exports, generated docs, packaged code). Files written anywhere else (e.g. `/workspace/`) are scratch — they " +
-		"may be lost on container recycle and are not user-accessible."
+	outputFiles = "Files under `/workspace/` and `/mnt/session/outputs/` stay when the container is replaced; files anywhere " +
+		"else are lost. `/mnt/session/outputs/` is for files that send_telegram_file sends to the reader as a part of an answer; " +
+		"the reader sees no other file."
 )

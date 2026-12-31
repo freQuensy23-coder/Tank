@@ -134,13 +134,15 @@ FROM tank.agent_sessions s JOIN tank.events e ON e.event_id = s.event_id WHERE s
 		{"T4 dates", milestones, "CND-1 ARMED, CND-2 ARMED, CND-5 FIRED, CND-6 ARMED"},
 		{"T4 no watch is armed", watches, "CND-1 CANCELLED, CND-2 CANCELLED, CND-3 CANCELLED, CND-4 CANCELLED, CND-5 CONFIRMED, CND-6 CANCELLED"},
 		{"T5 only the question still waits", waitingInputs, "telegram:77"},
-		{"T6 the story of an article", `SELECT string_agg(item_id || ' ' || event_id, ', ' ORDER BY item_id) FROM tank.items`, "ITM-1 EVT-1, ITM-3 EVT-3, ITM-6 EVT-6"},
+		{"T6 the story of an article", `SELECT string_agg(item_id || ' ' || event_id, ', ' ORDER BY item_id) FROM tank.items`,
+			"ITM-1 EVT-1, ITM-3 EVT-3, ITM-6 EVT-6, ITM-9 EVT-1, WEB-1 EVT-1, WEB-2 EVT-2"},
 		{"T7 delivered cards are decisions", `SELECT string_agg(concat_ws(' ', decision_id, session_id, news_key, item_id, text, source_url), ', ' ORDER BY decision_id) FROM tank.decisions WHERE send`,
 			"DEC-EVT-1-1 SES-1 alert:EVT-1:1 ITM-1 card one https://x, DEC-EVT-3-1 SES-3 alert:EVT-3:1 ITM-3 card three"},
 		{"T7 their messages are alerts, the unsent one is gone", messages, "ALERT card:EVT-1:1 DEC-EVT-1-1 SENT 10, ALERT card:EVT-3:1 DEC-EVT-3-1 SENT 11"},
 		{"T7 a closed session where there was none", `SELECT status || ' ' || status_reason || ' ' || event_id FROM tank.agent_sessions WHERE session_id = 'SES-3'`, "CLOSED RETENTION EVT-3"},
 		{"T8 other finished articles", `SELECT string_agg(concat_ws(' ', decision_id, event_id, session_id, news_key, item_id, reason), ', ' ORDER BY decision_id) FROM tank.decisions WHERE NOT send`,
-			"DEC-ITM-6 EVT-6 SES-6 item:ITM-6 ITM-6 old news"},
+			"DEC-ITM-6 EVT-6 SES-6 item:ITM-6 ITM-6 old news, DEC-ITM-9 EVT-1 SES-1 item:ITM-9 ITM-9 No reason was recorded."},
+		{"T8 dated when the article reached the agent", `SELECT date_trunc('hour', now() - created_at)::text FROM tank.decisions WHERE item_id = 'ITM-6'`, "03:00:00"},
 		{"T9 no invalidated story", `SELECT string_agg(event_id, ' ' ORDER BY event_id) FROM tank.events WHERE lifecycle = 'CLOSED'`, "EVT-3 EVT-5 EVT-6 EVT-7"},
 		{"T9 an order ends", `SELECT string_agg((expires_at - anchor)::text, ' ') FROM tank.capture_targets`, "3 days"},
 	})
@@ -168,7 +170,7 @@ func TestRowsOfThisReleaseAreHandedBackAndTakenOverAgain(t *testing.T) {
 			"CARD card:EVT-1:1 DEC-EVT-1-1 SENT 10, CARD card:EVT-3:1 DEC-EVT-3-1 SENT 11, CARD card:EVT-N1:1 DEC-A PENDING, CARD card:EVT-1:2 DEC-C SENT 21"},
 		{"H5 with frozen texts", `SELECT string_agg(concat_ws(' ', event_id, version, session_id, body->>'text', body->'source'->>'url'), ', ' ORDER BY event_id, version)
 FROM tank.cards WHERE kind = 'FULL' AND class = 'MATERIAL'`, "EVT-1 2 SES-1 later alert https://q, EVT-N1 1 SES-N1 alert text https://p"},
-		{"H6 stories have a class", `SELECT string_agg(event_id, ' ' ORDER BY event_id) FROM tank.events WHERE class = 'LOW'`, "EVT-2 EVT-3 EVT-4 EVT-6 EVT-N1 EVT-N3"},
+		{"H6 stories have a class", `SELECT string_agg(event_id, ' ' ORDER BY event_id) FROM tank.events WHERE class = 'LOW'`, "EVT-2 EVT-3 EVT-4 EVT-5 EVT-6 EVT-7 EVT-N1 EVT-N2 EVT-N3 EVT-N4"},
 		{"H6 articles without a message", `SELECT string_agg(item_id || ' ' || outcome, ', ' ORDER BY item_id) FROM tank.items`, "ITM-6 NO_EVENT: old news, ITM-N3 NO_EVENT: not new"},
 	})
 	changesNothing(t, s, "hand_back")
@@ -179,7 +181,7 @@ FROM tank.cards WHERE kind = 'FULL' AND class = 'MATERIAL'`, "EVT-1 2 SES-1 late
 		{"no watch is armed", `SELECT count(*)::text FROM tank.watches WHERE status = 'ARMED'`, "0"},
 		{"the same alerts have the same decisions", messages,
 			"ALERT card:EVT-1:1 DEC-EVT-1-1 SENT 10, ALERT card:EVT-3:1 DEC-EVT-3-1 SENT 11, ALERT card:EVT-N1:1 DEC-A PENDING, ALERT card:EVT-1:2 DEC-C SENT 21"},
-		{"no decision is new", `SELECT string_agg(decision_id, ' ' ORDER BY decision_id COLLATE "C") FROM tank.decisions`, "DEC-A DEC-B DEC-C DEC-EVT-1-1 DEC-EVT-3-1 DEC-ITM-6"},
+		{"no decision is new", `SELECT string_agg(decision_id, ' ' ORDER BY decision_id COLLATE "C") FROM tank.decisions`, "DEC-A DEC-B DEC-C DEC-EVT-1-1 DEC-EVT-3-1 DEC-ITM-6 DEC-ITM-9"},
 	})
 	changesNothing(t, s, "take_over")
 }

@@ -24,7 +24,7 @@ const (
 
 	noText          = "(без текста)"
 	unavailableFile = "файл недоступен"
-	closingLine     = "Твоё последнее сообщение в этом ходе уйдёт пользователю ответом в Telegram; " +
+	closingLine     = "Твоё последнее сообщение в этом ходе уйдёт читателю ответом в Telegram; " +
 		"файл можно отправить тулом send_telegram_file."
 
 	referenceLimit = 1024
@@ -35,7 +35,7 @@ const (
 	reasonUnmatched   = "UNMATCHED"
 	reasonArchived    = "ARCHIVED"
 	reasonNoSession   = "NO_SESSION"
-	reasonFiltered    = "JEV_REJECTED"
+	reasonFiltered    = "FILTERED_OUT"
 	reasonNotReceived = "NOT_YET_RECEIVED"
 	reasonFailed      = "PROCESSING_FAILED"
 	reasonExpired     = "PROCESSING_EXPIRED"
@@ -61,7 +61,7 @@ func questionText(reference, itemID, text string, files []attached) string {
 		if place == "" {
 			place = unavailableFile
 		}
-		lines = append(lines, fmt.Sprintf("Пользователь приложил файл %s (%d байт): %s.", file.filename, file.size, place))
+		lines = append(lines, fmt.Sprintf("Читатель приложил файл %s (%d байт): %s.", file.filename, file.size, place))
 	}
 	return strings.Join(append(lines, closingLine), "\n\n")
 }

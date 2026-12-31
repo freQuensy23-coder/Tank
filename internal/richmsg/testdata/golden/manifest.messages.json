@@ -7,7 +7,8 @@
   "files": {
     "rich.jsonl.gz": {
       "cases": 30,
-      "sha256": "1c5d60bf96d3523710da0a97a0f6b1aacf63e055a4a2f94ddd33f4aab5b38950"
+      "sha256": "5e426e868e9bf24d33bf29614694c74040eb41275fc827edc2f7a6bc205aa3e3",
+      "recorded": "content without the retired card, 2027-01, one decision per news item"
     }
   }
 }

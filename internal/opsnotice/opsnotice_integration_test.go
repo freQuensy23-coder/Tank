@@ -425,6 +425,9 @@ func TestHeartbeatCountsWork(t *testing.T) {
 	w.news("S2", "item:1", nil, morning.Add(-90*time.Second))
 	w.news("S3", "item:2", nil, morning.Add(-time.Hour))
 	w.exec(`UPDATE tank.agent_sessions SET status = 'CLOSED', closed_at = now() WHERE session_id = 'S3'`)
+	w.session("S4", "", nil)
+	w.news("S4", "item:5", pointer(1), minutesAgo(300))
+	w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', closed_at = now() WHERE session_id = 'S4'`)
 	w.exec(`INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, next_attempt_at, scoring_calls,
 		scoring_tokens_in, scoring_tokens_out, scored_at) VALUES
 		('a', 'S16', 'a', now(), 'NEW', $1::timestamptz - interval '61.5 s', 0, 0, 0, NULL),

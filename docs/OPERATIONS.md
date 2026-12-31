@@ -163,7 +163,7 @@ docker exec tank-tank-1 tank sources recapture S05 https://www.federalreserve.go
 ## Review, replay, calibration
 
 - `tank review list` shows the decisions with their reasons and the delivery of the alerts ([REVIEW.md](REVIEW.md)).
-- `tank calibrate` scores labeled items and proposes cutoffs ([OFFLINE_CALIBRATION.md](OFFLINE_CALIBRATION.md)). By decision of the user of 2026-10-20 both cutoffs stay at the uncalibrated 0.5 until Tank has collected real news to label ([todo.md](../todo.md)).
+- `tank calibrate` scores labeled items and proposes cutoffs ([OFFLINE_CALIBRATION.md](OFFLINE_CALIBRATION.md)). By decision of the operator of 2026-10-20 both cutoffs stay at the uncalibrated 0.5 until Tank has collected real news to label ([todo.md](../todo.md)).
 - `tank dry-run` shows what Tank would decide about past news. It runs only on a development machine, never on this host ([TESTING.md](TESTING.md#dry-run)).
 - `tank replay CASE` runs a case with the clock of the past (03 §11.1). It needs the database `tank_replay` with the current schema and no rows. A step of a workflow empties it, because Tank has no right to change a schema; `scripts/deploy/replay.sh` does the work on the host. The Compose service `replay` runs the command with the session containers on `replay-net`; it takes the case file and `--database-url`, the address of `tank_replay`. The command refuses the production database and a database that is not empty. It creates a ClickHouse database for its market rows and drops it at the end.
 

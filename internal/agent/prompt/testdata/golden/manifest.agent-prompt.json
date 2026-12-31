@@ -3,7 +3,8 @@
   "files": {
     "prompt.jsonl.gz": {
       "cases": 2,
-      "sha256": "ea124e730793119a706c710f76e9ed8e8db9270521e188fc5066c6fb13d6e74a"
+      "sha256": "4ed73136988f877fa8ebd521fbe94c0480f25c369996400e038995a6a9f6449d",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

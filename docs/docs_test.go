@@ -148,10 +148,23 @@ func TestTheSkillAsksForOneDecision(t *testing.T) {
 	skill := read(t, "config/skills/tank-event-analyst/SKILL.md")
 	for _, wanted := range []string{
 		"1. **Is it new?**", "2. **Is it true?**", "3. **Is it a reason to act?**", "End with one call of `decide`.",
-		"DO_NOT_SEND", "`same_story_as`", "`schedule_milestone`", "Start the text with \"Correction\"",
+		"DO_NOT_SEND", "except to send a correction or an alert", "**An alert you sent was wrong: send a correction at once.**",
+		"`same_story_as`", "`schedule_milestone`", "Start the text with \"Correction\"",
 	} {
 		if !strings.Contains(skill, wanted) {
 			t.Errorf("the skill does not say %q", wanted)
+		}
+	}
+}
+
+func TestTheAnalystReadsAboutAReaderAndNoUser(t *testing.T) {
+	user := regexp.MustCompile(`(?i)\buser(s|'s|_requested\w*)?\b`)
+	for _, name := range skillFiles(t) {
+		if !strings.Contains(name, "tank-event-analyst") {
+			continue
+		}
+		if found := user.FindString(read(t, name)); found != "" {
+			t.Errorf("%s says %q", name, found)
 		}
 	}
 }

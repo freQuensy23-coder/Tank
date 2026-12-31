@@ -209,6 +209,14 @@ func TestFailedPagesDoNotEndTheWork(t *testing.T) {
 	}
 }
 
+func TestTheRulesSpeakOfAReaderAndNoUser(t *testing.T) {
+	for _, rule := range []string{rules, singleCommands, stopRepeating, outputFiles} {
+		if strings.Contains(strings.ToLower(rule), "user") {
+			t.Errorf("a rule names a user: %q", rule)
+		}
+	}
+}
+
 func TestToolsKeepTheOrderOfTheProvider(t *testing.T) {
 	var names []string
 	for _, tool := range bundle(t, frozenFiles(t), sandboxTools(t)).Tools {

@@ -306,7 +306,7 @@ Each requirement describes behavior the reader or the operator can observe or a 
 | FR-A-01 | Tank never acts and gives no automatic trading signal. An alert says in plain words what the agent would do and until when; the reader decides. |
 | FR-A-02 | One decision to send MUST give exactly one message (§7.1) of at most 900 characters and a link. No report follows it. A decision not to send gives nothing in "Tank Alerts". |
 | FR-A-03 | Later news of a story MUST be decided again by the same three questions, with the earlier decisions and the delivered alerts in view: what the reader already knows is not new. A later alert is a reply to the first delivered alert of the story. |
-| FR-A-04 | When an alert turns out wrong or no longer true, the agent MUST send a correction at once: an alert that starts with "Correction" and says what was wrong and what to do now. |
+| FR-A-04 | When an alert turns out wrong, the agent MUST send a correction at once: an alert that starts with "Correction" and says what was wrong and what to do now. |
 | FR-A-05 | The agent MAY name dates that a source gives and that can bring a reason to act, also for a story without an alert. A date comes back to the session once, when it is due, and is decided like an article. It is not a way to look at the price later. |
 | FR-A-06 | Every alert and every answer MUST follow the hard rules in §8. The reviewer checks them in the daily review (V0-H). |
 | FR-A-07 | A decision MUST never be edited. It is kept with its reason, its source and its delivery status; a correction is a new decision. |
@@ -354,7 +354,7 @@ The first alert of a story stands alone. Every later alert of the story, a corre
 | MESSAGE NOT HANDLED | An article or a date ended without a decision (FR-A-08) | Which kind of message, the story and the class of the error. |
 | DECISION ON A DATE | A date that had come was decided; it has no material and so no processing card | The story, the date, the decision and its reason. |
 
-A reply in "Tank Ops" to the card of a material reaches the agent that handled it (FR-P-03); a reply to a notice that concerns no material, such as the heartbeat, gets a short explanation.
+A reply in "Tank Ops" to the card of a material, or to a notice about a decision on a date or a message that was not handled, reaches the agent of that story (FR-P-03); a reply to a notice that concerns no story, such as the heartbeat, gets a short explanation.
 
 ### 7.3 Evidence
 
@@ -450,6 +450,6 @@ Social/narrative scoring (virality, community spread); persistent narrative trac
 
 ## Addendum: Token research context and approvals (2026-11-11)
 
-Each registered token has a research fact sheet kept exclusively in PostgreSQL and mounted as a read-only Markdown file in every new session container; a missing fact sheet is an empty file. Once an agent identifies which tokens a news item affects, it must read those files before assessing the news.
+Each registered token has a research fact sheet kept exclusively in PostgreSQL and mounted as a read-only Markdown file in every new session container; a missing fact sheet is an empty file. Once an agent identifies which tokens a news item affects, it must read those files in its research; news that is plainly junk is dropped without them.
 
-Agents may propose editing a token fact sheet only when significant verified news changes previously recorded facts. The replacement must remove stale claims, substitute current verified information, and preserve structure. Agents must never append sections or extra research automatically; explicit user follow-ups may authorize expansions. A proposal does not change data until a Tank Ops administrator approves it from a message showing a one-sentence explanation, a GitHub-style visual diff and Approve/Agree buttons. A stale proposal must fail without merging or applying changes. New sessions receive approved revisions; active sessions keep their original snapshots.
+Agents may propose editing a token fact sheet only when significant verified news changes previously recorded facts. The replacement must remove stale claims, substitute current verified information, and preserve structure. Agents must never append sections or extra research automatically; explicit follow-ups of the reader may authorize expansions. A proposal does not change data until a Tank Ops administrator approves it from a message showing a one-sentence explanation, a GitHub-style visual diff and Approve/Agree buttons. A stale proposal must fail without merging or applying changes. New sessions receive approved revisions; active sessions keep their original snapshots.

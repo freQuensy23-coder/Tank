@@ -29,6 +29,7 @@ func TestRoutingFindsTheSessionOfEveryKindOfMessage(t *testing.T) {
 	w.sent(rows.TelegramAnswer, alertsChat, 104, ptr("E1"), nil, ptr("S1"), rows.AnswerContent{Text: "a"})
 	w.sent(rows.TelegramFile, opsChat, 105, ptr("E1"), nil, ptr("S1"), rows.FileContent{Filename: "f"})
 	w.sent(rows.TelegramAnswer, opsChat, 106, nil, ptr("I1"), nil, rows.AnswerContent{Text: "refusal"})
+	w.sent(rows.TelegramNotice, opsChat, 107, ptr("E1"), nil, ptr("S1"), rows.NoticeContent{Text: "Решение по дате"})
 	for i, c := range []struct {
 		chat, replied int64
 		session       string
@@ -40,6 +41,7 @@ func TestRoutingFindsTheSessionOfEveryKindOfMessage(t *testing.T) {
 		{alertsChat, 104, "S1 E1 -"},
 		{opsChat, 105, "S1 E1 -"},
 		{opsChat, 106, "S1 E1 I1"},
+		{opsChat, 107, "S1 E1 -"},
 	} {
 		id := w.receive(message(c.chat, 200+int64(i), c.replied, object{"text": "Почему?"}))
 		w.handle()
@@ -49,7 +51,7 @@ func TestRoutingFindsTheSessionOfEveryKindOfMessage(t *testing.T) {
 		}
 		same(t, w.answers(id), "")
 	}
-	same(t, w.called("sendChatAction"), 7)
+	same(t, w.called("sendChatAction"), 8)
 	own := w.receive(message(opsChat, 300, 202, object{"text": "Ещё"}))
 	w.handle()
 	same(t, w.state(own), "HANDLED S1 E1 I1 - 0")
@@ -72,7 +74,7 @@ func TestRoutingRefusesWithTheReason(t *testing.T) {
 		chat, replied int64
 		text, state   string
 	}{
-		{opsChat, 100, opsFilteredText, "REFUSED - - I1 JEV_REJECTED 0"},
+		{opsChat, 100, opsFilteredText, "REFUSED - - I1 FILTERED_OUT 0"},
 		{opsChat, 101, opsWaitingText, "REFUSED - - I2 NOT_YET_RECEIVED 0"},
 		{opsChat, 102, "Продолжить нельзя: агент не получал этот материал (ошибка обработки). Сессии по нему нет.", "REFUSED - - I3 PROCESSING_FAILED 0"},
 		{opsChat, 103, "Продолжить нельзя: агент не получал этот материал (истёк срок обработки). Сессии по нему нет.", "REFUSED - - I4 PROCESSING_EXPIRED 0"},

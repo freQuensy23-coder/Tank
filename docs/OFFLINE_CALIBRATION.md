@@ -1,6 +1,6 @@
 # Decision-1 calibration (`tank calibrate`)
 
-The existing cutoffs remain the user-selected uncalibrated 0.5 midpoint. Calibrate Decision-1 independently on labeled data and record approved results in `config/thresholds.yaml` at a checkpoint (01 D6). One command does the whole pass:
+The existing cutoffs remain the operator-selected uncalibrated 0.5 midpoint. Calibrate Decision-1 independently on labeled data and record approved results in `config/thresholds.yaml` at a checkpoint (01 D6). One command does the whole pass:
 
 ```sh
 tank calibrate packet.json --output-dir runs/<name>

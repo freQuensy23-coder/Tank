@@ -149,7 +149,7 @@ func TestPort_test_proposal_too_long_for_the_ops_image_is_refused(t *testing.T) 
 		args["updated_markdown"] = record.Str(args, "updated_markdown") +
 			"\r\nSection " + record.PyStr(int64(i)) + "\r\n" + strings.Repeat("x ", 400)
 	}
-	args["user_requested_expansion"] = true
+	args["reader_requested_expansion"] = true
 	if _, err := w.ask(call(contracts.UserQuestion), args); err == nil || !strings.Contains(err.Error(), "too long") {
 		t.Fatal(err)
 	}

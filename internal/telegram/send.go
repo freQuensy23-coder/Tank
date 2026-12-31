@@ -21,24 +21,24 @@ type textParameters struct {
 	DisableNotification bool                      `json:"disable_notification,omitempty"`
 }
 
-func replyTo(message *int64, allowMissing bool) *telego.ReplyParameters {
+func replyTo(message *int64) *telego.ReplyParameters {
 	if message == nil {
 		return nil
 	}
-	return &telego.ReplyParameters{MessageID: int(*message), AllowSendingWithoutReply: allowMissing}
+	return &telego.ReplyParameters{MessageID: int(*message), AllowSendingWithoutReply: true}
 }
 
-func (c *Client) forReader(reader bool) *caller {
-	if reader {
+func (c *Client) sender(longWait bool) *caller {
+	if longWait {
 		return c.reading
 	}
 	return c.sending
 }
 
 func (c *Client) SendText(ctx context.Context, m contracts.TextMessage) (contracts.TelegramReceipt, error) {
-	return receipt(c.forReader(m.AllowMissingReply).raw(ctx, "sendMessage", textParameters{
+	return receipt(c.sender(m.LongWait).raw(ctx, "sendMessage", textParameters{
 		ChatID: m.ChatID, Text: m.Text, ParseMode: m.ParseMode, Entities: m.Entities,
-		LinkPreview: telego.LinkPreviewOptions{IsDisabled: true}, Reply: replyTo(m.ReplyTo, m.AllowMissingReply),
+		LinkPreview: telego.LinkPreviewOptions{IsDisabled: true}, Reply: replyTo(m.ReplyTo),
 		DisableNotification: m.DisableNotification,
 	}))
 }
@@ -55,11 +55,11 @@ func (c *Client) EditText(ctx context.Context, chatID, messageID int64, html str
 }
 
 func (c *Client) SendDocument(ctx context.Context, m contracts.FileMessage) (contracts.TelegramReceipt, error) {
-	return receipt(c.forReader(m.AllowMissingReply).upload(ctx, "sendDocument", "document", m))
+	return receipt(c.sender(m.LongWait).upload(ctx, "sendDocument", "document", m))
 }
 
 func (c *Client) SendPhoto(ctx context.Context, m contracts.FileMessage) (contracts.TelegramReceipt, error) {
-	return receipt(c.forReader(m.AllowMissingReply).upload(ctx, "sendPhoto", "photo", m))
+	return receipt(c.sender(m.LongWait).upload(ctx, "sendPhoto", "photo", m))
 }
 
 func (c *caller) upload(ctx context.Context, method, field string, m contracts.FileMessage) (json.RawMessage, error) {
@@ -72,7 +72,7 @@ func (c *caller) upload(ctx context.Context, method, field string, m contracts.F
 		}
 	}
 	if m.ReplyTo != nil {
-		reply, err := json.Marshal(replyTo(m.ReplyTo, m.AllowMissingReply))
+		reply, err := json.Marshal(replyTo(m.ReplyTo))
 		if err != nil {
 			return nil, err
 		}

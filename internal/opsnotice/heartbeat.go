@@ -28,7 +28,7 @@ const (
 news AS (
 	SELECT m.created_at, coalesce((SELECT min(a.created_at) FROM tank.agent_messages a
 		WHERE a.session_id = m.session_id AND a.kind = 'ASSISTANT' AND a.seq > m.seq),
-		CASE WHEN s.status <> 'CLOSED' THEN @now::timestamptz END) AS started_at
+		CASE WHEN s.status = 'OPEN' THEN @now::timestamptz END) AS started_at
 	FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
 	WHERE m.kind = 'INPUT' AND m.priority >= @news AND (m.seq IS NULL OR m.created_at >= @now::timestamptz - interval '1 day')),
 decided AS (SELECT send, item_id, milestone_id FROM tank.decisions WHERE created_at >= @now::timestamptz - interval '1 day')

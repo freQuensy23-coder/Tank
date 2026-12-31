@@ -111,7 +111,7 @@ func TestPort_ops_reply_about_jev_filtered_item_states_only_the_reason(t *testin
 	w.handle()
 	for _, id := range []string{first, second} {
 		same(t, w.answers(id), opsFilteredText)
-		same(t, w.state(id), "REFUSED - - I3 JEV_REJECTED 0")
+		same(t, w.state(id), "REFUSED - - I3 FILTERED_OUT 0")
 	}
 	same(t, w.inputs(), "")
 }

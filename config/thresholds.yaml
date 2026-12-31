@@ -1,5 +1,5 @@
 version: decision-1-1
-# Uncalibrated midpoint, user decision 2026-10-20, see todo.md: calibrate on labeled real news later (03 §3.1, 01 V0-B).
+# Uncalibrated midpoint, operator decision 2026-10-20, see todo.md: calibrate on labeled real news later (03 §3.1, 01 V0-B).
 filter_cutoff: 0.5
 routing_cutoff: 0.5
 normal_range_quantiles:

@@ -54,7 +54,7 @@ func TestAReadersFileIsStoredBeforeTheQuestionAndNamedToTheAgent(t *testing.T) {
 FROM tank.telegram_messages, jsonb_array_elements(content->'files') f WHERE id = @p1`, id), "F 1.txt text/plain 20 "+place)
 	got, err := w.inbox.Message(w.ctx(), id)
 	must(t, err)
-	want := fmt.Sprintf("Смотри\n\nПользователь приложил файл 1.txt (20 байт): /workspace/uploads/%d/1.txt.", id)
+	want := fmt.Sprintf("Смотри\n\nЧитатель приложил файл 1.txt (20 байт): /workspace/uploads/%d/1.txt.", id)
 	if !strings.Contains(got, want) {
 		t.Fatal(got)
 	}
@@ -86,7 +86,7 @@ func TestAFileWhoseSandboxIsGoneIsFetchedAgain(t *testing.T) {
 	same(t, found, []contracts.Attachment{{Filename: "1.txt", MIME: "text/plain", Size: 20, Unavailable: true}})
 	got, err := w.inbox.Message(w.ctx(), id)
 	must(t, err)
-	if !strings.Contains(got, "Пользователь приложил файл 1.txt (20 байт): файл недоступен.") {
+	if !strings.Contains(got, "Читатель приложил файл 1.txt (20 байт): файл недоступен.") {
 		t.Fatal(got)
 	}
 }
