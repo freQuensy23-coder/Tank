@@ -191,6 +191,9 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 		}
 		s.Sandbox = box
 	}
+	if caps.WrapSandbox != nil && s.Sandbox != nil {
+		s.Sandbox = caps.WrapSandbox(s.Sandbox)
+	}
 	classifier := caps.Classifier
 	if classifier == nil {
 		if classifier, err = decision1.New(decision1.Deps{Gen: a.Gen, Transport: a.Transport}); err != nil {
