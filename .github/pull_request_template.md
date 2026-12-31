@@ -23,19 +23,24 @@ List every change, nothing left out: which specification is added, what is added
 ### Product diagram
 
 <!--
-The path of a news item: diagrams/tank_v0_product_view.svg, drawn from diagrams/tank_v0_product_view.json.
+The path of a news item: diagrams/tank_v0_product_view_en.svg (EN, embedded in README) and
+diagrams/tank_v0_product_view.svg (RU), drawn from diagrams/tank_v0_product_view_en.json and
+diagrams/tank_v0_product_view.json.
 Required when the PR changes something the diagram shows: a source, a filter or routing rule, a step, who decides it
 (code, filter model or agent), a place where the path ends, or a message in Telegram. Otherwise delete this section.
-Edit the JSON, never the SVG, then run: python3 scripts/render_product_diagram.py --png
-Images: scripts/diagram_diff.sh <base-ref> diagrams/tank_v0_product_view.svg <out-dir>
-Attach three: before, after, and the diff with the changes in red.
+Edit both JSON files, never the SVGs, then run: python3 scripts/render_product_diagram.py --png
+Images (both EN and RU):
+  scripts/diagram_diff.sh <base-ref> diagrams/tank_v0_product_view_en.svg <out-dir>
+  scripts/diagram_diff.sh <base-ref> diagrams/tank_v0_product_view.svg <out-dir>
+Attach before, after, and diff (with changes in red) for BOTH English and Russian versions.
 Keep it readable by someone who does not know the code: every decision names who decides and how, in plain words.
 No volumes, counters or internal names.
 -->
 
-| Before | After | Diff |
-|---|---|---|
-| | | |
+| Language | Before | After | Diff |
+|---|---|---|---|
+| EN | | | |
+| RU | | | |
 
 ## Technical changes
 

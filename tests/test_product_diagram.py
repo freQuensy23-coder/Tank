@@ -139,3 +139,16 @@ def test_an_item_without_an_id_is_refused(description: dict[str, Any], kind: str
     del description[kind][0]["id"]
     with pytest.raises(SystemExit, match="needs an id"):
         render(plain(description))
+
+
+def test_english_diagram_renders_and_matches_russian_structure(description: dict[str, Any]) -> None:
+    en = json.loads((ROOT / "diagrams/tank_v0_product_view_en.json").read_text(encoding="utf-8"))
+    svg = render(plain(en))
+    assert "News Flow in Tank" in svg
+    assert "1 · News sources" in svg
+    assert "You in Telegram" in svg
+    assert "FILTER MODEL" in svg
+    assert [s["id"] for s in en["sources"]] == [s["id"] for s in description["sources"]]
+    assert [(z["id"], [st["id"] for st in z["steps"]]) for z in en["zones"]] == [
+        (z["id"], [st["id"] for st in z["steps"]]) for z in description["zones"]
+    ]

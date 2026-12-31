@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1895" width="1180" height="1895" role="img">
+<title>News Flow in Tank</title>
+<style>text{font-family:Arial,"Helvetica Neue","Liberation Sans",sans-serif;fill:#1b2230;font-size:13px}
+.h1{font-size:26px;font-weight:700}.sub{font-size:14px;fill:#5d6676}
+.b{font-size:14px;font-weight:700}.zone-title{font-size:14px;font-weight:700;fill:#5d6676}
+.who{font-size:10.5px;font-weight:700;letter-spacing:.6px}
+.code{fill:#5d6676}.model{fill:#9a5b00}.agent{fill:#6b3fb5}
+.label{font-size:12px;fill:#5d6676;paint-order:stroke;stroke:#e9ecf1;stroke-width:5px;stroke-linejoin:round}
+.zone{fill:#e9ecf1}.step{fill:#fff;stroke:#8a93a3;stroke-width:1.5}
+.by-agent{fill:#f3eefb;stroke:#6b3fb5}.stop{fill:#f0e6e4;stroke:#8a3b2e;stroke-width:1.5}
+.inbox{fill:#e6edf9;stroke:#2a55a3;stroke-width:1.5}.message{fill:#fff;stroke:#2a55a3;stroke-width:1.5}
+.arrow{fill:none;stroke:#8a93a3;stroke-width:1.6}.head{fill:#8a93a3}.head-changed{fill:#e00000}
+.same{fill:#a9afb9}.new{fill:#e00000}.gone{fill:#e00000;text-decoration:line-through}
+.changed{stroke:#e00000;stroke-width:3}</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="head-changed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-changed"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="112" width="1140" height="131" rx="16" class="zone"/>
+<rect x="20" y="263" width="1140" height="889" rx="16" class="zone"/>
+<rect x="20" y="1166" width="1140" height="709" rx="16" class="zone"/>
+<rect x="855" y="1490.5" width="290" height="380.5" rx="16" class="inbox"/>
+<polyline points="125,227 125,253 475,253 475,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="311,227 311,253 493,253 493,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="497,227 497,253 511,253 511,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="683,227 683,253 529,253 529,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="869,227 869,253 547,253 547,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="1055,227 1055,253 565,253 565,301" class="arrow" marker-end="url(#head)"/>
+<polyline points="360,481 260,481" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,376 520,429" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,533 520,586" class="arrow" marker-end="url(#head)"/>
+<polyline points="360,784 260,784" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,690 520,732" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,836 520,878" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,970 520,1014.5" class="arrow" marker-end="url(#head)"/>
+<polyline points="720,1075 875,1075" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,1135.5 520,1204" class="arrow" marker-end="url(#head)"/>
+<polyline points="1000,1104 1000,1258.5 735,1258.5" class="arrow" marker-end="url(#head)"/>
+<polyline points="320,1415.5 260,1415.5" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,1313 520,1355" class="arrow" marker-end="url(#head)"/>
+<polyline points="735,1564 875,1564" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,1476 520,1518" class="arrow" marker-end="url(#head)"/>
+<polyline points="520,1610 520,1652" class="arrow" marker-end="url(#head)"/>
+<polyline points="735,1837.5 875,1837.5" class="arrow" marker-end="url(#head)"/>
+<polyline points="875,1809.5 735,1809.5" class="arrow" marker-end="url(#head)"/>
+<polyline points="680,638 759,638 759,869 528,869" class="arrow" marker-end="url(#head)"/>
+<polyline points="305,1698 263,1698 263,1482 420,1482 420,1446.75" class="arrow" marker-end="url(#head)"/>
+<text x="20" y="92" text-anchor="start" class="who code">CODE</text>
+<text x="61.5632" y="92" text-anchor="start" class="">deterministic rule, no model</text>
+<text x="265.533" y="92" text-anchor="start" class="who model">FILTER MODEL</text>
+<text x="359.885" y="92" text-anchor="start" class="">small yes/no classifier</text>
+<text x="532.915" y="92" text-anchor="start" class="who agent">AGENT</text>
+<text x="581.369" y="92" text-anchor="start" class="">large model: searches and reasons</text>
+<text x="40" y="138" text-anchor="start" class="zone-title">1 · News sources</text>
+<rect x="40" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="125" y="176.5" text-anchor="middle" class="b">Regulators</text>
+<text x="125" y="193.5" text-anchor="middle" class="">SEC, CFTC, Fed,</text>
+<text x="125" y="210.5" text-anchor="middle" class="">US Treasury</text>
+<rect x="226" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="311" y="176.5" text-anchor="middle" class="b">Exchanges</text>
+<text x="311" y="193.5" text-anchor="middle" class="">announcements and</text>
+<text x="311" y="210.5" text-anchor="middle" class="">pair listings</text>
+<rect x="412" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="497" y="176.5" text-anchor="middle" class="b">Projects, issuers</text>
+<text x="497" y="193.5" text-anchor="middle" class="">Tether, Circle blogs,</text>
+<text x="497" y="210.5" text-anchor="middle" class="">BNY custodian</text>
+<rect x="598" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="683" y="176.5" text-anchor="middle" class="b">Governance &amp; code</text>
+<text x="683" y="193.5" text-anchor="middle" class="">forums, Snapshot,</text>
+<text x="683" y="210.5" text-anchor="middle" class="">GitHub</text>
+<rect x="784" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="869" y="176.5" text-anchor="middle" class="b">X</text>
+<text x="869" y="193.5" text-anchor="middle" class="">project and founder</text>
+<text x="869" y="210.5" text-anchor="middle" class="">accounts</text>
+<rect x="970" y="152" width="170" height="75" rx="10" class="step"/>
+<text x="1055" y="176.5" text-anchor="middle" class="b">Media</text>
+<text x="1055" y="193.5" text-anchor="middle" class="">Bloomberg, Reuters,</text>
+<text x="1055" y="210.5" text-anchor="middle" class="">CoinDesk</text>
+<rect x="305" y="301" width="430" height="75" rx="10" class="step"/>
+<text x="520" y="325.5" text-anchor="middle" class="who code">CODE</text>
+<text x="520" y="342.5" text-anchor="middle" class="b">Intake</text>
+<text x="520" y="359.5" text-anchor="middle" class="">polls feeds every 15 s – 10 min</text>
+<polygon points="520,429 680,481 520,533 360,481" class="step"/>
+<text x="520" y="476.5" text-anchor="middle" class="who code">CODE</text>
+<text x="520" y="493.5" text-anchor="middle" class="b">Is the item new?</text>
+<rect x="40" y="452" width="220" height="58" rx="10" class="stop"/>
+<text x="150" y="476.5" text-anchor="middle" class="b">Dropped</text>
+<text x="150" y="493.5" text-anchor="middle" class="">not processed</text>
+<text x="775" y="442.5" text-anchor="start" class="b">Hard rules. No if:</text>
+<text x="775" y="459.5" text-anchor="start" class="">· this item ID already exists</text>
+<text x="775" y="476.5" text-anchor="start" class="">· the same text arrived before</text>
+<text x="775" y="493.5" text-anchor="start" class="">· the feed is being read the first time</text>
+<text x="775" y="510.5" text-anchor="start" class="">· it is an old entry from feed history</text>
+<text x="775" y="527.5" text-anchor="start" class="">· SEC filing is unrelated to crypto</text>
+<polygon points="520,586 680,638 520,690 360,638" class="step"/>
+<text x="520" y="633.5" text-anchor="middle" class="who code">CODE</text>
+<text x="520" y="650.5" text-anchor="middle" class="b">Needs filter?</text>
+<text x="775" y="616.5" text-anchor="start" class="b">Configured per source.</text>
+<text x="775" y="633.5" text-anchor="start" class="">Media, GitHub commits, and X accounts</text>
+<text x="775" y="650.5" text-anchor="start" class="">of people and observers go through it.</text>
+<text x="775" y="667.5" text-anchor="start" class="">Everything else skips the filter.</text>
+<polygon points="520,732 680,784 520,836 360,784" class="step"/>
+<text x="520" y="779.5" text-anchor="middle" class="who model">FILTER MODEL</text>
+<text x="520" y="796.5" text-anchor="middle" class="b">Is it about crypto?</text>
+<rect x="40" y="755" width="220" height="58" rx="10" class="stop"/>
+<text x="150" y="779.5" text-anchor="middle" class="b">Filtered out</text>
+<text x="150" y="796.5" text-anchor="middle" class="">agent is not called</text>
+<text x="775" y="762.5" text-anchor="start" class="b">Small classifier model.</text>
+<text x="775" y="779.5" text-anchor="start" class="">Not an agent: yes/no only.</text>
+<text x="775" y="796.5" text-anchor="start" class="">Scores probability from 0 to 100%.</text>
+<text x="775" y="813.5" text-anchor="start" class="">Below 50%: filtered out.</text>
+<rect x="305" y="878" width="430" height="92" rx="10" class="step"/>
+<text x="520" y="902.5" text-anchor="middle" class="who code">CODE</text>
+<text x="520" y="919.5" text-anchor="middle" class="b">Match to asset</text>
+<text x="520" y="936.5" text-anchor="middle" class="">looks up name, ticker, or account</text>
+<text x="520" y="953.5" text-anchor="middle" class="">in the asset registry</text>
+<polygon points="520,1014.5 720,1075 520,1135.5 320,1075" class="step"/>
+<text x="520" y="1062" text-anchor="middle" class="who model">CODE + FILTER MODEL</text>
+<text x="520" y="1079" text-anchor="middle" class="b">Same story as news</text>
+<text x="520" y="1096" text-anchor="middle" class="b">from the last 3 days?</text>
+<text x="40" y="1036.5" text-anchor="start" class="b">How it decides</text>
+<text x="40" y="1053.5" text-anchor="start" class="">Code fetches open stories</text>
+<text x="40" y="1070.5" text-anchor="start" class="">for the same asset (last 3 days).</text>
+<text x="40" y="1087.5" text-anchor="start" class="">Model compares the item</text>
+<text x="40" y="1104.5" text-anchor="start" class="">to each one. Cutoff 50%.</text>
+<text x="40" y="1121.5" text-anchor="start" class="">No match: starts a new session.</text>
+<rect x="875" y="1046" width="250" height="58" rx="10" class="step"/>
+<text x="1000" y="1070.5" text-anchor="middle" class="b">Join existing session</text>
+<text x="1000" y="1087.5" text-anchor="middle" class="">agent keeps full context</text>
+<rect x="305" y="1204" width="430" height="109" rx="10" class="step by-agent"/>
+<text x="520" y="1228.5" text-anchor="middle" class="who agent">AGENT</text>
+<text x="520" y="1245.5" text-anchor="middle" class="b">Research</text>
+<text x="520" y="1262.5" text-anchor="middle" class="">up to 30 min; obvious noise cut early</text>
+<text x="520" y="1279.5" text-anchor="middle" class="">primary source, first-public time,</text>
+<text x="520" y="1296.5" text-anchor="middle" class="">impact in numbers</text>
+<polygon points="520,1355 720,1415.5 520,1476 320,1415.5" class="step by-agent"/>
+<text x="520" y="1402.5" text-anchor="middle" class="who agent">AGENT</text>
+<text x="520" y="1419.5" text-anchor="middle" class="b">New? True?</text>
+<text x="520" y="1436.5" text-anchor="middle" class="b">Reason to act?</text>
+<rect x="40" y="1378" width="220" height="75" rx="10" class="stop"/>
+<text x="150" y="1402.5" text-anchor="middle" class="b">No alert</text>
+<text x="150" y="1419.5" text-anchor="middle" class="">one doubt is enough;</text>
+<text x="150" y="1436.5" text-anchor="middle" class="">reason goes to Tank Ops</text>
+<rect x="305" y="1518" width="430" height="92" rx="10" class="step by-agent"/>
+<text x="520" y="1542.5" text-anchor="middle" class="who agent">AGENT</text>
+<text x="520" y="1559.5" text-anchor="middle" class="b">One alert</text>
+<text x="520" y="1576.5" text-anchor="middle" class="">what happened, how large it is,</text>
+<text x="520" y="1593.5" text-anchor="middle" class="">what to do, what is unknown</text>
+<rect x="875" y="1526.5" width="250" height="75" rx="10" class="message"/>
+<text x="1000" y="1551" text-anchor="middle" class="b">Alert</text>
+<text x="1000" y="1568" text-anchor="middle" class="">a few plain sentences</text>
+<text x="1000" y="1585" text-anchor="middle" class="">and primary source link</text>
+<rect x="305" y="1652" width="430" height="92" rx="10" class="step"/>
+<text x="520" y="1676.5" text-anchor="middle" class="who code">CODE</text>
+<text x="520" y="1693.5" text-anchor="middle" class="b">Story continues</text>
+<text x="520" y="1710.5" text-anchor="middle" class="">follow-up news or scheduled date</text>
+<text x="520" y="1727.5" text-anchor="middle" class="">wakes the same session</text>
+<rect x="305" y="1786" width="430" height="75" rx="10" class="step by-agent"/>
+<text x="520" y="1810.5" text-anchor="middle" class="who agent">AGENT</text>
+<text x="520" y="1827.5" text-anchor="middle" class="b">Answer a reader question</text>
+<text x="520" y="1844.5" text-anchor="middle" class="">same session, priority queue</text>
+<rect x="875" y="1786" width="250" height="75" rx="10" class="message"/>
+<text x="1000" y="1810.5" text-anchor="middle" class="b">Question &amp; reply</text>
+<text x="1000" y="1827.5" text-anchor="middle" class="">replying to any</text>
+<text x="1000" y="1844.5" text-anchor="middle" class="">message in the thread</text>
+<text x="1000" y="1513.5" text-anchor="middle" class="zone-title">You in Telegram</text>
+<text x="20" y="40" text-anchor="start" class="h1">News Flow in Tank</text>
+<text x="20" y="64" text-anchor="start" class="sub">From source to Telegram alert</text>
+<text x="40" y="289" text-anchor="start" class="zone-title">2 · Tank before the agent: intake, filter, matching</text>
+<text x="310" y="485" text-anchor="middle" class="label">no</text>
+<text x="542.08" y="558.2" text-anchor="middle" class="label">yes</text>
+<text x="310" y="788" text-anchor="middle" class="label">no</text>
+<text x="542.08" y="710.8" text-anchor="middle" class="label">yes</text>
+<text x="542.08" y="856.8" text-anchor="middle" class="label">yes</text>
+<text x="797.5" y="1079" text-anchor="middle" class="label">yes</text>
+<text x="40" y="1192" text-anchor="start" class="zone-title">3 · Agent</text>
+<text x="578.5" y="1166.9" text-anchor="middle" class="label">no: new session</text>
+<text x="290" y="1419.5" text-anchor="middle" class="label">no</text>
+<text x="566.2" y="1496.8" text-anchor="middle" class="label">three yeses</text>
+<text x="805" y="1841.5" text-anchor="middle" class="label">reply</text>
+<text x="805" y="1813.5" text-anchor="middle" class="label">question</text>
+<text x="759" y="757.5" text-anchor="middle" class="label">no</text>
+<text x="263" y="1594" text-anchor="middle" class="label">again</text>
+</svg>
