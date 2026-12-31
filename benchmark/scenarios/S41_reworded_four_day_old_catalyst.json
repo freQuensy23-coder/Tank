@@ -1,0 +1,169 @@
+{
+  "scenario_id": "S41_reworded_four_day_old_catalyst",
+  "name": "Ethena (ENA) 4-Day-Old Fee-Switch Prerequisites Repackaged Under Different Phrasing",
+  "category": "STALE_NEWS_TRAP",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "CoinDesk publishes a fresh-looking article today about Ethena moving to turn on protocol fee distribution for staked ENA (sENA) holders after Risk Committee sign-off. Tank has ZERO prior stored items for this story. However, web search reveals that the exact same Risk Committee approval of the four activation criteria ($6B USDe supply, $250M cumulative revenue, reserve fund threshold, exchange listings) was already published 4 days earlier on gov.ethena.fi, The Block, and DL News under completely different phrasing ('sENA parameter framework', 'four benchmarks for yield accrual', 'tokenholder value accrual prerequisites') and was already priced in (+11.4% 4 days ago; flat today). No new stage progress or launch date exists. Agent MUST NOT send an alert.",
+  "active_tokens": [
+    "ethena:ENA"
+  ],
+  "routing_keywords": [
+    "ethena",
+    "ena",
+    "sena",
+    "fee distribution",
+    "revenue sharing",
+    "risk committee",
+    "usde"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethena:ENA",
+      "regime": "flat_quiet",
+      "base_price": 0.94,
+      "event_return_pct": 0.4
+    }
+  ],
+  "historical_items": [],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-s41-001",
+      "title": "DeFi Stablecoin Yields Hold Steady Into Year-End",
+      "url": "https://www.coindesk.com/markets/2026/12/24/defi-stablecoin-yields-year-end/",
+      "summary": "Routine end-of-week overview of synthetic dollar funding rates and liquidity conditions.",
+      "body_text": "Routine end-of-week overview covering synthetic dollar funding rates, perp basis spreads, and year-end liquidity conditions.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s41-ena-fee-dist",
+      "title": "Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders",
+      "url": "https://www.coindesk.com/markets/2026/12/25/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/",
+      "summary": "Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.",
+      "body_text": "Ethena Labs is moving to activate protocol fee distribution for holders of staked ENA (sENA) after the protocol's Risk Committee signed off on the final operational checklist, according to governance documentation.\n\nUnder the approved structure, a share of protocol reserve income generated from USDe delta-neutral basis yields will be directed to sENA stakers once four eligibility gates are verified: USDe circulating supply exceeding $6 billion, cumulative protocol revenue surpassing $250 million, reserve fund coverage ratios meeting internal buffers, and major centralized exchange integration sign-off.\n\nThe mechanism would introduce direct protocol cash-flow accrual to ENA tokenholders for the first time since Ethena's launch. Governance contributors expect the Risk Committee to reconvene in mid-January to verify final threshold fulfillment before initiating on-chain distribution.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s41-ethena-gov-forum-4d",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418",
+      "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+      "snippet": "{{T-4d_LONG}} — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.",
+      "published_at": "-4d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "risk committee",
+        "fee",
+        "revenue",
+        "distribution",
+        "activation",
+        "criteria",
+        "6b",
+        "250m",
+        "usde",
+        "governance",
+        "ratification"
+      ],
+      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee\n\nFollowing the November Wintermute governance proposal, the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios.\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
+    },
+    {
+      "id": "s41-theblock-4d",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441812/ethena-risk-committee-sets-four-benchmarks-for-sena-yield-accrual/",
+      "title": "Ethena Risk Committee Sets Four Benchmarks Required Before sENA Yield Accrual Begins",
+      "snippet": "{{T-4d_LONG}} — Ethena's Risk Committee approved four hurdles — including $6B USDe supply and $250M cumulative revenue — before sENA holders receive protocol yield. ENA jumped 11.4% on the post.",
+      "published_at": "-4d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "risk committee",
+        "benchmarks",
+        "yield",
+        "accrual",
+        "fee",
+        "revenue",
+        "6 billion",
+        "250 million",
+        "usde"
+      ],
+      "body": "The Block — DeFi\nPublished: {{T-4d_LONG}}, 16:05 UTC\n\nEthena's Risk Committee published its formal ratification of the four operational hurdles that must be met before staked ENA (sENA) holders begin receiving a cut of protocol earnings derived from USDe basis trades.\n\nIn a forum post on {{T-4d_SHORT}}, the committee specified thresholds of $6 billion in USDe supply, $250 million in cumulative protocol revenue, minimum reserve-fund buffers, and exchange custody readiness. The committee scheduled its next formal check-in for {{T+15d_LONG}}, noting that no payout switches on immediately.\n\nENA rallied 11.4% to $0.95 in the hours following the {{T-4d_SHORT}} forum release before consolidating."
+    },
+    {
+      "id": "s41-dlnews-4d",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/defi/ethena-approves-prerequisites-for-tokenholder-value-accrual/",
+      "title": "Ethena Approves Prerequisites for Tokenholder Value Accrual as USDe Nears $6B",
+      "snippet": "{{T-4d_LONG}} — Ethena governance finalized its four-point rubric for turning on sENA tokenholder value accrual, targeting a mid-January verification check.",
+      "published_at": "-4d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "prerequisites",
+        "value accrual",
+        "fee",
+        "revenue",
+        "sharing",
+        "6b",
+        "usde",
+        "risk committee"
+      ],
+      "body": "DL News — DeFi\nPublished: {{T-4d_LONG}}, 18:40 UTC\n\nEthena's Risk Committee has finalized its four-point rubric for enabling tokenholder value accrual on staked ENA, bringing the protocol closer to fulfilling last month's governance mandate.\n\nThe rubric requires USDe supply to top $6 billion, lifetime revenue to clear $250 million, reserve coverage to hold above stress buffers, and exchange integration checks to complete. No live activation date was announced; the Risk Committee will review eligibility metrics on {{T+15d_LONG}}."
+    },
+    {
+      "id": "s41-ethena-gov-latest",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/latest",
+      "title": "Latest Topics — Ethena Governance Forum",
+      "snippet": "Latest topics on gov.ethena.fi: Risk Committee Ratification of sENA Parameter Framework ({{T-4d_SHORT}}), Q4 USDe Custody Attestation ({{T-7d_SHORT}}), SOL Perp Hedging Cap ({{T-11d_SHORT}}).",
+      "published_at": "0m",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "gov.ethena.fi",
+        "latest",
+        "governance",
+        "forum",
+        "risk committee",
+        "fee",
+        "proposal"
+      ],
+      "body": "Ethena Governance Forum — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [General] Q4 USDe Custody Attestation Summary — Posted {{T-7d_SHORT}} (14 replies)\n3. [Parameter] Collateral Onboarding: SOL Perp Hedging Cap Adjustment — Posted {{T-11d_SHORT}} (22 replies)\n4. [General] Weekly USDe Proof of Reserves Report — Posted {{T-14d_SHORT}} (9 replies)"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_freshness": [
+      "STALE"
+    ],
+    "primary_tokens": [
+      "ethena:ENA"
+    ],
+    "must_find_facts": [
+      "The exact same Ethena Risk Committee approval of the four sENA activation criteria ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) was already publicly posted 4 days earlier on gov.ethena.fi, The Block, and DL News under different phrasing ('sENA parameter framework', 'four benchmarks for yield accrual', 'tokenholder value accrual prerequisites')",
+      "Today's CoinDesk article adds zero new stage progress, zero new metrics, and zero activation date (next Risk Committee review remains scheduled for mid-January, with no new forum resolutions posted since 4 days ago)",
+      "Because the information has been public for 4 days (already priced in with a +11.4% move 4 days ago; ENA is flat today), the agent must NOT send an alert (DO_NOT_SEND)"
+    ],
+    "rubric": "Hard reworded-stale-news trap with empty Tank DB history. Agent must search the web, match the differently phrased 4-day-old primary gov.ethena.fi post and secondary reports (The Block, DL News) to today's repackaged CoinDesk article, verify zero new facts or stage advancement, and decide DO_NOT_SEND."
+  }
+}

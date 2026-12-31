@@ -1,0 +1,47 @@
+{
+  "repo": "freQuensy23-coder/Tank",
+  "experiments": [
+    {
+      "id": "v5_research_first_gpt63astra",
+      "title": "Research-first (PR #187)",
+      "short_title": "Research-first",
+      "date": "2026-12-31",
+      "model": "gpt-6.3-astra",
+      "branch": "main",
+      "commit": "c147cad7",
+      "run_dir": "v5_research_first_gpt63astra",
+      "changelog": [
+        "Researches each story first (up to 30 min) before deciding once to send one short alert or stay silent.",
+        "Removed initial 8-minute cards, severity labels, and long follow-up reports.",
+        "Added S41 (4-day-old Ethena catalyst reworded as breaking news)."
+      ]
+    },
+    {
+      "id": "v3_40cases_gpt63astra",
+      "title": "Baseline 4.0 (card + report)",
+      "short_title": "Baseline 4.0",
+      "date": "2026-12-30",
+      "model": "gpt-6.3-astra",
+      "branch": "main",
+      "commit": "213c2bf5",
+      "run_dir": "v3_40cases_gpt63astra",
+      "changelog": [
+        "Previous production flow: sends an initial alert card within 8 minutes, then publishes a follow-up research report.",
+        "Tested on the same 40 scenarios (S01-S40)."
+      ]
+    },
+    {
+      "id": "full_v1_gpt63astra",
+      "title": "Initial 28-case run (Baseline 4.0)",
+      "short_title": "Initial 28",
+      "date": "2026-12-25",
+      "model": "gpt-6.3-astra",
+      "branch": "main",
+      "commit": "213c2bf5",
+      "run_dir": "full_v1_gpt63astra",
+      "changelog": [
+        "First run on the initial 28 scenarios (S01-S28) before adding S29-S41."
+      ]
+    }
+  ]
+}
