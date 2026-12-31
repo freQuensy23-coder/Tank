@@ -21,19 +21,15 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
-// Clock is Tank's injectable time source.
 type Clock = clock.Clock
 
-// ShiftedClock shifts wall time by a constant offset (for time-isolated historical replays).
 type ShiftedClock struct {
 	clock.System
 	Shift time.Duration
 }
 
-// Now returns the current system time shifted by Shift.
 func (c ShiftedClock) Now() time.Time { return c.System.Now().Add(c.Shift) }
 
-// NewShiftedClock returns a Clock shifted by the given duration.
 func NewShiftedClock(shift time.Duration) Clock {
 	if shift == 0 {
 		return clock.System{}
@@ -41,25 +37,18 @@ func NewShiftedClock(shift time.Duration) Clock {
 	return ShiftedClock{Shift: shift}
 }
 
-// ---------------------------------------------------------------------------
-// Pluggable LLM Capability
-// ---------------------------------------------------------------------------
-
-// ToolCallRequest represents a function call emitted by an LLM implementation.
 type ToolCallRequest struct {
 	ID        string
 	Name      string
 	Arguments string
 }
 
-// TurnRequest is passed to a custom LLM capability on each reasoning step.
 type TurnRequest struct {
 	Step      int
 	ToolsJSON json.RawMessage
 	Effort    string
 }
 
-// TurnResponse is returned by a custom LLM capability.
 type TurnResponse struct {
 	Text      string
 	ToolCalls []ToolCallRequest
@@ -67,7 +56,6 @@ type TurnResponse struct {
 	TokensOut int32
 }
 
-// LLM is a clean public interface for plugging in ANY LLM provider or mock model.
 type LLM interface {
 	Generate(ctx context.Context, req TurnRequest) (TurnResponse, error)
 }
@@ -121,7 +109,6 @@ func (a *llmAdapter) Generate(ctx context.Context, r llm.Request) (*llm.Answer, 
 	}, nil
 }
 
-// ScriptedLLM replays a fixed sequence of TurnResponses for deterministic e2e tests.
 type ScriptedLLM struct {
 	mu    sync.Mutex
 	turns []TurnResponse
@@ -129,7 +116,6 @@ type ScriptedLLM struct {
 	calls []TurnRequest
 }
 
-// NewScriptedLLM returns a deterministic mock LLM that emits turns in order.
 func NewScriptedLLM(turns ...TurnResponse) *ScriptedLLM {
 	return &ScriptedLLM{turns: slices.Clone(turns)}
 }
@@ -150,30 +136,22 @@ func (s *ScriptedLLM) Generate(_ context.Context, req TurnRequest) (TurnResponse
 	return s.turns[i], nil
 }
 
-// Calls returns all requests received by the scripted LLM.
 func (s *ScriptedLLM) Calls() []TurnRequest {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return slices.Clone(s.calls)
 }
 
-// ---------------------------------------------------------------------------
-// Pluggable Web Search & Page Fetch Capabilities
-// ---------------------------------------------------------------------------
-
-// SearchHit is one search result returned by a Searcher capability.
 type SearchHit struct {
 	Title       string
 	URL         string
 	Description string
 }
 
-// Searcher provides web search (real Firecrawl or fake in-memory search).
 type Searcher interface {
 	Search(ctx context.Context, query string) ([]SearchHit, error)
 }
 
-// WebPage is a fetched web document returned by a PageFetcher capability.
 type WebPage struct {
 	URL         string
 	Status      int
@@ -183,7 +161,6 @@ type WebPage struct {
 	Body        []byte
 }
 
-// PageFetcher provides web page fetching (real HTTP/capture or fake in-memory pages).
 type PageFetcher interface {
 	Fetch(ctx context.Context, url string) (WebPage, error)
 }
@@ -232,7 +209,6 @@ func (a *fetcherAdapter) Fetch(ctx context.Context, url string, _ time.Duration)
 	}, nil
 }
 
-// MemoryWeb is a lightweight fake internet implementing both Searcher and PageFetcher.
 type MemoryWeb struct {
 	mu       sync.RWMutex
 	pages    map[string]WebPage
@@ -241,8 +217,6 @@ type MemoryWeb struct {
 	fetched  []string
 }
 
-// NewMemoryWeb creates an in-memory fake internet from static pages and an optional search function.
-// If searchFn is nil, Search matches query words against stored page titles, URLs, and text.
 func NewMemoryWeb(pages map[string]WebPage, searchFn func(ctx context.Context, query string) ([]SearchHit, error)) *MemoryWeb {
 	cp := make(map[string]WebPage, len(pages))
 	for k, v := range pages {
@@ -297,25 +271,18 @@ func (m *MemoryWeb) Fetch(_ context.Context, url string) (WebPage, error) {
 	return p, nil
 }
 
-// Queries returns every search query executed against this fake internet.
 func (m *MemoryWeb) Queries() []string {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	return slices.Clone(m.queries)
 }
 
-// FetchedURLs returns every URL fetched from this fake internet.
 func (m *MemoryWeb) FetchedURLs() []string {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	return slices.Clone(m.fetched)
 }
 
-// ---------------------------------------------------------------------------
-// Pluggable Classifier Capability (Decision-1)
-// ---------------------------------------------------------------------------
-
-// Classifier scores news relevance and story-routing similarity.
 type Classifier interface {
 	Score(ctx context.Context, questionName, questionText string, state any) (float64, error)
 	PromptVersion() string
@@ -333,7 +300,7 @@ func (c *classifierAdapter) PromptVersion() string { return c.inner.PromptVersio
 type acceptAllClassifier struct{}
 
 func (acceptAllClassifier) Score(_ context.Context, name, _ string, _ any) (float64, error) {
-	// Pass all items through relevance filter; create new stories cleanly unless routing matches.
+
 	if strings.Contains(strings.ToLower(name), "route") {
 		return 0.0, nil
 	}
@@ -342,14 +309,8 @@ func (acceptAllClassifier) Score(_ context.Context, name, _ string, _ any) (floa
 
 func (acceptAllClassifier) PromptVersion() string { return "accept-all-v1" }
 
-// AcceptAllClassifier returns a Classifier that admits every news item directly to the agent.
 func AcceptAllClassifier() Classifier { return acceptAllClassifier{} }
 
-// ---------------------------------------------------------------------------
-// Pluggable Delivery Sink (Replaces Telegram in Tests & Benchmarks)
-// ---------------------------------------------------------------------------
-
-// DeliveredMessage represents one outbound alert or ops message captured by a DeliverySink.
 type DeliveredMessage struct {
 	MessageID int64
 	ChatID    int64
@@ -358,12 +319,10 @@ type DeliveredMessage struct {
 	ReplyTo   *int64
 }
 
-// DeliverySink is a pluggable destination for Tank's alerts and ops updates.
 type DeliverySink interface {
 	asContract() contracts.TelegramClient
 }
 
-// MemorySink captures all outbound Telegram messages in memory without network calls.
 type MemorySink struct {
 	mu       sync.Mutex
 	nextID   int64
@@ -371,14 +330,12 @@ type MemorySink struct {
 	alertsID int64
 }
 
-// NewMemorySink returns an in-memory delivery sink recording all alerts and ops messages.
 func NewMemorySink() *MemorySink {
 	return &MemorySink{nextID: 100, alertsID: -1001}
 }
 
 func (s *MemorySink) asContract() contracts.TelegramClient { return s }
 
-// Alerts returns all messages delivered to the alerts chat.
 func (s *MemorySink) Alerts() []DeliveredMessage {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -391,7 +348,6 @@ func (s *MemorySink) Alerts() []DeliveredMessage {
 	return out
 }
 
-// Messages returns every outbound message (alerts + ops).
 func (s *MemorySink) Messages() []DeliveredMessage {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -446,22 +402,15 @@ func (s *MemorySink) Download(_ context.Context, _ string, _ int64) ([]byte, err
 	return nil, nil
 }
 
-// ---------------------------------------------------------------------------
-// Pluggable In-Memory Sandbox (Zero Docker for Fast E2E Tests!)
-// ---------------------------------------------------------------------------
-
-// Sandbox is a pluggable execution sandbox for Tank's agent.
 type Sandbox interface {
 	asContract() contracts.Sandbox
 }
 
-// MemorySandbox is a zero-Docker in-memory Sandbox supporting file read/write tools.
 type MemorySandbox struct {
 	mu    sync.RWMutex
 	files map[string][]byte
 }
 
-// NewMemorySandbox creates an in-memory Sandbox pre-populated with optional files.
 func NewMemorySandbox(files map[string][]byte) *MemorySandbox {
 	cp := make(map[string][]byte, len(files))
 	for k, v := range files {
@@ -570,13 +519,9 @@ func (b *memoryBox) Exists(_ context.Context, p string) (bool, error) {
 	_, ok := b.files[path.Clean(p)]
 	return ok, nil
 }
-func (b *memoryBox) Replaced() bool                  { return false }
-func (b *memoryBox) Spec() string                    { return "memory-sandbox" }
+func (b *memoryBox) Replaced() bool                     { return false }
+func (b *memoryBox) Spec() string                       { return "memory-sandbox" }
 func (b *memoryBox) CloseBrowser(context.Context) error { return nil }
-
-// ---------------------------------------------------------------------------
-// Stubs for Offline Capture & DNS Resolution
-// ---------------------------------------------------------------------------
 
 type noCapture struct{}
 

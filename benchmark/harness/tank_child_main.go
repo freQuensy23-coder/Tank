@@ -1,3 +1,5 @@
+//go:build ignore
+
 package main
 
 import (
@@ -77,7 +79,6 @@ func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
 	}
 	_ = req.Body.Close()
 
-	// Optionally override model ID
 	if r.llmModel != "" {
 		var payload map[string]any
 		if json.Unmarshal(raw, &payload) == nil {

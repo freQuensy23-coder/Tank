@@ -98,13 +98,11 @@ func TestUSStockDomain_NVDA_PureImport(t *testing.T) {
 		t.Errorf("expected core tools decide & web_search in %v", preview.ToolNames)
 	}
 
-	// Verify fake web search & fetch work cleanly through the capability interface.
 	hits, err := fakeWeb.Search(ctx, "NVIDIA guidance")
 	if err != nil || len(hits) != 1 {
 		t.Fatalf("fakeWeb.Search = %v, %v; want 1 hit", hits, err)
 	}
 
-	// Verify truth/model.NewRegistry benchmarks NVDA cleanly against SPY (configured via BenchmarkSymbol).
 	reg := model.NewRegistry(model.Snapshot{
 		TokenID:         "nasdaq:NVDA",
 		BenchmarkSymbol: "SPY",
@@ -162,7 +160,6 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		t.Errorf("system prompt missing custom oil prompt")
 	}
 
-	// Verify truth/model.NewRegistry selects futures candidates for futures-only commodities (RAW benchmark mode).
 	reg := model.NewRegistry(model.Snapshot{
 		TokenID:         "ice:BRENT",
 		BenchmarkSymbol: "RAW",
@@ -182,7 +179,6 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		t.Errorf("expected futures candidate for Brent crude, got %v", reg.Candidates)
 	}
 
-	// Verify generated domain config passes Tank's production ValidateRegistry check.
 	overrides, err := tank.BuildDomainOverrides(tank.DomainSpec{
 		Name: "crude-oil",
 		Assets: []tank.Asset{

@@ -55,10 +55,10 @@ type Gateway struct {
 	upstreamKey  string
 	allowedModel string
 	clock        clock.Clock
-	log         *slog.Logger
-	model       *http.Client
-	tokens      *http.Client
-	secrets     *secretSet
+	log          *slog.Logger
+	model        *http.Client
+	tokens       *http.Client
+	secrets      *secretSet
 
 	credentialsLimit time.Duration
 	shutdownGrace    time.Duration

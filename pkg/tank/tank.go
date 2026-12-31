@@ -1,19 +1,11 @@
-// Package tank exposes Tank's production core runtime as a clean, importable Go library.
-//
-// Production (`cmd/tank`), offline LLM benchmarks (`benchmark/cmd/tank-bench`), fast e2e tests,
-// and non-crypto domain experiments (e.g. US equities, oil/commodities) all import this same
-// package and inject their capabilities (LLM, web search/fetch, sandbox, delivery sink, market
-// data, tracked assets, prompts) without overlays, patches, or code duplication.
 package tank
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
 	"time"
@@ -36,18 +28,13 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Spec defines everything injected into the production Tank core.
-// Every field is optional; omitted capabilities fall back to Tank's production adapters.
 type Spec struct {
-	// Configuration source: either Environment/DotEnv/ConfigDir or in-memory ConfigFiles,
-	// optionally modified in-memory by Overrides, Model, Prompt, and Domain.
 	Environment map[string]string
 	DotEnv      string
 	ConfigDir   string
 	ConfigFiles map[string][]byte
 	Overrides   map[string][]byte
 
-	// High-level overrides (applied cleanly in-memory without touching disk).
 	Model          string
 	Prompt         string
 	PromptNote     string
@@ -60,7 +47,6 @@ type Spec struct {
 	AlertsChatID   int64
 	OpsChatID      int64
 
-	// Pluggable capabilities.
 	LLM                    LLM
 	WebSearch              Searcher
 	WebFetch               PageFetcher
@@ -79,24 +65,21 @@ type Spec struct {
 	Stderr io.Writer
 }
 
-// Engine wraps Tank's real production core (*app.App) configured with a Spec.
 type Engine struct {
 	app  *app.App
 	spec Spec
 }
 
-// NewsItem is a normalized article/headline that can be injected directly into Tank.
 type NewsItem struct {
 	SourceID    string
 	Title       string
 	Body        string
 	URL         string
 	PublishedAt time.Time
-	// BypassFilter sets relevance=1.0 so the item skips Decision-1 and goes straight to routing/agent.
+
 	BypassFilter bool
 }
 
-// Decision mirrors a recorded tank.decisions row produced by the agent.
 type Decision struct {
 	DecisionID string
 	EventID    string
@@ -109,7 +92,6 @@ type Decision struct {
 	CreatedAt  time.Time
 }
 
-// PromptPreview exposes the assembled system prompt and active tool names (useful for tests).
 type PromptPreview struct {
 	System    string
 	ToolNames []string
@@ -131,7 +113,6 @@ func (m mapEnv) Lookup(name string) (string, bool) {
 	return "", false
 }
 
-// New builds a production Tank Engine from Spec without mutating any files on disk.
 func New(spec Spec) (*Engine, error) {
 	opts, err := buildAppOptions(spec)
 	if err != nil {
@@ -144,7 +125,6 @@ func New(spec Spec) (*Engine, error) {
 	return &Engine{app: loaded, spec: spec}, nil
 }
 
-// RunCLI executes the full production Tank CLI (`serve`, `doctor`, etc.) with Spec's capabilities.
 func RunCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer, spec Spec) int {
 	if spec.Stderr == nil {
 		spec.Stderr = stderr
@@ -157,12 +137,10 @@ func RunCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 	return cli.Main(ctx, args, stdin, stdout, stderr, opts)
 }
 
-// Run runs the full production Tank supervision loop (`serve.Run`) until ctx is cancelled.
 func (e *Engine) Run(ctx context.Context) error {
 	return serve.Run(ctx, e.app)
 }
 
-// ModelID returns the effective LLM model_id configured for this Engine.
 func (e *Engine) ModelID() (string, error) {
 	ag, err := e.app.Gen.Agent()
 	if err != nil {
@@ -171,7 +149,6 @@ func (e *Engine) ModelID() (string, error) {
 	return ag.ModelID, nil
 }
 
-// PreviewPrompt assembles Tank's real system prompt and active tool schema list without starting DBs.
 func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
 	names, err := identity.New(identity.Deps{Gen: e.app.Gen})
 	if err != nil {
@@ -211,8 +188,6 @@ func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
 	}, nil
 }
 
-// SubmitNews directly injects a news article into Tank's PostgreSQL inbox (`tank.items`)
-// so programmatic tests and benchmarks do not require RSS/Apify feed polling.
 func (e *Engine) SubmitNews(ctx context.Context, item NewsItem) (string, error) {
 	if e.app.Store == nil {
 		if err := e.app.OpenStore(ctx); err != nil {
@@ -268,7 +243,6 @@ func (e *Engine) SubmitNews(ctx context.Context, item NewsItem) (string, error) 
 	return itemID, err
 }
 
-// Decisions returns all decisions recorded by the agent in `tank.decisions`.
 func (e *Engine) Decisions(ctx context.Context) ([]Decision, error) {
 	if e.app.Store == nil {
 		if err := e.app.OpenStore(ctx); err != nil {
@@ -299,7 +273,6 @@ FROM tank.decisions ORDER BY created_at`
 	return out, nil
 }
 
-// Close releases open database connections.
 func (e *Engine) Close() {
 	if e.app != nil {
 		e.app.Close()
@@ -330,7 +303,6 @@ func buildAppOptions(spec Spec) (app.Options, error) {
 		clk = spec.Clock
 	}
 
-	// Build overrides map (Domain -> Model -> Prompt -> explicit Overrides).
 	overrides := map[string][]byte{}
 	if spec.Domain != nil {
 		domFiles, err := BuildDomainOverrides(*spec.Domain)
@@ -467,8 +439,3 @@ func patchAgentModelYAML(base *config.Generation, overrides map[string][]byte, m
 	doc["model_id"] = strings.TrimSpace(modelID)
 	return yaml.Marshal(doc)
 }
-
-// Helper to suppress unused imports if needed.
-var _ = os.ErrNotExist
-var _ = json.RawMessage(nil)
-var _ = record.Record(nil)

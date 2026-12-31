@@ -26,9 +26,6 @@ const (
 	ownLogin   = "codex"
 )
 
-// WorldTransportConfig configures a hermetic HTTP transport that routes non-LLM traffic
-// to a local synthetic-internet proxy (WorldAddr) and LLM requests to an OpenAI Responses
-// upstream (LLMURL) with optional JSON/SSE call logging.
 type WorldTransportConfig struct {
 	WorldAddr string
 	LLMURL    string
@@ -50,7 +47,6 @@ type worldTransport struct {
 	llmSeq   atomic.Int64
 }
 
-// NewWorldTransport constructs an http.RoundTripper for hermetic benchmark runs.
 func NewWorldTransport(cfg WorldTransportConfig) http.RoundTripper {
 	direct := cfg.Direct
 	if direct == nil {

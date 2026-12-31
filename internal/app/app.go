@@ -24,8 +24,6 @@ const (
 	mostConnections   = 16
 )
 
-// Capabilities configures pluggable dependencies for Tank's core runtime.
-// Every field is optional: nil fields fall back to production adapters.
 type Capabilities struct {
 	Model                  loop.Model
 	ModelGateway           contracts.ModelGateway

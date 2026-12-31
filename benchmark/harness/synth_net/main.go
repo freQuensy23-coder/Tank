@@ -33,16 +33,16 @@ import (
 // --- Data Model for Scenario World Spec ---
 
 type WorldSpec struct {
-	ScenarioID       string        `json:"scenario_id"`
-	BaseTimeOffsetS  int64         `json:"base_time_offset_s"`
-	Feeds            []FeedItem    `json:"feeds"`
-	XPosts           []XPost       `json:"x_posts"`
-	WebPages         []WebPage     `json:"web_pages"`
-	APIRoutes        []APIRoute    `json:"api_routes"`
-	RoutingKeywords  []string      `json:"routing_keywords"`
-	ActiveTokens     []string      `json:"active_tokens"`
+	ScenarioID        string       `json:"scenario_id"`
+	BaseTimeOffsetS   int64        `json:"base_time_offset_s"`
+	Feeds             []FeedItem   `json:"feeds"`
+	XPosts            []XPost      `json:"x_posts"`
+	WebPages          []WebPage    `json:"web_pages"`
+	APIRoutes         []APIRoute   `json:"api_routes"`
+	RoutingKeywords   []string     `json:"routing_keywords"`
+	ActiveTokens      []string     `json:"active_tokens"`
 	ActiveInstruments []StreamInfo `json:"active_instruments"`
-	Live *LiveWorld `json:"live"`
+	Live              *LiveWorld   `json:"live"`
 }
 
 type StreamInfo struct {
@@ -53,20 +53,20 @@ type StreamInfo struct {
 }
 
 type FeedItem struct {
-	Phase        int    `json:"phase"`      // 0=baseline, 1=trigger, 2=follow-up
-	MaxPhase     int    `json:"max_phase"`  // 0=no upper bound
-	SourceID     string `json:"source_id"`  // e.g. S09, S15, S23, S33, S34
-	FeedHost     string `json:"feed_host"`  // e.g. blog.uniswap.org, www.coindesk.com
-	FeedPath     string `json:"feed_path"`  // e.g. /latest.rss, /feed/
-	Kind         string `json:"kind"`       // rss, atom, json_binance, json_bybit, json_fedreg, graphql_snapshot, html_index
-	GUID         string `json:"guid"`
-	Title        string `json:"title"`
-	URL          string `json:"url"`
-	Summary      string `json:"summary"`
-	BodyHTML     string `json:"body_html"`
-	BodyText     string `json:"body_text"`
-	PubOffsetMin int    `json:"pub_offset_min"` // relative to phase activation time (e.g. -2 means 2m ago; -8640 means 6 days ago)
-	PublishedAt  string `json:"published_at"`   // the real time of a real item, in place of the offset
+	Phase        int            `json:"phase"`     // 0=baseline, 1=trigger, 2=follow-up
+	MaxPhase     int            `json:"max_phase"` // 0=no upper bound
+	SourceID     string         `json:"source_id"` // e.g. S09, S15, S23, S33, S34
+	FeedHost     string         `json:"feed_host"` // e.g. blog.uniswap.org, www.coindesk.com
+	FeedPath     string         `json:"feed_path"` // e.g. /latest.rss, /feed/
+	Kind         string         `json:"kind"`      // rss, atom, json_binance, json_bybit, json_fedreg, graphql_snapshot, html_index
+	GUID         string         `json:"guid"`
+	Title        string         `json:"title"`
+	URL          string         `json:"url"`
+	Summary      string         `json:"summary"`
+	BodyHTML     string         `json:"body_html"`
+	BodyText     string         `json:"body_text"`
+	PubOffsetMin int            `json:"pub_offset_min"` // relative to phase activation time (e.g. -2 means 2m ago; -8640 means 6 days ago)
+	PublishedAt  string         `json:"published_at"`   // the real time of a real item, in place of the offset
 	Extra        map[string]any `json:"extra,omitempty"`
 }
 
@@ -92,42 +92,42 @@ type XPost struct {
 }
 
 type WebPage struct {
-	ID           string   `json:"id"`
-	Phase        int      `json:"phase"`
-	MaxPhase     int      `json:"max_phase"`
-	URL          string   `json:"url"`
-	Title        string   `json:"title"`
-	Snippet      string   `json:"snippet"`
-	ContentType  string   `json:"content_type"` // default text/html
-	Body         string   `json:"body"`         // HTML or plain text or JSON
-	PublishedAt  string   `json:"published_at"` // optional explicit ISO date or relative offset string like "-6d", "-2h", "-5m"
-	Keywords     []string `json:"keywords"`
-	Searchable   *bool    `json:"searchable"`   // default true
-	StatusCode   int      `json:"status_code"`  // default 200
+	ID          string   `json:"id"`
+	Phase       int      `json:"phase"`
+	MaxPhase    int      `json:"max_phase"`
+	URL         string   `json:"url"`
+	Title       string   `json:"title"`
+	Snippet     string   `json:"snippet"`
+	ContentType string   `json:"content_type"` // default text/html
+	Body        string   `json:"body"`         // HTML or plain text or JSON
+	PublishedAt string   `json:"published_at"` // optional explicit ISO date or relative offset string like "-6d", "-2h", "-5m"
+	Keywords    []string `json:"keywords"`
+	Searchable  *bool    `json:"searchable"`  // default true
+	StatusCode  int      `json:"status_code"` // default 200
 }
 
 type APIRoute struct {
-	ID          string            `json:"id"`
-	Phase       int               `json:"phase"`
-	MaxPhase    int               `json:"max_phase"`
-	Host        string            `json:"host"`         // e.g. api.etherscan.io, api.llama.fi, mempool.space
-	PathPrefix  string            `json:"path_prefix"`  // exact or prefix
-	QueryMatch  map[string]string `json:"query_match"`  // subset of query params that must match (case-insensitive)
-	BodyContains string           `json:"body_contains"`
-	StatusCode  int               `json:"status_code"`
-	ContentType string            `json:"content_type"`
-	Body        json.RawMessage   `json:"body"`
+	ID           string            `json:"id"`
+	Phase        int               `json:"phase"`
+	MaxPhase     int               `json:"max_phase"`
+	Host         string            `json:"host"`        // e.g. api.etherscan.io, api.llama.fi, mempool.space
+	PathPrefix   string            `json:"path_prefix"` // exact or prefix
+	QueryMatch   map[string]string `json:"query_match"` // subset of query params that must match (case-insensitive)
+	BodyContains string            `json:"body_contains"`
+	StatusCode   int               `json:"status_code"`
+	ContentType  string            `json:"content_type"`
+	Body         json.RawMessage   `json:"body"`
 }
 
 type SentTelegram struct {
-	Seq       int       `json:"seq"`
-	TS        string    `json:"ts"`
-	Method    string    `json:"method"`
-	ChatID    int64     `json:"chat_id"`
-	MessageID int64     `json:"message_id"`
-	ReplyTo   int64     `json:"reply_to,omitempty"`
-	Text      string    `json:"text,omitempty"`
-	RawBody   string    `json:"raw_body"`
+	Seq       int    `json:"seq"`
+	TS        string `json:"ts"`
+	Method    string `json:"method"`
+	ChatID    int64  `json:"chat_id"`
+	MessageID int64  `json:"message_id"`
+	ReplyTo   int64  `json:"reply_to,omitempty"`
+	Text      string `json:"text,omitempty"`
+	RawBody   string `json:"raw_body"`
 }
 
 type AuditEntry struct {
@@ -159,26 +159,26 @@ var cryptoSynonyms = map[string][]string{
 	"cow": {"cowswap", "cowprotocol"}, "cowswap": {"cow"},
 	"hype": {"hyperliquid", "hip"}, "hyperliquid": {"hype"},
 	"lit": {"lighter", "litentry", "heima"}, "lighter": {"lit"},
-	"aave": {"aavev3", "aavev4"},
+	"aave":   {"aavev3", "aavev4"},
 	"morpho": {"metamorpho"},
-	"eul": {"euler"}, "euler": {"eul"},
+	"eul":    {"euler"}, "euler": {"eul"},
 	"ondo": {"ousg", "usdy"},
-	"zro": {"layerzero", "oft", "stargate"}, "layerzero": {"zro"},
+	"zro":  {"layerzero", "oft", "stargate"}, "layerzero": {"zro"},
 	"qnt": {"quant", "overledger"}, "quant": {"qnt"},
 	"avax": {"avalanche"}, "avalanche": {"avax"},
 	"near": {"nearprotocol"},
-	"xpl": {"plasma"}, "plasma": {"xpl"},
+	"xpl":  {"plasma"}, "plasma": {"xpl"},
 	"ena": {"ethena", "usde", "sena"}, "ethena": {"ena"},
 	"wld": {"world", "worldcoin", "worldpay", "tfh"}, "worldcoin": {"wld", "world"},
-	"arkham": {"arkhamintel", "arkhamintelligence"},
-	"sec": {"edgar", "securities"},
-	"cftc": {"commodities", "federalregister"},
+	"arkham":    {"arkhamintel", "arkhamintelligence"},
+	"sec":       {"edgar", "securities"},
+	"cftc":      {"commodities", "federalregister"},
 	"robinhood": {"hood"},
 	"blackrock": {"buidl"},
-	"buyback": {"repurchase", "burn", "treasury"},
-	"hack": {"exploit", "drain", "compromise", "breach", "vulnerability"},
-	"exploit": {"hack", "drain", "compromise"},
-	"denial": {"denied", "false", "fake", "compromised", "retracted", "debunked"},
+	"buyback":   {"repurchase", "burn", "treasury"},
+	"hack":      {"exploit", "drain", "compromise", "breach", "vulnerability"},
+	"exploit":   {"hack", "drain", "compromise"},
+	"denial":    {"denied", "false", "fake", "compromised", "retracted", "debunked"},
 }
 
 var stopWords = map[string]bool{
@@ -204,24 +204,24 @@ func tokenize(s string) []string {
 // --- Server State ---
 
 type Server struct {
-	mu           sync.RWMutex
-	phase        int
-	phaseTimes   map[int]time.Time
-	spec         WorldSpec
-	bgPages      []WebPage
-	bgAPIs       []APIRoute
-	sentTG       []SentTelegram
-	tgUpdates    []map[string]any
-	xPollCount   int
-	auditFile    *os.File
-	auditMu      sync.Mutex
+	mu         sync.RWMutex
+	phase      int
+	phaseTimes map[int]time.Time
+	spec       WorldSpec
+	bgPages    []WebPage
+	bgAPIs     []APIRoute
+	sentTG     []SentTelegram
+	tgUpdates  []map[string]any
+	xPollCount int
+	auditFile  *os.File
+	auditMu    sync.Mutex
 
-	caCert       *x509.Certificate
-	caKey        *rsa.PrivateKey
-	certMu       sync.Mutex
-	certCache    map[string]*tls.Certificate
+	caCert    *x509.Certificate
+	caKey     *rsa.PrivateKey
+	certMu    sync.Mutex
+	certCache map[string]*tls.Certificate
 
-	live         *livePages
+	live *livePages
 }
 
 func newServer(specPath, bgPath, caCertPath, caKeyPath, auditPath string) (*Server, error) {
@@ -1778,8 +1778,8 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 		series := make([]map[string]any, 0, 8)
 		for i := 7; i >= 0; i-- {
 			series = append(series, map[string]any{
-				"date":                 fmt.Sprintf("%d", now.Add(-time.Duration(i)*24*time.Hour).Unix()),
-				"totalCirculatingUSD":  map[string]any{"peggedUSD": 12450000000.0 + float64(7-i)*18000000.0},
+				"date":                fmt.Sprintf("%d", now.Add(-time.Duration(i)*24*time.Hour).Unix()),
+				"totalCirculatingUSD": map[string]any{"peggedUSD": 12450000000.0 + float64(7-i)*18000000.0},
 			})
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -1808,28 +1808,28 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 			TS  float64
 		}
 		cgData := map[string]cgRow{
-			"bitcoin":          {"btc", 76400.0, 1536e9, 20.11e6, 20.11e6},
-			"ethereum":         {"eth", 2061.43, 251.9e9, 122.21e6, 122.21e6},
-			"uniswap":          {"uni", 7.05, 4.29e9, 608.0e6, 899.0e6},
+			"bitcoin":           {"btc", 76400.0, 1536e9, 20.11e6, 20.11e6},
+			"ethereum":          {"eth", 2061.43, 251.9e9, 122.21e6, 122.21e6},
+			"uniswap":           {"uni", 7.05, 4.29e9, 608.0e6, 899.0e6},
 			"pancakeswap-token": {"cake", 1.84, 584.2e6, 317.6e6, 329.1e6},
 			"aerodrome-finance": {"aero", 0.56, 448.0e6, 800.0e6, 1.45e9},
-			"curve-dao-token":  {"crv", 0.44, 572.0e6, 1.30e9, 2.20e9},
-			"1inch":            {"1inch", 0.0765, 107.55e6, 1405.6e6, 1500.0e6},
-			"0x":               {"zrx", 0.0885, 75.11e6, 848.4e6, 1000.0e6},
-			"cow-protocol":     {"cow", 0.112, 64.3e6, 574.5e6, 1000.0e6},
-			"hyperliquid":      {"hype", 24.80, 8.28e9, 333.9e6, 1000.0e6},
-			"lighter":          {"lit", 1.92, 576.0e6, 300.0e6, 981.9e6},
-			"aave":             {"aave", 128.50, 1.93e9, 15.0e6, 16.0e6},
-			"morpho":           {"morpho", 2.08, 1.46e9, 703.8e6, 1000.0e6},
-			"euler":            {"eul", 0.9206, 22.12e6, 24.03e6, 27.18e6},
-			"ondo-finance":     {"ondo", 0.62, 1.96e9, 3.16e9, 10.0e9},
-			"layerzero":        {"zro", 1.62, 648.0e6, 400.0e6, 1000.0e6},
-			"quant-network":    {"qnt", 78.50, 1.14e9, 14.54e6, 14.61e6},
-			"avalanche-2":      {"avax", 8.65, 3.85e9, 445.8e6, 470.0e6},
-			"near":             {"near", 2.75, 3.35e9, 1.22e9, 1.25e9},
-			"plasma":           {"xpl", 0.0536, 255.4e6, 4.76e9, 10.0e9},
-			"ethena":           {"ena", 0.162, 950.0e6, 5.86e9, 15.0e9},
-			"worldcoin-wld":    {"wld", 0.88, 1.85e9, 2.10e9, 10.0e9},
+			"curve-dao-token":   {"crv", 0.44, 572.0e6, 1.30e9, 2.20e9},
+			"1inch":             {"1inch", 0.0765, 107.55e6, 1405.6e6, 1500.0e6},
+			"0x":                {"zrx", 0.0885, 75.11e6, 848.4e6, 1000.0e6},
+			"cow-protocol":      {"cow", 0.112, 64.3e6, 574.5e6, 1000.0e6},
+			"hyperliquid":       {"hype", 24.80, 8.28e9, 333.9e6, 1000.0e6},
+			"lighter":           {"lit", 1.92, 576.0e6, 300.0e6, 981.9e6},
+			"aave":              {"aave", 128.50, 1.93e9, 15.0e6, 16.0e6},
+			"morpho":            {"morpho", 2.08, 1.46e9, 703.8e6, 1000.0e6},
+			"euler":             {"eul", 0.9206, 22.12e6, 24.03e6, 27.18e6},
+			"ondo-finance":      {"ondo", 0.62, 1.96e9, 3.16e9, 10.0e9},
+			"layerzero":         {"zro", 1.62, 648.0e6, 400.0e6, 1000.0e6},
+			"quant-network":     {"qnt", 78.50, 1.14e9, 14.54e6, 14.61e6},
+			"avalanche-2":       {"avax", 8.65, 3.85e9, 445.8e6, 470.0e6},
+			"near":              {"near", 2.75, 3.35e9, 1.22e9, 1.25e9},
+			"plasma":            {"xpl", 0.0536, 255.4e6, 4.76e9, 10.0e9},
+			"ethena":            {"ena", 0.162, 950.0e6, 5.86e9, 15.0e9},
+			"worldcoin-wld":     {"wld", 0.88, 1.85e9, 2.10e9, 10.0e9},
 		}
 		if row, ok := cgData[slug]; ok {
 			w.Header().Set("Content-Type", "application/json")

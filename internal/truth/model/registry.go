@@ -93,8 +93,7 @@ func NewRegistry(s Snapshot) Registry {
 		}
 	}
 	if len(r.Candidates) == 0 {
-		// Support futures-only instruments (e.g. commodity contracts like ice:BRENT with Market="FUTURES")
-		// without changing crypto behavior for PERP_LINEAR-only snapshots.
+
 		for _, i := range s.Instruments {
 			if i.TokenID == s.TokenID && i.InstrumentID != "" && i.Market == "FUTURES" {
 				r.Candidates = append(r.Candidates, i.InstrumentID)

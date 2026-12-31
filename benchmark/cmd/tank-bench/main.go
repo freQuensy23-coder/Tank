@@ -1,5 +1,3 @@
-// Command tank-bench runs Tank's real production core directly by importing pkg/tank —
-// with zero Go -overlay hacks, zero string-patching, and zero reflection.
 package main
 
 import (
