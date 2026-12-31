@@ -12,6 +12,7 @@ Plain English, zero ML jargon, high signal-to-noise typography.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -601,6 +602,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  for (const group of document.querySelectorAll('.tabs[data-world-tabs]')) {
+    for (const btn of group.querySelectorAll('button')) {
+      btn.addEventListener('click', () => {
+        for (const b of group.querySelectorAll('button')) b.classList.remove('active');
+        btn.classList.add('active');
+        const target = btn.dataset.panel;
+        for (const p of document.querySelectorAll('.world-panel')) {
+          p.classList.toggle('active', p.id === target);
+        }
+      });
+    }
+  }
+
   const table = document.querySelector('table[data-filterable]');
   if (!table) return;
   const rows = Array.from(table.querySelectorAll('tbody tr'));
@@ -621,9 +635,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  for (const btn of document.querySelectorAll('.tabs button')) {
+  for (const btn of document.querySelectorAll('.tabs button[data-tab]')) {
     btn.addEventListener('click', () => {
-      for (const b of document.querySelectorAll('.tabs button')) b.classList.remove('active');
+      for (const b of document.querySelectorAll('.tabs button[data-tab]')) b.classList.remove('active');
       btn.classList.add('active');
       activeTab = btn.dataset.tab;
       apply();
@@ -634,19 +648,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = document.querySelector('.tabs button[data-tab="spotted"]');
     if (b) b.click();
   }
-
-  for (const group of document.querySelectorAll('.tabs[data-world-tabs]')) {
-    for (const btn of group.querySelectorAll('button')) {
-      btn.addEventListener('click', () => {
-        for (const b of group.querySelectorAll('button')) b.classList.remove('active');
-        btn.classList.add('active');
-        const target = btn.dataset.panel;
-        for (const p of document.querySelectorAll('.world-panel')) {
-          p.classList.toggle('active', p.id === target);
-        }
-      });
-    }
-  }
 });
 """
 
@@ -654,13 +655,15 @@ document.addEventListener('DOMContentLoaded', () => {
 def render_shell(title: str, body: str, active: str, root: str) -> str:
     r_cls = "active" if active == "runs" else ""
     q_cls = "active" if active == "questions" else ""
+    css_v = hashlib.sha256(CSS.encode("utf-8")).hexdigest()[:8]
+    js_v = hashlib.sha256(JS.encode("utf-8")).hexdigest()[:8]
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{esc(title)}</title>
-  <link rel="stylesheet" href="{root}assets/style.css"/>
+  <link rel="stylesheet" href="{root}assets/style.css?v={css_v}"/>
 </head>
 <body>
 <header class="topbar">
@@ -675,7 +678,7 @@ def render_shell(title: str, body: str, active: str, root: str) -> str:
 <main class="wrap">
 {body}
 </main>
-<script src="{root}assets/site.js"></script>
+<script src="{root}assets/site.js?v={js_v}"></script>
 </body>
 </html>
 """
