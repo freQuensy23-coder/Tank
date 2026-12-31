@@ -43,16 +43,12 @@ func (d *Document) order() {
 		return int64(len(events))
 	}
 	arrange(d.Analyses, func(row record.Record) []any { return []any{event(row), row["token_id"], row["cutoff"]} })
-	arrange(d.Cards, func(row record.Record) []any { return []any{event(row), whole(row, "version")} })
-	arrange(d.Watches, func(row record.Record) []any {
-		return []any{event(row), row["token_id"], row["due_at"], row["expires_at"], row["kind"], row["text"]}
+	arrange(d.Decisions, func(row record.Record) []any { return []any{event(row), row["created_at"]} })
+	arrange(d.Milestones, func(row record.Record) []any { return []any{event(row), row["due_at"], row["text"]} })
+	arrange(d.ToolResults, func(row record.Record) []any {
+		n, _ := record.Int(row, "n")
+		return []any{n}
 	})
-	arrange(d.ToolResults, func(row record.Record) []any { return []any{whole(row, "n")} })
-}
-
-func whole(row record.Record, key string) any {
-	n, _ := record.Int(row, key)
-	return n
 }
 
 type arranged struct {
@@ -91,7 +87,7 @@ func compare(a, b any) int {
 
 func omitted(key string) bool {
 	switch key {
-	case "session_id", "replay_run_id", "session_config_version", "session_code_version", "card_text", "removed_prose":
+	case "session_id", "replay_run_id", "session_config_version", "session_code_version":
 		return true
 	}
 	return false
@@ -101,29 +97,29 @@ func Semantic(d *Document) *Document {
 	same := Canonical(d)
 	for _, s := range same.sections() {
 		for i, row := range *s.rows {
-			(*s.rows)[i], _ = withoutProse(row).(record.Record)
+			(*s.rows)[i], _ = withoutSessions(row).(record.Record)
 		}
 	}
-	for _, card := range same.Cards {
-		delete(card, "text")
-		delete(card, "telegram")
+	for _, decision := range same.Decisions {
+		delete(decision, "text")
+		delete(decision, "reason")
 	}
 	return same
 }
 
-func withoutProse(v any) any {
+func withoutSessions(v any) any {
 	switch x := v.(type) {
 	case []any:
 		out := make([]any, len(x))
 		for i, entry := range x {
-			out[i] = withoutProse(entry)
+			out[i] = withoutSessions(entry)
 		}
 		return out
 	case record.Record:
 		out := make(record.Record, len(x))
 		for key, entry := range x {
 			if !omitted(key) {
-				out[key] = withoutProse(entry)
+				out[key] = withoutSessions(entry)
 			}
 		}
 		return out

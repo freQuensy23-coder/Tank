@@ -39,21 +39,22 @@ func newTelegramWorld(t *testing.T) *telegramWorld {
 	w.bot = botapi.New(t, w.settings["TANK_TELEGRAM_TOKEN"])
 	w.bot.AddChat(botapi.Chat{ID: alertsChat, Name: "alerts", PerMin: 20, Members: map[int64]string{operator: "administrator", reader: "member"}})
 	w.bot.AddChat(botapi.Chat{ID: opsChat, Name: "ops", PerMin: 20, Members: map[int64]string{operator: "administrator", reader: "member"}})
-	w.exec(`INSERT INTO events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, class)
-SELECT 'E' || n, 'Event <' || n || '> & "more"', 'OPEN', 'LIVE', false, 'LOW', now(), now(), 'LOW' FROM generate_series(1, 3) n`)
+	w.exec(`INSERT INTO events (event_id, statement, lifecycle, known_at, last_news_at)
+SELECT 'E' || n, 'Event <' || n || '> & "more"', 'OPEN', now(), now() FROM generate_series(1, 3) n`)
 	w.exec(`INSERT INTO agent_sessions (session_id, event_id, status, opened_at, last_input_at, closed_at, sheet_revisions, model, prompt_version)
 SELECT 'S' || n, 'E' || n, CASE n WHEN 1 THEN 'OPEN' WHEN 2 THEN 'CLOSED' ELSE 'FAILED' END, now(), now(),
   CASE WHEN n > 1 THEN now() END, '{}', 'm', 'p' FROM generate_series(1, 3) n`)
 	return w
 }
 
-func (w *telegramWorld) queueCard(event string, version int, kind, body string, immediate bool) {
+func (w *telegramWorld) queueAlert(event, number int, text, source string) {
 	w.t.Helper()
-	w.exec(fmt.Sprintf(`INSERT INTO cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at, session_id)
-VALUES ('%s', %d, '%s', 'MAJOR', '{}', '%s', '{}', '{"decisions":{},"milestone_watch_ids":[]}', %t, 'b', now(), 'S%s');
-INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, event_id, card_version, status, created_at)
-VALUES ('OUT', 'CARD', 'card:%s:%d', %d, '%s', %d, 'PENDING', now())`,
-		event, version, kind, body, immediate, event[1:], event, version, alertsChat, event, version))
+	w.exec(fmt.Sprintf(`WITH made AS (INSERT INTO decisions (decision_id, event_id, session_id, news_key, send, text, source_url, reason,
+  model, prompt_version, build, created_at)
+VALUES ('D%[1]d-%[2]d', 'E%[1]d', 'S%[1]d', 'item:%[2]d', true, '%[3]s', nullif('%[4]s', ''), 'why', 'm', 'p', 'b', now()) RETURNING decision_id)
+INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, event_id, session_id, decision_id, status, created_at)
+SELECT 'OUT', 'ALERT', 'alert:' || decision_id, %[5]d, 'E%[1]d', 'S%[1]d', decision_id, 'PENDING', now() FROM made`,
+		event, number, text, source, alertsChat))
 }
 
 func (w *telegramWorld) sentTo(chat int64, count int) []botapi.Message {
@@ -77,8 +78,8 @@ func TestEveryKindOfMessageReachesTelegram(t *testing.T) {
 	must(t, os.MkdirAll(folder, 0o700))
 	path := filepath.Join(folder, "one")
 	must(t, os.WriteFile(path, []byte("a,b\n1,2\n"), 0o600))
-	w.queueCard("E1", 1, "FULL", `{"text":"START <UNI>\nWHAT: a & b","rich_message":{"blocks":[{"type":"paragraph","text":{"type":"bold","text":"START <UNI>"}}]}}`, true)
-	w.queueCard("E1", 2, "UPDATE", `{"text":"UPDATE <UNI>\nWHAT: a & b"}`, true)
+	w.queueAlert(1, 1, "First <UNI>\na & b", "https://tether.io/news?a=1&b=2")
+	w.queueAlert(1, 2, "Second <UNI>\na & b", "")
 	w.exec(`INSERT INTO token_sheets (token_id, base_revision, status, markdown, reason, created_at) VALUES ('uniswap:UNI', 0, 'PROPOSED', '# Uniswap', 'A <new> fact & more.', now())`)
 	question := w.bot.Say(alertsChat, reader, 0, botapi.Object{"text": "not a reply"})
 	w.exec(fmt.Sprintf(`INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, message_id, reply_to, sheet_id, content, status, created_at, session_id) VALUES
@@ -103,12 +104,13 @@ func TestEveryKindOfMessageReachesTelegram(t *testing.T) {
 	by := map[string]botapi.Message{}
 	for _, m := range slices.Concat(alerts, ops) {
 		by[strings.SplitN(m.Text, "\n", 2)[0]] = m
-		if m.Rich != nil {
-			by["rich"] = m
-		}
 	}
-	if m := by["UPDATE <UNI>"]; m.ReplyTo != by["rich"].ID || m.ReplyTo == 0 || !strings.Contains(m.Text, "WHAT: a & b") {
-		t.Errorf("the update card: %+v", m)
+	one, two := by["First <UNI>"], by["Second <UNI>"]
+	if one.ReplyTo != 0 || one.Text != "First <UNI>\na & b\n\nSource" || len(one.Entities) != 1 {
+		t.Errorf("the first alert: %+v", one)
+	}
+	if two.ReplyTo != one.ID || one.ID == 0 || two.Text != "Second <UNI>\na & b" {
+		t.Errorf("the second alert: %+v", two)
 	}
 	if one, two := by["one bold"], by["two"]; one.ReplyTo != question || two.ReplyTo != one.ID || len(one.Entities) != 1 {
 		t.Errorf("the answer: %+v %+v", one, two)
@@ -134,39 +136,39 @@ func TestEveryKindOfMessageReachesTelegram(t *testing.T) {
 func TestEveryWayInIsAnswered(t *testing.T) {
 	w := newTelegramWorld(t)
 	for n := 1; n <= 3; n++ {
-		w.queueCard(fmt.Sprintf("E%d", n), 1, "FULL", fmt.Sprintf(`{"text":"Card %d"}`, n), true)
+		w.queueAlert(n, 1, fmt.Sprintf("Alert %d", n), "")
 	}
 	w.exec(`INSERT INTO token_sheets (token_id, base_revision, status, markdown, reason, created_at) VALUES ('uniswap:UNI', 0, 'PROPOSED', '# Uniswap', 'A new fact.', now());
 INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, sheet_id, status, created_at) VALUES ('OUT', 'SHEET_PROPOSAL', 'sheet:1', -102, 1, 'PENDING', now())`)
 	p := w.start()
-	cards := map[string]int64{}
+	alerts := map[string]int64{}
 	for _, m := range w.sentTo(alertsChat, 3) {
-		cards[m.Text] = m.ID
+		alerts[m.Text] = m.ID
 	}
 	proposal := w.sentTo(opsChat, 1)[0].ID
 
 	w.bot.AddFile("small", "report.pdf", []byte("%PDF"), 0)
 	w.bot.AddFile("huge", "huge.bin", nil, 30<<20)
-	open := w.bot.Say(alertsChat, reader, cards["Card 1"], botapi.Object{"text": "open?"})
-	closed := w.bot.Say(alertsChat, reader, cards["Card 2"], botapi.Object{"text": "closed?"})
-	failed := w.bot.Say(alertsChat, reader, cards["Card 3"], botapi.Object{"text": "failed?"})
-	withFile := w.bot.Say(alertsChat, reader, cards["Card 1"], botapi.Object{"caption": "look", "document": botapi.Object{
+	open := w.bot.Say(alertsChat, reader, alerts["Alert 1"], botapi.Object{"text": "open?"})
+	closed := w.bot.Say(alertsChat, reader, alerts["Alert 2"], botapi.Object{"text": "closed?"})
+	failed := w.bot.Say(alertsChat, reader, alerts["Alert 3"], botapi.Object{"text": "failed?"})
+	withFile := w.bot.Say(alertsChat, reader, alerts["Alert 1"], botapi.Object{"caption": "look", "document": botapi.Object{
 		"file_id": "small", "file_unique_id": "us", "file_name": "my report (1).pdf", "mime_type": "application/pdf", "file_size": 4}})
-	tooBig := w.bot.Say(alertsChat, reader, cards["Card 1"], botapi.Object{"document": botapi.Object{"file_id": "huge", "file_size": 30 << 20}})
-	lying := w.bot.Say(alertsChat, reader, cards["Card 1"], botapi.Object{"document": botapi.Object{"file_id": "huge"}})
+	tooBig := w.bot.Say(alertsChat, reader, alerts["Alert 1"], botapi.Object{"document": botapi.Object{"file_id": "huge", "file_size": 30 << 20}})
+	lying := w.bot.Say(alertsChat, reader, alerts["Alert 1"], botapi.Object{"document": botapi.Object{"file_id": "huge"}})
 	unknown := w.bot.Say(opsChat, reader, proposal, botapi.Object{"text": "why?"})
 	w.bot.Say(alertsChat, reader, open, botapi.Object{"text": "between readers"})
 	w.bot.Say(alertsChat, reader, 0, botapi.Object{"text": "just talk"})
-	w.bot.Say(alertsChat, reader, cards["Card 1"], botapi.Object{"sticker": botapi.Object{"file_id": "x"}})
+	w.bot.Say(alertsChat, reader, alerts["Alert 1"], botapi.Object{"sticker": botapi.Object{"file_id": "x"}})
 	w.bot.AddChat(botapi.Chat{ID: 77, Name: "stranger"})
-	w.bot.Say(77, 99, 0, botapi.Object{"text": "hello", "reply_to_message": botapi.Object{"message_id": cards["Card 1"], "from": botapi.Object{"id": botID}}})
+	w.bot.Say(77, 99, 0, botapi.Object{"text": "hello", "reply_to_message": botapi.Object{"message_id": alerts["Alert 1"], "from": botapi.Object{"id": botID}}})
 	w.bot.Update(botapi.Object{"edited_message": botapi.Object{"message_id": open, "chat": botapi.Object{"id": alertsChat}, "text": "changed"}})
 	w.bot.Update(botapi.Object{"my_chat_member": botapi.Object{}})
 	w.bot.Update(botapi.Object{"message": nil, "callback_query": nil})
 	w.bot.Update(botapi.Object{"message": []any{1}})
 	w.bot.Update(botapi.Object{"message": botapi.Object{"message_id": "x", "chat": 5}})
 	byReader := w.bot.Click(opsChat, reader, proposal, "tc:approve:1")
-	elsewhere := w.bot.Click(alertsChat, operator, cards["Card 1"], "tc:approve:1")
+	elsewhere := w.bot.Click(alertsChat, operator, alerts["Alert 1"], "tc:approve:1")
 	odd := w.bot.Click(opsChat, operator, proposal, "tc:nothing")
 	missing := w.bot.Click(opsChat, operator, proposal, "tc:approve:99999999999999999999")
 	accepted := w.bot.Click(opsChat, operator, proposal, "tc:agree:1")
@@ -184,11 +186,10 @@ INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, sheet_id, st
 	state := func(id int64) string {
 		return w.text(`SELECT concat_ws(' ', status, session_id, event_id, error) FROM telegram_messages WHERE direction = 'IN' AND message_id = $1`, id)
 	}
-	researching := w.text(`SELECT session_id FROM agent_sessions WHERE event_id = 'E3' AND status = 'OPEN'`)
-	w.is("RESEARCH research:E3 4", `SELECT concat_ws(' ', content -> 'payload' ->> 'kind', dedup_key, priority) FROM agent_messages
-WHERE session_id = $1 AND kind = 'INPUT' ORDER BY id LIMIT 1`, researching)
+	w.is("USER_QUESTION", `SELECT string_agg(content -> 'payload' ->> 'kind', ' ') FROM agent_messages WHERE session_id = 'S3' AND kind = 'INPUT'`)
+	w.is("1", `SELECT count(*) FROM agent_sessions WHERE event_id = 'E3'`)
 	for id, want := range map[int64]string{
-		open: "HANDLED S1 E1", closed: "REFUSED S2 E2 ARCHIVED", failed: "HANDLED " + researching + " E3", withFile: "HANDLED S1 E1",
+		open: "HANDLED S1 E1", closed: "REFUSED S2 E2 ARCHIVED", failed: "HANDLED S3 E3", withFile: "HANDLED S1 E1",
 		tooBig: "REFUSED FILE_TOO_LARGE", lying: "REFUSED FILE_TOO_LARGE", unknown: "REFUSED UNMATCHED",
 	} {
 		if got := state(id); got != want {
@@ -196,7 +197,6 @@ WHERE session_id = $1 AND kind = 'INPUT' ORDER BY id LIMIT 1`, researching)
 		}
 	}
 	w.is("8", `SELECT count(*) FROM telegram_messages WHERE direction = 'IN'`)
-	w.is("FAILED", `SELECT status FROM agent_sessions WHERE session_id = 'S3'`)
 	answers := map[int64]string{}
 	for _, chat := range []int64{alertsChat, opsChat} {
 		for _, m := range w.bot.Messages(chat) {

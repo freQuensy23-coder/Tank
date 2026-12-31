@@ -5,70 +5,74 @@ INSERT INTO tank.feeds (source_id, feed, cursor, last_poll_at, last_ok_at, last_
     ('S01', 'rss', '{}', '2026-01-01 00:10Z', '2026-01-01 00:10Z', NULL, '2026-01-01 00:00Z', '{t,t,f,t}'),
     ('S02', 'page', '{}', '2026-01-01 00:11Z', NULL, 'HTTP 503', '2100-01-01 00:00Z', '{f,f}'),
     ('S03', 'json', '{}', NULL, NULL, NULL, NULL, '{}');
-INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-SELECT id, id, 'OPEN', 'x', true, 'HIGH', '2026-01-01 00:00Z', '2026-01-01 00:00Z' FROM unnest(ARRAY['e1','e2','e3']) id;
+INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+SELECT 'e' || n, 'e' || n, 'OPEN', '2026-01-01 00:00Z', '2026-01-01 00:00Z' FROM generate_series(1, 7) n;
 
 INSERT INTO tank.agent_sessions (session_id, event_id, status, status_reason, opened_at, last_input_at, closed_at, turn_started_at, next_turn_at,
                                  sheet_revisions, model, prompt_version)
 SELECT id, event, status, reason, at::timestamptz, at::timestamptz, closed::timestamptz, turn::timestamptz, next, '{}', 'm', 'p' FROM (VALUES
     ('idle',    'e1', 'OPEN',   NULL,         '2026-01-01 00:00Z', NULL,                NULL,                NULL::timestamptz),
-    ('slow',    'e2', 'CLOSED', 'INCOMPLETE', '2026-01-01 00:01Z', '2026-01-02 00:00Z', NULL,                NULL),
-    ('failed',  NULL, 'FAILED', 'model_rate_limited_error', '2026-01-01 00:10Z', '2026-01-01 00:12Z', NULL,  NULL),
-    ('unknown', NULL, 'FAILED', NULL,         '2026-01-01 00:11Z', '2026-01-01 00:13Z', NULL,                NULL),
-    ('running', NULL, 'OPEN',   NULL,         '2026-01-01 00:12Z', NULL,                '2026-01-01 00:12Z', NULL),
-    ('waiting', NULL, 'OPEN',   NULL,         '2026-01-01 00:13Z', NULL,                NULL,                NULL),
-    ('retry',   NULL, 'OPEN',   NULL,         '2026-01-01 00:14Z', NULL,                NULL,                now() + interval '1 hour')
+    ('slow',    'e2', 'CLOSED', 'RETENTION',  '2026-01-01 00:01Z', '2026-01-02 00:00Z', NULL,                NULL),
+    ('failed',  'e3', 'FAILED', 'model_rate_limited_error', '2026-01-01 00:10Z', '2026-01-01 00:12Z', NULL,  NULL),
+    ('unknown', 'e4', 'FAILED', NULL,         '2026-01-01 00:11Z', '2026-01-01 00:13Z', NULL,                NULL),
+    ('running', 'e5', 'OPEN',   NULL,         '2026-01-01 00:12Z', NULL,                '2026-01-01 00:12Z', NULL),
+    ('waiting', 'e6', 'OPEN',   NULL,         '2026-01-01 00:13Z', NULL,                NULL,                NULL),
+    ('retry',   'e7', 'OPEN',   NULL,         '2026-01-01 00:14Z', NULL,                NULL,                now() + interval '1 hour')
 ) AS s(id, event, status, reason, at, closed, turn, next);
-INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, call_id, tool, tool_status, content, created_at)
-SELECT session, seq, kind, CASE WHEN kind = 'INPUT' THEN 'item:1' END, call, tool, state, content::json, at::timestamptz FROM (VALUES
-    ('waiting', NULL, 'INPUT',       NULL, NULL,             NULL,      '{}', '2026-01-01 00:13Z'),
-    ('retry',   NULL, 'INPUT',       NULL, NULL,             NULL,      '{}', '2026-01-01 00:14Z'),
-    ('idle',    1,    'ASSISTANT',   NULL, NULL,             NULL,      '{}', '2026-01-01 00:00:10Z'),
-    ('idle',    2,    'TOOL_RESULT', 'a',  'set_assessment', 'REFUSED', '{}', '2026-01-01 00:00:20Z'),
-    ('idle',    3,    'TOOL_RESULT', 'b',  'set_assessment', 'OK',      '{}', '2026-01-01 00:01Z'),
-    ('idle',    4,    'TOOL_RESULT', 'c',  'set_assessment', 'OK',      '{}', '2026-01-01 00:02Z'),
-    ('idle',    5,    'ASSISTANT',   NULL, NULL,             NULL,      '{}', '2026-01-01 00:11Z'),
-    ('idle',    6,    'TOOL_RESULT', 'd',  'publish_card',   'OK',      '{"published":true,"reason":"FIRST_CARD"}', '2026-01-01 00:03Z'),
-    ('idle',    7,    'TOOL_RESULT', 'e',  'publish_card',   'OK',      '{"published":false,"reason":"BELOW_MAJOR"}', '2026-01-01 00:04Z'),
-    ('idle',    8,    'TOOL_RESULT', 'f',  'publish_card',   'REFUSED', '{"error":"no decision"}', '2026-01-01 00:05Z'),
-    ('idle',    9,    'TOOL_RESULT', 'g',  'publish_card',   'OK',      '{"published":true,"reason":"a\u0000b"}', '2026-01-01 00:06Z'),
-    ('slow',    1,    'TOOL_RESULT', 'a',  'set_assessment', 'OK',      '{}', '2026-01-01 00:04Z'),
-    ('slow',    2,    'TOOL_RESULT', 'b',  'report_event',   'OK',      '{"text":"{\"class\":\"LOW\",\"published\":false,\"reason\":\"LOW_CLASS\"}"}', '2026-01-01 00:05Z'),
-    ('slow',    3,    'TOOL_RESULT', 'c',  'report_event',   'OK',      '{"text":"{\"recorded\":true}"}', '2026-01-01 00:06Z')
-) AS m(session, seq, kind, call, tool, state, content, at);
+INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content, created_at)
+SELECT session, seq, kind, key, '{}', at::timestamptz FROM (VALUES
+    ('idle',    1,    'INPUT',     'item:i5',    '2026-01-01 00:00Z'),
+    ('idle',    2,    'ASSISTANT', NULL,         '2026-01-01 00:02Z'),
+    ('idle',    3,    'ASSISTANT', NULL,         '2026-01-01 00:04Z'),
+    ('idle',    4,    'INPUT',     'item:i7',    '2026-01-01 00:10:30Z'),
+    ('idle',    5,    'ASSISTANT', NULL,         '2026-01-01 00:11Z'),
+    ('idle',    6,    'INPUT',     'telegram:1', '2026-01-01 00:12Z'),
+    ('slow',    1,    'INPUT',     'item:i8',    '2026-01-01 00:01Z'),
+    ('slow',    2,    'ASSISTANT', NULL,         '2026-01-01 00:05Z'),
+    ('failed',  1,    'INPUT',     'item:i9',    '2026-01-01 00:10Z'),
+    ('waiting', NULL, 'INPUT',     'item:i10',   '2026-01-01 00:13Z'),
+    ('retry',   NULL, 'INPUT',     'item:i11',   '2026-01-01 00:14Z')
+) AS m(session, seq, kind, key, at);
 
-INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, session_id, build, created_at) VALUES
-    ('e1', 1, 'FULL', 'MAJOR', '{}', '{}', '{}', '{}', true, 'idle', 'b', '2026-01-01 00:03Z'),
-    ('e1', 2, 'UPDATE', 'MAJOR', '{}', '{}', '{}', '{}', true, 'idle', 'b', '2026-01-01 00:05Z'),
-    ('e2', 1, 'FULL', 'MAJOR', '{}', '{}', '{}', '{}', true, NULL, 'b', '2026-01-01 00:02Z'),
-    ('e2', 2, 'UPDATE', 'MAJOR', '{}', '{}', '{}', '{}', true, 'slow', 'b', '2026-01-01 00:06Z'),
-    ('e3', 1, 'FULL', 'MAJOR', '{}', '{}', '{}', '{}', true, NULL, 'b', '2026-01-01 00:07Z');
-INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, card_version, content, status, next_attempt_at, created_at, sent_at)
-SELECT direction, kind, 'k' || row_number() OVER (), 1, message, event, version, CASE kind WHEN 'NOTICE' THEN '{}'::jsonb END, status, next, at::timestamptz, sent::timestamptz FROM (VALUES
-    ('OUT', 'CARD',   1,    'e1', 1,    'SENT',    now(), '2026-01-01 00:03Z', '2026-01-01 00:03:20Z'),
-    ('OUT', 'CARD',   2,    'e1', 2,    'SENT',    now(), '2026-01-01 00:05Z', '2026-01-01 00:05:20Z'),
-    ('OUT', 'CARD',   3,    'e2', 1,    'SENT',    now(), '2026-01-01 00:02Z', '2026-01-01 00:02:20Z'),
-    ('OUT', 'CARD',   NULL, 'e2', 2,    'FAILED',  now(), '2026-01-01 00:06Z', NULL),
-    ('OUT', 'NOTICE', NULL, NULL, NULL, 'PENDING', now() - interval '1 minute', '2026-01-01 00:06Z', NULL),
-    ('OUT', 'NOTICE', NULL, NULL, NULL, 'PENDING', now() + interval '1 hour', '2026-01-01 00:06Z', NULL)
-) AS t(direction, kind, message, event, version, status, next, at, sent);
-
-INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, due_at, expires_at, status, fired_at, consumed_at, created_at)
-SELECT id, 'e1', 't', kind, origin, id, expr::jsonb, '2026-01-01 00:10Z', '2026-01-01 02:00Z', status, fired::timestamptz, used::timestamptz,
-       '2026-01-01 00:05Z' FROM (VALUES
-    ('w1', 'METRIC',    'ANALYST',  '{}', 'ARMED',     NULL,                NULL),
-    ('w2', 'REVIEW',    'ANALYST',  NULL, 'FIRED',     '2026-01-01 00:10Z', NULL),
-    ('w3', 'METRIC',    'ANALYST',  '{}', 'FIRED',     '2026-01-01 00:11Z', '2026-01-01 00:12Z'),
-    ('w4', 'MILESTONE', 'ANALYST',  NULL, 'CONFIRMED', NULL,                NULL),
-    ('w5', 'MILESTONE', 'ANALYST',  NULL, 'EXPIRED',   NULL,                NULL),
-    ('w6', 'METRIC',    'DECISION', '{}', 'FIRED',     '2026-01-01 00:11Z', NULL)
-) AS w(id, kind, origin, expr, status, fired, used);
-INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, next_attempt_at)
-SELECT id, 'S01', id, '2026-01-01 00:05Z', status, now() + delay FROM (VALUES
-    ('i1', 'NEW',     interval '-10 seconds'), ('i2', 'NEW',  interval '-20 seconds'), ('i3', 'NEW', interval '1 hour'),
-    ('i4', 'EXPIRED', interval '0'),           ('i5', 'DONE', interval '0'),           ('i6', 'FAILED', interval '0')
-) AS i(id, status, delay);
-INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, expires_at, anchor, backfill_status) VALUES
-    ('e1', 'a', 1, now(), NULL, now(), 'PENDING'), ('e1', 'b', 1, now(), now() + interval '1 day', now(), 'RUNNING'),
-    ('e1', 'c', 1, now(), now() - interval '1 day', now(), 'PENDING');
+INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, outcome, event_id, next_attempt_at)
+SELECT id, 'S01', id, at::timestamptz, status, outcome, event, now() + delay FROM (VALUES
+    ('i1',  'NEW',        NULL,             NULL, '2026-01-01 00:05Z', interval '-10 seconds'),
+    ('i2',  'NEW',        NULL,             NULL, '2026-01-01 00:05Z', interval '-20 seconds'),
+    ('i3',  'NEW',        NULL,             NULL, '2026-01-01 00:05Z', interval '1 hour'),
+    ('i4',  'EXPIRED',    'HTTP 503',       NULL, '2026-01-01 00:05Z', interval '0'),
+    ('i5',  'DONE',       NULL,             'e1', '2026-01-01 00:05Z', interval '0'),
+    ('i6',  'FAILED',     'HTTP 404',       NULL, '2026-01-01 00:05Z', interval '0'),
+    ('i7',  'DONE',       NULL,             'e1', '2026-01-01 00:05Z', interval '0'),
+    ('i8',  'DONE',       NULL,             'e2', '2026-01-01 00:05Z', interval '0'),
+    ('i9',  'FAILED',     'SESSION_FAILED', 'e3', '2026-01-01 00:05Z', interval '0'),
+    ('i10', 'WITH_AGENT', NULL,             'e6', '2025-12-31 23:00Z', interval '0'),
+    ('i11', 'WITH_AGENT', NULL,             'e7', '2026-01-01 00:06Z', interval '0'),
+    ('i12', 'FAILED',     'SESSION_FAILED', 'e4', '2025-12-31 23:00Z', interval '0')
+) AS i(id, status, outcome, event, at, delay);
+INSERT INTO tank.milestones (milestone_id, event_id, text, due_at, status, fired_at, created_at)
+SELECT id, event, text, due::timestamptz, status, fired::timestamptz, '2026-01-01 00:05Z' FROM (VALUES
+    ('m1', 'e1', 'vote ends', '2026-02-01 00:00Z', 'ARMED',     NULL),
+    ('m2', 'e2', 'unlock',    '2026-01-20 00:00Z', 'ARMED',     NULL),
+    ('m3', 'e2', 'hearing',   '2026-01-01 00:10Z', 'FIRED',     '2026-01-01 00:10Z'),
+    ('m4', 'e2', 'old vote',  '2026-01-10 00:00Z', 'CANCELLED', NULL)
+) AS m(id, event, text, due, status, fired);
+INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, milestone_id, send, text, reason, model, prompt_version, build, created_at)
+SELECT id, event, session, key, item, milestone, send, CASE WHEN send THEN id END, 'r', 'm', 'p', 'b', at::timestamptz FROM (VALUES
+    ('d1', 'e1', 'idle', 'item:i5',      'i5', NULL, true,  '2026-01-01 00:08Z'),
+    ('d2', 'e1', 'idle', 'telegram:1',   NULL, NULL, true,  '2026-01-01 00:09Z'),
+    ('d3', 'e1', 'idle', 'item:i7',      'i7', NULL, false, '2026-01-01 00:12Z'),
+    ('d4', 'e2', 'slow', 'milestone:m3', NULL, 'm3', false, '2026-01-01 00:13Z'),
+    ('d5', 'e2', 'slow', 'item:i8',      'i8', NULL, true,  '2026-01-01 00:14Z')
+) AS d(id, event, session, key, item, milestone, send, at);
+INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, decision_id, content, status, next_attempt_at, created_at, sent_at)
+SELECT 'OUT', kind, 'k' || row_number() OVER (), 1, message, event, decision, CASE kind WHEN 'NOTICE' THEN '{}'::jsonb END, status, next, at::timestamptz, sent::timestamptz FROM (VALUES
+    ('ALERT',  1,    'e1', 'd1', 'SENT',    now(), '2026-01-01 00:08Z', '2026-01-01 00:08:20Z'),
+    ('ALERT',  NULL, 'e1', 'd2', 'FAILED',  now(), '2026-01-01 00:09Z', NULL),
+    ('ALERT',  NULL, 'e2', 'd5', 'PENDING', now() + interval '1 hour', '2026-01-01 00:14Z', NULL),
+    ('NOTICE', NULL, NULL, NULL, 'PENDING', now() - interval '1 minute', '2026-01-01 00:06Z', NULL),
+    ('NOTICE', NULL, NULL, NULL, 'PENDING', now() + interval '1 hour', '2026-01-01 00:06Z', NULL)
+) AS t(kind, message, event, decision, status, next, at, sent);
+INSERT INTO tank.capture_targets (event_id, token_id, active_from, expires_at, anchor, backfill_status) VALUES
+    ('e1', 'a', now(), now() + interval '1 day', now(), 'PENDING'), ('e1', 'b', now(), now() + interval '1 day', now(), 'RUNNING'),
+    ('e1', 'c', now(), now() - interval '1 day', now(), 'PENDING');
 COMMIT;

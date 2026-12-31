@@ -6,8 +6,9 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "markets.jsonl.gz": {
-      "cases": 46,
-      "sha256": "79fdb643372363674597ac2d59ac99472577c8da55d2871d3426a5a894676a59"
+      "cases": 41,
+      "sha256": "946f3ec5b772c43338705b6a347ede196334b04acc22c7fa612e1b5b7d550d16",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

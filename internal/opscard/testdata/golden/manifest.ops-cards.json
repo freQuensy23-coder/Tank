@@ -6,8 +6,9 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "cards.jsonl.gz": {
-      "cases": 81,
-      "sha256": "3839733412b2cb10f989f03449d95d00f045448cfeb44f4d40b504f87440e601"
+      "cases": 37,
+      "sha256": "4bf2402354f8dae3c380aaf5e9fac8a47128576aae2460220571c4be73caf718",
+      "recorded": "from Go, 2027-01, one decision per news item"
     },
     "texts.jsonl.gz": {
       "cases": 101,

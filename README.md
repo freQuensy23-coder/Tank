@@ -1,12 +1,12 @@
-# Tank V0 — Major Event Hunter
+# Tank
 
 The main branch contains the specifications and the production code together. CI builds images from `main`; the Deploy workflow deploys each merged commit after its CI passes.
 
-Tank collects public information and market data, keeps one agent session per event, sends one short card to Telegram for what matters, then researches the event in depth and replies to the card with a sourced report. It has no exchange trading credentials and no way to place an order.
+Tank collects public information and market data, keeps one agent session per story, researches every piece of news for up to 30 minutes, and then decides once: one alert in Telegram, or none. It sends only what is new, true and a reason to act; the reason of every decision is in "Tank Ops". It has no exchange trading credentials and no way to place an order.
 
 It is one Go program, `tank serve`, with the exchange client `tank-capture` beside it, PostgreSQL 16 and ClickHouse. The agent runs inside Tank on the Eino ADK and uses `gpt-6.1-sol` through the operator's ChatGPT subscription. Each session has a Docker container of its own for scripts, files and a browser. There are no local token or spending caps.
 
-Filtering and event routing use Microsoft-Decision-1 version 1 through Azure Foundry ([setup](docs/FOUNDRY_DECISION.md)). Web search uses Firecrawl ([SEARCH.md](docs/SEARCH.md)).
+Filtering and routing use Microsoft-Decision-1 version 1 through Azure Foundry ([setup](docs/FOUNDRY_DECISION.md)). Web search uses Firecrawl ([SEARCH.md](docs/SEARCH.md)).
 
 | Read | For |
 |---|---|
@@ -40,13 +40,13 @@ Develop in a local checkout; servers are not development environments, and produ
 | `internal/sources`, `internal/sourceparse`, `internal/xsensor` | Reading the sources and the X accounts |
 | `internal/pipeline`, `internal/decision1` | Filter and router |
 | `internal/agent` | Sessions, the model loop, prompts, session containers |
-| `internal/eventtools` | The 18 tools of the agent |
-| `internal/truth`, `internal/market`, `internal/supply` | Market Truth, market history around an event, supply data |
-| `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Cards, Telegram in both directions, Tank Ops |
-| `internal/timer`, `internal/watch`, `internal/workloop` | The minute timer, conditions, and the helper of all work loops |
+| `internal/eventtools` | The 13 tools of the agent; `decide` is the one that ends the research |
+| `internal/truth`, `internal/market`, `internal/supply` | Market Truth, market history around the news, supply data |
+| `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Alerts, Telegram in both directions, Tank Ops |
+| `internal/timer`, `internal/workloop` | The minute timer and the helper of all work loops |
 | `internal/store`, `internal/marketdb`, `internal/rows` | PostgreSQL and ClickHouse: schema files, statements, row types |
 | `internal/codexgw`, `internal/websearch`, `internal/webpage` | Model gateway, web search, page reader |
-| `internal/review`, `internal/replay`, `internal/calibration` | Operator commands |
+| `internal/review`, `internal/replay`, `internal/dryrun`, `internal/calibration` | Operator commands |
 | `capture` | `tank-capture`, the only client of the exchanges ([README](capture/README.md)) |
 | `config` | Sources, registry, thresholds, and the skills of the agent |
 | `apify/x-reader` | The Apify actor that reads X |
@@ -56,7 +56,7 @@ Develop in a local checkout; servers are not development environments, and produ
 
 ## Operator commands
 
-`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `review list`, `review show`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse` and `healthcheck`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
+`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `review list`, `token-context status`, `token-context import`, `replay`, `dry-run`, `calibrate`, and for the deployment `db script`, `db clickhouse` and `healthcheck`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
 
 ## Token sheets
 

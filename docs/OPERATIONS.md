@@ -4,7 +4,7 @@ Production is the Nexus host `s274159.love-is.nexus` (Ubuntu 24.04, x86-64, depl
 
 | Service | What it is |
 |---|---|
-| `tank` | `tank serve`: sources, filter, agent, cards, Telegram, timer. One process |
+| `tank` | `tank serve`: sources, filter, router, agent, alerts, Telegram, timer. One process |
 | `tank-capture` | The only client of the exchanges ([capture/README.md](../capture/README.md)) |
 | `postgres` | PostgreSQL 16: the database `tank`, and `tank_replay` for replays |
 | `clickhouse` | Market history, database `mkt` |
@@ -26,7 +26,9 @@ Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one rep
 1. CI has already built and pushed every image of the commit to GHCR as `ghcr.io/frequensy23-coder/tank/<image>:<sha>`: `tank`, `tank-capture`, `tank-sandbox`, `tank-postgres` and `tank-clickhouse`. They contain all code, configuration, schema files, skills and access rules.
 2. The workflow takes the deploy scripts from `main`, waits for the CI of the commit, puts the Compose files, the host files, the X worker and the Grafana files of the commit under `/srv/tank-deploy/releases/<sha>/stack/`, and runs `deploy.sh <sha>` as root on the host.
 3. `deploy.sh` installs the [host files](#host-docker-and-storage) that differ, pulls the images and starts `postgres` and `clickhouse`. Unchanged images are not restarted: a matching build hash (`org.tank.content`) keeps the running container.
-4. **Schema.** `tank db script --applied …` prints the migrations that are missing; they run inside the PostgreSQL container as the role `tank_owner`, in one transaction (`scripts/deploy/schema.sh`). `tank db clickhouse` creates the ClickHouse tables if there are none and sets the rules that delete old rows. The services themselves change no schema: they compare it at start and refuse one that does not fit. After a rollback, migrations that the older release does not know are set aside in `schema_migrations_ahead`, and the next newer release takes them back without running them again. Before a release without `0002_deep_research` starts, `deploy.sh` stops Tank, deletes the waiting RESEARCH and SCHEDULE_WAKE inputs and cancels the armed wake schedules, because that release would fail on them. The next newer release asks again for the research of first cards delivered in the last 24 hours; cancelled schedules do not come back.
+4. **Schema.** `tank db script --applied …` prints the migrations that are missing; they run inside the PostgreSQL container as the role `tank_owner`, in one transaction (`scripts/deploy/schema.sh`). `tank db clickhouse` creates the ClickHouse tables if there are none and sets the rules that delete old rows. The services themselves change no schema: they compare it at start and refuse one that does not fit. After a rollback, migrations that the older release does not know are set aside in `schema_migrations_ahead`, and the next newer release takes them back without running them again.
+
+   **Converting rows.** `0003_one_decision` only adds, so the previous release keeps running on the new schema. The rows that the two releases write differently are converted while Tank is stopped: `hand_over` in `scripts/deploy/schema.sh` calls `tank.take_over()` before a release that knows this migration starts, and `tank.hand_back()` before one that does not. Each runs in one transaction and changes only rows of the other form, so a second call changes nothing. If it fails, no row is changed and the deploy takes its usual way back. Going back costs this: research that was running starts again from its article, conditions, reviews and wake schedules that were switched off do not come back, an alert that still waits is delivered by the previous release in its own form, and the decisions made in between stay in the database, where that release does not read them.
 5. A new `tank-capture` starts next to the old one, waits until all its streams are connected, and the old one stops 20 seconds into a minute, so no minute of prints is lost. Then `tank` is recreated. It gets 75 seconds to stop; a running turn of the agent is cancelled and continues in the new process.
 6. The Grafana roles and views are installed, Grafana starts and its dashboards are checked.
 7. `deploy.sh` checks the live system for up to 8 minutes: one healthy capture, Tank running, a 1m kline of the last 90 s, open interest and funding of the BTC perpetuals, exchange sources polled, and in `tank doctor` the databases, their schemas, capture, and a session container that starts and reads both databases. If the checks do not pass, it deploys the previous commit (recorded in `/srv/tank-deploy/deployed`) the same way.
@@ -80,7 +82,7 @@ The chats come only from `config/delivery.yaml`. The User-Agent `TankV0/1.0 (<e-
 
 **Filter and router** use Microsoft Foundry ([FOUNDRY_DECISION.md](FOUNDRY_DECISION.md)); **web search** uses Firecrawl ([SEARCH.md](SEARCH.md)).
 
-The version recorded with sessions and cards is the git commit of the image. A local build without it uses `dev.<hash of the configuration files>`.
+The version recorded with decisions and analyses is the git commit of the image. A local build without it uses `dev.<hash of the configuration files>`.
 
 ### X worker
 
@@ -101,9 +103,9 @@ The access rules of PostgreSQL are in its image (`deploy/postgres/pg_hba.conf`) 
 | Role | May |
 |---|---|
 | `tank_owner`, no login | Own the tables and change the schema. Only the deployment uses it |
-| `tank` | Read everything, add rows, and change the columns that hold a state. It cannot rewrite a card or a message (03 §14) |
-| `tank_agent` | Read eight tables, from `sandbox-net` only, and `mkt` in ClickHouse |
-| `tank_replay_agent` | The same eight tables, in `tank_replay` only |
+| `tank` | Read everything, add rows, and change the columns that hold a state. It cannot rewrite a decision or a message (03 §14) |
+| `tank_agent` | Read six tables, from `sandbox-net` only, and `mkt` in ClickHouse |
+| `tank_replay_agent` | The same six tables, in `tank_replay` only |
 
 For an administrator on the host: `docker exec -it -u postgres tank-postgres-1 psql -d tank`.
 
@@ -135,15 +137,15 @@ WHERE status IN ('PENDING', 'FAILED', 'NEW') GROUP BY 1, 2;
 
 When the heartbeat says `LOW DISK SPACE`, free space on the data disk before the next deploy: `tank-data`, `pg-data` and `clickhouse-data` share it. With less than 2 GiB free ClickHouse refuses inserts, merges and deletion (`NOT_ENOUGH_SPACE`), even `TRUNCATE`, so the space must come from elsewhere. Do not restart `tank-capture` meanwhile: the rows ClickHouse refused exist only in its memory and are written once space is back.
 
-Nothing has to be started by hand. ClickHouse deletes by its table rules: prints after 30 days, except the days around MAJOR+ events; book summaries after 72 hours; everything else is kept. If the list of days to keep has not been refreshed for 1 hour, no print is deleted. PostgreSQL is cleaned by Tank once a day after 02:00 UTC; 02 §7.1 has the periods. If a day fails, it is tried again the next minute, and the heartbeat says that the deletion is overdue.
+Nothing has to be started by hand. ClickHouse deletes by its table rules: prints after 30 days, except the days around the stories that sent an alert (02 §7.1); book summaries after 72 hours; everything else is kept. If the list of days to keep has not been refreshed for 1 hour, no print is deleted. PostgreSQL is cleaned by Tank once a day after 02:00 UTC; 02 §7.1 has the periods. If a day fails, it is tried again the next minute, and the heartbeat says that the deletion is overdue.
 
 Backups are made by the operator outside this repository. Everything that cannot be fetched again is in the PostgreSQL database `tank`: take a `pg_dump`, restore it with `pg_restore` into an empty database. Before Tank starts on a restored copy, look at the messages that wait in it (`tank.telegram_messages`, `direction = 'OUT'`, `status = 'PENDING'`) and set those that readers already have to `FAILED`, because Tank sends every waiting message at once. ClickHouse holds market history that the exchanges do not give back after some weeks; `/data` holds the working files of open sessions.
 
 ## Repairs
 
-### Items without a result
+### Items without a decision
 
-`tank reanalyse` lists items that ended as FAILED because the agent gave no result (`AGENT_INCOMPLETE`) or its session failed (`SESSION_FAILED`). It changes nothing without `--apply`. With it, each listed item becomes NEW again and goes through the router; its old session is closed if it has no event and nothing waits in it. `--item-id` (repeatable) and `--limit` (default 100) narrow the selection.
+`tank reanalyse` lists items that ended as FAILED because the agent made no decision (`AGENT_INCOMPLETE`) or its session failed (`SESSION_FAILED`). It changes nothing without `--apply`. With it, each listed item becomes NEW again and goes through the router like any other item. `--item-id` (repeatable) and `--limit` (default 100) narrow the selection.
 
 ### Entries skipped as duplicates
 
@@ -160,8 +162,9 @@ docker exec tank-tank-1 tank sources recapture S05 https://www.federalreserve.go
 
 ## Review, replay, calibration
 
-- `tank review` lists the cards and shows their evidence and delivery ([REVIEW.md](REVIEW.md)).
-- `tank calibrate` scores labeled items and proposes cutoffs ([OFFLINE_CALIBRATION.md](OFFLINE_CALIBRATION.md)). By decision of the user of 2026-10-20 both cutoffs stay at the uncalibrated 0.5 until Tank has collected real news to label ([todo.md](../todo.md)).
+- `tank review list` shows the decisions with their reasons and the delivery of the alerts ([REVIEW.md](REVIEW.md)).
+- `tank calibrate` scores labeled items and proposes cutoffs ([OFFLINE_CALIBRATION.md](OFFLINE_CALIBRATION.md)). By decision of the operator of 2026-10-20 both cutoffs stay at the uncalibrated 0.5 until Tank has collected real news to label ([todo.md](../todo.md)).
+- `tank dry-run` shows what Tank would decide about past news. It runs only on a development machine, never on this host ([TESTING.md](TESTING.md#dry-run)).
 - `tank replay CASE` runs a case with the clock of the past (03 §11.1). It needs the database `tank_replay` with the current schema and no rows. A step of a workflow empties it, because Tank has no right to change a schema; `scripts/deploy/replay.sh` does the work on the host. The Compose service `replay` runs the command with the session containers on `replay-net`; it takes the case file and `--database-url`, the address of `tank_replay`. The command refuses the production database and a database that is not empty. It creates a ClickHouse database for its market rows and drops it at the end.
 
 ## Market time and official accounts

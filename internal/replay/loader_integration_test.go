@@ -155,5 +155,3 @@ func (l *lingering) Run(ctx context.Context) error {
 type brokenTimer struct{}
 
 func (brokenTimer) Tick(context.Context, time.Time) error { panic("broken timer") }
-
-func (brokenTimer) Close() {}

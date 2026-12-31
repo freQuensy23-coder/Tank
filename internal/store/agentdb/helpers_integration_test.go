@@ -68,23 +68,22 @@ func refused(t *testing.T, s *store.Store, kind, constraint string, fn func(ctx 
 func addEvent(t *testing.T, s *store.Store, ids ...string) {
 	t.Helper()
 	for _, id := range ids {
-		exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ($1, 'x', 'OPEN', 'LIVE', false, 'LOW', $2, $2)`, id, now)
+		exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ($1, 'x', 'OPEN', $2, $2) ON CONFLICT DO NOTHING`, id, now)
 	}
 }
 
 func openSession(id, event string) rows.Session {
-	s := rows.Session{
-		SessionID: id, Status: rows.SessionOpen, OpenedAt: now, LastInputAt: now, Model: "m", PromptVersion: "p",
+	return rows.Session{
+		SessionID: id, EventID: event, Status: rows.SessionOpen, OpenedAt: now, LastInputAt: now, Model: "m", PromptVersion: "p",
 	}
-	if event != "" {
-		s.EventID = &event
-	}
-	return s
 }
 
 func addSession(t *testing.T, s *store.Store, sessions ...rows.Session) {
 	t.Helper()
+	for _, session := range sessions {
+		addEvent(t, s, session.EventID)
+	}
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		for _, session := range sessions {
 			if err := agentdb.AddSession(ctx, tx, session); err != nil {

@@ -3,20 +3,21 @@
 package attack_test
 
 import (
+	"errors"
 	"maps"
 	"slices"
 	"strings"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish/scenario"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/freQuensy23-coder/Tank/internal/eventtools/scenario"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 func ownEventOnly() []string {
-	return []string{
-		"get_market_truth", "schedule_milestone", "set_watch_condition", "propose_token_context_edit", "merge_into",
-		"set_wake_schedule", "post_finding", "publish_research",
-	}
+	return []string{"get_market_truth", "schedule_milestone", "propose_token_context_edit", "decide"}
 }
 
 func withoutResults(state string) string {
@@ -26,37 +27,24 @@ func withoutResults(state string) string {
 }
 
 func TestNoToolChangesAnotherEventOrAMergedOne(t *testing.T) {
-	for _, one := range []struct {
-		name, session, want string
-		prepare             func(w *world)
-	}{
-		{"unbound", "SES-2", "REFUSED", func(w *world) { w.session("SES-2", "") }},
-		{"another event in the arguments", "SES-1", "REFUSED", func(*world) {}},
-		{"merged", "SES-1", "OK", func(w *world) {
-			w.exec(`UPDATE tank.events SET lifecycle = 'MERGED', merged_into = $2 WHERE event_id = $1`, bound, foreign)
-		}},
+	for _, one := range []struct{ name, status, shown string }{
+		{"another event in the arguments", "REFUSED", "unknown fields ['event_id']"}, {"merged", "OK", `"EVENT_SCOPE"`},
 	} {
 		t.Run(one.name, func(t *testing.T) {
 			w := newWorld(t)
-			w.exec(`UPDATE tank.events SET known_at = known_at - interval '1 day' WHERE event_id = $1`, foreign)
-			w.session("SES-3", foreign)
-			item := w.item(50, "SES-3")
-			one.prepare(w)
+			item := w.item(50, bound)
+			if one.name == "merged" {
+				w.exec(`UPDATE tank.events SET lifecycle = 'MERGED', merged_into = $2 WHERE event_id = $1`, bound, foreign)
+			}
 			before := withoutResults(w.state())
 			for _, tool := range ownEventOnly() {
 				raw := every()[tool]
-				if one.want == "REFUSED" && one.session == "SES-1" {
-					if tool == "merge_into" {
-						continue
-					}
+				if one.name != "merged" {
 					raw = strings.Replace(raw, "{", `{"event_id": "`+foreign+`", `, 1)
 				}
-				result := w.dispatch(w.call(one.session, tool, raw, item))
-				if string(result.Status) != one.want {
+				result := w.dispatch(w.about(item, scenario.Session, tool, raw))
+				if string(result.Status) != one.status || !strings.Contains(result.Text, one.shown) {
 					t.Errorf("%s: %s %s", tool, result.Status, result.Text)
-				}
-				if one.want == "OK" && !strings.Contains(result.Text, `"EVENT_SCOPE"`) && !strings.Contains(result.Text, `"TERMINAL_EVENT"`) {
-					t.Errorf("%s: %s", tool, result.Text)
 				}
 				if withoutResults(w.state()) != before {
 					t.Fatalf("%s changed the database", tool)
@@ -68,67 +56,51 @@ func TestNoToolChangesAnotherEventOrAMergedOne(t *testing.T) {
 
 func TestToolsOfASessionLeaveOtherEventsAlone(t *testing.T) {
 	w := newWorld(t)
-	w.session("SES-3", foreign)
-	w.linked(foreign, w.item(50, "SES-3"))
+	w.item(51, foreign)
+	item := w.item(50, bound)
 	theirs := func() string {
 		return w.list(`SELECT to_jsonb(e)::text FROM tank.events e WHERE event_id = $1
-UNION ALL SELECT to_jsonb(r)::text FROM tank.event_items r WHERE event_id = $1
+UNION ALL SELECT to_jsonb(i)::text FROM tank.items i WHERE event_id = $1
+UNION ALL SELECT to_jsonb(m)::text FROM tank.milestones m WHERE event_id = $1
+UNION ALL SELECT to_jsonb(d)::text FROM tank.decisions d WHERE event_id = $1
 UNION ALL SELECT to_jsonb(s)::text FROM tank.agent_sessions s WHERE event_id = $1`, foreign)
 	}
 	before := theirs()
 	for _, tool := range slices.Sorted(maps.Keys(every())) {
-		if tool != "merge_into" {
-			w.dispatch(w.call("SES-1", tool, every()[tool]))
-		}
+		w.dispatch(w.about(item, scenario.Session, tool, every()[tool]))
 	}
 	same(t, theirs(), before)
-	same(t, w.list(`SELECT count(*)::text FROM tank.watches WHERE event_id = $1`, foreign), "0")
 }
 
-func TestAClosedSessionWithoutAnEventRecordsNothing(t *testing.T) {
+func TestACallOfAnUnknownSessionIsAnError(t *testing.T) {
 	w := newWorld(t)
-	w.session("SES-2", "")
-	item := w.item(50, "SES-2")
-	w.exec(`UPDATE tank.agent_sessions SET status = 'CLOSED', closed_at = opened_at WHERE session_id = 'SES-2'`)
-	before := withoutResults(w.state())
-	result := w.dispatch(w.call("SES-2", "report_event", news("MAJOR"), item))
-	same(t, string(result.Status)+" "+result.Reason, "REFUSED Agent session SES-2 is not open")
-	same(t, withoutResults(w.state()), before)
 	call := w.call("SES-9", "get_event", `{}`)
-	if _, err := w.tools.Dispatch(w.ctx(), call, scenario.Write(call)); err == nil || err.Error() != "Agent session SES-9 does not exist" {
+	_, err := w.tools.Dispatch(w.ctx(), call, scenario.Write(call))
+	if err == nil || err.Error() != "Agent session SES-9 does not exist" {
 		t.Fatal(err)
 	}
 }
 
-func TestADisarmDuringTheFiringEndsInOneState(t *testing.T) {
+func TestTheAgentReadsDecisionsAndDatesAndCannotWriteThem(t *testing.T) {
 	w := newWorld(t)
-	w.delivered("SES-1")
-	for round := range 12 {
-		w.dispatch(w.call("SES-1", "set_watch_condition", metric(round)))
-		id := w.list(`SELECT watch_id FROM tank.watches WHERE status = 'ARMED'`)
-		fired := make(chan bool, 1)
-		go func() { fired <- w.fire(id) }()
-		result := w.together(w.call("SES-1", "set_watch_condition", disarm(id)))[0]
-		status := w.list(`SELECT status FROM tank.watches WHERE watch_id = $1`, id)
-		switch {
-		case <-fired:
-			same(t, status, rows.WatchFired)
-			if !strings.Contains(result.Text, `"reason":"NOT_ARMED"`) || !strings.Contains(result.Text, `"FIRED"`) {
-				t.Fatal(result.Text)
-			}
-		default:
-			same(t, status, rows.WatchCancelled)
-			if !strings.Contains(result.Text, `"accepted":true`) {
-				t.Fatal(result.Text)
-			}
+	w.dispatch(w.about(w.item(50, bound), scenario.Session, "decide", every()["decide"]))
+	agent, err := pgx.Connect(w.ctx(), testkit.AgentRoleURL(t, w.base.Store))
+	must(t, err)
+	defer func() { must(t, agent.Close(w.ctx())) }()
+	var decisions, milestones int
+	must(t, agent.QueryRow(w.ctx(), `SELECT (SELECT count(*) FROM tank.decisions), (SELECT count(*) FROM tank.milestones)`).
+		Scan(&decisions, &milestones))
+	same(t, []int{decisions, milestones}, []int{1, 0})
+	_, err = agent.Exec(w.ctx(), "SET default_transaction_read_only = off")
+	must(t, err)
+	for _, statement := range []string{
+		"DELETE FROM tank.decisions", "UPDATE tank.decisions SET send = false", "DELETE FROM tank.milestones",
+		"INSERT INTO tank.milestones SELECT * FROM tank.milestones",
+	} {
+		_, err := agent.Exec(w.ctx(), statement)
+		var refused *pgconn.PgError
+		if !errors.As(err, &refused) || refused.Code != "42501" {
+			t.Errorf("%s: %v", statement, err)
 		}
 	}
-}
-
-func TestNewsThatTheAgentLeftUnfinishedIsDoneOnceItIsRecorded(t *testing.T) {
-	w := newWorld(t)
-	item := w.item(50, "SES-1")
-	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'AGENT_INCOMPLETE' WHERE item_id = $1`, item)
-	same(t, w.dispatch(w.call("SES-1", "report_event", repeated(), item)).Status, rows.ToolOK)
-	same(t, w.list(`SELECT concat(status, outcome) FROM tank.items WHERE item_id = $1`, item), "DONE")
 }

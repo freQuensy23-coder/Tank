@@ -1,6 +1,6 @@
 # Microsoft Foundry Decision-1
 
-Tank's crypto relevance filter and event router use this model (operator's decision of 25 Oct 2026). The analyst uses the Codex subscription gateway.
+Tank's crypto relevance filter and router use this model (operator's decision of 25 Oct 2026). The agent uses the Codex subscription gateway.
 
 ## Configure before deployment
 

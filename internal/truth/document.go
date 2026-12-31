@@ -101,7 +101,7 @@ type marketTruth struct {
 }
 
 func document(in flow.Input) (record.Record, error) {
-	m, err := condition.Measure(in, true)
+	m, err := condition.Measure(in)
 	if err != nil {
 		return nil, err
 	}

@@ -7,22 +7,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const TextLimit = 32768
-
-func Emphasis(index int, line string) (bold bool, label string) {
-	if index == 0 || strings.HasPrefix(line, "── ") || line == "WHY IT MATTERS" {
-		return true, ""
-	}
-	for _, name := range [...]string{
-		"WHAT", "VERIFIED", "NOT VERIFIED", "WHO", "MARKET TRUTH", "OUTLOOK", "WHAT TO DO", "WHAT CHANGES THE ACTION", "CONFIDENCE",
-	} {
-		if strings.HasPrefix(line, name+":") {
-			return false, name
-		}
-	}
-	return false, ""
-}
-
 func get(value any, key string) (found any, ok bool) {
 	switch x := value.(type) {
 	case record.Record:

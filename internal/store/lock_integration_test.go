@@ -4,11 +4,9 @@ package store_test
 
 import (
 	"context"
-	"encoding/json"
 	"sync"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
@@ -35,11 +33,8 @@ func TestPort_event_lock_serializes_increment(t *testing.T) {
 		})
 	}
 	group.Wait()
-	feed := one[rows.Feed](t, s, "SELECT * FROM tank.feeds", nil)
-	var cursor map[string]int
-	must(t, json.Unmarshal(feed.Cursor, &cursor))
-	if cursor["n"] != 10 {
-		t.Fatalf("cursor %s", feed.Cursor)
+	if n := one[int64](t, s, "SELECT (cursor->>'n')::bigint FROM tank.feeds", nil); n != 10 {
+		t.Fatalf("counted %d", n)
 	}
 }
 

@@ -30,7 +30,7 @@ const (
 
 	columns = `item_id, source_id, external_id, feed, url, title, body, content_hash, meta, published_at,
 	published_precision, observed_at, status, outcome, duplicate_of, priority, attempts, next_attempt_at, relevance,
-	route, scoring_calls, scoring_tokens_in, scoring_tokens_out, scored_at, session_id`
+	route, scoring_calls, scoring_tokens_in, scoring_tokens_out, scored_at, session_id, event_id`
 )
 
 var termEscaper = strings.NewReplacer(`\`, `\\`, `'`, `''`)

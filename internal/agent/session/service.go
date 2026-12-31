@@ -8,6 +8,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/modelctx"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -25,12 +26,9 @@ const (
 
 	closedText = "Продолжить нельзя: сессия агента по этому сообщению закрыта после "
 
-	sessionsFolder   = "agent-sessions"
-	pollEvery        = 5 * time.Second
-	defaultKeepDays  = 7
-	defaultReminders = 20
-
-	defaultWakeMinutes = 10
+	sessionsFolder  = "agent-sessions"
+	pollEvery       = 5 * time.Second
+	defaultKeepDays = 7
 )
 
 type Deps struct {
@@ -52,15 +50,13 @@ type Deps struct {
 
 type Service struct {
 	Deps
-	agent     config.AgentSettings
-	folder    string
-	keepDays  float64
-	reminders int
-	limits    map[contracts.InputKind]time.Duration
-	research  researchRules
-	replay    bool
-	sheets    bool
-	loop      *workloop.Loop[string, *job]
+	agent    config.AgentSettings
+	folder   string
+	keepDays float64
+	limits   modelctx.Limits
+	replay   bool
+	sheets   bool
+	loop     *workloop.Loop[string, *job]
 
 	mu      sync.Mutex
 	last    string
@@ -85,30 +81,23 @@ func New(d Deps) (*Service, error) {
 		d.Log = slog.New(slog.DiscardHandler)
 	}
 	d.Log = d.Log.With(redact.LoggerKey, "tank.sessions")
-	settings, research := d.Gen.Settings(), readResearchRules(d.Gen)
+	settings := d.Gen.Settings()
 	s := &Service{
 		Deps: d, agent: agent, replay: settings.Replay,
-		folder:    filepath.Join(settings.DataDir, sessionsFolder),
-		sheets:    settings.TokenContextEnabled && !settings.Replay,
-		keepDays:  d.Gen.ThresholdFloat("session_keep_days", defaultKeepDays),
-		reminders: d.Gen.ThresholdInt("agent_completion_reminders_per_session", defaultReminders),
-		limits: map[contracts.InputKind]time.Duration{
-			contracts.Research:     minutes(research.turn),
-			contracts.ScheduleWake: minutes(d.Gen.ThresholdFloat("wake_turn_limit_min", defaultWakeMinutes)),
-		},
-		research: research,
+		folder:   filepath.Join(settings.DataDir, sessionsFolder),
+		sheets:   settings.TokenContextEnabled && !settings.Replay,
+		keepDays: d.Gen.ThresholdFloat("session_keep_days", defaultKeepDays),
+		limits:   modelctx.ReadLimits(d.Gen),
 		boxes:    map[string]contracts.Box{},
 		loop: &workloop.Loop[string, *job]{
 			Name: "sessions", Slots: agent.MaxRunning, Poll: pollEvery, Clock: d.Clock, Log: d.Log, Lost: d.Lost,
 		},
 	}
 	if s.replay {
-		s.keepDays, s.reminders = 0, 0
+		s.keepDays = 0
 	}
 	return s, nil
 }
-
-func minutes(n float64) time.Duration { return time.Duration(n * float64(time.Minute)) }
 
 func (s *Service) Session(ctx context.Context, q store.Querier, sessionID string) (*rows.Session, error) {
 	return agentdb.Session(ctx, q, sessionID)

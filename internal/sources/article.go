@@ -76,16 +76,12 @@ func classified(err error) error {
 	return fault.Wrap(kind, err, "Article HTTP%d", status.Status)
 }
 
-func (a articles) Later(ctx context.Context, item rows.Item, at time.Time) error {
-	return newsdb.Later(ctx, a.Store, item.ItemID, at)
-}
-
 func (a articles) Fail(ctx context.Context, item rows.Item, class string, _ bool, pause time.Duration) error {
 	_, f := a.find(item.SourceID, item.Feed)
 	now := a.Clock.Now()
 	var status rows.ItemStatus
 	err := a.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		fast, err := a.escalated(ctx, tx, item.SourceID, f, now)
+		fast, err := a.escalated(ctx, tx, item.SourceID, now)
 		if err != nil {
 			return err
 		}
@@ -113,12 +109,7 @@ func (a articles) Fail(ctx context.Context, item rows.Item, class string, _ bool
 	return err
 }
 
-func (s *Service) escalated(ctx context.Context, q store.Querier, sourceID string, f *feed, now time.Time) (bool, error) {
-	if f != nil {
-		if open, err := s.fastNow(ctx, q, sourceID, f.key, now); open || err != nil {
-			return open, err
-		}
-	}
+func (s *Service) escalated(ctx context.Context, q store.Querier, sourceID string, now time.Time) (bool, error) {
 	milestones, err := eventsdb.FastSources(ctx, q, now)
 	return slices.Contains(milestones, sourceID), err
 }

@@ -16,19 +16,8 @@ import (
 )
 
 type event struct {
-	ID        string     `json:"event_id"`
-	Class     *string    `json:"class"`
-	KnownAt   time.Time  `json:"known_to_us_at"`
-	PublicAt  *time.Time `json:"public_at"`
-	EventTime *time.Time `json:"event_time"`
-	Verified  bool       `json:"state_verified"`
-}
-
-type protection struct {
-	EventID   string    `json:"event_id"`
-	TokenID   string    `json:"token_id"`
-	Status    string    `json:"status"`
-	ExpiresAt time.Time `json:"expires_at"`
+	ID   string `json:"event_id"`
+	Sent bool   `json:"sent"`
 }
 
 func execute(t *testing.T, s *store.Store, sql string, args pgx.NamedArgs) {
@@ -41,35 +30,20 @@ func execute(t *testing.T, s *store.Store, sql string, args pgx.NamedArgs) {
 func addEvents(t *testing.T, s *store.Store, events ...event) {
 	t.Helper()
 	for _, e := range events {
-		execute(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, event_time, public_at, known_at, last_news_at, class, major_at)
-VALUES (@id, 'x', 'OPEN', 'x', @verified, 'HIGH', @event::timestamptz, @public::timestamptz, @known::timestamptz, @known::timestamptz, @class,
-  CASE WHEN @class::text IN ('MAJOR', 'STRUCTURAL_SHOCK') THEN @known::timestamptz END)`, pgx.NamedArgs{
-			"id": e.ID, "verified": e.Verified, "event": e.EventTime, "public": e.PublicAt, "known": e.KnownAt, "class": e.Class,
-		})
-		execute(t, s, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-VALUES (@id, 1, 'FULL', 'LOW', '{}', '{}', '{}', '{}', false, 'x', @known::timestamptz)`, pgx.NamedArgs{"id": e.ID, "known": e.KnownAt})
+		args := pgx.NamedArgs{"id": e.ID, "now": testkit.Now()}
+		execute(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES (@id, 'x', 'OPEN', @now::timestamptz, @now::timestamptz)`, args)
+		execute(t, s, `INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+VALUES ('SES-' || @id::text, @id::text, 'OPEN', @now::timestamptz, @now::timestamptz, '{}', 'm', 'p')`, args)
+		decide(t, s, e.ID, e.Sent)
 	}
 }
 
-func holdRecordedCalls(t *testing.T, s *store.Store, calls []protection) {
+func decide(t *testing.T, s *store.Store, eventID string, send bool) {
 	t.Helper()
-	execute(t, s, `UPDATE tank.watches SET status = 'CANCELLED' WHERE text = 'recorded call'`, nil)
-	for _, c := range calls {
-		if c.Status == "OPEN" {
-			execute(t, s, `INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, expires_at, status, created_at)
-VALUES (gen_random_uuid()::text, @event, @token, 'METRIC', 'ANALYST', 'recorded call', '{}', @now::timestamptz + interval '1 year', 'ARMED', @now::timestamptz)`,
-				pgx.NamedArgs{"event": c.EventID, "token": c.TokenID, "now": testkit.Now()})
-		}
-	}
-}
-
-func addWatches(t *testing.T, s *store.Store, watches []protection) {
-	t.Helper()
-	for _, w := range watches {
-		execute(t, s, `INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, expires_at, status, created_at)
-VALUES (gen_random_uuid()::text, @event, @token, 'METRIC', 'ANALYST', 'x', '{}', @expires::timestamptz, @status, @now::timestamptz)`,
-			pgx.NamedArgs{"event": w.EventID, "token": w.TokenID, "expires": w.ExpiresAt, "status": w.Status, "now": testkit.Now()})
-	}
+	execute(t, s, `INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, send, text, reason, model, prompt_version, build, created_at)
+SELECT 'DEC-' || @id::text || n, @id::text, 'SES-' || @id::text, 'item:' || n, @send::bool, CASE WHEN @send::bool THEN 't' END, 'r', 'm', 'p', 'b', @now::timestamptz
+FROM (SELECT count(*) AS n FROM tank.decisions) d`, pgx.NamedArgs{"id": eventID, "send": send, "now": testkit.Now()})
 }
 
 func save(t *testing.T, s *store.Store, target rows.Target, now time.Time) {

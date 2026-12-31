@@ -168,6 +168,15 @@ func TestSandboxSettings(t *testing.T) {
 	}
 }
 
+func TestTheScriptsCanReadAnotherDatabase(t *testing.T) {
+	s := load(t, map[string]string{"TANK_AGENT_DB_PASSWORD": "a b"})
+	s.Sandbox.Host, s.Sandbox.Database = "rehearsal", "tank_case_1"
+	const want = "postgresql://tank_agent:a%20b@rehearsal:5432/tank_case_1?options=-c%20search_path%3Dtank%2Cpublic"
+	if got := s.AgentDatabaseURL().Reveal(); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestShutdownGraceDoesNotOverflow(t *testing.T) {
 	if got := load(t, map[string]string{"TANK_SHUTDOWN_GRACE_S": "99999999999"}).ShutdownGrace; got < math.MaxInt64-2*time.Second {
 		t.Fatalf("got %v", got)

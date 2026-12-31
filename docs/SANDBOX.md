@@ -7,7 +7,7 @@ Every agent session has one Docker container of its own. In it run all commands,
 - It runs as an ordinary user, without Linux capabilities and with `no-new-privileges`, on the ordinary Docker runtime. It has a limit on CPU (`TANK_SANDBOX_CPUS`), memory (`TANK_SANDBOX_MEMORY_MIB`) and the number of processes. It writes no Docker log.
 - It never gets the Docker socket or a key of Tank. Its environment holds only the read-only database addresses of the role `tank_agent` and, for the scripts that need them, the keys named in 03 §13.
 - It is on `sandbox-net`: the internet, PostgreSQL and ClickHouse. It cannot reach tank-capture or the model gateway. A container of a replay is on `replay-net`: only the database `tank_replay`, no internet.
-- In PostgreSQL a script reads eight tables: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. In ClickHouse it reads the database `mkt`. Every change to a table of Tank is refused, also after `SET default_transaction_read_only = off`. PostgreSQL still lets any role create temporary tables and large objects, take advisory locks and change the settings and the password of its own role.
+- In PostgreSQL a script reads six tables: `items`, `events`, `decisions`, `milestones`, `token_analyses`, `supply_obs`. In ClickHouse it reads the database `mkt`. Every change to a table of Tank is refused, also after `SET default_transaction_read_only = off`. PostgreSQL still lets any role create temporary tables and large objects, take advisory locks and change the settings and the password of its own role.
 - Two sessions that run at the same time share `sandbox-net`, so one can open a connection to a port that the other listens on. Their files and processes are separate.
 - There is no limit on disk space: a script can fill the disk of the host.
 - Tank itself has access to the Docker socket, which gives the process rights equal to root on its host.
@@ -20,7 +20,7 @@ The folders of a session are on Tank's data volume, so they survive a new contai
 |---|---|---|
 | `/workspace` | Work of the agent; `market_truth/` holds the readings that `get_market_truth` wrote | yes |
 | `/mnt/session/outputs` | Files for the reader (`send_telegram_file`) | yes |
-| `/workspace/uploads` | Files a reader sent | no |
+| `/workspace/uploads` | Files the reader sent | no |
 | `/workspace/token-context` | Token sheets as they were at the start of the session | no |
 | `/home/user/.skills` | The skills and the configuration files of Tank | no |
 

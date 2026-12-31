@@ -2,7 +2,6 @@ package eventsdb
 
 import (
 	"context"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -11,42 +10,24 @@ import (
 )
 
 const (
-	analysisColumns = `analysis_id, event_id, token_id, cutoff, created_at, move_class, data_confidence, truth, action,
-	decision, decided_at, build`
+	analysisColumns = `analysis_id, event_id, token_id, cutoff, created_at, move_class, data_confidence, truth, build`
 
 	insertAnalysis = `INSERT INTO tank.token_analyses (` + analysisColumns + `)
 VALUES (@id, @event_id, @token_id, @cutoff::timestamptz, @created_at::timestamptz, @move_class, @data_confidence,
-	@truth::jsonb, @action, @decision::jsonb, @decided_at::timestamptz, @build)`
+	@truth::jsonb, @build)`
 
 	getAnalysis = `SELECT ` + analysisColumns + ` FROM tank.token_analyses WHERE analysis_id = @id`
-
-	dueRefreshes = `SELECT t.event_id, t.token_id, a.cutoff FROM tank.capture_targets t
-CROSS JOIN LATERAL (SELECT cutoff, created_at FROM tank.token_analyses
-	WHERE event_id = t.event_id AND token_id = t.token_id
-	ORDER BY created_at DESC, analysis_id COLLATE "C" DESC LIMIT 1) a
-WHERE t.backfill_finished_at > a.created_at AND t.backfill_finished_at >= @now::timestamptz - interval '30 minutes'
-ORDER BY t.backfill_finished_at, t.event_id COLLATE "C", t.token_id COLLATE "C"`
 )
 
 func AddAnalysis(ctx context.Context, tx store.Tx, a rows.Analysis) error {
-	var docs documents
-	args := cleaned(pgx.NamedArgs{
+	_, err := store.Affected(ctx, tx, insertAnalysis, cleaned(pgx.NamedArgs{
 		"id": a.AnalysisID, "event_id": a.EventID, "token_id": a.TokenID, "cutoff": a.Cutoff,
 		"created_at": a.CreatedAt, "move_class": a.MoveClass, "data_confidence": a.DataConfidence,
-		"truth": docs.add(a.Truth), "action": a.Action, "decision": docs.add(a.Decision), "decided_at": a.DecidedAt,
-		"build": a.Build,
-	})
-	if docs.err != nil {
-		return docs.err
-	}
-	_, err := store.Affected(ctx, tx, insertAnalysis, args)
+		"truth": a.Truth, "build": a.Build,
+	}))
 	return err
 }
 
 func Analysis(ctx context.Context, q store.Querier, analysisID string) (*rows.Analysis, error) {
 	return optional[rows.Analysis](ctx, q, getAnalysis, pgx.NamedArgs{"id": analysisID})
-}
-
-func DueRefreshes(ctx context.Context, q store.Querier, now time.Time) ([]Refresh, error) {
-	return store.Collect[Refresh](ctx, q, dueRefreshes, pgx.NamedArgs{"now": now})
 }

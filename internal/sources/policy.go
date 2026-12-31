@@ -9,7 +9,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/sourceparse/pyurl"
 )
 
@@ -67,10 +66,9 @@ func (*Policy) IsFiltered(sourceID, subtype, role string) bool {
 		sourceID == socialSource && role != organization
 }
 
-func (*Policy) Priority(sourceID, subtype, role string, class *rows.EventClass) int16 {
-	late := media(sourceID) || sourceID == repositorySource && subtype == commits ||
-		sourceID == socialSource && role == otherRole
-	if late && (class == nil || *class != rows.ClassMajor && *class != rows.ClassShock) {
+func (*Policy) Priority(sourceID, subtype, role string) int16 {
+	if media(sourceID) || sourceID == repositorySource && subtype == commits ||
+		sourceID == socialSource && role == otherRole {
 		return deferred
 	}
 	return ordinary

@@ -12,5 +12,5 @@
       "description": "Event ID (EVT-…); find it with read-only SQL (tank-data data guide, «Finding record IDs for tool arguments»), «Events by statement, time or token»."
     }
   },
-  "description": "Read an event with its claims, observations, stage changes, class. Omit event_id for the current event; pass event_id to read another event."
+  "description": "Read a story: articles, decisions, dates. Omit event_id for the current event; pass event_id to read another event."
 }

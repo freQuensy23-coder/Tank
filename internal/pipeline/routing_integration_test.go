@@ -42,14 +42,11 @@ func (w *world) load(s goldenScenario) {
 	ago := func(seconds float64) time.Time {
 		return testkit.Now().Add(-time.Duration(seconds*1e6) * time.Microsecond)
 	}
-	sessions := map[string]string{}
+	stories := map[string]string{}
 	for _, e := range s.Events {
 		lifecycle, session, at := e.Lifecycle, e.Session, ago(e.Age)
 		if lifecycle == "TRACKED" {
 			lifecycle = "OPEN"
-		}
-		if session == "FAILED" {
-			lifecycle, e.MergedInto = "INVALIDATED", nil
 		}
 		var closed *time.Time
 		if session != "OPEN" {
@@ -62,15 +59,15 @@ func (w *world) load(s goldenScenario) {
 		for _, id := range e.Entities {
 			entities = append(entities, rows.Entity{EntityID: id, Role: "SUBJECT"})
 		}
-		w.exec(`INSERT INTO tank.events (event_id, statement, token_ids, entities, lifecycle, merged_into, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ($1, $1, $2, $3, 'OPEN', NULL, 'ANNOUNCED', false, 'LOW', $4, $4)`, e.ID, e.Tokens, entities, at)
+		w.exec(`INSERT INTO tank.events (event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at)
+VALUES ($1, $1, $2, $3, 'OPEN', NULL, $4, $4)`, e.ID, e.Tokens, entities, at)
 		w.exec(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, closed_at, sheet_revisions, model, prompt_version)
 VALUES ('s-' || $1::text, $1, $2, $3, $3, $4, '{}', 'm', 'p')`, e.ID, session, at, closed)
 		if lifecycle != "OPEN" {
 			defer w.lifecycle(e.ID, lifecycle, e.MergedInto)
 		}
 		if e.OpenedBy != nil {
-			sessions[*e.OpenedBy] = "s-" + e.ID
+			stories[*e.OpenedBy] = e.ID
 		}
 	}
 	for _, other := range append(s.Others, s.Item) {
@@ -79,24 +76,22 @@ VALUES ('s-' || $1::text, $1, $2, $3, $3, $4, '{}', 'm', 'p')`, e.ID, session, a
 			if other.State == "" {
 				return
 			}
+			story, joined := stories[other.ID], rows.Route{Decision: decisionNewSession}
+			if other.Event != nil {
+				story, joined = *other.Event, rows.Route{Decision: decisionAdded, EventID: *other.Event}
+			}
+			if story == "" {
+				item.Status = rows.ItemFilteredOut
+				return
+			}
 			item.Status = map[string]rows.ItemStatus{
 				"PENDING": rows.ItemWithAgent, "RUNNING": rows.ItemWithAgent, "FAILED": rows.ItemFailed,
 			}[other.State]
 			if item.Status == "" {
 				item.Status = rows.ItemDone
 			}
-			item.Route = &rows.Route{Decision: decisionNewSession}
-			session := sessions[other.ID]
-			if other.Event != nil {
-				item.Route = &rows.Route{Decision: decisionAdded, EventID: *other.Event}
-				session = "s-" + *other.Event
-			}
-			if session == "" {
-				session = "s-" + other.ID
-				w.exec(`INSERT INTO tank.agent_sessions (session_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
-VALUES ($1, 'OPEN', $2, $2, '{}', 'm', 'p')`, session, item.ObservedAt)
-			}
-			item.SessionID = &session
+			session := "s-" + story
+			item.Route, item.EventID, item.SessionID = &joined, &story, &session
 		})
 	}
 }
@@ -115,22 +110,18 @@ func TestParity_route_item(t *testing.T) {
 		w.thresholds(fmt.Sprintf("routing_cutoff: %v", s.Cutoff))
 		w.settle()
 		item := w.get("new")
-		got := record.Record{}
-		if item.Status == rows.ItemNew {
-			got["wait"] = item.NextAttemptAt.Sub(testkit.Now()).Seconds()
-			if item.Attempts != 0 {
-				t.Errorf("%s: the wait cost an attempt: %v", c.Name, w.state("new"))
-			}
-		} else {
-			scores := record.Record{}
-			for id, score := range item.Route.Scores {
-				scores[id] = score
-			}
-			got["decision"], got["event_id"], got["basis"] = item.Route.Decision, orNil(item.Route.EventID), orNil(item.Route.Basis)
-			got["scores"] = scores
-			got["message"], err = record.Decode(w.message("new"))
-			must(t, err)
+		if item.Route == nil {
+			t.Fatalf("%s: %s", c.Name, w.state("new"))
 		}
+		scores := record.Record{}
+		for id, score := range item.Route.Scores {
+			scores[id] = score
+		}
+		got := record.Record{
+			"decision": item.Route.Decision, "event_id": orNil(item.Route.EventID), "basis": orNil(item.Route.Basis), "scores": scores,
+		}
+		got["message"], err = record.Decode(w.message("new"))
+		must(t, err)
 		if problem := golden.Diff(c.Out, got, golden.CompareOptions{}); problem != "" {
 			t.Errorf("%s: %s\n%s", c.Name, c.Args, problem)
 		}

@@ -3,6 +3,7 @@ package loop
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"sync"
 	"time"
@@ -71,6 +72,9 @@ func (r *Runner) Run(ctx context.Context, given contracts.Turn) (string, error) 
 	done, err := t.resume(inside)
 	if err == nil && !done {
 		err = t.loop(inside)
+	}
+	if errors.Is(err, errDecided) {
+		return "", nil
 	}
 	if err != nil {
 		return "", err
@@ -149,6 +153,9 @@ func (t *turn) resume(ctx context.Context) (done bool, err error) {
 				return false, err
 			}
 		}
+	}
+	if t.view.decided(t.active) {
+		return true, nil
 	}
 	last := t.view.last()
 	return last != nil && last.message != nil && last.seq > t.active && len(last.calls) == 0, nil

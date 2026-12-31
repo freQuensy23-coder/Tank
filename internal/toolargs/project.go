@@ -8,7 +8,7 @@ import (
 )
 
 const contextReminder = "/workspace/token-context/ holds a read-only <token_id>.md file for each token. " +
-	"In the research of an event read the files of the affected tokens first; the fast step of a new source needs none."
+	"Read the files of the affected tokens before you judge what the news means for them."
 
 type projector struct {
 	registry registry
@@ -121,18 +121,13 @@ func (p projector) text(text string, diagnostic bool) any {
 
 func (p projector) object(value record.Record, diagnostic bool) record.Record {
 	out := record.Record{}
-	for _, kind := range []struct{ kind, field, label string }{
-		{kindItem, "item_id", "document"}, {kindClaim, "claim_id", "claim"}, {kindCondition, "cond_id", "condition"},
-	} {
-		if !record.Truthy(value[kind.field]) {
-			continue
-		}
-		description := p.describe(kind.kind, value)
-		if !hasContent(description) {
-			description = p.known.get(kind.kind, record.Str(value, kind.field))
+	if record.Truthy(value["item_id"]) {
+		description := describeItem(value)
+		if len(description) == 0 {
+			description = p.known.get(kindItem, record.Str(value, "item_id"))
 		}
 		if len(description) > 0 {
-			out[kind.label] = description
+			out["document"] = description
 		}
 	}
 	for _, key := range sortedKeys(value) {
@@ -147,22 +142,6 @@ func (p projector) member(out record.Record, key string, item any, diagnostic bo
 			out[label] = show
 		}
 		return
-	}
-	switch key {
-	case "claim_ids":
-		out["claims"] = p.claims(item)
-		return
-	case "supersedes_claim_ids":
-		out["supersedes_claims"] = p.claims(item)
-		return
-	case "certainty_evidence_claims":
-		out[key] = p.claims(item)
-		return
-	case "evidence":
-		if list, ok := item.([]any); ok {
-			out[key] = p.evidence(list)
-			return
-		}
 	}
 	if isPrivate(key) {
 		return
@@ -219,43 +198,6 @@ func (p projector) registryMember(key string, item any) (label string, show any)
 	return "", nil
 }
 
-func (p projector) claims(item any) []any {
-	list, _ := item.([]any)
-	claims := []any{}
-	for _, value := range list {
-		id, _ := value.(string)
-		if described := p.known.get(kindClaim, id); described != nil {
-			claims = append(claims, described)
-		}
-	}
-	return claims
-}
-
-func (p projector) evidence(list []any) []any {
-	shown := []any{}
-	for _, entry := range list {
-		id, ok := entry.(string)
-		if !ok {
-			shown = append(shown, p.value(entry, false))
-		} else if described := p.known.get(recordKind(id), id); described != nil {
-			shown = append(shown, described)
-		} else if !hasID(id) {
-			shown = append(shown, cleanText(id))
-		}
-	}
-	return shown
-}
-
-func (p projector) describe(kind string, row record.Record) record.Record {
-	switch kind {
-	case kindItem:
-		return describeItem(row)
-	case kindClaim:
-		return p.known.describeClaim(row)
-	}
-	return describeCondition(row, p.registry)
-}
-
 func cleanValue(value any) any {
 	switch x := value.(type) {
 	case record.Record:
@@ -283,15 +225,6 @@ func cleanValue(value any) any {
 	return value
 }
 
-func hasContent(description record.Record) bool {
-	for _, value := range description {
-		if record.Truthy(value) {
-			return true
-		}
-	}
-	return false
-}
-
 func present(row record.Record, fields ...string) record.Record {
 	kept := record.Record{}
 	for _, field := range fields {
@@ -306,23 +239,6 @@ func describeItem(row record.Record) record.Record {
 	description := present(row, "url", "title", "observed_at")
 	if !record.Truthy(row["url"]) && !record.Truthy(row["title"]) && record.Truthy(row["text"]) {
 		description["excerpt"] = pytext.Slice(record.PyStr(row["text"]), 0, 200)
-	}
-	return description
-}
-
-func describeCondition(row record.Record, r registry) record.Record {
-	description := present(row, "role", "created_at")
-	description["text"], description["conditions"] = row["human_text"], row["expr"]
-	if name, ok := row["milestone"]; ok {
-		description = present(row, "due_at", "created_at")
-		description["text"] = name
-	}
-	if question, ok := row["question"]; ok {
-		description = present(row, "every_minutes", "next_wake_at", "created_at")
-		description["text"] = question
-	}
-	if record.Truthy(row["token_id"]) {
-		description["token"] = r.token(record.PyStr(row["token_id"]))
 	}
 	return description
 }

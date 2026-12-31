@@ -24,8 +24,7 @@ type PollResult struct {
 	NotBefore      *time.Time
 }
 
-const feedColumns = `source_id, feed, cursor, reported_errors, last_poll_at, not_before, fast_until, last_ok_at,
-	last_error, recent_reads`
+const feedColumns = `source_id, feed, cursor, reported_errors, last_poll_at, not_before, last_ok_at, last_error, recent_reads`
 
 func FeedKey(entry record.Record) (string, error) {
 	for _, name := range []string{"key", "url"} {
@@ -103,16 +102,6 @@ func AddRead(ctx context.Context, q store.Querier, sourceID, feed string, ok boo
 	_, err := store.Affected(ctx, q, `UPDATE tank.feeds SET recent_reads = `+appendedRead+`
 		WHERE source_id = @source AND feed = @feed`,
 		pgx.NamedArgs{"source": sourceID, "feed": feed, "ok": ok})
-	return err
-}
-
-func RaiseFast(ctx context.Context, tx store.Tx, sourceIDs []string, until time.Time) error {
-	_, err := store.Affected(ctx, tx, `WITH locked AS MATERIALIZED (
-			SELECT source_id, feed FROM tank.feeds WHERE source_id = ANY(@sources::text[])
-			ORDER BY source_id COLLATE "C", feed COLLATE "C" FOR NO KEY UPDATE)
-		UPDATE tank.feeds f SET fast_until = greatest(f.fast_until, @until::timestamptz)
-		FROM locked l WHERE f.source_id = l.source_id AND f.feed = l.feed`,
-		pgx.NamedArgs{"sources": list(sourceIDs), "until": until})
 	return err
 }
 

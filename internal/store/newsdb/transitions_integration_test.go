@@ -55,19 +55,20 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 		"GiveToAgent": {
 			rows.ItemNew, nil,
 			func(ctx context.Context, tx store.Tx) (bool, error) {
-				return newsdb.GiveToAgent(ctx, tx, "i", "SES-2", rows.Route{Decision: "NEW_SESSION"})
+				return newsdb.GiveToAgent(ctx, tx, "i", "EVT-SES-2", "SES-2", rows.Route{Decision: "NEW_SESSION"})
 			},
 			func(i *rows.Item) {
-				i.Status, i.SessionID, i.Outcome, i.Attempts = rows.ItemWithAgent, ptr("SES-2"), nil, 0
+				i.Status, i.Outcome, i.Attempts = rows.ItemWithAgent, nil, 0
+				i.EventID, i.SessionID = ptr("EVT-SES-2"), ptr("SES-2")
 				i.Route = &rows.Route{Decision: "NEW_SESSION", Reanalysis: 1}
 			},
 		},
 		"Finish done": {
 			rows.ItemWithAgent, nil,
 			func(ctx context.Context, tx store.Tx) (bool, error) {
-				return newsdb.Finish(ctx, tx, "i", rows.ItemDone, "NO_EVENT: ad\x00")
+				return newsdb.Finish(ctx, tx, "i", rows.ItemDone, "a\x00d")
 			},
-			func(i *rows.Item) { i.Status, i.Outcome = rows.ItemDone, ptr("NO_EVENT: ad") },
+			func(i *rows.Item) { i.Status, i.Outcome = rows.ItemDone, ptr("ad") },
 		},
 		"Finish done without outcome": {
 			rows.ItemWithAgent, nil,
@@ -83,13 +84,6 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 			},
 			func(i *rows.Item) { i.Status, i.Outcome = rows.ItemFailed, ptr("AGENT_INCOMPLETE") },
 		},
-		"SetOutcome": {
-			rows.ItemDone, nil,
-			func(ctx context.Context, tx store.Tx) (bool, error) {
-				return newsdb.SetOutcome(ctx, tx, "i", "ASSESSMENT_INCOMPLETE")
-			},
-			func(i *rows.Item) { i.Outcome = ptr("ASSESSMENT_INCOMPLETE") },
-		},
 		"Recapture": {
 			rows.ItemDuplicate, nil,
 			func(ctx context.Context, tx store.Tx) (bool, error) { return newsdb.Recapture(ctx, tx, "i", at) },
@@ -102,7 +96,7 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 			rows.ItemFailed, nil,
 			func(ctx context.Context, tx store.Tx) (bool, error) { return newsdb.Reopen(ctx, tx, "i", 2, at) },
 			func(i *rows.Item) {
-				i.Status, i.SessionID, i.Outcome, i.Attempts, i.NextAttemptAt = rows.ItemNew, nil, nil, 0, at
+				i.Status, i.EventID, i.SessionID, i.Outcome, i.Attempts, i.NextAttemptAt = rows.ItemNew, nil, nil, nil, 0, at
 				i.Route = &rows.Route{Reanalysis: 2}
 			},
 		},
@@ -110,15 +104,6 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 			rows.ItemNew, nil,
 			func(ctx context.Context, tx store.Tx) (bool, error) { return true, newsdb.Later(ctx, tx, "i", at) },
 			func(i *rows.Item) { i.NextAttemptAt = at },
-		},
-		"BackToNew": {
-			rows.ItemWithAgent, nil,
-			func(ctx context.Context, tx store.Tx) (bool, error) {
-				return true, newsdb.BackToNew(ctx, tx, []string{"i", "unknown"}, at)
-			},
-			func(i *rows.Item) {
-				i.Status, i.SessionID, i.Outcome, i.Attempts, i.NextAttemptAt = rows.ItemNew, nil, nil, 0, at
-			},
 		},
 		"AddScore": {
 			rows.ItemNew, unscored,
@@ -152,7 +137,7 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 					if err == nil && !changed && status == c.from {
 						t.Errorf("%s refused %s", name, status)
 					}
-					if err == nil && changed && status != c.from && !slices.Contains([]string{"Later", "BackToNew", "AddScore"}, name) {
+					if err == nil && changed && status != c.from && !slices.Contains([]string{"Later", "AddScore"}, name) {
 						t.Errorf("%s reported a change of %s", name, status)
 					}
 					return err
@@ -188,10 +173,6 @@ func TestWrongTargetsAreRefused(t *testing.T) {
 	for name, run := range map[string]func(ctx context.Context, tx store.Tx) error{
 		"finish": func(ctx context.Context, tx store.Tx) error {
 			_, err := newsdb.Finish(ctx, tx, "i", rows.ItemNew, "")
-			return err
-		},
-		"outcome": func(ctx context.Context, tx store.Tx) error {
-			_, err := newsdb.SetOutcome(ctx, tx, "i", "x")
 			return err
 		},
 		"stage": func(ctx context.Context, tx store.Tx) error {
@@ -329,47 +310,14 @@ func TestRetryAfterOnlyMakesTheWaitLonger(t *testing.T) {
 	}
 }
 
-func TestClearOutcomeKeepsReasonsAndItemsWithoutAReading(t *testing.T) {
-	s := testkit.Postgres(t)
-	outcomes := map[string]string{
-		"failed": "SESSION_FAILED", "unassessed": "ASSESSMENT_INCOMPLETE", "rejected": "NO_EVENT: ad",
-		"unread": "SESSION_FAILED", "not-asked": "SESSION_FAILED",
-	}
-	for id, outcome := range outcomes {
-		item := news(id)
-		item.Status, item.Outcome = rows.ItemDone, ptr(outcome)
-		insert(t, s, item)
-		if id != "unread" {
-			reading(t, s, id)
-		}
-	}
-	unfinished := news("with-agent")
-	unfinished.Status, unfinished.Outcome = rows.ItemWithAgent, ptr("SESSION_FAILED")
-	insert(t, s, unfinished)
-	reading(t, s, "with-agent")
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		return newsdb.ClearOutcome(ctx, tx, []string{"with-agent", "unread", "unassessed", "rejected", "failed"})
-	})
-	for id, outcome := range outcomes {
-		got := get(t, s, id).Outcome
-		cleared := id == "failed" || id == "unassessed"
-		if cleared != (got == nil) || got != nil && *got != outcome {
-			t.Errorf("%s has %v", id, got)
-		}
-	}
-	if get(t, s, "with-agent").Outcome == nil {
-		t.Error("an unfinished item was changed")
-	}
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return newsdb.ClearOutcome(ctx, tx, nil) })
-}
-
 func TestItemsFollowTheirSession(t *testing.T) {
 	s := testkit.Postgres(t)
 	session(t, s, "SES-1")
 	session(t, s, "SES-2")
 	for i, id := range []string{"c", "b", "a", "read"} {
 		item := news(id)
-		item.Status, item.SessionID = rows.ItemWithAgent, ptr("SES-1")
+		item.Status, item.SessionID, item.EventID = rows.ItemWithAgent, ptr("SES-1"), ptr("EVT-SES-1")
+		item.Route = &rows.Route{Decision: "ADDED"}
 		if i == 0 {
 			item.ObservedAt = later(-time.Hour)
 		}
@@ -387,10 +335,19 @@ func TestItemsFollowTheirSession(t *testing.T) {
 	same(t, list("SES-1", rows.ItemWithAgent), "c a b")
 	same(t, list("SES-1", ""), "c a b read")
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		return newsdb.MoveToSession(ctx, tx, []string{"b", "a"}, "SES-2")
+		return newsdb.MoveItem(ctx, tx, []string{"b", "a"}, "EVT-SES-2", "SES-2")
 	})
 	same(t, list("SES-2", rows.ItemWithAgent), "a b")
 	same(t, list("SES-1", ""), "c read")
+	handed := rows.Route{Decision: "ADDED", HandedFrom: "EVT-SES-1"}
+	for range 2 {
+		moved := get(t, s, "a")
+		same(t, *moved.EventID, "EVT-SES-2")
+		same(t, *moved.Route, handed)
+		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+			return newsdb.MoveItem(ctx, tx, []string{"a"}, "EVT-SES-2", "SES-1")
+		})
+	}
 }
 
 func TestManyItemsAreLockedInOneOrder(t *testing.T) {
@@ -416,7 +373,7 @@ func TestManyItemsAreLockedInOneOrder(t *testing.T) {
 		group.Go(func() {
 			for range 10 {
 				err := s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
-					return newsdb.MoveToSession(ctx, tx, order, "SES-2")
+					return newsdb.MoveItem(ctx, tx, order, "EVT-SES-2", "SES-2")
 				})
 				if err != nil {
 					t.Error(err)
@@ -435,7 +392,7 @@ func TestOneOfTwoWritersSettlesAnItem(t *testing.T) {
 	insert(t, s, item)
 	results := make(chan bool, 1)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		ok, err := newsdb.GiveToAgent(ctx, tx, "i", "SES-1", rows.Route{Decision: "NEW_SESSION"})
+		ok, err := newsdb.GiveToAgent(ctx, tx, "i", "EVT-SES-1", "SES-1", rows.Route{Decision: "NEW_SESSION"})
 		if err != nil || !ok {
 			t.Fatalf("%v %v", ok, err)
 		}

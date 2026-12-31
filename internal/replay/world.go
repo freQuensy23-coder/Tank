@@ -2,7 +2,6 @@ package replay
 
 import (
 	"context"
-	"encoding/json"
 	"log/slog"
 	"sync"
 	"time"
@@ -12,6 +11,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
@@ -52,7 +52,6 @@ type World struct {
 
 type TimerPort interface {
 	Tick(ctx context.Context, now time.Time) error
-	Close()
 }
 
 type SenderPort interface {
@@ -135,12 +134,9 @@ type noOps struct{}
 
 func (noOps) Items(context.Context, store.Tx, ...string) error { return nil }
 
-func (noOps) Session(context.Context, store.Tx, string) error           { return nil }
-func (noOps) Merged(context.Context, store.Tx, string, ...string) error { return nil }
+func (noOps) Session(context.Context, store.Tx, string) error { return nil }
 
-func (noOps) Event(context.Context, store.Tx, string) error { return nil }
-
-func (noOps) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (noOps) Render(context.Context, store.Querier, string) (string, error) {
 	return "", refuse("Ops cards are not rendered during replay")
 }
 
@@ -148,7 +144,9 @@ func (noOps) EntryErrors(context.Context, store.Tx, string, string, []contracts.
 	return nil
 }
 
-func (noOps) DeliveryFailed(context.Context, store.Tx, int64, string, int32) error { return nil }
+func (noOps) DeliveryFailed(context.Context, store.Tx, int64, string) error { return nil }
+
+func (noOps) DateDecided(context.Context, store.Tx, rows.Decision, string, string) error { return nil }
 
 func (noOps) InputFailed(context.Context, store.Tx, string, contracts.InputKind, string) error {
 	return nil
@@ -184,12 +182,6 @@ func (t *telegram) send(chat int64) (contracts.TelegramReceipt, error) {
 
 func (t *telegram) SendText(_ context.Context, m contracts.TextMessage) (contracts.TelegramReceipt, error) {
 	return t.send(m.ChatID)
-}
-
-func (t *telegram) SendRich(
-	_ context.Context, chat int64, _ json.RawMessage, _ *int64,
-) (contracts.TelegramReceipt, error) {
-	return t.send(chat)
 }
 
 func (t *telegram) SendDocument(context.Context, contracts.FileMessage) (contracts.TelegramReceipt, error) {

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -142,7 +143,7 @@ func TestPort_reject_contaminated_or_unpinned(t *testing.T) {
 			"packet contains post-cutoff observation",
 		},
 		"late receipt": {
-			record.Record{"receipts": []any{record.Record{"card": 1, "message_id": 5, "at": late}}},
+			record.Record{"receipts": []any{record.Record{"alert": 1, "message_id": 5, "at": late}}},
 			"packet contains post-cutoff observation",
 		},
 		"late field in a result": {
@@ -174,22 +175,11 @@ func TestPort_reject_contaminated_or_unpinned(t *testing.T) {
 			}}},
 			"Replay messages must preserve original item messages without remote session IDs",
 		},
-		"reminder": {
-			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "COMPLETION_REMINDER"}}},
+		"unknown message": {
+			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "SOMETHING"}}},
 			"Invalid subsequent replay message",
 		},
-		"research": {
-			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "RESEARCH"}}},
-			"Invalid subsequent replay message",
-		},
-		"scheduled wake": {
-			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "SCHEDULE_WAKE"}}},
-			"Invalid subsequent replay message",
-		},
-		"expired call": {
-			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "CALL_EXPIRED"}}},
-			"this replay needs CALL_EXPIRED messages, and calls no longer expire",
-		},
+		"late story": {record.Record{"story": record.Record{"known_at": late}}, "packet contains post-cutoff observation"},
 		"not chronological": {
 			record.Record{"messages": []any{
 				record.Record{"at": "2020-03-01T12:02:00Z", "kind": "NEW_ITEM", "item": "i1"},
@@ -545,16 +535,56 @@ func TestTheKeysAndTheStatusOfAReport(t *testing.T) {
 func TestPort_fresh_ids_replace_captured_ones(t *testing.T) {
 	known := newIdentities(map[string]string{"i1": "ITM-NEW"})
 	must(t, known.learn(
-		record.Record{"event_id": "EVT-OLD", "token_id": "AAVE", "facts": []any{record.Record{"fact_id": "OBS-1.1"}}},
-		record.Record{"event_id": "EVT-NEW", "token_id": "BTC", "facts": []any{record.Record{"fact_id": "OBS-2.1"}}},
+		record.Record{"event_id": "EVT-OLD", "token_id": "AAVE", "milestones": []any{record.Record{"milestone_id": "MST-1"}}},
+		record.Record{"event_id": "EVT-NEW", "token_id": "BTC", "milestones": []any{record.Record{"milestone_id": "MST-2"}}},
 	))
 	same(t, known.apply(record.Record{
-		"event_id": "EVT-OLD", "item": "i1", "token": "AAVE", "facts": []any{"OBS-1.1"}, "EVT-OLD": 1,
+		"event_id": "EVT-OLD", "item": "i1", "token": "AAVE", "dates": []any{"MST-1"}, "EVT-OLD": 1,
 	}), record.Record{
-		"event_id": "EVT-NEW", "item": "ITM-NEW", "token": "AAVE", "facts": []any{"OBS-2.1"}, "EVT-NEW": 1,
+		"event_id": "EVT-NEW", "item": "ITM-NEW", "token": "AAVE", "dates": []any{"MST-2"}, "EVT-NEW": 1,
 	})
 	refused(t, known.learn(record.Record{"event_id": "EVT-OLD"}, record.Record{"event_id": "EVT-3"}),
 		"captured identity maps to conflicting replay identities")
+}
+
+type tools struct {
+	contracts.ToolDispatcher
+	names []string
+}
+
+func (d tools) Has(tool string) bool { return slices.Contains(d.names, tool) }
+
+func TestOnlyACaseThatCanRunIsRepeated(t *testing.T) {
+	truth := func(arguments, result record.Record) record.Record {
+		return record.Record{"at": "2020-03-01T12:00:00Z", "tool": marketTruthTool, "arguments": arguments, "result": result}
+	}
+	public := "2020-03-01T11:00:00Z"
+	shown := record.Record{"market_truth": []any{record.Record{"event_public_at": public}}}
+	for name, tc := range map[string]struct {
+		call, story   record.Record
+		refusal, uses string
+	}{
+		"unknown tool": {
+			call:    record.Record{"at": "2020-03-01T12:00:00Z", "tool": "lost_tool", "arguments": record.Record{}},
+			refusal: "This case uses the tool lost_tool, which does not exist",
+		},
+		"no anchor":              {call: truth(record.Record{}, nil), refusal: noAnchor},
+		"anchor of the call":     {call: truth(record.Record{"public_at": public}, nil), uses: public},
+		"anchor of the result":   {call: truth(record.Record{}, shown), uses: public},
+		"the story became known": {call: truth(record.Record{}, nil), story: record.Record{"known_at": public}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			c := ready(t, with(record.Record{"calls": []any{tc.call}, "story": tc.story}))
+			r := &run{c: c, services: &Services{Dispatcher: tools{names: []string{marketTruthTool}}}}
+			err := r.runnable()
+			if tc.refusal != "" {
+				refused(t, err, tc.refusal)
+				return
+			}
+			must(t, err)
+			same(t, record.Str(c.calls[0].arguments, "public_at"), tc.uses)
+		})
+	}
 }
 
 func forward(current *Clock) func(context.Context, time.Time) error {
@@ -568,29 +598,29 @@ func forward(current *Clock) func(context.Context, time.Time) error {
 
 func TestAShorterListStillTeachesItsIdentities(t *testing.T) {
 	known := newIdentities(nil)
-	row := func(id string) any { return record.Record{"claim_id": id} }
-	must(t, known.learn([]any{row("CLM-A"), row("CLM-B")}, []any{row("CLM-1")}))
-	must(t, known.learn([]any{row("CLM-C")}, []any{row("CLM-3"), row("CLM-4")}))
-	same(t, known.apply([]any{"CLM-A", "CLM-B", "CLM-C"}), []any{"CLM-1", "CLM-B", "CLM-3"})
+	row := func(id string) any { return record.Record{"decision_id": id} }
+	must(t, known.learn([]any{row("DEC-A"), row("DEC-B")}, []any{row("DEC-1")}))
+	must(t, known.learn([]any{row("DEC-C")}, []any{row("DEC-3"), row("DEC-4")}))
+	same(t, known.apply([]any{"DEC-A", "DEC-B", "DEC-C"}), []any{"DEC-1", "DEC-B", "DEC-3"})
 }
 
 func TestRowsInAnotherOrderArePairedByTheIdentitiesTheyShare(t *testing.T) {
 	known := newIdentities(map[string]string{"EVT-A": "EVT-1", "EVT-B": "EVT-2"})
-	row := func(event, chain string) any { return record.Record{"event_id": event, "edge_id": chain} }
-	must(t, known.learn([]any{row("EVT-A", "EDG-A"), row("EVT-B", "EDG-B")}, []any{row("EVT-2", "EDG-2"), row("EVT-1", "EDG-1")}))
-	same(t, known.apply([]any{"EDG-A", "EDG-B"}), []any{"EDG-1", "EDG-2"})
-	must(t, known.learn([]any{row("EVT-C", "EDG-C"), row("EVT-B", "EDG-B")}, []any{row("EVT-2", "EDG-2"), row("EVT-3", "EDG-3")}))
-	same(t, known.apply([]any{"EVT-C", "EDG-C"}), []any{"EVT-3", "EDG-3"})
-	refused(t, known.learn([]any{row("EVT-A", "EDG-A")}, []any{row("EVT-9", "EDG-1")}), conflictingIdentities)
+	row := func(event, chain string) any { return record.Record{"event_id": event, "milestone_id": chain} }
+	must(t, known.learn([]any{row("EVT-A", "MST-A"), row("EVT-B", "MST-B")}, []any{row("EVT-2", "MST-2"), row("EVT-1", "MST-1")}))
+	same(t, known.apply([]any{"MST-A", "MST-B"}), []any{"MST-1", "MST-2"})
+	must(t, known.learn([]any{row("EVT-C", "MST-C"), row("EVT-B", "MST-B")}, []any{row("EVT-2", "MST-2"), row("EVT-3", "MST-3")}))
+	same(t, known.apply([]any{"EVT-C", "MST-C"}), []any{"EVT-3", "MST-3"})
+	refused(t, known.learn([]any{row("EVT-A", "MST-A")}, []any{row("EVT-9", "MST-1")}), conflictingIdentities)
 }
 
 func TestTheOrderOfAnIdentityListNeverConflictsWithANamedIdentity(t *testing.T) {
 	known := newIdentities(nil)
-	must(t, known.learn(record.Record{"reading_ids": []any{"OBS-B", "OBS-A"}}, record.Record{"reading_ids": []any{"OBS-1", "OBS-2"}}))
-	same(t, known.apply("OBS-A"), "OBS-2")
-	must(t, known.learn(record.Record{"obs_id": "OBS-A"}, record.Record{"obs_id": "OBS-1"}))
-	must(t, known.learn(record.Record{"reading_ids": []any{"OBS-A"}}, record.Record{"reading_ids": []any{"OBS-7"}}))
-	same(t, known.apply("OBS-A"), "OBS-1")
+	must(t, known.learn(record.Record{"item_ids": []any{"ITM-B", "ITM-A"}}, record.Record{"item_ids": []any{"ITM-1", "ITM-2"}}))
+	same(t, known.apply("ITM-A"), "ITM-2")
+	must(t, known.learn(record.Record{"item_id": "ITM-A"}, record.Record{"item_id": "ITM-1"}))
+	must(t, known.learn(record.Record{"item_ids": []any{"ITM-A"}}, record.Record{"item_ids": []any{"ITM-7"}}))
+	same(t, known.apply("ITM-A"), "ITM-1")
 }
 
 func TestAnotherModeIsNotAReproduction(t *testing.T) {
@@ -712,10 +742,10 @@ func TestTheTransportAcceptsOnlyARecordedReceipt(t *testing.T) {
 		t.Fatal("a message to the ops chat stops the run")
 	}
 	client.arm(&receipt{messageID: 7})
-	sent, err := client.SendRich(t.Context(), alertsChatID, nil, nil)
+	sent, err := client.SendText(t.Context(), contracts.TextMessage{ChatID: alertsChatID})
 	must(t, err)
 	same(t, sent.MessageID, 7)
-	_, err = client.SendRich(t.Context(), alertsChatID, nil, nil)
+	_, err = client.SendText(t.Context(), contracts.TextMessage{ChatID: alertsChatID})
 	refused(t, err, noTransport)
 	refused(t, stopped.cause(), noTransport)
 }

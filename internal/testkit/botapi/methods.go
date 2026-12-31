@@ -16,8 +16,6 @@ import (
 const (
 	mostText    = 4096
 	mostCaption = 1024
-	mostRich    = 32768
-	mostBlocks  = 500
 	mostSides   = 10000
 	mostRatio   = 20
 	mostData    = 64
@@ -88,7 +86,7 @@ func (s *Server) call(ctx context.Context, method string, body Object) (any, err
 		return Object{"status": status, "user": Object{"id": number(body, "user_id")}}, nil
 	case "sendChatAction":
 		return true, nil
-	case "sendMessage", "sendRichMessage", "sendDocument", "sendPhoto":
+	case "sendMessage", "sendDocument", "sendPhoto":
 		return s.send(chat, method, body)
 	case "editMessageText", "editMessageReplyMarkup":
 		return s.edit(chat, method, body)
@@ -201,9 +199,6 @@ func (m *Message) fill(body Object) (err error) {
 		case units(m.Text) > mostText:
 			return refuse(400, "message is too long")
 		}
-	case "sendRichMessage":
-		m.Rich = body["rich_message"]
-		return rich(m.Rich)
 	default:
 		field := "document"
 		if m.Method == "sendPhoto" {

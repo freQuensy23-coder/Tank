@@ -10,7 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -77,8 +76,8 @@ func refusedBy(t *testing.T, err error, name string) {
 
 func event(id string) rows.Event {
 	return rows.Event{
-		EventID: id, Statement: "statement of " + id, TokenIDs: []string{"AAVE"}, Lifecycle: rows.LifecycleOpen,
-		Stage: "LIVE", Certainty: "HIGH", KnownAt: at, LastNewsAt: at,
+		EventID: id, Statement: "statement of " + id, TokenIDs: []string{"AAVE"}, Entities: []rows.Entity{},
+		Lifecycle: rows.LifecycleOpen, KnownAt: at, LastNewsAt: at,
 	}
 }
 
@@ -86,7 +85,7 @@ func addEvents(t *testing.T, s *store.Store, ids ...string) {
 	t.Helper()
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		for _, id := range ids {
-			if err := eventsdb.Insert(ctx, tx, event(id)); err != nil {
+			if err := eventsdb.Create(ctx, tx, event(id)); err != nil {
 				return err
 			}
 		}
@@ -94,52 +93,34 @@ func addEvents(t *testing.T, s *store.Store, ids ...string) {
 	})
 }
 
-func addItem(t *testing.T, s *store.Store, id string) {
+func addItem(t *testing.T, s *store.Store, id, eventID string, observed time.Time) {
 	t.Helper()
-	exec(t, s, `INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status)
-VALUES ($1::text, 'S14', $1::text, $2::timestamptz, 'WITH_AGENT')`, id, at)
+	exec(t, s, `INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, event_id)
+VALUES ($1::text, 'S14', $1::text, $3::timestamptz, 'WITH_AGENT', $2)`, id, eventID, observed)
 }
 
-func reading(id, eventID, itemID string, created time.Time) rows.Reading {
-	return rows.Reading{
-		ReadingID: id, EventID: eventID, ItemID: itemID, Link: rows.LinkOrigin, CreatedAt: created,
-		Facts: []rows.Fact{{ID: id + ".1", Type: "STATE", Quote: "quote of " + id}},
-	}
-}
-
-func addReadings(t *testing.T, s *store.Store, all ...rows.Reading) {
+func addSession(t *testing.T, s *store.Store, id, eventID string) {
 	t.Helper()
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		for _, r := range all {
-			if err := eventsdb.AddReading(ctx, tx, r); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
+	exec(t, s, `INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+VALUES ($1, $2, 'OPEN', $3::timestamptz, $3::timestamptz, '{}', 'm', 'p')`, id, eventID, at)
 }
 
-func condition(id, eventID, tokenID string) rows.Watch {
-	return rows.Watch{
-		WatchID: id, EventID: eventID, TokenID: &tokenID, Kind: rows.WatchMetric, Origin: "DECISION",
-		Role: ptr("INVALIDATION"), Text: "Hourly close below 270", ExpiresAt: at.Add(7 * 24 * time.Hour),
-		Expr:   record.Record{"metric": "price.close_vs_level", "op": "<", "value": 270.0},
-		Status: rows.WatchArmed, CreatedAt: at,
+func decision(id, eventID, sessionID string, send bool, created time.Time) rows.Decision {
+	d := rows.Decision{
+		DecisionID: id, EventID: eventID, SessionID: sessionID, NewsKey: "item:" + id, Send: send, Reason: "reason of " + id,
+		Model: "m", PromptVersion: "p", Build: "b1", CreatedAt: created,
 	}
-}
-
-func dated(kind rows.WatchKind, id, eventID, name string, due time.Time) rows.Watch {
-	return rows.Watch{
-		WatchID: id, EventID: eventID, Kind: kind, Origin: "ANALYST", Text: name, SourceID: ptr("S14"),
-		DueAt: &due, ExpiresAt: due.Add(2 * time.Hour), Status: rows.WatchArmed, CreatedAt: at,
+	if send {
+		d.Text, d.SourceURL = ptr("text of "+id), ptr("https://example.com/"+id)
 	}
+	return d
 }
 
-func addWatches(t *testing.T, s *store.Store, all ...rows.Watch) {
+func addDecisions(t *testing.T, s *store.Store, all ...rows.Decision) {
 	t.Helper()
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		for _, w := range all {
-			if err := eventsdb.AddWatch(ctx, tx, w); err != nil {
+		for _, d := range all {
+			if err := eventsdb.AddDecision(ctx, tx, d); err != nil {
 				return err
 			}
 		}
@@ -147,72 +128,46 @@ func addWatches(t *testing.T, s *store.Store, all ...rows.Watch) {
 	})
 }
 
-func analysis(id, eventID, tokenID string, cutoff, created time.Time) rows.Analysis {
+func milestone(id, eventID, name string, due time.Time) rows.Milestone {
+	return rows.Milestone{
+		MilestoneID: id, EventID: eventID, Text: name, SourceID: ptr("S14"), DueAt: due, Status: rows.MilestoneArmed, CreatedAt: at,
+	}
+}
+
+func addMilestones(t *testing.T, s *store.Store, all ...rows.Milestone) {
+	t.Helper()
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		for _, m := range all {
+			if err := eventsdb.AddMilestone(ctx, tx, m); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+func set(t *testing.T, s *store.Store, id string, to rows.MilestoneStatus, now time.Time) (changed bool) {
+	t.Helper()
+	inTx(t, s, func(ctx context.Context, tx store.Tx) (err error) {
+		changed, err = eventsdb.SetMilestone(ctx, tx, id, to, now)
+		return err
+	})
+	return changed
+}
+
+func milestoneStates(t *testing.T, s *store.Store) string {
+	t.Helper()
+	return text(t, s, `SELECT concat_ws(' ', milestone_id, event_id, status) FROM tank.milestones ORDER BY milestone_id COLLATE "C"`)
+}
+
+func mergeInto(t *testing.T, s *store.Store, survivor, absorbed string) {
+	t.Helper()
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Merge(ctx, tx, survivor, absorbed) })
+}
+
+func analysis(id, eventID string) rows.Analysis {
 	return rows.Analysis{
-		AnalysisID: id, EventID: eventID, TokenID: tokenID, Cutoff: cutoff, CreatedAt: created,
+		AnalysisID: id, EventID: eventID, TokenID: "AAVE", Cutoff: at, CreatedAt: at,
 		Truth: record.Record{"windows": record.Record{}}, Build: "b1",
 	}
-}
-
-func addAnalyses(t *testing.T, s *store.Store, all ...rows.Analysis) {
-	t.Helper()
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		for _, a := range all {
-			if err := eventsdb.AddAnalysis(ctx, tx, a); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-}
-
-func card(eventID string, version int32, kind rows.CardKind, created time.Time) rows.Card {
-	return rows.Card{
-		EventID: eventID, Version: version, Kind: kind, Class: rows.ClassMajor, TokenIDs: []string{"AAVE"},
-		Body: rows.CardBody{Text: "START AAVE"}, Evidence: record.Record{}, Build: "b1", CreatedAt: created,
-	}
-}
-
-func addCard(t *testing.T, s *store.Store, c rows.Card, status string) {
-	t.Helper()
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		if err := eventsdb.AddCard(ctx, tx, c); err != nil {
-			return err
-		}
-		_, err := tx.Exec(ctx, `INSERT INTO tank.telegram_messages
-	(direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status, created_at)
-VALUES ('OUT', 'CARD', $1, -100, $2::int + 500, $3, $2::int, $4, $5::timestamptz)`,
-			rows.TelegramKeyCard(c.EventID, c.Version), c.Version, c.EventID, status, c.CreatedAt)
-		return err
-	})
-}
-
-func call(id, eventID, tokenID string, version int32, opened time.Time) rows.Call {
-	return rows.Call{CallID: id, EventID: eventID, TokenID: tokenID, CardVersion: version, OpenedAt: opened}
-}
-
-func openCall(ctx context.Context, tx store.Tx, c rows.Call) (opened bool, err error) {
-	added, err := store.Affected(ctx, tx, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at)
-VALUES (@id, @event, @token, @version, @opened::timestamptz) ON CONFLICT DO NOTHING`, pgx.NamedArgs{
-		"id": c.CallID, "event": c.EventID, "token": c.TokenID, "version": c.CardVersion, "opened": c.OpenedAt,
-	})
-	return added == 1, err
-}
-
-func startCall(t *testing.T, s *store.Store, c rows.Call) bool {
-	t.Helper()
-	var opened bool
-	inTx(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-		opened, err = openCall(ctx, tx, c)
-		return err
-	})
-	return opened
-}
-
-func watchIDs(watches []rows.Watch) string {
-	ids := make([]string, len(watches))
-	for i, w := range watches {
-		ids[i] = w.WatchID
-	}
-	return strings.Join(ids, " ")
 }

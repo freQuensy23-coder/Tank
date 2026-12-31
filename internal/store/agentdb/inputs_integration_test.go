@@ -36,7 +36,6 @@ func move(t *testing.T, s *store.Store, from, to string, why agentdb.MoveReason)
 func movingCase(t *testing.T) *store.Store {
 	t.Helper()
 	s := testkit.Postgres(t)
-	addEvent(t, s, "E1", "E2")
 	addSession(t, s, openSession("S1", "E1"), openSession("S2", "E2"))
 	addItem(t, s, "S2", "I1", "I2", "I3")
 	addInput(t, s, input("S1", contracts.KeyItem("I1", 0), 1, 0), input("S1", contracts.KeyItem("I1", 1), 1, 0),
@@ -45,13 +44,13 @@ func movingCase(t *testing.T) *store.Store {
 	takeKey(t, s, "S1", "item:I1:1")
 	takeKey(t, s, "S2", "item:I3")
 	addInput(t, s, input("S2", "item:I2", 50, 2*time.Minute), input("S2", "item:I1", 50, time.Minute),
-		input("S2", contracts.KeyReminder(1), 50, 0), input("S2", contracts.KeyQuestion(77), 10, 0))
+		input("S2", contracts.KeyQuestion(77), 10, 0))
 	return s
 }
 
 func TestAnInputEntersASessionOnce(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	var added atomic.Int32
 	var group sync.WaitGroup
 	for range 8 {
@@ -81,7 +80,7 @@ func TestAnInputEntersASessionOnce(t *testing.T) {
 
 func TestWaitingInputsComeByPriorityThenAge(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	addInput(t, s, input("S1", "item:deferred", 2, time.Hour), input("S1", "item:first", 1, 0), input("S1", "item:second", 1, time.Hour),
 		input("S1", "telegram:1", 0, 0), input("S2", "telegram:2", 0, 0))
 	equal(t, keys(waiting(t, s, "S1")), "telegram:1 item:first item:second item:deferred")
@@ -92,7 +91,7 @@ func TestWaitingInputsComeByPriorityThenAge(t *testing.T) {
 
 func TestATakenInputHoldsTheTextAndKeepsItsKeyAndAge(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""))
+	addSession(t, s, openSession("S1", "E-S1"))
 	equal(t, appendMessage(t, s, assistant("S1", now)), 1)
 	addInput(t, s, input("S1", "item:A", 50, 2*time.Minute))
 	before := waiting(t, s, "S1")[0]
@@ -118,7 +117,7 @@ func TestATakenInputHoldsTheTextAndKeepsItsKeyAndAge(t *testing.T) {
 
 func TestTwoTakersGetOneInput(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""))
+	addSession(t, s, openSession("S1", "E-S1"))
 	addInput(t, s, input("S1", "item:A", 1, 0))
 	id := waiting(t, s, "S1")[0].ID
 	var got atomic.Int32
@@ -141,25 +140,22 @@ func TestTwoTakersGetOneInput(t *testing.T) {
 	equal(t, text(t, s, "SELECT string_agg(dedup_key || ' ' || seq, ',') FROM tank.agent_messages"), "item:A 1")
 }
 
-func TestAMergeMovesNewsAndLeavesQuestionsAndReminders(t *testing.T) {
+func TestAMergeMovesNewsAndLeavesQuestions(t *testing.T) {
 	s := movingCase(t)
-	addInput(t, s, input("S2", contracts.KeyResearch("E2"), contracts.ResearchPriority, 0),
-		input("S2", contracts.KeyScheduleWake("W", now), contracts.WakePriority, 0),
-		input("S1", contracts.KeyResearch("E1"), contracts.ResearchPriority, 0))
+	addInput(t, s, input("S2", contracts.KeyMilestone("M2"), rows.NewsPriority, 0), input("S1", contracts.KeyMilestone("M1"), rows.NewsPriority, 0))
 	moved := move(t, s, "S2", "S1", agentdb.MoveMerge)
-	equal(t, keys(moved), "item:I2 item:I1:2")
+	equal(t, keys(moved), "item:I2 item:I1:2 milestone:M2")
 	if m := moved[1]; m.SessionID != "S1" || m.Priority != 50 || !m.CreatedAt.Equal(now.Add(-time.Minute)) || m.Seq != nil ||
 		string(m.Content) != `{"payload":{"key":"item:I1"}}` {
 		t.Fatalf("%+v", m)
 	}
-	equal(t, keys(waiting(t, s, "S1")), "research:E1 item:I2 item:I1:2")
-	equal(t, keys(waiting(t, s, "S2")), "telegram:77 reminder:1")
+	equal(t, keys(waiting(t, s, "S1")), "milestone:M1 milestone:M2 item:I2 item:I1:2")
+	equal(t, keys(waiting(t, s, "S2")), "telegram:77")
 	equal(t, text(t, s, itemStates), "I1 S1 WITH_AGENT, I2 S1 WITH_AGENT, I3 S2 WITH_AGENT")
-	addInput(t, s, input("S1", contracts.KeyReminder(1), 1, 0), input("S1", contracts.KeyMerge("E2"), 1, 0))
 	equal(t, len(move(t, s, "S2", "S1", agentdb.MoveMerge)), 0)
 }
 
-func TestAFailedSessionHandsOverEverythingButReminders(t *testing.T) {
+func TestAFailedSessionHandsOverEverything(t *testing.T) {
 	s := movingCase(t)
 	failed := openSession("S2", "E2")
 	failed.Status, failed.StatusReason, failed.ClosedAt = rows.SessionFailed, ptr("x"), &now
@@ -185,30 +181,17 @@ func TestAFailedSessionHandsOverEverythingButReminders(t *testing.T) {
 
 func TestAnInputKnownToTheTargetIsNotDoubled(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	addItem(t, s, "S2", "I1", "I10")
-	addInput(t, s, input("S1", "watch:W", 1, 0), input("S2", "watch:W", 1, 0), input("S2", "watch:W:missed", 1, 0),
+	addInput(t, s, input("S1", "milestone:M", 1, 0), input("S2", "milestone:M", 1, 0), input("S2", "milestone:N", 1, 0),
 		input("S1", "item:I1", 1, 0), input("S1", "item:I10", 1, 0), input("S1", "item:I10:4", 1, 0), input("S2", "item:I1", 1, 0))
-	equal(t, keys(move(t, s, "S2", "S1", agentdb.MoveMerge)), "watch:W:missed item:I1:1")
+	equal(t, keys(move(t, s, "S2", "S1", agentdb.MoveMerge)), "milestone:N item:I1:1")
 	equal(t, text(t, s, itemStates), "I1 S1 WITH_AGENT, I10 S2 WITH_AGENT")
-}
-
-func TestDroppedInputsAreReturned(t *testing.T) {
-	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""))
-	addInput(t, s, input("S1", "item:read", 1, 0), input("S1", "item:A", 1, 0), input("S1", "telegram:7", 0, 0), input("S1", "reminder:1", 1, 0))
-	takeKey(t, s, "S1", "item:read")
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		dropped, err := agentdb.DropWaiting(ctx, tx, "S1")
-		equal(t, keys(dropped), "item:A telegram:7 reminder:1")
-		return err
-	})
-	equal(t, text(t, s, "SELECT string_agg(dedup_key, ',') FROM tank.agent_messages"), "item:read")
 }
 
 func TestARowWithNULIsWrittenReadTakenAndMovedUnchanged(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	addItem(t, s, "S1", "A")
 	m := input("S1", "item:A", 1, 0)
 	m.Content = json.RawMessage(awkward)
@@ -225,7 +208,7 @@ func TestARowWithNULIsWrittenReadTakenAndMovedUnchanged(t *testing.T) {
 
 func TestAnalysisNumberIsTheNextFreeKey(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	for want := range 3 {
 		number, err := agentdb.AnalysisNumber(ctx, s, "S1", "I1")
 		must(t, err)

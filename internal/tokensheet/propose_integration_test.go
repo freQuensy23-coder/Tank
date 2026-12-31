@@ -22,11 +22,7 @@ func (w *world) replay(c record.Record) (any, error) {
 	if text := record.Str(c, "sheet"); text != "" {
 		w.imported(token, text)
 	}
-	tokens := append([]string{}, record.Strings(c, "mentioned")...)
-	for _, edge := range record.List(c, "edges") {
-		tokens = append(tokens, record.Str(edge.(record.Record), "token_id"))
-	}
-	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event, tokens)
+	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event, append([]string{}, record.Strings(c, "tokens")...))
 	if changed := record.Map(c, "settings"); changed != nil {
 		bot, chat := "fake", opsChat
 		if value, given := changed["telegram_token"]; given && value == nil {
@@ -65,7 +61,7 @@ func (w *world) replay(c record.Record) (any, error) {
 		"result": answer, "caption": content.Caption,
 		"row": record.Record{
 			"token_id": row.TokenID, "event_id": *row.EventID, "session_id": *message.SessionID,
-			"updated_markdown": row.Markdown, "reason": *row.Reason, "claim_ids": row.FactIDs,
+			"updated_markdown": row.Markdown, "reason": *row.Reason, "evidence_urls": row.EvidenceURLs,
 		},
 	}, nil
 }
@@ -111,17 +107,6 @@ func TestAProposalWaitsForThePersonInTheOpsChat(t *testing.T) {
 	}
 }
 
-func TestAnOutcomeOfAMilestoneIsNotAClaim(t *testing.T) {
-	w := newWorld(t)
-	w.imported(token, oldText)
-	args := arguments(newText)
-	args["claim_ids"] = []any{reading + ".5"}
-	want := "Every cited claim must be accepted and verified for this event"
-	if _, err := w.ask(call(contracts.NewItem), args); err == nil || err.Error() != want {
-		t.Fatal(err)
-	}
-}
-
 func TestPort_test_automatic_edit_guard_holds_on_the_real_plain_text_documents(t *testing.T) {
 	w := newWorld(t)
 	old := seeded(t, "UNI")
@@ -164,7 +149,7 @@ func TestPort_test_proposal_too_long_for_the_ops_image_is_refused(t *testing.T) 
 		args["updated_markdown"] = record.Str(args, "updated_markdown") +
 			"\r\nSection " + record.PyStr(int64(i)) + "\r\n" + strings.Repeat("x ", 400)
 	}
-	args["user_requested_expansion"] = true
+	args["reader_requested_expansion"] = true
 	if _, err := w.ask(call(contracts.UserQuestion), args); err == nil || !strings.Contains(err.Error(), "too long") {
 		t.Fatal(err)
 	}

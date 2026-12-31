@@ -58,7 +58,7 @@ type XPosts interface {
 
 type SourcePolicy interface {
 	IsFiltered(sourceID, subtype, role string) bool
-	Priority(sourceID, subtype, role string, class *rows.EventClass) int16
+	Priority(sourceID, subtype, role string) int16
 	AuthorOrganization(source, item record.Record) (string, error)
 }
 

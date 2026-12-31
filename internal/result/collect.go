@@ -10,20 +10,28 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const (
 	webSource = "WEB"
 
-	itemsSQL = `SELECT i.item_id, i.source_id, i.external_id, i.url, i.title, i.status, i.outcome, i.duplicate_of, i.relevance, i.route,
-  (SELECT r.event_id FROM tank.event_items r WHERE r.item_id = i.item_id
-   ORDER BY r.created_at, r.reading_id COLLATE "C" LIMIT 1) AS event_id
-FROM tank.items i ORDER BY i.source_id COLLATE "C", i.external_id COLLATE "C"`
+	itemsSQL = `SELECT item_id, source_id, external_id, url, title, status, outcome, duplicate_of, relevance, route, event_id
+FROM tank.items ORDER BY source_id COLLATE "C", external_id COLLATE "C"`
 
-	eventsSQL   = `SELECT event_id FROM tank.events ORDER BY known_at, event_id COLLATE "C"`
-	analysesSQL = `SELECT * FROM tank.token_analyses ORDER BY created_at, analysis_id COLLATE "C"`
+	eventsSQL = `SELECT event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at
+FROM tank.events ORDER BY known_at, event_id COLLATE "C"`
+
+	analysesSQL = `SELECT analysis_id, event_id, token_id, cutoff, truth
+FROM tank.token_analyses ORDER BY created_at, analysis_id COLLATE "C"`
+
+	decisionsSQL = `SELECT d.decision_id, d.event_id, d.item_id, d.milestone_id, d.send, d.text, d.source_url, d.reason,
+  d.created_at, m.status AS delivery
+FROM tank.decisions d LEFT JOIN tank.telegram_messages m ON m.decision_id = d.decision_id
+ORDER BY d.created_at, d.decision_id COLLATE "C"`
+
+	milestonesSQL = `SELECT milestone_id, event_id, text, source_id, due_at, status, fired_at, created_at
+FROM tank.milestones ORDER BY due_at, milestone_id COLLATE "C"`
 
 	resultsSQL = `SELECT m.tool, m.tool_status, m.content
 FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
@@ -40,6 +48,22 @@ type itemRow struct {
 	EventID                      *string
 }
 
+type analysisRow struct {
+	AnalysisID, EventID, TokenID string
+	Cutoff                       time.Time
+	Truth                        record.Record
+}
+
+type decisionRow struct {
+	DecisionID, EventID string
+	ItemID, MilestoneID *string
+	Send                bool
+	Text, SourceURL     *string
+	Reason              string
+	CreatedAt           time.Time
+	Delivery            *rows.TelegramStatus
+}
+
 type resultRow struct {
 	Tool       string
 	ToolStatus rows.ToolStatus
@@ -54,7 +78,7 @@ func Collect(ctx context.Context, s *store.Store) (*Document, error) {
 			return err
 		}
 		for _, read := range []func(context.Context, store.Querier) error{
-			d.items, d.events, d.analyses, d.results,
+			d.items, d.events, d.analyses, d.decisions, d.milestones, d.results,
 		} {
 			if err := read(ctx, tx); err != nil {
 				return err
@@ -104,74 +128,24 @@ func (d *Document) items(ctx context.Context, q store.Querier) error {
 }
 
 func (d *Document) events(ctx context.Context, q store.Querier) error {
-	ids, err := store.Collect[string](ctx, q, eventsSQL, nil)
+	found, err := store.Collect[rows.Event](ctx, q, eventsSQL, nil)
 	if err != nil {
 		return err
 	}
-	for _, id := range ids {
-		found, err := eventsdb.Load(ctx, q, id)
-		if err != nil {
+	for _, e := range found {
+		if err := add(&d.Events, record.Record{
+			"event_id": e.EventID, "statement": e.Statement, "lifecycle": e.Lifecycle, "merged_into": e.MergedInto,
+			"known_at": moment(&e.KnownAt), "last_news_at": moment(&e.LastNewsAt), "token_ids": texts(e.TokenIDs),
+			"entities": e.Entities,
+		}); err != nil {
 			return err
-		}
-		if err := add(&d.Events, eventRow(found)); err != nil {
-			return err
-		}
-		for _, watch := range found.Watches {
-			if err := add(&d.Watches, watchRow(watch)); err != nil {
-				return err
-			}
-		}
-		cards, err := eventsdb.Cards(ctx, q, id)
-		if err != nil {
-			return err
-		}
-		for _, card := range cards {
-			if err := add(&d.Cards, cardRow(card)); err != nil {
-				return err
-			}
 		}
 	}
 	return nil
 }
 
-func eventRow(found eventsdb.Snapshot) record.Record {
-	e := found.Event
-	facts, contradictions := []any{}, []any{}
-	for _, reading := range found.Readings {
-		for _, fact := range reading.Facts {
-			facts = append(facts, fact)
-		}
-		for _, contradiction := range reading.Contradictions {
-			contradictions = append(contradictions, contradiction)
-		}
-	}
-	return record.Record{
-		"event_id": e.EventID, "statement": e.Statement, "lifecycle": e.Lifecycle, "merged_into": e.MergedInto,
-		"stage": e.Stage, "stage_verified": e.StageVerified, "negative_marker": e.NegativeMarker,
-		"certainty": e.Certainty, "class": e.Class, "freshness": e.Freshness, "event_time": moment(e.EventTime),
-		"known_at": moment(&e.KnownAt), "public_at": moment(e.PublicAt), "public_precision": e.PublicPrecision,
-		"token_ids": texts(e.TokenIDs), "facts": facts, "contradictions": contradictions,
-	}
-}
-
-func watchRow(w rows.Watch) record.Record {
-	return record.Record{
-		"watch_id": w.WatchID, "event": w.EventID, "token_id": w.TokenID, "kind": w.Kind, "origin": w.Origin,
-		"role": w.Role, "text": w.Text, "expr": w.Expr, "source_id": w.SourceID, "due_at": moment(w.DueAt),
-		"expires_at": moment(&w.ExpiresAt), "status": w.Status, "needs_clear": w.NeedsClear, "fired_at": moment(w.FiredAt),
-		"consumed_at": moment(w.ConsumedAt), "created_at": moment(&w.CreatedAt),
-	}
-}
-
-func cardRow(c rows.Card) record.Record {
-	return record.Record{
-		"event": c.EventID, "version": c.Version, "kind": c.Kind, "class": c.Class, "token_ids": texts(c.TokenIDs),
-		"immediate": c.Immediate, "text": c.Body.Text, "telegram": c.Body.RichMessage,
-	}
-}
-
 func (d *Document) analyses(ctx context.Context, q store.Querier) error {
-	found, err := store.Collect[rows.Analysis](ctx, q, analysesSQL, nil)
+	found, err := store.Collect[analysisRow](ctx, q, analysesSQL, nil)
 	if err != nil {
 		return err
 	}
@@ -179,6 +153,39 @@ func (d *Document) analyses(ctx context.Context, q store.Querier) error {
 		if err := add(&d.Analyses, record.Record{
 			"analysis_id": a.AnalysisID, "event": a.EventID, "token_id": a.TokenID, "cutoff": moment(&a.Cutoff),
 			"truth": a.Truth,
+		}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (d *Document) decisions(ctx context.Context, q store.Querier) error {
+	found, err := store.Collect[decisionRow](ctx, q, decisionsSQL, nil)
+	if err != nil {
+		return err
+	}
+	for _, one := range found {
+		if err := add(&d.Decisions, record.Record{
+			"decision_id": one.DecisionID, "event": one.EventID, "item_id": one.ItemID, "milestone_id": one.MilestoneID,
+			"send": one.Send, "text": one.Text, "source_url": one.SourceURL, "reason": one.Reason,
+			"created_at": moment(&one.CreatedAt), "delivery": one.Delivery,
+		}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (d *Document) milestones(ctx context.Context, q store.Querier) error {
+	found, err := store.Collect[rows.Milestone](ctx, q, milestonesSQL, nil)
+	if err != nil {
+		return err
+	}
+	for _, m := range found {
+		if err := add(&d.Milestones, record.Record{
+			"milestone_id": m.MilestoneID, "event": m.EventID, "text": m.Text, "source_id": m.SourceID,
+			"due_at": moment(&m.DueAt), "status": m.Status, "fired_at": moment(m.FiredAt), "created_at": moment(&m.CreatedAt),
 		}); err != nil {
 			return err
 		}

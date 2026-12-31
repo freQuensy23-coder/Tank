@@ -10,7 +10,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -23,18 +22,20 @@ import (
 )
 
 const (
-	token   = "uniswap:UNI"
-	aave    = "aave:AAVE"
-	session = "SES-1"
-	event   = "EVT-00000000000000000000000001"
-	other   = "EVT-00000000000000000000000002"
-	reading = "OBS-00000000000000000000000001"
-	foreign = "OBS-00000000000000000000000002"
-	opsChat = int64(-200)
-	admin   = int64(5)
-	oldText = "## Fees\nOld.\n"
-	newText = "## Fees\nCurrent.\n"
-	because = "Verified event changed the protocol fee switch."
+	token     = "uniswap:UNI"
+	aave      = "aave:AAVE"
+	session   = "SES-1"
+	event     = "EVT-00000000000000000000000001"
+	other     = "EVT-00000000000000000000000002"
+	page      = "https://uniswap.org/fees"
+	second    = "https://uniswap.org/vote"
+	foreign   = "https://uniswap.org/foreign"
+	opsChat   = int64(-200)
+	admin     = int64(5)
+	oldText   = "## Fees\nOld.\n"
+	newText   = "## Fees\nCurrent.\n"
+	onlyFound = "https://uniswap.org/found"
+	because   = "Verified event changed the protocol fee switch."
 )
 
 type outbox struct{ contracts.Outbox }
@@ -93,45 +94,39 @@ func newWorld(t *testing.T) *world {
 	t.Helper()
 	w := &world{t: t, store: testkit.Postgres(t), clock: testkit.Clock()}
 	w.Service = service(t, w.store, w.clock, "fake", opsChat)
-	w.execute(`INSERT INTO tank.items (item_id, source_id, external_id, title, observed_at, status)
-SELECT id, 'S01', id, 'Launch', $1::timestamptz, 'EVIDENCE' FROM unnest(ARRAY['ITM-1','ITM-2']) id`, testkit.Now())
 	must(t, w.store.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
 		for _, id := range []string{event, other} {
-			if err := eventsdb.Insert(ctx, tx, rows.Event{
-				EventID: id, Statement: "x", Lifecycle: rows.LifecycleOpen, Stage: "LIVE", Certainty: "HIGH",
-				TokenIDs: []string{token}, KnownAt: testkit.Now(), LastNewsAt: testkit.Now(),
+			if err := eventsdb.Create(ctx, tx, rows.Event{
+				EventID: id, Statement: "x", Lifecycle: rows.LifecycleOpen, TokenIDs: []string{token}, KnownAt: testkit.Now(), LastNewsAt: testkit.Now(),
 			}); err != nil {
 				return err
 			}
 		}
-		for _, r := range []rows.Reading{
-			{ReadingID: reading, EventID: event, ItemID: "ITM-1", Facts: []rows.Fact{
-				fact(reading, 1, true), fact(reading, 2, true), fact(reading, 3, false), outcome(reading, 5),
-			}},
-			{ReadingID: foreign, EventID: other, ItemID: "ITM-2", Facts: []rows.Fact{fact(foreign, 4, true)}},
-		} {
-			r.Link, r.CreatedAt = rows.LinkOrigin, testkit.Now()
-			if err := eventsdb.AddReading(ctx, tx, r); err != nil {
+		for id, of := range map[string]string{session: event, "SES-2": other} {
+			if err := agentdb.AddSession(ctx, tx, rows.Session{
+				SessionID: id, EventID: of, Status: rows.SessionOpen, OpenedAt: testkit.Now(),
+				LastInputAt: testkit.Now(), Model: "model", PromptVersion: "prompt",
+			}); err != nil {
 				return err
 			}
 		}
-		bound := event
-		return agentdb.AddSession(ctx, tx, rows.Session{
-			SessionID: session, EventID: &bound, Status: rows.SessionOpen, OpenedAt: testkit.Now(),
-			LastInputAt: testkit.Now(), Model: "model", PromptVersion: "prompt",
-		})
+		return nil
 	}))
+	w.page("web-1", session, "FETCHED_PAGE", page, "")
+	w.page("web-2", session, "FETCHED_PAGE", second+"/en", second)
+	w.page("web-3", session, "SEARCH_RESULT", onlyFound, "")
+	w.page("web-4", "SES-2", "FETCHED_PAGE", foreign, "")
 	return w
 }
 
-func fact(readingID string, n int, verified bool) rows.Fact {
-	return rows.Fact{ID: eventdom.FactID(readingID, n), Type: "FACT", Quote: "Fees changed", Verified: verified}
-}
-
-func outcome(readingID string, n int) rows.Fact {
-	made := eventdom.NewMilestoneFact(rows.Watch{WatchID: "CND-1", Text: "Vote ends"}, "Approved", nil)
-	made.ID, made.Verified = eventdom.FactID(readingID, n), true
-	return made
+func (w *world) page(id, sessionID, kind, url, requested string) {
+	w.t.Helper()
+	meta := map[string]string{"evidence_kind": kind}
+	if requested != "" {
+		meta["requested_url"] = requested
+	}
+	w.execute(`INSERT INTO tank.items (item_id, source_id, external_id, url, observed_at, status, session_id, meta)
+VALUES ($1::text, 'WEB', $1::text, $2, $3, 'EVIDENCE', $4, $5)`, id, url, testkit.Now(), sessionID, meta)
 }
 
 func (w *world) execute(sql string, args ...any) {
@@ -142,7 +137,7 @@ func (w *world) execute(sql string, args ...any) {
 
 func arguments(markdown string) record.Record {
 	return record.Record{
-		"token_id": token, "updated_markdown": markdown, "reason": because, "claim_ids": []any{reading + ".1"},
+		"token_id": token, "updated_markdown": markdown, "reason": because, "evidence_urls": []any{page},
 	}
 }
 
@@ -177,7 +172,7 @@ func (w *world) current(tokenID string) *rows.Sheet {
 func (w *world) sheet(id int64) rows.Sheet {
 	w.t.Helper()
 	found, ok, err := store.One[rows.Sheet](testkit.Context(w.t), w.store, `SELECT sheet_id, token_id, revision, base_revision,
-  status, markdown, reason, event_id, fact_ids, created_at, decided_at, decided_by
+  status, markdown, reason, event_id, evidence_urls, created_at, decided_at, decided_by
 FROM tank.token_sheets WHERE sheet_id = `+record.PyStr(id), nil)
 	must(w.t, err)
 	if !ok {

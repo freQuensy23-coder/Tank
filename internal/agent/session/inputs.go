@@ -3,7 +3,6 @@ package session
 import (
 	"context"
 	"encoding/json"
-	"slices"
 
 	"github.com/jackc/pgx/v5"
 
@@ -19,12 +18,12 @@ FROM tank.agent_messages WHERE session_id = @session AND kind = 'INPUT' AND seq 
 type payload struct {
 	Kind         contracts.InputKind `json:"kind"`
 	ItemID       string              `json:"item_id"`
-	ItemIDs      []string            `json:"item_ids"`
+	MilestoneID  string              `json:"milestone_id"`
 	QuestionID   int64               `json:"question_id"`
-	RemindedKind contracts.InputKind `json:"reminded_kind"`
-	Missing      string              `json:"missing"`
-	TurnMinutes  float64             `json:"turn_minutes"`
-	Undisturbed  bool                `json:"undisturbed"`
+	NewsKind     contracts.InputKind `json:"news_kind"`
+	NewsKey      string              `json:"news_key"`
+	SpentSeconds float64             `json:"spent_seconds"`
+	Used         []string            `json:"used"`
 }
 
 type input struct {
@@ -46,32 +45,25 @@ func readInput(m rows.Message) input {
 	return in
 }
 
-func (p payload) items() []string {
-	if p.ItemID != "" {
-		return []string{p.ItemID}
+func (in input) newsKind() contracts.InputKind {
+	if in.Kind == contracts.Continue {
+		return in.NewsKind
 	}
-	return p.ItemIDs
+	return in.Kind
 }
 
-func (p payload) lastItem() string {
-	items := p.items()
-	if len(items) == 0 {
-		return ""
+func (in input) newsKey() string {
+	if in.Kind == contracts.Continue || in.row.DedupKey == nil {
+		return in.NewsKey
 	}
-	return items[len(items)-1]
+	return *in.row.DedupKey
 }
 
-func (p payload) trigger() contracts.InputKind {
-	if p.RemindedKind != "" {
-		return p.RemindedKind
+func (in input) news() rows.ContinuePayload {
+	return rows.ContinuePayload{
+		Kind: string(contracts.Continue), NewsKind: string(in.newsKind()), NewsKey: in.newsKey(),
+		ItemID: in.ItemID, MilestoneID: in.MilestoneID, SpentSeconds: in.SpentSeconds, Used: in.Used,
 	}
-	return p.Kind
-}
-
-func (p payload) fromSource() bool {
-	return slices.Contains([]contracts.InputKind{
-		contracts.NewItem, contracts.ItemAdded, contracts.CompletionReminder,
-	}, p.Kind) && len(p.items()) > 0
 }
 
 func readInputs(ctx context.Context, q store.Querier, sessionID string) ([]input, error) {
@@ -96,11 +88,4 @@ func inputContent(value any, text *string) (json.RawMessage, error) {
 		raw = encoded
 	}
 	return json.Marshal(rows.InputContent{Payload: raw, Text: text})
-}
-
-func about(session rows.Session) string {
-	if session.EventID == nil {
-		return ""
-	}
-	return *session.EventID
 }

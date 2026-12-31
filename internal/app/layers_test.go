@@ -16,7 +16,7 @@ import (
 
 const (
 	module     = "github.com/freQuensy23-coder/Tank/"
-	features   = 7
+	features   = 8
 	ownImports = 3
 )
 
@@ -25,11 +25,12 @@ var layers = [][]string{
 	{"record", "num", "pytext", "redact"},
 	{"timeprec", "budget"},
 	{
-		"eventtime", "condexpr", "config", "httpx", "clickhouse", "ratebudget", "workloop", "rows", "marketdata",
+		"config", "httpx", "clickhouse", "ratebudget", "workloop", "rows", "marketdata",
 		"captureapi",
 	},
 	{"store", "marketdb"},
-	{"store/newsdb", "store/eventsdb", "store/agentdb", "store/telegramdb", "store/capturedb", "items"},
+	{"store/newsdb", "store/agentdb", "store/telegramdb", "store/capturedb", "items"},
+	{"store/eventsdb"},
 	{"contracts", "eventdom"},
 	{},
 	{"app", "cli", "serve"},

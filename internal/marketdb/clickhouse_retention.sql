@@ -6,15 +6,15 @@
 ALTER TABLE mkt.book_summaries MODIFY SETTING ttl_only_drop_parts = 1;
 ALTER TABLE mkt.book_summaries MODIFY TTL toDateTime(exchange_ts) + INTERVAL 72 HOUR;
 
--- Retention of raw trades: 30 days, but the days around a MAJOR or bigger event for good (PRD, "History kept").
--- A TTL can read only ClickHouse, so the kept days are copied here every 5 minutes. The list only grows: an
--- event that later changes its times does not lose trades already promised. This is the only table that needs it.
+-- Retention of raw trades: 30 days, but the days around a story that the reader was told about for good (PRD, "History kept").
+-- A TTL can read only ClickHouse, so the kept days are copied here every 5 minutes. The list only grows: a
+-- story whose decisions are deleted later does not lose trades already promised. This is the only table that needs it.
 CREATE TABLE IF NOT EXISTS mkt.preserved_days (day Date, checked_at DateTime('UTC'))
 ENGINE = ReplacingMergeTree(checked_at) ORDER BY day;
 
--- The PostgreSQL view decides which days: from 24 h before to 72 h after each known time of the event.
--- 1970-01-01 is not an event: it proves that the list was refreshed when there is no such event yet.
--- Without it nothing would ever be deleted before the first MAJOR event.
+-- The PostgreSQL view decides which days: from 24 h before to 72 h after the first knowledge of the story and after
+-- each message about it. 1970-01-01 is not such a day: it proves that the list was refreshed when no message was sent yet.
+-- Without it nothing would ever be deleted before the first message.
 CREATE MATERIALIZED VIEW mkt.preserved_days_refresh REFRESH EVERY 5 MINUTE APPEND TO mkt.preserved_days AS
 SELECT assumeNotNull(day) AS day, now('UTC') AS checked_at
 FROM postgresql(tank_postgres, schema = 'tank', `table` = 'preserved_market_days')

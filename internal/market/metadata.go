@@ -40,7 +40,9 @@ type tier struct {
 }
 
 func ordersBefore(ctx context.Context, q store.Querier, tokenID string, cutoff time.Time) ([]rows.Target, error) {
-	return store.Collect[rows.Target](ctx, q, `SELECT * FROM tank.capture_targets
+	return store.Collect[rows.Target](ctx, q, `SELECT event_id, token_id, active_from, expires_at, anchor,
+	backfill_status, backfill_reason, backfill_finished_at
+FROM tank.capture_targets
 WHERE token_id = @token AND active_from <= @cutoff::timestamptz
 ORDER BY active_from DESC, event_id`, pgx.NamedArgs{"token": tokenID, "cutoff": cutoff})
 }

@@ -11,7 +11,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -19,6 +18,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/capturedb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
@@ -102,7 +102,7 @@ func TestSearchFindsTheNewestTwentyItemsOfItsPeriod(t *testing.T) {
 
 func TestLongHitsAreAllShownWithinTheLimit(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
+	reader(t, s)
 	for n := range 20 {
 		addItem(t, s, rows.Item{ItemID: fmt.Sprintf("ITM-%026d", n), SourceID: "S01", Body: ptr(strings.Repeat("vote € ", 2000))})
 	}
@@ -119,7 +119,7 @@ func TestLongHitsAreAllShownWithinTheLimit(t *testing.T) {
 
 func TestPort_a_single_row_over_the_limit_still_advances_the_page(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
+	reader(t, s)
 	huge, small := event("EVT-HUGE", testkit.Now()), event("EVT-SMALL", testkit.Now().Add(-time.Minute))
 	huge.Statement = strings.Repeat("x", 60_000)
 	addEvents(t, s, huge, small)
@@ -151,7 +151,7 @@ func TestPort_pages_return_every_match_once_with_the_total(t *testing.T) {
 	pages := 0
 	for {
 		page := read(t, s, set, "list_open_events", record.Record{"token_id": "bitcoin:BTC", "offset": offset})
-		seen, pages = append(seen, ids(page["events"], "event_id")...), pages+1
+		seen, pages = append(seen, ids(page["events"], "event_key")...), pages+1
 		if page["next_offset"] == nil {
 			break
 		}
@@ -166,88 +166,67 @@ func TestPort_pages_return_every_match_once_with_the_total(t *testing.T) {
 func TestOnlyNewsKeepsAnEventInTheListOfOpenEvents(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
 	now, known := testkit.Now(), testkit.Now().AddDate(0, 0, -9)
-	given := map[string]string{"EVT-WATCHED": "watch:CND-1", "EVT-GIVEN": "item:ITM-1", "EVT-MERGED": "merge:EVT-0"}
+	given := map[string]string{"EVT-DATED": "milestone:MLS-1", "EVT-GIVEN": "item:ITM-1"}
 	for eventID, key := range given {
 		addEvents(t, s, event(eventID, known))
-		addSession(t, s, "SES-"+eventID, &eventID, rows.SessionOpen, now)
+		addSession(t, s, "SES-"+eventID, eventID, rows.SessionOpen, now)
 		addInput(t, s, "SES-"+eventID, "item:ITM-0", known)
 		addInput(t, s, "SES-"+eventID, key, now.Add(-time.Hour))
 	}
-	converted, alone := event("EVT-Z", known), "EVT-Z"
+	converted := event("EVT-Z", known)
 	converted.LastNewsAt = now.Add(-2 * time.Hour)
 	addEvents(t, s, converted)
-	addSession(t, s, "SES-Z", &alone, rows.SessionOpen, now)
+	addSession(t, s, "SES-Z", "EVT-Z", rows.SessionOpen, now)
 	page := read(t, s, set, "list_open_events", record.Record{})
-	expect(t, "events", ids(page["events"], "event_id"), []string{"EVT-GIVEN", "EVT-MERGED", "EVT-Z"})
-	expect(t, "activity", ids(page["events"], "last_activity_at"),
-		[]string{"2026-12-23T23:00:00Z", "2026-12-23T23:00:00Z", "2026-12-23T22:00:00Z"})
+	expect(t, "events", ids(page["events"], "event_key"), []string{"EVT-GIVEN", "EVT-Z"})
+	expect(t, "activity", ids(page["events"], "last_activity_at"), []string{"2026-12-23T23:00:00Z", "2026-12-23T22:00:00Z"})
 }
 
-func TestAnOpenEventIsListedAlsoWhenItsSessionsFailed(t *testing.T) {
+func TestAMergedStoryLeavesTheListAndItsDecisionStays(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
-	now, failed := testkit.Now(), "EVT-FAILED"
-	addEvents(t, s, event(failed, now.Add(-time.Hour)), event("EVT-OTHER", now.Add(-2*time.Hour)))
-	addSession(t, s, "SES-1", &failed, rows.SessionFailed, now)
-	addSession(t, s, "SES-2", &failed, rows.SessionFailed, now)
-	page := read(t, s, set, "list_open_events", record.Record{})
-	expect(t, "events", ids(page["events"], "event_id"), []string{failed, "EVT-OTHER"})
-	expect(t, "sessions", ids(asRecords(page["events"])[0]["sessions"], "status"), []string{"FAILED", "FAILED"})
-}
-
-func TestAMergedEventLeavesTheListAndStaysReadable(t *testing.T) {
-	s, set := testkit.Postgres(t), tools(t, noMarket{})
-	addEvents(t, s, event("EVT-1", testkit.Now()), event("EVT-2", testkit.Now().Add(-time.Minute)))
+	now := testkit.Now()
+	addEvents(t, s, event("EVT-1", now), event("EVT-2", now.Add(-time.Minute)), event("EVT-3", now.Add(-time.Hour)))
+	for _, id := range []string{"EVT-1", "EVT-2"} {
+		addSession(t, s, "SES-"+id, id, rows.SessionOpen, now)
+	}
+	addDecision(t, s, "EVT-1", "SES-EVT-1", "item:1", false, now.Add(-time.Hour))
+	addDecision(t, s, "EVT-2", "SES-EVT-2", "item:2", true, now)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, "EVT-1", "EVT-2"); err != nil {
 			return err
 		}
-		_, err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2")
-		return err
+		return eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2")
 	})
-	expect(t, "open", ids(read(t, s, set, "list_open_events", record.Record{})["events"], "event_id"), []string{"EVT-1"})
-	got := record.Map(read(t, s, set, "get_event", record.Record{"event_id": "EVT-2"}), "event")
-	if got["lifecycle"] != "MERGED" || got["merged_into"] != "EVT-1" {
-		t.Fatal(got)
-	}
+	listed := read(t, s, set, "list_open_events", record.Record{})["events"]
+	expect(t, "open", ids(listed, "event_key"), []string{"EVT-1", "EVT-3"})
+	expect(t, "decisions", ids(listed, "last_decision"), []string{"SEND", ""})
+	story := read(t, s, set, "get_event", record.Record{"event_id": "EVT-1"})
+	expect(t, "story", ids(story["decisions"], "decision"), []string{"DO_NOT_SEND", "SEND"})
 }
 
-func TestTokensAddedByTheAnalysisDoNotIdentifyAnEvent(t *testing.T) {
+func TestAnEventIsReadWithItsArticlesDecisionsAndDates(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
-	e := event("EVT-1", testkit.Now())
-	e.TokenIDs, e.Assessment = []string{"bitcoin:BTC", "aave:AAVE"}, &rows.Assessment{AddedTokenIDs: []string{"aave:AAVE"}}
+	now := testkit.Now()
+	e := event("EVT-1", now)
+	e.TokenIDs, e.Entities = []string{"uniswap:UNI"}, []rows.Entity{{EntityID: "uniswap", Role: "SUBJECT"}}
 	addEvents(t, s, e)
-	for token, want := range map[string][]string{"bitcoin:BTC": {"EVT-1"}, "aave:AAVE": {}} {
-		page := read(t, s, set, "list_open_events", record.Record{"token_id": token})
-		expect(t, token, ids(page["events"], "event_id"), want)
-	}
-}
-
-func TestAnEventShowsWhatTheAnalystWasNotTold(t *testing.T) {
-	s, set := testkit.Postgres(t), tools(t, noMarket{})
-	e := event("EVT-1", testkit.Now().AddDate(0, 0, -9))
-	e.Class, e.MajorAt = ptr(rows.ClassShock), ptr(testkit.Now())
-	e.Assessment = &rows.Assessment{ClassReasons: []string{"old score"}, AssessedAt: "2026-12-20T00:00:00Z"}
-	e.Beneficiaries = &rows.Beneficiaries{MappedAt: "2026-12-20T00:00:00Z", Layers: map[string]rows.Layer{}}
-	addEvents(t, s, e)
-	due := testkit.Now().Add(-time.Hour)
+	addSession(t, s, session, "EVT-1", rows.SessionOpen, now)
+	addItem(t, s, rows.Item{ItemID: itemID, SourceID: "S01", Title: ptr("Title"), URL: ptr("https://example.org/1"), Body: ptr("SECRET BODY")})
+	addDecision(t, s, "EVT-1", session, "item:"+itemID, false, now)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		if err := eventsdb.AddWatch(ctx, tx, rows.Watch{
-			WatchID: "WCH-1", EventID: "EVT-1", Kind: rows.WatchMilestone, Origin: eventdom.OriginAnalyst, Text: "Vote",
-			SourceID: ptr("S15"), DueAt: &due, ExpiresAt: due.Add(time.Hour), Status: rows.WatchConfirmed, CreatedAt: due,
-			FiredAt: &due,
-		}); err != nil {
+		if err := newsdb.MoveItem(ctx, tx, []string{itemID}, "EVT-1", session); err != nil {
 			return err
 		}
-		return nil
+		return eventsdb.AddMilestone(ctx, tx, rows.Milestone{
+			MilestoneID: "MLS-1", EventID: "EVT-1", Text: "Vote", DueAt: now.Add(time.Hour), Status: rows.MilestoneArmed, CreatedAt: now,
+		})
 	})
-	got := read(t, s, set, "get_event", record.Record{"event_id": "EVT-1"})
-	shown := record.Map(got, "event")
-	if shown["milestone_resolved"] != true {
-		t.Fatal(canonical(t, shown))
-	}
-	if text := canonical(t, got); shown["class"] != "SHOCK" || strings.Contains(text, "old score") || strings.Contains(text, "beneficiary") ||
-		strings.Contains(text, "ems_assessments") {
-		t.Fatal(text)
+	want := `{"articles":[{"observed_at":"2026-12-24T00:00:00Z","source":"S01","title":"Title","url":"https://example.org/1"}],` +
+		`"decisions":[{"decided_at":"2026-12-24T00:00:00Z","decision":"DO_NOT_SEND","reason":"Reason"}],"entities":["uniswap"],` +
+		`"event_key":"EVT-1","known_to_us_at":"2026-12-24T00:00:00Z",` +
+		`"milestones":[{"due_at":"2026-12-24T01:00:00Z","status":"ARMED","text":"Vote"}],"statement":"News","tokens":["uniswap:UNI"]}`
+	if got := canonical(t, read(t, s, set, "get_event", record.Record{"event_id": "EVT-1"})); got != want {
+		t.Errorf("\n got %s\nwant %s", got, want)
 	}
 }
 
@@ -283,7 +262,7 @@ func TestTheNewestTickerOfEachVenueCounts(t *testing.T) {
 
 func TestPort_token_facts_are_bounded(t *testing.T) {
 	s, ch := testkit.Postgres(t), testkit.ClickHouse(t)
-	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
+	reader(t, s)
 	chart := make([]any, 5500)
 	for day := range chart {
 		chart[day] = []any{json.Number(fmt.Sprint(1296432000 + day*86400)), fmt.Sprint(day)}
@@ -333,7 +312,7 @@ func TestPort_token_facts_are_bounded(t *testing.T) {
 
 func TestTheRegistryIsReadThroughTheDispatcher(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
+	reader(t, s)
 	d := dispatcher(t, s, noMarket{})
 	whole := dispatch(t, d, "get_registry", "whole", `{}`)
 	if whole.Status != rows.ToolOK || len(whole.Text) > resultLimit || object(t, whole.Text)["_truncated"] == nil {
@@ -347,12 +326,10 @@ func TestTheRegistryIsReadThroughTheDispatcher(t *testing.T) {
 
 func TestTheListOfOpenEventsGivesTheKeyThatOtherToolsTake(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
-	e := event("EVT-1", testkit.Now())
-	e.Class, e.MajorAt = ptr(rows.ClassShock), ptr(testkit.Now())
-	addEvents(t, s, e)
+	reader(t, s)
+	addEvents(t, s, event("EVT-1", testkit.Now()))
 	got := asRecords(object(t, dispatch(t, dispatcher(t, s, noMarket{}), "list_open_events", "list", `{}`).Text)["events"])
-	if len(got) != 1 || got[0]["event_key"] != "EVT-1" || got[0]["class"] != "SHOCK" {
+	if len(got) != 1 || got[0]["event_key"] != "EVT-1" || got[0]["last_decision"] != nil {
 		t.Fatal(got)
 	}
 }

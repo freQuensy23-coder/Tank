@@ -41,12 +41,13 @@ func TestAWriterWaitsForTheEventAndAPlainInsertDoesNot(t *testing.T) {
 	t.Parallel()
 	s := testkit.Postgres(t)
 	addEvents(t, s, "EVT-1")
-	addItem(t, s, "ITM-1")
+	addSession(t, s, "SES-1", "EVT-1")
 	var writer <-chan error
 	var seen string
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		locked, err := eventsdb.Lock(ctx, tx, "EVT-1")
-		must(t, err)
+		if _, err := eventsdb.Lock(ctx, tx, "EVT-1"); err != nil {
+			return err
+		}
 		writer = background(t, s, func(ctx context.Context, tx store.Tx) error {
 			mine, err := eventsdb.Lock(ctx, tx, "EVT-1")
 			seen = mine["EVT-1"].Statement
@@ -57,14 +58,12 @@ func TestAWriterWaitsForTheEventAndAPlainInsertDoesNot(t *testing.T) {
 			if _, err := tx.Exec(ctx, "SET LOCAL lock_timeout = '5s'"); err != nil {
 				return err
 			}
-			return errors.Join(eventsdb.AddReading(ctx, tx, reading("OBS-1", "EVT-1", "ITM-1", at)),
-				eventsdb.AddWatch(ctx, tx, dated(rows.WatchReview, "CND-1", "EVT-1", "q", at)),
-				eventsdb.AddAnalysis(ctx, tx, analysis("MTA-1", "EVT-1", "AAVE", at, at)))
+			return errors.Join(eventsdb.AddDecision(ctx, tx, decision("DEC-1", "EVT-1", "SES-1", true, at)),
+				eventsdb.AddMilestone(ctx, tx, milestone("MST-1", "EVT-1", "q", at)),
+				eventsdb.AddAnalysis(ctx, tx, analysis("MTA-1", "EVT-1")))
 		})
 		must(t, <-insert)
-		changed := locked["EVT-1"]
-		changed.Statement = "written by the first"
-		return eventsdb.Save(ctx, tx, changed)
+		return eventsdb.Describe(ctx, tx, "EVT-1", "written by the first", nil)
 	})
 	must(t, <-writer)
 	expect(t, "the second writer reads", seen, "written by the first")
@@ -97,7 +96,7 @@ func TestLockSurvivorSeesAMergeItWaitedFor(t *testing.T) {
 	var writer <-chan error
 	var survivor rows.Event
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		if _, err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2"); err != nil {
+		if err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2"); err != nil {
 			return err
 		}
 		writer = background(t, s, func(ctx context.Context, tx store.Tx) (err error) {
@@ -118,7 +117,7 @@ func TestLockSurvivorKeepsTheLockOrderAfterAMerge(t *testing.T) {
 	var both, survivor <-chan error
 	attempts := make(chan string, 10)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		if _, err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2"); err != nil {
+		if err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2"); err != nil {
 			return err
 		}
 		both = background(t, s, func(ctx context.Context, tx store.Tx) error {
@@ -151,8 +150,7 @@ func TestCrossingMergesGiveOneMergeAndOneRefusal(t *testing.T) {
 		addEvents(t, s, a, b)
 		merge := func(survivor, absorbed string) <-chan error {
 			return background(t, s, func(ctx context.Context, tx store.Tx) error {
-				_, err := eventsdb.Merge(ctx, tx, survivor, absorbed)
-				return err
+				return eventsdb.Merge(ctx, tx, survivor, absorbed)
 			})
 		}
 		one, two := merge(a, b), merge(b, a)
@@ -171,11 +169,10 @@ func TestLoadReadsOneMoment(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	const rounds = 25
-	addItem(t, s, "ITM-1")
 	for i := range rounds {
 		absorbed := fmt.Sprintf("EVT-B%d", i)
 		addEvents(t, s, fmt.Sprintf("EVT-A%d", i), absorbed)
-		addReadings(t, s, reading(fmt.Sprintf("OBS-%d", i), absorbed, "ITM-1", at))
+		addItem(t, s, fmt.Sprintf("ITM-%d", i), absorbed, at)
 	}
 	for i := range rounds {
 		absorbed := fmt.Sprintf("EVT-B%d", i)
@@ -184,58 +181,13 @@ func TestLoadReadsOneMoment(t *testing.T) {
 			readers.Go(func() {
 				for range 5 {
 					snapshot, err := eventsdb.Load(ctx, s, absorbed)
-					if err != nil || (snapshot.Event.MergedInto == nil) != (len(snapshot.Readings) == 1) {
-						t.Errorf("%s %d readings, %v", snapshot.Event.Lifecycle, len(snapshot.Readings), err)
+					if err != nil || (snapshot.Event.MergedInto == nil) != (len(snapshot.Articles) == 1) {
+						t.Errorf("%s %d articles, %v", snapshot.Event.Lifecycle, len(snapshot.Articles), err)
 					}
 				}
 			})
 		}
 		mergeInto(t, s, fmt.Sprintf("EVT-A%d", i), absorbed)
 		readers.Wait()
-	}
-}
-
-func TestOneOfTwoCallsStartsAtOnce(t *testing.T) {
-	t.Parallel()
-	s := testkit.Postgres(t)
-	addEvents(t, s, "EVT-1")
-	addCard(t, s, card("EVT-1", 1, rows.CardFull, at), "SENT")
-	var second <-chan error
-	opened := true
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		first, err := openCall(ctx, tx, call("CAL-1", "EVT-1", "AAVE", 1, at))
-		expect(t, "first call", first, true)
-		second = background(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-			opened, err = openCall(ctx, tx, call("CAL-2", "EVT-1", "AAVE", 1, at))
-			return err
-		})
-		waiting(t, s, 1)
-		return err
-	})
-	must(t, <-second)
-	expect(t, "second call", opened, false)
-}
-
-func TestAWatchFiresOrIsCancelledButNotBoth(t *testing.T) {
-	t.Parallel()
-	s := testkit.Postgres(t)
-	addEvents(t, s, "EVT-1")
-	addWatches(t, s, dated(rows.WatchReview, "CND-1", "EVT-1", "q", at))
-	var disarm <-chan error
-	var cancelled *rows.Watch
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		fired, err := eventsdb.Fire(ctx, tx, "CND-1", at)
-		must(t, err)
-		expect(t, "fired", fired.Status, rows.WatchFired)
-		disarm = background(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-			cancelled, err = eventsdb.SetWatch(ctx, tx, "CND-1", []rows.WatchStatus{rows.WatchArmed}, rows.WatchCancelled, at)
-			return err
-		})
-		waiting(t, s, 1)
-		return nil
-	})
-	must(t, <-disarm)
-	if cancelled != nil {
-		t.Fatalf("%+v", cancelled)
 	}
 }

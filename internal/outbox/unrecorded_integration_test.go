@@ -2,11 +2,7 @@
 
 package outbox
 
-import (
-	"testing"
-
-	"github.com/freQuensy23-coder/Tank/internal/rows"
-)
+import "testing"
 
 func TestASendThatTheDatabaseRefusesToRecordDoesNotBlockItsLane(t *testing.T) {
 	w := newWorld(t)
@@ -16,11 +12,10 @@ func TestASendThatTheDatabaseRefusesToRecordDoesNotBlockItsLane(t *testing.T) {
 		}
 		return 0, ""
 	})
-	lost := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
-	next := w.publish(cardSpec{event: "E2", version: 1, kind: rows.CardFull})
+	lost := w.publish("E1", "one")
+	next := w.publish("E2", "other")
 	w.run()
 	w.until(next, "SENT/1")
 	same(t, w.status(lost), "FAILED/1/CheckViolation")
-	same(t, w.consumed(), "")
 	w.eventually(func() bool { return len(w.requests()) == 3 })
 }

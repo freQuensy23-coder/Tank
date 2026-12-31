@@ -19,11 +19,9 @@ type Score struct {
 }
 
 const (
-	OutcomeBelowCutoff          = "BELOW_CUTOFF"
-	OutcomeAgentIncomplete      = "AGENT_INCOMPLETE"
-	OutcomeSessionFailed        = "SESSION_FAILED"
-	OutcomeAssessmentIncomplete = "ASSESSMENT_INCOMPLETE"
-	OutcomeNoEventPrefix        = "NO_EVENT: "
+	OutcomeBelowCutoff     = "BELOW_CUTOFF"
+	OutcomeAgentIncomplete = "AGENT_INCOMPLETE"
+	OutcomeSessionFailed   = "SESSION_FAILED"
 
 	fetchTries  = 200
 	fetchTime   = 48 * time.Hour
@@ -61,12 +59,13 @@ func FilterOut(ctx context.Context, tx store.Tx, itemID string) (bool, error) {
 		pgx.NamedArgs{"id": itemID, "outcome": OutcomeBelowCutoff})
 }
 
-func GiveToAgent(ctx context.Context, tx store.Tx, itemID, sessionID string, r rows.Route) (bool, error) {
-	return changed(ctx, tx, `UPDATE tank.items SET status = 'WITH_AGENT', session_id = @session, outcome = NULL, attempts = 0,
+func GiveToAgent(ctx context.Context, tx store.Tx, itemID, eventID, sessionID string, r rows.Route) (bool, error) {
+	return changed(ctx, tx, `UPDATE tank.items SET status = 'WITH_AGENT', event_id = @event, session_id = @session,
+			outcome = NULL, attempts = 0,
 			route = CASE WHEN route ? 'reanalysis' THEN jsonb_build_object('reanalysis', route->'reanalysis')
 				ELSE '{}'::jsonb END || @route::jsonb
 		WHERE item_id = @id AND status = 'NEW'`,
-		pgx.NamedArgs{"id": itemID, "session": sessionID, "route": r})
+		pgx.NamedArgs{"id": itemID, "event": eventID, "session": sessionID, "route": r})
 }
 
 func Finish(ctx context.Context, tx store.Tx, itemID string, to rows.ItemStatus, outcome string) (bool, error) {
@@ -78,39 +77,6 @@ func Finish(ctx context.Context, tx store.Tx, itemID string, to rows.ItemStatus,
 		pgx.NamedArgs{"id": itemID, "to": string(to), "outcome": store.CleanText(outcome)})
 }
 
-func Accept(ctx context.Context, tx store.Tx, itemID string) error {
-	_, err := store.Affected(ctx, tx, `UPDATE tank.items SET status = 'DONE', outcome = NULL WHERE item_id = @id
-			AND (status IN ('WITH_AGENT', 'FAILED') OR status = 'DONE' AND starts_with(outcome, @rejected))`,
-		pgx.NamedArgs{"id": itemID, "rejected": OutcomeNoEventPrefix})
-	return err
-}
-
-func Reject(ctx context.Context, tx store.Tx, itemID, outcome string) error {
-	finished, err := Finish(ctx, tx, itemID, rows.ItemDone, outcome)
-	if err != nil || finished {
-		return err
-	}
-	_, err = store.Affected(ctx, tx, `UPDATE tank.items SET outcome = @outcome WHERE item_id = @id AND status = 'DONE'
-			AND NOT EXISTS (SELECT 1 FROM tank.event_items r WHERE r.item_id = items.item_id)`,
-		pgx.NamedArgs{"id": itemID, "outcome": store.CleanText(outcome)})
-	return err
-}
-
-func SetOutcome(ctx context.Context, tx store.Tx, itemID, outcome string) (bool, error) {
-	if outcome != OutcomeSessionFailed && outcome != OutcomeAssessmentIncomplete {
-		return false, fault.Value("A finished item cannot get the outcome %s", outcome)
-	}
-	return changed(ctx, tx, `UPDATE tank.items SET outcome = @outcome WHERE item_id = @id AND status = 'DONE'`,
-		pgx.NamedArgs{"id": itemID, "outcome": outcome})
-}
-
-func ClearOutcome(ctx context.Context, tx store.Tx, itemIDs []string) error {
-	return updateMany(ctx, tx, `outcome = NULL`,
-		`status = 'DONE' AND outcome = ANY(@outcomes::text[])
-			AND EXISTS (SELECT 1 FROM tank.event_items r WHERE r.item_id = items.item_id)`,
-		pgx.NamedArgs{"ids": list(itemIDs), "outcomes": []string{OutcomeSessionFailed, OutcomeAssessmentIncomplete}})
-}
-
 func Recapture(ctx context.Context, tx store.Tx, itemID string, now time.Time) (bool, error) {
 	return changed(ctx, tx, `UPDATE tank.items SET status = 'NEW', duplicate_of = NULL, outcome = NULL, route = NULL,
 			attempts = 0, next_attempt_at = @now::timestamptz, meta = meta || '{"recaptured": true}'
@@ -118,7 +84,8 @@ func Recapture(ctx context.Context, tx store.Tx, itemID string, now time.Time) (
 }
 
 func Reopen(ctx context.Context, tx store.Tx, itemID string, analysis int, now time.Time) (bool, error) {
-	return changed(ctx, tx, `UPDATE tank.items SET status = 'NEW', outcome = NULL, session_id = NULL, route = @route::jsonb,
+	return changed(ctx, tx, `UPDATE tank.items SET status = 'NEW', outcome = NULL, session_id = NULL, event_id = NULL,
+			route = @route::jsonb,
 			relevance = CASE WHEN content_hash IS NULL THEN relevance ELSE coalesce(relevance, 1) END,
 			attempts = 0, next_attempt_at = @now::timestamptz
 		WHERE item_id = @id AND status = 'FAILED'`,
@@ -153,21 +120,13 @@ func Fail(ctx context.Context, tx store.Tx, itemID, class string, stage Stage, r
 	return rows.ItemStatus(status), err
 }
 
-func MoveToSession(ctx context.Context, tx store.Tx, itemIDs []string, sessionID string) error {
-	return updateMany(ctx, tx, `session_id = @session`, `true`,
-		pgx.NamedArgs{"ids": list(itemIDs), "session": sessionID})
-}
-
-func BackToNew(ctx context.Context, tx store.Tx, itemIDs []string, now time.Time) error {
-	return updateMany(ctx, tx, `status = 'NEW', session_id = NULL, outcome = NULL, attempts = 0,
-		next_attempt_at = @now::timestamptz`, `status = 'WITH_AGENT'`,
-		pgx.NamedArgs{"ids": list(itemIDs), "now": now})
-}
-
-func updateMany(ctx context.Context, tx store.Tx, set, where string, args pgx.NamedArgs) error {
+func MoveItem(ctx context.Context, tx store.Tx, itemIDs []string, eventID, sessionID string) error {
 	_, err := store.Affected(ctx, tx, `WITH locked AS MATERIALIZED (
-			SELECT item_id FROM tank.items WHERE item_id = ANY(@ids::text[]) AND `+where+`
-			ORDER BY item_id COLLATE "C" FOR NO KEY UPDATE)
-		UPDATE tank.items i SET `+set+` FROM locked l WHERE i.item_id = l.item_id`, args)
+			SELECT item_id FROM tank.items WHERE item_id = ANY(@ids::text[]) ORDER BY item_id COLLATE "C" FOR NO KEY UPDATE)
+		UPDATE tank.items i SET event_id = @event, session_id = @session,
+			route = CASE WHEN i.event_id <> @event THEN coalesce(i.route, '{}') || jsonb_build_object('handed_from', i.event_id)
+				ELSE i.route END
+		FROM locked l WHERE i.item_id = l.item_id`,
+		pgx.NamedArgs{"ids": list(itemIDs), "event": eventID, "session": sessionID})
 	return err
 }

@@ -206,9 +206,6 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 }
 
 func (s *Services) Close(ctx context.Context) error {
-	if s.Timer != nil {
-		s.Timer.Close()
-	}
 	if s.truth != nil {
 		s.truth.Close()
 	}

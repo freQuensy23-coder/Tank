@@ -4,14 +4,15 @@ package attack_test
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const sheetText = `# World
+const (
+	page      = "https://example.org/fees"
+	sheetText = `# World
 
 ## Executive summary
 
@@ -21,31 +22,20 @@ The token pays for access to the network.
 
 Fees of the network buy the token.
 `
+)
 
-func report(relation, class, what string) string {
-	return `{"outcome": "EVENT", "relation": ` + relation + `, "what_happened": "` + what + `", "class": "` + class + `",
-"why_it_matters": "More fees reach the holders.", "certainty": "HIGH", "not_confirmed": null, "lead": "The contract of the partner",
-"entities": [], "token_ids": ["` + token + `"], "public_at": {"value": "2026-12-23T10:00:00Z", "precision": "EXACT", "basis": "Post"},
-"known_before": false, "stage": "LIVE", "sources": [{"url": null, "quote": "Protocol launches", "verified": true}]}`
+func alert(text string) string {
+	return fmt.Sprintf(`{"decision": "SEND", "text": %q, "source_url": "https://example.org/launch",
+"reason": "The release is official.", "statement": "Protocol launched", "token_ids": [%q]}`, text, token)
 }
 
-func news(class string) string { return report("null", class, "Protocol launches") }
-
-func repeated() string { return report(`"SAME_FACT"`, "MAJOR", "Protocol launches") }
-
-func merge(eventID string) string { return `{"event_id": "` + eventID + `"}` }
-
-func metric(value int) string {
-	return fmt.Sprintf(`{"action": "ARM", "token_id": %q,
-"conditions": [{"metric": "deriv.native_oi_chg_pct", "op": ">", "value": %d}]}`, token, value)
+func silence() string {
+	return `{"decision": "DO_NOT_SEND", "reason": "Same facts.", "statement": "Protocol launched"}`
 }
 
-func review(question string) string {
-	return fmt.Sprintf(`{"action": "ARM", "review_at": %q, "review_question": %q}`,
-		testkit.Now().Add(6*time.Hour).Format(time.RFC3339), question)
+func sameStory(eventID string) string {
+	return `{"decision": "DO_NOT_SEND", "reason": "Same facts.", "statement": "Protocol launched", "same_story_as": "` + eventID + `"}`
 }
-
-func disarm(id string) string { return `{"action": "DISARM", "cond_id": "` + id + `"}` }
 
 func milestone(name string, due time.Time) string {
 	return fmt.Sprintf(`{"milestone": %q, "due_at": %q, "source_id": "S14"}`, name, due.Format(time.RFC3339))
@@ -54,39 +44,23 @@ func milestone(name string, due time.Time) string {
 func proposal() string {
 	text := strings.ReplaceAll(strings.Replace(sheetText, "pays for access", "pays for the access", 1), "\n", `\n`)
 	return `{"token_id": "` + token + `", "updated_markdown": "` + text + `", "reason": "The release changes the access.",
-"claim_ids": ["OBS-00000000000000000000000001.1"]}`
+"evidence_urls": ["` + page + `"]}`
 }
 
 func every() map[string]string {
 	return map[string]string{
-		"get_item":                   `{"item_id": "ITM-00000000000000000000000001"}`,
-		"search_tank_items":          `{"query": "World"}`,
+		"get_item":                   `{"item_id": "ITM-00000000000000000000000050"}`,
+		"search_tank_items":          `{"query": "Protocol"}`,
 		"list_open_events":           `{}`,
 		"get_event":                  `{}`,
 		"get_registry":               `{"token_id": "` + token + `"}`,
 		"get_token_facts":            `{"token_id": "` + token + `"}`,
 		"web_search":                 `{"query": "World"}`,
 		"fetch_page":                 `{"url": "https://example.org/page"}`,
-		"report_event":               news("MAJOR"),
-		"merge_into":                 merge(foreign),
-		"get_market_truth":           `{"token_ids": ["` + token + `"]}`,
+		"decide":                     alert("Protocol launched."),
+		"get_market_truth":           `{"token_ids": ["` + token + `"], "public_at": "2026-12-23T10:00:00Z"}`,
 		"schedule_milestone":         milestone("Vote", testkit.Now().Add(6*time.Hour)),
 		"send_telegram_file":         `{"filename": "report.pdf"}`,
-		"set_watch_condition":        metric(1),
 		"propose_token_context_edit": proposal(),
-		"set_wake_schedule":          `{"action": "SET", "every_minutes": 30, "question": "Did the counterparty confirm?"}`,
-		"post_finding":               `{"text": "The counterparty **confirmed** the deal."}`,
-		"publish_research":           research(),
 	}
-}
-
-func research() string {
-	return `{"class": "MATERIAL", "class_reason": "Only 1% of revenue.", "card_was_wrong": null,
-"recommendation": "Wait for the partner.", "what_happened": "World opened access; the partner is silent.", "size": "USD 5M of 500M revenue = 1%.",
-"mechanism": "Fees to stakers.", "who_else": "No other is credible.", "market": "Price +3% one hour before.", "unknown": "The start date.",
-"verdict": "Not important.", "not_verified": "The contract text.", "watch_plan": "Every 30 minutes for 48 h."}`
-}
-
-func afterTheCard(tool string) bool {
-	return slices.Contains([]string{"set_watch_condition", "set_wake_schedule", "post_finding", "publish_research"}, tool)
 }

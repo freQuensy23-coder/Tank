@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
-	"sync"
 	"testing"
 	"time"
 
@@ -117,60 +116,6 @@ func TestTheLastFiftyReadsAreKept(t *testing.T) {
 		}
 	}
 	same(t, feed(t, s, "S01", "f").RecentReads, want[3:])
-}
-
-func TestRaiseFastDuringAPollSurvivesFinishPoll(t *testing.T) {
-	s := testkit.Postgres(t)
-	ctx := testkit.Context(t)
-	must(t, newsdb.EnsureFeeds(ctx, s, "S01", []string{"a", "b"}))
-	must(t, newsdb.EnsureFeeds(ctx, s, "S02", []string{"a"}))
-	raise := func(until time.Time, sources ...string) {
-		t.Helper()
-		inTx(t, s, func(ctx context.Context, tx store.Tx) error { return newsdb.RaiseFast(ctx, tx, sources, until) })
-	}
-	before := feed(t, s, "S01", "a")
-	if before.FastUntil != nil {
-		t.Fatal("fast without a reason")
-	}
-	raise(later(2*time.Hour), "S01", "S99")
-	finish(t, s, newsdb.PollResult{SourceID: "S01", Feed: "a", Now: now, OK: true, Cursor: before.Cursor})
-	raise(later(time.Hour), "S01")
-	raise(later(3 * time.Hour))
-	for _, name := range []string{"a", "b"} {
-		same(t, feed(t, s, "S01", name).FastUntil, ptr(later(2*time.Hour)))
-	}
-	if feed(t, s, "S02", "a").FastUntil != nil {
-		t.Fatal("another source became fast")
-	}
-}
-
-func TestRaiseFastWaitsForAPollThatIsBeingFinished(t *testing.T) {
-	s := testkit.Postgres(t)
-	must(t, newsdb.EnsureFeeds(testkit.Context(t), s, "S01", []string{"a", "b", "c"}))
-	var group sync.WaitGroup
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		_, err := newsdb.LockFeed(ctx, tx, "S01", "b")
-		must(t, err)
-		for i := range 4 {
-			group.Go(func() {
-				err := s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
-					return newsdb.RaiseFast(ctx, tx, []string{"S01"}, later(time.Duration(i+1)*time.Hour))
-				})
-				if err != nil {
-					t.Error(err)
-				}
-			})
-		}
-		waitForLocks(t, s, 4)
-		return newsdb.FinishPoll(ctx, tx, newsdb.PollResult{SourceID: "S01", Feed: "b", Now: now, OK: true})
-	})
-	group.Wait()
-	for _, name := range []string{"a", "b", "c"} {
-		same(t, feed(t, s, "S01", name).FastUntil, ptr(later(4*time.Hour)))
-	}
-	if feed(t, s, "S01", "b").LastOkAt == nil {
-		t.Fatal("the poll was lost")
-	}
 }
 
 func waitForLocks(t *testing.T, s *store.Store, n int) {

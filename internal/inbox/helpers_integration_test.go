@@ -156,8 +156,8 @@ func newWorld(t *testing.T) *world {
 }
 
 func (w *world) seed() {
-	w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, class)
-SELECT 'E' || n, 'x', 'OPEN', 'LIVE', false, 'LOW', now(), now(), 'LOW' FROM generate_series(1, 3) n`)
+	w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+SELECT 'E' || n, 'x', 'OPEN', now(), now() FROM generate_series(1, 3) n`)
 	w.exec(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, closed_at, sheet_revisions, model, prompt_version)
 SELECT 'S' || n, 'E' || n, 'OPEN', $1, $1, NULL, '{}', 'm', 'p' FROM generate_series(1, 2) n`, testkit.Now())
 	w.exec(`INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status)
@@ -215,7 +215,6 @@ type opsCards struct{ contracts.OpsCards }
 
 func (opsCards) Items(context.Context, store.Tx, ...string) error { return nil }
 func (opsCards) Session(context.Context, store.Tx, string) error  { return nil }
-func (opsCards) Event(context.Context, store.Tx, string) error    { return nil }
 
 type notices struct{ contracts.Notices }
 
@@ -349,12 +348,13 @@ VALUES ('OUT', $1, 'test:' || $3::bigint, $2, $3, $4, $5, $6, $7, 'SENT', now(),
 
 func ptr(text string) *string { return &text }
 
-func (w *world) card(event string, version int32, message int64, session *string, body string) {
+func (w *world) alert(event, session string, message int64, text string) {
 	w.t.Helper()
-	w.exec(`INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at, session_id)
-VALUES ($1, $2, 'FULL', 'MAJOR', '{}', $3, '{}', '{}', false, 'b', now(), $4)`, event, version, json.RawMessage(body), session)
-	w.exec(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status, created_at, sent_at)
-VALUES ('OUT', 'CARD', 'card:' || $1::text || ':' || $2::int, $3, $4, $1, $2, 'SENT', now(), now())`, event, version, alertsChat, message)
+	w.exec(`INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, send, text, source_url, reason, model, prompt_version,
+  build, created_at) VALUES ('D' || $1::bigint, $2, $3, 'telegram:' || $1::bigint, true, $4, 'https://a.example', 'r', 'm', 'p', 'b', now())`,
+		message, event, session, text)
+	w.exec(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, decision_id, status, created_at, sent_at)
+VALUES ('OUT', 'ALERT', 'alert:D' || $1::bigint, $2, $1, $3, 'D' || $1::bigint, 'SENT', now(), now())`, message, alertsChat, event)
 }
 
 func (w *world) opsCard(item string, message int64) {

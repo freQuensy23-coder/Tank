@@ -4,7 +4,6 @@ import (
 	"context"
 	"slices"
 
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -14,8 +13,6 @@ import (
 )
 
 const knownToUs = "KNOWN_TO_US_AT"
-
-var supplyMetrics = []string{"dc.class", "mt.move_class", "mt.divergence_state"}
 
 func (s *Service) Snapshot(ctx context.Context, eventID, tokenID string, m contracts.Moment, anchor *contracts.Anchor) (record.Record, error) {
 	if m.Cutoff.IsZero() {
@@ -38,24 +35,6 @@ func (s *Service) Snapshot(ctx context.Context, eventID, tokenID string, m contr
 	runs, status := s.captureStatus(target)
 	result["backfill_runs"], result["capture_status"] = runs, status
 	result["capture_tier"] = record.Path(result, "capture_metadata", "tier")
-	return result, nil
-}
-
-func (s *Service) ConditionSnapshot(
-	ctx context.Context, _, tokenID string, m contracts.Moment, anchor *contracts.Anchor, reqs []condexpr.Requirement,
-) (record.Record, error) {
-	if m.Cutoff.IsZero() {
-		return nil, fault.Value("Condition snapshot requires a cutoff value")
-	}
-	result, err := s.common(ctx, tokenID, &m, anchor)
-	if err != nil {
-		return nil, err
-	}
-	if slices.ContainsFunc(reqs, func(r condexpr.Requirement) bool { return slices.Contains(supplyMetrics, r.Metric) }) {
-		if result["supply"], err = s.latestSupply(ctx, tokenID, m); err != nil {
-			return nil, err
-		}
-	}
 	return result, nil
 }
 

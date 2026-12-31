@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/captureapi"
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/marketdata"
@@ -53,7 +52,6 @@ type step struct {
 	TokenID string          `json:"token_id"`
 	Cutoff  time.Time       `json:"cutoff"`
 	Anchor  json.RawMessage `json:"anchor"`
-	Metrics []string        `json:"metrics"`
 }
 
 func TestParity_snapshot(t *testing.T) {
@@ -167,13 +165,5 @@ func (h *harness) answer(t *testing.T, asked step) (record.Record, error) {
 	if given != nil {
 		anchor = &contracts.Anchor{At: given.TS, Kind: given.Type, Exact: given.Precision != nil && *given.Precision == "EXACT"}
 	}
-	m := contracts.Moment{Cutoff: asked.Cutoff}
-	if asked.Do == "condition" {
-		var needed []condexpr.Requirement
-		for _, metric := range asked.Metrics {
-			needed = append(needed, condexpr.Requirement{Metric: metric})
-		}
-		return h.ConditionSnapshot(ctx, "E0", asked.TokenID, m, anchor, needed)
-	}
-	return h.Snapshot(ctx, "E0", asked.TokenID, m, anchor)
+	return h.Snapshot(ctx, "E0", asked.TokenID, contracts.Moment{Cutoff: asked.Cutoff}, anchor)
 }

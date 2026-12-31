@@ -14,6 +14,7 @@ const (
 	MarketSpot = "SPOT"
 	MarketPerp = "PERP_LINEAR"
 	KnownAt    = "KNOWN_TO_US_AT"
+	PublicAt   = "PUBLIC_AT"
 )
 
 type Instrument struct {

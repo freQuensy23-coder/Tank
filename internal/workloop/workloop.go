@@ -208,8 +208,6 @@ func (l *Loop[K, R]) work(ctx context.Context, src Source[K, R], row R) {
 		return
 	}
 	switch outcome.kind {
-	case kindLater:
-		l.record(ctx, func(ctx context.Context) error { return src.Later(ctx, row, outcome.at) })
 	case kindRetry:
 		class := fault.KindOf(outcome.err)
 		if class == "" {

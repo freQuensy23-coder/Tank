@@ -71,10 +71,7 @@ func (d *Dispatcher) Dispatch(
 	if session == nil {
 		return contracts.ToolResult{}, fault.Runtime("Agent session %s does not exist", call.SessionID)
 	}
-	call.EventID = ""
-	if session.EventID != nil {
-		call.EventID = *session.EventID
-	}
+	call.EventID = session.EventID
 	answer, err := d.run(ctx, call, write)
 	if err == nil || ctx.Err() != nil {
 		return answer, err
@@ -96,9 +93,11 @@ func (d *Dispatcher) run(
 	if !ok {
 		return contracts.ToolResult{}, fault.Value("Unknown Tank tool: %s", call.Tool)
 	}
-	refused := outOfScope(call, args)
-	var prepared any
-	if refused == nil && tool.Prepare != nil {
+	var (
+		refused  record.Record
+		prepared any
+	)
+	if tool.Prepare != nil {
 		if refused, err = d.mergedBefore(ctx, tool, call); err != nil {
 			return contracts.ToolResult{}, err
 		}
@@ -153,12 +152,16 @@ func (d *Dispatcher) settle(
 func (d *Dispatcher) show(
 	ctx context.Context, q store.Querier, tool string, value any,
 ) (contracts.ToolResult, error) {
+	ended, endsTurn := value.(contracts.Ended)
+	if endsTurn {
+		value = ended.Value
+	}
 	described, err := d.contract.Describe(ctx, q, value)
 	if err != nil {
 		return contracts.ToolResult{}, err
 	}
 	text, err := d.contract.Result(tool, described)
-	return contracts.ToolResult{Status: rows.ToolOK, Text: text}, err
+	return contracts.ToolResult{Status: rows.ToolOK, Text: text, EndsTurn: endsTurn}, err
 }
 
 func (d *Dispatcher) recorded(
@@ -172,7 +175,9 @@ func (d *Dispatcher) recorded(
 	if err := json.Unmarshal(stored.Content, &content); err != nil {
 		return answer, false, err
 	}
-	answer = contracts.ToolResult{Text: content.Text, Reason: content.Reason, Images: content.Images}
+	answer = contracts.ToolResult{
+		Text: content.Text, Reason: content.Reason, Images: content.Images, EndsTurn: content.EndsTurn,
+	}
 	if stored.ToolStatus != nil {
 		answer.Status = *stored.ToolStatus
 	}

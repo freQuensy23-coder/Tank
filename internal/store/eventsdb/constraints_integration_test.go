@@ -16,40 +16,33 @@ type write = func(ctx context.Context, tx store.Tx) error
 
 func eventWith(change func(e *rows.Event)) write {
 	return func(ctx context.Context, tx store.Tx) error {
-		e := event("EVT-1")
+		e := event("EVT-2")
 		change(&e)
-		return eventsdb.Save(ctx, tx, e)
+		return eventsdb.Create(ctx, tx, e)
 	}
 }
 
-func readingWith(change func(r *rows.Reading)) write {
+func decisionWith(send bool, change func(d *rows.Decision)) write {
 	return func(ctx context.Context, tx store.Tx) error {
-		r := reading("OBS-2", "EVT-1", "ITM-1", at)
-		change(&r)
-		return eventsdb.AddReading(ctx, tx, r)
+		d := decision("DEC-2", "EVT-1", "SES-1", send, at)
+		change(&d)
+		return eventsdb.AddDecision(ctx, tx, d)
+	}
+}
+
+func milestoneWith(change func(m *rows.Milestone)) write {
+	return func(ctx context.Context, tx store.Tx) error {
+		m := milestone("MST-2", "EVT-1", "y", at)
+		change(&m)
+		return eventsdb.AddMilestone(ctx, tx, m)
 	}
 }
 
 func analysisWith(change func(a *rows.Analysis)) write {
 	return func(ctx context.Context, tx store.Tx) error {
-		a := analysis("MTA-2", "EVT-1", "AAVE", at, at)
+		a := analysis("MTA-2", "EVT-1")
 		change(&a)
 		return eventsdb.AddAnalysis(ctx, tx, a)
-	}
-}
-
-func cardWith(change func(c *rows.Card)) write {
-	return func(ctx context.Context, tx store.Tx) error {
-		c := card("EVT-1", 2, rows.CardFull, at)
-		change(&c)
-		return eventsdb.AddCard(ctx, tx, c)
-	}
-}
-
-func watchWith(w rows.Watch, change func(w *rows.Watch)) write {
-	return func(ctx context.Context, tx store.Tx) error {
-		change(&w)
-		return eventsdb.AddWatch(ctx, tx, w)
 	}
 }
 
@@ -57,69 +50,36 @@ func TestTheDatabaseRefusesWhatTheRulesForbid(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvents(t, s, "EVT-1")
-	addItem(t, s, "ITM-1")
-	addReadings(t, s, reading("OBS-1", "EVT-1", "ITM-1", at))
-	addAnalyses(t, s, analysis("MTA-1", "EVT-1", "AAVE", at, at))
-	addCard(t, s, card("EVT-1", 1, rows.CardFull, at), "SENT")
-	startCall(t, s, call("CAL-1", "EVT-1", "AAVE", 1, at))
-	metric, review := condition("CND-2", "EVT-1", "AAVE"), dated(rows.WatchReview, "CND-3", "EVT-1", "q", at)
-	addWatches(t, s, condition("CND-1", "EVT-1", "AAVE"))
+	addSession(t, s, "SES-1", "EVT-1")
+	addDecisions(t, s, decision("DEC-1", "EVT-1", "SES-1", true, at))
+	addMilestones(t, s, milestone("MST-1", "EVT-1", "x", at))
+	inTx(t, s, analysisWith(func(a *rows.Analysis) { a.AnalysisID = "MTA-1" }))
 	for _, c := range []struct {
 		name, want string
 		do         write
 	}{
-		{"one event id twice", "events_pkey", func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, event("EVT-1")) }},
+		{"one event id twice", "events_pkey", eventWith(func(e *rows.Event) { e.EventID = "EVT-1" })},
 		{"an unknown lifecycle", "events_lifecycle_check", eventWith(func(e *rows.Event) { e.Lifecycle = "ALERTED" })},
 		{"MERGED without a target", "events_merged_check", eventWith(func(e *rows.Event) { e.Lifecycle = rows.LifecycleMerged })},
-		{"an event merged into itself", "events_merged_check", eventWith(func(e *rows.Event) { e.Lifecycle, e.MergedInto = rows.LifecycleMerged, ptr("EVT-1") })},
+		{"a target without MERGED", "events_merged_check", eventWith(func(e *rows.Event) { e.MergedInto = ptr("EVT-1") })},
 		{"a merge into an unknown event", "events_merged_into_fkey", eventWith(func(e *rows.Event) { e.Lifecycle, e.MergedInto = rows.LifecycleMerged, ptr("nope") })},
-		{"an unknown negative marker", "events_negative_marker_check", eventWith(func(e *rows.Event) { e.NegativeMarker = ptr("BAD") })},
-		{"an unknown certainty", "events_certainty_check", eventWith(func(e *rows.Event) { e.Certainty = "SURE" })},
-		{"an unknown freshness", "events_freshness_check", eventWith(func(e *rows.Event) { e.Freshness = ptr("NEW") })},
-		{"an unknown precision", "events_public_precision_check", eventWith(func(e *rows.Event) { e.PublicPrecision = ptr(rows.Precision("WEEK")) })},
-		{"an unknown class", "events_class_check", eventWith(func(e *rows.Event) { e.Class = ptr(rows.EventClass("HUGE")) })},
-		{"MAJOR without major_at", "events_major_check", eventWith(func(e *rows.Event) { e.Class = ptr(rows.ClassMajor) })},
-		{"one reading id twice", "event_items_pkey", readingWith(func(r *rows.Reading) { r.ReadingID = "OBS-1" })},
-		{"an unknown link", "event_items_link_check", readingWith(func(r *rows.Reading) { r.Link = "MENTION" })},
-		{"a reading of an unknown item", "event_items_item_id_fkey", readingWith(func(r *rows.Reading) { r.ItemID = "nope" })},
-		{"a reading for an unknown event", "event_items_event_id_fkey", readingWith(func(r *rows.Reading) { r.EventID = "nope" })},
-		{"an unknown reading precision", "event_items_public_precision_check", readingWith(func(r *rows.Reading) { r.PublicPrecision = ptr(rows.Precision("WEEK")) })},
-		{"an unknown reading freshness", "event_items_freshness_check", readingWith(func(r *rows.Reading) { r.Freshness = ptr("NEW") })},
+		{"one decision id twice", "decisions_pkey", decisionWith(true, func(d *rows.Decision) { d.DecisionID = "DEC-1" })},
+		{"a second decision on one news", "decisions_session_id_news_key_key", decisionWith(false, func(d *rows.Decision) { d.NewsKey = "item:DEC-1" })},
+		{"a message without a text", "decisions_text_check", decisionWith(true, func(d *rows.Decision) { d.Text = nil })},
+		{"a text that is not sent", "decisions_text_check", decisionWith(false, func(d *rows.Decision) { d.Text = ptr("x") })},
+		{"a source that is not sent", "decisions_source_check", decisionWith(false, func(d *rows.Decision) { d.SourceURL = ptr("https://example.com") })},
+		{"a decision about an unknown event", "decisions_event_id_fkey", decisionWith(false, func(d *rows.Decision) { d.EventID = "nope" })},
+		{"a decision of an unknown session", "decisions_session_id_fkey", decisionWith(false, func(d *rows.Decision) { d.SessionID = "nope" })},
+		{"a decision about an unknown item", "decisions_item_id_fkey", decisionWith(false, func(d *rows.Decision) { d.ItemID = ptr("nope") })},
+		{"a decision about an unknown date", "decisions_milestone_id_fkey", decisionWith(false, func(d *rows.Decision) { d.MilestoneID = ptr("nope") })},
+		{"one milestone id twice", "milestones_pkey", milestoneWith(func(m *rows.Milestone) { m.MilestoneID = "MST-1" })},
+		{"an unknown milestone status", "milestones_status_check", milestoneWith(func(m *rows.Milestone) { m.Status = "MISSED" })},
+		{"FIRED without a time", "milestones_fired_check", milestoneWith(func(m *rows.Milestone) { m.Status = rows.MilestoneFired })},
+		{"a time without FIRED", "milestones_fired_check", milestoneWith(func(m *rows.Milestone) { m.FiredAt = ptr(at) })},
+		{"a milestone of an unknown event", "milestones_event_id_fkey", milestoneWith(func(m *rows.Milestone) { m.EventID = "nope" })},
 		{"one analysis id twice", "token_analyses_pkey", analysisWith(func(a *rows.Analysis) { a.AnalysisID = "MTA-1" })},
 		{"an analysis of an unknown event", "token_analyses_event_id_fkey", analysisWith(func(a *rows.Analysis) { a.EventID = "nope" })},
 		{"an analysis without numbers", "truth", analysisWith(func(a *rows.Analysis) { a.Truth = nil })},
-		{"an action without its decision", "token_analyses_decision_check", analysisWith(func(a *rows.Analysis) { a.Action = ptr("START") })},
-		{"a decision of nothing", "token_analyses_decision_check", func(ctx context.Context, tx store.Tx) error {
-			_, err := tx.Exec(ctx, "UPDATE tank.token_analyses SET action = 'START', decided_at = now() WHERE analysis_id = 'MTA-1'")
-			return err
-		}},
-		{"an unknown card kind", "cards_kind_check", cardWith(func(c *rows.Card) { c.Kind = "DRAFT" })},
-		{"an unknown card class", "cards_class_check", cardWith(func(c *rows.Card) { c.Class = "HUGE" })},
-		{"a card of an unknown event", "cards_event_id_fkey", cardWith(func(c *rows.Card) { c.EventID = "nope" })},
-		{"a card from an unknown session", "cards_session_id_fkey", cardWith(func(c *rows.Card) { c.SessionID = ptr("nope") })},
-		{"a card without its evidence", "evidence", cardWith(func(c *rows.Card) { c.Evidence = nil })},
-		{"a call without a card", "calls_event_id_card_version_fkey", func(ctx context.Context, tx store.Tx) error {
-			_, err := openCall(ctx, tx, call("CAL-2", "EVT-1", "CRV", 9, at))
-			return err
-		}},
-		{"a second open call written without the rule", "calls_one_open_idx", func(ctx context.Context, tx store.Tx) error {
-			_, err := tx.Exec(ctx, "INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at) VALUES ('CAL-2', 'EVT-1', 'AAVE', 1, now())")
-			return err
-		}},
-		{"an unknown reason for closing", "calls_closed_by_check", func(ctx context.Context, tx store.Tx) error {
-			_, err := tx.Exec(ctx, "UPDATE tank.calls SET closed_at = now(), closed_by = 'STOP' WHERE call_id = 'CAL-1'")
-			return err
-		}},
-		{"one watch id twice", "watches_pkey", watchWith(metric, func(w *rows.Watch) { w.WatchID = "CND-1" })},
-		{"a market condition without its expression", "watches_condition_check", watchWith(metric, func(w *rows.Watch) { w.Expr = nil })},
-		{"a market condition without a token", "watches_condition_check", watchWith(metric, func(w *rows.Watch) { w.TokenID = nil })},
-		{"a review without a time", "watches_condition_check", watchWith(review, func(w *rows.Watch) { w.DueAt = nil })},
-		{"FIRED without a time", "watches_fired_check", watchWith(review, func(w *rows.Watch) { w.Status = rows.WatchFired })},
-		{"an unknown watch kind", "watches_kind_check", watchWith(review, func(w *rows.Watch) { w.Kind = "TIMER" })},
-		{"an unknown watch origin", "watches_origin_check", watchWith(review, func(w *rows.Watch) { w.Origin = "USER" })},
-		{"an unknown watch role", "watches_role_check", watchWith(metric, func(w *rows.Watch) { w.Role = ptr("EXIT") })},
-		{"an unknown watch status", "watches_status_check", watchWith(review, func(w *rows.Watch) { w.Status = "DONE" })},
-		{"a watch on an unknown event", "watches_event_id_fkey", watchWith(review, func(w *rows.Watch) { w.EventID = "nope" })},
 	} {
 		t.Run(c.name, func(t *testing.T) { refusedBy(t, s.InTx(ctx, c.do), c.want) })
 	}

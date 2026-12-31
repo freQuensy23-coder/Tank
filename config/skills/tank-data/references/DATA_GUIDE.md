@@ -1,30 +1,30 @@
 # Tank data guide
 
-Two read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».
+Two read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, decisions, dates, analyses, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».
 
 | Topic | Rule |
 |---|---|
-| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id`), `MTA-` one market calculation (`analysis_id`), `CND-` watch (`watch_id`, the `cond_id` of the tools), `CAL-` call of an earlier release. A claim ID is the ID of its reading and a number: `OBS-….1`; an older claim is named `CLM-…`. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |
-| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |
+| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `DEC-` decision, `MST-` date of an event (`CND-` in older rows), `MTA-` one market calculation (`analysis_id`). `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |
+| Time | UTC everywhere; stored with microsecond resolution. `published_precision` says how exact the time of a source is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |
 | Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-hour equivalent is `value / interval_h * 8`. Basis in bps. |
 | Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIMABLE`, `PENDING`. |
 | Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realized volatility — the normal range is the middle 95% of the token's own values for the same window length over its stored history (up to 90 days, 01 §9; at least 7 days, one weekly cycle, else n/a). "Beyond normal" means outside it. Each token is judged against itself; 95% is the usual significance level. |
 | Majority | "Most" means more than half — of volume, of net flow, of a USD change. |
 | Significant flow | A net flow counts as BUY or SELL only when `\|CVD\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens in only 5% of windows. Otherwise it is NEUTRAL. |
-| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |
+| Versioning | An analysis and a decision store `build`, the version of the code and the settings; a decision also stores `model` and `prompt_version`. |
 
 ---
 
 # Executable sandbox access
 
-- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql "$TANK_DB_URL"`. Read-only. Eight tables of the schema `tank` can be read: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.
+- **PostgreSQL** (news, events, decisions, dates, analyses, supply): `TANK_DB_URL`, also as `psql "$TANK_DB_URL"`. Read-only. Six tables of the schema `tank` are for you: `items`, `events`, `decisions`, `milestones`, `token_analyses`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.
 - **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`, `liq_obs`, `book_summaries` and `trades`.
   - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.
   - Always filter on `instrument_id` and the time column: only the partitions needed are read.
   - Queries run read-only, at most 120 s and 1.5 GB each.
 - **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.
 
-Never print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.
+Never print `TANK_DB_URL` or its password.
 
 The helpers `q` (PostgreSQL) and `ch` (ClickHouse) are a file next to this guide. Import them in every script; do not write your own copy, which would hide the error text of ClickHouse:
 
@@ -50,12 +50,11 @@ The sandbox does not call exchange APIs or WebSockets. Exchange data is in the `
 
 # Finding record IDs for tool arguments
 
-Tank's messages and tool results are text: they do not show record IDs, except `event_key` (`EVT-…`) in the brief of an incoming item and in `list_open_events`, which `same_as` and `merge_into` take. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.
+Tank's messages and tool results are text: they do not show record IDs, except `event_key` (`EVT-…`) in the brief of an incoming item and in `list_open_events`, which `same_story_as` of `decide` and `event_id` of `get_event` take. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.
 
 - **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.
-- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.
-- **Implicit records take no ID:** the current event (in every tool that works on it) and the incoming source (`report_event`, `get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, `same_as` of `report_event`, the `merge_into` target, the watch to DISARM.
-- `report_event` names its sources by URL and quote, never by a record ID.
+- **Record IDs** (`item_id`, `event_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a statement, a token.
+- **Implicit records take no ID:** the current event (in every tool that works on it) and the incoming article (`get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, `same_story_as` of `decide`.
 
 ## Source document by URL
 
@@ -66,7 +65,7 @@ WHERE url = %(url)s
 ORDER BY observed_at DESC;
 ```
 
-A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).
+A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: read the one whose text you need. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).
 
 A document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:
 
@@ -79,71 +78,42 @@ ORDER BY observed_at DESC
 LIMIT 20;
 ```
 
-## The current event
+## The event of an article
 
 ```sql
-SELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle
-FROM tank.events e
-JOIN tank.event_items r USING (event_id)
-JOIN tank.items i USING (item_id)
+SELECT e.event_id, e.statement, e.known_at, e.lifecycle
+FROM tank.items i
+JOIN tank.events e USING (event_id)
 WHERE i.url = %(url)s;
 ```
 
-`url` is the URL of the incoming source.
-
-## Claims of an event
-
-```sql
-SELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,
-       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,
-       (f ->> 'verified')::boolean AS verified
-FROM tank.event_items r
-CROSS JOIN LATERAL jsonb_array_elements(r.facts) f
-WHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL
-ORDER BY r.created_at, r.reading_id;
-```
-
-Claims of the event that contains a source URL, without its event_id first:
-
-```sql
-SELECT r.event_id, f ->> 'fact_id' AS claim_id, f ->> 'quote' AS quote, f ->> 'subject' AS subject,
-       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,
-       (f ->> 'verified')::boolean AS verified
-FROM tank.event_items r
-CROSS JOIN LATERAL jsonb_array_elements(r.facts) f
-WHERE f ->> 'milestone_id' IS NULL
-  AND r.event_id IN (
-    SELECT o.event_id FROM tank.event_items o JOIN tank.items i USING (item_id) WHERE i.url = %(url)s)
-ORDER BY r.created_at, r.reading_id;
-```
-
-Narrow to one claim with `AND strpos(f ->> 'quote', %(quote)s) > 0`. The rows come in the order in which the claims were recorded. A fact with a `milestone_id` is the recorded outcome of a milestone and not a claim, so it cannot be cited. After `merge_into`, the claims belong to the surviving event.
+For the current event, `url` is the URL of the incoming article.
 
 ## Events by statement, time or token
 
 ```sql
-SELECT event_id, statement, public_at, known_at, lifecycle, stage
+SELECT event_id, statement, known_at, last_news_at
 FROM tank.events
-WHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')
+WHERE lifecycle = 'OPEN'
   AND to_tsvector('simple', statement) @@ plainto_tsquery('simple', %(words)s)
 ORDER BY known_at DESC
 LIMIT 20;
 ```
 
-Every word of `words` must occur in the statement, in any order and as a whole word. By public time:
+Every word of `words` must occur in the statement, in any order and as a whole word. By the time when Tank first knew of it:
 
 ```sql
-SELECT event_id, statement, public_at, known_at, lifecycle, stage
+SELECT event_id, statement, known_at, lifecycle
 FROM tank.events
-WHERE public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz
-ORDER BY public_at DESC
+WHERE known_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz
+ORDER BY known_at DESC
 LIMIT 20;
 ```
 
-By token; `token_ids` holds the tokens the event mentions or affects:
+By token; `token_ids` holds the tokens the story is about:
 
 ```sql
-SELECT event_id, statement, public_at, known_at, lifecycle, stage, class
+SELECT event_id, statement, known_at, lifecycle
 FROM tank.events
 WHERE token_ids @> ARRAY[%(token_id)s]
 ORDER BY known_at DESC
@@ -153,7 +123,7 @@ LIMIT 20;
 By entity:
 
 ```sql
-SELECT event_id, statement, public_at, known_at, lifecycle, stage
+SELECT event_id, statement, known_at, lifecycle
 FROM tank.events
 WHERE entities @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))
 ORDER BY known_at DESC
@@ -161,17 +131,6 @@ LIMIT 20;
 ```
 
 A merged event names its survivor in `merged_into`.
-
-## Watch conditions of an event
-
-```sql
-SELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, every_min, created_at
-FROM tank.watches
-WHERE event_id = %(event_id)s AND status = 'ARMED' AND kind <> 'MILESTONE'
-ORDER BY created_at;
-```
-
-`expr` is the market condition of kind `METRIC`; for kind `REVIEW`, `text` is the question and `due_at` the time to look at it again. Kind `SCHEDULE` is the event's recurring wake schedule: `text` is its question, `every_min` the interval in minutes and `due_at` the next wake; it is switched off with `set_wake_schedule` OFF, not with DISARM.
 
 ## Registry keys
 
@@ -197,12 +156,12 @@ def instruments(token_id):
 source_names = {s["source_id"]: s["name"] for s in sources["sources"]}
 ```
 
-`get_registry` answers the same questions, resolves names through all aliases and also returns the dependency map. A project or token outside the registry has no key: name it (`entities[].name`, `token_names`, `entity_name`, `token_name`); Tank refuses a name its registry resolves and asks for the key. To look one up, pass its name or ticker in `name` of `list_open_events` or `get_registry`; never compose a key for it.
+`get_registry` answers the same questions, resolves names through all aliases and also returns the dependency map. A project or token outside the registry has no key; never compose one. To look a name up, pass it in `name` of `get_registry`; events about a project outside the registry are found by the words of their statement.
 
 
 # Tables in PostgreSQL
 
-Schema `tank`. `?` marks a column that may be NULL. Columns not listed are for the work of the service.
+Schema `tank`. `?` marks a column that may be NULL. Columns and tables not listed are for the work of the service or remain from earlier releases; do not use them.
 
 ## tank.items
 
@@ -219,11 +178,12 @@ One piece of news, or one page or search result the analyst read as evidence.
 | `meta` | jsonb | Source-specific: quoted posts, vote status, instrument details. For `WEB`: `evidence_kind` `FETCHED_PAGE` or `SEARCH_RESULT` |
 | `published_at`, `published_precision` | timestamptz?, text? | Time given by the source |
 | `observed_at` | timestamptz | When Tank saw it |
+| `event_id` | text? | The event the article belongs to; NULL before routing and for `WEB` |
 | `status` | text | `BASELINE` (already in the feed at its first read), `EVIDENCE` (read by the analyst), `NEW` (waits for filtering and routing), `DUPLICATE`, `FILTERED_OUT`, `WITH_AGENT`, `DONE`, `FAILED`, `EXPIRED` |
 | `outcome` | text? | Why it stopped |
 | `duplicate_of` | text? | The item stored first with the same text |
 | `relevance` | double precision? | Score of the filter, 0 to 1 |
-| `route` | jsonb? | `{decision, basis, event_id, candidates: [event_id], scores: {event_id: 0..1}}` |
+| `route` | jsonb? | `{decision, basis, event_id, candidates: [event_id], scores: {event_id: 0..1}, handed_from: event_id?}`; `handed_from` is the event that gave the article to this one |
 | `search` | tsvector | Whole words of the title and the first 100,000 characters of the text, configuration `simple` |
 
 Items by words, newest first (`search_tank_items` does the same):
@@ -238,82 +198,84 @@ LIMIT 50;
 
 ## tank.events
 
-One real-world change.
+One real-world story. Every article with the analyst belongs to one, also an article about nothing of importance.
 
 | Column | Type | Meaning |
 |---|---|---|
 | `event_id` | text | Key |
-| `statement` | text | One neutral factual sentence |
-| `token_ids` | text[] | Tokens mentioned or affected |
-| `entities` | jsonb | `[{entity_id, name, role: ACTOR, COUNTERPARTY, SUBJECT or REGULATOR}]`; `name` for one outside the registry |
-| `lifecycle` | text | `OPEN`; `CLOSED` after 7 quiet days with nothing left to wait for; `INVALIDATED` by an official denial; `MERGED` into an earlier event |
+| `statement` | text | One sentence that says what the story is about: first the title of its first article, then the sentence of the latest decision |
+| `token_ids` | text[] | Tokens the story is about |
+| `entities` | jsonb | `[{entity_id, name, role}]`: projects and organisations of the registry that the first article names |
+| `lifecycle` | text | `OPEN`; `CLOSED` after 7 quiet days without a date ahead; `MERGED` into another event |
 | `merged_into` | text? | The event that absorbed this one |
-| `stage`, `stage_verified` | text, boolean | Highest stage stated by a HIGH or MEDIUM claim; true when it rests on a verified claim. The history is `stage_after` of `tank.event_items` |
-| `negative_marker` | text? | `CANCELLED`, `REVERSED`, `REJECTED`, `PAUSED` |
-| `certainty`, `certainty_reason` | text, text? | `HIGH`, `MEDIUM`, `LOW` |
-| `freshness` | text? | `FRESH`, `NORMAL`, `MEDIUM`, `POOR`, `OLD`, `STALE` |
-| `event_time` | timestamptz? | When it happened or will happen, only if the exact time is known |
-| `public_at`, `public_precision` | timestamptz?, text? | When it became public |
 | `known_at` | timestamptz | When Tank first knew of it; only ever moves earlier |
 | `last_news_at` | timestamptz | Start of the 3-day routing window |
-| `class` | text? | `LOW`, `MATERIAL`, `MAJOR`, `STRUCTURAL_SHOCK` (the tools call it `SHOCK`) |
-| `major_at` | timestamptz? | First time the class was MAJOR or higher |
-| `assessment`, `beneficiaries` | jsonb? | Scores and beneficiary map of earlier releases; nothing writes or reads them now |
-| `reviews` | jsonb | Human labels of an event without a card |
 
-Past events of a token with their class:
+Past events of a token about which the reader got a message:
 
 ```sql
-SELECT event_id, statement, known_at, class, major_at
-FROM tank.events
-WHERE token_ids @> ARRAY[%(token_id)s] AND class IS NOT NULL
-ORDER BY known_at DESC
+SELECT e.event_id, e.statement, e.known_at, min(d.created_at) AS first_message
+FROM tank.events e
+JOIN tank.decisions d USING (event_id)
+WHERE e.token_ids @> ARRAY[%(token_id)s] AND d.send
+GROUP BY e.event_id
+ORDER BY e.known_at DESC
 LIMIT 20;
 ```
 
-## tank.event_items
+## tank.decisions
 
-One reading of an item for an event, with its quoted facts. Rows are only added.
+What the analyst decided about one piece of news. Rows are only added; a correction is a new row.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `reading_id` | text | Key |
-| `event_id`, `item_id` | text | |
-| `link` | text | `ORIGIN`, `CORROBORATION`, `STATE_UPDATE`, `CONTRADICTION`, `DENIAL` |
-| `public_at`, `public_precision`, `public_basis` | timestamptz?, text?, text? | When the fact of this item became public, and why that time |
-| `freshness` | text? | Grade for this item |
-| `stage_after` | text? | The stage this reading moved the event to, if it did |
-| `facts` | jsonb | The claims, see below |
-| `contradictions` | jsonb | `[{severity: FATAL or UNRESOLVED, token_id?, text, fact_ids: [claim_id]}]` |
+| `decision_id` | text | Key |
+| `event_id` | text | The event at the time of the decision; a merge does not change it |
+| `item_id`, `milestone_id` | text? | The article or the date that was decided |
+| `send` | boolean | true: `text` went to the reader as one message |
+| `text`, `source_url` | text? | The message and the address of its primary source |
+| `reason` | text | Why, for the operators |
+| `model`, `prompt_version`, `build` | text | |
 | `created_at` | timestamptz | |
 
-```
-facts[]
-  fact_id                            # the claim ID of the tools
-  type: FACT | STATE | NUMBER | RELATION | TIMESTAMP | MECHANISM | MILESTONE
-  subject, predicate, object, quote: str
-  state_claim: str?                  # event stage, integration state or negative marker
-  directionality, evidence_class: str
-  verified: bool; verification_missing: str?
-  evidence: [{item_id, quote}]
-  supersedes: [claim_id]
-  approval_dependency: {scope, token_ids, claim_ids}?
-  milestone_id: watch_id?            # set only on the outcome of a milestone
-```
-
-Stage history of an event:
+All decisions of an event, also of the events merged into it:
 
 ```sql
-SELECT r.created_at, r.stage_after, r.link, i.source_id, i.url
-FROM tank.event_items r
-JOIN tank.items i USING (item_id)
-WHERE r.event_id = %(event_id)s AND r.stage_after IS NOT NULL
-ORDER BY r.created_at, r.reading_id;
+SELECT d.created_at, d.send, d.text, d.source_url, d.reason
+FROM tank.decisions d
+JOIN tank.events e USING (event_id)
+WHERE %(event_id)s IN (e.event_id, e.merged_into)
+ORDER BY d.created_at;
+```
+
+## tank.milestones
+
+A named date of an event. At `due_at` the event comes back to its analyst.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `milestone_id` | text | Key |
+| `event_id` | text | |
+| `text` | text | Its name |
+| `source_id` | text? | The source that publishes the outcome, if known |
+| `due_at` | timestamptz | |
+| `status` | text | `ARMED` waits, `FIRED` the date has come, `CANCELLED` replaced or switched off |
+| `fired_at`, `created_at` | timestamptz?, timestamptz | |
+
+Dates ahead:
+
+```sql
+SELECT m.due_at, m.text, m.source_id, e.event_id, e.statement
+FROM tank.milestones m
+JOIN tank.events e USING (event_id)
+WHERE m.status = 'ARMED'
+ORDER BY m.due_at
+LIMIT 50;
 ```
 
 ## tank.token_analyses
 
-One market calculation for an event and a token at one moment. Rows that no card uses are deleted after 90 days.
+One market calculation for an event and a token at one moment. Rows are deleted after 90 days.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -323,7 +285,6 @@ One market calculation for an event and a token at one moment. Rows that no card
 | `created_at` | timestamptz | When the calculation began |
 | `move_class`, `data_confidence` | text? | Copied from `truth` |
 | `truth` | jsonb | The Market Truth document, §2.6 |
-| `action`, `decision`, `decided_at` | text?, jsonb?, timestamptz? | The automatic decision of earlier releases; empty in new rows |
 | `build` | text | |
 
 `truth` runs to hundreds of kilobytes: select the parts you need.
@@ -336,80 +297,6 @@ FROM tank.token_analyses
 WHERE token_id = %(token_id)s
 ORDER BY created_at DESC
 LIMIT 20;
-```
-
-## tank.cards
-
-One published version of a card. Frozen.
-
-| Column | Type | Meaning |
-|---|---|---|
-| `event_id`, `version` | text, int | Key |
-| `kind` | text | `FIRST` (the first card of an event) or `UPDATE`; `PRELIMINARY`, `PARTIAL`, `FULL` in cards of earlier releases |
-| `class` | text | Class of the event at that moment |
-| `token_ids`, `analysis_ids` | text[] | Tokens and calculations it shows |
-| `body` | jsonb | `{text, rich_message}`: what was sent |
-| `evidence` | jsonb | Frozen copy of the event, claims (`facts`) and contradictions; cards of earlier releases also hold the assessment, the beneficiaries and `decisions` by token |
-| `model`, `prompt_version`, `build` | text | |
-| `created_at` | timestamptz | |
-| `reviews` | jsonb | Human labels `{label, reason, at}`: `CATCH`, `LATE`, `FALSE_ALARM`, `NOISE` |
-
-```sql
-SELECT version, kind, class, created_at, body ->> 'text' AS text
-FROM tank.cards
-WHERE event_id = %(event_id)s
-ORDER BY version;
-```
-
-## tank.calls
-
-One START of a card of an earlier release. Nothing opens, follows or closes calls any more, so a row that is still OPEN says nothing about today.
-
-| Column | Type | Meaning |
-|---|---|---|
-| `call_id` | text | Key |
-| `event_id`, `card_version`, `token_id` | text, int, text | The card that said START |
-| `opened_at` | timestamptz | When the reader got it |
-| `entry_price`, `invalidation_price` | numeric? | From the decision of that card |
-| `closed_at`, `closed_by` | timestamptz?, text? | `EXIT` or `EXPIRED`; NULL while the call is open |
-
-```sql
-SELECT c.call_id, c.token_id, c.opened_at, c.entry_price, c.invalidation_price, c.closed_at, c.closed_by, e.statement
-FROM tank.calls c
-JOIN tank.events e USING (event_id)
-WHERE c.token_id = %(token_id)s
-ORDER BY c.opened_at DESC
-LIMIT 20;
-```
-
-## tank.watches
-
-One thing Tank waits for.
-
-| Column | Type | Meaning |
-|---|---|---|
-| `watch_id` | text | Key, the `cond_id` of the tools |
-| `event_id`, `token_id` | text, text? | |
-| `kind` | text | `METRIC` market condition, `REVIEW` question to look at again, `MILESTONE` known date of the event, `SCHEDULE` recurring wake schedule (at most one `ARMED` per event) |
-| `origin` | text | `ANALYST`; `DECISION` only on cancelled conditions of earlier releases |
-| `role` | text? | `UPGRADE`, `DOWNGRADE`, `INVALIDATION` |
-| `text` | text | The condition, question or milestone in words; `SCHEDULE`: the question of every wake |
-| `expr` | jsonb? | `METRIC`: `{metric, window, op, value, persist: {count, unit}}`, or `{all: […]}` with several such conditions |
-| `source_id` | text? | `MILESTONE`: the source that will confirm it |
-| `every_min` | integer? | `SCHEDULE`: minutes between two wakes, 20 at least; empty for the other kinds |
-| `due_at`, `expires_at` | timestamptz?, timestamptz | `due_at` of a `SCHEDULE` is its next wake |
-| `status` | text | `ARMED`, `FIRED`, `CONFIRMED` (a milestone with an official outcome), `EXPIRED`, `CANCELLED`; a `SCHEDULE` is only `ARMED`, `EXPIRED` or `CANCELLED` |
-| `fired_at`, `created_at` | timestamptz?, timestamptz | |
-
-Milestones ahead:
-
-```sql
-SELECT w.due_at, w.text, w.source_id, e.event_id, e.statement
-FROM tank.watches w
-JOIN tank.events e USING (event_id)
-WHERE w.kind = 'MILESTONE' AND w.status = 'ARMED'
-ORDER BY w.due_at
-LIMIT 50;
 ```
 
 ## tank.supply_obs
@@ -639,7 +526,7 @@ ORDER BY exchange_ts;
 
 ## mkt.trades
 
-Every print of the tokens under close watch, 30 days; the days around a MAJOR or bigger event are kept for good. Per-trade questions (sizes, bursts, who traded first) read it directly; minute totals come from `mkt.flow_bars_1m`.
+Every print of the tokens under close watch, 30 days; the days around a story that was sent to the reader are kept for good. Per-trade questions (sizes, bursts, who traded first) read it directly; minute totals come from `mkt.flow_bars_1m`.
 
 | Column | Meaning |
 |---|---|
@@ -811,7 +698,7 @@ MarketTruthAssessment
   flags: [PRICE_MARKUP_OI | NOT_COHORT_CONSISTENT | PRE_EVENT_RUNUP | FRAGMENTATION_INVESTIGATE | ...]
   decisive_facts: [str]              # 2–3 facts that decide the class of the move
   data_confidence: DataConfidence
-  class_confidence: Certainty
+  class_confidence: LOW | MEDIUM | HIGH
 ```
 
 ### 2.10 Metric Semantics registry — initial content (`semantics.yaml`)
@@ -1015,7 +902,7 @@ HTML page sources: Tank collects every link on the page that matches the source'
 
 Feeds checked on 16 Oct 2026: every release feed above except Uniswap v4-core (last release Jan 2025, kept for the next protocol version) had releases in 2026; Morpho Blue commits are active (latest 16 Oct 2026), LayerZero v2 commits are quiet (latest Feb 2026). Repositories checked and left out because they had no release in 2026: PancakeSwap `infinity-core`, Aerodrome `slipstream` and `contracts`, Curve `curve-stablecoin`, 0x `0x-settler`, Euler `evk-periphery` and `euler-vault-kit`, Ondo `rwa-contracts`, Ethena `ethena-minting-client`; Quant's public repositories are forks and tools.
 
-GitHub evidence is SOURCE_SIDE_SUPPORT: it can raise an integration claim to BUILT at most (03 §3.6).
+GitHub evidence shows only what the project itself built. It does not prove that another party uses it.
 
 ### 3.6 Institutional and custody (SECONDARY)
 

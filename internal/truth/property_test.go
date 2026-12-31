@@ -3,12 +3,10 @@ package truth
 import (
 	"bytes"
 	"encoding/json"
-	"reflect"
 	"strings"
 	"sync"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/truth/condition"
@@ -22,7 +20,7 @@ func worlds(t *testing.T) []flow.Input {
 	var inputs []flow.Input
 	for _, c := range golden.Load(t, "testdata/golden/worlds.jsonl.gz") {
 		if c.Error == nil {
-			in, _ := inputOf(t, c)
+			in := inputOf(t, c)
 			inputs = append(inputs, in)
 		}
 	}
@@ -86,9 +84,6 @@ func TestAtMostThreeFactsAndEachIsMeasured(t *testing.T) {
 func TestACalculationIsRepeatableAndDoesNotChangeItsInput(t *testing.T) {
 	for _, in := range worlds(t) {
 		first := text(t, measured(t, in))
-		if _, err := condition.Values(in, []condexpr.Requirement{{Metric: "mt.move_class"}, {Metric: "dc.class"}}); err != nil && err.Error() != "anchor must precede cutoff" {
-			t.Fatal(err)
-		}
 		if !bytes.Equal(first, text(t, measured(t, in))) {
 			t.Fatal("the second calculation differs")
 		}
@@ -131,28 +126,4 @@ func TestCalculationsWithOtherThresholdsDoNotAffectEachOther(t *testing.T) {
 		}
 	}
 	group.Wait()
-}
-
-func TestAConditionEqualsTheSameFieldOfTheWholeTruth(t *testing.T) {
-	compared := 0
-	for _, in := range worlds(t) {
-		if in.Snapshot.AnchorTime() == nil {
-			continue
-		}
-		whole := measured(t, in)
-		values, err := condition.Values(in, []condexpr.Requirement{{Metric: "mt.move_class", Window: model.W1H}, {Metric: "mt.divergence_state", Window: model.W1H}})
-		if err != nil {
-			t.Fatal(err)
-		}
-		if values["move_class"] == nil {
-			continue
-		}
-		compared++
-		if values["divergence"] == nil || values["move_class"] != whole["move_class"] || !reflect.DeepEqual(values["divergence"], whole["divergence"]) {
-			t.Errorf("%v %v, whole %v %v", values["move_class"], values["divergence"], whole["move_class"], whole["divergence"])
-		}
-	}
-	if compared == 0 {
-		t.Fatal("nothing was compared")
-	}
 }

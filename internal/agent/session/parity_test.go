@@ -4,8 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"slices"
-	"strconv"
 	"syscall"
 	"testing"
 
@@ -13,7 +11,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
 func parse(raw json.RawMessage, into ...any) error {
@@ -42,94 +39,6 @@ func TestParity_closed_text(t *testing.T) {
 	}, golden.CompareOptions{})
 }
 
-func received(t *testing.T, key string, seq int32, value any) input {
-	t.Helper()
-	content, err := inputContent(value, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	in := readInput(rows.Message{Seq: &seq, DedupKey: &key, Kind: rows.MessageInput, Content: content})
-	if in.Kind == "" {
-		t.Fatalf("%s is not readable", content)
-	}
-	return in
-}
-
-type round struct {
-	Reminders    []record.Record `json:"reminders"`
-	Exhausted    []string        `json:"exhausted"`
-	Unassessable string          `json:"unassessable"`
-}
-
-func withoutTurn(t *testing.T, reminder rows.ReminderPayload) record.Record {
-	t.Helper()
-	raw, err := json.Marshal(reminder)
-	if err != nil {
-		t.Fatal(err)
-	}
-	fields, err := record.DecodeRecord(raw)
-	if err != nil {
-		t.Fatal(err)
-	}
-	delete(fields, "turn_seq")
-	return fields
-}
-
-func TestParity_remind_incomplete(t *testing.T) {
-	golden.Run(t, "testdata/golden/reminder_rounds.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"reminder_rounds": func(c golden.Case) (any, error) {
-			var items [][2]string
-			var done map[string]int
-			var lifecycle *string
-			var classRound, limit int
-			var replay bool
-			if err := parse(c.Args, &items, &done, &lifecycle, &classRound, &limit, &replay); err != nil {
-				return nil, err
-			}
-			r := review{session: rows.Session{SessionID: "SES-1"}, limit: limit}
-			if replay {
-				r.limit = 0
-			}
-			if lifecycle != nil {
-				event := "EVT-1"
-				r.session.EventID = &event
-			}
-			for i, item := range items {
-				r.inputs = append(r.inputs, received(t, "item:"+item[0]+":"+strconv.Itoa(i), int32(i+1),
-					rows.ItemPayload{Kind: item[1], ItemID: item[0]}))
-			}
-			var failed []string
-			var rounds []round
-			for {
-				r.unfinished = nil
-				for _, item := range items {
-					finished := done[item[0]] > 0 && done[item[0]] <= len(rounds)+1
-					if !finished && !slices.Contains(failed, item[0]) && !slices.Contains(r.unfinished, item[0]) {
-						r.unfinished = append(r.unfinished, item[0])
-					}
-				}
-				assessed := classRound > 0 && classRound <= len(rounds)+1
-				r.unassessed = lifecycle != nil && *lifecycle == string(rows.LifecycleOpen) && !assessed
-				v := r.decide()
-				result := round{
-					Reminders: []record.Record{}, Exhausted: append([]string{}, v.exhausted...), Unassessable: v.unassessable,
-				}
-				for _, reminder := range v.reminders {
-					result.Reminders = append(result.Reminders, withoutTurn(t, reminder))
-					r.session.RemindersSent = int16(reminder.Reminder)
-					r.inputs = append(r.inputs,
-						received(t, contracts.KeyReminder(reminder.Reminder), int32(len(r.inputs)+1), reminder))
-				}
-				failed = append(failed, v.exhausted...)
-				rounds = append(rounds, result)
-				if len(v.reminders) == 0 {
-					return rounds, nil
-				}
-			}
-		},
-	}, golden.CompareOptions{})
-}
-
 type outputBox struct {
 	contracts.Box
 	read func(path string, limit int64) ([]byte, error)
@@ -153,10 +62,7 @@ func answering(read func(path string, limit int64) ([]byte, error), files contra
 
 func askFile(s *Service, trigger contracts.InputKind, args record.Record) (any, error) {
 	tools := s.Tools()
-	if len(tools) != 2 || tools[0].Name != "send_telegram_file" || tools[0].Handle != nil || tools[0].Lock != contracts.NoLock {
-		return nil, errors.New("unexpected tools")
-	}
-	if finding := tools[1]; finding.Name != "post_finding" || finding.Handle == nil || finding.Lock != contracts.LockEvent {
+	if len(tools) != 1 || tools[0].Name != "send_telegram_file" || tools[0].Handle != nil || tools[0].Lock != contracts.NoLock {
 		return nil, errors.New("unexpected tools")
 	}
 	return tools[0].Prepare(context.Background(), contracts.ToolCall{SessionID: "SES-1", CallID: "call", Trigger: trigger}, args)

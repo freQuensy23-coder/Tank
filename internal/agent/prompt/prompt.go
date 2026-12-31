@@ -31,6 +31,7 @@ type Deps struct {
 	ToolContract modelctx.ContractPort
 	Sandbox      BuiltinsPort
 	Brief        modelctx.BriefPort
+	Note         string
 }
 
 type Prompts struct {
@@ -56,6 +57,9 @@ func New(d Deps) (*Prompts, error) {
 	parts, err := systemParts(d.Gen)
 	if err != nil {
 		return nil, err
+	}
+	if d.Note != "" {
+		parts = append(parts, d.Note)
 	}
 	bundle.System = strings.Join(parts, "\n\n")
 	if bundle.Version, err = version(d.Gen, bundle); err != nil {

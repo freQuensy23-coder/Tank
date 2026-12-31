@@ -76,10 +76,6 @@ func (f filter) ask(ctx context.Context, item rows.Item) (answer, error) {
 	return given, nil
 }
 
-func (f filter) Later(ctx context.Context, item rows.Item, at time.Time) error {
-	return newsdb.Later(ctx, f.Store, item.ItemID, at)
-}
-
 func (f filter) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {
 	return f.fail(ctx, item, class, newsdb.StageFilter, after)
 }

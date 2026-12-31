@@ -17,34 +17,30 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const (
 	pageRows  = 50
 	pageBytes = 39_000
 
-	openEvents = `SELECT e.*, GREATEST(e.known_at, coalesce(n.given, e.last_news_at), w.reviewed) AS activity, s.sessions
+	lastActivity = `GREATEST(e.known_at, coalesce(n.given, e.last_news_at))`
+)
+
+var openEvents = `SELECT e.event_id, e.statement, e.token_ids, e.entities, e.lifecycle, e.merged_into, e.known_at, e.last_news_at,
+	` + lastActivity + ` AS activity, d.send AS last_send
 FROM tank.events e
 LEFT JOIN LATERAL (
-	SELECT COALESCE(jsonb_agg(jsonb_build_object('session_id', session_id, 'status', status)
-		ORDER BY opened_at, session_id COLLATE "C"), '[]'::jsonb) AS sessions
-	FROM tank.agent_sessions WHERE event_id = e.event_id) s ON true
-LEFT JOIN LATERAL (
 	SELECT max(m.created_at) AS given FROM tank.agent_messages m JOIN tank.agent_sessions x USING (session_id)
-	WHERE x.event_id = e.event_id AND m.kind = 'INPUT'
-		AND (starts_with(m.dedup_key, 'item:') OR starts_with(m.dedup_key, 'merge:'))) n ON true
+	WHERE x.event_id = e.event_id AND m.kind = 'INPUT' AND starts_with(m.dedup_key, 'item:')) n ON true
 LEFT JOIN LATERAL (
-	SELECT max(fired_at) AS reviewed FROM tank.watches WHERE event_id = e.event_id AND kind = 'REVIEW') w ON true
-WHERE e.lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')
-	AND GREATEST(e.known_at, coalesce(n.given, e.last_news_at), w.reviewed) >= @since::timestamptz`
-)
+	` + store.StoryOf("e.event_id") + `SELECT d.send FROM tank.decisions d JOIN story USING (event_id)
+	ORDER BY d.created_at DESC, d.decision_id DESC LIMIT 1) d ON true
+WHERE e.lifecycle = 'OPEN' AND ` + lastActivity + ` >= @since::timestamptz`
 
 type openEvent struct {
 	rows.Event
 	Activity  time.Time
-	Sessions  []record.Record
+	LastSend  *bool
 	relevance int
 }
 
@@ -132,7 +128,7 @@ func rank(active []openEvent, sides [][]string, terms []string) []openEvent {
 
 func (e openEvent) concerns(sides [][]string) bool {
 	identities := map[string]bool{}
-	for _, token := range eventdom.Mentioned(e.Event) {
+	for _, token := range e.TokenIDs {
 		identities[pytext.CaseFold(token)] = true
 	}
 	for _, entity := range e.Entities {
@@ -147,19 +143,7 @@ func (e openEvent) concerns(sides [][]string) bool {
 }
 
 func (e openEvent) view(ranked bool) record.Record {
-	whole := eventdom.EventView(eventsdb.Snapshot{Event: e.Event}, eventdom.Derived{})
-	view := record.Record{
-		"event_key": e.EventID, "last_activity_at": timeprec.ISO(e.Activity), "sessions": e.Sessions, "class": nil,
-	}
-	if e.Class != nil {
-		view["class"] = e.Class.Name()
-	}
-	for _, name := range []string{
-		"event_id", "statement", "entities", "tokens_mentioned", "event_state", "state_verified", "lifecycle",
-		"certainty", "freshness", "known_to_us_at", "public_at",
-	} {
-		view[name] = whole[name]
-	}
+	view := eventdom.ShortView(e.Event, e.Activity, e.LastSend)
 	if ranked {
 		view["relevance"] = e.relevance
 	}

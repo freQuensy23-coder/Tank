@@ -15,7 +15,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/ratebudget"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/sourceparse"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -83,12 +82,7 @@ func TestParity_policy(t *testing.T) {
 			return policy.IsFiltered(text(args[0]), text(args[1]), text(args[2])), nil
 		}),
 		"priority": withArgs(func(args []any) (any, error) {
-			var class *rows.EventClass
-			if args[3] != nil {
-				named := rows.EventClass(text(args[3]))
-				class = &named
-			}
-			return policy.Priority(text(args[0]), text(args[1]), text(args[2]), class), nil
+			return policy.Priority(text(args[0]), text(args[1]), text(args[2])), nil
 		}),
 		"organization": withArgs(func(args []any) (any, error) {
 			return policy.AuthorOrganization(object(args[0]), object(args[1]))

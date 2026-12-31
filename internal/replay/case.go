@@ -25,6 +25,7 @@ type Case struct {
 	id        string
 	cutoff    time.Time
 	assembled *time.Time
+	story     story
 	madeFrom  record.Record
 	registry  record.Record
 	config    map[string]record.Record
@@ -39,6 +40,11 @@ type Case struct {
 	receipts  []receipt
 	trades    int
 	fixture   *fixture
+}
+
+type story struct {
+	eventID string
+	knownAt *time.Time
 }
 
 type Item struct {
@@ -95,7 +101,7 @@ type capture struct {
 }
 
 type receipt struct {
-	card      int
+	alert     int
 	messageID int64
 	at        time.Time
 }
@@ -152,7 +158,7 @@ func load(raw []byte, manifest []Verified) (*Case, error) {
 		return nil, err
 	}
 	for _, read := range []func(record.Record) error{
-		c.readConfig, c.readItems, c.readMarket, c.readSupply, c.readScores, c.readMessages, c.readCalls,
+		c.readConfig, c.readStory, c.readItems, c.readMarket, c.readSupply, c.readScores, c.readMessages, c.readCalls,
 		c.readWeb, c.readReceipts,
 	} {
 		if err := read(given); err != nil {

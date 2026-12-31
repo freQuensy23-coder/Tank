@@ -30,11 +30,13 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 const (
 	session     = "SES-1"
+	story       = "EVT-1"
 	patience    = time.Minute
 	full        = 200000
 	secret      = "very-secret-value-0123456789"
@@ -201,8 +203,6 @@ func (contract) Result(_ string, value any) (string, error) {
 
 func (contract) Project(value any) any { return value }
 
-func (contract) Skeleton(string, record.Record) (any, error) { return nil, nil }
-
 func (contract) Describe(_ context.Context, _ store.Querier, value any) (any, error) {
 	return value, nil
 }
@@ -273,8 +273,13 @@ func newWorld(t *testing.T, think brain) *world {
 	must(t, err)
 	must(t, w.store.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
 		now := testkit.Now()
+		if err := eventsdb.Create(ctx, tx, rows.Event{
+			EventID: story, Statement: "x", Lifecycle: rows.LifecycleOpen, KnownAt: now, LastNewsAt: now,
+		}); err != nil {
+			return err
+		}
 		return agentdb.AddSession(ctx, tx, rows.Session{
-			SessionID: session, Status: rows.SessionOpen, OpenedAt: now, LastInputAt: now, Model: "model", PromptVersion: "p",
+			SessionID: session, EventID: story, Status: rows.SessionOpen, OpenedAt: now, LastInputAt: now, Model: "model", PromptVersion: "p",
 		})
 	}))
 	return w
@@ -358,6 +363,15 @@ func (w *world) handlers() tools {
 				w.prepared(ctx)
 			}
 			return nil, ctx.Err()
+		}},
+		{Name: "decide", Handle: func(
+			ctx context.Context, tx store.Tx, c contracts.ToolCall, args record.Record, prepared any,
+		) (any, error) {
+			value, err := save(ctx, tx, c, args, prepared)
+			if err != nil || c.Trigger == contracts.UserQuestion {
+				return value, err
+			}
+			return contracts.Ended{Value: value}, nil
 		}},
 	}
 }
@@ -450,9 +464,9 @@ func schemaOf(name string) contracts.ToolSchema {
 
 func (w *world) turn(input rows.Message) contracts.Turn {
 	return contracts.Turn{
-		Session: rows.Session{SessionID: session}, Input: input, Kind: contracts.UserQuestion, ItemID: "ITM-1", Box: w.box,
+		Session: rows.Session{SessionID: session, EventID: story}, Input: input, Kind: contracts.UserQuestion, ItemID: "ITM-1", Box: w.box,
 		Prompt: contracts.PromptBundle{System: "system prompt", Tools: []contracts.ToolSchema{
-			schemaOf("bash"), schemaOf("read"), schemaOf("save"), schemaOf("fetch"),
+			schemaOf("bash"), schemaOf("read"), schemaOf("save"), schemaOf("fetch"), schemaOf("decide"),
 		}},
 	}
 }
@@ -460,6 +474,13 @@ func (w *world) turn(input rows.Message) contracts.Turn {
 func (w *world) run(ctx context.Context, input rows.Message) (string, error) {
 	w.t.Helper()
 	return w.runner().Run(ctx, w.turn(input))
+}
+
+func (w *world) runNews(ctx context.Context, input rows.Message) (string, error) {
+	w.t.Helper()
+	given := w.turn(input)
+	given.Kind = contracts.NewItem
+	return w.runner().Run(ctx, given)
 }
 
 func (w *world) journal() []rows.Message {

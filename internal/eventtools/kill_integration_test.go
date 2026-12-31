@@ -28,7 +28,7 @@ func TestKillBetweenEffectAndCommitLeavesNeither(t *testing.T) {
 		dieInTheTransaction(t, url)
 		return
 	}
-	s := bound(t)
+	s := database(t)
 	child := exec.CommandContext(testkit.Context(t), os.Args[0], "-test.run=^"+t.Name()+"$")
 	child.Env = append(os.Environ(), childVariable+"="+s.Pool().Config().ConnString())
 	out, err := child.StdoutPipe()
@@ -42,11 +42,11 @@ func TestKillBetweenEffectAndCommitLeavesNeither(t *testing.T) {
 	if err := child.Wait(); err == nil || !found {
 		t.Fatalf("the child ended by itself: %v, reached %v", err, found)
 	}
-	if class(t, s, created) != "" || results(t, s) != 0 {
+	if statement(t, s, created) != before || results(t, s) != 0 {
 		t.Error("a killed call left something")
 	}
-	got := dispatch(t, with(t, s, setClass(nil)), call("post_finding", "c1", finding))
-	if got.Status != rows.ToolOK || class(t, s, created) != "MATERIAL" || results(t, s) != 1 {
+	got := dispatch(t, with(t, s, rename(nil)), call("schedule_milestone", "c1", date))
+	if got.Status != rows.ToolOK || statement(t, s, created) != after || results(t, s) != 1 {
 		t.Errorf("the call after the restart: %+v", got)
 	}
 }
@@ -57,8 +57,8 @@ func dieInTheTransaction(t *testing.T, url string) {
 	})
 	must(t, err)
 	defer s.Close()
-	c := call("post_finding", "c1", finding)
-	_, err = with(t, s, setClass(nil)).Dispatch(testkit.Context(t), c,
+	c := call("schedule_milestone", "c1", date)
+	_, err = with(t, s, rename(nil)).Dispatch(testkit.Context(t), c,
 		func(ctx context.Context, tx store.Tx, r contracts.ToolResult) error {
 			if err := writer(c)(ctx, tx, r); err != nil {
 				return err

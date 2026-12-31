@@ -18,11 +18,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/compute"
+	"github.com/freQuensy23-coder/Tank/internal/eventtools/decide"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/plan"
-	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish"
 	readset "github.com/freQuensy23-coder/Tank/internal/eventtools/read"
 	webset "github.com/freQuensy23-coder/Tank/internal/eventtools/web"
-	"github.com/freQuensy23-coder/Tank/internal/eventtools/write"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
 	"github.com/freQuensy23-coder/Tank/internal/market"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
@@ -138,19 +137,16 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	if err != nil {
 		return nil, err
 	}
-	cards, err := publish.New(publish.Deps{Gen: w.Gen, Clock: w.Clock, Outbox: box, AlertsChat: -1, Log: quiet})
-	if err != nil {
-		return nil, err
-	}
-	writes, err := write.New(write.Deps{
-		Gen: w.Gen, Identity: names, Sessions: sessions, OpsCards: w.OpsCards, Cards: cards, Clock: w.Clock, IDs: w.IDs,
+	decided, err := decide.New(decide.Deps{
+		Store: w.Store, Clock: w.Clock, IDs: w.IDs, Outbox: box, Sessions: sessions, OpsCards: w.OpsCards,
+		Notices: w.Notices, AlertChat: -1, Build: w.Gen.CodeVersion(),
 	})
 	if err != nil {
 		return nil, err
 	}
 	calculated, err := compute.New(compute.Deps{
 		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Market: prices, Truth: engine,
-		OpsCards: w.OpsCards, Folders: sessions, Projection: contract,
+		Folders: sessions, Projection: contract,
 	})
 	if err != nil {
 		return nil, err
@@ -162,7 +158,7 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	tools, err := eventtools.New(eventtools.Deps{
 		Store: w.Store, Contract: contract, Secrets: &redact.Set{}, Log: quiet,
 		Sets: []contracts.ToolSet{
-			w.Tools(reads), w.Tools(pages), w.Tools(writes), w.Tools(calculated), w.Tools(planned),
+			w.Tools(reads), w.Tools(pages), w.Tools(decided), w.Tools(calculated), w.Tools(planned),
 		},
 	})
 	if err != nil {
@@ -170,20 +166,20 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	}
 	agent.tools = tools
 	router, err := pipeline.New(pipeline.Deps{
-		Store: w.Store, Gen: w.Gen, Clock: w.Clock, Log: quiet, Classifier: w.Classifier, Sessions: sessions,
+		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Log: quiet, Classifier: w.Classifier, Sessions: sessions,
 		OpsCards: w.OpsCards,
 	})
 	if err != nil {
 		return nil, err
 	}
 	ticks, err := timer.New(timer.Deps{
-		Store: w.Store, Gen: w.Gen, Clock: w.Clock, Log: quiet, Truth: engine, Sessions: sessions,
+		Store: w.Store, Gen: w.Gen, Clock: w.Clock, Log: quiet, Sessions: sessions,
 	})
 	if err != nil {
 		return nil, err
 	}
 	sender, err := outbox.NewSender(outbox.SenderDeps{
-		Store: w.Store, Gen: w.Gen, Clock: w.Clock, Log: quiet, Outbox: box, Client: w.Telegram,
+		Store: w.Store, Clock: w.Clock, Log: quiet, Outbox: box, Client: w.Telegram,
 		OpsCards: w.OpsCards, Notices: w.Notices, TokenSheets: sheets,
 	})
 	if err != nil {
@@ -249,7 +245,8 @@ func (a *scripted) ask(ctx context.Context, turn contracts.Turn, tool string, ar
 	a.mu.Lock()
 	a.calls++
 	call := contracts.ToolCall{
-		Tool: tool, SessionID: turn.Session.SessionID, ItemID: turn.ItemID, Trigger: turn.Kind,
+		Tool: tool, SessionID: turn.Session.SessionID, EventID: turn.Session.EventID, ItemID: turn.ItemID,
+		MilestoneID: turn.MilestoneID, NewsKey: turn.NewsKey, Trigger: turn.Kind,
 		CallID: fmt.Sprintf("call-%d", a.calls), CalledAt: a.world.Clock.Now(), Raw: json.RawMessage(raw),
 	}
 	a.mu.Unlock()
@@ -308,19 +305,18 @@ func object(text string, changes ...string) record.Record {
 	return out
 }
 
-func reported(changes ...string) record.Record {
-	return object(`{"outcome": "EVENT", "relation": null, "what_happened": "Uniswap switched the protocol fee on.",
-"class": "MATERIAL", "why_it_matters": "Holders may get a part of the fees.", "certainty": "LOW",
-"not_confirmed": "The size of the fee.", "lead": "The fee contract is public: read its rate.",
-"entities": [], "token_ids": ["uniswap:UNI"], "known_before": false,
-"public_at": {"value": "2020-03-01T11:59:00Z", "precision": "EXACT", "basis": "Company post"},
-"sources": [{"url": "https://example.org/a", "quote": "The Uniswap fee switch is live.", "verified": true}]}`, changes...)
+func alert(changes ...string) record.Record {
+	return object(`{"decision": "SEND", "reason": "New, large and still open to a trade.",
+"text": "Uniswap switched the protocol fee on. Holders get a part of the fees.", "source_url": "https://example.org/a",
+"statement": "Uniswap switched the protocol fee on", "token_ids": ["uniswap:UNI"]}`, changes...)
 }
 
-func review() record.Record {
-	return record.Record{
-		"action": "ARM", "review_at": "2020-03-01T12:10:00Z", "review_question": "Is it confirmed?", "expires_in_hours": 24,
-	}
+func silence() record.Record {
+	return object(`{"decision": "DO_NOT_SEND", "reason": "Nothing new.", "statement": "Uniswap switched the protocol fee on"}`)
+}
+
+func date() record.Record {
+	return record.Record{"milestone": "First day of the fee", "due_at": "2020-03-01T12:10:00Z"}
 }
 
 func (s *stage) list(w *World, sql string) string {

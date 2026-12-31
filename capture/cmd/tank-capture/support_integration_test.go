@@ -234,10 +234,10 @@ func (w *world) execute(sql string, args pgx.NamedArgs) {
 func (w *world) order(event string, anchor time.Time, status string) {
 	w.t.Helper()
 	at := pgx.NamedArgs{"event": event, "anchor": anchor, "status": status, "token": token}
-	w.execute(`INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, class)
-VALUES (@event, 'x', 'OPEN', 'x', false, 'HIGH', @anchor::timestamptz, @anchor::timestamptz, 'LOW')`, at)
-	w.execute(`INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, expires_at, anchor, backfill_status)
-VALUES (@event, @token, 1, @anchor::timestamptz, NULL, @anchor::timestamptz, @status)`, at)
+	w.execute(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES (@event, 'x', 'OPEN', @anchor::timestamptz, @anchor::timestamptz)`, at)
+	w.execute(`INSERT INTO tank.capture_targets (event_id, token_id, active_from, expires_at, anchor, backfill_status)
+VALUES (@event, @token, @anchor::timestamptz, NULL, @anchor::timestamptz, @status)`, at)
 }
 
 type result struct{ Status, Reason string }

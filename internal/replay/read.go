@@ -67,6 +67,17 @@ func (c *Case) readConfig(given record.Record) error {
 	return nil
 }
 
+func (c *Case) readStory(given record.Record) error {
+	row := record.Map(given, "story")
+	c.story.eventID = record.Str(row, "event_id")
+	if row["known_at"] == nil {
+		return nil
+	}
+	known, err := c.moment(row, "story", "known_at")
+	c.story.knownAt = &known
+	return err
+}
+
 func (c *Case) readItems(given record.Record) error {
 	list, err := entries(given, "items")
 	if err != nil {
@@ -281,9 +292,6 @@ func (c *Case) readMessages(given record.Record) error {
 			return err
 		}
 		kind := contracts.InputKind(record.Str(row, "kind"))
-		if kind == "CONDITION" {
-			kind = contracts.ConditionFired
-		}
 		read := message{at: at, kind: kind, item: record.Str(row, "item")}
 		switch kind {
 		case contracts.NewItem, contracts.ItemAdded:
@@ -293,9 +301,7 @@ func (c *Case) readMessages(given record.Record) error {
 			if !slices.ContainsFunc(c.items, func(item Item) bool { return item.Ref == read.item }) {
 				return refuse("insufficient_fixture: the source item %s of a message is absent", read.item)
 			}
-		case contracts.ConditionFired, contracts.Milestone:
-		case contracts.CallExpired:
-			return refuse("this replay needs CALL_EXPIRED messages, and calls no longer expire")
+		case contracts.Milestone:
 		default:
 			return refuse("Invalid subsequent replay message")
 		}

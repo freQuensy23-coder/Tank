@@ -129,12 +129,12 @@ func TestAHotTokenIsReadOnItsShorterCadence(t *testing.T) {
 	env := testkit.NewEnv(t)
 	ctx := testkit.Context(t)
 	r, _ := stored(t, env, registry(record.Record{"token_id": "hot"}, record.Record{"token_id": "base"}), map[string][]any{lendBorrow: {jsonInt("200"), "[]"}})
-	if _, err := env.Store.Exec(ctx, `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ('E', 'x', 'OPEN', 'x', false, 'HIGH', @now::timestamptz, @now::timestamptz)`, pgx.NamedArgs{"now": env.Clock.Now()}); err != nil {
+	if _, err := env.Store.Exec(ctx, `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ('E', 'x', 'OPEN', @now::timestamptz, @now::timestamptz)`, pgx.NamedArgs{"now": env.Clock.Now()}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := env.Store.Exec(ctx, `INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, anchor, backfill_status)
-VALUES ('E', 'hot', 1, @now::timestamptz, @now::timestamptz, 'PENDING')`, pgx.NamedArgs{"now": env.Clock.Now()}); err != nil {
+	if _, err := env.Store.Exec(ctx, `INSERT INTO tank.capture_targets (event_id, token_id, active_from, anchor, backfill_status)
+VALUES ('E', 'hot', @now::timestamptz, @now::timestamptz, 'PENDING')`, pgx.NamedArgs{"now": env.Clock.Now()}); err != nil {
 		t.Fatal(err)
 	}
 	inventories := func() (hot, base int) {

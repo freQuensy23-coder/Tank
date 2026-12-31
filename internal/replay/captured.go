@@ -18,11 +18,27 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 )
 
-const noCalls = "insufficient_fixture: missing captured analyst tool calls"
+const (
+	marketTruthTool = "get_market_truth"
+
+	noCalls  = "insufficient_fixture: missing captured analyst tool calls"
+	noAnchor = "insufficient_fixture: the case does not hold the anchor of its market truth"
+)
+
+type received struct {
+	taken             int
+	kind              contracts.InputKind
+	item, date, about string
+}
 
 func (r *run) capturedTools(ctx context.Context) (err error) {
+	if err := r.runnable(); err != nil {
+		return err
+	}
 	if err := r.loader.load(ctx); err != nil {
 		return err
 	}
@@ -30,18 +46,51 @@ func (r *run) capturedTools(ctx context.Context) (err error) {
 	if err != nil {
 		return err
 	}
-	remove, err := r.workspace(session)
+	remove, err := r.workspace(session.SessionID)
 	if err != nil {
 		return err
 	}
 	defer func() { err = errors.Join(err, remove()) }()
 	known := newIdentities(r.c.seeds())
+	if r.c.story.eventID != "" {
+		known.named[r.c.story.eventID] = session.EventID
+	}
 	for i := range r.c.calls {
 		if err := r.repeat(ctx, session, known, &r.c.calls[i]); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func (r *run) runnable() error {
+	for i := range r.c.calls {
+		c := &r.c.calls[i]
+		if !r.services.Dispatcher.Has(c.tool) {
+			return refuse("This case uses the tool %s, which does not exist", c.tool)
+		}
+		if c.tool != marketTruthTool || record.Truthy(c.arguments["public_at"]) || r.c.story.knownAt != nil {
+			continue
+		}
+		public := recordedAnchor(c.result)
+		if public == "" {
+			return refuse(noAnchor)
+		}
+		c.arguments = record.CloneRecord(c.arguments)
+		c.arguments["public_at"] = public
+	}
+	return nil
+}
+
+func recordedAnchor(result any) string {
+	shown, _ := result.(record.Record)
+	for _, entry := range record.List(shown, "market_truth") {
+		analysis, _ := entry.(record.Record)
+		if at := record.Str(analysis, "event_public_at"); at != "" {
+			return at
+		}
+	}
+	return ""
 }
 
 func (r *run) start() (time.Time, error) {
@@ -60,17 +109,30 @@ func (r *run) start() (time.Time, error) {
 	return r.c.messages[0].at, nil
 }
 
-func (r *run) openSession(ctx context.Context) (string, error) {
+func (r *run) openSession(ctx context.Context) (rows.Session, error) {
 	agent, err := r.world.Gen.Agent()
 	if err != nil {
-		return "", err
+		return rows.Session{}, err
 	}
 	now := r.world.Clock.Now()
-	session := rows.Session{
-		SessionID: r.world.IDs.NewID(rows.PrefixSession), Status: rows.SessionOpen, OpenedAt: now, LastInputAt: now,
-		SheetRevisions: map[string]int32{}, Model: agent.ModelID, PromptVersion: agent.PromptVersion,
+	event := rows.Event{
+		EventID: r.world.IDs.NewID(rows.PrefixEvent), Lifecycle: rows.LifecycleOpen, KnownAt: now, LastNewsAt: now,
 	}
-	return session.SessionID, r.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	if r.c.story.knownAt != nil {
+		event.KnownAt = *r.c.story.knownAt
+	}
+	if len(r.c.items) > 0 && r.c.items[0].Row.Title != nil {
+		event.Statement = *r.c.items[0].Row.Title
+	}
+	session := rows.Session{
+		SessionID: r.world.IDs.NewID(rows.PrefixSession), EventID: event.EventID, Status: rows.SessionOpen,
+		OpenedAt: now, LastInputAt: now, SheetRevisions: map[string]int32{}, Model: agent.ModelID,
+		PromptVersion: agent.PromptVersion,
+	}
+	return session, r.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		if err := eventsdb.Create(ctx, tx, event); err != nil {
+			return err
+		}
 		return agentdb.AddSession(ctx, tx, session)
 	})
 }
@@ -84,7 +146,7 @@ func (r *run) workspace(session string) (remove func() error, err error) {
 	return remove, os.MkdirAll(filepath.Join(folder, "workspace"), 0o700)
 }
 
-func (r *run) repeat(ctx context.Context, session string, known identities, c *call) error {
+func (r *run) repeat(ctx context.Context, session rows.Session, known identities, c *call) error {
 	if err := r.loader.advance(ctx, c.at); err != nil {
 		return err
 	}
@@ -93,11 +155,14 @@ func (r *run) repeat(ctx context.Context, session string, known identities, c *c
 	if err != nil {
 		return err
 	}
+	if err := r.receiveNews(ctx, session, c.at); err != nil {
+		return err
+	}
 	asked := contracts.ToolCall{
-		Tool: c.tool, SessionID: session, CallID: fmt.Sprintf("call-%d", c.n), CalledAt: r.world.Clock.Now(),
+		Tool: c.tool, SessionID: session.SessionID, EventID: session.EventID, ItemID: r.news.item, MilestoneID: r.news.date,
+		NewsKey: r.news.about, Trigger: r.news.kind, CallID: fmt.Sprintf("call-%d", c.n), CalledAt: r.world.Clock.Now(),
 		Raw: json.RawMessage(raw),
 	}
-	asked.ItemID, asked.Trigger = r.incoming(c, arguments)
 	r.tools.running(c)
 	answer, err := r.services.Dispatcher.Dispatch(ctx, asked, func(
 		ctx context.Context, tx store.Tx, answer contracts.ToolResult,
@@ -118,26 +183,58 @@ func (r *run) repeat(ctx context.Context, session string, known identities, c *c
 	return known.learn(c.result, result.Shown(answer.Text))
 }
 
-func (r *run) incoming(c *call, arguments record.Record) (itemID string, kind contracts.InputKind) {
-	for _, m := range r.c.messages {
-		if m.at.After(c.at) {
-			break
+func (r *run) receiveNews(ctx context.Context, session rows.Session, now time.Time) error {
+	if len(r.c.messages) == 0 && len(r.c.items) > 0 && r.news.about == "" {
+		return r.receiveItem(ctx, session, contracts.NewItem, r.c.items[0].Row.ItemID)
+	}
+	for ; r.news.taken < len(r.c.messages); r.news.taken++ {
+		m := r.c.messages[r.news.taken]
+		if m.at.After(now) {
+			return nil
 		}
-		kind, itemID = m.kind, r.c.itemID(m.item)
+		var err error
+		if m.item == "" {
+			err = r.receiveDate(ctx, m.at)
+		} else {
+			err = r.receiveItem(ctx, session, m.kind, r.c.itemID(m.item))
+		}
+		if err != nil {
+			return err
+		}
 	}
-	if len(r.c.messages) == 0 && len(r.c.items) > 0 {
-		kind, itemID = contracts.NewItem, r.c.items[0].Row.ItemID
-	}
-	if given := record.Str(arguments, "item_id"); given != "" {
-		itemID = given
-	}
-	return itemID, kind
+	return nil
+}
+
+func (r *run) receiveItem(ctx context.Context, session rows.Session, kind contracts.InputKind, itemID string) error {
+	r.news.kind, r.news.item, r.news.date, r.news.about = kind, itemID, "", contracts.KeyItem(itemID, 0)
+	return r.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		_, err := newsdb.GiveToAgent(ctx, tx, itemID, session.EventID, session.SessionID, rows.Route{})
+		return err
+	})
+}
+
+func (r *run) receiveDate(ctx context.Context, at time.Time) error {
+	return r.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		due, err := eventsdb.DueMilestones(ctx, tx, at)
+		if err != nil {
+			return err
+		}
+		if len(due) == 0 {
+			return diverge(notFired)
+		}
+		id := due[0].MilestoneID
+		r.news.kind, r.news.item, r.news.date, r.news.about = contracts.Milestone, "", id, contracts.KeyMilestone(id)
+		_, err = eventsdb.SetMilestone(ctx, tx, id, rows.MilestoneFired, at)
+		return err
+	})
 }
 
 func AppendResult(
 	ctx context.Context, tx store.Tx, asked contracts.ToolCall, answer contracts.ToolResult, now time.Time,
 ) error {
-	content, err := json.Marshal(rows.ToolResultContent{Text: answer.Text, Reason: answer.Reason, Images: answer.Images})
+	content, err := json.Marshal(rows.ToolResultContent{
+		Text: answer.Text, Reason: answer.Reason, Images: answer.Images, EndsTurn: answer.EndsTurn,
+	})
 	if err != nil {
 		return err
 	}

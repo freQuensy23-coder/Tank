@@ -93,7 +93,7 @@ func only(t *testing.T, c clock.Clock, j *journal, steps ...workloop.Step) *Time
 	if err != nil {
 		t.Fatal(err)
 	}
-	timer.steps, timer.opening = timer.steps[len(timer.steps)-len(steps):], nil
+	timer.steps = timer.steps[len(timer.steps)-len(steps):]
 	return timer
 }
 
@@ -176,7 +176,7 @@ func TestMissedMinutesAreNotReplayedAndAnEarlyWakeUpRunsNothing(t *testing.T) {
 	}
 }
 
-func TestTheMinuteIsCheckedWhenItsBarsHaveArrived(t *testing.T) {
+func TestTheMinuteIsCheckedFourteenSecondsAfterItBegins(t *testing.T) {
 	c, j := newSteppedClock(noon.Add(5*time.Millisecond)), &journal{}
 	timer := only(t, c, j, j.step("s", time.Minute, nil))
 	stop := start(t, timer)
@@ -264,8 +264,32 @@ func TestTheStepsOfTheContractArePresent(t *testing.T) {
 	for _, s := range timer.steps {
 		names = append(names, s.Name)
 	}
-	want := []string{"EVAL_CONDITIONS", "reviews", "milestones", "schedules", "refreshes", "lifecycle", "retention", "extra"}
+	want := []string{"milestones", "lifecycle", "retention", "extra"}
 	if !slices.Equal(names, want) {
 		t.Fatalf("steps %v", names)
 	}
+}
+
+func TestTheClockMayStepOverAMinuteInBothDirections(t *testing.T) {
+	first := noon.Add(afterMinute)
+	c, j := newSteppedClock(first), &journal{}
+	timer := only(t, c, j, j.step("s", time.Minute, nil))
+	stop := start(t, timer)
+	<-c.asked
+	var want []time.Time
+	for _, at := range []time.Duration{0, time.Hour, time.Hour - 5*time.Second, time.Hour - 2*time.Minute, time.Hour - time.Minute} {
+		if at > 0 {
+			c.next <- first.Add(at)
+			<-c.asked
+		}
+		if at != time.Hour-5*time.Second {
+			want = append(want, first.Add(at))
+		}
+		j.wait(t, "s", len(want))
+		ended(t, timer, "s")
+	}
+	if got := j.seen("s"); !slices.EqualFunc(got, want, time.Time.Equal) {
+		t.Fatalf("%v, want %v", got, want)
+	}
+	_ = stop()
 }

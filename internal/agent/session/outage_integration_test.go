@@ -9,18 +9,17 @@ import (
 	"io/fs"
 	"net"
 	"net/url"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/modelctx"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 type relay struct {
@@ -117,8 +116,7 @@ func TestPostgresGoesAwayAroundTheEndOfATurn(t *testing.T) {
 			w := newWorld(t)
 			s, r := throughRelay(t, w)
 			w.event("E")
-			id := w.mustPost(s, fired("E", "W"))
-			w.onRun(func(context.Context, contracts.Turn) (string, error) { return "answer", nil })
+			id := w.mustPost(s, milestone("E", "W"))
 			w.settle(s)
 			w.mustPost(s, question(id, 1))
 			var once sync.Once
@@ -137,7 +135,7 @@ func TestPostgresGoesAwayAroundTheEndOfATurn(t *testing.T) {
 			if session.TurnAttempts != 0 || session.TurnStartedAt != nil || session.Status != "OPEN" {
 				t.Fatalf("%+v", session)
 			}
-			same(t, w.read(id), "watch:W | telegram:1")
+			same(t, w.read(id), "milestone:W | telegram:1")
 		})
 	}
 }
@@ -148,7 +146,7 @@ func TestAFullDiskCostsNoAttempt(t *testing.T) {
 			w := newWorld(t)
 			s := w.service()
 			w.event("E")
-			id := w.mustPost(s, fired("E", "W"))
+			id := w.mustPost(s, milestone("E", "W"))
 			var full atomic.Bool
 			full.Store(true)
 			w.mu.Lock()
@@ -159,13 +157,12 @@ func TestAFullDiskCostsNoAttempt(t *testing.T) {
 				return nil
 			}
 			w.mu.Unlock()
-			w.onRun(func(context.Context, contracts.Turn) (string, error) { return "answer", nil })
 			stop := w.start(s)
 			defer stop()
 			testkit.Eventually(t, patience, func() bool { return len(w.clock.waits()) >= 4 })
 			same(t, w.session(id).TurnAttempts, 0)
 			full.Store(false)
-			testkit.Eventually(t, patience, func() bool { return w.read(id) == "watch:W" && s.loop.Idle() })
+			testkit.Eventually(t, patience, func() bool { return w.read(id) == "milestone:W" && s.loop.Idle() })
 			session := w.session(id)
 			if session.TurnAttempts != 0 || session.TurnStartedAt != nil || session.Status != "OPEN" {
 				t.Fatalf("%+v", session)
@@ -181,14 +178,15 @@ func noModel(lost time.Duration) error {
 func TestATurnWaitsForTheModel(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	w.event("E")
 	w.item("A")
-	id := w.postItem(s, contracts.Address{NewSubject: true}, "A", contracts.NewItem).SessionID
+	id := w.postItem(s, "E", "A", contracts.NewItem).SessionID
 	var back atomic.Bool
-	w.onRun(func(context.Context, contracts.Turn) (string, error) {
+	w.onRun(func(_ context.Context, turn contracts.Turn) (string, error) {
 		if !back.Load() {
 			return "", noModel(time.Second)
 		}
-		w.finishItem("A")
+		w.decide(turn)
 		return "answer", nil
 	})
 	stop := w.start(s)
@@ -213,8 +211,9 @@ func TestATurnWaitsForTheModel(t *testing.T) {
 func TestTheWaitForTheModelHasAnEnd(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	w.event("E")
 	w.item("A")
-	id := w.postItem(s, contracts.Address{NewSubject: true}, "A", contracts.NewItem).SessionID
+	id := w.postItem(s, "E", "A", contracts.NewItem).SessionID
 	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", noModel(2 * time.Hour) })
 	w.settle(s)
 	same(t, len(w.ran()), 4)
@@ -231,67 +230,59 @@ func TestAReplayDoesNotWaitForTheModel(t *testing.T) {
 	s := w.service()
 	s.replay = true
 	w.event("E")
-	id := w.mustPost(s, fired("E", "W"))
+	id := w.mustPost(s, milestone("E", "W"))
 	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", noModel(time.Second) })
 	w.settle(s)
 	same(t, len(w.ran()), 1)
 	same(t, w.session(id).TurnAttempts, 1)
 }
 
-func TestTheWaitForTheModelIsNotTimeOfABackgroundTurn(t *testing.T) {
+func TestTheWaitForTheModelIsNotTimeOfTheNews(t *testing.T) {
 	const lost = 3 * time.Hour
-	for _, in := range []contracts.Input{research("E"), wake("E", 0)} {
-		t.Run(string(in.Kind), func(t *testing.T) {
-			w := newWorld(t)
-			s := w.service()
-			w.event("E")
-			id := w.mustPost(s, in)
-			var runs atomic.Int32
-			w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
-				if !contracts.Background(turn.Kind) {
-					return "", nil
-				}
-				if runs.Add(1) == 1 {
-					w.clock.Advance(lost)
-					<-ctx.Done()
-					return "", noModel(lost)
-				}
-				<-ctx.Done()
-				return "", ctx.Err()
-			})
-			began := w.clock.Now()
-			stop := w.start(s)
-			testkit.Eventually(t, patience, func() bool { return runs.Load() == 2 })
-			stop()
-			s = w.service()
-			stop = w.start(s)
-			defer stop()
-			testkit.Eventually(t, patience, func() bool { return runs.Load() == 3 })
-			shifted := began.Add(lost + firstOutageWait)
-			if started := w.session(id).TurnStartedAt; started == nil || !started.Equal(shifted) {
-				t.Fatalf("started %v, want %s", started, shifted)
-			}
-			facts, err := agentdb.Stall(w.ctx(), w.env.Store, w.clock.Now())
-			must(t, err)
-			if facts.RunningSince == nil || !facts.RunningSince.Equal(began) {
-				t.Fatalf("the stall alarm sees the turn since %v, want %s", facts.RunningSince, began)
-			}
-			turns := w.ran()
-			same(t, turns[0].Notice, "")
-			if last := turns[len(turns)-1].Notice; last != fmt.Sprintf(movedNotice, timeprec.ISO(shifted), timeprec.ISO(shifted.Add(s.limits[in.Kind]))) {
-				t.Fatalf("the turn was told %q", last)
-			}
-			w.clock.Advance(5 * time.Minute)
-			time.Sleep(100 * time.Millisecond)
-			same(t, w.read(id), in.Key)
-			w.mustPost(s, fired("E", "1"))
-			testkit.Eventually(t, patience, func() bool { return strings.Contains(w.read(id), "watch:1") })
-			if in.Kind == contracts.Research {
-				w.heldTurn(s, id, "research:E:1")
-				same(t, w.list(researchTurns, nil), "research:E - 0 | research:E:1 30 1")
-				same(t, w.list(`SELECT round((content->'payload'->>'spent_minutes')::numeric)::text
-FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%'`, nil), "5")
-			}
-		})
+	w := newWorld(t)
+	s := w.service()
+	w.event("E")
+	id := w.mustPost(s, milestone("E", "W"))
+	var runs atomic.Int32
+	w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
+		switch runs.Add(1) {
+		case 1:
+			w.clock.Advance(lost)
+			<-ctx.Done()
+			return "", noModel(lost)
+		case 4:
+			w.decide(turn)
+			return "", nil
+		}
+		<-ctx.Done()
+		return "", ctx.Err()
+	})
+	began := w.clock.Now()
+	stop := w.start(s)
+	testkit.Eventually(t, patience, func() bool { return runs.Load() == 2 })
+	stop()
+	s = w.service()
+	stop = w.start(s)
+	defer stop()
+	testkit.Eventually(t, patience, func() bool { return runs.Load() == 3 })
+	shifted := began.Add(lost + firstOutageWait)
+	if started := w.session(id).TurnStartedAt; started == nil || !started.Equal(shifted) {
+		t.Fatalf("started %v, want %s", started, shifted)
 	}
+	facts, err := agentdb.Stall(w.ctx(), w.env.Store, w.clock.Now())
+	must(t, err)
+	if facts.RunningSince == nil || !facts.RunningSince.Equal(began) {
+		t.Fatalf("the stall alarm sees the turn since %v, want %s", facts.RunningSince, began)
+	}
+	turns := w.ran()
+	same(t, turns[0].Notice, "")
+	same(t, turns[2].Notice, fmt.Sprintf(movedNotice, modelctx.EndsAt(shifted.Add(s.limits.Research))))
+	w.clock.Advance(s.limits.Research)
+	time.Sleep(100 * time.Millisecond)
+	same(t, w.read(id), "milestone:W")
+	w.clock.Advance(firstOutageWait)
+	testkit.Eventually(t, patience, func() bool { return runs.Load() == 4 && s.loop.Idle() })
+	same(t, w.read(id), "milestone:W | continue")
+	same(t, w.continuation(id), "TIME_LIMIT 1800 TIME_LIMIT")
+	same(t, len(w.notices), 0)
 }

@@ -343,50 +343,30 @@ func (r request) story() int {
 }
 
 func (s *storm) plan(kind, text string, n int) []string {
-	whole := []string{"web_search", "report_event"}
 	switch kind {
 	case "NEW_ITEM":
 		switch n / 4 % 10 {
 		case 0, 1:
-			return []string{"no_event"}
+			return []string{"no_alert"}
 		case 2:
-			return []string{"report_event"}
+			return []string{"alert"}
 		case 3:
 			return nil
 		case 4:
-			return append(slices.Clone(whole), "schedule_milestone")
+			return []string{"web_search", "schedule_milestone", "alert"}
+		case 5:
+			return []string{"web_search", "get_market_truth", "alert"}
 		}
-		return whole
-	case "COMPLETION_REMINDER":
-		if strings.Contains(text, "ASSESSMENT") {
-			return []string{"report_event"}
-		}
-		if strings.Contains(text, "ITEM_ADDED") {
-			return []string{"same_fact"}
-		}
-		return []string{"no_event"}
+		return []string{"web_search", "alert"}
 	case "ITEM_ADDED":
 		if n%3 == 0 {
 			return nil
 		}
-		return []string{"same_fact"}
-	case "CONDITION_FIRED", "MILESTONE", "CALL_EXPIRED":
-		return []string{"get_event", "publish_update"}
-	case "RESEARCH":
-		switch n % 4 {
-		case 0:
-			return []string{"set_watch_condition", "set_wake_schedule", "get_market_truth", "publish_research"}
-		case 1:
-			return []string{"set_watch_condition", "publish_research"}
-		case 2:
-			return nil
-		}
-		return []string{"publish_research"}
-	case "SCHEDULE_WAKE":
-		if n%8 == 0 {
-			return []string{"post_finding"}
-		}
-		return nil
+		return []string{"no_alert"}
+	case "MILESTONE":
+		return []string{"get_event", "alert"}
+	case "CONTINUE":
+		return []string{"no_alert"}
 	case "QUESTION":
 		switch len(text) % 4 {
 		case 0:
@@ -398,7 +378,7 @@ func (s *storm) plan(kind, text string, n int) []string {
 	return nil
 }
 
-var aliases = map[string]string{"no_event": "report_event", "same_fact": "report_event", "publish_update": "report_event"}
+var aliases = map[string]string{"no_alert": "decide", "alert": "decide"}
 
 func (s *storm) script(r request, kind string, made []call) ([]step, string) {
 	text, n := r.lastText(), r.story()
@@ -413,7 +393,7 @@ func (s *storm) script(r request, kind string, made []call) ([]step, string) {
 			left = append(left, step{tool, s.fill(name, n)})
 			continue
 		}
-		if output := made[at].output; name != "publish_update" && (strings.Contains(output, `"error":`) || strings.HasPrefix(output, "Error")) {
+		if output := made[at].output; strings.Contains(output, `"error":`) || strings.HasPrefix(output, "Error") {
 			s.lock.Lock()
 			s.refusals[kind+" "+tool+" "+output[:min(len(output), 160)]]++
 			s.lock.Unlock()
@@ -445,42 +425,17 @@ func (s *storm) fill(name string, n int) string {
 		made = object{"command": `mkdir -p /mnt/session/outputs; echo report > /mnt/session/outputs/report.txt; echo done`}
 	case "send_telegram_file":
 		made = object{"filename": "report.txt", "caption": "The report"}
-	case "no_event":
-		made = noEvent()
-	case "report_event", "same_fact", "publish_update":
-		class := []string{"MAJOR", "MATERIAL", "SHOCK"}[n/4%3]
+	case "no_alert":
+		made = silentDecision()
+	case "alert":
 		made = object{
-			"outcome": "EVENT", "relation": nil,
-			"what_happened": fmt.Sprintf("%s launches a fee switch, topic T%d.", token.name, n%(3*len(stormTokens))), "class": class,
-			"why_it_matters": "Holders may get a part of the trading fees.", "certainty": "HIGH", "not_confirmed": nil,
-			"lead": "The fee contract is public: read its rate.", "entities": []any{}, "token_ids": []any{token.id},
-			"public_at": object{"value": s.moment(-time.Minute), "precision": "EXACT", "basis": "Company post"}, "known_before": false,
-			"sources": []any{object{"url": "https://tether.io/news/fee", "quote": "is going live", "verified": true}},
-		}
-		switch name {
-		case "same_fact":
-			made["relation"], made["lead"] = "SAME_FACT", nil
-		case "publish_update":
-			made["relation"], made["class"] = "NEW_FACT", "SHOCK"
-			made["what_happened"] = fmt.Sprintf("%s launches a fee switch, step %d.", token.name, s.pick(1<<30))
+			"decision": "SEND", "reason": "It is new, large and true.",
+			"statement":  fmt.Sprintf("%s launches a fee switch, topic T%d.", token.name, n%(3*len(stormTokens))),
+			"text":       fmt.Sprintf("%s launches a fee switch, step %d.", token.name, s.pick(1<<30)),
+			"source_url": "https://tether.io/news/fee", "token_ids": []any{token.id},
 		}
 	case "get_market_truth":
 		made = object{"token_ids": []any{token.id}}
-	case "set_watch_condition":
-		made = object{"action": "ARM", "review_at": s.moment(s.between(time.Hour, 36*time.Hour)), "review_question": "Is it confirmed?", "expires_in_hours": 48}
-	case "set_wake_schedule":
-		made = object{"action": "SET", "every_minutes": 240 + 60*s.pick(8), "question": "Is the switch confirmed?", "expires_in_hours": 24}
-	case "publish_research":
-		made = object{
-			"class": []string{"MAJOR", "MATERIAL", "SHOCK"}[n/4%3], "class_reason": "The fee is real, its size is not known.",
-			"card_was_wrong": nil, "recommendation": "Wait for the first fee day.",
-			"what_happened": token.name + " says the fee switch is live.", "size": "Unknown: the fee of a day is not published.",
-			"mechanism": "Fees buy the token.", "who_else": "No other is credible.", "market": "No move before the post.", "unknown": "The first fee day.",
-			"verdict": "Important if the fees are paid.", "not_verified": "The size of the fees.", "watch_plan": "A review and a schedule.",
-			"more": nil,
-		}
-	case "post_finding":
-		made = object{"text": fmt.Sprintf("%s: the fee switch is still not confirmed, check %d.", token.name, s.pick(1<<30))}
 	case "schedule_milestone":
 		made = object{"milestone": fmt.Sprintf("VOTE_END_%d", n), "due_at": s.moment(s.between(2*time.Hour, 48*time.Hour)), "source_id": "S21"}
 	}

@@ -47,8 +47,8 @@ func (w *world) replayCase(calls ...any) string {
 	})
 }
 
-func noEvent() object {
-	return object{"outcome": "NO_EVENT", "no_event_reason": "The text makes no claim of an event."}
+func silentDecision() object {
+	return object{"decision": "DO_NOT_SEND", "reason": "Nothing in it is new.", "statement": "Uniswap switches the protocol fee on."}
 }
 
 func calibrationPacket() object {
@@ -61,7 +61,7 @@ func calibrationPacket() object {
 	event := func(id string) object {
 		return object{
 			"event_id": id, "statement": "Statement " + id, "entities": []any{object{"entity_id": "ethereum"}},
-			"tokens_mentioned": []any{}, "event_state": "PROPOSED",
+			"tokens_mentioned": []any{},
 		}
 	}
 	return object{

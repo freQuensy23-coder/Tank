@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
@@ -47,19 +48,23 @@ func variants(value any, replace func(any) any, found *[]any) {
 func TestHostileArgumentsAreRefusedAndNeverAnError(t *testing.T) {
 	eachTool(t, func(t *testing.T, tool string) {
 		w, first := ready(t, tool)
-		var given any
-		must(t, json.Unmarshal(first.Raw, &given))
+		bases := []string{string(first.Raw)}
+		if tool == "decide" {
+			bases = append(bases, sameStory(bound))
+		}
 		var found []any
-		variants(given, func(changed any) any { return changed }, &found)
-		for _, changed := range found {
+		for _, base := range bases {
+			var given any
+			must(t, json.Unmarshal([]byte(base), &given))
+			variants(given, func(changed any) any { return changed }, &found)
+		}
+		for n, changed := range found {
 			raw, err := json.Marshal(changed)
 			must(t, err)
-			result := w.dispatch(w.call(first.SessionID, tool, string(raw), first.ItemID))
-			if result.Status == rows.ToolError {
+			call := w.about(first.ItemID, first.SessionID, tool, string(raw))
+			call.NewsKey = contracts.KeyItem(first.ItemID, n)
+			if result := w.dispatch(call); result.Status == rows.ToolError {
 				t.Errorf("%s\n%s", raw[:min(len(raw), 600)], result.Text)
-			}
-			if tool == "report_event" {
-				w.exec(`UPDATE tank.agent_sessions SET event_id = NULL WHERE session_id = $1`, first.SessionID)
 			}
 		}
 	})

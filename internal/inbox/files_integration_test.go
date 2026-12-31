@@ -29,7 +29,7 @@ func attachment(id string) object {
 func (w *world) askWithFile(message64 int64) (id int64) {
 	w.t.Helper()
 	w.files["F"] = "содержимое"
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	w.alert("E1", "S1", 100, "Карта")
 	id = number64(w.t, w.receive(message(alertsChat, message64, 100, attachment("F"))))
 	w.handle()
 	return id
@@ -54,7 +54,7 @@ func TestAReadersFileIsStoredBeforeTheQuestionAndNamedToTheAgent(t *testing.T) {
 FROM tank.telegram_messages, jsonb_array_elements(content->'files') f WHERE id = @p1`, id), "F 1.txt text/plain 20 "+place)
 	got, err := w.inbox.Message(w.ctx(), id)
 	must(t, err)
-	want := fmt.Sprintf("Смотри\n\nПользователь приложил файл 1.txt (20 байт): /workspace/uploads/%d/1.txt.", id)
+	want := fmt.Sprintf("Смотри\n\nЧитатель приложил файл 1.txt (20 байт): /workspace/uploads/%d/1.txt.", id)
 	if !strings.Contains(got, want) {
 		t.Fatal(got)
 	}
@@ -86,7 +86,7 @@ func TestAFileWhoseSandboxIsGoneIsFetchedAgain(t *testing.T) {
 	same(t, found, []contracts.Attachment{{Filename: "1.txt", MIME: "text/plain", Size: 20, Unavailable: true}})
 	got, err := w.inbox.Message(w.ctx(), id)
 	must(t, err)
-	if !strings.Contains(got, "Пользователь приложил файл 1.txt (20 байт): файл недоступен.") {
+	if !strings.Contains(got, "Читатель приложил файл 1.txt (20 байт): файл недоступен.") {
 		t.Fatal(got)
 	}
 }
@@ -124,7 +124,7 @@ VALUES ('IN', 'QUESTION', 'in:55:1', 55, 1, 'S1', '{"message":{"text":"x"},"file
 
 func TestFilesOver20MiBAreRefused(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	large := object{"document": object{"file_id": "F", "file_size": uploadLimit + 1}}
 	declared := w.receive(message(alertsChat, 200, 100, large))
 	alone := w.receive(message(opsChat, 201, 0, large))
@@ -142,7 +142,7 @@ func TestFilesOver20MiBAreRefused(t *testing.T) {
 func (w *world) startSender() {
 	w.t.Helper()
 	sender, err := outbox.NewSender(outbox.SenderDeps{
-		Store: w.env.Store, Gen: w.inbox.Gen, Clock: w.clock,
+		Store: w.env.Store, Clock: w.clock,
 		Log: slog.New(slog.DiscardHandler), Outbox: w.outbox, Client: w.client, OpsCards: opsCards{}, Notices: notices{},
 		TokenSheets: w.sheets,
 	})
@@ -235,7 +235,7 @@ func TestAFileNeedsAQuestionInTheRunningTurn(t *testing.T) {
 	_, err := w.inbox.Send(w.ctx(), "S1", "c1", "x.bin", nil, "")
 	same(t, err, "Follow-up question does not exist")
 	w.readQuestion()
-	w.exec(`INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content) VALUES ('S1', 2, 'INPUT', 'watch:W', '{}')`)
+	w.exec(`INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content) VALUES ('S1', 2, 'INPUT', 'milestone:M', '{}')`)
 	_, err = w.inbox.Send(w.ctx(), "S1", "c1", "x.bin", nil, "")
 	same(t, err, "Follow-up question does not exist")
 }
@@ -248,7 +248,7 @@ func (w *world) runSessions() {
 func TestTheWholeWayFromAReplyToAnAnswer(t *testing.T) {
 	w := newWorld(t)
 	w.files["F"] = "abc"
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	w.alert("E1", "S1", 100, "Карта")
 	var seen string
 	w.turn = func(ctx context.Context, turn contracts.Turn) (string, error) {
 		if _, err := w.inbox.Send(ctx, "S1", "c1", "x.csv", []byte("1"), ""); err != nil {
@@ -276,7 +276,7 @@ func TestTheWholeWayFromAReplyToAnAnswer(t *testing.T) {
 
 func TestAnAnswerAfterTheSessionHasFailedSaysSo(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	w.alert("E1", "S1", 100, "Карта")
 	w.turn = func(context.Context, contracts.Turn) (string, error) {
 		return "", &contracts.TurnFailure{Type: "RuntimeError", Reason: "private"}
 	}

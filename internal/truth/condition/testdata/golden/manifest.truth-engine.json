@@ -8,14 +8,6 @@
     "moves.jsonl.gz": {
       "cases": 4000,
       "sha256": "0f7fa1a8978e97fad93c65aa08977801c1684b493aeb24f7768dae1cd51d10c6"
-    },
-    "needs.jsonl.gz": {
-      "cases": 625,
-      "sha256": "4c99d986a9c57c00919ec52e680e6ced4c28080d77589e858109a2cc7a26359f"
-    },
-    "values.jsonl.gz": {
-      "cases": 39,
-      "sha256": "240fae0878ba23508d828cb39ecbc2d8cc9cf9e059500661ac1893ad289fa17a"
     }
   }
 }

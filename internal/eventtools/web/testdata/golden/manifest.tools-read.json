@@ -7,7 +7,8 @@
   "files": {
     "results.jsonl.gz": {
       "cases": 12,
-      "sha256": "3cec58f7d9a90660a7d7e316ca8a9661774ca6869e0ad995dcfb6e0159eee3f8"
+      "sha256": "05381429124702eb43790b37205e2d4f1f8e41cacd7f881828d9812769e67ab5",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

@@ -60,7 +60,7 @@ content() { return 0; }
 healthy() { return 0; }
 migrate() { return 0; }
 roll_capture() { return 0; }
-withdraw_ahead() { return 0; }
+hand_over() { return 0; }
 verify() { return 1; }
 """
     marker = "previous=$(cat deployed 2>/dev/null || true)"

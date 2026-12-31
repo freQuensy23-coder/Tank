@@ -69,36 +69,6 @@ func TestAFullDiskOfDockerIsRecognised(t *testing.T) {
 	}
 }
 
-func TestReminderNumbersGoOnAfterTheKeysOfTheSession(t *testing.T) {
-	item := received(t, "item:A", 1, rows.ItemPayload{Kind: "NEW_ITEM", ItemID: "A"})
-	old := received(t, "reminder:4", 2, rows.ReminderPayload{Kind: "COMPLETION_REMINDER", ItemID: "A", RemindedKind: "NEW_ITEM"})
-	v := review{inputs: []input{item, old}, unfinished: []string{"A"}, limit: 20, turnSeq: 9}.decide()
-	if len(v.reminders) != 1 || v.reminders[0].Reminder != 5 || v.reminders[0].Attempt != 2 || v.reminders[0].TurnSeq != 9 {
-		t.Fatalf("%+v", v)
-	}
-}
-
-func TestAnItemWithoutAnInputIsRemindedAsNews(t *testing.T) {
-	v := review{unfinished: []string{"A"}, limit: 1}.decide()
-	if len(v.reminders) != 1 || v.reminders[0].RemindedKind != "NEW_ITEM" || v.reminders[0].ItemID != "A" {
-		t.Fatalf("%+v", v)
-	}
-}
-
-func TestAMergeNamesItsItems(t *testing.T) {
-	in := received(t, "merge:E", 1, rows.MergePayload{Kind: "ITEM_ADDED", ItemIDs: []string{"A", "B"}})
-	if in.lastItem() != "B" || len(in.items()) != 2 || !in.fromSource() || in.trigger() != contracts.ItemAdded {
-		t.Fatalf("%+v", in)
-	}
-	v := review{inputs: []input{in}, unassessed: true, limit: 1}.decide()
-	if len(v.reminders) != 1 || v.reminders[0].ItemID != "B" || v.reminders[0].Missing != "ASSESSMENT" {
-		t.Fatalf("%+v", v)
-	}
-	if v := (review{unassessed: true, limit: 1}).decide(); len(v.reminders) != 0 || v.unassessable != "" {
-		t.Fatalf("%+v", v)
-	}
-}
-
 func TestAnUnreadableInputHasNoKind(t *testing.T) {
 	for _, content := range []string{`[]`, `{}`, `{"payload":[]}`, `{"payload":{"kind":5}}`, `{"payload":{"item_id":"A"}}`} {
 		in := readInput(rows.Message{Content: []byte(content)})
@@ -106,4 +76,28 @@ func TestAnUnreadableInputHasNoKind(t *testing.T) {
 			t.Errorf("%s: %v", content, err)
 		}
 	}
+}
+
+func TestAContinuationKeepsTheNewsItIsAbout(t *testing.T) {
+	first := received(t, "item:A:1", rows.ItemPayload{Kind: "NEW_ITEM", ItemID: "A"})
+	if first.newsKind() != contracts.NewItem || first.newsKey() != "item:A:1" {
+		t.Fatalf("%+v", first)
+	}
+	second := received(t, "continue:7", first.news())
+	if second.Kind != contracts.Continue || second.newsKind() != contracts.NewItem || second.newsKey() != "item:A:1" || second.ItemID != "A" {
+		t.Fatalf("%+v", second)
+	}
+	date := received(t, "milestone:M", rows.MilestonePayload{Kind: "MILESTONE", EventID: "E", MilestoneID: "M"})
+	if next := received(t, "continue:8", date.news()); next.MilestoneID != "M" || next.newsKind() != contracts.Milestone || next.newsKey() != "milestone:M" {
+		t.Fatalf("%+v", next)
+	}
+}
+
+func received(t *testing.T, key string, value any) input {
+	t.Helper()
+	content, err := inputContent(value, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return readInput(rows.Message{DedupKey: &key, Kind: rows.MessageInput, Content: content})
 }

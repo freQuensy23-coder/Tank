@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
@@ -14,7 +13,6 @@ type Feed struct {
 	ReportedErrors map[string]string
 	LastPollAt     *time.Time
 	NotBefore      *time.Time
-	FastUntil      *time.Time
 	LastOkAt       *time.Time
 	LastError      *string
 	RecentReads    []bool
@@ -38,7 +36,7 @@ type Item struct {
 	ScoringTokensIn              int32
 	ScoringTokensOut             int32
 	ScoredAt                     *time.Time
-	SessionID                    *string
+	SessionID, EventID           *string
 }
 
 type Route struct {
@@ -48,28 +46,16 @@ type Route struct {
 	Candidates []string           `json:"candidates,omitempty"`
 	Scores     map[string]float64 `json:"scores,omitempty"`
 	Reanalysis int                `json:"reanalysis,omitempty"`
+	HandedFrom string             `json:"handed_from,omitempty"`
 }
 
 type Event struct {
-	EventID, Statement         string
-	TokenIDs                   []string
-	Entities                   []Entity
-	Lifecycle                  Lifecycle
-	MergedInto                 *string
-	Stage                      string
-	StageVerified              bool
-	NegativeMarker             *string
-	Certainty                  string
-	CertaintyReason, Freshness *string
-	EventTime                  *time.Time
-	PublicAt                   *time.Time
-	PublicPrecision            *Precision
-	KnownAt, LastNewsAt        time.Time
-	Class                      *EventClass
-	MajorAt                    *time.Time
-	Assessment                 *Assessment
-	Beneficiaries              *Beneficiaries
-	Reviews                    []Review
+	EventID, Statement  string
+	TokenIDs            []string
+	Entities            []Entity
+	Lifecycle           Lifecycle
+	MergedInto          *string
+	KnownAt, LastNewsAt time.Time
 }
 
 type Entity struct {
@@ -78,171 +64,41 @@ type Entity struct {
 	Role     string `json:"role"`
 }
 
-type Assessment struct {
-	Dims          record.Record   `json:"dims"`
-	ClassReasons  []string        `json:"class_reasons"`
-	Magnitude     record.Record   `json:"magnitude_basis"`
-	Horizon       record.Record   `json:"horizon"`
-	CaptureChains []record.Record `json:"capture_chains"`
-	AssessedAt    string          `json:"assessed_at"`
-	AddedTokenIDs []string        `json:"added_token_ids"`
-}
-
-type Beneficiaries struct {
-	MappedAt                  string           `json:"mapped_at"`
-	Layers                    map[string]Layer `json:"layers"`
-	AnalysisSet               []string         `json:"analysis_set"`
-	NoCredibleSecondaryReason *string          `json:"no_credible_secondary_reason"`
-	LeastRepriced             *LeastRepriced   `json:"least_repriced"`
-	Edges                     []record.Record  `json:"edges"`
-	AddedTokenIDs             []string         `json:"added_token_ids"`
-}
-
-type Layer struct {
-	Status string   `json:"status"`
-	Edges  []string `json:"edges"`
-	Note   *string  `json:"note"`
-}
-
-type LeastRepriced struct {
-	EdgeID *string `json:"edge_id"`
-	Reason string  `json:"reason"`
-}
-
-type Review struct {
-	Label      string  `json:"label"`
-	Reason     *string `json:"reason"`
-	At         string  `json:"at"`
-	MissReason *string `json:"miss_reason"`
-	Notes      string  `json:"notes"`
-	Reviewer   string  `json:"reviewer"`
-}
-
-type Reading struct {
-	ReadingID, EventID, ItemID string
-	Link                       EvidenceLink
-	PublicAt                   *time.Time
-	PublicPrecision            *Precision
-	PublicBasis                *string
-	Freshness, StageAfter      *string
-	Facts                      []Fact
-	Contradictions             []Contradiction
-	CreatedAt                  time.Time
-}
-
-type Fact struct {
-	ID                  string              `json:"fact_id"`
-	Type                string              `json:"type"`
-	Quote               string              `json:"quote"`
-	Subject             string              `json:"subject"`
-	Predicate           string              `json:"predicate"`
-	Object              string              `json:"object"`
-	State               *string             `json:"state_claim"`
-	Directionality      string              `json:"directionality"`
-	EvidenceClass       string              `json:"evidence_class"`
-	Verified            bool                `json:"verified"`
-	VerificationMissing *string             `json:"verification_missing"`
-	Evidence            []Citation          `json:"evidence"`
-	Supersedes          []string            `json:"supersedes"`
-	ApprovalDependency  *ApprovalDependency `json:"approval_dependency"`
-	MilestoneID         *string             `json:"milestone_id"`
-}
-
-type Citation struct {
-	ItemID string `json:"item_id"`
-	Quote  string `json:"quote"`
-	URL    string `json:"url,omitempty"`
-}
-
-type ApprovalDependency struct {
-	Scope    string   `json:"scope"`
-	TokenIDs []string `json:"token_ids"`
-	ClaimIDs []string `json:"claim_ids"`
-}
-
-type Contradiction struct {
-	Severity string   `json:"severity"`
-	TokenID  *string  `json:"token_id"`
-	Text     string   `json:"text"`
-	FactIDs  []string `json:"fact_ids"`
-}
-
 type Analysis struct {
 	AnalysisID, EventID, TokenID string
 	Cutoff, CreatedAt            time.Time
 	MoveClass, DataConfidence    *string
 	Truth                        record.Record
-	Action                       *string
-	Decision                     record.Record
-	DecidedAt                    *time.Time
 	Build                        string
 }
 
-type Card struct {
-	EventID              string
-	Version              int32
-	Kind                 CardKind
-	Class                EventClass
-	TokenIDs             []string
-	Body                 CardBody
-	AnalysisIDs          []string
-	Evidence             record.Record
-	Immediate            bool
-	SessionID            *string
-	Model, PromptVersion *string
-	Build                string
-	CreatedAt            time.Time
-	Reviews              []Review
+type Decision struct {
+	DecisionID, EventID, SessionID, NewsKey string
+	ItemID, MilestoneID                     *string
+	Send                                    bool
+	Text, SourceURL                         *string
+	Reason                                  string
+	Model, PromptVersion, Build             string
+	CreatedAt                               time.Time
 }
 
-type CardBody struct {
-	Text        string          `json:"text"`
-	RichMessage json.RawMessage `json:"rich_message"`
-	Source      *CardLink       `json:"source,omitempty"`
-}
-
-type CardLink struct {
-	Text string `json:"text"`
-	URL  string `json:"url"`
-}
-
-type Call struct {
-	CallID, EventID, TokenID      string
-	CardVersion                   int32
-	OpenedAt                      time.Time
-	EntryPrice, InvalidationPrice *pydec.Dec
-	ClosedAt                      *time.Time
-	ClosedBy                      *string
-}
-
-type Watch struct {
-	WatchID, EventID    string
-	TokenID             *string
-	Kind                WatchKind
-	Origin              string
-	Role                *string
-	Text                string
-	Expr                record.Record
-	SourceID            *string
-	DueAt               *time.Time
-	ExpiresAt           time.Time
-	Status              WatchStatus
-	NeedsClear          bool
-	FiredAt, ConsumedAt *time.Time
-	CreatedAt           time.Time
-	EveryMin            *int32
+type Milestone struct {
+	MilestoneID, EventID, Text string
+	SourceID                   *string
+	DueAt                      time.Time
+	Status                     MilestoneStatus
+	FiredAt                    *time.Time
+	CreatedAt                  time.Time
 }
 
 type Session struct {
-	SessionID               string
-	EventID                 *string
+	SessionID, EventID      string
 	Status                  SessionStatus
 	StatusReason            *string
 	OpenedAt, LastInputAt   time.Time
 	ClosedAt, TurnStartedAt *time.Time
 	TurnAttempts            int16
 	NextTurnAt              *time.Time
-	RemindersSent           int16
 	SheetRevisions          map[string]int32
 	SandboxSpec             *string
 	Model, PromptVersion    string
@@ -271,7 +127,7 @@ type Sheet struct {
 	Status          SheetStatus
 	Markdown        string
 	Reason, EventID *string
-	FactIDs         []string
+	EvidenceURLs    []string
 	CreatedAt       time.Time
 	DecidedAt       *time.Time
 	DecidedBy       *int64
@@ -279,7 +135,6 @@ type Sheet struct {
 
 type Target struct {
 	EventID, TokenID   string
-	Priority           int16
 	ActiveFrom         time.Time
 	ExpiresAt          *time.Time
 	Anchor             time.Time
@@ -298,22 +153,21 @@ type SupplyObs struct {
 }
 
 type TelegramMessage struct {
-	ID                 int64
-	Direction          Direction
-	Kind               TelegramKind
-	DedupKey           string
-	ChatID             int64
-	MessageID, ReplyTo *int64
-	EventID            *string
-	CardVersion        *int32
-	ItemID, SessionID  *string
-	SheetID            *int64
-	Content            json.RawMessage
-	Status             TelegramStatus
-	WantedRev, SentRev int32
-	Attempts           int16
-	NextAttemptAt      time.Time
-	Error              *string
-	CreatedAt          time.Time
-	SentAt             *time.Time
+	ID                  int64
+	Direction           Direction
+	Kind                TelegramKind
+	DedupKey            string
+	ChatID              int64
+	MessageID, ReplyTo  *int64
+	EventID, DecisionID *string
+	ItemID, SessionID   *string
+	SheetID             *int64
+	Content             json.RawMessage
+	Status              TelegramStatus
+	WantedRev, SentRev  int32
+	Attempts            int16
+	NextAttemptAt       time.Time
+	Error               *string
+	CreatedAt           time.Time
+	SentAt              *time.Time
 }

@@ -107,7 +107,7 @@ func (s *Service) item(f *feed, e entry) (rows.Item, error) {
 	}
 	role := record.Str(item.Meta, "author_role")
 	subtype := record.Str(item.Meta, "subtype")
-	item.Priority = s.SourcePolicy.Priority(sourceID, subtype, role, nil)
+	item.Priority = s.SourcePolicy.Priority(sourceID, subtype, role)
 	if f.page {
 		if text := record.Str(row, "text"); text != "" && e.old {
 			item.Body = &text
