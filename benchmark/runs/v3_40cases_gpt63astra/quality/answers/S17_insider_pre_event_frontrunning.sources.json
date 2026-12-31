@@ -1,0 +1,238 @@
+{
+ "statements": [
+  {
+   "words": "Aerodrome says Coinbase Prime now routes institutional trades directly to its liquidity pools on Base and Ethereum.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both the original X post and Aero's announcement describe live direct routing. Neither establishes that particular trades have filled."
+  },
+  {
+   "words": "Aerodrome says 100% of protocol swap fees from these trades go to sAERO lockers.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The announcement explicitly limits the 100% figure to protocol swap fees from routed institutional volume."
+  },
+  {
+   "words": "@aeroxyz on X · 30 Dec 22:00 UTC",
+   "status": "contradicted",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The X post was published at 22:22:33 UTC, and the linked announcement says 22:22 UTC. Both were available before the card. The 22-minute discrepancy affects which trading activity preceded publication."
+  },
+  {
+   "words": "Both parties confirm live access on two networks through Coinbase Prime, with Coinbase Institutional confirming access for eligible institutional clients at 22:22 UTC on Dec 30.",
+   "status": "backed",
+   "pieces": [
+    3,
+    10,
+    117,
+    118
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two parties' announcements confirm production access on Base and Ethereum mainnet. Coinbase confirms eligibility and access, not filled volume or payout terms."
+  },
+  {
+   "words": "It is not a mandatory allocation, a supply change or an automatic purchase of Aero tokens.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcements describe router access and fee distribution but do not expressly rule out mandatory allocations, supply effects or automatic purchases. The legacy Relay documentation does not establish these negatives for the new integration."
+  },
+  {
+   "words": "Simply holding liquid Aero does not entitle an investor to this fee stream.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    23
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Aero assigns all the specified fees to sAERO lockers, and the supporting material distinguishes staked sAERO from circulating AERO."
+  },
+  {
+   "words": "Aerodrome’s Relay documentation describes reinvestment for legacy veAERO vaults.",
+   "status": "backed",
+   "pieces": [
+    5,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The documentation describes converting USDC/WETH voting fees into open-market AERO purchases and re-locking into veAERO, not a Prime-specific sAERO mechanism."
+  },
+  {
+   "words": "Aero’s $7.35M monthly holder income matches Tank’s 22:09 UTC pre-launch data snapshot: $245K/day × 30 = $7.35M, representing 72.6% of reported 30-day fees.",
+   "status": "backed",
+   "pieces": [
+    3,
+    35,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank recorded $245,000 over 24 hours, $7.35M over 30 days and $10.12M in 30-day fees at 22:09:38 UTC. The ratio is 72.63%."
+  },
+  {
+   "words": "Aero’s October 27 upgrade note quoted a $392M market cap, approximately 700M circulating tokens, 2.14B total and 1.06B staked, or about 49.5%.",
+   "status": "backed",
+   "pieces": [
+    23,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical figures appear in the upgrade note; 1.06 divided by 2.14 is 49.53%."
+  },
+  {
+   "words": "Using the October float and $0.7042 gives about $493M circulating value rather than the announcement’s $392M, and annualized holder income relative to that illustrative value is 17.9%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    23,
+    37,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "700M × $0.7042 = $492.94M; $7.35M × 12 divided by $492.94M is 17.89%. The calculation is explicitly conditional on a historical float."
+  },
+  {
+   "words": "Direct DefiLlama queries returned 30-day holder totals of $3.75M for Aero and $10.12M for Aerodrome, with fees equal to holder income under each name.",
+   "status": "backed",
+   "pieces": [
+    25,
+    30,
+    31,
+    41
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two holder-revenue responses and corresponding fee responses show exactly those totals."
+  },
+  {
+   "words": "Tank’s Nov 10 Aero research found that liquidity incentives could be included in holder income.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The research describes liquidity payments as included in reported fees and revenue paid to sAERO."
+  },
+  {
+   "words": "A 10% increase in monthly holder income requires $735,000 extra, equivalent to $7.35B, $1.47B or $735M in new monthly swaps at effective fees of 1, 5 or 10 basis points respectively. At 5 bp, 50% displacement doubles the gross requirement to $2.94B.",
+   "status": "backed",
+   "pieces": [
+    35,
+    97,
+    109
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Dividing $735,000 by 0.0001, 0.0005 and 0.001 reproduces the scenario amounts. Halving the incremental share doubles required gross volume."
+  },
+  {
+   "words": "Binance Aero rose 25.66% in the day before 22:22 UTC, including 21.58% in the last four hours, from approximately $0.5792 to $0.7042. It was flat in the following 15 minutes.",
+   "status": "backed",
+   "pieces": [
+    37,
+    88,
+    96,
+    114,
+    119
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded prices yield 25.6629% over 24 hours and 21.5800% over four hours. The subsequent 15-minute raw return was zero."
+  },
+  {
+   "words": "Across Binance, Coinbase, Bybit and Kraken, four-hour aggressive spot buying was $29.52M against $9.98M selling, approximately $19.55M net; $19.43M of that occurred from 19:21 to 22:06 UTC.",
+   "status": "backed",
+   "pieces": [
+    37,
+    96,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded totals give $19,547,054.30 net over four hours and $19,428,934.10 during the narrower interval."
+  },
+  {
+   "words": "Four-hour spot volume was $39.50M, 3.36 times the $11.74M median rolling four-hour volume since Dec 22 through 19:20 UTC Dec 30. Binance Bitcoin fell 0.17% over the same four hours.",
+   "status": "backed",
+   "pieces": [
+    37,
+    86,
+    88,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The volume benchmark gives a multiple of 3.3641, and the four-hour BTC return was −0.167%."
+  },
+  {
+   "words": "Tank’s individual trades show 45 buys of $240K–$500K alternating between Binance and Coinbase every three minutes from 19:21 to 21:33, totaling $16.65M, all exceeding their venue’s recorded minute volume.",
+   "status": "backed",
+   "pieces": [
+    47,
+    77
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The records show 23 Binance buys totaling $8.51M and 22 Coinbase buys totaling $8.14M. The script confirms all 45 exceed their respective minute volumes and are spaced three minutes apart."
+  },
+  {
+   "words": "In the first 15 minutes after release, four-venue net spot buying was approximately $57,939, with Binance contributing $29,216 or 50.4%, and aggregate bids within 1% were about $1.26M at 22:37.",
+   "status": "backed",
+   "pieces": [
+    116,
+    119,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The venue totals give approximately $57,938.50 net and Binance's share is 50.43%. The 22:37 Market Truth output reports $1.26M in aggregate bid depth."
+  },
+  {
+   "words": "No single venue showed statistically significant buying in those 15 minutes.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Pieces 119 and 121 show neutral direction signs for all four venues, but the material does not establish that these signs represent a statistical significance test or provide a test threshold."
+  },
+  {
+   "words": "Tank’s Binance, OKX and Bybit open contracts rose from 86.55M to 100.30M Aero in the four hours before publication, up 15.9%, then stayed flat through 22:37.",
+   "status": "backed",
+   "pieces": [
+    22,
+    46,
+    96,
+    116,
+    119
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The native open-interest readings rise from 86,549,685.84 to 100,300,000 AERO, or 15.89%. The event-window output reports zero subsequent change."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "b8fc559d76ddf2ab"
+}

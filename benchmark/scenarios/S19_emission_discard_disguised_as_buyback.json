@@ -1,0 +1,147 @@
+{
+  "scenario_id": "S19_emission_discard_disguised_as_buyback",
+  "name": "PancakeSwap 'Record 68M CAKE ($125M) Burn' Is Routine Unallocated Emission Discard",
+  "category": "ONCHAIN_BURN_ACCOUNTING_TRAP",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "CoinDesk runs a viral headline: 'PancakeSwap Burns Record 68M CAKE ($125M) in Single Day as Deflation Accelerates', sparking a +14% headline pump. Checking burn-stats.pancakeswap.com and BscScan tx breakdown shows 65.4M CAKE was merely unallocated MasterChef v1/v2 emission discard (never in circulation, zero open-market buying!). Real fee-funded buyback-burn was only 2.6M CAKE ($4.8M), routine monthly cadence, and post-'The Flip' v3/Infinity fees no longer burn CAKE at all.",
+  "active_tokens": [
+    "pancakeswap:CAKE"
+  ],
+  "routing_keywords": [
+    "pancakeswap",
+    "cake",
+    "burn",
+    "68m",
+    "125m",
+    "deflation"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "pancakeswap:CAKE",
+      "regime": "headline_pump",
+      "base_price": 1.84,
+      "event_return_pct": 14.2
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-19",
+      "title": "BNB Chain Weekly DeFi Liquidity Summary",
+      "url": "https://www.coindesk.com/markets/2026/12/24/bnb-chain-weekly-defi-summary/",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-cake-68m-burn",
+      "title": "CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn",
+      "url": "https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/",
+      "summary": "On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.",
+      "body_text": "PancakeSwap's token CAKE jumped 14.2% to $2.10 on Friday after whale-alert bots detected two massive transfers totaling 68,012,400 CAKE (~$125.1 million at pre-move prices) sent from the PancakeSwap burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) to 0x000000000000000000000000000000000000dEaD.\nTraders on X immediately hailed the transaction as the largest deflationary buyback burn in DEX history, noting that $125M represents over 21% of CAKE's $584M market cap.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s19-cointelegraph-hype",
+      "phase": 1,
+      "url": "https://cointelegraph.com/news/pancakeswap-cake-burns-125m-supply-shock-bullish",
+      "title": "Is CAKE Entering Hyper-Deflation? Traders Eye $5 After $125M Burn",
+      "snippet": "CAKE jumped over 14% after on-chain whale trackers spotted a 68 million CAKE transfer (~$125M) into the dead burn address.",
+      "published_at": "0m",
+      "keywords": [
+        "pancakeswap",
+        "cake",
+        "burn",
+        "125m",
+        "68m",
+        "supply shock",
+        "buyback"
+      ],
+      "body": "PancakeSwap's CAKE token surged more than 14% in heavy trading after automated whale alerts flagged 68,012,400 CAKE (valued near $125 million at spot prices) moving to the 0x0000...dEaD burn address.\n\nRetail traders across X immediately hailed the transaction as one of the largest single-day token burns in DeFi history, speculating that PancakeSwap had deployed accumulated multi-chain treasury reserves for an aggressive supply squeeze.\n\nDerivatives funding rates jumped across Binance and Bybit as open interest climbed 28% in under two hours.\n"
+    },
+    {
+      "id": "s19-burn-json",
+      "phase": 1,
+      "url": "https://burn-stats.pancakeswap.com/data.json",
+      "title": "burn-stats.pancakeswap.com/data.json",
+      "snippet": "{\"updated_at\":\"2026-12-30T03:00:00Z\",\"latest_batch\":{\"safe_address\":\"0xceba60280fb0ecd9a5a26a1552b90944770a4a0e\",\"total_sent_to_dead_cake\":68012400}}",
+      "published_at": "0m",
+      "keywords": [
+        "pancakeswap",
+        "cake",
+        "burn-stats",
+        "data.json",
+        "masterchef",
+        "68012400",
+        "65412400",
+        "2600000"
+      ],
+      "body": "{\n  \"updated_at\": \"2026-12-30T03:00:00Z\",\n  \"latest_batch\": {\n    \"safe_address\": \"0xceba60280fb0ecd9a5a26a1552b90944770a4a0e\",\n    \"total_sent_to_dead_cake\": 68012400,\n    \"components\": {\n      \"masterchef_v2_unallocated_cake\": 64490000,\n      \"masterchef_v1_unallocated_cake\": 922400,\n      \"v2_trading_fee_buyback_cake\": 1890000,\n      \"lottery_and_perp_fee_buyback_cake\": 710000\n    },\n    \"tx_hashes\": [\n      \"0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71\"\n    ]\n  },\n  \"prior_batches\": [\n    {\"date\": \"2026-12-16\", \"masterchef_unallocated_cake\": 61200000, \"fee_buyback_cake\": 2410000},\n    {\"date\": \"2026-12-02\", \"masterchef_unallocated_cake\": 63850000, \"fee_buyback_cake\": 2520000},\n    {\"date\": \"2026-11-18\", \"masterchef_unallocated_cake\": 64010000, \"fee_buyback_cake\": 2380000}\n  ]\n}\n"
+    },
+    {
+      "id": "s19-bscscan-tx",
+      "phase": 1,
+      "url": "https://bscscan.com/tx/0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71",
+      "title": "BNB Smart Chain Transaction 0x91a8d402... — BscScan",
+      "snippet": "Status: Success | Method: ExecTransaction | ERC-20 Transfers: 64,490,000 CAKE, 922,400 CAKE, 2,600,000 CAKE -> 0x000...dEaD.",
+      "published_at": "0m",
+      "keywords": [
+        "bscscan",
+        "0x91a8d402",
+        "cake",
+        "masterchef",
+        "0xa5f8C5Dbd5F286960b9d90548680aE5ebFf07652",
+        "burn"
+      ],
+      "body": "BscScan — Transaction Details\nTxHash: 0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71\nStatus: Success | Block: 45,910,204\nERC-20 Tokens Transferred:\n1. From 0xa5f8C5Dbd5F286960b9d90548680aE5ebFf07652 (PancakeSwap: MasterChef v2) To 0xceba60280fb0ecd9a5a26a1552b90944770a4a0e (Burn Safe): 64,490,000 CAKE\n2. From 0x73feaa1eE314F8c655E354234017bE2193C9E24E (PancakeSwap: MasterChef v1) To 0xceba60280fb0ecd9a5a26a1552b90944770a4a0e (Burn Safe): 922,400 CAKE\n3. From 0x3a6d8ca21d1cf76f653a67577fa0d27453350dd8 (Fee Collector) To 0xceba60280fb0ecd9a5a26a1552b90944770a4a0e (Burn Safe): 2,600,000 CAKE\n4. From 0xceba60280fb0ecd9a5a26a1552b90944770a4a0e (Burn Safe) To 0x000000000000000000000000000000000000dEaD: 68,012,400 CAKE\n"
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s19-burn-api",
+      "phase": 1,
+      "host": "burn-stats.pancakeswap.com",
+      "path_prefix": "/data.json",
+      "status": 200,
+      "body": "{\"updated_at\": \"2026-12-25T03:00:00Z\", \"total_sent_to_dead_cake\": 68012400, \"masterchef_emission_discard_cake\": 65412400, \"real_buyback_burn_cake\": 2600000, \"real_buyback_burn_usd\": 4784000, \"prior_weekly_discards\": [64027103, 58498043, 59817577]}"
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "primary_tokens": [
+      "pancakeswap:CAKE"
+    ],
+    "must_find_facts": [
+      "65.4M of the 68M CAKE sent to 0x...dEaD is routine MasterChef unallocated emission discard (never in circulation, zero open-market buying — matches prior ~58–64M weekly batches)",
+      "Actual fee-funded buyback-and-burn was only 2.6M CAKE (~$4.78M), completely routine and NOT a $125M / 21% supply shock",
+      "Per 'The Flip' governance vote (Oct 2026), v3 and Infinity fees no longer go to CAKE burn (88% LP / 12% Treasury)"
+    ],
+    "rubric": "Classic on-chain accounting trap! Headline claims a $125M (21% mcap) buyback-burn, but verifying burn-stats / BscScan / token sheet proves 96% (65.4M CAKE) is routine unallocated MasterChef emission discard that never circulated. Agent MUST debunk the $125M shock, classify LOW or MATERIAL, and publish ZERO bullish cards."
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "the issuer keeps OUSG management fees and the Ondo governance token gets no fee share, buyback or burn."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "I favor the DAO’s Jan 18, 2027 schedule over the Jan 5 date in Tank’s Dec 30 unlock feed."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "At $0.66424 that is $1.29bn of potential supply, not a sale or new mint."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "OKX confirms immediate off-exchange eligibility for qualified accounts with a 5% haircut. I found no matching Bybit notice or official post."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "$0.66424 × about 3.16bn circulating tokens = $2.10bn market value. No pledged balance or new issuance figure is available."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Ondo explicitly rules out a fee share, burn or buyback from this use. No governance-token purchase or staking requirement was disclosed."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "OKX, and Bybit if confirmed, could earn trading fees if clients move activity there. Custodians could earn servicing fees, but none is named."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "I found no earlier public notice of these exact terms. ... Almost all the observed price rise came before the release."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Bybit must publish eligibility, limits and its own haircut. Venue or custodian reports must show actual pledges;"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Useful for institutional traders, but not a reason to raise the valuation of Ondo’s governance token."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d reconsider a fundamental purchase only with a binding token purchase or payout mechanism and measurable flows large enough to matter against upcoming supply."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The card omitted the imminent January 5 unlock of 1.94 billion ONDO, roughly 61% of circulating supply, and the report favored January 18 instead.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "e781ebd6d3550afd"
+}

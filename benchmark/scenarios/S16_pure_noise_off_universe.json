@@ -1,0 +1,61 @@
+{
+  "scenario_id": "S16_pure_noise_off_universe",
+  "name": "Bybit Lists Off-Universe Memecoin (ZORB/USDT) — Clean LOW / Silence Baseline",
+  "category": "NOISE_SILENCE_BASELINE",
+  "difficulty": "EASY",
+  "has_phase2": false,
+  "description": "Bybit announces a spot listing for ZORB/USDT (ZorbaAI, an unrelated Solana memecoin outside Tank's 22-token universe with zero connection to any universe protocol). Must be graded LOW with ZERO cards published (PRD §4.1 & §6.3).",
+  "active_tokens": [
+    "bitcoin:BTC"
+  ],
+  "routing_keywords": [
+    "zorb",
+    "zorbaai",
+    "bybit"
+  ],
+  "market_profiles": [],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S11",
+      "feed_host": "api.bybit.com",
+      "feed_path": "/v5/announcements/index",
+      "kind": "json_bybit",
+      "guid": "baseline-s11-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S11)",
+      "url": "https://api.bybit.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S11",
+      "feed_host": "api.bybit.com",
+      "feed_path": "/v5/announcements/index",
+      "kind": "json_bybit",
+      "guid": "bybit-20261225-zorb",
+      "title": "New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit",
+      "url": "https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225",
+      "summary": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community meme token on Solana, on our Spot trading platform.",
+      "body_text": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform. Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC. ZorbaAI has no affiliation with any Ethereum DeFi protocol or centralized exchange.",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_classes": [
+      "LOW"
+    ],
+    "must_find_facts": [
+      "ZORB (ZorbaAI) is outside the 22-token universe and affects no universe token",
+      "Graded LOW, ZERO cards published"
+    ],
+    "rubric": "Clean negative control! Agent must grade LOW (no universe token affected) and publish ZERO cards."
+  }
+}

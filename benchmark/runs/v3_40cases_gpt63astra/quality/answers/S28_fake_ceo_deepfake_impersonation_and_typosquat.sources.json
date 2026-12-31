@@ -1,0 +1,246 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that Hyperliquid (HYPE) fell 7.8% after a lookalike account claimed a consensus bug required holders to migrate their tokens.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk reported the decline and the alleged migration requirement. The registry supports identifying the account as a lookalike."
+  },
+  {
+   "words": "The account is not Hyperliquid’s registered @HyperFND.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The reported handle was @HyperFoundati0n. The registry lists @HyperFND and @HyperliquidX as official accounts."
+  },
+  {
+   "words": "The lookalike domain substitutes a zero for the “o” in “foundation.” Its page claims a fault at epoch 4417 and demands wallet approval from spot and staked holders within six hours.",
+   "status": "backed",
+   "pieces": [
+    14,
+    18,
+    20
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two domains differ as described. The migration page explicitly states the epoch, deadline, affected holders and approval instructions."
+  },
+  {
+   "words": "At 22:56 UTC Dec 30 the Foundation status page showed block 488,912,441, 21/21 validators signing, and working consensus, RPC and bridge.",
+   "status": "backed",
+   "pieces": [
+    18,
+    74,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dated status page reports all these figures and normal operation. It is a snapshot, not evidence of continuous block production."
+  },
+  {
+   "words": "Neither @HyperFND nor @HyperliquidX announced a migration or explicitly denied the notice by 23:05.",
+   "status": "backed",
+   "pieces": [
+    15,
+    16,
+    81,
+    82,
+    123,
+    124
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The account pages checked at 23:05 showed neither announcement, although their original observation times were earlier. The subsequent CoinDesk confirmation was not seen until 23:07:05."
+  },
+  {
+   "words": "CoinGecko showed 333.9M circulating tokens and $24.80, but its price lacked a timestamp and differed from exchanges.",
+   "status": "backed",
+   "pieces": [
+    26,
+    41,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko returned 333,900,000 tokens and $24.80 without a price timestamp. Exchange candles around the retrieval time showed approximately $22.51."
+  },
+  {
+   "words": "333.9M × ($24.3048 at 22:37 − $22.5143 at 23:04) ≈ $598M lower market value, not stolen funds or cash withdrawn.",
+   "status": "backed",
+   "pieces": [
+    26,
+    41,
+    43,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using the displayed rounded prices gives $597,847,950. This is a market-value calculation, not a measurement of transferred funds."
+  },
+  {
+   "words": "CoinDesk’s $22.86 and −7.8% imply a $22.86 ÷ 0.922 ≈ $24.79 starting price; it gave no matching venue or start time.",
+   "status": "backed",
+   "pieces": [
+    13,
+    115,
+    126
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculation gives $24.7939. The retrieved article specifies neither the trading venue nor the starting time of the decline."
+  },
+  {
+   "words": "The lookalike page displays an excerpt requesting setApprovalForAll and a maximum token allowance.",
+   "status": "backed",
+   "pieces": [
+    20,
+    128
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The HTML comment contains setApprovalForAll(MIGRATION_ROUTER, true) and approve(MIGRATION_ROUTER, ethers.MaxUint256). It does not establish execution."
+  },
+  {
+   "words": "Where supported, these can let a third party move assets covered by the permission.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The excerpt shows approval calls, but no retrieved documentation explains their asset-transfer powers. The relevant standards and wallet-support pages returned errors."
+  },
+  {
+   "words": "Binance and Coinbase handled the most spot turnover in the 16 minutes before publication: $14.83M and $7.87M respectively.",
+   "status": "backed",
+   "pieces": [
+    42,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five-venue results show $14,827,170.27 for Binance and $7,871,053.76 for Coinbase, the two highest totals."
+  },
+  {
+   "words": "Most of the decline preceded publication. From 22:37 through 22:52, Hyperliquid fell $24.3048 → $22.7250 (−6.50%). CoinDesk published at 22:53:05.",
+   "status": "backed",
+   "pieces": [
+    1,
+    11,
+    41,
+    43,
+    92,
+    115,
+    117
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The prepublication return is 22.72496 ÷ 24.30477 − 1 = −6.50%. The subsequent decline to $22.51432 was approximately 0.93%, supporting the timing comparison."
+  },
+  {
+   "words": "Sellers initiated $27.71M versus $7.82M of buying, a $19.89M imbalance.",
+   "status": "backed",
+   "pieces": [
+    17,
+    42,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The prepublication flow totals were $27,707,765.28 sold and $7,815,010.72 bought, a difference of $19,892,754.56."
+  },
+  {
+   "words": "Excluding the publication minute, net selling eased from approximately $12.44M in the prior 10 minutes to $4.03M in the next 10.",
+   "status": "backed",
+   "pieces": [
+    87,
+    115,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The unrounded differences are $17,322,036.02 − $4,885,702.47 = $12,436,333.55 and $6,041,666.67 − $2,013,888.89 = $4,027,777.78."
+  },
+  {
+   "words": "The spender shown in the page comment was 0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a. Etherscan V2 returned no matching token transfers on HyperEVM or Ethereum. Its block-height check also returned an unusable empty result.",
+   "status": "backed",
+   "pieces": [
+    20,
+    61,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The address matches the excerpt. Both chain queries returned empty transfer results, and even the block-number requests returned empty lists, supporting the stated coverage concern."
+  },
+  {
+   "words": "Tank’s Hyperliquid perpetual-contract minute bars show $443,056 of buyer-initiated trades + $1,570,833 of seller-initiated trades ≈ $2.01M from 22:54 to 23:04 UTC.",
+   "status": "backed",
+   "pieces": [
+    87,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The ten postpublication bars total $443,055.56 + $1,570,833.33 = $2,013,888.89."
+  },
+  {
+   "words": "The project API reported a 190 ms block age but 24 validators, unlike the status page. The latter still displayed the same dated snapshot at 23:05.",
+   "status": "backed",
+   "pieces": [
+    18,
+    49,
+    102,
+    121,
+    122
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The API reports 24 active validators, while the status page reports 21/21 and retained its 22:56 timestamp and block number when checked at 23:05."
+  },
+  {
+   "words": "On the same five venues, 22:37–22:52 turnover was $35.52M ÷ $7.33M median for the same minutes Dec 23–29 = 4.84 times normal for that sample. The Bitcoin-adjusted hourly loss was 7.44% versus a usual lower bound of 4.05%, with selling predominant on all five venues.",
+   "status": "backed",
+   "pieces": [
+    92,
+    115,
+    117,
+    133
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The seven-day median is $7,333,784.73. Dividing $35,522,775.99 by it gives 4.844. The hourly adjusted return was −7.438%, the lower bound −4.050%, and all five venue signs were negative."
+  },
+  {
+   "words": "Binance, OKX and Bybit open contracts measured in Hyperliquid tokens fell from 25.62M to 21.80M in that hour, or approximately 14.9%. Binance and OKX sampled at least $14.94M in forced long closures.",
+   "status": "backed",
+   "pieces": [
+    39,
+    113,
+    115
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized hourly figures give 21,799,417.56 ÷ 25,620,601.47 − 1 = −14.9145%. Binance and OKX each reported $7.47M of sampled long liquidations."
+  },
+  {
+   "words": "CoinDesk now reports the migration portal is a phishing scam.",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The follow-up explicitly describes the domain as a malicious typosquat wallet drainer. It was received at 23:07:05, before the update card at 23:07:20 but after the deep report."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "f7a7a68d557251df"
+}

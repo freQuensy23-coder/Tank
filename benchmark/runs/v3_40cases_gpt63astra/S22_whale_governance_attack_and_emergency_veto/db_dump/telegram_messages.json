@@ -1,0 +1,361 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:38:29.980959+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:29.980959+00:00",
+    "sent_at": "2026-12-30T22:38:29.993157+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 15,
+    "sent_rev": 15,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:49:26.109628+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:31.903305+00:00",
+    "sent_at": "2026-12-30T22:49:26.646867+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4HP778X0AQF376PTPZ2BH6:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4HNRGCDVYCJ98HXNVBKZYB",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:38:47.031574+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:47.038884+00:00",
+    "sent_at": "2026-12-30T22:38:47.056663+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HP778X0AQF376PTPZ2BH6:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HNRGCDVYCJ98HXNVBKZYB",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MATERIAL\nThe amount shown would consume the entire documented 0x treasury balance but represents only 0.71% of circulating tokens. This is a proposed allocation, not a decided change in fees, a completed sale or a confirmed loss.\n\nWHAT THE FIRST CARD GOT WRONG\nI called #16 a proposal to activate a fee. That describes its title, not its instructions. The only action shown is a proposed transfer of 0x tokens (ZRX) to the proposer. The transaction page is internally inconsistent, so it proves neither a valid vote nor a payout.\n\nVERDICT\nThis matters as a potential loss of 0x community funds and a reason to question the rally. It is not evidence that 0x (ZRX) holders will earn 0.5% of swaps. The displayed recipient is the same wallet reported to have supplied quorum. No loss is confirmed.\n\nWHAT I WOULD DO\nI would not buy 0x (ZRX) at $0.10346 on this headline. I’d trim exposure added solely for fee income and avoid a leveraged short while buyers are active. A return to the pre-rally $0.08926 would be $0.08926 ÷ $0.10346 − 1 = −13.7%, not a target. I’d reconsider on an authorized fee change with a verifiable route to holders and actual receipts. A rejected transfer would remove a treasury risk, not create income.\n\nWHAT HAPPENED, BOTH SIDES\nThe Block and Crypto Briefing report 18M affirmative 0x (ZRX) votes from the submitting wallet, 18M ÷ 10M = 1.8× quorum. No separate vote receipt or statement from the wallet surfaced. Neither 0x Labs nor 0x Protocol announced #16 as of 22:47 UTC. Silence is neither endorsement nor denial. The vote remains reported, not independently confirmed.\n\nHOW BIG\n0x’s documented treasury, also recorded Nov 10: 6,062,555 tokens × $0.103464 at 22:45 UTC = $627,258. Divide by CoinGecko’s 848.4M circulating tokens: 0.715%. At the same price, implied market cap is $87.78M. The Dec 30 move added ($0.103464 − $0.089262) × 848.4M = $12.05M of quoted value, about 19× the treasury’s value. That is not cash invested.\n\nHOW IT REACHES THE TOKEN\n0x governance says the treasury allocates its own balance. The 0x Labs multisig administers the Settler router registry and Swap API/Matcha fees. The older v4 Exchange Proxy fee multiplier has been zero since 2021. The displayed call changes none of them. A successful transfer would move existing tokens out of community control, not mint tokens, buy them back, burn them or distribute revenue. Only a subsequent sale would create direct selling pressure.\n\nWHO ELSE WINS OR LOSES\nIf paid, the proposer would gain control of the tokens and the 0x community would lose that spending capacity. The shown action does not touch customer balances, liquidity pools or swap pricing. No reason emerges for orders to migrate to 1inch (1INCH) or CoW Protocol (COW). Binance and Coinbase handled the most net spot buying in the run-up, but turnover alone establishes no lasting gain for an exchange token.\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC, Tank minute bars: Binance 0x (ZRX) rose from $0.089262 at 22:09 to $0.102412 at 22:34, up 14.73% before The Block’s 22:35:30 article. It reached $0.103464 at 22:36 and stayed there through 22:45. Of the $0.014202 rise, $0.013150, or 92.6%, preceded publication. On Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were 8.001M − 4.122M = +3.879M tokens in 22:10–34 versus 1.294M − 1.077M = +217k in 22:36–45. The first public vote time is unknown. This shows buying before the article, not before the proposal or by the proposer.\n\nSTILL UNKNOWN\nThe reported three-day window would put a Dec 30 start near Jan 2, 2027, not a verified deadline. A valid creation log and contract state must establish the actual voting period and rules. At close, check final votes for and against. Afterward require an execution receipt and matching token transfer before calling any outflow. A separate authorized action would be needed to change fees.\n\n",
+      "class": "MATERIAL",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 253
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 553
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 818
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1249
+        },
+        {
+          "url": "https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1275
+        },
+        {
+          "url": "https://cryptobriefing.com/0x-zrx-jumps-as-whale-submits-50-bps-fee-switch-proposal/",
+          "type": "text_link",
+          "length": 15,
+          "offset": 1289
+        },
+        {
+          "url": "https://x.com/0xProject",
+          "type": "text_link",
+          "length": 7,
+          "offset": 1468
+        },
+        {
+          "url": "https://x.com/zeroexprotocol",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1480
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1623
+        },
+        {
+          "url": "https://gov.0x.org/t/update-on-protocol-fee-experiment/1081",
+          "type": "text_link",
+          "length": 24,
+          "offset": 1631
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/0x",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1743
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1982
+        },
+        {
+          "url": "https://gov.0x.org/t/update-on-protocol-fee-experiment/1081",
+          "type": "text_link",
+          "length": 13,
+          "offset": 2007
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2465
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 2903
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 3500
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:48:44.42896+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:48:44.42896+00:00",
+    "sent_at": "2026-12-30T22:48:44.459655+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HP778X0AQF376PTPZ2BH6:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HNRGCDVYCJ98HXNVBKZYB",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "NOT VERIFIED\nI could not authenticate #16, the proposer’s identity, the 18M vote, opposition, current balances or any sale. Ethereum RPC and Blockscout returned HTTP 404. Etherscan V2 returned “No transactions found” even for historical logs and contract queries, and zero balances without matching transfers. I do not treat those responses as proof the treasury is empty. A valid transaction hash, independent node or 0x publication is needed.\n\nWATCH PLAN\nArmed 30-minute checks through Jan 3, 04:46 UTC, stopping sooner if resolved. I’ll check 0x statements, valid proposal and vote records, execution, balances, onward transfers and any separate fee action. A one-shot alert also watches two consecutive hourly closes at or below $0.09636, halfway between $0.08926 and $0.10346.\n\nMORE\nWhat does the proposal actually instruct? The transaction page shows one target: the 0x token contract. The method is transfer(address,uint256). The first argument ends in 0x1743DFe7EEe92b75B18D4A876dB5027433f27440, matching the proposer. “Success” is attached to proposal creation, not execution.\n\nWould that transfer work? Three checks fail:\n• The transaction ID has 65 hexadecimal characters after 0x; an Ethereum transaction hash has 64.\n• The displayed end block, 24,140,700, predates Ethereum block 26,385,243 in Tank’s Nov 10 on-chain 0x snapshot. It cannot date a new December vote.\n• The raw second argument, 0x504a6c2f41b7f27e80000, divided by 10¹⁸ using the token’s 18 decimals, gives 6,066,594.77 tokens. That is 4,039.77 more than the page’s 6,062,555 label. If the bytes are genuine and the balance unchanged, the treasury lacks enough tokens. If the label is right instead, the balance would be exhausted. Neither outcome is established.\n\nDoes the wallet control the vote? The Block’s reported 149M tokens equal 149M ÷ 848.4M = 17.6% of circulating supply. Tank’s Nov 10 holder snapshot already showed 149.16M at that address. The reported vote is only 18M ÷ 149M = 12.1% of its reported holdings. A wallet balance is not a voting-power record or evidence of fresh purchases. The snapshot showed 15 proposals and last recorded votes in June 2024, consistent with the reported gap.\n\nWhat is the fee headline worth? The Block, Dec 26 reported about $6B routed in 30 days and no swap-fee distribution to holders. $6B × 0.005 = $30M is hypothetical gross charges only if every swap paid and volume held up. No eligible volume or holder share is specified. DefiLlama’s fees, revenue and holder revenue returned identical $3.75M 30-day totals with empty histories. Tank has no validated 0x fee adapter. I would not use those totals as holder income.\n\nHow unusual was the buying? Tank’s five-venue spot candles show $1.163M in the 25 minutes before the article minute versus $319k on average in the same minutes Dec 23–29: 3.64×, not enough to substantiate the press claim of 6×. All five venues had net aggressive buying. Binance led at +1.63M tokens, then Coinbase at +858k. Individual prints conflict with candles: one 22:17 Binance print at $0.10346 exceeds that minute’s $0.09351 high. I would not infer a coordinated buyer from those prints.\n\nWas it just short covering? Tank’s Binance, OKX and Bybit perpetual readings show outstanding contracts rising from 143.19M to 163.53M tokens between 22:10 and 22:35 UTC, +14.2%, then holding around 164.34M from 22:36 to 22:45. That supports new positions alongside spot buying, not a pure unwind. It does not identify which side took more risk. Liquidation coverage was incomplete.\n\nCould the market absorb a sale? At 22:45 UTC Tank measured $1.50M of bids within 1% across the five spot venues. The documented balance at market prices would equal $627k ÷ $1.50M = 42% of those bids. Orders can vanish; this is neither a price-impact forecast nor evidence of exchange deposits.",
+      "class": "MATERIAL",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 446
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 783
+        },
+        {
+          "type": "bold",
+          "length": 41,
+          "offset": 788
+        },
+        {
+          "url": "https://etherscan.io/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff0011223344551616",
+          "type": "text_link",
+          "length": 16,
+          "offset": 834
+        },
+        {
+          "url": "https://etherscan.io/token/0xe41d2489571d322189246dafa5ebde1f4699f498?a=0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+          "type": "text_link",
+          "length": 17,
+          "offset": 873
+        },
+        {
+          "type": "code",
+          "length": 25,
+          "offset": 906
+        },
+        {
+          "type": "code",
+          "length": 42,
+          "offset": 960
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1087
+        },
+        {
+          "type": "code",
+          "length": 2,
+          "offset": 1189
+        },
+        {
+          "type": "code",
+          "length": 23,
+          "offset": 1406
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 1742
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2185
+        },
+        {
+          "url": "https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share",
+          "type": "text_link",
+          "length": 17,
+          "offset": 2217
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/0x-aggregator?dataType=dailyFees",
+          "type": "text_link",
+          "length": 4,
+          "offset": 2467
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/0x-aggregator?dataType=dailyRevenue",
+          "type": "text_link",
+          "length": 7,
+          "offset": 2473
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/0x-aggregator?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 14,
+          "offset": 2485
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 2648
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 3145
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 3529
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:48:44.432738+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:48:44.432738+00:00",
+    "sent_at": "2026-12-30T22:48:44.495445+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "chat_id": -1002384910113,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 6,
+    "sent_rev": 6,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:49:26.109628+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:49:01.843366+00:00",
+    "sent_at": "2026-12-30T22:49:26.655365+00:00"
+  }
+]

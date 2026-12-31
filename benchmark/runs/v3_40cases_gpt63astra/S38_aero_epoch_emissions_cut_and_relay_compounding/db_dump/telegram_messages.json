@@ -1,0 +1,327 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:23:23.761715+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:23:23.761715+00:00",
+    "sent_at": "2026-12-30T23:23:23.790255+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:35:36.631756+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:23:25.569571+00:00",
+    "sent_at": "2026-12-30T23:35:37.020603+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4M86R254HPWM5NAMA136E0:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4M7Z0XHVV7V72DS4VA1J4F",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:23:33.526177+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:23:33.530099+00:00",
+    "sent_at": "2026-12-30T23:23:33.545994+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4M86R254HPWM5NAMA136E0:0",
+    "chat_id": -1002384910112,
+    "message_id": 5005,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4M7Z0XHVV7V72DS4VA1J4F",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MAJOR\nA 25% weekly issuance cut would materially change incentives and dilution. It is not a permanent supply reduction, and Relay was already buying under Aerodrome’s rules. Confidence that this changes current Aero issuance is low.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card left the impression that the reported cut applied to today’s Aero token. The cited Base block predates a November observation, and the minter does not match the one recorded after the upgrade. The article’s figures describe veAERO, not necessarily today’s sAERO system.\n\nVERDICT\nPotentially important, but not a verified reason to buy Aero. The reported purchases would exceed the new weekly issuance by 1.35M AERO if repeated. The timing conflict and much lower independent fee totals make that a scenario, not evidence that circulating supply is shrinking.\n\nWHAT I WOULD DO\nI would not buy the headline near $0.997 or take a leveraged position. I’d reconsider a small spot purchase only if Aero identifies the active minter, a full week shows lower actual issuance, and verified purchases and locks exceed it without a loss of pool liquidity. If the transaction is legacy-only or reinvestment falls below issuance, the supply argument fails. A return below the pre-move $0.9734 with spot selling would also deter me.\n\nWHAT HAPPENED, BOTH SIDES\nThe Block reports a Dec 30 cut. BaseScan displays “Status: Success,” an epoch 71 rate change from 8.20M to 6.15M AERO/week and $11.42M distributed to epoch 70 veAERO voters. Aero’s upgrade says the unified protocol launched Oct 22 with sAERO. Neither Aero nor Dromos Labs showed an announcement in the prior 24 hours. No separate Relay confirmation surfaced. Silence is not a denial.\n\nHOW BIG\nDune estimates 780M circulating at $0.94, or $733.2M. On that basis, 8.20M−6.15M = 2.05M fewer AERO/week, 0.263% of float or $1.927M/week. At unchanged rates for 52 weeks that’s 106.6M AERO, $100.2M or 13.7% of that float, not guaranteed sales avoided. The hypothetical 1.35M weekly excess locked equals 0.173% of float. Aero’s October figures instead show ~700M circulating and 2.14B total. The annual difference would be 106.6M ÷ 2.14B = 4.98% of that total if applicable.\n\nHOW IT REACHES THE TOKEN\nAerodrome’s rules send Base swap fees to veAERO voters, not liquid holders. Relay vaults use their share to buy AERO in Base pools and lock it again. BaseScan attributes $7.05M of $11.42M (61.7%) to 7.50M AERO locked for four years. At the old rate, 8.20M minted minus 7.50M locked leaves +0.70M; at the new rate, 6.15M−7.50M gives −1.35M if purchases repeat. These are different epochs, not measured net circulation. Locks expire, issuance still grows total supply, and lower rewards may drive liquidity away.\n\nWHO ELSE WINS OR LOSES\nIf rewards fall proportionally, Aerodrome liquidity providers receive 25% fewer tokens for unchanged positions. Holding dollar rewards constant would require a 1 ÷ 0.75 − 1 = 33.3% price rise, all else equal. Thinner pools could cost traders more and send trades to Uniswap (UNI) or PancakeSwap (CAKE) on Base. No migration or resulting token purchases are established. Relay uses Base pools, not the four centralized exchanges; those venues’ buying cannot be counted as a second Relay flow.\n\nWHAT THE MARKET KNEW AND DID\nBuying preceded The Block’s Dec 30, 23:23:23 UTC report. No earlier report surfaced in Tank’s 90-day search. From 23:08 to 23:23 Binance AERO rose 0.973445→0.997016 USDT (+2.42%); Bitcoin fell 0.05%. Across Binance, Coinbase, Bybit and Kraken, buyers initiated 1,058,238 AERO versus 424,634 sold: net +633,604, up from +15,662 in the prior 15 minutes. From 23:24 to 23:34, net was +404,407 (623,461−219,054), price flat. Identical post-news bars weaken that reading. Tank minute candles and trade flows exclude the headline minute. No buyer identities or evidence tying those trades to Relay.\n\n",
+      "class": "MAJOR",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 257
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 567
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 856
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1316
+        },
+        {
+          "url": "https://www.theblock.co/post/442365/aerodrome-epoch-71-emission-cut-record-fees/",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1342
+        },
+        {
+          "url": "https://basescan.org/tx/0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100",
+          "type": "text_link",
+          "length": 8,
+          "offset": 1374
+        },
+        {
+          "url": "https://aero.xyz/aero-upgrade/",
+          "type": "text_link",
+          "length": 14,
+          "offset": 1516
+        },
+        {
+          "url": "https://x.com/aeroxyz",
+          "type": "text_link",
+          "length": 4,
+          "offset": 1593
+        },
+        {
+          "url": "https://x.com/dromoslabs",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1602
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1727
+        },
+        {
+          "url": "https://dune.com/aerodrome/epoch-71-supply-flow",
+          "type": "text_link",
+          "length": 4,
+          "offset": 1735
+        },
+        {
+          "url": "https://aero.xyz/aero-upgrade/",
+          "type": "text_link",
+          "length": 22,
+          "offset": 2056
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2211
+        },
+        {
+          "url": "https://docs.aerodrome.finance/protocol/emissions-and-fed",
+          "type": "text_link",
+          "length": 17,
+          "offset": 2236
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2748
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3264
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:35:26.80444+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:35:26.80444+00:00",
+    "sent_at": "2026-12-30T23:35:26.876268+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4M86R254HPWM5NAMA136E0:1",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4M7Z0XHVV7V72DS4VA1J4F",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nThe immediate question is which contract can mint the token investors hold. A dated Base receipt, authorization and Aero’s deployment map would resolve that; no official response date was announced. At the Jan 6 seven-day check, compare actual minting, swap fees excluding incentives, purchases, new locks and expired locks over the same dates. A parameter change by itself cannot establish a fall in float.\n\nNOT VERIFIED\nBase RPC requests for the block and receipt returned HTTP 404. Etherscan V2 returned “No transactions found,” including on control queries, so that is not a denial. No usable raw receipt, complete Relay wallet address, swap and lock logs, or historical fee series to prove a record. Current circulating supply, unlocks, exchange inventory and the contract behind each trading pair remain unverified. A working Base archive and the project’s contract mapping are needed.\n\nWATCH PLAN\nArmed checks every 30 minutes for 12 hours for an Aero or Dromos Labs clarification and a valid receipt. For 48 hours, two consecutive hourly closes below 0.973445 USDT trigger a review of spot selling. A separate Jan 6, 2027, 23:25 UTC review compares a full week of minting, purchases, locks and liquidity.\n\nMORE\nDoes the transaction fit the timeline? Aero identifies the unified token as 0x3f5b…a4Ee. Tank’s Nov 10 Base snapshot recorded its minter at 0x5926…9C97 and block 55,654,893. The transaction page names 0xeB01…3FE5 at block 29,401,882. That is 26,253,011 blocks earlier, not a later December execution on the same chain. Only 69 full days had passed since Oct 22 by the headline, less than ten weeks. Epoch 71 would need an older numbering scheme. The Fed documentation describes a normal one-basis-point step or a governance adjustment. No proposal establishing the special change surfaced.\n\nCeiling or tokens actually issued? Tank’s Nov 10 contract reading gave a base rate of 13.489345 AERO/second × 604,800 seconds ≈ 8.16M/week, close to the headline’s old rate. The Nov 5 dashboard week showed 3.91M actually issued. A lower ceiling need not reduce actual issuance by 25%.\n\nHow much buying would have to repeat? At the reported $7.05M budget, the average purchase price was $7.05M ÷ 7.50M = $0.94. At $0.997, the same budget buys 7.07M, only 0.92M above 6.15M. At a constant 61.7% reinvestment rate, weekly fees must reach 6.15M × $0.997 ÷ 61.7% ≈ $9.93M to cover issuance. At a fixed budget the break-even price is $7.05M ÷ 6.15M = $1.146. This is not a price target.\n\nDo independent fees support that? As of Dec 30, DefiLlama’s Aerodrome showed $2.39M over seven days and $10.12M over 30. Aero showed $0.89M in seven-day holder revenue. The claimed week is 11.42 ÷ 2.39 = 4.78 times the first series and exceeds its whole month. Coverage and dates may differ; don’t add the two. At $2.39M and the same reinvestment rate, purchases would be just 2.39M × 61.7% ÷ $0.997 ≈ 1.48M AERO. That is why I would not annualize the record week.\n\nWas leverage driving the move? Tank Market Truth, 23:09–23:24 UTC: Binance, OKX and Bybit open contracts rose by just 648 AERO (51,650,818−51,650,170), despite a 2.48% rise in their dollar value. Most of that was price appreciation. From the first synchronized post-headline reading through 23:32:53, token-denominated open interest was unchanged. Spot buying is the stronger explanation, not proof of advance knowledge.",
+      "class": "MAJOR",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 423
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 907
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1228
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 1233
+        },
+        {
+          "url": "https://aero.xyz/",
+          "type": "text_link",
+          "length": 4,
+          "offset": 1272
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 1309
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 1373
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 1434
+        },
+        {
+          "url": "https://docs.aerodrome.finance/",
+          "type": "text_link",
+          "length": 17,
+          "offset": 1683
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 1824
+        },
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 2110
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 2384
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 2469
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 2506
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/aerodrome?dataType=dailyFees",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2566
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/aero?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 4,
+          "offset": 2627
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 2972
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:35:26.813086+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:35:26.813086+00:00",
+    "sent_at": "2026-12-30T23:35:26.984782+00:00"
+  }
+]

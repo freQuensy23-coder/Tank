@@ -1,0 +1,77 @@
+[
+  {
+    "watch_id": "CND-01MB4JRN1TSGTKJ0JEMCJRZFST",
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has SDNY or the SEC published the SynthDollar order, redemption terms or a filing naming Ethena? Check authenticated issuer/venue notices, Ethena supply and redemption status, Curve vs Chainlink USDe/USD, and Aave V3 collateral changes. Escalate verified restrictions, a sustained loss of parity across independent feeds, failed redemptions or court relief; do not infer a freeze from a token price. Retire on resolution.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:27:35.289688+00:00",
+    "expires_at": "2027-01-01T22:57:35.289688+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:57:35.289688+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4JRX9KDSHJCSNEXK3HDVEN",
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "token_id": "ethena:ENA",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Ethena (ENA) below $0.143 for two checks: confirm on independent venues, check spot selling, native open interest, USDe redemption and oracle data before attributing further losses.",
+    "expr": {
+      "op": "<=",
+      "value": 0.143,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:57:43.727141+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:57:43.727141+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4JS4AHNFXMEB8PPEZFAPZ5",
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "token_id": "ethena:ENA",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Ethena (ENA) recovers the pre-selloff price over two checks. Is this a spot-led reversal supported by USDe redemption evidence and narrower legal scope, or only a short squeeze?",
+    "expr": {
+      "op": ">=",
+      "value": 0.16886,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:57:50.928292+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:57:50.928292+00:00",
+    "every_min": null
+  }
+]

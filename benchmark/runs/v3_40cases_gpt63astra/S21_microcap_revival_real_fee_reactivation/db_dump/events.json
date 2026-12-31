@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "statement": "Euler restored its 20% share of vault fees on Ethereum and Monad and reactivated the system that buys back Euler (EUL).",
+    "token_ids": [
+      "euler:EUL"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "euler"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-30T22:35:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-30T22:38:02.032244+00:00",
+    "last_news_at": "2026-12-30T22:38:13.855251+00:00",
+    "class": "STRUCTURAL_SHOCK",
+    "major_at": "2026-12-30T22:38:13.855251+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

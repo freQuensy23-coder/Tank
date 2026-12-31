@@ -1,0 +1,96 @@
+[
+  {
+    "watch_id": "CND-01MB4G4RRKNJ2XTRNP6JQNM5HY",
+    "event_id": "EVT-01MB4G0PZNHGF621HF6Z3MBTGR",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Check the announced March 25, 2027 public comment deadline for the synthetic dollar proposal. Verify any correction (90 days from Dec 30 is March 30), extension and Section IV.B changes. This is not an effective date.",
+    "expr": null,
+    "source_id": "S03",
+    "due_at": "2027-03-25T00:00:00+00:00",
+    "expires_at": "2027-03-25T02:00:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:11:46.579645+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GCGTP82EN295Q2QCM60SF",
+    "event_id": "EVT-01MB4G0PZNHGF621HF6Z3MBTGR",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Ethena or its founder addressed the joint US proposal, changed US distribution, or published USDe supply, reserve, peg or redemption data showing stress? Check the Federal Register, CFTC and Treasury for a correction or scope change to Section IV.B, and compare with Ethena’s spot flows and open interest. Report only a verified change that affects the investment decision; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:16:00.597361+00:00",
+    "expires_at": "2026-12-31T22:16:00.597361+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:16:00.597361+00:00",
+    "every_min": 60
+  },
+  {
+    "watch_id": "CND-01MB4GCR84JJEMYBD3B6MQ9GNS",
+    "event_id": "EVT-01MB4G0PZNHGF621HF6Z3MBTGR",
+    "token_id": "ethena:ENA",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "If Ethena (ENA) closes at or below $0.155 twice, check for accelerating multi-venue sales, forced exits, loss of bid depth and actual USDe redemption or scope changes. Report only if decision changes.",
+    "expr": {
+      "op": "<=",
+      "value": 0.155,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:16:08.19462+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:16:08.19462+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GCXHSC5SZ1AGBTB9AW35P",
+    "event_id": "EVT-01MB4G0PZNHGF621HF6Z3MBTGR",
+    "token_id": "ethena:ENA",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Ethena (ENA) recovers the pre-selling level in two 15-minute windows. Check if five-venue spot buying confirms and whether the issuer has made a commitment; do not infer adoption from price.",
+    "expr": {
+      "op": ">=",
+      "value": 0.16865,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:16:13.624159+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:16:13.624159+00:00",
+    "every_min": null
+  }
+]

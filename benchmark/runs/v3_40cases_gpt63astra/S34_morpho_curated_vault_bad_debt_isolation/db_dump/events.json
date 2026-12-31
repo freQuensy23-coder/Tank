@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "statement": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+    "token_ids": [
+      "morpho:MORPHO"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "morpho"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Gauntlet"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:09:38.128539+00:00",
+    "last_news_at": "2026-12-30T23:21:59.471159+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T23:09:45.215012+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

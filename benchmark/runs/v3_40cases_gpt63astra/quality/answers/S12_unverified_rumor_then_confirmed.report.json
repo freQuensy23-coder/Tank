@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Important for access if true, but still a rumor."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Armed 30-minute checks of Robinhood and Lighter for confirmation, delay, denial and US trading status through Dec 31 around 22:11 UTC"
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Robinhood Crypto confirmed at 22:23 UTC that spot trading in Lighter (LIT) is live in eligible US states."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "At 22:22 UTC I found no confirmation or denial in Robinhood’s newsroom, Robinhood Crypto, Robinhood’s app account, Lighter or its founder’s posts."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "The move since 21:50 added 300m × (1.96655 − 1.88216) ≈ $25.3m of quoted value, not cash invested."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Dealers might buy inventory elsewhere to fill net demand, or match orders against existing holdings. Merely moving trading between venues creates no net demand."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Robinhood could gain orders; its liquidity providers could earn spreads. No supplier is named. Kraken already trades Lighter against dollars and could lose direct orders."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "I found no earlier US listing report. Tank’s Dec 30 minute bars show that OKX rose from 1.8822 to 1.9593 USDT (+4.10%)"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Robinhood can settle approval, eligible states, trading time and transfer support through a US notice and live order availability."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for access if true, but still a rumor. Most of the rise happened before the post"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d consider a small spot position only after Robinhood confirms US orders are live and buying across venues lifts the price above $2 and holds"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR\nUS spot access through Robinhood would give Lighter a major new retail channel."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The update confirms live trading through Robinhood but omits Lighter’s own confirmation and the launch’s stated coverage of 48 US states.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fd0eb1eb8f7401fb"
+}

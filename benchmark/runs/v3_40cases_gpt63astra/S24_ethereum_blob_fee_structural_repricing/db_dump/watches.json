@@ -1,0 +1,68 @@
+[
+  {
+    "watch_id": "CND-01MB4JB4DJXG1D7YBAREHAPAMR",
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Ethereum Foundation corrected ACDE #254’s epoch/date or 9/15 capacity, or have Geth and another client published matching EIP-8099 fee units, configuration and a final Hoodi shadow-fork result? Check rollup posting responses too. Report only changes to timing or burn economics; if unresolved at expiry reassess coverage of the rest of test week. Stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T04:50:12.273447+00:00",
+    "expires_at": "2027-01-06T22:50:12.273447+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:50:12.273447+00:00",
+    "every_min": 360
+  },
+  {
+    "watch_id": "CND-01MB4JBD52BE2XQEBAWTEY2E31",
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Two checks below the midpoint of Ethereum’s $1,920.57 to $2,029.92 move: check if five-venue spot takers switched to net selling and three-venue native open interest is unwinding; report only decision-changing confirmation.",
+    "expr": {
+      "op": "<=",
+      "value": 1975.24,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:50:21.216796+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:50:21.216796+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4JBNAH2BGAZBV0KN0FEFR1",
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Tentative Glamsterdam mainnet target day only, not a confirmed fork. Check the corrected epoch, client releases, final Hoodi result and observed EIP-8099 activation or deferral before treating any burn as live.",
+    "expr": null,
+    "source_id": "S34",
+    "due_at": "2027-01-18T00:00:00+00:00",
+    "expires_at": "2027-01-18T02:00:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:50:29.585528+00:00",
+    "every_min": null
+  }
+]

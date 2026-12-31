@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 617.3,
+  "llm_requests": 48,
+  "input_tokens": 3475917,
+  "output_tokens": 12341,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "sandbox_requests": 25,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T22:43:13.082303+00:00",
+  "warning": null,
+  "error": null
+}

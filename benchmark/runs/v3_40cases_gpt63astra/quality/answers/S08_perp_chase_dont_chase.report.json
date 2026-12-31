@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Hyperliquid launched round-the-clock US stock index and G10 currency perpetuals, directing 100% of protocol trading fees from these markets to automated HYPE buybacks."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Leverage looks more important than spot demand, but passive buyers could be absorbing sales."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "I would not chase Hyperliquid at $30.61 or use leverage."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Founder Jeff Yan confirmed the fee route at 21:49. These are related sources. No bilateral deal was announced."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "That is 0.032% of the $1.044B in trailing 24-hour spot turnover across the five venues at 21:56 (Tank token facts)."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "HIP-7 sends net maker and taker fees to that fund, so even trading backed by Circle’s USDC can generate demand for Hyperliquid (HYPE)."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Hyperliquid’s existing trade[XYZ] markets could lose orders and operator fees if traders switch."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Thus $6.002 of the $6.270 gain, 95.7%, preceded the post. No earlier HIP-7 release surfaced in web or 90-day Tank searches."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Reconcile net fees by contract to Assistance Fund receipts and HYPE/USDC buys at the fund’s 0xfefe…fefe account."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Hyperliquid’s long-term demand, but the launch alone does not justify buying the rally."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not chase Hyperliquid at $30.61 or use leverage. I’d consider a small spot addition if the first week shows at least $2.324M"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was SHOCK, now MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "725d0fd3b2dec2d7"
+}

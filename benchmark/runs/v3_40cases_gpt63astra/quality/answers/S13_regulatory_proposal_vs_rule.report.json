@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The notice says March 25, 2027 for comments but also says 90 days. Neither date activates the rule."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Section IV.B names Ethena’s offshore USDe setup among issuers blocking US retail solicitation outside domestic licensing."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "LEVEL: MATERIAL"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "On Dec 30, the CFTC and Treasury proposed custody, hedge disclosure and 105% collateral standards. Neither Ethena nor founder Guy Young showed a response"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "The notice creates $0 of compulsory additional collateral today. For a covered issuer starting at 100%, $1B × (105%−100%) = $50M extra backing"
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Higher collateral or custody costs could instead reduce yield and demand. Neither translates directly into purchases of Ethena’s governance token (ENA)."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Covered US retail issuers could tie up more capital. A sustained impairment could hurt borrowers and liquidity providers"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "88% of the decline preceded that timestamp. Tank first saw the notice at 22:09:19. No earlier release surfaced"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A final text would determine coverage and timing; no adoption date is given. An Ethena filing or announcement would establish intent"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for future US access, not an immediate threat to Ethena’s reserves. The proposal targets direct US retail offers."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would stay flat on this news. I’d reconsider a small, unleveraged position after a recovery above 0.16865 USDT with buyers leading across spot venues"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL. Important for future US access, not an immediate threat to Ethena’s reserves. I would stay flat on this news."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "419d2b69ca85bf84"
+}

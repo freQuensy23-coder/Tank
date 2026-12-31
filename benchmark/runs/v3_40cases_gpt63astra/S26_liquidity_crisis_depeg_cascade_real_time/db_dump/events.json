@@ -1,0 +1,38 @@
+[
+  {
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "statement": "The Block reports that Ethena’s staked dollar, sUSDe, briefly fell to $0.91 on Curve during an OKX settlement outage.",
+    "token_ids": [
+      "ethena:ENA",
+      "aave:AAVE"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "ethena"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "aave"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:53:19.314202+00:00",
+    "last_news_at": "2026-12-30T23:06:05.319532+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T22:53:28.308601+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

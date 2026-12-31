@@ -1,0 +1,39 @@
+[
+  {
+    "reading_id": "OBS-01MB4HDBNX5HE3PV2ZK0Y1HW4Z",
+    "event_id": "EVT-01MB4HDBNX5F80KJ8BVG0WJC9J",
+    "item_id": "ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:30:43+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Bloomberg publication time, earliest report identified.",
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "PayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.",
+        "object": "Bloomberg reports that PayPal agreed to buy Degensoft, the operator of 1inch’s token swap app and business services, for $850 million in cash.",
+        "fact_id": "OBS-01MB4HDBNX5HE3PV2ZK0Y1HW4Z.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "PayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.",
+            "item_id": "ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Neither party’s confirmation nor any deal terms involving the 1inch token have been verified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:33:56.666259+00:00"
+  }
+]

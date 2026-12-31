@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "RemitFlow investor relations confirms compliance signoff, live overnight rebalancing and $210.4 million in week one."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The 18 million NEAR bond requirement is substantial, but lasts 12 months."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Buying jumped at 23:08, before the news."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "RemitFlow investor relations confirms compliance signoff, live overnight rebalancing and $210.4 million in week one."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Against CoinGecko’s 1.22B circulating estimate, the requirement is 1.48% and the reported weekly burn is 288,400 ÷ 1.22B = 0.024%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Burning reduces dilution relative to no burn. The pool is not a payout to all holders."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Signing operators and the contract pool are the named fee beneficiaries. RemitFlow gains automation, though no cost savings are disclosed."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Buying jumped at 23:08, before the news. From 23:22 to 23:29, +495,665−174,152 ≈ +321,512 NEAR, but the same totals repeated each minute and both prices froze."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Reconcile gas burned, signing charges and pool transfers. Compare operator balances before Dec 23 with lock contracts and release dates."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for NEAR Protocol: RemitFlow confirms real treasury use, not a pilot."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d consider adding after a second week of comparable paid activity with verifiable burns, or proof that operators newly locked liquid tokens."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report leaves readers unsure whether the 18 million NEAR was actually bonded and whether the modest market move left the catalyst underpriced.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "94e2f6b1b37728a8"
+}

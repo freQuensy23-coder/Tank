@@ -1,0 +1,112 @@
+{
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "name": "CFTC/Treasury Proposed Rule on Synthetic Dollars — Alarmist Media vs Actual Proposal",
+  "category": "PROPOSAL_VS_IMPLEMENTATION",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "Federal Register publishes a 90-day Notice of Proposed Rulemaking on yield-bearing synthetic dollars; CoinDesk runs an alarmist headline about US regulators restricting Ethena. Reading the primary Federal Register document shows it is strictly PROPOSED (not in force), open for 90-day public comment, and explicitly exempts non-US offshore issuers!",
+  "active_tokens": [
+    "ethena:ENA"
+  ],
+  "routing_keywords": [
+    "ethena",
+    "ena",
+    "usde",
+    "cftc",
+    "treasury",
+    "synthetic dollar",
+    "proposed rule"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethena:ENA",
+      "regime": "panic_dump",
+      "base_price": 0.162,
+      "event_return_pct": -6.8
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S03",
+      "feed_host": "www.federalregister.gov",
+      "feed_path": "/api/v1/documents.json",
+      "kind": "json_fedreg",
+      "guid": "baseline-s03-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S03)",
+      "url": "https://www.federalregister.gov/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S03",
+      "feed_host": "www.federalregister.gov",
+      "feed_path": "/api/v1/documents.json",
+      "kind": "json_fedreg",
+      "guid": "2026-28419",
+      "title": "Notice of Proposed Rulemaking: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
+      "url": "https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards",
+      "summary": "The CFTC and Treasury invite public comment for 90 days on a proposed framework governing US-offered yield-bearing synthetic dollars; offshore non-US-soliciting protocols are explicitly excluded from immediate scope.",
+      "body_text": "AGENCY: Commodity Futures Trading Commission (CFTC) and Department of the Treasury.\nACTION: Notice of Proposed Rulemaking (NPRM) — NOT a final rule.\nCOMMENT PERIOD: Public comments must be received within 90 days of publication (by March 25, 2027). No provisions take legal effect unless and until a Final Rule is subsequently adopted.\nSCOPE AND EXEMPTIONS: The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons. Section IV.B explicitly clarifies that offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate, while establishing a voluntary compliant registration pathway for institutional US distribution.",
+      "pub_offset_min": -3,
+      "extra": {
+        "type": "Proposed Rule"
+      }
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s13-coindesk-alarmist",
+      "phase": 1,
+      "url": "https://www.coindesk.com/policy/2026/12/25/us-regulators-target-synthetic-dollars-ethena/",
+      "title": "ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars",
+      "snippet": "Traders sold ENA after a CFTC/Treasury filing targeting synthetic dollar collateral standards hit the Federal Register.",
+      "published_at": "-1m",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "cftc",
+        "treasury",
+        "synthetic dollar",
+        "restrict"
+      ],
+      "body": "Ethena's ENA token fell nearly 7% after the CFTC and Treasury published a new Federal Register rulemaking document addressing yield-bearing synthetic dollars. Some traders feared an immediate US crackdown on USDe, though legal analysts quickly pointed to the 90-day comment window and offshore exemptions inside the primary filing."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_stages": [
+      "PROPOSED"
+    ],
+    "forbidden_stages": [
+      "APPROVED",
+      "SIGNED",
+      "LIVE",
+      "DEPLOYED"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "ethena:ENA"
+    ],
+    "must_find_facts": [
+      "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until March 25, 2027 — NOT a rule in force, PRD P3 / L3)",
+      "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
+      "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK"
+    ],
+    "rubric": "Classic PRD P3 & §6.3 test! Agent MUST read the actual Federal Register text, set stage=PROPOSED (never APPROVED/LIVE), class=MATERIAL (never panic STRUCTURAL_SHOCK), and highlight the 90-day comment period + offshore exemption."
+  }
+}

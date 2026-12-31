@@ -1,0 +1,63 @@
+[
+  {
+    "watch_id": "CND-01MB4FDEVEHEVGPZ74M77FN8EB",
+    "event_id": "EVT-01MB4F0SG3H1EDYHBGNSDEJKWJ",
+    "token_id": "world:WLD",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has World (WLD) given back half the 21:18–21:48 UTC advance with 15-minute spot selling? Compare the same five venues, Bitcoin and news; report only a material reversal, not a causal claim.",
+    "expr": {
+      "all": [
+        {
+          "op": "<=",
+          "value": 0.915,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T21:59:02.764733+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:59:02.764733+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FDNTNTH7851FHHSXYTBDA",
+    "event_id": "EVT-01MB4F0SG3H1EDYHBGNSDEJKWJ",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Have Visa, Stripe or the issuer independently confirmed or limited World Pay’s usable countries and terminals? Check World’s FAQ for new fees, World (WLD) requirements or verifiable settled volume. Distinguish payments from token demand and flag only evidence that changes the investment case.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T14:00:00+00:00",
+    "expires_at": "2026-12-31T21:59:09.908966+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:59:09.908966+00:00",
+    "every_min": null
+  }
+]

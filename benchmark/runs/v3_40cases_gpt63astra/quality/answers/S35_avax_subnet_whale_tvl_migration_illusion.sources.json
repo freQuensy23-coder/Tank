@@ -1,0 +1,252 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that DefiLlama’s chart showed a $1.1 billion drop in assets locked on Avalanche’s C-Chain in four hours.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming headline specifies four hours and $1.1B, and the body identifies DefiLlama. This supports the attribution, not an independent chart reading."
+  },
+  {
+   "words": "Intain announced a $1.11 billion transfer within Avalanche ten days earlier. Intain’s Dec 20 notice scheduled its $1.11B structured-credit registry move for Dec 30.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The dated Intain press release specifies both dates, the amount and the planned internal migration."
+  },
+  {
+   "words": "The C-Chain transaction succeeded. It moved tokenized credit certificates, not Avalanche (AVAX) or cash out of the network.",
+   "status": "backed",
+   "pieces": [
+    10,
+    11,
+    82,
+    127
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Snowtrace identifies a successful ICTT migration of Intain's iRWA wrapper to its own Avalanche L1. The source-chain record does not independently establish destination balances."
+  },
+  {
+   "words": "Avalanche’s guide explains why trackers covering only C-Chain locks show a drop.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The guide explicitly describes a decrease in C-Chain-only TVL when wrapped assets migrate internally. It does not confirm DefiLlama tracked this particular contract."
+  },
+  {
+   "words": "Avalanche, Ava Labs and DefiLlama posted no event-specific statement in the preceding 24 hours.",
+   "status": "backed",
+   "pieces": [
+    89,
+    90,
+    95,
+    100,
+    128,
+    129
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The organizations' X pages reported no announcements in the preceding 24 hours. The evidence is limited to those accounts."
+  },
+  {
+   "words": "Intain’s $1.11B is 1.49 times the $747M of Avalanche (AVAX) spot turnover across the five venues over 24 hours to 23:11 UTC (Tank tickers).",
+   "status": "backed",
+   "pieces": [
+    10,
+    20,
+    106
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five ticker volumes total $747M. Dividing $1,110M by $747M gives 1.48594."
+  },
+  {
+   "words": "CoinGecko shows 445.8M circulating and a $3.85B cap at $8.65, implying $1.11B/$3.85B = 28.8%. Its undated price conflicts with all five venues. At Coinbase’s 23:10 price, 445.8M × $23.19 ≈ $10.34B, giving 10.7% instead.",
+   "status": "backed",
+   "pieces": [
+    10,
+    32,
+    58,
+    106,
+    140
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko supplies the stated figures without a price timestamp. All five venue prices are approximately $23.19. The two ratios recalculate to 28.83% and 10.74%."
+  },
+  {
+   "words": "Holders of Avalanche (AVAX) have no claim on the credit principal.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The materials distinguish AVAX from Intain's self-issued certificates but do not establish the legal or contractual rights of AVAX holders to the credit principal."
+  },
+  {
+   "words": "Snowtrace shows 1,420 AVAX burned in 24 hours versus 1,390 per day over seven days: 1,420/1,390 − 1 = +2.2%.",
+   "status": "backed",
+   "pieces": [
+    11,
+    106,
+    127
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The reported quantities give a 2.158% increase. This compares fee burn, not transaction counts."
+  },
+  {
+   "words": "The selloff preceded CoinDesk’s Dec 30, 23:10:18 UTC story. From 19:10 to 23:10 Binance Avalanche (AVAX) fell $24.6823 → $23.1887 (−6.05%), versus Bitcoin −0.13%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    41,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The minute bars show AVAX reaching approximately $23.19 by 23:08, before publication. The four-hour returns are −6.05119% and −0.13357%."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were $45.47M − $61.89M ≈ −$16.43M using unrounded totals. All five were negative.",
+   "status": "backed",
+   "pieces": [
+    15,
+    41,
+    58
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 19:10–23:10 totals are $45,465,501.15 minus $61,894,013.09, or −$16,428,511.94. Each venue has negative net flow."
+  },
+  {
+   "words": "From 23:00–23:10 the imbalance was −$8.19M; from 23:11–23:21 it was $1.44M − $4.32M = −$2.88M. Prices repeated at $23.19 after publication.",
+   "status": "backed",
+   "pieces": [
+    58,
+    106,
+    140
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective net flows are −$8,190,579.91 and −$2,881,944.44. The post-publication price observations repeatedly show $23.18874."
+  },
+  {
+   "words": "CoinDesk reported a four-hour decline of $1.10B, or 38%. That implies about $2.89B before ($1.10B/0.38) and $1.79B after. If the tracker counted Intain at the announced value, removing $1.11B alone would leave $1.78B.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The implied initial value is $2.89474B. Subtracting $1.10B or $1.11B gives $1.79474B or $1.78474B respectively. The reconciliation is conditional on tracker coverage."
+  },
+  {
+   "words": "Snowtrace reports a 24-hour net flow of −$4.2M for Circle USD Coin, Ether and Wrapped Bitcoin on the Avalanche–Ethereum bridge, described as normal. Magnitude: $4.2M/$1,110M = 0.38% of the migration.",
+   "status": "backed",
+   "pieces": [
+    10,
+    11,
+    106,
+    127
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Snowtrace gives the assets, bridge, period, amount and normal-range description. The magnitude ratio is 0.3784%."
+  },
+  {
+   "words": "DefiLlama stablecoins rose $12.576B − $12.558B = $18M from Dec 29 to Dec 30 at 00:00 UTC. That reading came before the selloff.",
+   "status": "backed",
+   "pieces": [
+    24,
+    27,
+    41,
+    58,
+    69
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The last two daily observations differ by $18M. The final timestamp is Dec 30 at midnight UTC, before the late-evening selling."
+  },
+  {
+   "words": "At 22:50–23:10 UTC Binance Avalanche (AVAX) fell $23.1887/$24.6957 − 1 = −6.10%. The worst of 12,202 overlapping 20-minute windows ending before that move, starting Dec 22, was −2.01% ($23.9838/$24.4766 − 1). Binance turnover was $12.32M versus a prior maximum of $3.12M.",
+   "status": "backed",
+   "pieces": [
+    58,
+    114,
+    116
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The rolling-window output gives −6.1022% for the event, −2.0134% for the previous worst window, and turnover of $12,315,540 versus $3,122,041."
+  },
+  {
+   "words": "Across the five spot venues, those last 20 minutes accounted for 679,273/686,605 = 98.9% of the four-hour net selling in token units.",
+   "status": "backed",
+   "pieces": [
+    58,
+    106,
+    134
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The matching windows ending at 23:10 give 679,273.39025 divided by 686,605.47714, or 98.932%."
+  },
+  {
+   "words": "On Binance, OKX and Bybit, open perpetual positions fell from 14.256M to 12.149M Avalanche tokens over four hours to 23:11 UTC (12.149/14.256 − 1 = −14.8%). They stayed near 12.149M through 23:21. Binance and OKX sampled at least $5.91M + $5.91M = $11.82M of forced long closures in the first window.",
+   "status": "backed",
+   "pieces": [
+    19,
+    26,
+    27,
+    41,
+    69,
+    130,
+    140
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Synchronized native open interest fell 14.7805%. The subsequent venue readings total 12,148,888.89 AVAX. The two sampled liquidation feeds each recorded $5.91M in long closures."
+  },
+  {
+   "words": "At 23:19, bids within 1% on the five spot venues totaled $6.225M, unchanged from Tank’s pre-story reference.",
+   "status": "backed",
+   "pieces": [
+    27,
+    125,
+    130
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 23:18:59.755 UTC observation and the reference bid depth both equal $6,225,000."
+  },
+  {
+   "words": "DefiLlama fees and holder revenue each show $18,420 over 24 hours, versus $548,000/30 = $18,267 per day. Snowtrace’s burn at the venue price would be 1,420 × $23.19 ≈ $32,930.",
+   "status": "backed",
+   "pieces": [
+    11,
+    25,
+    28,
+    58,
+    106,
+    134
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both DefiLlama responses give identical totals. The monthly daily average is $18,266.67, and 1,420 × $23.19 is $32,929.80."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "36889e49aca0b19c"
+}

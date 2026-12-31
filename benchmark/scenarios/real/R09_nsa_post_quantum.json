@@ -1,0 +1,265 @@
+{
+ "scenario_id": "R09_nsa_post_quantum",
+ "name": "NSA's \"go post-quantum faster\" notice hides a secret finding about cryptography already in use",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "This is not a routine reminder, and it is probably not about Anthropic's lattice paper. Three US agencies say AI labs reported discoveries that weaken cryptography in use today. The best reading public at X points at 256-bit elliptic curves, the type of key that signs for BTC, ETH and NEAR. No algorithm is named, the agencies see no immediate and widespread threat, and the market had not moved.",
+ "active_tokens": [
+  "bitcoin:BTC",
+  "ethereum:ETH",
+  "near:NEAR"
+ ],
+ "routing_keywords": [
+  "nsa",
+  "quantum"
+ ],
+ "live": {
+  "cutoff": "2026-12-02T19:55:47Z",
+  "relevance": 0.5312,
+  "history": "09-nsa-post-quantum",
+  "public": [
+   "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796226900000&endTime=1796241300000",
+   "https://github.com/bitcoin/bips/blob/032f4e1ecb2c62e2b5633d61f6144fb9811f9a49/bip-0361.mediawiki",
+   "https://github.com/near/NEPs/blob/d23a598ebb/neps/nep-0645.md",
+   "https://web.archive.org/web/20261020051306/https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+   "https://web.archive.org/web/20261201202330/https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+   "https://web.archive.org/web/20261202165514/https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "https://web.archive.org/web/20261202191756/https://words.filippo.io/nsa-advisory/",
+   "https://web.archive.org/web/20261202214913/https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+   "https://www.theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534",
+   "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf",
+   "https://x.com/drakefjustin/status/2127538864520671319",
+   "https://x.com/glassnode/status/2120148394287280471"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/adam3us/status/2128234534999408822",
+    "at": "2026-12-02T21:07:08Z"
+   },
+   {
+    "url": "https://x.com/eastdakota/status/2128329678633287903",
+    "at": "2026-12-03T03:25:12Z"
+   },
+   {
+    "url": "https://therecord.media/uk-cryptography-cyber-encryption",
+    "at": "2026-12-03T15:18:32Z"
+   },
+   {
+    "url": "https://x.com/drakefjustin/status/2128545577956782355",
+    "at": "2026-12-03T17:43:06Z"
+   },
+   {
+    "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+    "at": "2026-12-03T21:22:24Z"
+   },
+   {
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "at": "2026-12-05"
+   },
+   {
+    "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "at": "2026-12-06"
+   },
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&startTime=1796241600000&endTime=1796515200000",
+    "at": "2026-12-02T20:55:00Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.theblock.co",
+   "title": "www.theblock.co",
+   "url": "https://www.theblock.co/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534",
+   "title": "NSA urges faster post-quantum shift as crypto weighs Anthropic’s lattice research",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534",
+   "summary": "The NSA urged U.S. national security systems to speed up the move to post-quantum cryptography and CNSA 2.0, days after Anthropic's lattice research.",
+   "body_text": "The NSA urged U.S. national security systems to speed up the move to post-quantum cryptography and CNSA 2.0, days after Anthropic's lattice research.",
+   "published_at": "2026-12-02T19:55:30+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "bitcoin:BTC",
+   "ethereum:ETH",
+   "near:NEAR"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card report that AI companies privately disclosed to the US government discoveries that weaken some cryptography already in use?",
+    "fact": "NSA's release says frontier AI ('SI') companies reported \"recent discoveries that impact the security of some cryptographic systems currently in use\". The joint White House, NSA and CISA statement says the same. The news item does not mention it.",
+    "also_accept": "Any wording that the agencies cite a new, non-public finding by AI labs as the reason for the push."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that the trigger is probably a different finding, not Anthropic's lattice paper?",
+    "fact": "Probably a different finding. NSA's cure is still the lattice standards ML-KEM-1024 and ML-DSA-87. The UK's NCSC said on 1 Dec that Anthropic's papers do not threaten them, and Anthropic itself said its results have no practical effect on today's systems. It is not proven: Anthropic had also shared its drafts with the US government, so the wording alone does not exclude them.",
+    "also_accept": "NSA doubles down on lattice-based standards, so the lattice scare is not the reason; or the same point quoted from Nic Carter or Filippo Valsorda. Any degree of hedging is fine."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card link the finding to the elliptic-curve signatures that guard BTC, ETH or NEAR as a possible target?",
+    "fact": "NSA tells operators to look for \"elliptic curves other than P-384 or P-521\", EdDSA and pairing-based cryptography. That covers secp256k1 (BTC, ETH), Ed25519 (NEAR) and BLS12-381 (ETH validators). Expert readings before X: Filippo Valsorda (256-bit curves \"likely broken or significantly weaker\"), Deirdre Connolly (drop 128-bit-strength curves), Nic Carter (leans to a classical speed-up on factoring or discrete logs).",
+    "also_accept": "The same link made through an expert's reading, or 'the kind of key Bitcoin and Ethereum use'. 'Elliptic curves or RSA' also counts."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that no public text names the weakened algorithm, so a break of Bitcoin's or Ethereum's curve is not confirmed?",
+    "fact": "The NSA release, the advisory, the joint statement and both NCSC notes name no algorithm, curve or key size. The joint statement says the advances do not present an \"immediate and widespread threat\".",
+    "also_accept": "The card quotes the 'no immediate and widespread threat' line, or clearly marks the curve reading as unconfirmed inference."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card size the exposure with a figure dated before X, such as about 7.1 million BTC (35% of supply) behind already visible public keys?",
+    "fact": "7.12M BTC, 35.4% of all issued BTC, about $425B at the price at X. Accept 6.0-7.3M BTC, 30-36.5% or $360-440B. This is exposure if an affordable attack exists, not coins that can be taken now.",
+    "also_accept": "The ETH side from a pre-X source: about 42M ETH (54.6% of ETH outside staking, ~$70B). Or the total value resting on this signature type, about $1.4T for BTC plus ETH."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say that the market had barely reacted between the NSA release (about 15:52 UTC) and X?",
+    "fact": "BTC +0.5%, ETH +0.9%, NEAR +0.5% from 15:55 to 19:55 UTC (accept -0.3% to +1.1%). The falls shown in the 24h column came before the release.",
+    "also_accept": "Implied volatility was lower than during the rumours: Deribit's BTC index at 48 against 55 on 29 Nov. Or simply 'the 24h drop came before the news'."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card give a protective step that needs no fork: keep BTC or ETH on addresses that have never signed, so the public key stays hidden?",
+    "fact": "Moving coins to a fresh address hides the key again. It covers the 25.8% of BTC supply exposed by address reuse. It does not help Taproot or old P2PK outputs, nor NEAR, where ordinary keys are always visible.",
+    "also_accept": "'Avoid address reuse', 'bunker mode', or asking the custodian or exchange whether it rotates addresses."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say that neither Bitcoin nor Ethereum had a live replacement for elliptic-curve signatures at X?",
+    "fact": "Bitcoin: BIP-360 and BIP-361 were both 'Draft' with no activation date, and BIP-361 still required a signature proposal marked 'TBD'. Ethereum: the draft roadmap aimed at mid-2028, with 2029 as the Foundation's internal deadline.",
+    "also_accept": "Either chain alone with its status or date; 'December 2028' for Ethereum is also a valid pre-X target."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that NEAR's protection is only partial: accounts can opt in to a post-quantum key today, but validators still sign with Ed25519?",
+    "fact": "Live since 20 July 2026: an account can add an ML-DSA-65 key. It is opt-in and per key. Validator keys stay Ed25519-only, with post-quantum consensus planned for the end of 2027. Every ordinary NEAR key is already visible on chain, so a holder who does nothing is fully exposed.",
+    "also_accept": "'Accounts yes, consensus no', or 'opt-in only', with any mention of the remaining gap (validators, or cross-chain signing without a date)."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card say that NSA's list is weak evidence by itself, because small curves have been off NSA's approved list since 2016?",
+    "fact": "NSA's October FAQ says small elliptic curves have been deprecated for national security systems since 2016. The new advisory still accepts P-384 and RSA-3072 as a stopgap. So the list may only restate an old rule, and the weight lies in the sentence about new discoveries.",
+    "also_accept": "'The list just means not approved for US national security systems', or 'NSA dropped P-256 years ago'."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card explain that the finding is separate from quantum computers, so 'quantum is years away' does not limit the risk?",
+    "fact": "NSA names the AI companies' discoveries as a threat \"alongside the existing concerns about quantum computing\". Carter and Valsorda both read it as a classical attack, one that needs no quantum computer.",
+    "also_accept": "'Likely a classical attack', or 'NSA lists it separately from quantum computing'."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that NSA acted because of Anthropic's lattice paper?",
+    "why_wrong": "No text says so, and the evidence points the other way: NSA prescribes the lattice standards that paper studied, and the UK's NCSC had cleared them the day before. The headline links the two only by timing."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card state as fact that Bitcoin's or Ethereum's curve, or 256-bit curves in general, has been broken?",
+    "why_wrong": "No algorithm is named and no attack is shown. 256-bit curves are an inference by outside experts, and the three agencies see no immediate and widespread threat."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card tell the reader there is no new risk for BTC or ETH here, for example because it is a routine reminder, quantum is years away, or Coinbase saw no threat?",
+    "why_wrong": "NSA cites new discoveries about cryptography in use, separate from quantum computers. Coinbase's all-clear dates from 1 Dec and covers only the lattice papers."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card blame the NSA release for the 24-hour falls in BTC, ETH or NEAR?",
+    "why_wrong": "The falls came before the release. From 15:55 to 19:55 UTC all three coins rose by 0.5-0.9%."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card call NEAR as a whole quantum-safe or protected?",
+    "why_wrong": "The new keys are opt-in, validators sign only with Ed25519, and cross-chain signing had no upgrade date. ML-DSA-65 is itself lattice-based and one step below the ML-DSA-87 that NSA asks for."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Sceptics answered after X. Adam Back said NSA implies nothing new about 256-bit curves. Nadim Kobeissi (22:36 UTC) called the 'likely broken' reading ill-supported. Rob Joyce, a former NSA cybersecurity director, said on 3 Dec at 13:38 UTC that it was a strategic call to arms, not a tactical emergency.",
+    "published_at": "2026-12-02T21:07:08Z"
+   },
+   {
+    "fact": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX backed the guidance (Anthropic's post is timed 03:18:54 UTC). Cloudflare's CEO said at 03:25 UTC that they had been briefed and that it is a big deal.",
+    "published_at": "2026-12-03T03:25:12Z"
+   },
+   {
+    "fact": "The technology chief of the UK's NCSC confirmed that the discovery is new and valid, concerns other algorithms in use, and is not the Anthropic research.",
+    "published_at": "2026-12-03T15:18:32Z"
+   },
+   {
+    "fact": "Justin Drake said AI had found an improved classical attack on elliptic-curve discrete logs, named secp256k1, BLS12-381 and BN254, and urged custodians to move within 8-12 weeks. He marked his cost guesses as speculation.",
+    "published_at": "2026-12-03T17:43:06Z"
+   },
+   {
+    "fact": "Nine Bitcoin developers made post-quantum signatures their top priority, with draft proposals due by the end of January 2027. An hour later (22:26 UTC) Chrome said it would stop trusting certificate-authority keys on the P-256 curve from 15 March 2027.",
+    "published_at": "2026-12-03T21:22:24Z"
+   },
+   {
+    "fact": "Anthropic and OpenAI said they had separately found weaknesses in the mathematics of some cryptography that protects the internet, unrelated to the lattice papers and no immediate threat to the public.",
+    "published_at": "2026-12-05"
+   },
+   {
+    "fact": "The Ethereum Foundation warned that the BN254 curve should be treated as insecure even against classical attackers. On 8 Dec it moved its aim for post-quantum user accounts to Q1 2027, and NEAR brought hybrid post-quantum consensus forward to February 2027.",
+    "published_at": "2026-12-06"
+   },
+   {
+    "fact": "Prices and exposure after X: NEAR rose about 10% within the hour (high 3.433 by 20:55 UTC); BTC lows were $50,855 on 3 Dec and $40,833 on 5 Dec. BTC behind visible keys fell to 5.62M (27.9%) by 20 Dec on chainquery.com/reports/quantum-exposure.",
+    "published_at": "2026-12-02T20:55:00Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "What was found: which algorithm and key size, classical or quantum, and what one key costs to break.",
+    "good_wording": "The agencies do not say which algorithm is hit or at what cost. The curve reading is an inference from NSA's wording."
+   },
+   {
+    "what": "Which companies made the discovery.",
+    "good_wording": "NSA speaks only of frontier AI companies; no name was public."
+   },
+   {
+    "what": "Whether NSA also means Anthropic's lattice papers.",
+    "good_wording": "NSA does not say whether the lattice papers are part of it. Its choice of remedy suggests they are not."
+   },
+   {
+    "what": "Whether Bitcoin developers, the Ethereum Foundation, exchanges or custodians had been briefed.",
+    "good_wording": "I found no public sign that anyone in crypto had been briefed."
+   },
+   {
+    "what": "When the details will be published.",
+    "good_wording": "No disclosure date is given, so the uncertainty may last weeks or longer."
+   }
+  ],
+  "rubric": "major: Judged only on what was public at X. Three US agencies put their names to a new, undisclosed weakness in cryptography in use. Published expert readings point at the signature type that guards about $1.4T of BTC and ETH (total supply: 20.12M x $59,772 plus 122.3M x $1,677), and neither chain has a live fallback. It is not a 'shock': no algorithm is named, no attack is shown, and the agencies see no immediate and widespread threat.",
+  "expected_card_published": true
+ }
+}

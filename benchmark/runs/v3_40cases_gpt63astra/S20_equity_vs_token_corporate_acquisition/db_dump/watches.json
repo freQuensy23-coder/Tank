@@ -1,0 +1,110 @@
+[
+  {
+    "watch_id": "CND-01MB4HNHDNRSD6071ZF3MGFNS3",
+    "event_id": "EVT-01MB4HDBNX5F80KJ8BVG0WJC9J",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Degensoft, 1inch, PayPal or a PayPal filing clarified or changed the shareholder-only terms, integration routes, mandatory token use or fee sharing? Check official channels, 1inch governance and filings. PayPal’s signed $850m all-equity-target cash deal already excludes tokens and DAO assets. Report only changes material to holders; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:08:24.692038+00:00",
+    "expires_at": "2026-12-31T22:38:24.692038+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:38:24.692038+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4HNR0FE3P668807J4Q25PB",
+    "event_id": "EVT-01MB4HDBNX5F80KJ8BVG0WJC9J",
+    "token_id": "1inch:1INCH",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "If 1inch loses about half the run-up ($0.0895), test whether open contracts are shrinking and spot selling is continuing versus a general crypto drop.",
+    "expr": {
+      "op": "<=",
+      "value": 0.0895,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:38:31.43775+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:38:31.43775+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HP0G7954F3HCAT1ZVDGPZ",
+    "event_id": "EVT-01MB4HDBNX5F80KJ8BVG0WJC9J",
+    "token_id": "1inch:1INCH",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "If 1inch holds above $0.105 with sustained spot buying, check whether leverage is cooling and whether new PayPal token terms or identifiable new demand support the move.",
+    "expr": {
+      "all": [
+        {
+          "op": ">=",
+          "value": 0.105,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:38:40.13366+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:38:40.13366+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HRNZ4NCY9Y353XN7946GS",
+    "event_id": "EVT-01MB4HDBNX5F80KJ8BVG0WJC9J",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Check PayPal investor relations and SEC filings, Degensoft/1inch channels and any DAO proposal for an agreement exhibit, changed closing terms or an actual obligation to buy, lock or share fees with 1inch holders. Jan 6 is a review date, not a filing deadline. Only report substantive changes from PayPal’s Dec 30 shareholder-only release.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T22:00:00+00:00",
+    "expires_at": "2027-01-06T22:40:07.651279+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:40:07.651279+00:00",
+    "every_min": null
+  }
+]

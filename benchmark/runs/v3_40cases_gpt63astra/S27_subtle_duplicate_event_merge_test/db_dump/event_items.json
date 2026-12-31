@@ -1,0 +1,76 @@
+[
+  {
+    "reading_id": "OBS-01MB4JKXH0A12G5Z99AJWGG5MA",
+    "event_id": "EVT-01MB4JKXH05DNSDG3RZ97V9E10",
+    "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:50:50+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Publication time of the governance forum request for comment",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+        "object": "An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s future net revenue from ordering transactions with Uniswap (UNI) holders.",
+        "fact_id": "OBS-01MB4JKXH0A12G5Z99AJWGG5MA.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+            "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:55:00.125622+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4KEC4TN6KR44D8SP4KBHAE",
+    "event_id": "EVT-01MB4JKXH05DNSDG3RZ97V9E10",
+    "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-30T22:50:50+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Original governance forum publication, not CoinDesk’s later coverage.",
+    "freshness": "STALE",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+        "object": "CoinDesk covered the same independent delegate’s request to discuss sharing Unichain transaction-ordering fees with Uniswap (UNI) holders.",
+        "fact_id": "OBS-01MB4KEC4TN6KR44D8SP4KBHAE.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+            "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "CoinDesk’s claim of a 9% jump and its attribution to the post are unverified; the article excerpt gives no venue or measurement window."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:09:27.060557+00:00"
+  }
+]

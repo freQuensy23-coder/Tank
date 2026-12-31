@@ -1,0 +1,249 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming news explicitly reports a 25% weekly emission cut on Base."
+  },
+  {
+   "words": "Lower issuance would dilute existing holders less but also reduce rewards for traders who supply liquidity to Aerodrome.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The material available before the first card did not establish how emissions were allocated to liquidity providers. Piece 3 supplied relevant information only after the card was sent."
+  },
+  {
+   "words": "The Block reports a Dec 30 cut.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article is dated December 30, 2026 and says the update was executed that day."
+  },
+  {
+   "words": "BaseScan displays “Status: Success,” an epoch 71 rate change from 8.20M to 6.15M AERO/week and $11.42M distributed to epoch 70 veAERO voters.",
+   "status": "backed",
+   "pieces": [
+    11,
+    46,
+    156
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The transaction page displays all these details. This supports the attribution, not independent verification of the transaction."
+  },
+  {
+   "words": "Aero’s upgrade says the unified protocol launched Oct 22 with sAERO.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    113
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The upgrade page identifies the October 22 launch and sAERO staking."
+  },
+  {
+   "words": "Neither Aero nor Dromos Labs showed an announcement in the prior 24 hours.",
+   "status": "backed",
+   "pieces": [
+    56,
+    57,
+    154,
+    155
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both official X account pages explicitly reported no recent announcements in the preceding 24 hours."
+  },
+  {
+   "words": "Dune estimates 780M circulating at $0.94, or $733.2M.",
+   "status": "backed",
+   "pieces": [
+    12,
+    157
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "780 million multiplied by $0.94 equals $733.2 million. Dune rounds the capitalization to $733 million."
+  },
+  {
+   "words": "8.20M−6.15M = 2.05M fewer AERO/week, 0.263% of float or $1.927M/week. At unchanged rates for 52 weeks that’s 106.6M AERO, $100.2M or 13.7% of that float.",
+   "status": "backed",
+   "pieces": [
+    4,
+    11,
+    12,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using 780M circulating and $0.94, the weekly difference is 0.26282% and $1.927M. Multiplying by 52 gives 106.6M AERO, $100.204M and 13.6667% of float."
+  },
+  {
+   "words": "Aero’s October figures instead show ~700M circulating and 2.14B total. The annual difference would be 106.6M ÷ 2.14B = 4.98% of that total if applicable.",
+   "status": "backed",
+   "pieces": [
+    6,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The October upgrade page supplies both figures; 106.6 divided by 2,140 is 4.9813%."
+  },
+  {
+   "words": "Aerodrome’s rules send Base swap fees to veAERO voters, not liquid holders. Relay vaults use their share to buy AERO in Base pools and lock it again.",
+   "status": "backed",
+   "pieces": [
+    11,
+    13,
+    114
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November documentation describes full distribution to voters and automatic purchases and relocking. BaseScan identifies Base pools as the purchase venue."
+  },
+  {
+   "words": "BaseScan attributes $7.05M of $11.42M (61.7%) to 7.50M AERO locked for four years.",
+   "status": "backed",
+   "pieces": [
+    11,
+    46,
+    121,
+    156
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The transaction page supplies the amounts and duration. $7.05M divided by $11.42M equals 61.7338%."
+  },
+  {
+   "words": "At the old rate, 8.20M minted minus 7.50M locked leaves +0.70M; at the new rate, 6.15M−7.50M gives −1.35M if purchases repeat.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both differences are correct. The sources distinguish epoch 70 fees from epoch 71 emissions, so these are scenario calculations rather than observed changes in circulation."
+  },
+  {
+   "words": "Buying preceded The Block’s Dec 30, 23:23:23 UTC report. From 23:08 to 23:23 Binance AERO rose 0.973445→0.997016 USDT (+2.42%); Bitcoin fell 0.05%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    49,
+    82,
+    149
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The publication timestamp follows the measured window. The price returns are 2.4214% for AERO and −0.05113% for Bitcoin."
+  },
+  {
+   "words": "Across Binance, Coinbase, Bybit and Kraken, buyers initiated 1,058,238 AERO versus 424,634 sold: net +633,604, up from +15,662 in the prior 15 minutes.",
+   "status": "backed",
+   "pieces": [
+    18,
+    82,
+    146
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The four-venue spot totals are 1,058,238.271 bought and 424,634.383 sold, giving approximately 633,604 net. The preceding window recorded 15,661.586 net."
+  },
+  {
+   "words": "From 23:24 to 23:34, net was +404,407 (623,461−219,054), price flat. Identical post-news bars weaken that reading.",
+   "status": "backed",
+   "pieces": [
+    49,
+    50,
+    82,
+    158
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The completed ten-minute query gives 623,460.539 buys, 219,053.703 sells and 404,406.836 net, with unchanged prices and one distinct closing price and buy quantity per venue."
+  },
+  {
+   "words": "Aero identifies the unified token as 0x3f5b…a4Ee. Tank’s Nov 10 Base snapshot recorded its minter at 0x5926…9C97 and block 55,654,893. The transaction page names 0xeB01…3FE5 at block 29,401,882. That is 26,253,011 blocks earlier, not a later December execution on the same chain.",
+   "status": "backed",
+   "pieces": [
+    3,
+    11,
+    113,
+    121,
+    156
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The cited sources give the distinct contracts and block numbers. Subtraction gives 26,253,011 blocks, establishing the ordering conflict without establishing an exact execution date."
+  },
+  {
+   "words": "Only 69 full days had passed since Oct 22 by the headline, less than ten weeks. Epoch 71 would need an older numbering scheme. The Fed documentation describes a normal one-basis-point step or a governance adjustment.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    6,
+    13,
+    114
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The interval from October 22 at 00:00 UTC to December 30 at 23:23 UTC is 69 full days. Weekly numbering starting at launch would not reach 71. The documentation specifies ±1 basis point per epoch or governance adjustments."
+  },
+  {
+   "words": "Tank’s Nov 10 contract reading gave a base rate of 13.489345 AERO/second × 604,800 seconds ≈ 8.16M/week, close to the headline’s old rate. The Nov 5 dashboard week showed 3.91M actually issued.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The recorded rate gives 8,158,355.856 AERO per week. The November context separately records 3.91M in dashboard emissions."
+  },
+  {
+   "words": "At the reported $7.05M budget, the average purchase price was $0.94. At $0.997, the same budget buys 7.07M, only 0.92M above 6.15M. At a constant 61.7% reinvestment rate, weekly fees must reach approximately $9.93M to cover issuance. At a fixed budget the break-even price is $1.146.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    82,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The purchase price is $7.05M/7.50M. At the observed price the budget buys 7.0711M AERO. Using the unrounded reinvestment share gives $9.9324M in required fees, and $7.05M/6.15M gives $1.14634."
+  },
+  {
+   "words": "As of Dec 30, DefiLlama’s Aerodrome showed $2.39M over seven days and $10.12M over 30. Aero showed $0.89M in seven-day holder revenue. The claimed week is 4.78 times the first series and exceeds its whole month. At $2.39M and the same reinvestment rate, purchases would be just 1.48M AERO.",
+   "status": "backed",
+   "pieces": [
+    11,
+    25,
+    26,
+    121,
+    130
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The separate DefiLlama endpoints provide the stated totals. $11.42M/$2.39M is 4.7782, and $2.39M multiplied by the reported reinvestment share and divided by the observed price gives approximately 1.48M AERO."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "734d774dde05a5e1"
+}

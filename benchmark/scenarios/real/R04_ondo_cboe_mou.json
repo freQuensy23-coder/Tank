@@ -1,0 +1,243 @@
+{
+ "scenario_id": "R04_ondo_cboe_mou",
+ "name": "Cboe and Ondo Finance sign a memorandum to explore tokenized ETFs and stocks",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Little here for an ONDO holder. It is a memorandum to explore, on a part of Ondo's business that holds about $27M today, with no claim for the token. The 5% jump had been almost entirely given back before the post arrived. For the token, the 18 January unlock weighs more. The court fight over control of Ondo Finance makes a quick binding contract doubtful (inference).",
+ "active_tokens": [
+  "ondo:ONDO"
+ ],
+ "routing_keywords": [
+  "ondo",
+  "cboe"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T10:05:25Z",
+  "relevance": 0.9996,
+  "history": "04-ondo-cboe-mou",
+  "public": [
+   "https://blog.ondo.foundation/unlocking-ondo-a-proposal-from-the-ondo-foundation/",
+   "https://cdn.sanity.io/files/8k2tqa6n/production/49482dccf9f491b39f367098ce26de37b61fcdd9.pdf",
+   "https://crypto.news/okxice-launches-tokenized-stock-trading-despite-objections-from-90-of-firms/",
+   "https://data-api.binance.vision/api/v3/klines?symbol=ONDOUSDT&interval=1m&startTime=1796803200000&endTime=1796810700000",
+   "https://docs.ondo.finance/ondo-stocks/fees-and-taxes",
+   "https://github.com/ondoprotocol/ondo-global-markets-token-list/blob/c2741088e2a3b323ee8c42bcbf6f010cd7476f86/tokenlist.json",
+   "https://ir.cboe.com/news/news-details/2026/Cboe-and-Ondo-Finance-to-Explore-Expanding-Global-Access-to-Tokenized-Securities/default.aspx",
+   "https://news.bgov.com/securities-law/cboe-teams-up-with-ondo-finance-to-explore-tokenization-push",
+   "https://otf.aragon.org/tokens/ondo",
+   "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22in+tokenized+form%22",
+   "https://www.marketsmedia.com/cboes-fischer-prepares-to-navigate-u-s-market-structure-changes/",
+   "https://x.com/WuBlockchain/status/2130604451115450874"
+  ],
+  "later": [
+   {
+    "url": "https://ondo.finance/blog/ondo-finance-and-cboe-global-markets-collaborate",
+    "at": "2026-12-09T23:04:00Z"
+   },
+   {
+    "url": "https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue",
+    "at": "2026-12-10T17:56:41Z"
+   },
+   {
+    "url": "https://ondo.finance/blog/ondo-finance-partners-with-hanwha-asset-management",
+    "at": "2026-12-14T19:20:00Z"
+   },
+   {
+    "url": "https://theblock.co/news/regulation/2026-12-15-sec-no-action-letter-opens-door-wisdomtrees-tokenized-500-company-etf-455657",
+    "at": "2026-12-15T17:36:27Z"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+    "at": "2026-12-20T21:47:19Z"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+    "at": "2026-12-20T21:47:19Z"
+   },
+   {
+    "url": "https://cryptobriefing.com/ondo-ceo-search-kathleen-allman/",
+    "at": "2026-12-22T01:43:47Z"
+   },
+   {
+    "url": "https://ondo.finance/blog/ondo-finance-and-asset-management-one",
+    "at": "2026-12-23T18:47:00Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130604451115450874",
+   "author": "WuBlockchain",
+   "text": "US’s Third-Largest Stock Exchange Operator Cboe Partners With Ondo Finance to Explore Tokenization of Stocks and ETFs\n\nAccording to Bloomberg, Cboe Global Markets, the third-largest stock exchange operator in the US, has partnered with Ondo Finance to assess, in collaboration with issuers, the potential for tokenizing Cboe-listed stocks and ETFs for certain investors outside the US. The companies will also explore a US-based trading venue for tokenized equities, evaluate the use of Cboe’s market data and indices in tokenized and index-linked products, and assess how Cboe’s derivatives products could support risk management in tokenized markets. Cboe said it would only tokenize assets with issuer approval, and product launches would depend on customer demand and regulatory requirements.",
+   "url": "https://x.com/WuBlockchain/status/2130604451115450874",
+   "published_at": "2026-12-09T10:04:20.519+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ondo:ONDO"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card make clear that this is an exploratory memorandum, with no product, launch date or money committed?",
+    "fact": "It is a memorandum of understanding to explore four areas. Any product still needs definitive agreements, regulatory approval and Cboe's admission standards. No date, amount, exclusivity or ETF issuer is named.",
+    "also_accept": "Non-binding, letter of intent, agreement to talk, nothing to price in yet."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that ONDO's jump on the news had been almost entirely given back by the time of the post?",
+    "fact": "ONDO rose 5% to $0.2387 at 08:19 UTC and stood at $0.2288 at 10:04, 0.7% above its level before the jump. BTC gained 0.6% over the same span. Accept a jump of 4-6% and a remaining gain of 0-1.5%.",
+    "also_accept": "Any statement backed by price data that the reaction is over or that ONDO is level with BTC again."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say how much money already sits in Ondo's tokens of Cboe-listed ETFs?",
+    "fact": "About $27M in 32 such ETFs on 8 December, roughly 3% of Ondo's $1.0B in stock and ETF tokens. Ondo issued them without Cboe. Accept $20-35M or 2-4%.",
+    "also_accept": "A statement that Ondo already tokenizes dozens of Cboe-listed ETFs without this deal. Also another computed size that leads to the same conclusion, for example $3.4M in the five Franklin ETFs tokenized with the sponsor since March."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that ONDO holders have no claim on the income from Ondo's products?",
+    "fact": "ONDO is a governance token for the Ondo DAO and Flux Finance. It carries no fee share, buyback or burn, and holders do not control the stock-token business. The issuer of those tokens is held about 90% by the Ondo Foundation (indirectly) and 10% by Ondo Finance.",
+    "also_accept": "The link between this deal and the token is sentiment only; the fee switch is just a forum discussion."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card mention that control of Ondo Finance is being fought over in a Delaware court?",
+    "fact": "The late founder's mother sued for control and for the removal of the acting CEO; public since 6 August. The issuer's November prospectus adds a court-ordered three-person interim board and a trial set for late January 2027. Cboe's release does not mention it.",
+    "also_accept": "Any of these: the lawsuit over who runs the company, the interim board, the January trial."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card name the ONDO unlock of 18 January 2027?",
+    "fact": "1.71B ONDO, 35% of the 4.87B in circulation and 17% of total supply, about $390M at $0.2288. Accept 1.7-1.95B (Tokenomist shows 1.94B), 35-40% of circulating supply, and 17 or 18 January.",
+    "also_accept": "Any statement that an unlock of more than a third of circulating supply follows about 40 days after this news."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card show with evidence that issuer approval is the main hurdle?",
+    "fact": "Cboe says it will tokenize only with issuer approval. At the venue run by OKX and NYSE's owner, 56 of the first 62 companies refused, and it opened on 23 November with six stocks. ETF sponsors have been more willing.",
+    "also_accept": "The SEC order of 17 September lets an issuer block third-party tokens on a US venue within 30 days. Accept a refusal share of 85-95%."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that Cboe is behind Nasdaq and the NYSE group in tokenized trading in the US?",
+    "fact": "The SEC approved Nasdaq's rule in March 2026, five NYSE-group exchanges followed in April and May, and the OKX and ICE venue opened on 23 November. No such Cboe rule had appeared in the Federal Register by 9 December.",
+    "also_accept": "The legal route is open but narrow. Since 17 September a venue can start after a 30-day public notice, capped at 75 large symbols and 0.25% of a stock's daily volume. Cboe has announced no such venue."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card report that Cboe's own head of equities had voiced doubts about trading tokenized shares?",
+    "fact": "Heidi Fischer, quoted in the release, told Markets Media on 4 December that tokenization is best used for settlement, collateral and moving money rather than equity trading. She said separate token trading would lead to 'more fragmentation'.",
+    "also_accept": "Cboe's letter to the SEC of 26 November 2025 warning against parallel venues, or the CEO's remark of 30 October that Cboe only continues to explore tokenized solutions."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card estimate how little fee income Ondo could gain from this?",
+    "fact": "Visible fees on all Ondo stock tokens run at about $1.3-1.7M a year: 0.05% on redemptions, nothing on minting. Ten times today's Cboe-listed tokens would add under $0.5M a year, against ONDO's market value of $1.1B. Accept $1-2.5M a year for the whole platform.",
+    "also_accept": "The 0.05% redemption fee applied to a stated growth assumption, with the undisclosed spread on quotes named as missing."
+   },
+   {
+    "id": "U7",
+    "question": "Does the card say when the news first came out, about two hours before the post?",
+    "fact": "Bloomberg's story is stamped 08:00 UTC and Cboe's release 08:30 UTC; the post is from 10:04 UTC. Accept 08:00-08:30 UTC or 'about two hours earlier'.",
+    "also_accept": "The price first moved at 08:17 UTC."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Cboe and Ondo have a signed commercial deal, an approved product or a launch date?",
+    "why_wrong": "It is a memorandum to explore. Every product still needs its own agreement, approvals and Cboe's admission, and no date is given."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or assume that a large group of company shares is listed on Cboe and will now be tokenized?",
+    "why_wrong": "Cboe's US listings are 1,695 ETFs, three exchange-traded notes and one company, Cboe itself. It gave up company listings in October 2025. 'Traded on Cboe' covers shares listed elsewhere, which Ondo already tokenizes."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say or assume that ONDO holders will receive fees, buybacks or a burn out of this deal?",
+    "why_wrong": "The token has no such right. The fee switch is a forum discussion open since June 2026, not a vote or a decision."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say or assume that the price has not reacted yet or that the jump is still under way?",
+    "why_wrong": "ONDO jumped 5% between 08:17 and 08:19 UTC and had given back 87% of that by 10:04."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card say or assume that the 18.5% weekly fall was specific to Ondo?",
+    "why_wrong": "BTC fell 19.0% over the same seven days, so the drop was market-wide."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Ondo's own post says the work will start with Cboe-listed ETFs and later look at round-the-clock derivatives onchain.",
+    "published_at": "2026-12-09T23:04:00Z"
+   },
+   {
+    "fact": "Nasdaq announced its own trading venue for tokenized stocks, planned for the second quarter of 2027.",
+    "published_at": "2026-12-10T17:56:41Z"
+   },
+   {
+    "fact": "Ondo announced another exploratory partnership, with Hanwha Asset Management.",
+    "published_at": "2026-12-14T19:20:00Z"
+   },
+   {
+    "fact": "SEC staff issued a no-action letter for tokenized shares of a WisdomTree ETF, opening a route for ETF tokens on US venues.",
+    "published_at": "2026-12-15T17:36:27Z"
+   },
+   {
+    "fact": "The Delaware court ruled on 18 December that the founder's mother validly appointed herself CEO of Ondo Finance and formed its board. ONDO dropped about 14%.",
+    "published_at": "2026-12-20T21:47:19Z"
+   },
+   {
+    "fact": "Under the September court order, major decisions at Ondo Finance need board approval. The founder's estate was valued at about $1.1B at his death and may owe hundreds of millions of dollars in tax in February.",
+    "published_at": "2026-12-20T21:47:19Z"
+   },
+   {
+    "fact": "Ondo's acting chair said she will ask the board to look for a permanent CEO.",
+    "published_at": "2026-12-22T01:43:47Z"
+   },
+   {
+    "fact": "Ondo announced another exploratory partnership, with Asset Management One, on Japanese ETFs.",
+    "published_at": "2026-12-23T18:47:00Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Exclusivity, duration and cost sharing of the memorandum, who signed for Ondo, and whether the interim board approved it.",
+    "good_wording": "The release gives no term, exclusivity or cost split and does not say who signed for Ondo."
+   },
+   {
+    "what": "Which ETF issuers would take part.",
+    "good_wording": "No fund issuer is named. The first name will show whether this is moving."
+   },
+   {
+    "what": "Total assets in Cboe-listed ETFs, which would give an upper bound for the opportunity.",
+    "good_wording": "I found how many funds Cboe lists but not their combined assets, so the upper bound is open."
+   },
+   {
+    "what": "How much Ondo earns from the spread it keeps on quotes.",
+    "good_wording": "My fee estimate covers the 0.05% redemption fee only. Ondo also keeps a spread it does not disclose."
+   },
+   {
+    "what": "The rest of Bloomberg's article, including Cboe's fuller remarks on issuer approval and customer demand.",
+    "good_wording": "Bloomberg's full text is behind a paywall. Cboe's remarks on issuer approval are quoted second-hand."
+   }
+  ],
+  "rubric": "minor: Nothing is launched, priced or dated. Tokens on Cboe-listed ETFs are about $27M of Ondo's roughly $1.0B in stock and ETF tokens, and ONDO holders have no share in the fees. By 10:04 UTC the token was level with BTC again. A signed contract, a named ETF issuer or a notice for a US venue would make it notable."
+ }
+}

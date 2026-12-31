@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4KD9CDMKXH4P4C9MYKRS2E",
+    "statement": "Ondo Finance says its tokenized Treasury products reached $4.21 billion in total assets after institutions signed on through European bank custodians.",
+    "token_ids": [
+      "ondo:ONDO"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "ondo"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "MONEY_FLOWING",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-30T23:08:40+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-30T23:08:42.694291+00:00",
+    "last_news_at": "2026-12-30T23:08:51.457202+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

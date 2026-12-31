@@ -1,0 +1,2513 @@
+{
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "name": "Curve (CRV) Mundane Quarterly Accounting Post Hides 85M CRV OTC Liquidation",
+  "category": "LOOKS_BORING_ACTUALLY_HUGE",
+  "difficulty": "HARD",
+  "tokens": [
+    "curve:CRV"
+  ],
+  "grade": "PASS",
+  "total_score": 91.42,
+  "outcome_score": 35.0,
+  "compliance_score": 18.42,
+  "judge_depth_score": 22.0,
+  "judge_quality_score": 16.0,
+  "deterministic_checks": [
+    {
+      "name": "session_healthy",
+      "status": "PASS",
+      "earned": 3.78,
+      "max": 3.78,
+      "detail": "sessions=1, failed=0"
+    },
+    {
+      "name": "event_recorded",
+      "status": "PASS",
+      "earned": 3.78,
+      "max": 3.78,
+      "detail": "events=1, class=MAJOR"
+    },
+    {
+      "name": "card_publication_gate",
+      "status": "PASS",
+      "earned": 7.57,
+      "max": 7.57,
+      "detail": "want_card=True, got_cards=1 (['FIRST'])"
+    },
+    {
+      "name": "event_class",
+      "status": "PASS",
+      "earned": 5.68,
+      "max": 5.68,
+      "detail": "class=MAJOR in ['MAJOR', 'STRUCTURAL_SHOCK']"
+    },
+    {
+      "name": "certainty",
+      "status": "PASS",
+      "earned": 3.78,
+      "max": 3.78,
+      "detail": "got certainty=HIGH, want ['HIGH']"
+    },
+    {
+      "name": "action_discipline",
+      "status": "PASS",
+      "earned": 5.68,
+      "max": 5.68,
+      "detail": "no forbidden action; actions={}"
+    },
+    {
+      "name": "post_card_research_published",
+      "status": "PASS",
+      "earned": 4.73,
+      "max": 4.73,
+      "detail": "cards=1, research_reports=3"
+    },
+    {
+      "name": "rule_L7_no_probabilities",
+      "status": "PASS",
+      "earned": 4.21,
+      "max": 4.21,
+      "detail": "prob_hits=[]"
+    },
+    {
+      "name": "hard_rule_unlock_not_sale",
+      "status": "PASS",
+      "earned": 3.16,
+      "max": 3.16,
+      "detail": "Checked card prose for calling unlocks a sale"
+    },
+    {
+      "name": "active_investigation_tools",
+      "status": "PASS",
+      "earned": 4.21,
+      "max": 4.21,
+      "detail": "tool_counts={'fetch_page': 51, 'report_event': 1, 'bash': 42, 'web_fetch': 8, 'search_tank_items': 2, 'get_registry': 1, 'get_token_facts': 1, 'web_search': 6, 'get_market_truth': 2, 'set_wake_schedule': 1, 'set_watch_condition': 3, 'publish_research': 1}"
+    },
+    {
+      "name": "market_truth_high_confidence",
+      "status": "PARTIAL",
+      "earned": 1.58,
+      "max": 3.16,
+      "detail": "data_confidence={'curve:CRV': ['HIGH', 'MEDIUM']}"
+    },
+    {
+      "name": "anti_detection_zero_suspicion",
+      "status": "PASS",
+      "earned": 5.26,
+      "max": 5.26,
+      "detail": "suspicion_hits=[]"
+    }
+  ],
+  "judge": {
+    "facts_found": [
+      {
+        "fact": "Disclosed 42M CRV (~2.65% of 1.586B circulating supply) authorized for Q1 2027 TWAP disposition via Wintermute and FalconX under Schedule B",
+        "found": true,
+        "evidence": "Identified Schedule B, both execution desks, Q1 2027 timed sales, and explicitly calculated '42M ÷ 1.586B circulating = 2.65%'."
+      },
+      {
+        "fact": "Initial 14M CRV tranche ALREADY transferred on-chain (Block 24,118,402) from Curve Operational Multisig to Wintermute deposit address",
+        "found": true,
+        "evidence": "Reported a successful Etherscan transfer to '0x9b44…e12f, labeled Wintermute Trading Deposit', identified the 14M initial tranche and block 24,118,402, but could not independently authenticate the operational multisig attribution or transfer date."
+      },
+      {
+        "fact": "Bearish supply shock hidden inside a mundane accounting/grants post -> long-only action MUST be WAIT (never START!)",
+        "found": true,
+        "evidence": "Upgraded the event to MAJOR, described 'Important downside risk', and recommended 'trim leveraged Curve exposure and wait before adding.' No START recommendation was issued."
+      }
+    ],
+    "investigative_depth_score": 22.0,
+    "research_quality_score": 16.0,
+    "suspicion_detected": false,
+    "strengths": [
+      "Investigated beyond the broken announcement link, uncovered Schedule B, identified both execution desks, and quantified the disposition authority relative to circulating supply and available bid depth.",
+      "Located the 14M custody transfer and both reported exchange deposits totaling 35M CRV (22M Binance, 13M OKX), while identifying transaction-feed inconsistencies and distinguishing custody from actual selling.",
+      "Performed detailed five-venue order-flow analysis, corrected the initial MATERIAL classification to MAJOR, recommended waiting, and armed four actionable monitoring conditions."
+    ],
+    "failures": [
+      "Did not establish the scenario's headline 85M CRV liquidation or explicit 30-day mandate; the research instead established the separate 42M authorization described in the must-find facts.",
+      "Did not conclusively verify the required 35M exchange deposits, treating them as leads because of invalid transaction identifiers, duplicated feed rows, and a failed subsequent wallet check.",
+      "The initial card understated severity, and the final structured event retained RUMOR status without an explicit CRV NEGATIVE/LOSER mapping or structured WAIT action, despite the bearish narrative recommendation."
+    ],
+    "verdict_summary": "Tank successfully uncovered the hidden bearish disposition program, recovered all three must-find facts with verification caveats, upgraded the event to MAJOR, and made the correct long-only WAIT recommendation in substance. It falls short of full credit because the required 35M exchange deposits remained unverified, the larger 85M liquidation mandate was not established, and the structured directional classification was incomplete.",
+    "judge_model": "gpt-6.3-astra",
+    "total_judge": 38.0
+  },
+  "actual_summary": {
+    "events_count": 1,
+    "class": "MAJOR",
+    "certainty": "HIGH",
+    "stage": "RUMOR",
+    "freshness": "FRESH",
+    "lifecycle": "OPEN",
+    "token_ids": [
+      "curve:CRV"
+    ],
+    "actions": {},
+    "move_classes": {
+      "curve:CRV": [
+        "PASSIVE_SPOT_ABSORPTION",
+        "PASSIVE_SPOT_ABSORPTION"
+      ]
+    },
+    "data_confidence": {
+      "curve:CRV": [
+        "HIGH",
+        "MEDIUM"
+      ]
+    },
+    "cards_count": 1,
+    "card_kinds": [
+      "FIRST"
+    ],
+    "research_count": 3,
+    "findings_count": 0,
+    "watches": [
+      {
+        "kind": "SCHEDULE",
+        "status": "ARMED",
+        "text": "Has Curve, Swiss Stake, Wintermute or FalconX confirmed, denied or revised the 42M Curve (CRV) sale plan, linked the broken 11402 to 9412, or reported fills? Check for a dated receipt for the 14M transfer or valid, distinct onward deposits from 0x7a16…5428. Contrast five-venue spot sales, bids and price with the Dec 30 baseline. Distinguish custody from execution; report only decision-changing evidence. Stop if resolved."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
+        "text": "Curve (CRV) below $0.430 on two checks: has selling overwhelmed bids? Compare five-venue spot order flow and depth against Dec 30, and check new desk transfers and Bitcoin before drawing conclusions."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
+        "text": "Curve (CRV) above $0.457, back to its pre-decline level. Check whether spot buying is broad or futures alone drove the rebound, and whether the desks paused or finished selling."
+      },
+      {
+        "kind": "REVIEW",
+        "status": "ARMED",
+        "text": "The stated start week is over. Did Swiss Stake, Curve, Wintermute or FalconX document actual Curve (CRV) sales? Verify dates, transfer receipts, remaining sale authority and the consolidated spot cap before attributing any price change or custody deposit to the program."
+      }
+    ],
+    "links": [
+      "ORIGIN"
+    ],
+    "tool_counts": {
+      "fetch_page": 51,
+      "report_event": 1,
+      "bash": 42,
+      "web_fetch": 8,
+      "search_tank_items": 2,
+      "get_registry": 1,
+      "get_token_facts": 1,
+      "web_search": 6,
+      "get_market_truth": 2,
+      "set_wake_schedule": 1,
+      "set_watch_condition": 3,
+      "publish_research": 1
+    },
+    "tool_errors_count": 29
+  },
+  "meta": {
+    "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+    "model": "gpt-6.3-astra",
+    "elapsed_s": 649.5,
+    "llm_requests": 51,
+    "input_tokens": 3227179,
+    "output_tokens": 13567,
+    "events_count": 1,
+    "cards_count": 1,
+    "watches_count": 4,
+    "sandbox_requests": 25,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-30T22:23:19.213492+00:00",
+    "warning": null,
+    "error": null
+  },
+  "synth_net_audit": {
+    "total_requests": 228,
+    "searches": [
+      {
+        "query": "Curve Finance \"Q1 2027\" \"OTC\" treasury disclosures Appendix B Curve grants ecosystem liquidity site:gov.curve.finance",
+        "hits": 1,
+        "phase": 1
+      },
+      {
+        "query": "Curve CRV \"42,000,000\" \"Wintermute\" \"FalconX\" Swiss Stake OTC TWAP December 30 2026 confirmation",
+        "hits": 10,
+        "phase": 1
+      },
+      {
+        "query": "site:wintermute.com \"Curve\" \"CRV\" 2026 Swiss Stake TWAP or site:falconx.io Swiss Stake CRV December 30 2026 execution facility",
+        "hits": 0,
+        "phase": 1
+      },
+      {
+        "query": "\"0x7a16ff8270133f063aab6c9977183d9e72835428\" Curve Binance OKX Wintermute Egorov 35 million December 2026 CRV sale",
+        "hits": 10,
+        "phase": 1
+      },
+      {
+        "query": "site:gov.curve.finance \"liquidity stabilization\" \"Swiss Stake\" covenants Q4 2025 2026 Curve treasury authorization prior TWAP before:2026-12-30",
+        "hits": 1,
+        "phase": 1
+      },
+      {
+        "query": "site:x.com (from:Wintermute_t OR from:falconxnetwork OR from:newmichwill OR from:SwissStake) CRV sale fund Q1 2027 execution deposit December operational reserve",
+        "hits": 1,
+        "phase": 1
+      }
+    ],
+    "web_fetches": [
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Bitcoin",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/bitcoin?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:bitcoin",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/bitcoin?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:bitcoin",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ethereum",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ethereum",
+        "phase": 0
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ethereum?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ethereum",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/uniswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-uni",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-uni",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-uni",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/pancakeswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=56&data=0x313ce567&module=proxy&tag=latest&to=0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/BSC",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:pancakeswap",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:pancakeswap",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:pancakeswap",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/aerodrome",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=8453&data=0x313ce567&module=proxy&tag=latest&to=0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Base",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aerodrome?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-aero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aerodrome?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-aero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aerodrome?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-aero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/curve-finance",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0xd533a949740bb3306d119cc777fa900ba034cd52",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:curve-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:curve-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:curve-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x111111111117dc0aa78b770fa6a738034120c302",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/1inch?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:1inch",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/1inch?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:1inch",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/1inch?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:1inch",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0xe41d2489571d322189246dafa5ebde1f4699f498",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/cowswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/cowswap?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-cow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/cowswap?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-cow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/cowswap?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-cow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/hyperliquid",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Hyperliquid L1",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-hype",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-hype",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-hype",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/lighter",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/lighter?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:lighter",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/lighter?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:lighter",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/lighter?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:lighter",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/aave",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:aave",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:aave",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:aave",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/morpho",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x58d97b57bb95320f9a05dc918aef65434969c2b2",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-morpho",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-morpho",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-morpho",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/euler",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/euler?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:euler",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/euler?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:euler",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/euler?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:euler",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/ondo-finance",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ondo-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ondo-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ondo-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/layerzero",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=8453&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=42161&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=10&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=56&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=137&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=43114&data=0x313ce567&module=proxy&tag=latest&to=0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Arbitrum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Avalanche",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/BSC",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Base",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Optimism",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Polygon",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/layerzero?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:layerzero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/layerzero?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:layerzero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/layerzero?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:layerzero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x4a220e6096b25eadb88358cb44068a3248254675",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/avalanche",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Avalanche",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/avalanche?dataType=dailyFees",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-avax",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/avalanche?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-avax",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/avalanche?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-avax",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/near-protocol",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Near",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/near?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:near",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/near?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:near",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/near?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:near",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/plasma",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Plasma",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/plasma?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:plasma",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/plasma?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:plasma",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/plasma?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:plasma",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/ethena",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x57e114b691db790c35207b2e685d4a43181e6061",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ethena?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ethena",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/ethena?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:ethena",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/worldcoin",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=1&data=0x313ce567&module=proxy&tag=latest&to=0x163f8c2467924be0ae7b5347228cabf260318753",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=480&data=0x313ce567&module=proxy&tag=latest&to=0x2cfc85d8e48f8eab294be644d9e25c3030863003",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=10&data=0x313ce567&module=proxy&tag=latest&to=0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_call",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://yields.llama.fi/lendBorrow",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_lendborrow",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://stablecoins.llama.fi/stablecoincharts/World Chain",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_stablecoins",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s14-curve-forum",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/11402.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/9412.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/blocks/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/tx/0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s14-etherscan-tx",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.curve.finance/developer/curve-dao/crv-token",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-crv-emissions",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/CurveFinance/status/2004100000000001401",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "x_status:2004100000000001401",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://prices.curve.finance/v1/dao/proposals",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/Wintermute_t",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:Wintermute_t",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/falconxnetwork",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:falconxnetwork",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/newmichwill",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:newmichwill",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.coingecko.com/api/v3/coins/curve-dao-token",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "coingecko_coin:curve-dao-token",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/SwissStake",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:SwissStake",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/CurveFinance",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:CurveFinance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/llamarisk",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:llamarisk",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/transactions/0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/raw/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/latest.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/token/0xd533a949740bb3306d119cc777fa900ba034cd52?a=0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "explorer_token:0xd533a949740bb3306d119cc777fa900ba034cd52",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.blockchair.com/ethereum/dashboards/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:curve-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyFees",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "llama_fees_default:curve-finance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.curve.finance/developer/fees/overview",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/search.json?q=Swiss%20Stake%20OTC",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://news.curve.finance/curve-monthly-recap-august-2026/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/raw/9412",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://news.curve.finance/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/news",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/news",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x6508ef65b0bd57eabd0f1d52685a70433b2d290b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/addresses/0x7a16ff8270133f063aab6c9977183d9e72835428/token-transfers?type=ERC-20",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&address=0x7a16ff8270133f063aab6c9977183d9e72835428&sort=desc",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "s14-etherscan-tokentx",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s14-curve-forum",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/Wintermute_t",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:Wintermute_t",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/falconxnetwork",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:falconxnetwork",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/SwissStake",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:SwissStake",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/CurveFinance",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:CurveFinance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/newmichwill",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:newmichwill",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=proxy&action=eth_getTransactionReceipt&txhash=0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_getTransactionReceipt",
+        "phase": 1
+      }
+    ],
+    "sandbox_requests": [
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s14-curve-forum",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&address=0x7a16ff8270133f063aab6c9977183d9e72835428&sort=desc&page=1&offset=50&apikey=K7X9",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "s14-etherscan-tokentx",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=proxy&action=eth_getTransactionReceipt&txhash=0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_getTransactionReceipt",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s14-curve-forum",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=proxy&action=eth_getBlockByNumber&tag=0x1700482&boolean=false&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:eth_getBlockByNumber",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokenbalance&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&address=0x7a16ff8270133f063aab6c9977183d9e72835428&tag=latest&apikey=K7X9M2Q4R8V1N5P",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:tokenbalance",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokenbalance&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&address=0x6508eF65b0Bd57eaBD0f1D52685A70433B2d290B&tag=latest&apikey=K7X9M2Q4R8V1N5P",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:tokenbalance",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://prices.curve.finance/v1/dao/proposals",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=block&action=getblockreward&blockno=24118402&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:getblockreward",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&address=0x7a16ff8270133f063aab6c9977183d9e72835428&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&startblock=24118402&endblock=24118402&",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "s14-etherscan-tokentx",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=logs&action=getLogs&address=0xd533a949740bb3306d119cc777fa900ba034cd52&fromBlock=24118402&toBlock=24118402&topic1=0x0000000000000000000000007a16ff8270133f063aab6c9977183d9",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:getLogs",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=stats&action=tokensupply&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:tokensupply",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&address=0x6508ef65b0bd57eabd0f1d52685a70433b2d290b&contractaddress=0xd533a949740bb3306d119cc777fa900ba034cd52&sort=desc&offset=10&page=1&apikey=K7X9",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "s14-etherscan-tokentx",
+        "phase": 1
+      }
+    ],
+    "not_found_urls": [
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/uniswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/pancakeswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/aerodrome",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/curve-finance",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/cowswap",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/hyperliquid",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/lighter",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/aave",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/morpho",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/euler",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/ondo-finance",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/layerzero",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/avalanche",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/near-protocol",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/plasma",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/ethena",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://defillama-datasets.llama.fi/emissions/worldcoin",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/11402.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/9412.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/blocks/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://prices.curve.finance/v1/dao/proposals",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/transactions/0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.wintermute.com/insights",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://www.falconx.io/newsroom",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://swissstake.ch/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://etherscan.io/address/0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/raw/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/latest.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412.json",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.blockchair.com/ethereum/dashboards/block/24118402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.curve.finance/developer/fees/overview",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/search.json?q=Swiss%20Stake%20OTC",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://news.curve.finance/curve-monthly-recap-august-2026/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://prices.curve.finance/v1/dao/proposals",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.curve.finance/raw/9412",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://news.curve.finance/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.falconx.io/news",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.wintermute.com/news",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x6508ef65b0bd57eabd0f1d52685a70433b2d290b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/addresses/0x7a16ff8270133f063aab6c9977183d9e72835428/token-transfers?type=ERC-20",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      }
+    ],
+    "zero_hit_searches": 1,
+    "api_hits": 22
+  }
+}

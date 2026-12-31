@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of WLD",
+   "without_it": "Stay out of WLD",
+   "decides": false,
+   "why": "The launch page states 21:48 UTC, not 21:00 UTC. The discrepancy changes the news timeline but not the investment conclusion: World Pay creates no direct demand for WLD or tokenholder revenue."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "41fd6d925f84819e"
+}

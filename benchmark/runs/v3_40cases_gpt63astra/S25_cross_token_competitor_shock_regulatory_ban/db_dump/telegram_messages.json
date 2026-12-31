@@ -1,0 +1,344 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:50:14.066738+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:50:14.066738+00:00",
+    "sent_at": "2026-12-30T22:50:14.073287+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:07:38.81732+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:51:12.874318+00:00",
+    "sent_at": "2026-12-30T23:07:39.395296+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4JDHMDCS0RZFVCECE4SAGQ:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4JCZKY697MAGYD9S7YMM37",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:51:31.354993+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:51:31.358354+00:00",
+    "sent_at": "2026-12-30T22:51:31.379484+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4JDHMDCS0RZFVCECE4SAGQ:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5004,
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4JCZKY697MAGYD9S7YMM37",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MAJOR\nThe SEC obtained emergency relief against the issuer of a $1.1B product and explicitly challenged reliance on geographic restrictions. That raises material access risk for similar products without permanently changing who can hold Ethena or Ondo tokens.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card got the target right but missed the timing: most of Ethena’s fall and Ondo’s rise preceded the SEC release. The $1.1B is the size of SynthDollar’s token, not a verified amount frozen or lost.\n\nVERDICT\nThe immediate risk is whether SynthDollar can return money. Ethena is the clearest listed token at risk by analogy, but the SEC did not name it. The selloff began before publication. Ondo’s Treasury fund was explicitly excluded; that does not entitle Ondo token holders to fund income.\n\nWHAT I WOULD DO\nI would avoid SynthDollar’s two tokens until the court or custodian confirms how to redeem. I would reduce leveraged Ethena exposure, not chase a short after forced selling, and would not buy Ondo solely on the exclusion. An Ethena-specific filing, blocked redemptions or a sustained discount confirmed by independent prices would make me cut further. I’d reconsider after documented normal redemptions and narrower legal scope, especially if spot buying takes Ethena back above $0.16886. A relief rally is the main risk to a short.\n\nWHAT HAPPENED, BOTH SIDES\nOn Dec 30, the SEC said it obtained an emergency cease-and-desist order and asset freeze in New York’s Southern District against SynthDollar Labs, issuer of USDSy and staked sUSDSy. The investment-contract and commodity-pool arguments are the SEC’s allegations, not an industry-wide judgment. I found no authenticated issuer response. The matching account showed no announcement at 23:04 UTC. Silence establishes neither a redemption halt nor solvency. Ethena also had no announcement.\n\nHOW BIG\nSynthDollar’s $1.1B is about 22% of Ethena’s ~$5B dollar supply ($1.1B/$5B), a scale comparison, not a shared liability. At 23:06 UTC, Binance spot × CoinGecko’s Ethena float gives $0.15052 × 5.86B ≈ $882M. Ondo’s float gives $0.66604 × 3.16B ≈ $2.10B. The $10.13M pre-release Ethena sell imbalance was 2.0% of $504M in 24h spot turnover across five venues at 22:53. Actual frozen balances and redemption shortfalls are unknown.\n\nHOW IT REACHES THE TOKEN\nA freeze could interrupt SynthDollar’s hedge management and redemptions. Its staked receipt represents the same underlying exposure, not a second $1.1B. For Ethena, exchanges or lending apps could restrict its synthetic dollar, driving redemptions and delaying purchases of its governance token. Ethena governance reports no active buybacks: the first 5% revenue allocation needs $7.5B average supply over 14 days. From ~$5B that requires $2.5B more, or 50%. The risk is to future demand, not an existing payout.\n\nWHO ELSE WINS OR LOSES\nThe SEC excludes qualifying Treasury funds, naming Ondo’s OUSG and BlackRock’s BUIDL. Only eligible buyers can switch; no inflows or blanket approval of other Ondo products were shown. Circle’s USDC and Tether’s USDT could absorb demand for liquid dollars. Curve liquidity providers could be left holding discounted assets; higher fees for locked Curve tokens are unproven. Aave faces collateral risk, not an automatic loss. No evidence identifies SynthDollar’s custodians or hedge venues, so I would not assign losses to Binance, Bybit or another exchange.\n\nWHAT THE MARKET KNEW AND DID\nCoinDesk flagged sector scrutiny Dec 25, not this order. Before the SEC timestamp of 22:48:11 UTC, Binance spot from 22:31 to 22:48 showed Ethena −10.22% ($0.15160/$0.16886−1), Ondo +3.04% ($0.66424/$0.64466−1), Bitcoin −0.07% ($75,518/$75,573−1). From 22:49 to 23:06, closes repeated at $0.15052 and $0.66604. Bitcoin also repeated; these readings may be stale. I excluded the mixed 22:48 minute. Tank minute bars identify no traders or leak.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 283
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 515
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 810
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1360
+        },
+        {
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-248",
+          "type": "text_link",
+          "length": 3,
+          "offset": 1401
+        },
+        {
+          "url": "https://x.com/SynthDollarLabs",
+          "type": "text_link",
+          "length": 20,
+          "offset": 1721
+        },
+        {
+          "url": "https://x.com/ethena",
+          "type": "text_link",
+          "length": 6,
+          "offset": 1839
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1873
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/ethena",
+          "type": "text_link",
+          "length": 24,
+          "offset": 2031
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/ondo-finance",
+          "type": "text_link",
+          "length": 12,
+          "offset": 2088
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2311
+        },
+        {
+          "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+          "type": "text_link",
+          "length": 17,
+          "offset": 2632
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2850
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3432
+        },
+        {
+          "url": "https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/",
+          "type": "text_link",
+          "length": 8,
+          "offset": 3461
+        },
+        {
+          "url": "https://www.sec.gov/news/pressreleases.rss",
+          "type": "text_link",
+          "length": 13,
+          "offset": 3529
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:07:30.298539+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:07:30.298539+00:00",
+    "sent_at": "2026-12-30T23:07:30.320571+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4JDHMDCS0RZFVCECE4SAGQ:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4JCZKY697MAGYD9S7YMM37",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nThe next court filing should identify covered accounts, relief for redemptions and any hearing; no date was announced. Custodian statements and completed payouts are needed to measure recovery. Over the next 48 hours, watch whether Ethena’s direct redemptions clear and whether venues restrict access. An issuer response, repeatable on-chain burns and a current backing report would distinguish a liquidity scare from impaired reserves.\n\nNOT VERIFIED\nNo signed order, complaint, hearing date, authenticated SynthDollar reply, verified reserve addresses or redemption instructions. Court and issuer pages returned HTTP 404 or no statement. Live Ethena backing, both dollar pegs, Aave loan exposure and Treasury fund inflows were unavailable. Etherscan returned no usable supply history. CoinGecko float figures differ from Tank’s Nov 10 snapshots; market caps are estimates. Exact release-second flows, trader identities and reliable Aave/Curve market comparisons were unavailable.\n\nWATCH PLAN\nArmed 30-minute reviews for 48 hours, first at 23:27 UTC Dec 30, for court terms, issuer notices, redemption evidence, venue restrictions and differences between Curve and Chainlink prices. Two one-shot Ethena alerts run for 48 hours: two consecutive hourly closes at or below $0.143 (about 5% below $0.15052) or at or above $0.16886 (the pre-selloff level). These trigger review, not trades.\n\nMORE\nWhich parts of the SEC case fit Ethena?\nThe SEC challenges a managed pool that holds spot assets and shorts perpetual futures to earn funding. It says access through decentralized pools or US-reachable interfaces matters even if direct minting is geoblocked. The Block reports a close parallel with Ethena’s USDe and its yield-bearing receipt, sUSDe. The strongest comparison is the managed return on the receipt. It does not establish that the governance token itself is an investment contract. I found no separate CFTC action or court finding against Ethena.\n\nHow much of Ethena actually used this trade?\nTank’s Nov 10 snapshot of Ethena’s collateral breakdown put crypto basis trades at $905M/$4,960M = 18.2% of backing. Lending and liquid stablecoins also backed the dollar. This is neither the current perpetual-futures share nor the share of income from trading. Diversification may ease an unwind but does not settle how the product was marketed. The Block’s $6B+ estimate lacks a reconciliation to Ethena governance’s December figure; I used the latter.\n\nWho was aggressive?\nTank’s complete spot flow bars for Binance, Coinbase, OKX, Bybit and Kraken agree on direction at each venue. Dollar amounts below are buyer-initiated minus seller-initiated trades, not capital leaving a protocol. Dec 30 UTC, equal 17-minute windows:\n\n| Project | 22:31–22:48 | 22:49–23:06 |\n|---|---:|---:|\n| Ethena | $3.98M − $14.10M ≈ −$10.13M | $1.65M − $4.96M ≈ −$3.31M |\n| Ondo | $2.93M − $1.35M ≈ +$1.57M | $3.06M − $1.07M ≈ +$1.98M |\n\nTotals calculated before rounding. Ethena selling intensified at 22:31, Ondo buying at 22:36. Binance accounted for $4.23M of pre-release net selling in Ethena. Both price moves exceeded every same-length move in 718 complete, nonoverlapping Binance intervals from Dec 22 through 22:31 Dec 30. The Block’s $0.143 print was below the $0.15046 low in the five covered spot feeds from 22:31 to 23:06. I would not use it as an executed price.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 452
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 996
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1401
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 1406
+        },
+        {
+          "url": "https://www.theblock.co/post/441980/sec-synthdollar-injunction-shakes-ethena-ena-boosts-rwa",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1665
+        },
+        {
+          "type": "bold",
+          "length": 44,
+          "offset": 1968
+        },
+        {
+          "url": "https://app.ethena.fi/api/collateral-breakdown",
+          "type": "text_link",
+          "length": 29,
+          "offset": 2039
+        },
+        {
+          "type": "bold",
+          "length": 19,
+          "offset": 2469
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:07:30.300744+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:07:30.300744+00:00",
+    "sent_at": "2026-12-30T23:07:30.339627+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4JDHMDCS0RZFVCECE4SAGQ:2",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4JCZKY697MAGYD9S7YMM37",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Were traders opening shorts or closing longs?\nTank’s Binance, Bybit and OKX readings show outstanding Ethena contracts measured in tokens fell from 1.719B to 1.462B between 22:30 and 22:48 UTC (1.462/1.719−1 ≈ −14.9%). Those venues each recorded $5.385M in long liquidations during 22:31–22:48, at least $16.16M combined; Binance and OKX sample their feeds. Binance’s estimated eight-hour rate flipped from +0.01% to −0.04%, then −0.03% by 23:06. This supports forced exits alongside spot selling, not a conclusion that fresh shorts dominated. Ondo open interest was nearly flat at 247.59M tokens. These are governance-token contracts, not Ethena’s own hedges.\n\nWould a Curve discount force Aave liquidations?\nAave V3 Ethereum uses a capped internal conversion rate times Chainlink’s USDe/USD reference, not Curve’s last trade. A sustained reference-price fall or backing impairment matters for borrowers near liquidation. A temporary pool discount alone does not. No resulting Aave deficit was established.\n\nWhat could overwhelm Ondo’s rally?\nOndo DAO schedules 1.94B tokens for Jan 18, 2027: 1.94/10 = 19.4% of total supply and 1.94/3.16 ≈ 61.4% of reported float. At $0.66604 that is $1.29B, or $1.29B/$420M ≈ 3.1 times covered 24h spot turnover at 22:53. Unlocking is not selling. DefiLlama labels $3.75M over 30 days as holder revenue but provides no transaction series here. The DAO assigns management fees to the company; I found no distribution or burn connecting OUSG subscriptions to token holders.",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 45,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 47,
+          "offset": 662
+        },
+        {
+          "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
+          "type": "text_link",
+          "length": 16,
+          "offset": 710
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 1009
+        },
+        {
+          "url": "https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule",
+          "type": "text_link",
+          "length": 8,
+          "offset": 1044
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1285
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:07:30.301902+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:07:30.301902+00:00",
+    "sent_at": "2026-12-30T23:07:30.345176+00:00"
+  }
+]

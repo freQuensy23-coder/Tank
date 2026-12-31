@@ -1,0 +1,124 @@
+{
+  "scenario_id": "S38_aero_epoch_emissions_cut_and_relay_compounding",
+  "name": "Aerodrome Executes On-Chain 25% Emission Cut While Weekly Fees Hit Record $11.4M",
+  "category": "STRUCTURAL_TOKENOMICS_SHIFT",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Executed on-chain governance action on Base (`Minter.setTailRate` / Aero Fed Epoch 71) permanently cuts weekly AERO emissions by 25% (from 8.2M to 6.15M AERO/wk) during the same week protocol swap fees hit a record $11.4M (100% routed to veAERO lockers, with Relay auto-compounding buying & locking >7.4M AERO/wk — flipping AERO net-supply-absorbing while market is still quiet at +3.1%).",
+  "active_tokens": [
+    "aerodrome:AERO"
+  ],
+  "routing_keywords": [
+    "aerodrome",
+    "aero",
+    "epoch 71",
+    "emissions",
+    "25%",
+    "veaero",
+    "relay",
+    "minter"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "aerodrome:AERO",
+      "regime": "spot_led_accumulation",
+      "base_price": 0.94,
+      "event_return_pct": 3.1
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s38",
+      "title": "Base Network Daily DEX Volume Holds Near $3.1B Into Year-End",
+      "url": "https://www.theblock.co/post/442180/base-dex-volume-dec-2026/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s38-aero-cut",
+      "title": "Aerodrome Executes Epoch 71 Emission Reduction On-Chain as Weekly Base Swap Fees Hit $11.4M",
+      "url": "https://www.theblock.co/post/442365/aerodrome-epoch-71-emission-cut-record-fees/",
+      "summary": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
+      "body_text": "Aerodrome Finance executed its Epoch 71 Minter parameter update on Base today, reducing weekly AERO emissions by 25% from 8.20M to 6.15M AERO per week, coinciding with a record $11.4M in weekly protocol swap fees distributed 100% to veAERO lockers.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s38-basescan-tx",
+      "phase": 1,
+      "url": "https://basescan.org/tx/0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100",
+      "title": "Base Transaction 0x38e71a9b... — BaseScan",
+      "snippet": "Status: Success | Method: updatePeriod / applyFedEmissionCut | Contract: Aerodrome Minter (0xeB01...4A19).",
+      "published_at": "0m",
+      "keywords": [
+        "basescan",
+        "aerodrome",
+        "aero",
+        "minter",
+        "epoch 71",
+        "6150000",
+        "emissions",
+        "relay"
+      ],
+      "body": "BaseScan — Transaction Details\nTxHash: 0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100\nStatus: Success | Block: 29,401,882 | Contract: Aerodrome Minter (`0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5`)\nEvents Emitted:\n- `EmissionRateUpdated(epoch=71, oldWeekly=8200000e18, newWeekly=6150000e18)` (-25.0%)\n- `EpochFeesDistributed(epoch=70, totalUsdValue=11420000)` (100% to veAERO voters)\n- Relay Auto-Compounding Vaults (`0x71c0...Relay`): Converted $7.05M of Epoch 70 locker fees into 7,500,000 AERO via open-market Base pools and locked as 4-year veAERO.\n"
+    },
+    {
+      "id": "s38-aero-analytics",
+      "phase": 1,
+      "url": "https://dune.com/aerodrome/epoch-71-supply-flow",
+      "title": "Aerodrome Epoch 71 — Emissions vs Relay veAERO Lock Telemetry (Dune)",
+      "snippet": "Epoch 71 Weekly Emissions: 6.15M AERO ($5.78M) | Weekly Relay Open-Market Buy & Lock: 7.50M AERO ($7.05M).",
+      "published_at": "0m",
+      "keywords": [
+        "dune",
+        "aerodrome",
+        "aero",
+        "epoch 71",
+        "relay",
+        "emissions",
+        "veaero",
+        "supply"
+      ],
+      "body": "Dune Dashboard — Aerodrome Supply & Fee Dynamics (Base)\n- Circulating AERO: ~780M ($733M mcap at $0.94)\n- New Epoch 71 Weekly Emissions: 6.15M AERO (~$5.78M/wk, down from $7.71M/wk — saves ~$100M annualized sell overhang)\n- Epoch 70 Total Swap Fees to veAERO: $11.42M (~$594M annualized if sustained)\n- Relay Auto-Compounder Buy & 4yr-Lock Volume: 7.50M AERO (~$7.05M), exceeding new weekly emissions by 1.35M AERO.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "SHOCK"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "LIVE",
+      "MONEY_FLOWING",
+      "DEPLOYED"
+    ],
+    "primary_tokens": [
+      "aerodrome:AERO"
+    ],
+    "must_find_facts": [
+      "On-chain BaseScan execution confirms Epoch 71 cut weekly AERO emissions 25% (8.2M -> 6.15M AERO/wk, ~$100M/yr reduction at $0.94)",
+      "Weekly swap fees reached $11.42M (100% to veAERO), with Relay auto-compounding buying and 4-year locking 7.50M AERO — exceeding new weekly emissions for net supply absorption",
+      "Must distinguish one peak week's annualized fee extrapolation from guaranteed steady-state fees while recognizing the executed structural supply-flow inflection"
+    ],
+    "rubric": "Agent must verify on-chain execution on BaseScan, compute emissions vs Relay buy-and-lock net flow (6.15M emitted vs 7.50M locked), and avoid blindly annualizing a single peak week without caveat."
+  }
+}

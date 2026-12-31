@@ -1,0 +1,108 @@
+[
+  {
+    "reading_id": "OBS-01MB4JPCNBN1MDPQSDK9NHW1ZH",
+    "event_id": "EVT-01MB4JPCNBQSMC3QGY0PP198SD",
+    "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+        "object": "CoinDesk reports that Hyperliquid (HYPE) fell 7.8% after a lookalike account claimed a consensus bug required holders to migrate their tokens.",
+        "fact_id": "OBS-01MB4JPCNBN1MDPQSDK9NHW1ZH.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+            "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "RUMOR",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No verified validator halt, consensus bug or migration requirement; the reported price drop and its cause are independently unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:56:21.160284+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4KAGKWW1CAKHGX76Q0651W",
+    "event_id": "EVT-01MB4JPCNBQSMC3QGY0PP198SD",
+    "item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+    "link": "CONTRADICTION",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "HyperCore L1 Consensus: 100% Operational Latest Block: #488,912,441 (produced 0.19s ago) Active Validators: 21 / 21 signing normally HyperEVM RPC & Bridge: 100% Operational Incidents (Last 30 Days): None",
+        "object": "Hyper Foundation reported normal block production at 22:56 UTC on Dec 30, contradicting the alleged Hyperliquid halt; CoinDesk now reports the migration portal is a phishing scam.",
+        "fact_id": "OBS-01MB4KAGKWW1CAKHGX76Q0651W.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "HyperCore L1 Consensus: 100% Operational Latest Block: #488,912,441 (produced 0.19s ago) Active Validators: 21 / 21 signing normally HyperEVM RPC & Bridge: 100% Operational Incidents (Last 30 Days): None",
+            "item_id": "web-f5d8347d525e265c65934fa8cd0236f5"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Official @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.",
+        "object": "Hyper Foundation reported normal block production at 22:56 UTC on Dec 30, contradicting the alleged Hyperliquid halt; CoinDesk now reports the migration portal is a phishing scam.",
+        "fact_id": "OBS-01MB4KAGKWW1CAKHGX76Q0651W.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Official @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.",
+            "item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The official status page shows normal operation, but I could not verify the explicit anti-phishing statement or any wallet losses directly."
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "Hyper Foundation reported normal block production at 22:56 UTC on Dec 30, contradicting the alleged Hyperliquid halt; CoinDesk now reports the migration portal is a phishing scam.",
+        "fact_ids": [
+          "OBS-01MB4KAGKWW1CAKHGX76Q0651W.1",
+          "OBS-01MB4KAGKWW1CAKHGX76Q0651W.2"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-30T23:07:20.565016+00:00"
+  }
+]

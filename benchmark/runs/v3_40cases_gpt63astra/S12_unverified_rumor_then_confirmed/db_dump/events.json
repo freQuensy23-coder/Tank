@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "statement": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "robinhood"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "lighter"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-30T22:05:34+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-30T22:07:36.150697+00:00",
+    "last_news_at": "2026-12-30T22:07:52.604203+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-30T22:07:52.604203+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4ECW07PV6WS0XBTTVDKMWS",
+    "statement": "CoinDesk reports that the Avalanche Foundation announced a $60 million program combining AVAX buybacks with support for the Avalanche ecosystem.",
+    "token_ids": [
+      "avalanche:AVAX"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Avalanche Foundation"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "avalanche"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T21:40:58.912208+00:00",
+    "last_news_at": "2026-12-30T21:41:14.880986+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T21:41:14.880986+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

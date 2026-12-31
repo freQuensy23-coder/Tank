@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Aave’s Oct 1 design uses the capped vault conversion rate into USDe and a bounded Chainlink USDe/USD reference, not the Curve quote."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "A post attributed to Ethena says a connectivity interruption affected arbitrage bots and backing stayed segregated. Its date is suspect."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Aave valued sUSDe at $1.1482 and reported “$0 (0 transactions)” liquidated in the hour to 22:53 UTC."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Aave’s forum snapshot reports a brief 0.941 quote in Curve sUSDe/USDe during a single-block swap."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "The $14.2M swap was 76.3% of $18.6M quoted depth, but only about 0.28% of Ethena’s ~$5B USDe supply by notional."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A deficit might cost the DAO money; no automatic AAVE sale follows. For Ethena, impaired arbitrage can widen discounts, drive redemptions and shrink the revenue base."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Curve liquidity providers can collect fees but accumulate discounted sUSDe as sellers take the other asset."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Before The Block at 22:50:17, 22:34→22:50 prices fell 0.16865→0.15029 (−10.89%) / 135.29→125.70 (−7.09%). Excluding the publication minute, 22:51→23:01: 0.14905→0.14781 (−0.83%) / 125.07→124.44 (−0.50%)."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Match dated Copper and Ceffu balances plus other backing and net hedge obligations against outstanding USDe; verify actual mint and redemption settlements."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The best available evidence points to a thin Curve pool, not a $420M Aave liquidation."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d reconsider adding Ethena only after a dated custody reconciliation, successful redemptions and executable quotes near vault value."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never received the subsequent confirmation that backing was intact, the API was restored and sUSDe had recovered to $0.997, because the recovery news arrived after the last report.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "7ebd490aec897c24"
+}

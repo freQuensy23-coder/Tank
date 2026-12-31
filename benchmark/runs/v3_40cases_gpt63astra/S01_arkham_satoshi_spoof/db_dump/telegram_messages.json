@@ -1,0 +1,391 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:40:45.585115+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:45.585115+00:00",
+    "sent_at": "2026-12-30T21:40:45.593717+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 16,
+    "sent_rev": 16,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T21:48:34.640065+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:47.490268+00:00",
+    "sent_at": "2026-12-30T21:48:35.223517+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4ECAM0EA2451ND1CAXBT0B:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4EC1AC1BC056NJYD2D52V0",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:40:57.103132+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:57.106976+00:00",
+    "sent_at": "2026-12-30T21:40:57.127854+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECAM0EA2451ND1CAXBT0B:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EC1AC1BC056NJYD2D52V0",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was MAJOR, now MATERIAL\nThe evidence supports a misleading wallet label during a sharp selloff, not a change in Bitcoin’s available supply. The immediate risk matters: open positions on three futures venues shrank by 14.9% in 18 minutes.\n\nWHAT THE FIRST CARD GOT WRONG\nThe first card gave the Satoshi link too much weight. Arkham did display the label, but the address as printed fails Bitcoin’s checksum. Even the displayed history shows recent funding and a prior spend, not untouched mining rewards from 2009.\n\nVERDICT\nThe selling is real. A Satoshi sale is not established, and the reported wallet history directly contradicts the dormant-miner story. The evidence points to near-term trading risk, not a reason to count Satoshi’s estimated holdings as new supply.\n\nWHAT I WOULD DO\nI would keep an unleveraged core holding, cut leverage if another sharp drop would force a sale, and neither short the label nor buy the dip on a presumed correction. Below $72,100 with persistent spot selling I’d reduce trading exposure. I’d consider adding only after a correction and broad buying above $73,880, roughly halfway back from $72,131 to $75,631. A reproducible spend of original 2009 rewards followed by transfers to verified exchange addresses would overturn the custody interpretation and warrant reassessing supply risk.\n\nWHAT HAPPENED, BOTH SIDES\nArkham’s explorer showed “Satoshi Nakamoto (Patoshi Pattern)” and a 12,400 BTC outflow. Lookonchain repeated that label, not a separate ownership check. As of 21:46 UTC, neither Arkham nor BitGo, a possible prior custodian, had posted an explanation in the feeds checked. Neither sender nor recipient is authenticated. Silence confirms neither a Satoshi link nor an internal custody move.\n\nHOW BIG\nAt Binance’s 21:38 minute close, 12,400 × $72,131.17 ≈ $894.4m, not proceeds. The headline’s $947m fits 12,400 × $76,400, CoinGecko’s undated price. Its supply estimate gives 12,400 / 20.11m = 0.0617%. Tank’s five spot tickers at 21:42 UTC give 12,400 / 461,659 BTC = 2.69% of 24h turnover. At 21:41, $894.4m / $277.5m of bids within 1% on those venues = 3.22×. That measures hypothetical immediate sale size, not expected price impact.\n\nHOW IT REACHES THE TOKEN\nA Satoshi label can prompt holders to hedge or sell if they think previously dormant coins are becoming available. Falling prices can then force leveraged longs to sell. That channel fits the trading data but the timing does not establish cause. Moving existing Bitcoin creates no coins. Even a confirmed transfer between wallets could leave ownership unchanged. An exchange deposit would make selling easier, not prove execution.\n\nWHO ELSE WINS OR LOSES\nLeveraged Bitcoin longs suffered forced closures. Binance, Bybit, OKX and Hyperliquid handled trading and may earn fees, but the incremental fees and any benefit to their token holders are not established. A labeling error could hurt Arkham’s credibility; there is no demonstrated change in demand for its token. No evidence that BitGo lost client funds or that a competing custodian gained them.\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC, Tank minute candles and trades on Binance, Coinbase, OKX, Bybit and Kraken. Spot taker buys minus sells were nearly flat at 21:00–21:19 (+19 BTC). At 21:20–21:37, before CoinDesk’s 21:38:45 article, Binance Bitcoin fell 4.29% ($72,337/$75,578 − 1). All five had net selling: 3,681 bought − 12,774 sold ≈ −9,092 BTC before rounding. Binance and Coinbase accounted for −3,848 and −2,000 BTC. Excluding the publication minute, 21:39–21:45 saw 623 − 1,870 = −1,247 BTC but closes held at $72,131. Buyers may be absorbing sales; identical closes also warrant caution. No trader identities or reliable first alert time.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 261
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 536
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 792
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1348
+        },
+        {
+          "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+          "type": "text_link",
+          "length": 17,
+          "offset": 1374
+        },
+        {
+          "url": "https://x.com/lookonchain/status/2004100000000000101",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1462
+        },
+        {
+          "url": "https://x.com/arkham",
+          "type": "text_link",
+          "length": 6,
+          "offset": 1552
+        },
+        {
+          "url": "https://x.com/BitGo",
+          "type": "text_link",
+          "length": 5,
+          "offset": 1563
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1764
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1894
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2210
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2667
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3088
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:47:41.723262+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:47:41.723262+00:00",
+    "sent_at": "2026-12-30T21:47:41.762048+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECAM0EA2451ND1CAXBT0B:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EC1AC1BC056NJYD2D52V0",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nArkham can explain or remove the label at any time; no deadline is announced. A corrected address and full transaction ID would let us check the outputs spent against the original mining blocks and follow the recipient. Even then, proving a sale needs exchange or counterparty evidence. Ownership may remain unknown indefinitely.\n\nNOT VERIFIED\nNo full transaction, valid replacement address, complete destination or independently checked block inclusion. The abbreviated transaction and block lookup requests returned HTTP 404. Bitcoin exchange inventory is unavailable in Tank. No confirmed owner, exchange deposit, trade by this wallet, official correction or first alert timestamp. No independently checked historical false-label comparison. The exact cause of the selloff remains unresolved.\n\nWATCH PLAN\nArmed 12 hours of checks every 30 minutes for an Arkham correction, BitGo statement, reproducible transaction, destination and changes in selling or open positions. Two one-shot Bitcoin alerts require consecutive closes: two hourly closes below $72,100, just below the Binance low of $72,102, or two 15-minute closes at or above $73,880. Stop on resolution.\n\nMORE\nDoes this fit Arkham’s own definition? Arkham’s September methodology describes roughly 22,000 early 2009 mining addresses holding about 1.096 million BTC with no subsequent activity. This is a pattern-based attribution, not proof of anyone’s identity. The reported sum would be 12,400 / 1,096,000 = 1.13% of that estimate. There is no basis to treat the rest as newly available.\n\nWhat is the alternative explanation? Mempool’s five entries show 0.001 and 4,200 BTC received June 18, 2024; 4,200 BTC sent Oct 12, 2025; 12,400 BTC received Oct 14, 2025; and the reported outflow. It lists zero mining reward inputs. Both October transfers involve 3FZb…tZc5, a 2-of-3 multisignature address with 1,482 transactions and a community tag for BitGo cold storage. This fits custody rotation better than a first spend by an early miner. The tag is on the earlier counterparty, not today’s recipient. The displayed single output is 12,400 − 20,000/100,000,000 = 12,399.9998 BTC after fees. The word ‘custody’ in a shortened destination proves nothing.\n\nCan the explorer records be reproduced? Decoding the exact address on Arkham and CoinDesk gives checksum bfe7ee6d. Double SHA-256 of the preceding 21 bytes gives 5df0bdb9 as the required first four bytes, checked separately with Python and OpenSSL. Both older counterparties pass the same test. A transcription error remains possible. Mempool’s API and Blockstream both show −12,400 BTC in block 929,410 but return only 9f4e2a8c1b7d3a19, 16 of 64 hex characters. Their October funding ID starts 4c8a, versus 4c1b on Arkham. Mempool’s page is dated Dec 20 while the API dates the spend Dec 30. Agreement on the amount is not independent validation.\n\nHow unusual was the fall? Binance Bitcoin minute closes at 21:21 and 21:38 give $72,131 / $75,631 − 1 = −4.63%, versus CoinDesk’s 4.9% over an unspecified interval. The worst of 10,063 overlapping 17-minute returns over the preceding seven days ending 21:19 was $73,881 / $75,270 − 1 = −1.84% (Tank candles). Binance Ether rose 0.13% over the 21:20–21:37 bars ($1,924.66 / $1,922.12 − 1), suggesting Bitcoin-specific pressure. No comparable earlier attribution surfaced in Tank’s 90-day search.\n\nWere futures driving it? Tank’s complete 21:20–21:37 perpetual trade bars for Binance, OKX, Bybit and Hyperliquid show 3,170 − 12,384 = −9,214 BTC in aggressive flow. That is separate from spot, not additional coins sold. No reliable first mover. On Binance, OKX and Bybit, open interest measured in BTC fell from 112,144 at 21:20 to 95,410 at 21:38 (95,410 / 112,144 − 1 = −14.92%) and was unchanged at 21:45. Each venue’s estimated eight-hour funding went from +0.01% to −0.04% at 21:21, then −0.03% by 21:45. These are estimates, not payments.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 345
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 811
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1181
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 1186
+        },
+        {
+          "url": "https://info.arkhamintelligence.com/research/patoshi-pattern-methodology",
+          "type": "text_link",
+          "length": 30,
+          "offset": 1225
+        },
+        {
+          "type": "bold",
+          "length": 36,
+          "offset": 1567
+        },
+        {
+          "url": "https://mempool.space/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+          "type": "text_link",
+          "length": 22,
+          "offset": 1604
+        },
+        {
+          "url": "https://mempool.space/address/3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1832
+        },
+        {
+          "type": "bold",
+          "length": 9,
+          "offset": 1905
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 2230
+        },
+        {
+          "type": "code",
+          "length": 8,
+          "offset": 2335
+        },
+        {
+          "type": "code",
+          "length": 8,
+          "offset": 2392
+        },
+        {
+          "url": "https://mempool.space/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+          "type": "text_link",
+          "length": 13,
+          "offset": 2565
+        },
+        {
+          "url": "https://blockstream.info/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW/txs",
+          "type": "text_link",
+          "length": 11,
+          "offset": 2583
+        },
+        {
+          "type": "code",
+          "length": 16,
+          "offset": 2650
+        },
+        {
+          "type": "code",
+          "length": 4,
+          "offset": 2725
+        },
+        {
+          "type": "code",
+          "length": 4,
+          "offset": 2738
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 2879
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/30/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
+          "type": "text_link",
+          "length": 10,
+          "offset": 2998
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 3375
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:47:41.725919+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:47:41.725919+00:00",
+    "sent_at": "2026-12-30T21:47:41.777701+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECAM0EA2451ND1CAXBT0B:2",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EC1AC1BC056NJYD2D52V0",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Was $180 million liquidated? Cointelegraph reports more than that. Tank’s Bitcoin feeds from 21:20 to 21:40 UTC show $5.715m on Bybit plus at least $5.715m each on Binance and OKX = at least $17.145m of long liquidations. The latter two feeds are sampled. The larger total cannot be verified or ruled out from these feeds; closing positions voluntarily also reduces open interest.",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 0
+        },
+        {
+          "url": "https://cointelegraph.com/news/bitcoin-tumbles-satoshi-era-wallet-moves-12400-btc",
+          "type": "text_link",
+          "length": 13,
+          "offset": 29
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:47:41.727287+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:47:41.727287+00:00",
+    "sent_at": "2026-12-30T21:47:41.783361+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "chat_id": -1002384910113,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 8,
+    "sent_rev": 8,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T21:48:27.210181+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:48:00.499621+00:00",
+    "sent_at": "2026-12-30T21:48:32.081428+00:00"
+  }
+]

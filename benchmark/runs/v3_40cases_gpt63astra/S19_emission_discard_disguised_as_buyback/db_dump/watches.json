@@ -1,0 +1,110 @@
+[
+  {
+    "watch_id": "CND-01MB4HAXHQ5G2VPACPDKFRDZFK",
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "token_id": "pancakeswap:CAKE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "PancakeSwap (CAKE) closes at or below $1.93 twice, giving back half the move from $1.8064 to $2.05375. Check four-venue aggressive flow and Binance/Bybit native open interest for a reversal before sending a finding.",
+    "expr": {
+      "op": "<=",
+      "value": 1.93,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:32:36.66029+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:32:36.66029+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HB65KQNMHBE8D5Z8PSBWA",
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "token_id": "pancakeswap:CAKE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "PancakeSwap (CAKE) holds the $2.10 press high with continued aggressive net buying over two 15-minute windows. Check breadth, open interest and new protocol evidence before changing the view.",
+    "expr": {
+      "all": [
+        {
+          "op": ">=",
+          "value": 2.1,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:32:45.490323+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:32:45.490323+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HBDS68XAF7D3ZJV2147K3",
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has PancakeSwap's burn feed, blog or @PancakeSwap revised the 65,412,400 discard / 2,600,000 buyback split or disclosed funding dates and net issuance? Check BSC for receipt 0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71: can the block/timing mismatch be resolved, or are there additional purchases? Report only a material change to holder impact or confirmation of a new recurring program, not repeated headlines. Stop early if settled.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:02:53.279752+00:00",
+    "expires_at": "2026-12-31T10:32:53.279752+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:32:53.279752+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4HG5TDH5NZSYRMNAKBND64",
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has PancakeSwap released December's burn reconciliation? Check effective opening/closing supply, actual distributed emissions, fee-funded purchases and whether the 2.6M was a catch-up or part of a sustained higher pace. Compare the next weekly burn feed without treating emission discards as buybacks. Send only decision-changing evidence.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T12:00:00+00:00",
+    "expires_at": "2027-01-06T22:35:28.971927+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:35:28.971927+00:00",
+    "every_min": null
+  }
+]

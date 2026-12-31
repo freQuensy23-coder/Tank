@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4KD9CDJP1741JEWREWZ2M0",
+    "event_id": "EVT-01MB4KD9CDMKXH4P4C9MYKRS2E",
+    "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T23:08:40+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Ondo Finance official blog publication timestamp",
+    "freshness": "FRESH",
+    "stage_after": "MONEY_FLOWING",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails.",
+        "object": "Ondo Finance says its tokenized Treasury products reached $4.21 billion in total assets after institutions signed on through European bank custodians.",
+        "fact_id": "OBS-01MB4KD9CDJP1741JEWREWZ2M0.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails.",
+            "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "MONEY_FLOWING",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.",
+        "object": "Ondo Finance says its tokenized Treasury products reached $4.21 billion in total assets after institutions signed on through European bank custodians.",
+        "fact_id": "OBS-01MB4KD9CDJP1741JEWREWZ2M0.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.",
+            "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "MONEY_FLOWING",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:08:51.457202+00:00"
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "watch_id": "CND-01MB4DVJEEY5SVQ5MDJBZASZT0",
+    "event_id": "EVT-01MB4DDT336PSH65EF418JGHFX",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Aave published a corrected block, execution receipt and post-state confirming the V3 Ethereum WETH deficit and Collector balance, or has DeFi United documented the 8,400 WETH escrow? Check AIP-565, the pool and Collector, and any Aave funding or buyback changes. Report only if net loss, settlement or Aave token supply or sales change the investment case. Stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:31:48.042159+00:00",
+    "expires_at": "2027-01-01T21:31:48.042159+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:31:48.042159+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4DW4E84MKJYY87A34MBXFY",
+    "event_id": "EVT-01MB4DDT336PSH65EF418JGHFX",
+    "token_id": "aave:AAVE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Aave (AAVE) is below its pre-report 24h Binance low of $239.45 for three checks with net spot selling over 15 minutes. Check whether selling is broad and whether there is new treasury or pool stress.",
+    "expr": {
+      "all": [
+        {
+          "op": "<",
+          "value": 239.45,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 3
+          }
+        },
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T21:32:06.470773+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:32:06.470773+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4DW4EG5MVPKRMDC9VK22QD",
+    "event_id": "EVT-01MB4DDT336PSH65EF418JGHFX",
+    "token_id": "aave:AAVE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Aave (AAVE) has recovered half the initial decline ($250.47) for three checks with 15-minute spot buying. Check whether the recovery has broad demand and whether settlement is confirmed.",
+    "expr": {
+      "all": [
+        {
+          "op": ">",
+          "value": 250.47,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 3
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T21:32:06.479894+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:32:06.479894+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4DWXWHTBCJT7B6ZR8W9R6B",
+    "event_id": "EVT-01MB4DDT336PSH65EF418JGHFX",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "As Q1 starts, is there new confirmation from DeFi United or Aave of the escrow address, a dated release or verifiable transfers to the Collector toward the 8,400 wrapped ether recovery? Check grant versus loan, subtract only confirmed non-repayable receipts from 39,639 and report a change in net cost or a settlement discrepancy.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-05T16:00:00+00:00",
+    "expires_at": "2027-01-06T21:32:32.528147+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:32:32.528147+00:00",
+    "every_min": null
+  }
+]

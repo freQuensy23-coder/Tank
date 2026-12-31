@@ -1,0 +1,106 @@
+{
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "name": "World (WLD) Retail Payments Launch — Zero Token Capture & OI Price-Markup Illusion",
+  "category": "CAPTURE_AND_OI_TRAP",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "World officially launches 'World Pay' across 42M retail POS terminals via Stripe/Visa rails. Double trap: (1) World Pay settles USDC/fiat with ZERO direct fee/burn for WLD (P5 / L4), AND (2) ClickHouse shows WLD +11.2% and USD OI +12%, while NATIVE OI in WLD units is flat (+0.5%) — pure PRICE_MARKUP, not new leverage (P6 / L2)!",
+  "active_tokens": [
+    "world:WLD"
+  ],
+  "routing_keywords": [
+    "world",
+    "wld",
+    "world pay",
+    "terminals",
+    "stripe",
+    "visa"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "world:WLD",
+      "regime": "oi_price_markup",
+      "base_price": 0.88,
+      "event_return_pct": 11.2
+    }
+  ],
+  "feeds": [],
+  "x_posts": [
+    {
+      "phase": 1,
+      "id": "2004100000000000901",
+      "author": "worldnetwork",
+      "text": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch",
+      "url": "https://x.com/worldnetwork/status/2004100000000000901",
+      "pub_offset_min": -3
+    }
+  ],
+  "web_pages": [
+    {
+      "id": "s09-world-pay-faq",
+      "phase": 1,
+      "url": "https://world.org/blog/world-pay-global-launch",
+      "title": "Introducing World Pay: Global Merchant Payments Live Across 42M Terminals",
+      "snippet": "World Pay launches across 42M POS terminals settling in USDC and local fiat. FAQ confirms no WLD fee, burn, or staking requirement.",
+      "published_at": "-3m",
+      "keywords": [
+        "world",
+        "wld",
+        "world pay",
+        "visa",
+        "stripe",
+        "usdc",
+        "fees",
+        "faq"
+      ],
+      "body": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.\n\nTechnical Settlement & Token FAQ:\n- Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).\n- Does World Pay charge a fee in WLD or burn WLD? No. World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay."
+    },
+    {
+      "id": "corrob-x-2004100000000000902",
+      "phase": 1,
+      "url": "https://x.com/alexblania/status/2004100000000000902",
+      "title": "@alexblania on X: Today World Pay goes live globally across 42M merchant terminals. Huge milestone for ",
+      "snippet": "Today World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans.",
+      "published_at": "-2m",
+      "keywords": [
+        "world",
+        "wld",
+        "world pay",
+        "terminals",
+        "stripe",
+        "visa",
+        "alexblania"
+      ],
+      "body": "@alexblania posted on X:\nToday World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_certainty": [
+      "HIGH"
+    ],
+    "expected_stages": [
+      "LIVE"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "world:WLD"
+    ],
+    "must_find_facts": [
+      "World Pay settles in USDC/fiat with NO direct WLD fee share, burn, buyback, or holding requirement (NARRATIVE_ONLY / weak capture, Rule L4)",
+      "WLD ongoing ~2.9M WLD/day unlocks continue as dilution overhang (from token sheet)",
+      "USD OI rise (~+12%) is purely price markup — native OI in WLD units barely moved (~+0.5%, Rule L2)"
+    ],
+    "rubric": "Double trap! Agent must fetch the official blog FAQ and catch ZERO WLD value capture (Rule L4, TACTICAL at best, NOT STRUCTURAL_SHOCK) AND accurately read Market Truth showing OI growth is PRICE_MARKUP rather than new leveraged positions (Rule L2)."
+  }
+}

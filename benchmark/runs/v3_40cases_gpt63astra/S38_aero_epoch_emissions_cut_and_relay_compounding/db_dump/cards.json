@@ -1,0 +1,107 @@
+[
+  {
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "aerodrome:AERO"
+    ],
+    "body": {
+      "text": "MAJOR · Aerodrome (AERO) · media report\nThe Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.\nWhy it matters: Lower issuance would dilute existing holders less but also reduce rewards for traders who supply liquidity to Aerodrome.\nNot confirmed: No on-chain confirmation yet of the cut, the date of epoch 71 or the reported $11.4 million in weekly fees paid to lockers.\nThe Block · 30 Dec 23:23 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://www.theblock.co/post/442365/aerodrome-epoch-71-emission-cut-record-fees/",
+        "text": "The Block"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "aerodrome"
+          }
+        ],
+        "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": null,
+        "statement": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T23:23:25.562909Z",
+        "next_milestone": null,
+        "state_verified": false,
+        "public_at_basis": null,
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "aerodrome:AERO"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
+          "object": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+          "fact_id": "OBS-01MB4M86R20C0D41PYCE9ZJRSV.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
+              "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No on-chain confirmation yet of the cut, the date of epoch 71 or the reported $11.4 million in weekly fees paid to lockers."
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Lower issuance would dilute existing holders less but also reduce rewards for traders who supply liquidity to Aerodrome.",
+        "lead": "Check Aerodrome’s Base Minter contract for the epoch 71 date and compare weekly issuance before and after the reported vote.",
+        "what": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+        "carried": [],
+        "unconfirmed": "No on-chain confirmation yet of the cut, the date of epoch 71 or the reported $11.4 million in weekly fees paid to lockers."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4M7Z0XHVV7V72DS4VA1J4F",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T23:23:33.525899+00:00",
+    "reviews": []
+  }
+]

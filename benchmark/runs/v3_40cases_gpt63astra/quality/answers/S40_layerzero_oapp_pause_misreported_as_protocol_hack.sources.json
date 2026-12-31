@@ -1,0 +1,235 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that monitoring bots flagged an emergency pause affecting LayerZero transfers on Arbitrum and that LayerZero (ZRO) fell 9.2%.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The original news item explicitly reports both the alert and the 9.2% decline."
+  },
+  {
+   "words": "BridgeFlow disabled one connection in its own application. LayerZero’s shared service on Arbitrum was still processing messages.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The transaction changed BridgeFlow's peer mapping, and the endpoint telemetry showed other applications settling normally."
+  },
+  {
+   "words": "Arbiscan shows BridgeFlowAdmin calling setPeer(30110, 0) on BridgeFlow’s contract 0x62d9…8b14 at 23:27 UTC on Dec 30. The call succeeded with $0 of token outflows in that transaction only.",
+   "status": "backed",
+   "pieces": [
+    11,
+    122
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Arbiscan displays the specified sender, recipient, arguments, timestamp, success status and zero outflows. The finding is limited to this transaction."
+  },
+  {
+   "words": "LayerZeroScan identified only BridgeFlow as blocked and showed four other applications settling normally: Stargate V2, USDT0, USDe and Wrapped Bitcoin.",
+   "status": "backed",
+   "pieces": [
+    12,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All four applications are listed as settling normally, with BridgeFlow expressly identified as the only blocked application."
+  },
+  {
+   "words": "The Block’s $340M is a claim about delayed liquidity, not an established loss.",
+   "status": "backed",
+   "pieces": [
+    6,
+    93
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article describes $340 million in bridge liquidity as temporarily stuck, not stolen or permanently lost."
+  },
+  {
+   "words": "CoinGecko showed 400M circulating tokens but a $1.62 quote inconsistent with the exchanges.",
+   "status": "backed",
+   "pieces": [
+    15,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko returned 400 million circulating ZRO and $1.62, while the five exchange prices were approximately $2.648."
+  },
+  {
+   "words": "Using that supply only as an estimate, the market cap was approximately $1.06B at 23:26 UTC and the decline marked down the float by approximately $101M.",
+   "status": "backed",
+   "pieces": [
+    15,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "400 million × $2.64798226 = $1.05919 billion. Multiplying the same supply by the $0.25197397 price difference gives $100.79 million."
+  },
+  {
+   "words": "The Foundation’s Dec 10 dashboard showed the protocol fee switch off and 2.72M tokens bought cumulatively using Stargate revenue.",
+   "status": "backed",
+   "pieces": [
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dated dashboard explicitly reports inactive protocol fees and 2.72 million Stargate-funded ZRO buybacks."
+  },
+  {
+   "words": "On Dec 30 UTC, Binance spot fell from $2.9000 at 23:08 to $2.6480 by 23:26, down 8.69%. Bitcoin fell 0.07% on Binance. The selloff preceded The Block’s publication at 23:27:29.",
+   "status": "backed",
+   "pieces": [
+    1,
+    38,
+    97
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The exchange data give ZRO a return of −8.6889% and Bitcoin −0.07248%. The ZRO decline was already visible before publication."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys minus sells were $1.73M − $6.14M = −$4.41M from 23:08 to 23:26.",
+   "status": "backed",
+   "pieces": [
+    62,
+    97,
+    119
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "$1,731,615.64 minus $6,139,364.56 equals −$4,407,748.91, matching the rounded figure."
+  },
+  {
+   "words": "From 23:28 to 23:38, those five venues closed each minute near $2.648 despite $0.399M − $1.198M = −$0.799M more selling.",
+   "status": "backed",
+   "pieces": [
+    134,
+    137
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All 50 completed minute candles had closing prices of $2.64798226. Spot buys minus sells were −$798,611.11."
+  },
+  {
+   "words": "LayerZero’s technical guide says each app chooses its peers, verifiers and delivery providers. Setting a trusted address to zero disables that connection. The shared EndpointV2 contract, 0x1a44…728c, has no global admin pause.",
+   "status": "backed",
+   "pieces": [
+    12,
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The guide describes application-controlled peer mappings and security stacks, and expressly states that EndpointV2 has no global administrative pause."
+  },
+  {
+   "words": "The transaction did not target EndpointV2 or the registered LayerZero token contract, 0x6985…71cd.",
+   "status": "backed",
+   "pieces": [
+    5,
+    11,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The transaction recipient was BridgeFlowOApp at 0x62d9…8b14, distinct from both registered addresses."
+  },
+  {
+   "words": "LayerZeroScan reported 144 settled messages per minute over 15 minutes, approximately 2,160 across Arbitrum links with Ethereum, Base and Optimism. Its snapshot was stamped 23:27 UTC and unchanged on recheck at 23:36.",
+   "status": "backed",
+   "pieces": [
+    12,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "144 × 15 = 2,160. The later check returned the same 23:27 snapshot, not a new post-pause observation window."
+  },
+  {
+   "words": "The Dec 29 recap described steady messaging.",
+   "status": "backed",
+   "pieces": [
+    7,
+    25
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The December 29 article's headline states that LayerZero V2 messaging volumes held steady in December."
+  },
+  {
+   "words": "Tank’s individual trade sample shows a $15,000 Binance spot sale at 23:06 and a $23,500 Coinbase sale at 23:07. Across all five venues from 22:50 to 23:08, aggressive buys of $888,000 roughly matched $873,000 of sells.",
+   "status": "backed",
+   "pieces": [
+    62,
+    97
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The individual trades match exactly. Aggregate buys were $887,891.24 and sells were $872,805.90."
+  },
+  {
+   "words": "From 23:08 to 23:26 the five spot venues traded $7.87M, or 4.65× the $1.692M median across the prior week’s 560 non-overlapping 18-minute windows. The worst comparable Binance decline was 1.84%.",
+   "status": "backed",
+   "pieces": [
+    111,
+    112,
+    114
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "10,080 minutes divided by 18 gives 560 prior windows. $7,870,980.20 divided by $1,691,683.45 gives 4.65275. The prior minimum return was −1.84348%."
+  },
+  {
+   "words": "Binance and Coinbase handled the largest spot selling imbalances. Binance accounted for 42% of excess selling; the other four also sold. After publication the pace slowed from about $245,000/min to $80,000/min.",
+   "status": "backed",
+   "pieces": [
+    62,
+    97,
+    119,
+    137
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Binance and Coinbase had net selling of $1.843M and $0.970M respectively. Binance's share was 41.82%. The two windows averaged $244,875 and $79,861 of net selling per minute."
+  },
+  {
+   "words": "On Binance, OKX and Bybit, open perpetual positions measured in LayerZero tokens shrank from 34.41M at 23:08 to 29.86M at 23:25, approximately −13.2%. They stayed near 29.86M from 23:28 to 23:38.",
+   "status": "backed",
+   "pieces": [
+    62,
+    99,
+    114,
+    115,
+    137
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three venue readings sum to 34,406,779.66 and 29,857,438.79 ZRO, a 13.22% decline. Subsequent readings show the same aggregate at the beginning and end of the post-publication window."
+  },
+  {
+   "words": "Binance and OKX each reported $5.715M of sampled long liquidations during the slide, at least $11.43M combined, not a complete total.",
+   "status": "backed",
+   "pieces": [
+    36,
+    63,
+    114
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Each venue has 18 long liquidation events totaling $5,715,000 with incomplete coverage. Their combined sampled minimum is $11,430,000."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "5c00594c0157728b"
+}

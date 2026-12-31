@@ -1,6 +1,7 @@
 package sandbox
 
 import (
+	"os"
 	"bytes"
 	"context"
 	_ "embed"
@@ -53,8 +54,10 @@ func actions() map[string]action {
 		"grep":   with(grepTool),
 		webFetch: with(fetchTool),
 	}
-	for name, tool := range browserTools {
-		made[name] = tool.run
+	if os.Getenv("TANK_SANDBOX_NO_BROWSER") != "1" {
+		for name, tool := range browserTools {
+			made[name] = tool.run
+		}
 	}
 	return made
 }
@@ -70,9 +73,13 @@ func (s *Sandbox) Builtins() []contracts.BuiltinTool {
 		if s.replay && d.Name == webFetch {
 			continue
 		}
+		fn, ok := run[d.Name]
+		if !ok {
+			continue
+		}
 		tools = append(tools, contracts.BuiltinTool{
 			Schema: contracts.ToolSchema{Name: d.Name, Description: d.Description, Parameters: d.Parameters},
-			Run:    safely(run[d.Name], required(d.Parameters)),
+			Run:    safely(fn, required(d.Parameters)),
 		})
 	}
 	return tools

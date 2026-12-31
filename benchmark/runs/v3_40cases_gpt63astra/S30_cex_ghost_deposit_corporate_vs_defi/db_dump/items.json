@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://www.theblock.co/post/442200/wrapped-btc-liquidity-q4/",
+    "body": "Routine end-of-year market & protocol activity recap for late December 2026.",
+    "feed": "https://www.theblock.co/rss.xml",
+    "meta": {
+      "author": "The Block",
+      "subtype": "releases",
+      "categories": [],
+      "monitored_accounts": []
+    },
+    "route": null,
+    "title": "Wrapped Bitcoin Liquidity Across Base and Ethereum Hits Q4 High",
+    "status": "BASELINE",
+    "item_id": "ITM-17M1JGWH7A7K584DC4N24AGQA8",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 2,
+    "relevance": null,
+    "scored_at": null,
+    "source_id": "S34",
+    "session_id": null,
+    "external_id": "tb-base-s30",
+    "observed_at": "2026-12-30T23:07:11.237336+00:00",
+    "content_hash": "f02c1bae29dafb7d7bfcbdc464d1b165527d32b8df6d2fc259d4d22f83ad2023",
+    "duplicate_of": null,
+    "published_at": "2026-12-29T23:07:10+00:00",
+    "scoring_calls": 0,
+    "next_attempt_at": "2026-12-30T23:07:11.260089+00:00",
+    "scoring_tokens_in": 0,
+    "scoring_tokens_out": 0,
+    "published_precision": "EXACT"
+  },
+  {
+    "url": "https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/",
+    "body": "Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.",
+    "feed": "https://www.theblock.co/rss.xml",
+    "meta": {
+      "author": "The Block",
+      "subtype": "releases",
+      "categories": [],
+      "monitored_accounts": []
+    },
+    "route": {
+      "decision": "NEW_SESSION"
+    },
+    "title": "BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows",
+    "status": "DONE",
+    "item_id": "ITM-J15MCXDZQEM35BJ1CZNSAKC4Q0",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 2,
+    "relevance": 0.96,
+    "scored_at": "2026-12-30T23:07:13.259244+00:00",
+    "source_id": "S34",
+    "session_id": "SES-01MB4KA9FH9F71W6512KWZA2ZV",
+    "external_id": "tb-s30-coinbase-87m",
+    "observed_at": "2026-12-30T23:07:13.241962+00:00",
+    "content_hash": "c79f890398f7437a2534d94d77be9fc50b2355ec1dd57258862a61505fb74288",
+    "duplicate_of": null,
+    "published_at": "2026-12-30T23:07:11+00:00",
+    "scoring_calls": 1,
+    "next_attempt_at": "2026-12-30T23:07:13.259244+00:00",
+    "scoring_tokens_in": 120,
+    "scoring_tokens_out": 2,
+    "published_precision": "EXACT"
+  }
+]

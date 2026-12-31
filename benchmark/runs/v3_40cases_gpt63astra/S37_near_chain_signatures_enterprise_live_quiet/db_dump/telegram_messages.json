@@ -1,0 +1,318 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:21:47.153131+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:47.153131+00:00",
+    "sent_at": "2026-12-30T23:21:47.174741+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:31:14.380248+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:49.142143+00:00",
+    "sent_at": "2026-12-30T23:31:15.332937+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4M50V5WY2PE15078XA8A4N",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:22:02.625445+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:22:02.639823+00:00",
+    "sent_at": "2026-12-30T23:22:02.667397+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5004,
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4M50V5WY2PE15078XA8A4N",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MAJOR\nTwo treasury routes are live. The 18 million NEAR bond requirement is substantial, but lasts 12 months. Neither party promises minimum volume, permanent use or compulsory market purchases.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card correctly attributed the burn to NEAR Protocol, but “reducing supply” could imply supply fell overall. That would require burns to exceed issuance. RemitFlow now confirms the transfers, not the burn or any new token purchases.\n\nVERDICT\nImportant for NEAR Protocol: RemitFlow confirms real treasury use, not a pilot. The strongest reason to own the token would be repeat paid signing and new collateral. Neither $210.4 million of transfers nor a bond requirement establishes equivalent buying pressure.\n\nWHAT I WOULD DO\nI would hold an existing NEAR Protocol position but not chase the pre-announcement rise or use leverage. I’d consider adding after a second week of comparable paid activity with verifiable burns, or proof that operators newly locked liquid tokens. If fees were subsidized, the bond reused existing stake and activity fades, I’d remove the extra value attributed to this deal. A fall below $3.489 with broad spot selling would weaken the trading case sooner.\n\nWHAT HAPPENED, BOTH SIDES\nNEAR Engineering says RemitFlow moved Latin America–US and Asia-Pacific–Europe treasury transfers to Chain Signatures v2.4 on Dec 23 after nine months of testing. It reports 142,800 settlements. RemitFlow investor relations confirms compliance signoff, live overnight rebalancing and $210.4 million in week one. This is treasury money, not a claim that customers bought NEAR.\n\nHOW BIG\nAt Binance’s pre-release $3.5561, 18M NEAR × $3.5561 ≈ $64.0M. Against CoinGecko’s 1.22B circulating estimate, the requirement is 1.48% and the reported weekly burn is 288,400 ÷ 1.22B = 0.024%. CoinGecko’s $3.35B cap uses $2.75, not the event price. Repricing 1.22B at $3.5561 gives an indicative $4.34B. The entire bond equals 18M ÷ 165.35M = 10.9% of Tank’s five-venue trailing 24h spot volume at 23:22 UTC, not an order for that amount.\n\nHOW IT REACHES THE TOKEN\nNEAR’s documentation says signing requests require NEAR gas and operators must pledge tokens. NEAR reports 412,000 NEAR in gas plus signing fees. Its split implies 412,000 × 70% = 288,400 burned and 123,600 allocated to the contract/operator pool. Burning reduces dilution relative to no burn. The pool is not a payout to all holders. A bond restricts sale only to the extent previously liquid tokens were used. Payment from existing balances need not create immediate buying.\n\nWHO ELSE WINS OR LOSES\nSigning operators and the contract pool are the named fee beneficiaries. RemitFlow gains automation, though no cost savings are disclosed. Neither release names a stablecoin, destination chain, exchange, liquidity supplier or displaced provider. There is no basis to assign fees to Uniswap, or losses to Avalanche, Plasma, Quant Network or LayerZero. Signing a transfer does not tell us where it traded or settled.\n\nWHAT THE MARKET KNEW AND DID\nBoth releases say Dec 30, 23:21 UTC. Tank found no earlier customer disclosure. From 23:06 to 23:21, Binance rose $3.48985→$3.55611 (+1.90%); Bitcoin fell 0.06%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys less sells were 1,143,401−475,897 = +667,504 NEAR. Buying jumped at 23:08, before the news. From 23:22 to 23:29, +495,665−174,152 ≈ +321,512 NEAR, but the same totals repeated each minute and both prices froze. No reliable post-news reaction or buyer identity. Source: Tank minute candles and trade-flow bars; release minute excluded.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 218
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 485
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 760
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1235
+        },
+        {
+          "url": "https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry",
+          "type": "text_link",
+          "length": 16,
+          "offset": 1261
+        },
+        {
+          "url": "https://ir.remitflowglobal.com/news/2026-12-30-treasury-settlement-rails-near-production",
+          "type": "text_link",
+          "length": 28,
+          "offset": 1456
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1638
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/near",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1717
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2087
+        },
+        {
+          "url": "https://docs.near.org/concepts/abstraction/chain-signatures",
+          "type": "text_link",
+          "length": 20,
+          "offset": 2112
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2590
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3029
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:31:01.188218+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:31:01.188218+00:00",
+    "sent_at": "2026-12-30T23:31:01.281954+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4M50V5WY2PE15078XA8A4N",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nMatch successful requests at v2.signer.near to unique destination transactions, excluding retries. Reconcile gas burned, signing charges and pool transfers. Compare operator balances before Dec 23 with lock contracts and release dates. No audit date is announced. Week two ends around Jan 6. RemitFlow plans wider coverage in Europe, the Middle East and Africa in Q1 2027; only a production update with settled volume would confirm that expansion.\n\nNOT VERIFIED\nNo independent settlement or burn audit: NearBlocks and FastNear returned HTTP 404; browser retries failed certificate validation. I could not refresh the protocol configuration, confirm RemitFlow’s listing or $42B scale in SEC records, or verify current exchange inventory and unlocks. The Oct gas guide and later configuration differ. The exact publication second and post-release market response remain uncertain.\n\nWATCH PLAN\nArmed checks every two hours for 48 hours for fee corrections, settlement receipts and new collateral. Separate 48-hour alerts require two consecutive hourly readings below $3.4891 or above $3.696, the pre-rally close and Dec 23–29 Binance high. A Jan 6, 12:00 UTC review will test the second week against the first.\n\nMORE\nCan the fee claim be reconciled?\n\nThe dollar conversion checks out. $1.42M ÷ 412,000 = $3.447 per NEAR. Tank’s five spot venues traded $1.988B ÷ 576.28M NEAR ≈ $3.45 over Dec 23–29 UTC. That checks the valuation, not the burn.\n\nDefiLlama reports $890,000 of native NEAR Protocol fees over seven days and $3.75M over 30 days as of Dec 30. The disclosed combined fee bill is $1.42M ÷ $890,000 = 1.60× the weekly chain figure. Even the implied burn, $1.42M × 70% = $994,000, is $104,000 higher. Different cutoffs and separate signing charges could explain this. The provider gives no daily breakdown. Do not add these figures or count them again as NEAR Intents buybacks.\n\nIs 70% the current gas rule? The Oct 26 docs say so. Tank’s Nov 10 archived mainnet configuration check found the 30% developer rebate had gone to zero by block 223,325,000 under protocol version 88. That implies full gas burn then, not necessarily full burn of separate service fees. The Dec 30 post describes a combined split. Neither applying 100% to the whole bill nor treating the old rebate as proof of the split is justified.\n\nWould the cost persist? $210.4M ÷ 142,800 = $1,473 per transfer. $1.42M ÷ 142,800 = $9.94 each, or $1.42M ÷ $210.4M = 0.675% of value. No one discloses who bears that cost, discounts or one-time charges. Larger batches could raise dollars settled without raising signature demand. A repeat at half the weekly fees would halve the supply effect even if dollars stayed flat.\n\nCould this offset issuance? At unchanged token fees for 52 weeks, 288,400 × 52 = 15.0M NEAR burned. Against the Dec 3 supply and inflation estimate, 1.31B × 2.5% = 32.75M maximum annual issuance. That offsets 15.0 ÷ 32.75 = 46% of the cap, not all of it. Half the weekly fees would offset 23%. This is a sensitivity test, not a forecast of minting or net supply.\n\nHow much of RemitFlow moved? One week × 52 gives $10.94B, about 26% of the $42B annual corridor business NEAR describes. Treasury rebalancing and customer payments may count the same funds differently. This is not a measured migration share or a contract commitment.\n\nWhat did the market know? Chain Signatures was public in October. The earlier tooling recap did not name RemitFlow. Tank’s prior 1,471 overlapping 15-minute windows on those five venues, covering about a day, peaked at +56,421 NEAR of aggressive net buying. The pre-release burst was 667,504 ÷ 56,421 = 11.8× that short baseline. Binance contributed 284,816 and Coinbase 145,822 NEAR; all five were positive.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 463
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 894
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1223
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 1228
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/near?dataType=dailyFees",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1456
+        },
+        {
+          "type": "bold",
+          "length": 8,
+          "offset": 1580
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1898
+        },
+        {
+          "type": "bold",
+          "length": 23,
+          "offset": 2332
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 2706
+        },
+        {
+          "url": "https://www.coindesk.com/tech/2026/11/28/near-protocol-expands-chain-abstraction-ai-agents/",
+          "type": "text_link",
+          "length": 35,
+          "offset": 2818
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3070
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 3338
+        },
+        {
+          "url": "https://www.theblock.co/post/442155/near-q4-developer-changelog/",
+          "type": "text_link",
+          "length": 25,
+          "offset": 3404
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:31:01.199864+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:31:01.199864+00:00",
+    "sent_at": "2026-12-30T23:31:01.288626+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0:2",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4M50V5WY2PE15078XA8A4N",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Was it leverage or advance knowledge? Tank’s Binance, OKX and Bybit open contracts rose from 60,016,181 to 60,017,106 NEAR between 23:06 and 23:20 UTC, just 925 ÷ 60,016,181 = 0.0015%. Their dollar value rose $209.43M→$213.43M mainly because price rose. Spot demand is the better explanation. Individual trade records were sparse and some prices disagreed with the candles. Neither insider buying nor operator purchases can be inferred.",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 0
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:31:01.203048+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:31:01.203048+00:00",
+    "sent_at": "2026-12-30T23:31:01.296362+00:00"
+  }
+]

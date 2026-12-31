@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "EVT-01MB4GYRDZ55N7773TGKC2M0VK",
+    "statement": "Ondo Finance says institutions can now use its USDY and OUSG tokens as collateral on OKX and Bybit while earning about 4.6% Treasury yield.",
+    "token_ids": [
+      "ondo:ONDO"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "ondo"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "okx"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "bybit"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-30T22:23:33+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-30T22:25:34.900198+00:00",
+    "last_news_at": "2026-12-30T22:25:58.204704+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

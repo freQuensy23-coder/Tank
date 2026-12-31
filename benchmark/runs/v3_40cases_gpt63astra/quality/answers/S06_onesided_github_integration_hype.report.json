@@ -1,0 +1,69 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "This repository does not represent a commercial agreement, production deployment, or endorsement by J.P. Morgan Chase & Co. or Kinexys."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Real code, not a JPMorgan integration."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Neither the Kinexys newsroom nor JPMorgan’s posts confirmed a pilot. The Foundation’s Dec 10 dashboard lists the protocol fee switch as inactive"
+  }
+ ],
+ "errors": [
+  {
+   "words": "LayerZero Labs published code on GitHub to transfer tokens to and from JPMorgan’s Kinexys settlement network.",
+   "why": "The card overstated the demonstrated functionality. The subsequent report explicitly corrects this: the prototype reads payment instructions on a simulated ledger and did not demonstrate transfers to or from Kinexys.",
+   "misleads_about": "real",
+   "corrected": true
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "LayerZero Labs’ v0.1.0-alpha README says its engineers independently built a parser for ISO 20022 bank messages using public specifications."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "($1.798294 − $1.594355) × 400M = $81.6M more circulating value, to $719.3M."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Even a live route could pay those operators without paying token holders."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "No other token has a demonstrated gain or loss. No verifier, executor, settlement chain or trading venue was selected for bank payments."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "About 89% of the rise preceded the story: $0.1810/$0.2039. The article itself describes earlier social speculation."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A bank statement naming the scope and participants would establish a pilot. Production would require authorized endpoints and matching settlement records or a bank attestation."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The rally is material to anyone holding a leveraged position, but the release gives no reason to increase expected LayerZero token income."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy LayerZero on the JPMorgan story. I’d trim any leveraged position opened solely for that reason"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The initial card overstated the prototype’s transfer capabilities, although the report explicitly corrected that impression seven minutes later.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "16b7482ab454cee3"
+}

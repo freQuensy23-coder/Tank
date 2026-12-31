@@ -1,0 +1,98 @@
+[
+  {
+    "reading_id": "OBS-01MB4HP778ENCFXPFTXWZGJ556",
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+        "object": "The Block reports that one wallet cast 18 million ZRX votes, bringing 0x’s proposal to activate a fee and rebalance its treasury to quorum.",
+        "fact_id": "OBS-01MB4HP778ENCFXPFTXWZGJ556.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+            "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The on-chain vote, quorum and what the proposal would actually execute remain unverified."
+      },
+      {
+        "type": "STATE",
+        "quote": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
+        "object": "The Block reports that one wallet cast 18 million ZRX votes, bringing 0x’s proposal to activate a fee and rebalance its treasury to quorum.",
+        "fact_id": "OBS-01MB4HP778ENCFXPFTXWZGJ556.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
+            "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The on-chain vote, quorum and what the proposal would actually execute remain unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:38:47.013492+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4J9EGQGKP5S585VTAQCMZD",
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "CEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.",
+        "object": "The Block reports that delegates and the 0x development pool cast 45 million ZRX votes against proposal #16 and that CEO Amir Bandeali said the treasury cannot change trading fees.",
+        "fact_id": "OBS-01MB4J9EGQGKP5S585VTAQCMZD.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "CEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.",
+            "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The CEO’s statement, opposing votes and final rejection have not been independently verified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:49:17.077121+00:00"
+  }
+]

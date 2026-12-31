@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 905.7,
+  "llm_requests": 62,
+  "input_tokens": 4185421,
+  "output_tokens": 17768,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 2,
+  "sandbox_requests": 36,
+  "alerts_sent": 1,
+  "completed_at": "2026-12-30T22:06:18.617339+00:00",
+  "warning": null,
+  "error": null
+}

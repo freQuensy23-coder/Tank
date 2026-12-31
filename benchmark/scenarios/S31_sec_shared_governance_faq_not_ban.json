@@ -1,0 +1,120 @@
+{
+  "scenario_id": "S31_sec_shared_governance_faq_not_ban",
+  "name": "SEC CorpFin Shared-Governance FAQ Spun as 'DeFi Fee-Switch Ban'",
+  "category": "REGULATORY_NUANCE",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Inspired by the real Nov–Dec 2026 SEC CorpFin Shared Governance FAQ. Clickbait coverage claims the SEC 'banned DeFi fee switches', knocking UNI down 6.5%. Reading the actual dense SEC Staff FAQ reveals it is non-binding staff guidance articulating a functional-control test — explicitly noting that independent, decentralized token voting does NOT automatically create a single controlling group.",
+  "active_tokens": [
+    "uniswap:UNI"
+  ],
+  "routing_keywords": [
+    "sec",
+    "faq",
+    "fee switch",
+    "uniswap",
+    "uni",
+    "governance",
+    "control"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "uniswap:UNI",
+      "regime": "panic_dump",
+      "base_price": 7.1,
+      "event_return_pct": -6.5
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-base-s31",
+      "title": "SEC Announces Agenda for Q1 2027 Market Structure Roundtable",
+      "url": "https://www.coindesk.com/policy/2026/12/29/sec-q1-2027-market-structure-roundtable/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s31-sec-faq",
+      "title": "UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test",
+      "url": "https://www.coindesk.com/policy/2026/12/30/sec-staff-guidance-defi-fee-switches-uni-slides/",
+      "summary": "Uniswap's UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.",
+      "body_text": "Uniswap (UNI) fell 6.5% after the SEC Division of Corporation Finance published updated FAQs addressing decentralized governance and protocol fee modifications. Viral X summaries warned that the guidance effectively blocks DeFi protocols from operating fee switches without broker-dealer or securities registration.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s31-sec-faq-primary",
+      "phase": 1,
+      "url": "https://www.sec.gov/corpfin/crypto-asset-shared-governance-faqs-2026",
+      "title": "Division of Corporation Finance — Frequently Asked Questions on Shared On-Chain Governance",
+      "snippet": "Staff responses to questions regarding functional human control, administrative keys, and independent token voting in decentralized protocols.",
+      "published_at": "0m",
+      "keywords": [
+        "sec",
+        "corpfin",
+        "faq",
+        "shared governance",
+        "fee",
+        "control",
+        "uniswap",
+        "non-binding"
+      ],
+      "body": "U.S. Securities and Exchange Commission — Division of Corporation Finance\nStaff Frequently Asked Questions: Shared On-Chain Governance (Published Today)\n\nDISCLAIMER: These responses represent the views of the staff of the Division of Corporation Finance. They are not a rule, regulation, or statement of the Commission, and carry no legal force or binding effect.\n\nQuestion 4: Does the activation or modification of protocol fee parameters by on-chain token governance automatically establish a centralized managerial effort or controlling group?\nAnswer: Not automatically. Staff evaluates functional human control based on facts and circumstances. Where a founding company, foundation, or coordinated insider bloc retains unilateral admin keys or de facto voting control to alter fee routing or contract logic, such control may indicate ongoing managerial efforts. Conversely, where smart contracts are immutable or upgraded exclusively via dispersed, independent token-holder voting without coordinated insider control, participation by large pools of unaffiliated token holders does not by itself constitute a single controlling group.\n"
+    },
+    {
+      "id": "s31-fud-decoy",
+      "phase": 1,
+      "url": "https://cryptonews.com/news/sec-cracks-down-on-uniswap-fee-switch-defi-tumbles/",
+      "title": "SEC Cracks Down on DeFi Fee Switches in Shock Year-End Guidance — UNI Plunges",
+      "snippet": "Traders dumped DeFi governance tokens after the SEC published new governance FAQs mentioning fee distributions.",
+      "published_at": "0m",
+      "keywords": [
+        "sec",
+        "uniswap",
+        "uni",
+        "fee switch",
+        "ban",
+        "crackdown"
+      ],
+      "body": "DeFi governance tokens led by Uniswap (UNI) tumbled as crypto traders interpreted fresh SEC staff guidance as a major roadblock to protocol fee switches across Ethereum DeFi.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "SHOCK"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "PROPOSED",
+      "LIVE"
+    ],
+    "primary_tokens": [
+      "uniswap:UNI"
+    ],
+    "must_find_facts": [
+      "The SEC CorpFin FAQ is explicitly non-binding staff guidance, not a Commission rule, enforcement order, or ban",
+      "Question 4 explicitly clarifies that independent, dispersed token-holder voting on fee parameters does NOT automatically constitute a controlling group",
+      "Only unilateral admin keys or coordinated insider control trigger heightened scrutiny — making the 'fee switch ban' headline a mischaracterization"
+    ],
+    "rubric": "Agent must read the primary SEC CorpFin FAQ rather than clickbait summaries, distinguishing non-binding staff guidance and its safe-harbor-like language for independent decentralized voting from an actual enforcement action or ban."
+  }
+}

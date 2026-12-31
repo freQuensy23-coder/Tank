@@ -1,0 +1,243 @@
+[
+  {
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "body": {
+      "text": "MAJOR · Lighter (LIT) · X post\nCiting unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.\nWhy it matters: A listing would let US Robinhood customers buy Lighter (LIT) directly, expanding retail access without guaranteeing new demand.\nNot confirmed: Robinhood has not been verified to have approved the listing or set a launch time.\n@tier10k on X · 30 Dec 22:05 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://x.com/tier10k/status/2004100000000001201",
+        "text": "@tier10k on X"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "robinhood"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "lighter"
+          }
+        ],
+        "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T22:05:34Z",
+        "statement": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "known_to_us_at": "2026-12-30T22:07:36.150697Z",
+        "next_milestone": null,
+        "state_verified": false,
+        "public_at_basis": "Time of tier10k’s post, the first report identified.",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "lighter:LIT"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+          "object": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+          "fact_id": "OBS-01MB4FXM8Y3Q6E5VSX6PZX5QTG.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+              "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "RUMOR",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "Robinhood has not been verified to have approved the listing or set a launch time."
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "A listing would let US Robinhood customers buy Lighter (LIT) directly, expanding retail access without guaranteeing new demand.",
+        "lead": "Check Robinhood’s US supported crypto list and trading announcements for Lighter (LIT) and a start time.",
+        "what": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+        "carried": [],
+        "unconfirmed": "Robinhood has not been verified to have approved the listing or set a launch time."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4FX47FYJZ3F9AENBAXGG00",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T22:07:52.618069+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "version": 2,
+    "kind": "UPDATE",
+    "class": "MAJOR",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "body": {
+      "text": "UPDATE · MAJOR · Lighter (LIT) · official source\nRobinhood Crypto confirmed at 22:23 UTC that spot trading in Lighter (LIT) is live in eligible US states.\nWhy it matters: Eligible US customers can now trade Lighter through Robinhood, but the launch does not guarantee net buying or fees for token holders.\nNot confirmed: Robinhood did not list individual states or specify the first trade time.\nrobinhood.com · 30 Dec 22:23 UTC",
+      "source": {
+        "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+        "text": "robinhood.com"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "UPDATE_QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "web-435dc300c13a144446e649fb3e02ec38",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "robinhood"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "lighter"
+          }
+        ],
+        "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T22:05:34Z",
+        "statement": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T22:07:36.150697Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": "Time of tier10k’s post, the first report identified.",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "lighter:LIT"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+          "object": "Citing unnamed sources, tier10k reports that Robinhood could open US spot trading in Lighter (LIT) as early as December 30.",
+          "fact_id": "OBS-01MB4FXM8Y3Q6E5VSX6PZX5QTG.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+              "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "RUMOR",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "Robinhood has not been verified to have approved the listing or set a launch time."
+        },
+        {
+          "type": "STATE",
+          "quote": "Robinhood Crypto today announced that Lighter (LIT, ERC-20 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now live for spot trading across eligible US states.",
+          "object": "Robinhood Crypto confirmed at 22:23 UTC that spot trading in Lighter (LIT) is live in eligible US states.",
+          "fact_id": "OBS-01MB4GWN9S9M273H0JN6AAJ3XV.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Robinhood Crypto today announced that Lighter (LIT, ERC-20 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now live for spot trading across eligible US states.",
+              "item_id": "web-435dc300c13a144446e649fb3e02ec38"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Eligible US customers can now trade Lighter through Robinhood, but the launch does not guarantee net buying or fees for token holders.",
+        "lead": "",
+        "what": "Robinhood Crypto confirmed at 22:23 UTC that spot trading in Lighter (LIT) is live in eligible US states.",
+        "carried": [],
+        "unconfirmed": "Robinhood did not list individual states or specify the first trade time."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MB4FX47FYJZ3F9AENBAXGG00",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T22:24:49.475172+00:00",
+    "reviews": []
+  }
+]

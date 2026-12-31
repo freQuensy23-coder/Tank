@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4KVGA31KEV9GJTA69VW75V",
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "item_id": "ITM-3C78PTA0TX8WBZX7CVFXDK5JQG",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "By mutual written consent with 2025 OTC liquidity counterparties, the 12-month transfer restriction covering 58,000,000 CRV (~$27.8M, ~4.6% of circulating supply) originally scheduled to unlock in August 2027 has been amended to permit immediate staged liquidity release beginning today.",
+        "object": "A Curve governance forum post says counterparties can release 58 million Curve (CRV) tokens in stages starting today instead of waiting until August 2027.",
+        "fact_id": "OBS-01MB4KVGA31KEV9GJTA69VW75V.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "By mutual written consent with 2025 OTC liquidity counterparties, the 12-month transfer restriction covering 58,000,000 CRV (~$27.8M, ~4.6% of circulating supply) originally scheduled to unlock in August 2027 has been amended to permit immediate staged liquidity release beginning today.",
+            "item_id": "web-bc2cc22fdca3ee3abb73ad181179478e"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "RUMOR",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The author’s authority, the amended agreement and the reported transfer to Binance are unverified."
+      },
+      {
+        "type": "STATE",
+        "quote": "Escrow multisig `0x4f12...c801` released the initial 20,000,000 CRV tranche at Block 24,121,044 to designated CEX market-maker custody (`0x28C6...1d60`, Binance Hot/MM Deposit) for active order-book liquidity provisioning and inventory balancing.",
+        "object": "A Curve governance forum post says counterparties can release 58 million Curve (CRV) tokens in stages starting today instead of waiting until August 2027.",
+        "fact_id": "OBS-01MB4KVGA31KEV9GJTA69VW75V.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Escrow multisig `0x4f12...c801` released the initial 20,000,000 CRV tranche at Block 24,121,044 to designated CEX market-maker custody (`0x28C6...1d60`, Binance Hot/MM Deposit) for active order-book liquidity provisioning and inventory balancing.",
+            "item_id": "web-bc2cc22fdca3ee3abb73ad181179478e"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "RUMOR",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The author’s authority, the amended agreement and the reported transfer to Binance are unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:16:37.309192+00:00"
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "watch_id": "CND-01MB4KSMJFAV4TABQQDJ7HA69K",
+    "event_id": "EVT-01MB4KG6VQWBM7BXYA1CHEMN9E",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Intain confirmed receipt and reconciled $1.11B of iRWA on its own Avalanche L1, or has DefiLlama identified what the C-Chain chart omitted? Check Intain news, Avalanche and DefiLlama statements, destination receipt, external bridge assets and next stablecoin reading. Look for an independent loss or redemption, not the known migration. Compare fresh five-venue spot pressure and native open interest with the pre-report selloff. Stop when reconciled or no decision-relevant uncertainty remains.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:45:36.142591+00:00",
+    "expires_at": "2026-12-31T05:15:36.142591+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:15:36.142591+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4KSSYCXJHJK413TQDCQCD3",
+    "event_id": "EVT-01MB4KG6VQWBM7BXYA1CHEMN9E",
+    "token_id": "avalanche:AVAX",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Avalanche (AVAX) near 3% below the $23.19 post-drop price. Check whether renewed spot selling and weaker depth or actual external withdrawals change the risk assessment.",
+    "expr": {
+      "op": "<=",
+      "value": 22.5,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T05:15:41.643119+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:15:41.643119+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4KT01JB7C96AV3VJJDC1NM",
+    "event_id": "EVT-01MB4KG6VQWBM7BXYA1CHEMN9E",
+    "token_id": "avalanche:AVAX",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Avalanche (AVAX) recovered half the 22:50 to 23:10 UTC fall with positive spot pressure. Recheck destination settlement, external flows and evidence of a spot-led recovery rather than short covering.",
+    "expr": {
+      "all": [
+        {
+          "op": ">=",
+          "value": 23.95,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T05:15:47.889462+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:15:47.889462+00:00",
+    "every_min": null
+  }
+]

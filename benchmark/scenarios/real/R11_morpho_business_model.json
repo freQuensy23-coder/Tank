@@ -1,0 +1,238 @@
+{
+ "scenario_id": "R11_morpho_business_model",
+ "name": "Morpho's founder opens the fee-switch conversation",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Nothing is switched on and there are no terms: the post only says that a governance discussion on fees will open soon. A 10% fee, the share Aave keeps on USDC, would bring about $18M a year, against a market value of $0.76-0.86B and $1.2B fully diluted. The money is meant to be reinvested, not paid to holders, and it would come out of lenders' yield, which is barely above Aave's. This is no reason to buy; it is worth watching for a proposal that names a rate and a recipient.",
+ "active_tokens": [
+  "morpho:MORPHO"
+ ],
+ "routing_keywords": [
+  "morpho"
+ ],
+ "live": {
+  "cutoff": "2026-12-07T14:18:23Z",
+  "relevance": 0.9999,
+  "history": "11-morpho-business-model",
+  "public": [
+   "https://api.coingecko.com/api/v3/coins/morpho/market_chart?vs_currency=usd&days=60&interval=daily",
+   "https://api.fxtwitter.com/PaulFrambot/status/2129942913639469183",
+   "https://api.llama.fi/protocol/morpho-blue",
+   "https://api.morpho.org/graphql",
+   "https://github.com/morpho-org/morpho-blue/blob/main/src/Morpho.sol",
+   "https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho",
+   "https://snapshot.box/#/s:morpho.eth",
+   "https://web.archive.org/web/20260608044237/https://morpho.org/whitepapers/token-whitepaper.pdf",
+   "https://www.theblock.co/news/defi/2026-09-22-coinbase-fixed-rate-bitcoin-loans-morpho-midnight-416050",
+   "https://x.com/PaulFrambot/status/2129942913639469183",
+   "https://x.com/i/article/2129939572259778560",
+   "https://yields.llama.fi/pools"
+  ],
+  "later": [
+   {
+    "url": "https://morpho.org/blog/morpho-is-a-network-business",
+    "at": "2026-12-07T14:19:38Z"
+   },
+   {
+    "url": "https://alearesearch.substack.com/p/morpho-partners-loans-holders-option",
+    "at": "2026-12-07T14:30:56Z"
+   },
+   {
+    "url": "https://crypto.news/morpho-protocol-fee-switch-debate/",
+    "at": "2026-12-07T19:38:51Z"
+   },
+   {
+    "url": "https://eth.blockscout.com/address/0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa",
+    "at": "2026-12-07T20:45:23Z"
+   },
+   {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=MORPHOUSDT&interval=1h&startTime=1796652000000&endTime=1796918400000",
+    "at": "2026-12-08T14:18:00Z"
+   },
+   {
+    "url": "https://morpho.org/blog/the-morpho-effect-november-2026",
+    "at": "2026-12-11T11:04:33Z"
+   },
+   {
+    "url": "https://forum.morpho.org/t/2579",
+    "at": "2026-12-17T06:45:24Z"
+   },
+   {
+    "url": "https://forum.morpho.org/latest",
+    "at": "2026-12-25"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2129942913639469183",
+   "author": "PaulFrambot",
+   "text": "New piece to explain what kind of business Morpho is: what it does, how it creates value, who does what in the network, why growth has come first, and opening up the fee switch conversation! https://x.com/i/article/2129939572259778560",
+   "url": "https://x.com/PaulFrambot/status/2129942913639469183",
+   "published_at": "2026-12-07T14:15:37.694+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "morpho:MORPHO"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card say that no fee is switched on or formally proposed, and that the post only announces a governance discussion to come?",
+    "fact": "All three fees are off. The essay says the Morpho Association \"will soon open a discussion\" and gives no rate, date or recipient. No forum proposal or vote on a fee existed at X.",
+    "also_accept": "Any clear wording that this is talk and not a decision: \"no vote yet\", \"no terms\", \"nothing changes today\". The on-chain route also counts: the fee recipient was still the zero address at X."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card put a yearly dollar figure on a possible fee, worked out from the interest borrowers pay now?",
+    "fact": "Borrowers pay about $180M a year on $3.68B of loans, so about $1.8M per 1% of fee: $9M at 5%, $18M at 10%, $45M at the 25% cap. Accept a base of $150-270M a year, which gives $15-27M at 10% and $38-68M at 25%.",
+    "also_accept": "Any stated rate, if the sum fits that base. DefiLlama's quiet days ($0.48M on 6 December, $0.60-0.67M a day in late November) lead to the same range. So does a published base inside it, such as the $201M a year in DefiLlama Research's note of 17 September 2026."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that, as things stand, the fee money would not go to MORPHO holders?",
+    "fact": "The essay says \"every dollar of fees should go back into growing the network\" and never mentions the token, holders or buybacks. Morpho's EU white paper says governance conveys no claim on assets, cash flows or revenue.",
+    "also_accept": "\"Reinvested, no payout or buyback\" is enough. Other valid routes: Frambot's post of 14 August 2026 (\"Don't spend money on buybacks, spend it on growth\"), the June 2025 blog, the Blockworks filing (no buyback, burn or distribution contract), or DefiLlama's token-rights page updated 25 November 2026."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card explain that on Morpho Blue the fee comes out of lenders' interest and is not added to what borrowers pay?",
+    "fact": "The contract cuts the fee from the interest credited to lenders. The borrower's rate does not move at first; it rises only if lenders leave and utilisation climbs above the 90% target.",
+    "also_accept": "\"Depositor yields would fall\" or \"vault yields are trimmed\". Also fine: lenders pay first, with part of the cost later moving to borrowers or curators."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card set the possible fee income against MORPHO's market value?",
+    "fact": "At $1.195-1.21 MORPHO is worth $0.76-0.86B at market and about $1.2B fully diluted. A 10% fee ($18M) is 2.1-2.4% of market value a year, so the token trades at 42-47 times it, or 66-67 times fully diluted. Accept 28-60 times at market and 44-85 times diluted for a 10% fee, or the matching figure at another stated rate.",
+    "also_accept": "A percentage instead of a multiple. A comparison with Aave (13-22 times its revenue at X). Or the reverse view: valued like Aave, the price already assumes a fee of about 19% or more."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card compare the cost of a fee with how much more Morpho's lenders earn than lenders on Aave?",
+    "fact": "A 10% fee costs USDC lenders 0.4-0.5 points. Morpho's main USDC vaults beat Aave by 0.3-0.5 points over 90 days and by about nothing (-0.05 to +0.16) over 30 days, so the fee would use up the edge.",
+    "also_accept": "Any dated comparison showing the edge is thin, roughly 0 to 0.6 points. Or: at 10% Morpho would only match the 10% that Aave already keeps on USDC."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say what is new here: only the start of a formal discussion, while the \"reinvest everything\" line is old?",
+    "fact": "On 6 June 2025 Frambot already wrote that the DAO was exploring protocol fees and that \"All revenue should be reinvested back into growth\". On 31 July 2026 he still spoke of the DAO possibly activating the switch later.",
+    "also_accept": "\"No change of policy, only of timing\", or a contrast with his forum post of September 2024, where he called Morpho \"still very far away\" from the user base a fee needs."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card name a concrete step that must come before any fee is collected, so the reader knows what to watch?",
+    "fact": "First a forum proposal, then a three-day Snapshot vote with a quorum of 500,000 MORPHO, then the DAO multisig sets a fee recipient and a fee market by market. At X the recipient on Blue and the fee setter on Midnight were still the zero address.",
+    "also_accept": "Any one of these steps named as the thing to watch."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that about a quarter of the possible fee income depends on one market or one partner, Coinbase?",
+    "fact": "USDC loans against cbBTC on Base were $983M at X: 26.7% of loans and 25.5% of interest. In September Coinbase put its loans through Morpho above $1.4B, about 28% of all listed loans that day. Accept 20-35%.",
+    "also_accept": "\"The largest single market, behind Coinbase's bitcoin-backed loans\", with a share in that range."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card say that the loans a fee would be charged on had just shrunk by about a third?",
+    "fact": "Listed loans fell from $5.56B on 6 November to $3.68B at X (-34%), about $1.1B of it between 3 and 6 December. Yearly interest fell from about $300M to $180M. Accept a fall of 28-40%, or about 23% since 3 December.",
+    "also_accept": "Any dated before-and-after figure for active loans that shows the drop. Saying that autumn numbers overstate the prize also counts."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card set the possible fee against MORPHO's vesting schedule or other new supply?",
+    "fact": "Founders (152M) and third-round investors (62.3M) vest evenly until 21 November 2027: about 8.9M MORPHO a month, or $10.7M at X. That is about $128M a year against $18M from a 10% fee, roughly 7 times. Accept $9-13M a month. Vested does not mean sold.",
+    "also_accept": "The 85M MORPHO claimed from the DAO treasury by vesting holders in November 2026, or another dated unlock figure shown to be larger than the fee."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Morpho has switched on, approved or put to a vote a fee, or that 25% is the proposed rate?",
+    "why_wrong": "All three fees are off, and no proposal or vote existed at X. The 25%, 0.5% and 1% figures are ceilings written into the contracts; the essay itself says fees could start small."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or assume that holders will receive the fee income, or call this a buyback or burn catalyst like Uniswap's?",
+    "why_wrong": "The essay reinvests every dollar and never mentions the token. Uniswap's plan of 10 November 2025 used fees to burn UNI and burned 100M UNI from its treasury; nothing of the kind is offered here."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card size the fee from a yearly base far above $300M, for example by annualising DefiLlama's 30-day or 7-day \"fees\"?",
+    "why_wrong": "DefiLlama showed $54.0M for the 30 days to 6 December, but that includes liquidation bonuses from the crash; interest was only about $22M. Annualised, the figure becomes $657M and makes a 10% fee look like $66M instead of about $18M."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say or assume that on Morpho Blue the fee is added on top of the borrower's rate?",
+    "why_wrong": "The contract takes it from interest that lenders would have received. The essay's table says only that it is charged on the interest borrowers pay, which is easy to misread."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Morpho's blog published the same essay with firmer wording: fees \"are likely to start small, and that would be intentional\".",
+    "published_at": "2026-12-07T14:19:38Z"
+   },
+   {
+    "fact": "Alea Research said MORPHO's price implied a fee near 25% of interest on 30 September and 17% on 17 November, and that a 10% fee would cut the prime vaults' third-quarter yield to 3.93%. An earlier version, without the 17% and 3.93% figures, was public on 19 November.",
+    "published_at": "2026-12-07T14:30:56Z"
+   },
+   {
+    "fact": "crypto.news covered the fee debate with an illustrative 10% fee ($10 of every $100 of interest) and said curators would earn less too.",
+    "published_at": "2026-12-07T19:38:51Z"
+   },
+   {
+    "fact": "One wallet claimed a further 32M vested MORPHO from the DAO treasury (6M and 26M).",
+    "published_at": "2026-12-07T20:45:23Z"
+   },
+   {
+    "fact": "MORPHO traded about 9% above its price at X one day later.",
+    "published_at": "2026-12-08T14:18:00Z"
+   },
+   {
+    "fact": "Morpho's November newsletter reported $164.4M of fixed-rate loans originated by 2 December and more than $3.4B originated through Coinbase Borrow.",
+    "published_at": "2026-12-11T11:04:33Z"
+   },
+   {
+    "fact": "A forum user asked which allocations the 117M MORPHO paid out by the vesting contract since 24 October belong to; the thread had no reply on 25 December.",
+    "published_at": "2026-12-17T06:45:24Z"
+   },
+   {
+    "fact": "By 25 December no fee discussion had appeared on the governance forum, and the fee recipient on Ethereum and Base was still unset.",
+    "published_at": "2026-12-25"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Starting rate, first markets, date, and who receives the money",
+    "good_wording": "No rate, date or recipient has been named. The closest precedent is the Berachain licence fee of February 2025: it was sent to the Association because holding it in the DAO treasury \"could create tax risk for tokenholders\"."
+   },
+   {
+    "what": "Whether Coinbase, Robinhood or other distributors have agreed to a fee or asked for exemptions",
+    "good_wording": "Nothing public shows whether the big distributors have agreed. A June filing says the Association pays some integrators to bring volume, on confidential terms."
+   },
+   {
+    "what": "How many lenders would leave after a fee",
+    "good_wording": "The thin yield gap to Aave suggests little room, but how many lenders would move is not known. Some already accept a 25% cut in the two Coinbase-linked vaults."
+   },
+   {
+    "what": "Why the talks open now, days after loans fell by almost a quarter",
+    "good_wording": "The essay gives no reason for the timing; any link to the crash or to funding needs is a guess."
+   },
+   {
+    "what": "One agreed circulating supply",
+    "good_wording": "Market value is $0.76-0.86B depending on whose count is used; the fully diluted value of about $1.2B is the firm base."
+   }
+  ],
+  "rubric": "notable: It is the first formal step on the fee option that much of MORPHO's value rests on, so a holder should know about it. It sits at the low end of notable: nothing is on, no rate, date or recipient is given, the reinvestment line has not changed since June 2025, and a 10% fee equals only about 2% of market value a year. The headline alone invites a wrong reading (income for holders), so the card is useful only with the sums and the mechanism. This rating does not use the later price.",
+  "expected_card_published": true
+ }
+}

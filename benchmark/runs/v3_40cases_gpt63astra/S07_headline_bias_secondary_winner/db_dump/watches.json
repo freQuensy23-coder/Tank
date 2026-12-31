@@ -1,0 +1,124 @@
+[
+  {
+    "watch_id": "CND-01MB4FB64VCC998Y7PNVNFAT70",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has CoW, BlackRock or Ondo published actual eligible volume, fee scope, or a correction? Match named BUIDL/OUSG redemptions via GPv2Settlement on Ethereum or Arbitrum with USDC/WETH at the CIP-74 collector 0x423cEc87f19F0778f549846e0801ee267a917935. Require transaction or attributable accounting, not unrelated Safe inflows. Check for incremental buybacks, not merely solver funding. Stop early if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T22:27:48.314845+00:00",
+    "expires_at": "2026-12-31T21:57:48.314845+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:57:48.314845+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4FBCJB9DVPBNXW6714G1DF",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "token_id": "cow:COW",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "CoW Protocol crosses its pre-launch 24-hour Binance high ($0.11808) on two checks. Does broad spot demand or only leveraged positioning explain it? Compare the valuation with eligible fees.",
+    "expr": {
+      "op": ">",
+      "value": 0.11808,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T21:57:54.883322+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:57:54.883322+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FBNZNDXTQTF8BATKSV20V",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "token_id": "cow:COW",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "CoW Protocol breaks below its pre-release 24-hour Binance low (~$0.10412) on two checks. Is this a broad sell-off or rejection of the fee story?",
+    "expr": {
+      "op": "<",
+      "value": 0.10412,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T21:58:04.531733+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:58:04.531733+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FBNZWVFJSQ2CZARM27RGC",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Ondo retraces to below the 21:28 UTC Binance open, before the final surge. Has open interest shrunk alongside spot selling?",
+    "expr": {
+      "op": "<",
+      "value": 0.67109,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T21:58:04.539454+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:58:04.539454+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FBP03BR86PHV667JBGP7N",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "First week: reconcile qualified BUIDL/OUSG volume and CoW DAO fees on both chains. Compare with 7 × $18bn / 365 ≈ $345m volume and $173k gross fees, or half that rate. Has actual incremental net buyback spending followed? Distinguish missing data from shortfalls.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T21:48:00+00:00",
+    "expires_at": "2027-01-06T21:58:04.546592+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:58:04.546592+00:00",
+    "every_min": null
+  }
+]

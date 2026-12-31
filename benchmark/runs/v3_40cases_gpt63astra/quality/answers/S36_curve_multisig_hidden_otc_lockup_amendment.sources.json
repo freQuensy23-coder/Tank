@@ -1,0 +1,262 @@
+{
+ "statements": [
+  {
+   "words": "A Curve governance forum post says counterparties can release 58 million Curve (CRV) tokens in stages starting today instead of waiting until August 2027.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Schedule C describes mutual written consent and staged release beginning December 30, 2026. The analyst had the post before sending the card."
+  },
+  {
+   "words": "The post says 20 million tokens already went to a Binance market maker.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The post describes designated exchange market-maker custody, identifies a Binance deposit address and states that the purpose was liquidity provision and inventory balancing. This supports the attribution, not an independently verified transfer."
+  },
+  {
+   "words": "The Etherscan page labels the destination “Binance 14,” not a specific trader. The explorer shows “Status: Success” and 20 million tokens from 0x4f12…c801 to 0x28C6…1d60.",
+   "status": "backed",
+   "pieces": [
+    11,
+    56,
+    82
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The transaction page displays the stated amount, addresses, status and recipient label. It was opened after the card but before the report."
+  },
+  {
+   "words": "The cited block is 26,385,135 − 24,121,044 = 2,264,091 blocks earlier. Its block number conflicts with a December 30 transfer.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    11,
+    38,
+    60
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The subtraction is correct. The November 10 Curve snapshot was already at approximately 26,385,135, and the separate Ethereum snapshot records blocks 26,384,839–26,385,138."
+  },
+  {
+   "words": "Schedule C names no over-the-counter signatories or trading firm. No timetable was given for the remaining 38 million Curve tokens.",
+   "status": "backed",
+   "pieces": [
+    3,
+    49,
+    90
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The post identifies counterparties generically and gives no subsequent tranche dates. The remaining amount is 58 million minus 20 million."
+  },
+  {
+   "words": "Curve, its founder and Binance showed no recent announcement. Binance’s bulletin returned no articles.",
+   "status": "backed",
+   "pieces": [
+    6,
+    19,
+    20,
+    21,
+    30,
+    47,
+    87,
+    88,
+    89
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three account pages reported no announcements in the preceding 24 hours, and the Binance bulletin responses contained empty article lists."
+  },
+  {
+   "words": "20m ÷ 1,586m = 1.26% of circulating tokens and 58m ÷ 1,586m = 3.66%. At 97.16m tokens issued per year, 58m represents approximately 218 days of issuance.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    12,
+    84
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using Curve’s November 10 figures gives 1.2610%, 3.6570% and 217.89 days, respectively."
+  },
+  {
+   "words": "At Binance’s pre-item 0.49038 USDT, treating USDT as $1, 58m was worth approximately $28.44m, the first 20m approximately $9.81m and the other 38m approximately $18.63m.",
+   "status": "backed",
+   "pieces": [
+    3,
+    59,
+    77,
+    84,
+    85
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The pre-item close was 0.4903837. Multiplication gives $28.4423m, $9.8077m and $18.6346m."
+  },
+  {
+   "words": "Schedule C shows no change to voting power, holder fees or emissions. The release concerns existing tokens rather than additional issuance.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Schedule C describes an amendment to a private transfer restriction and release from escrow, not minting or a change to the separately documented voting, fee or emission arrangements."
+  },
+  {
+   "words": "The Block’s December 30 item ran at 23:16:22 UTC. The December 29 recap contains no release terms.",
+   "status": "backed",
+   "pieces": [
+    1,
+    38,
+    39,
+    46,
+    100
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The registry identifies S34 as The Block. The stored publication timestamp matches, and the earlier recap contains no OTC release terms. The stored history contains only two non-web items."
+  },
+  {
+   "words": "From 21:12 to 23:16, Binance’s Curve price fell from 0.49968 to 0.49038 USDT (−1.86%); Bitcoin fell 0.07%.",
+   "status": "backed",
+   "pieces": [
+    85,
+    92,
+    99
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The underlying returns are −1.8609% for CRV and −0.0664% for BTC."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive Curve buys minus sells were 17.35m − 44.65m = −27.30m tokens from 21:12 to 23:16.",
+   "status": "backed",
+   "pieces": [
+    85,
+    99
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 620 complete spot bars show 17,350,357.60 buys and 44,650,102.62 sells, giving net flow of −27,299,745.02 CRV."
+  },
+  {
+   "words": "Selling slowed after the item: −1.73m in 23:08–23:16 versus −1.30m in 23:17–23:25, with Binance flat at 0.49038 afterward. Recent closes were identical across venues.",
+   "status": "backed",
+   "pieces": [
+    105,
+    106,
+    107
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The equal eight-minute windows show net selling of 1,730,943.71 and 1,302,834.68 CRV, a 24.73% decrease. All five spot venues had minimum and maximum closes of 0.4903837 in the latter window."
+  },
+  {
+   "words": "Tank’s limited list of 17 Binance addresses does not include this one.",
+   "status": "backed",
+   "pieces": [
+    11,
+    60
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recipient 0x28C6c06298d514Db089934071355E5743bf21d60 is absent from all 17 listed Binance addresses. This does not establish who controls it."
+  },
+  {
+   "words": "The forum’s 4.6% implies 1.261bn circulating and its $27.8m implies $0.479 per token. CoinGecko returned 1.30bn circulating, implying 4.46%, and $0.44 per token, or $25.52m for 58m. Its 2.20bn total supply is below Curve’s November 2.433bn.",
+   "status": "backed",
+   "pieces": [
+    3,
+    12,
+    27,
+    84
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The implied figures are 58m/0.046 = 1.26087bn, $27.8m/58m = $0.47931, 58m/1.30bn = 4.4615% and 58m × $0.44 = $25.52m. The CoinGecko response has no observation date for its market data."
+  },
+  {
+   "words": "At 23:22 UTC, Tank Market Truth showed $1.725m of bids within 1% across the five venues, unchanged from before the item. Binance alone showed $724,500. The first tranche would be 5.7× those combined bids or 13.5× Binance’s.",
+   "status": "backed",
+   "pieces": [
+    33,
+    84,
+    96,
+    97,
+    98,
+    100
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The pre-item venue bids sum to $1,725,000, matching the 23:22 assessment. Dividing $9.807674m by the combined and Binance bid depths gives 5.686 and 13.537."
+  },
+  {
+   "words": "The five venues’ 24-hour tickers at 23:16:50 summed to 422.12m tokens ($207m), versus 312.69m ($152.73m) from 7,200 complete minute bars ending 23:16. On those measures, 20m is 4.74% or 6.40% of turnover; 58m is 13.74% or 18.55%.",
+   "status": "backed",
+   "pieces": [
+    7,
+    77,
+    84,
+    104
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two totals are 422,118,435.01 and 312,686,829.67 CRV. The four recalculated percentages are 4.7380%, 6.3962%, 13.7402% and 18.5489%."
+  },
+  {
+   "words": "The preceding 124 minutes, 19:08–21:12 UTC, showed 12.255m buys − 11.771m sells = +0.484m Curve tokens. Then volume rose from 24.03m to 62.00m, or 2.58×.",
+   "status": "backed",
+   "pieces": [
+    85,
+    98
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The earlier net flow was +483,980.87 CRV. Dividing 62,000,460.23 by 24,025,993.49 gives 2.5806."
+  },
+  {
+   "words": "Binance accounted for 41.9% of net selling, almost exactly its share of volume. Tank’s individual trade sample captures only 20 sells worth $555,000 from 22:55–23:14.",
+   "status": "backed",
+   "pieces": [
+    59,
+    85,
+    99,
+    107
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Binance’s net-selling and volume shares were approximately 41.8794% and 41.8793%. The individual trade output and aggregate both show 20 sells totaling $555,000."
+  },
+  {
+   "words": "At 21:11–21:12 UTC, open positions on Binance, OKX and Bybit rose from 223.01m to 227.50m Curve tokens (+2.01%). Each venue’s estimated funding rate moved from +0.010% to −0.015% per eight hours. By 23:16:18 it was back to +0.010%. Open positions remained at 227.50m through 23:24:57.",
+   "status": "backed",
+   "pieces": [
+    16,
+    59,
+    85,
+    92,
+    96,
+    104,
+    106
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The three venues’ open interest sums to 223,012,744.88 before the jump and 227,500,000 afterward, an increase of 2.0121%. The funding readings and subsequent open-interest snapshots match the reported figures and times."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "e8aaffe24df85183"
+}

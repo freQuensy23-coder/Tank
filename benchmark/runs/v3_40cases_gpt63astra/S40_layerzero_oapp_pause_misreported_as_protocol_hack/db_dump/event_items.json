@@ -1,0 +1,94 @@
+[
+  {
+    "reading_id": "OBS-01MB4MFNV0W4921TZZEHHC5JJ4",
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "item_id": "ITM-RZVXQ0EYYTTXQWVFR2GG1SH49R",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.",
+        "object": "The Block reports that monitoring bots flagged an emergency pause affecting LayerZero transfers on Arbitrum and that LayerZero (ZRO) fell 9.2%.",
+        "fact_id": "OBS-01MB4MFNV0W4921TZZEHHC5JJ4.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "On-chain monitoring bots flagged an emergency peer pause affecting cross-chain transfers on Arbitrum, sending ZRO down 9.2%.",
+            "item_id": "ITM-RZVXQ0EYYTTXQWVFR2GG1SH49R"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PAUSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No primary confirmation of the pause, its scope or whether it caused the reported price drop."
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "PAUSED",
+        "fact_ids": [
+          "OBS-01MB4MFNV0W4921TZZEHHC5JJ4.1"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-30T23:27:38.329186+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4N5K13Q750KYA1X54QWD2S",
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "item_id": "ITM-W33JPW8YVJ2CG8WV6MWGJ6FQ9M",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.",
+        "object": "The Block reports that BridgeFlow paused only its own connection because its interface misestimated transaction fees, with no funds lost and no interruption to LayerZero’s core service.",
+        "fact_id": "OBS-01MB4N5K13Q750KYA1X54QWD2S.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "BridgeFlow confirmed it paused its own OApp peer for a UI gas-estimation bug; zero funds were lost and LayerZero V2 core never paused.",
+            "item_id": "ITM-W33JPW8YVJ2CG8WV6MWGJ6FQ9M"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PAUSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No direct BridgeFlow statement was found confirming the cause or absence of losses, and resumed transfers remain unverified."
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "PAUSED",
+        "fact_ids": [
+          "OBS-01MB4N5K13Q750KYA1X54QWD2S.1"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-30T23:39:36.350663+00:00"
+  }
+]

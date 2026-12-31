@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Mempool’s five entries show 0.001 and 4,200 BTC received June 18, 2024; 4,200 BTC sent Oct 12, 2025"
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "a community tag for BitGo cold storage. This fits custody rotation better than a first spend by an early miner."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "As of 21:46 UTC, neither Arkham nor BitGo, a possible prior custodian, had posted an explanation in the feeds checked."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Its supply estimate gives 12,400 / 20.11m = 0.0617%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A Satoshi label can prompt holders to hedge or sell if they think previously dormant coins are becoming available."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Leveraged Bitcoin longs suffered forced closures. Binance, Bybit, OKX and Hyperliquid handled trading and may earn fees"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "All five had net selling: 3,681 bought − 12,774 sold ≈ −9,092 BTC before rounding."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A corrected address and full transaction ID would let us check the outputs spent against the original mining blocks and follow the recipient."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The evidence points to near-term trading risk, not a reason to count Satoshi’s estimated holdings as new supply."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would keep an unleveraged core holding, cut leverage if another sharp drop would force a sale"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never received Arkham’s subsequent confirmation that its labeling tool was compromised and the transfer was a routine custody consolidation, leaving the central question unresolved.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "825ed67687a0592d"
+}

@@ -1,0 +1,254 @@
+{
+ "statements": [
+  {
+   "words": "At 22:05:34 UTC on December 30, tier10k cited unnamed sources for possible same-day US spot trading in Lighter on Robinhood.",
+   "status": "backed",
+   "pieces": [
+    1,
+    8,
+    35
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The original post gives the exact publication time and attributes the claim to people familiar with the matter."
+  },
+  {
+   "words": "Most of the rise happened before the post: OKX rose from 1.8822 to 1.9593 USDT (+4.10%) from 21:50 to 22:05 UTC, while Bitcoin on Binance fell 0.06%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    72,
+    127
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculated returns are +4.0976% and −0.06456%. About 91.39% of the rise through 1.96655336 occurred before the post minute."
+  },
+  {
+   "words": "A return from 1.9666 USDT to the pre-run 1.8822 level would cost about 4.3%.",
+   "status": "backed",
+   "pieces": [
+    72,
+    127
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "1.8822 / 1.9666 − 1 is approximately −4.29%."
+  },
+  {
+   "words": "CoinGecko showed 300m circulating out of 981.9m effective supply and a $576m cap at $1.92.",
+   "status": "backed",
+   "pieces": [
+    13,
+    23,
+    143
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko reports all four figures; Lighter documentation also identifies the effective supply after burns."
+  },
+  {
+   "words": "At the 22:21 OKX close, treating USDT as $1, the float was worth about $590m, up approximately $25.3m in quoted value since 21:50.",
+   "status": "backed",
+   "pieces": [
+    23,
+    72,
+    127,
+    131,
+    134
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "300m × 1.96655336 = $589,966,008; 300m × (1.96655336 − 1.88216349) = $25,316,961."
+  },
+  {
+   "words": "DefiLlama reports $3.75m of Lighter revenue over 30 days.",
+   "status": "backed",
+   "pieces": [
+    60
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The parent protocol's dailyRevenue endpoint reports total30d of 3750000."
+  },
+  {
+   "words": "The existing Robinhood perpetual futures business is a different product from the proposed spot listing.",
+   "status": "backed",
+   "pieces": [
+    5,
+    59
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November research describes the existing Robinhood Chain perpetuals arrangement, and DefiLlama separately identifies lighter-robinhood-perps."
+  },
+  {
+   "words": "Across OKX, Bybit and Kraken, aggressive spot buys minus sells before the post were $533k − $232k = +$301k, versus just +$6.9k in the preceding 15 minutes.",
+   "status": "backed",
+   "pieces": [
+    72,
+    119,
+    124,
+    131
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two intervals show net buying of $301,015.63 and $6,906.21 respectively."
+  },
+  {
+   "words": "The 22:05 minute closed at 1.9666. In the next 15 full minutes, 22:06–22:21, buying led by $527k − $185k = $342k, but OKX went nowhere.",
+   "status": "backed",
+   "pieces": [
+    40,
+    72,
+    131,
+    134,
+    157
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The close was 1.96655336, the subsequent return was zero, and $527,250 − $185,250 = $342,000."
+  },
+  {
+   "words": "Lighter's Ethereum token is 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2. The old Litentry ticker, now Heima, is unrelated.",
+   "status": "backed",
+   "pieces": [
+    5,
+    7,
+    13,
+    49
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Lighter's documentation explicitly identifies the contract and distinguishes Litentry/Heima."
+  },
+  {
+   "words": "From December 22 at 10:06 UTC to December 30 at 21:50, the largest prior 15-minute OKX rise was 1.67% across 12,209 overlapping windows. Pre-post turnover was $765k, or 1.82 times the prior $419k median.",
+   "status": "backed",
+   "pieces": [
+    72,
+    87,
+    92
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The script reports a maximum return of 1.66876% and $764,862.73 / $419,381.18 = 1.82379."
+  },
+  {
+   "words": "Buying accelerated at 21:53, with positive pre-post dollar imbalances of $134.5k on OKX, $99.1k on Bybit and $67.4k on Kraken.",
+   "status": "backed",
+   "pieces": [
+    39,
+    72,
+    119,
+    131
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Minute net buying jumped from $1,029 at 21:52 to $25,736 at 21:53. The full-window venue figures match."
+  },
+  {
+   "words": "For 21:50–22:05, buyers initiated 69.7% of spot dollars versus 51.8% of perpetual futures dollars on Binance, OKX, Bybit and Hyperliquid.",
+   "status": "backed",
+   "pieces": [
+    72,
+    92,
+    119
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Dollar-weighted shares are $532,939.183 / $764,862.735 = 69.68% and $1,044,320.546 / $2,016,045.416 = 51.80%."
+  },
+  {
+   "words": "Binance, OKX and Bybit open interest rose from 44,624,033 to 44,624,788 LIT, just 0.0017%, while its dollar value rose from $83.99m to $87.76m mainly because of price. Token quantity then stayed flat through 22:20:52.",
+   "status": "backed",
+   "pieces": [
+    40,
+    92,
+    127,
+    134
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The native increase is 0.001692%, versus a 4.485% dollar increase. The synchronized subsequent readings have identical starting and ending quantities."
+  },
+  {
+   "words": "Tank's individual fills show 20 buys totaling $555k from 21:46 through 22:05:00, but 19 fall outside the corresponding venue's one-minute high–low range.",
+   "status": "backed",
+   "pieces": [
+    39,
+    87,
+    129
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All 20 displayed fills are buys. The comparison script finds 19 out-of-range fills worth $514,500."
+  },
+  {
+   "words": "At 22:21, offers within 1% of the midpoint totaled $540k: $240k on OKX, $180k on Bybit and $120k on Kraken. A $1m purchase is 1.85 times that snapshot.",
+   "status": "backed",
+   "pieces": [
+    38,
+    40,
+    119,
+    134
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 22:21 aggregate is $540,000. Earlier venue-level observations show the stated split consistently through 22:15:54; the 22:21 output shows only the aggregate. $1m / $540k = 1.852."
+  },
+  {
+   "words": "The three venues' 24-hour tickers near 22:08 totaled $82.08m, while 1,440 complete minutes per venue totaled $40.36m.",
+   "status": "backed",
+   "pieces": [
+    9,
+    72,
+    127
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The tickers sum to $82,080,000; the minute volumes sum to $40,364,343.71."
+  },
+  {
+   "words": "Tank's November 10 research records a one-year cliff and three years of linear vesting for the 26% team and 24% investor allocations, implying 13.89m tokens per average month, 4.63% of reported float or about $27.3m at 1.9666 USDT.",
+   "status": "backed",
+   "pieces": [
+    5,
+    23,
+    127
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "500m / 36 = 13.8889m; dividing by 300m gives 4.6296%, and multiplying by 1.9666 gives $27.31m. This is explicitly an old-schedule scenario, not an observed sale."
+  },
+  {
+   "words": "Robinhood Crypto confirmed at 22:23 UTC that spot trading in Lighter is live in eligible US states.",
+   "status": "backed",
+   "pieces": [
+    2,
+    145,
+    150,
+    153
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official release explicitly says trading is now live and gives the matching LIT contract. It was opened before the update card, but after the earlier research reports."
+  },
+  {
+   "words": "Lighter jumped 11.5% from 1.96655 to 2.19264 USDT at 22:23 and held through 22:24. Three-venue aggressive spot buying remained $35,150 − $12,350 = +$22,800 per minute, unchanged from 22:22, and three-venue futures open interest stayed at 44.62m LIT.",
+   "status": "backed",
+   "pieces": [
+    38,
+    134,
+    152,
+    154,
+    155
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "2.19264 / 1.96655336 − 1 = 11.4966%. The completed bars show identical buy and sell dollars across all three minutes, and open interest remained 44,624,787.89 through 22:24:56."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "2e43e23283835a60"
+}

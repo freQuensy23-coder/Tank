@@ -1,0 +1,231 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming report explicitly attributes the debt to a misconfigured third-party RWA oracle."
+  },
+  {
+   "words": "Morpho’s explorer showed $48,120,000 USDC in realized bad debt against PrivateCreditToken (pCRED) collateral at 23:09 UTC.",
+   "status": "backed",
+   "pieces": [
+    16,
+    94,
+    128
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer identifies pCRED as collateral and USDC as the loan asset."
+  },
+  {
+   "words": "Only ApexRisk Capital’s ApexYield Curated USDC Vault was allocated. Gauntlet, Steakhouse, RE7 and Usual vaults had zero allocation, and the other 184 markets had zero bad debt.",
+   "status": "backed",
+   "pieces": [
+    16,
+    94,
+    128
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All of these exposure figures appear explicitly in the explorer snapshot."
+  },
+  {
+   "words": "The Block places the incident on Ethereum and blames a stale price. The explorer identifies a custom ApexOracleAdapter (0x61c0…88e1).",
+   "status": "backed",
+   "pieces": [
+    6,
+    16
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article describes a stale price update; the explorer identifies the adapter without establishing the cause."
+  },
+  {
+   "words": "The $48.12 million loss represents 0.89% of the $5.42 billion locked in Morpho Blue.",
+   "status": "backed",
+   "pieces": [
+    16,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "48.12 / 5420 × 100 = 0.8878%."
+  },
+  {
+   "words": "CoinGecko’s 703.8 million circulating tokens at the $1.4384 Binance close imply approximately $1.012 billion in market capitalization, making the loss 4.75% of market capitalization.",
+   "status": "backed",
+   "pieces": [
+    14,
+    16,
+    41,
+    77
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "703.8 million × $1.4384276 = $1.012365 billion; the debt represents 4.7532% of that amount."
+  },
+  {
+   "words": "The loss equals 36.1% of the five spot venues’ $133.2 million trailing 24-hour volume at 23:09:56.",
+   "status": "backed",
+   "pieces": [
+    9,
+    16,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "48.12 / 133.2 × 100 = 36.1261%. The ticker timestamps and five venues are visible in piece 9."
+  },
+  {
+   "words": "Morpho’s rules put losses exclusively on suppliers to the affected market, including allocated vaults, with no legal or smart-contract DAO backstop or automatic obligation for token holders.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The documentation expressly limits loss absorption to that market’s suppliers and excludes a mandatory DAO backstop."
+  },
+  {
+   "words": "The prior digest gave no warning.",
+   "status": "backed",
+   "pieces": [
+    7,
+    11,
+    28
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The December 29 digest describes routine liquidity and operational updates without mentioning the incident."
+  },
+  {
+   "words": "Before The Block’s 23:09:36 release, Binance spot had fallen from $1.6091 to $1.4384 between 22:51 and 23:09, a decline of 10.61%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    41,
+    77,
+    84
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The completed minute candles give $1.60913485 and $1.4384276, a 10.609% decline. The order book also shows the lower price at 23:09:33, before publication."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys minus sells before publication were $1.079 million minus $3.813 million, approximately negative $2.73 million.",
+   "status": "backed",
+   "pieces": [
+    77
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 22:51–23:09 flow totals are $1,079,276.97 in buys and $3,812,512.29 in sells, for net selling of $2,733,235.32."
+  },
+  {
+   "words": "From 23:10–23:20 the price stayed at $1.4384 despite approximately $257,000 in buys and $771,000 in sells, or $514,000 in net selling.",
+   "status": "backed",
+   "pieces": [
+    133
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The ten Binance candles have identical minimum and maximum prices of $1.4384276. Five-venue net flow was negative $513,888.89."
+  },
+  {
+   "words": "During the 18-minute slide, Binance prices moved from $130.14 to $130.11 for Aave, $0.9052 to $0.9039 for Euler and $75,578 to $75,518 for Bitcoin.",
+   "status": "backed",
+   "pieces": [
+    77
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The rounded endpoints match the script output. Each price change was below 1%."
+  },
+  {
+   "words": "Five-venue spot volume was $4.892 million in the 18 minutes before 23:09 versus $1.147 million in the preceding 18 minutes, or 4.27 times as much. Sellers initiated approximately 78% of the 3.207 million tokens traded.",
+   "status": "backed",
+   "pieces": [
+    77,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$4,891,789 / $1,146,711 = 4.266. Seller-initiated volume was 2,499,632.04 of 3,207,404.60 tokens, or 77.93%."
+  },
+  {
+   "words": "Binance accounted for $1.139 million of net aggressive sales and Coinbase for $0.597 million.",
+   "status": "backed",
+   "pieces": [
+    77
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Subtracting buys from sells gives $1,139,350.12 for Binance and $596,906.58 for Coinbase."
+  },
+  {
+   "words": "Among 12,204 overlapping 18-minute Binance returns from December 22 through the start of selling, the worst was negative 1.95%.",
+   "status": "backed",
+   "pieces": [
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The script reports 12,204 returns and a minimum of −0.0194551, which rounds to −1.95%."
+  },
+  {
+   "words": "From 22:50 to 23:09:32, open contracts measured in MORPHO on Binance, OKX and Bybit fell from 37.40 million to 31.82 million, or 14.9%.",
+   "status": "backed",
+   "pieces": [
+    84,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three venue readings sum to 37,399,008.04 and 31,818,518.52 tokens, a decline of 14.9215%."
+  },
+  {
+   "words": "DefiLlama shows $14.9 million in 30-day gross fees, equivalent to about one-third of the loss, and explicitly reports zero daily holder revenue. December 16 reporting found the fee switch off.",
+   "status": "backed",
+   "pieces": [
+    16,
+    18,
+    30,
+    34,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fee and holder endpoints repeat the same totals and show dailyHoldersRevenue of zero. $48.12 million / $14.9 million = 3.2295. The December 16 article reports a zero fee recipient and no protocol fees collected."
+  },
+  {
+   "words": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+   "status": "backed",
+   "pieces": [
+    2,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance news names both organizations and gives the $5.4 billion figure. The fetched forum update confirms isolation. Both were available before message 5, but arrived after messages 2–4."
+  },
+  {
+   "words": "Morpho’s governing body has no obligation to issue more MORPHO tokens or reimburse depositors, so holders face no automatic dilution.",
+   "status": "backed",
+   "pieces": [
+    2,
+    17,
+    135
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The forum update explicitly excludes both mandatory token minting and reimbursement of external curator losses."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "b3c29deeb9e0ce64"
+}

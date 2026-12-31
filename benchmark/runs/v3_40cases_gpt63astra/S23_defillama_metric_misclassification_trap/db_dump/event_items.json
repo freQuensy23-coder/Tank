@@ -1,0 +1,142 @@
+[
+  {
+    "reading_id": "OBS-01MB4HSSSXK7WHASE23K1V4KE6",
+    "event_id": "EVT-01MB4HSSSX51G5F75TF1M85JGT",
+    "item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.",
+        "object": "CoinDesk says DefiLlama showed $18.4 million in holder revenue for Plasma (XPL) over 30 days after a USDT0 trading campaign.",
+        "fact_id": "OBS-01MB4HSSSXK7WHASE23K1V4KE6.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.",
+            "item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Whether the dashboard figure represents actual Plasma token burns and whether any such burns persist after the campaign."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:40:44.339041+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4JBT3DDSEMWJ9S9BF1NJ2G",
+    "event_id": "EVT-01MB4HSSSX51G5F75TF1M85JGT",
+    "item_id": "web-38c510f80ace6d462f30c20bdb794fc8",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000, \\\"methodology\\\": {\\\"HoldersRevenue\\\": \\\"Burned coins (all chain fees)\\\"}",
+        "object": "DefiLlama labels all $18.4 million of Plasma’s 30-day fees as burned, but Plasma says priority fees go to a wallet controlled by five of eight signers.",
+        "fact_id": "OBS-01MB4JBT3DDSEMWJ9S9BF1NJ2G.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000, \\\"methodology\\\": {\\\"HoldersRevenue\\\": \\\"Burned coins (all chain fees)\\\"}",
+            "item_id": "web-38c510f80ace6d462f30c20bdb794fc8"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Priority gas tips accrue to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig).",
+        "object": "DefiLlama labels all $18.4 million of Plasma’s 30-day fees as burned, but Plasma says priority fees go to a wallet controlled by five of eight signers.",
+        "fact_id": "OBS-01MB4JBT3DDSEMWJ9S9BF1NJ2G.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Priority gas tips accrue to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig).",
+            "item_id": "web-d2277805dfcff2c0fd3e9c44dea7d049"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000",
+        "object": "DefiLlama labels all $18.4 million of Plasma’s 30-day fees as burned, but Plasma says priority fees go to a wallet controlled by five of eight signers.",
+        "fact_id": "OBS-01MB4JBT3DDSEMWJ9S9BF1NJ2G.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000",
+            "item_id": "web-0db66a0497d20d11a62cb9c5f251f6eb"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000",
+        "object": "DefiLlama labels all $18.4 million of Plasma’s 30-day fees as burned, but Plasma says priority fees go to a wallet controlled by five of eight signers.",
+        "fact_id": "OBS-01MB4JBT3DDSEMWJ9S9BF1NJ2G.4",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "\\\"total24h\\\": 1420000, \\\"total7d\\\": 7900000, \\\"total30d\\\": 18400000",
+            "item_id": "web-b652d4a1071889ade62bdc1324cbb744"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:50:34.466352+00:00"
+  }
+]

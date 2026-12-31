@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Schedule C on Curve’s forum says written consent brought forward a 58m-token restriction from August 2027 to staged release starting December 30, 2026."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The Etherscan page labels the destination “Binance 14,” not a specific trader. Its block number conflicts with a December 30 transfer."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Important supply risk, not a confirmed sell-off. The forum and explorer agree on the amount but the block chronology fails."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Curve, its founder and Binance showed no recent announcement. Binance’s bulletin returned no articles. Silence neither confirms nor denies private terms."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Against Curve’s November 10 figures, 20m ÷ 1,586m = 1.26% of circulating tokens and 58m ÷ 1,586m = 3.66%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A private transfer restriction can end without minting tokens or unwinding Curve’s voting locks. Privately restricted balances may already count as circulating."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "If genuine, the private holders gain flexibility and the market maker gains inventory. Binance could earn trading fees if orders execute there."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Selling slowed after the item: −1.73m in 23:08–23:16 versus −1.30m in 23:17–23:25, with Binance flat at 0.49038 afterward."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A signed amendment should establish effective dates and resale limits. A corrected transaction receipt must show the registered token, full sender, recipient and block time."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important supply risk, not a confirmed sell-off. The forum and explorer agree on the amount but the block chronology fails."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d trim an oversized long if a dated Ethereum receipt and signer confirmation establish early distribution, especially if selling persists below 0.4806 USDT"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader learns about the reported early release and limited market reaction but is left uncertain whether the first 20 million CRV have already reached Binance and the supply overhang is live.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "c028435986889e8c"
+}

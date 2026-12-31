@@ -1,0 +1,249 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that LayerZero Labs published code on GitHub to transfer tokens to and from JPMorgan’s Kinexys settlement network.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The initial news describes an OFT bridge adapter for Kinexys. This supports the attribution, not proof of working transfers. The more restrictive README was opened after the card was sent."
+  },
+  {
+   "words": "The verified release is an independent, unaudited example.",
+   "status": "backed",
+   "pieces": [
+    12,
+    92
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The README describes an independently developed, experimental, unaudited proof of concept."
+  },
+  {
+   "words": "LayerZero Labs demonstrated how to read payment instructions on a simulated ledger. It did not demonstrate transfers to or from JPMorgan’s Kinexys network.",
+   "status": "backed",
+   "pieces": [
+    12,
+    92
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The documented functionality is parsing ISO-20022 payloads using a mock ledger harness, not live Kinexys transfers."
+  },
+  {
+   "words": "LayerZero Labs’ v0.1.0-alpha README says its engineers independently built a parser for ISO 20022 bank messages using public specifications. Tests use a mock ledger. Mainnet scripts await security review.",
+   "status": "backed",
+   "pieces": [
+    12,
+    92
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three details appear in the README, which also expressly disclaims a commercial agreement, production deployment or JPMorgan endorsement."
+  },
+  {
+   "words": "Neither the Kinexys newsroom nor JPMorgan’s posts confirmed a pilot.",
+   "status": "backed",
+   "pieces": [
+    5,
+    15,
+    61,
+    62,
+    93
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The newsroom lists no LayerZero pilot, the bank and Kinexys accounts report no recent announcements, and The Block reports no confirmed partnership."
+  },
+  {
+   "words": "At CoinGecko’s 400M circulating tokens, the Dec 30 Binance move implies $81.6M more circulating value, to $719.3M. CoinGecko’s own $648M uses $1.62, without a matching timestamp.",
+   "status": "backed",
+   "pieces": [
+    23,
+    48,
+    88,
+    94,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "400M × (1.79829446 − 1.59435529) = $81.576M; 400M × 1.79829446 = $719.318M. CoinGecko returns 400M, $1.62 and $648M without a market-data timestamp."
+  },
+  {
+   "words": "A return from $1.7983 to the pre-run $1.5944 would cost 11.3% before leverage.",
+   "status": "backed",
+   "pieces": [
+    48,
+    88,
+    94
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded prices give a decline of 11.3407%."
+  },
+  {
+   "words": "LayerZero’s docs say each application chooses its counterpart contracts, verifiers and executors.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The documentation says each application controls its peer mappings and security stack, including DVNs and executors."
+  },
+  {
+   "words": "The Foundation’s Dec 10 dashboard lists the protocol fee switch as inactive and Stargate as the source of buybacks.",
+   "status": "backed",
+   "pieces": [
+    16
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dashboard explicitly identifies Stargate-funded buybacks and an inactive fee switch following Referendum #4."
+  },
+  {
+   "words": "The demo shows no Stargate routing, required token payment, staking, burn or buyback.",
+   "status": "backed",
+   "pieces": [
+    12,
+    92
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "None of those mechanisms is demonstrated in the published README. This does not independently establish the contents of the underlying source files."
+  },
+  {
+   "words": "No verifier, executor, settlement chain or trading venue was selected for bank payments.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The README identifies no such selection and disclaims production deployment, but the available material does not establish that no selection was made."
+  },
+  {
+   "words": "Dec 30 UTC, Tank’s Binance spot minute closes: $1.5944 at 21:15 → $1.7754 at 21:40 (+11.36%), before The Block at 21:40:31. By 21:49 it was $1.7983. About 89% of the rise preceded the story.",
+   "status": "backed",
+   "pieces": [
+    1,
+    48,
+    59,
+    88,
+    94,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using minute-end times, the pre-publication return is 11.3573%. The fraction of the full price increase is (1.77543044 − 1.59435529)/(1.79829446 − 1.59435529) = 88.79%."
+  },
+  {
+   "words": "The article itself describes earlier social speculation. No earlier report surfaced in Tank’s 90-day archive. The GitHub page displays 21:43, later than the article linking it.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    7,
+    12,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The article describes social claims and links the repository. The archive results show no earlier report, and the repository page displays 21:43 versus the article’s 21:40:31 publication time."
+  },
+  {
+   "words": "Binance spot rose 12.79% from 21:15 to 21:49 UTC. The Block’s 13.4% has no stated venue or starting price. Tank’s 24-hour return at 21:49 was 9.59%. Over four hours the Bitcoin-adjusted gain was 12.85%, versus the usual −6.13% to +6.27% in Tank’s short history.",
+   "status": "backed",
+   "pieces": [
+    5,
+    48,
+    88,
+    94,
+    95,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Binance closes give 12.7913%. The article supplies 13.4% without the stated inputs. Tank reports 9.5906% over 24 hours and 12.8516% BTC-adjusted over four hours, with the quoted reference range."
+  },
+  {
+   "words": "Buyers initiated 66% of spot volume from 21:15–21:40 UTC across Binance, Coinbase, OKX, Bybit and Kraken. All five had net buying. In the previous 25 minutes, buys were 770,311 / 1,569,258 = 49.1%.",
+   "status": "backed",
+   "pieces": [
+    41,
+    59
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "3,278,398/(3,278,398 + 1,688,872) = 66.00%; the preceding window gives 49.09%. All five venue-level net quantities are positive in the rally window, with 25 complete bars each."
+  },
+  {
+   "words": "Net spot buying dropped from 302,453 ZRO in 21:35–21:40 to 74,942 in 21:41–21:46, down 75%. Binance rose 2.19% and 0.85% respectively, then was flat from 21:43 through 21:49.",
+   "status": "backed",
+   "pieces": [
+    48,
+    59,
+    94,
+    96
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two net quantities are 623,809 − 321,356 and 310,001 − 235,059. The decline is 75.22%; the respective returns are 2.1934% and 0.8549%. The 21:43 and 21:49 closes match."
+  },
+  {
+   "words": "Open perpetual contracts on Binance, OKX and Bybit rose from 62.65M to 71.60M ZRO between 21:15 and 21:40 (+14.3%); by 21:49 they totaled 72.32M. Four-hour open interest was up 13.35% in tokens and 27.93% in dollars. Funding was within its usual range at 0.01% per eight hours.",
+   "status": "backed",
+   "pieces": [
+    49,
+    78,
+    88,
+    95,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "71,604,938.27/62,654,320.99 − 1 = 14.2857%. The latest synchronized total is 72,320,987.65, with four-hour changes of 13.3498% and 27.9269%. Each named venue has funding of 0.0001 marked WITHIN."
+  },
+  {
+   "words": "A 21:23 Binance print at $1.7983 exceeds that minute’s $1.6542 high.",
+   "status": "backed",
+   "pieces": [
+    48,
+    78
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The trade record is $1.79829446 and the corresponding one-minute high is $1.65415044. The discrepancy is approximately 8.7%."
+  },
+  {
+   "words": "At the Dec 10 Foundation rate, $3.38M annualized / $719.3M indicative capitalization = 0.47% a year. At $1.7983 that would buy about 157,000 ZRO a month, against 12.7M monthly strategic-partner unlocks.",
+   "status": "backed",
+   "pieces": [
+    16,
+    23,
+    88,
+    94
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dashboard gives the annualized buyback rate and monthly unlocks. The calculations yield 0.4699% annually and approximately 156,630 ZRO monthly."
+  },
+  {
+   "words": "DefiLlama fees, revenue and holder revenue each returned $3.75M for 30 days as of Dec 30, with no daily breakdown. The bank’s newsroom figure of $1.5T is cumulative tokenized repo activity, not payments through this adapter.",
+   "status": "backed",
+   "pieces": [
+    15,
+    34,
+    35,
+    44,
+    75,
+    93
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Each DefiLlama response reports total30d of 3,750,000 and an empty daily chart. The methodology describes overlapping fee and revenue measures. The newsroom explicitly identifies the $1.5T as cumulative tokenized repo volume."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "a78591d1f2d67694"
+}

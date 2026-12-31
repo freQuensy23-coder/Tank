@@ -1,0 +1,351 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-9V9RXKE7HCS35T5ZVAYR8063QR",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-9V9RXKE7HCS35T5ZVAYR8063QR",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:37:03.176215+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:27:11.641139+00:00",
+    "sent_at": "2026-12-30T22:37:03.767093+00:00"
+  },
+  {
+    "id": 4,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=2s; analysis backlog queued=1, running=0; filter calls=1, tokens=120/2; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:27:14.037522+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:27:14.037522+00:00",
+    "sent_at": "2026-12-30T22:27:14.052995+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4H18GD4ZVH2N08KKVNX4F1:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4H1055HRSRVVHS8W92YS9W",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:27:20.222712+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:27:20.227118+00:00",
+    "sent_at": "2026-12-30T22:27:20.247084+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4H18GD4ZVH2N08KKVNX4F1:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4H1055HRSRVVHS8W92YS9W",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was SHOCK, now MATERIAL\nThe fee-funded burn is larger than the historical monthly average and equals about 0.82% of reference circulation. It uses an existing mechanism. There is no evidence of a new recurring purchase commitment or a 21% supply cut.\n\nWHAT THE FIRST CARD GOT WRONG\nI rated the gross transfer a SHOCK without separating two very different sources of PancakeSwap (CAKE). Of 68,012,400 tokens, 65,412,400 were unused emissions. The protocol counts only 2,600,000 as a buyback. Treating the whole transfer as a purchase overstates it by 68,012,400 ÷ 2,600,000 = 26.2×.\n\nVERDICT\nPancakeSwap’s reported buyback was worth $4.784 million, not $125 million. That is meaningful, but there is no evidence that one-fifth of circulating supply disappeared. Most of the rally was already over when CoinDesk published.\n\nWHAT I WOULD DO\nI would not chase PancakeSwap near $2.05 or short it solely because the headline was inflated. I’d trim leverage added on the headline: a return to $1.8064 from $2.05375 would cost 1.8064/2.05375 − 1 = 12.0% before leverage. A sustained move below $1.93 gives back half the rally. I’d reassess momentum above $2.10 with broad spot buying, but add on fundamentals only if subsequent reports show repeat fee-funded purchases and a larger net supply decline after issuance.\n\nWHAT HAPPENED, BOTH SIDES\nOn Dec 30, PancakeSwap’s burn feed reported 68,012,400 CAKE sent to the dead address. It labels 65,412,400 as discarded emissions and 2,600,000 as a buyback burn. BscScan shows the same amounts passing through PancakeSwap’s burn wallet, 0xceba…4a0e. The recipient is an unusable address, not a counterparty that can confirm a purchase. PancakeSwap’s account showed no separate announcement of a new buyback program.\n\nHOW BIG\nAt the feed’s implied $4.784M/2.60M = $1.84 per CAKE, the gross transfer was 68.0124M × $1.84 = $125.14M. The buyback alone was $4.784M/$584.2M = 0.82% of reference market cap, or 2.60M/317.6M = 0.82% of circulation and 2.60M/329.1M = 0.79% of effective supply. CoinGecko quoted $1.84, not the rally price; these are scale comparisons, not measured supply changes. Against Tank’s four spot venues at 22:27 UTC, 2.60M/62.58M CAKE = 4.15% of trailing 24-hour volume.\n\nHOW IT REACHES THE TOKEN\nPancakeSwap’s October report already described sending unallocated block rewards to the dead address. Cancelling those rewards prevents dilution; it does not take existing holders’ tokens off the market. Fee-funded purchases create demand when executed, not again when burned. The burn makes those tokens unspendable, but they may already have left circulation when bought. Net supply change requires distributed issuance minus economic burns over the same period. Holders receive no cash payment.\n\nWHO ELSE WINS OR LOSES\nBinance, Coinbase, Bybit and Kraken could earn trading fees from the activity; nothing identifies them as the protocol’s execution venues. The transfer itself uses BNB Chain gas, but there is no evidence of meaningful demand for BNB Chain’s BNB. Neither Uniswap (UNI) nor Aerodrome (AERO) gains or loses a fee stream from this burn. No change in liquidity incentives or routing was established by this transaction.\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC, Tank minute candles and aggressive buys minus sells on Binance, Coinbase, Bybit and Kraken spot. Before CoinDesk at 22:24:10, 21:58–22:24: $1.8064 → $2.0354 (+12.68%); 1,855,842 bought − 956,040 sold = +899,802 CAKE. Excluding the publication minute, 22:25–22:35: flat at $2.05375; 292,113 − 242,664 = +49,449. The full rise was 2.05375/1.8064 − 1 = 13.69%; the high was $2.05457, not $2.10. Buying preceded the article, not necessarily public information. No trader identities.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 274
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 605
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 654
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 844
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1332
+        },
+        {
+          "url": "https://burn-stats.pancakeswap.com/data.json",
+          "type": "text_link",
+          "length": 23,
+          "offset": 1369
+        },
+        {
+          "url": "https://bscscan.com/tx/0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71",
+          "type": "text_link",
+          "length": 7,
+          "offset": 1521
+        },
+        {
+          "url": "https://x.com/PancakeSwap",
+          "type": "text_link",
+          "length": 21,
+          "offset": 1694
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1775
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/pancakeswap-token",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2045
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2249
+        },
+        {
+          "url": "https://blog.pancakeswap.finance/articles/october-cake-burn-report",
+          "type": "text_link",
+          "length": 14,
+          "offset": 2288
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2773
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3212
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/30/pancakeswap-record-68m-cake-burn-125m/",
+          "type": "text_link",
+          "length": 8,
+          "offset": 3357
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:36:51.68311+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:36:51.68311+00:00",
+    "sent_at": "2026-12-30T22:36:51.711033+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4H18GD4ZVH2N08KKVNX4F1:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4H1055HRSRVVHS8W92YS9W",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nDid PancakeSwap accumulate fees for several weeks or accelerate purchases? Dated swaps into the fee collector and the next burn breakdown would distinguish them. December’s report should reconcile distributed rewards, burns and effective supply; no release date was found. A matching BNB Smart Chain receipt and adjacent balances are needed to date the transfer and test whether circulation had already fallen.\n\nNOT VERIFIED\nBscScan shows block 45,910,204, below the 132,743,937 already logged in Tank’s Nov 10 notes. Its page says 22:27 UTC, later than CoinDesk. Independent node and explorer API checks returned no usable receipt. The amounts agree with the official feed, but exact execution time, first public alert, purchase fills and record status remain unverified. Sparse individual trades conflict with minute candles; wallet flows, exchange balances and full liquidations were unavailable. No evidence identifies insiders.\n\nWATCH PLAN\nArmed: every 30 minutes for 12 hours, check the project feed, statements and chain receipt for a correction or new purchases. For 24 hours, review two consecutive hourly closes at or below $1.93, or two 15-minute closes at or above $2.10 with net spot buying. On Jan 6, 2027 at 12:00 UTC, check December’s reconciliation and the next batch. That is a review date, not an announced release.\n\nMORE\nHow do the transfers reconcile? BscScan’s transaction detail shows MasterChef v2 sending 64,490,000 and v1 sending 922,400 to the Safe. Together that is 65,412,400 ÷ 68,012,400 = 96.18%. The fee collector (0x3a6d…0dd8) supplied the remaining 3.82%. The Safe’s inputs exactly match its one listed outgoing transfer. CoinDesk described two outgoing transfers. Neither the explorer nor the feed shows a $125M treasury trade.\n\nWas it a record? The feed lists prior weekly discards of 64.027M, 58.498M and 59.818M CAKE. This discard exceeds the largest of those by just 65.4124/64.0271 − 1 = 2.16%. Tank’s Nov 10 chain notes record two Safe transfers that day: 5,442,871 + 64,027,103 = 69,469,974 CAKE, above Dec 30’s gross figure. I could not independently reload those receipts. The single-day record claim is unsafe. The more relevant comparison is 2.60M divided by the October report’s 1.54M–1.79M monthly fee burns = 1.45–1.69 months. That does not establish a weekly pace.\n\nCould one month of revenue fund this? DefiLlama reports $3.75M in 30-day holder revenue on Dec 30. $4.784M ÷ $3.75M = 1.28×. Its fees, revenue and holder series all returned the same total, so this is a rough benchmark, not a cash reconciliation. Earlier accruals or different coverage could explain the gap. The October report says the approved transition gives liquidity providers 88% and the treasury 12% of v3 and Infinity fees, while v2 retains a 23% burn share. Do not extrapolate purchases from all trading fees; rollout by chain remains unchecked.\n\nWhen was the information tradable? The feed says updated 03:00 UTC, but Tank first retrieved it at 22:28. This is not proof of when traders saw it. On Binance spot from 03:00 to 21:58, $1.80566/$1.85514 − 1 = −2.67%. Across the four venues, aggressive buying rose from 501,040/1,025,231 = 48.9% of volume in the prior 30 minutes to 1,855,842/2,811,882 = 66% during the run-up. Binance contributed +449,129 CAKE, Coinbase +236,069, Bybit +129,417 and Kraken +85,188, rounded. In the first seven complete minutes after the card, 22:28–22:35, net buying of 175,760 − 162,240 = 13,520 was below Tank’s 15,074 CAKE significance threshold. Source: Tank spot candles and minute flow bars.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 426
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 948
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1350
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 1355
+        },
+        {
+          "url": "https://bscscan.com/tx/0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71",
+          "type": "text_link",
+          "length": 28,
+          "offset": 1387
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 1534
+        },
+        {
+          "type": "bold",
+          "length": 5,
+          "offset": 1597
+        },
+        {
+          "type": "bold",
+          "length": 16,
+          "offset": 1778
+        },
+        {
+          "url": "https://blog.pancakeswap.finance/articles/october-cake-burn-report",
+          "type": "text_link",
+          "length": 16,
+          "offset": 2223
+        },
+        {
+          "type": "bold",
+          "length": 16,
+          "offset": 2272
+        },
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 2330
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2368
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 2887
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:36:51.685238+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:36:51.685238+00:00",
+    "sent_at": "2026-12-30T22:36:51.73518+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4H18GD4ZVH2N08KKVNX4F1:2",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4H1055HRSRVVHS8W92YS9W",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Did leverage drive it? Cointelegraph cites a 28% jump in open interest. Tank’s Binance and Bybit readings, 20:28–22:27 UTC: dollar value rose $40.48M → $52.18M (+28.9%), but outstanding contracts measured in CAKE rose 22.44M → 25.41M (+13.2%). Rising prices explain part of the dollar jump. Both venues’ estimated eight-hour funding rose from 0.010% at 21:57 to 0.045% at 21:58, then fell to 0.010% at 22:26. New positions and spot demand both mattered; open interest alone cannot identify longs or prove a short squeeze.\n\nHow much did the supply change alone explain? As a sensitivity, not a price target: if all fee-funded tokens came from circulation and market cap stayed fixed, 317.6/(317.6 − 2.6) − 1 = 0.83% price uplift. Actual capitalization need not stay fixed. Tank’s four-hour Bitcoin-adjusted gain to 22:33 was 13.86%, outside its historical −6.26% to +6.61% range. The rally was unusual even after allowing for the broader market.",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 0
+        },
+        {
+          "url": "https://cointelegraph.com/news/pancakeswap-cake-burns-125m-supply-shock-bullish",
+          "type": "text_link",
+          "length": 13,
+          "offset": 23
+        },
+        {
+          "type": "bold",
+          "length": 45,
+          "offset": 523
+        },
+        {
+          "type": "bold",
+          "length": 5,
+          "offset": 709
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:36:51.688325+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:36:51.688325+00:00",
+    "sent_at": "2026-12-30T22:36:51.765192+00:00"
+  }
+]

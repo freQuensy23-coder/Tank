@@ -1,0 +1,68 @@
+[
+  {
+    "watch_id": "CND-01MB4J3VVVPSV6SN0D9N5677H0",
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Euler published a Monad transaction or corrected the $5.6M fee base? Check both chains for the first post-restart Fee Flow Buy event matched to Euler (EUL) transfers to 0xC7C5…c550 or via prior receiver 0xcAD001…. Quantify settled value vs $10.8k/week at 10% vault fees and $107.7k/week claimed. Distinguish backlog, re-spend and changes to mint authority. Report only decision-changing evidence; stop when settled and reconciled.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T04:46:14.137307+00:00",
+    "expires_at": "2027-01-06T22:46:14.137307+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:46:14.137307+00:00",
+    "every_min": 360
+  },
+  {
+    "watch_id": "CND-01MB4J42STH4W98EZ5GB7RP3SG",
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "token_id": "euler:EUL",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Euler closes below $0.98 twice, giving back the pre-announcement move. Check if selling extends across Binance, Coinbase and Kraken and whether auctions were delayed or the fee assumptions changed.",
+    "expr": {
+      "op": "<",
+      "value": 0.98,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-06T22:46:21.238312+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:46:21.238312+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4JA6NM1FFCY7Q12VRMATQC",
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "After a full week from the announcement, how much Euler (EUL) did the treasury actually receive and retain from new accruals on both networks? Compare with $10,769/week at a 10% vault fee and management's $107,692/week. Separate any backlog, do not treat absent data as a missed auction, and report only new material evidence.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T22:40:00+00:00",
+    "expires_at": "2027-01-06T22:49:41.8112+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:49:41.8112+00:00",
+    "every_min": null
+  }
+]

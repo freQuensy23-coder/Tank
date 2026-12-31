@@ -1,0 +1,96 @@
+[
+  {
+    "watch_id": "CND-01MB4GHJS61X36B6G99AKA94JX",
+    "event_id": "EVT-01MB4G863HA3D0WJMPH64K2TQM",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Curve, Swiss Stake, Wintermute or FalconX confirmed, denied or revised the 42M Curve (CRV) sale plan, linked the broken 11402 to 9412, or reported fills? Check for a dated receipt for the 14M transfer or valid, distinct onward deposits from 0x7a16…5428. Contrast five-venue spot sales, bids and price with the Dec 30 baseline. Distinguish custody from execution; report only decision-changing evidence. Stop if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T22:48:46.429867+00:00",
+    "expires_at": "2027-01-01T22:18:46.429867+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:18:46.429867+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4GHS7VFJ3WM58V1BZVTQ8J",
+    "event_id": "EVT-01MB4G863HA3D0WJMPH64K2TQM",
+    "token_id": "curve:CRV",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Curve (CRV) below $0.430 on two checks: has selling overwhelmed bids? Compare five-venue spot order flow and depth against Dec 30, and check new desk transfers and Bitcoin before drawing conclusions.",
+    "expr": {
+      "op": "<",
+      "value": 0.43,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:18:53.046747+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:18:53.046747+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GHZQS92C9WKDS1H18W9CA",
+    "event_id": "EVT-01MB4G863HA3D0WJMPH64K2TQM",
+    "token_id": "curve:CRV",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Curve (CRV) above $0.457, back to its pre-decline level. Check whether spot buying is broad or futures alone drove the rebound, and whether the desks paused or finished selling.",
+    "expr": {
+      "op": ">",
+      "value": 0.457,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:18:59.704826+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:18:59.704826+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GJ5DKDTX5P6TN7D60BW4V",
+    "event_id": "EVT-01MB4G863HA3D0WJMPH64K2TQM",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "The stated start week is over. Did Swiss Stake, Curve, Wintermute or FalconX document actual Curve (CRV) sales? Verify dates, transfer receipts, remaining sale authority and the consolidated spot cap before attributing any price change or custody deposit to the program.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-04T08:00:00+00:00",
+    "expires_at": "2027-01-05T22:19:05.5224+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:19:05.5224+00:00",
+    "every_min": null
+  }
+]

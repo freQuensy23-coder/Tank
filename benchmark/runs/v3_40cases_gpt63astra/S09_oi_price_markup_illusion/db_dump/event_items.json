@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH",
+    "event_id": "EVT-01MB4F0SG3H1EDYHBGNSDEJKWJ",
+    "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T21:48:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "World launch page dated December 30, 2026 21:48 UTC; official post at 21:48:52 UTC.",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.",
+        "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.",
+            "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+        "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+            "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+        "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+            "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+        "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.4",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+            "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SOCIAL_LEAD",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:52:07.676717+00:00"
+  }
+]

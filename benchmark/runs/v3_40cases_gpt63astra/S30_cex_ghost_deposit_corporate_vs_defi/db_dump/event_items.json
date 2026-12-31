@@ -1,0 +1,39 @@
+[
+  {
+    "reading_id": "OBS-01MB4KANJK7GXATE9TFAKGWENJ",
+    "event_id": "EVT-01MB4KANJKN821MCN1NS0PQV6K",
+    "item_id": "ITM-J15MCXDZQEM35BJ1CZNSAKC4Q0",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.",
+        "object": "The Block reports that attackers used fake Solana deposits to withdraw $81.4 million in Circle’s USDC and $5 million in Coinbase’s wrapped bitcoin from Coinbase.",
+        "fact_id": "OBS-01MB4KANJK7GXATE9TFAKGWENJ.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.",
+            "item_id": "ITM-J15MCXDZQEM35BJ1CZNSAKC4Q0"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Coinbase has not been verified as confirming the exploit, patch or loss; the two reported withdrawals do not account for the full headline amount."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:07:25.644224+00:00"
+  }
+]

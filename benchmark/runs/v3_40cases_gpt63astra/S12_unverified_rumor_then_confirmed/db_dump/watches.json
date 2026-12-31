@@ -1,0 +1,96 @@
+[
+  {
+    "watch_id": "CND-01MB4G47MYZGHS874BKFEE4DAD",
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Robinhood’s US newsroom or official crypto account confirmed, postponed or denied US spot buy/sell access for Lighter (Ethereum 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2), and what does Lighter say? Check the US trading status, states and start time, not just quotes, EU or perpetuals. If confirmed, compare post-launch spot flow/price and native open interest with the pre-post move. Report only decision-changing evidence; retire when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T22:54:00+00:00",
+    "expires_at": "2026-12-31T22:11:29.053483+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:11:29.053483+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4G4C6A095D2E75Z5DSFCMP",
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Lighter has retraced to its $1.8822 pre-run price. Check Robinhood for a denial or delay and compare selling and depth on OKX, Kraken and Bybit before reporting.",
+    "expr": {
+      "op": "<=",
+      "value": 1.8822,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:11:33.704958+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:11:33.704958+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4G4VHG4B82DDCZGX9X0JKJ",
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Lighter at or above $2.00 in two successive 15-minute evaluations. Verify whether US trading opened and whether further gains are accompanied by stronger spot buying across venues or only futures.",
+    "expr": {
+      "op": ">=",
+      "value": 2,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T22:11:49.422509+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:11:49.422509+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GY0NYCSA907B256C5W24S",
+    "event_id": "EVT-01MB4FXM8YJQAXJZZ5TMWRCQM5",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Compare first 15 and 60 full minutes after Robinhood’s 22:23 UTC Lighter launch notice with the $2.19264 jump, $22,800/min taker imbalance and 44.62m tokens of open interest. Report only if sustained buying, reversal, or new launch details change the decision.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:24:30+00:00",
+    "expires_at": "2026-12-31T00:25:33.885482+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:25:33.885482+00:00",
+    "every_min": null
+  }
+]

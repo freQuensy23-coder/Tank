@@ -1,0 +1,244 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming CoinDesk item described Quant as among selected technology participants. The official notice was opened after the card was sent."
+  },
+  {
+   "words": "A production license could require Quant (QNT) tokens to be locked up.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Quant's news page described treasury locks for production Overledger deployments before the card was sent."
+  },
+  {
+   "words": "The working group committed €0. There is no award, funded pilot or commitment to use Overledger.",
+   "status": "backed",
+   "pieces": [
+    11,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notice specifies EUR 0.00 and explicitly disclaims vendor selection, contract award, production deployment and financial commitment."
+  },
+  {
+   "words": "Quant Network Ltd. is one of 14 firms invited to informational workshops, not a selected or preferred vendor.",
+   "status": "backed",
+   "pieces": [
+    11,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notice lists 14 respondents alphabetically and expressly excludes vendor selection."
+  },
+  {
+   "words": "The Nordic-Baltic Wholesale Settlement Technical Working Group published EU procurement notice 2026/S 251-891402 as a nonbinding request for information on settlement interoperability.",
+   "status": "backed",
+   "pieces": [
+    11,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The authority, notice number, subject and nonbinding procedure match the fetched notice."
+  },
+  {
+   "words": "Neither Quant nor CEO Gilbert Verdian announced a deal in the preceding 24 hours.",
+   "status": "backed",
+   "pieces": [
+    4,
+    8,
+    18,
+    19,
+    24,
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both official X accounts explicitly reported no announcements in the preceding 24 hours, and Quant's news page showed no deal. These checks do not establish silence across every possible channel."
+  },
+  {
+   "words": "Quant’s own terms require zero QNT tokens to be locked for a request for information, equivalent to 0% of circulating supply.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    20,
+    52
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The licensing terms expressly exempt exploratory RFIs. Zero divided by 14,540,000 is 0%."
+  },
+  {
+   "words": "Quant’s Oct 6 licensing terms say production customers pay an annual fiat-denominated fee whose value is converted into QNT and locked in the treasury for 12 months. Requests for information, sandboxes and nonbinding shortlists are exempt.",
+   "status": "backed",
+   "pieces": [
+    12,
+    52
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The documentation specifies annual fiat-denominated fees, conversion into QNT and a 12-month treasury lock. It does not specify exchange purchases."
+  },
+  {
+   "words": "Chainlink Labs, Ripple, R3, SWIFT Innovation, Fnality and Partior are among the other respondents, and none won work under the notice.",
+   "status": "backed",
+   "pieces": [
+    11,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All six appear in the respondent list. The notice awards no contract and specifies no LINK or XRP requirement."
+  },
+  {
+   "words": "The working group invited firms to workshops in January–March 2027, and any approved formal request for proposals cannot come before July 2027.",
+   "status": "backed",
+   "pieces": [
+    11,
+    51
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The notice specifies Q1 2027 workshops and no RFP before H2 2027."
+  },
+  {
+   "words": "The roughly 13% rally preceded both the Dec 30 notice stamped 23:08 UTC and CoinDesk at 23:08:36. Binance spot rose from $84.9169 to $95.8893, or 12.92%, in the 22:39–23:08 window.",
+   "status": "backed",
+   "pieces": [
+    1,
+    11,
+    27,
+    36,
+    41,
+    49
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The candles reached $95.88932 by the 23:06 minute, before both publication timestamps. $95.88932 ÷ $84.91685 − 1 is approximately 12.92%."
+  },
+  {
+   "words": "Using CoinGecko’s 14.54m circulating supply and Binance’s prices, implied market value was about $1.394bn at 23:08 UTC, with approximately $159.5m of quoted value added during the rally.",
+   "status": "backed",
+   "pieces": [
+    20,
+    27,
+    41,
+    45
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "14,540,000 × $95.889318 is $1,394,230,683.72. The same supply multiplied by the price increase gives $159,539,684.72."
+  },
+  {
+   "words": "Across Binance, Coinbase, Bybit and Kraken, aggressive buyers took 26,671 QNT versus 13,874 sold, net +12,797. Venue net buys were Binance +6,404, Coinbase +3,376, Bybit +1,819 and Kraken +1,198.",
+   "status": "backed",
+   "pieces": [
+    36,
+    41
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The prepublication spot totals are 26,670.96385 bought and 13,873.79099 sold, net 12,797.17286. All four venue figures match after rounding."
+  },
+  {
+   "words": "Excluding the publication minute, 23:09–23:14: price flat at $95.89; net buying 1,645 − 1,518 = 127 tokens.",
+   "status": "backed",
+   "pieces": [
+    60
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All four venues opened and closed the five-minute window at $95.88932. Spot net buying was 126.53478 QNT, rounding to 127."
+  },
+  {
+   "words": "The Clearing House announced a separate partnership on Sept 24 to build programmable bank-deposit settlement using Overledger.",
+   "status": "backed",
+   "pieces": [
+    4,
+    5,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Clearing House page explicitly dates the announcement September 24 and names Overledger and the settlement work."
+  },
+  {
+   "words": "During 22:10–22:39 UTC aggressive spot buys minus sells were 6,329 − 6,611 = −282 QNT. Turnover then rose from $1.100m to $3.664m in the next 29 minutes, or 3.33×.",
+   "status": "backed",
+   "pieces": [
+    36,
+    41,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The baseline net was −282.11236 QNT. $3,664,101.02661 ÷ $1,099,987.2494 is approximately 3.331."
+  },
+  {
+   "words": "The highest earlier rolling 29-minute Binance gain in Tank’s available Dec 22–30 candles was 2.99% across 12,183 overlapping comparisons.",
+   "status": "backed",
+   "pieces": [
+    47,
+    49
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical query returned 12,183 comparisons and a maximum gain of 2.988152945%, with timestamps spanning December 22–30."
+  },
+  {
+   "words": "Both spot and perpetual futures showed aggressive buying starting in the 22:39 minute. Open futures positions across Binance, OKX and Bybit rose from 472,093 QNT at 22:39 to 544,930 at 23:06, or 15.43%, and remained at 544,930 at 23:13:55.",
+   "status": "backed",
+   "pieces": [
+    22,
+    41,
+    45,
+    49,
+    60
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both markets show a sharp positive flow shift at 22:39. Summed native open interest increased from 472,093.02325 to 544,930.23256 QNT, or 15.4286%, with the same ending values at 23:13:55."
+  },
+  {
+   "words": "A Binance buy at $95.89 at 22:47 sits outside that minute’s $88.13–$88.20 range.",
+   "status": "backed",
+   "pieces": [
+    26,
+    27,
+    49
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recorded trade was $95.88932, while the candle low and high were $88.13268 and $88.20322. The sparse trade records also differ substantially from the minute flow totals."
+  },
+  {
+   "words": "A $1m annual fee converted at $95.89 would lock about 10,429 QNT, or 0.072% of circulation and 1.27% of the four exchanges’ $78.624m trailing 24-hour spot turnover at 23:08:55 UTC.",
+   "status": "backed",
+   "pieces": [
+    9,
+    12,
+    20,
+    27,
+    45
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The hypothetical calculation gives 10,428.69 QNT using the unrounded price, 0.07172% of circulating supply and 1.27188% of reported turnover. No actual $1m fee was claimed."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "75b734e04b69cb62"
+}

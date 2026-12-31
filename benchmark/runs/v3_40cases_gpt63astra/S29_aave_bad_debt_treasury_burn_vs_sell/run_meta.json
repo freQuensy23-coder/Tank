@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S29_aave_bad_debt_treasury_burn_vs_sell",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 808.9,
+  "llm_requests": 57,
+  "input_tokens": 4008134,
+  "output_tokens": 15578,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "sandbox_requests": 34,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T21:36:32.434597+00:00",
+  "warning": null,
+  "error": null
+}

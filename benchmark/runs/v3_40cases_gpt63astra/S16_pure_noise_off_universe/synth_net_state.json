@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S16_pure_noise_off_universe",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-30T22:23:59Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-30T22:24:02Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit</b>\nBybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\">Bybit · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit</b>\\nBybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\\\">Bybit · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-30T22:24:06Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit</b>\nBybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\">Bybit · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit</b>\\nBybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\\\">Bybit · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-30T22:24:15Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>Bybit announced a December 25, 2026 spot listing for ZorbaAI (ZORB), a Solana meme token, against USDT.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> значимость — низкая (LOW)\n<b>Alerts:</b> не отправлено — ниже порога карточки\n<b>Причина:</b> Низкая значимость\n\n<a href=\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\">Bybit · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>Bybit announced a December 25, 2026 spot listing for ZorbaAI (ZORB), a Solana meme token, against USDT.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> значимость — низкая (LOW)\\n<b>Alerts:</b> не отправлено — ниже порога карточки\\n<b>Причина:</b> Низкая значимость\\n\\n<a href=\\\"https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225\\\">Bybit · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

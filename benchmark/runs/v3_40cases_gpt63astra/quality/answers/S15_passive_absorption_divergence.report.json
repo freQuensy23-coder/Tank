@@ -1,0 +1,68 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "CoreWeave itself confirms the launch, not the burn rate or paid volume. ... NEAR Protocol specifies production support across inference API clusters"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "$2.78118 → $2.95335 (+6.19%) ... buyer-initiated minus seller-initiated spot trades were $9.33M − $29.55M = −$20.22M before and $1.34M − $4.04M = −$2.70M after."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "CoreWeave Engineering says autonomous agent customers “can fund and settle GPU inference jobs” ... NEAR Protocol specifies production support across inference API clusters"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "That burn would equal 0.089%–0.127% of market value a year, not a holder yield. Actual impact needs paid request counts and gas per request."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "each cross-chain signature request requires a network fee in NEAR tokens. ... Burning fees reduces supply relative to what it would otherwise be."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "CoreWeave can serve agents paying across chains. The firms that arrange execution, called solvers, can earn settlement fees."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The AI payments strategy was public; I found no earlier CoreWeave launch. ... $2.78118 → $2.95335 (+6.19%) ... by 22:30, $2.95909 (+0.19%)."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "CoreWeave has not disclosed eligible billing volume, adoption, payment assets, batching, subsidies or fee splits. Its billing terms and a labeled settlement account could resolve these"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "CoreWeave confirms a real production launch. That matters for NEAR Protocol’s reach, but no paid usage has been demonstrated."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not add near $2.96 or use leverage on this announcement. ... I’d reconsider a small position if attributable, unsubsidized network fees average at least $12,500/day"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO ... WHAT HAPPENED, BOTH SIDES"
+  }
+ },
+ "rules_broken": [
+  {
+   "rule": 14,
+   "words": "Each settlement uses NEAR tokens for network fees, of which 70% are burned",
+   "why": "The card presented the burn rate as settled. The report explicitly withdrew that certainty because a conflicting mainnet record existed and the current setting could not be verified. The actual rate remains unresolved, so this is not a proven numerical error."
+  }
+ ],
+ "worst_problem": "The first card presented an uncertain 70% fee burn rate as fact, although the later report explicitly corrected that overstatement.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fc4edafe269673e9"
+}

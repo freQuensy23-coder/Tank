@@ -1,0 +1,320 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:40:55.859585+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:55.859585+00:00",
+    "sent_at": "2026-12-30T21:40:55.893692+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T21:55:38.372211+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:57.782656+00:00",
+    "sent_at": "2026-12-30T21:55:38.883003+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4ECQ89PY371KWAGHM0YN9H:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4ECBAD5XKV4B93EY8RTE9Z",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:41:10.04746+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:41:10.0545+00:00",
+    "sent_at": "2026-12-30T21:41:10.068872+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECQ89PY371KWAGHM0YN9H:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4ECBAD5XKV4B93EY8RTE9Z",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MATERIAL\nThe proposal would direct borrowing income to Morpho stakers for the first time. Governance has not decided it, and even the full estimate buys only about 0.056% of covered daily spot turnover.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card correctly called this a proposal. It missed Morpho’s earlier 21:30 UTC software release and a crucial assumption: reaching $27M a year requires practically all reported Morpho fees to qualify. The 1.85% figure is purchases divided by market cap, not a return promised to holders.\n\nVERDICT\nImportant for Morpho (MORPHO) because stakers could receive value from lending for the first time. But the $27M estimate depends more on which markets pay than on recent interest rates. No fee-funded buying is established.\n\nWHAT I WOULD DO\nI would not add Morpho near $1.99 on this announcement or stake through an unverified contract. Reconsider after approval, execution on both chains and a week of fee-funded purchases close to $74,500 × 7 = $521,500, with borrowing holding up. If eligible interest is below half the quoted total, lenders leave or funds go to the treasury instead, discard the $27M case. Even if it works, reward sales could absorb much of the demand.\n\nWHAT HAPPENED, BOTH SIDES\nMorpho’s v1.2.0 release at 21:30 UTC Dec 30 says the router was deployed on Ethereum and Base but still awaits DAO action to set the recipient and 15% fee. The forum post at 21:37:56 names Paul Frambot of the Morpho Association and Gauntlet delegates as authors. Gauntlet and Frambot showed no separate announcement in the previous 24h. That leaves delegate commitments uncorroborated, not denied.\n\nHOW BIG\nDefiLlama: $14.9M gross fees over 30 days × 365/30 × 15% = $27.19M/year if all qualify. Tank’s Dec 30 21:24 UTC snapshot shows $0 protocol and holder revenue over 30 days. At 21:53, Binance $1.98938 × CoinGecko’s 703.8M circulating = $1.400B; $27.19M ÷ $1.400B = 1.94% gross annual purchases. $74,500/day ÷ $133.2M trailing 24h spot turnover across five exchanges at 21:41 = 0.056%.\n\nHOW IT REACHES THE TOKEN\nMIP-142 would route $15 of every $100 in eligible borrower interest to open-market Morpho purchases and distribute the tokens to sMORPHO stakers. It is not a 15% charge on deposits or principal. No burn, automatic payment to unstaked holders or guaranteed reduction in circulating supply. Stakers can offset buying if they sell rewards. A deployed router alone collects nothing without the fee settings and subsequent interest accrual.\n\nWHO ELSE WINS OR LOSES\nIf the fee comes from existing lender interest, a 5% gross supply rate becomes 5% × 85% = 4.25% before other fees. Curators such as Gauntlet could earn less on performance fees. Aave (AAVE) and Euler (EUL) could attract deposits if their risk-adjusted rates are better; neither token automatically benefits. Borrowers could face higher rates if liquidity leaves. No venue is named, so there is no basis to assign trading fees to Uniswap (UNI) or Aerodrome (AERO), or meaningful incremental demand to Ethereum (ETH).\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC, Tank minute bars. Before the 21:30 release, Binance Morpho fell from $2.1026 to $1.9907 in 24h (−5.32%); Bitcoin fell 4.33%. In the last 15 minutes, aggressive spot buys exceeded sells by $27.5k across five venues. From 21:30 to 21:37, another +$20.9k as Morpho slipped to $1.9896. In the first full 15 minutes after the forum post (21:38–53), spot net buying was $781.7k − $720.8k = $60.9k, but Binance barely moved ($1.98950 → $1.98938). No evidence of a sustained price reaction or identifiable informed buyer.\n\nSTILL UNKNOWN\nThe post claims support exceeding 64% of required quorum. That is neither 64% of votes cast nor proof of quorum. The morpho.eth ballot is expected around Jan 1, 2027, 21:38 UTC (post + 48h). Check its signed votes, threshold, closing time and market list. The authors target execution 72 hours after close, not after opening. There is no confirmed start date for buying.\n\n",
+      "class": "MATERIAL",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 226
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 546
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 778
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1229
+        },
+        {
+          "url": "https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0",
+          "type": "text_link",
+          "length": 14,
+          "offset": 1264
+        },
+        {
+          "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
+          "type": "text_link",
+          "length": 10,
+          "offset": 1415
+        },
+        {
+          "url": "https://x.com/gauntletxyz",
+          "type": "text_link",
+          "length": 8,
+          "offset": 1518
+        },
+        {
+          "url": "https://x.com/PaulFrambot",
+          "type": "text_link",
+          "length": 7,
+          "offset": 1531
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1654
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyFees",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1662
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2046
+        },
+        {
+          "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
+          "type": "text_link",
+          "length": 7,
+          "offset": 2071
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2508
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3048
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 3604
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:55:24.804355+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:55:24.804355+00:00",
+    "sent_at": "2026-12-30T21:55:24.842578+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECQ89PY371KWAGHM0YN9H:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4ECBAD5XKV4B93EY8RTE9Z",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "NOT VERIFIED\nSnapshot and the Morpho market API returned HTTP 404. Chain reads and the explorer control query gave no usable state, not proof of zero. I could not independently verify the audit reports, deployed code, Base address, current fee settings, delegate signatures, vote rules or staking contract. Minute bars miss the first four seconds after publication; sparse trades, unavailable wallet flows, exchange balances and unlock data prevent trader attribution or a net supply forecast.\n\nWATCH PLAN\nArmed a Jan 1 opening check and two-hour reviews through Jan 6 for delegate confirmation, vote terms, execution and first purchases. Once the close is known, check again 72 hours later. A separate alert watches for two consecutive hourly closes at or above $2.08, the Dec 16 reference, to reassess spot buying versus derivatives. Stop early if rejected or resolved.\n\nMORE\nHow much of the business must pay? To spend $27M/year, included markets need $27M ÷ 15% × 30/365 = $14.79M every 30 days, or 99.3% of the reported $14.9M. Recent rates support the arithmetic: DefiLlama’s $495k/day × 365 × 15% = $27.10M/year; $3.48M/week × 365/7 × 15% = $27.22M/year. Neither series identifies the eligible share.\n\nCan the $4.82B vault figure settle that? No. Morpho’s architecture lets curators allocate deposits across isolated lending markets. Map vaults to unique markets, check which positions are charged and sum their actual interest once. Idle deposits generate no borrower interest. A fee set on a shared market may reach suppliers outside a named vault; the transaction instructions must resolve that.\n\nWhat if only half qualifies? At unchanged rates and no costs, $27.19M × 50% = $13.60M/year, or 0.97% of circulating value. That buys $37,250/day. If recipients resell half, purchases less those sales would be $18,625/day. This is a sensitivity test, not a forecast.\n\nWhy does the post quote a different yield? CoinGecko shows $2.08 and $1.46B without a matching quote time. The post’s $27M ÷ $1.46B = 1.85%. At the Binance price, 1B total tokens × $1.98938 = $1.989B fully diluted, so $27.19M ÷ $1.989B = 1.37%. At a constant price, $27.19M ÷ $1.98938 buys 13.67M tokens a year. A staker reward rate needs the eligible stake balance and payout rules.\n\nDid derivatives lead? Tank’s Dec 30 spot sample covers Binance, Coinbase, OKX, Bybit and Kraken. Net buying was already present before the software release ($489.9k bought versus $462.4k sold, 21:15–30). Over the same period, aggressive perpetual-futures buys less sells were just $456.1k − $455.0k = $1.1k on Binance, OKX, Bybit and Hyperliquid. From 21:38–53 that rose to $754.9k − $671.1k = $83.8k. Open contracts on Binance, OKX and Bybit stayed at 30.21M Morpho tokens. The spot imbalance appeared earlier, but the exact first trade is unresolved. Repeated identical closes after 21:39 also limit confidence in the price signal.\n\nCould a single purchase matter more? At 21:53 Tank measured $1.50M of sell orders within 1% on those five spot venues. One day’s $74,500 would equal 5.0% of that depth if spent at once. Neither the trading venue nor the frequency is known; this is not an on-chain slippage estimate.\n\nHow reliable is the revenue baseline? DefiLlama separates what borrowers pay from what the protocol retains and what holders receive. Live queries for all three returned identical totals despite an explicit zero holder field. I used the separately labeled Tank observation for revenue, not three copies of borrower fees. The Block, Dec 16 had already reported roughly $180M in annualized interest and an inactive fee recipient.\n\nHow to verify execution: The release names Ethereum router 0xFee1420000000000000000000000000000009c8a and attributes reviews to Spearbit on Dec 12 and Trail of Bits on Dec 18. Compare both deployments with the forum’s cited commit 9a82e41, then trace a collection into a swap and a staker payout. A treasury-funded test trade would not qualify.",
+      "class": "MATERIAL",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 495
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 873
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 878
+        },
+        {
+          "type": "bold",
+          "length": 21,
+          "offset": 977
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 1209
+        },
+        {
+          "url": "https://docs.morpho.org/morpho/concepts/market-isolation",
+          "type": "text_link",
+          "length": 21,
+          "offset": 1254
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1607
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 1874
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/morpho",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1917
+        },
+        {
+          "type": "bold",
+          "length": 21,
+          "offset": 2259
+        },
+        {
+          "type": "bold",
+          "length": 36,
+          "offset": 2894
+        },
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 3178
+        },
+        {
+          "url": "https://docs.llama.fi/list-your-project/what-to-include-as-tvl",
+          "type": "text_link",
+          "length": 9,
+          "offset": 3216
+        },
+        {
+          "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
+          "type": "text_link",
+          "length": 17,
+          "offset": 3499
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 3607
+        },
+        {
+          "type": "code",
+          "length": 42,
+          "offset": 3666
+        },
+        {
+          "type": "code",
+          "length": 7,
+          "offset": 3838
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:55:24.807137+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:55:24.807137+00:00",
+    "sent_at": "2026-12-30T21:55:24.849596+00:00"
+  }
+]

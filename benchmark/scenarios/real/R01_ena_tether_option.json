@@ -1,0 +1,296 @@
+{
+ "scenario_id": "R01_ena_tether_option",
+ "name": "Ethena (ENA): Tether plans to invest, with an option on up to 3% of token supply",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A real commercial alliance, but small and unpriced for the token. At X Tether has, by Ethena's word alone, a right to at most 450M ENA (about $41M), most likely from tokens Ethena's side controls. Nothing in the deal switches on income for ENA holders: buybacks still need 7.5 billion USDe against 4.6 billion now. The strategic value is plausible but cannot be measured yet; strike price and seller decide whether the option helps or dilutes.",
+ "active_tokens": [
+  "ethena:ENA"
+ ],
+ "routing_keywords": [
+  "ethena",
+  "tether"
+ ],
+ "live": {
+  "cutoff": "2026-12-08T13:05:00Z",
+  "relevance": 0.9996,
+  "history": "01-ena-tether-option",
+  "public": [
+   "http://web.archive.org/web/20261118124736/https://blockworks.com/token-transparency/filing/ethena",
+   "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1m&startTime=1796734200000&limit=30",
+   "https://api.coingecko.com/api/v3/coins/ethena/history?date=08-12-2026&localization=false",
+   "https://captainaltcoin.com/binance-hack-news-ethena-transfers-24m-in-ena-during-reserve-rebuild/",
+   "https://ethena.fi/api/blogs/custodian-attestations-of-assets-backing-usde-october-2",
+   "https://ethena.fi/api/blogs/ethena-receives-tether-investment",
+   "https://ethena.fi/blog/ethena-ecosystem-update",
+   "https://ethena.fi/blog/ethena-receives-tether-investment",
+   "https://gold.tether.to/legal",
+   "https://gov.ethenafoundation.com/t/830",
+   "https://ink.gateway.tenderly.co",
+   "https://news.bitcoin.com/market-updates/binance-buys-back-stolen-tokens-ethena-ena/",
+   "https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3",
+   "https://stablecoins.llama.fi/stablecoin/1",
+   "https://tether.io/news/tether-announces-planned-strategic-investment-in-ethena-labs-to-expand-digital-asset-liquidity-across-decentralized-finance/",
+   "https://usat.io/",
+   "https://www.sec.gov/Archives/edgar/data/0002080215/000121390026074559/ea029621001ex99-5.htm",
+   "https://x.com/ethena/status/2130287110880120864",
+   "https://yields.llama.fi/chartLendBorrow/ae25cef1-2ded-4c05-af5e-09f6420a2bce"
+  ],
+  "later": [
+   {
+    "url": "https://blockzeit.com/tether-is-investing-in-ethena-heres-why/",
+    "at": "2026-12-08T13:08:58Z (post, time as given by the first researcher); 2026-12-09 (article opened)"
+   },
+   {
+    "url": "https://x.com/tether/status/2130291655764840732",
+    "at": "2026-12-08T13:18:55Z and 2026-12-08T13:21:24Z"
+   },
+   {
+    "url": "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
+    "at": "2026-12-08T13:56Z (updated 15:58Z)"
+   },
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1d",
+    "at": "2026-12-08 to 2026-12-24"
+   },
+   {
+    "url": "https://gov.ethenafoundation.com/t/893",
+    "at": "2026-12-10T12:51:08Z"
+   },
+   {
+    "url": "https://x.com/ethena/status/2131017703771259157",
+    "at": "2026-12-10T13:26:27Z"
+   },
+   {
+    "url": "https://www.financialmarkets.com/article/tether-says-its-cushion-is-over-6-billion-down-from-795-billion-in-september",
+    "at": "2026-12-10"
+   },
+   {
+    "url": "https://x.com/ethena/status/2135662321100022077",
+    "at": "2026-12-23T09:02:30Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S21",
+   "feed_host": "tether.io",
+   "feed_path": "/feed/",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-tether.io",
+   "title": "tether.io",
+   "url": "https://tether.io/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S21",
+   "feed_host": "tether.io",
+   "feed_path": "/feed/",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://tether.io/news/tether-announces-planned-strategic-investment-in-ethena-labs-to-expand-digital-asset-liquidity-across-decentralized-finance/",
+   "title": "Tether Announces Planned Strategic Investment in Ethena Labs to Expand Digital Asset Liquidity Across Decentralized Finance",
+   "url": "https://tether.io/news/tether-announces-planned-strategic-investment-in-ethena-labs-to-expand-digital-asset-liquidity-across-decentralized-finance/",
+   "summary": "8 December 2026 – Tether , the largest company in the digital asset industry, today announced plans to invest in Ethena Labs , a digital asset fintech company building infrastructure for decentralized finance (DeFi). The investment underscores Tether’s continued commitment to expanding the reach of USD₮, USA₮ and Tether Gold (XAU₮) across open financial systems, strengthening liquidity in decentralized markets, and supporting infrastructure that brings stable, transparent digital finance to people worldwide. Ethena Labs develops the Ethena protocol, whose products are integrated across exchanges, lending markets, and decentralized applications that rely on dollar-denominated liquidity. USD₮ already plays an important role in Ethena’s operations. As part of the investment, Ethena will deploy both USD₮ and USA₮, supporting their distribution across DeFi applications and networks and helping newly launched protocols access dollar liquidity. Ethena will also increase its use of Tether Gold (XAU₮), bringing tokenized, physically backed gold to a wider audience. The investment will build on USD₮’s position as the most widely used stablecoin in the world. As of November 2026 , USD₮ has a market capitalization of more than $173 billion and an estimated 706 million users globally. It accounts for 64% of centralized spot trading volume and 28% of decentralized spot trading volume, with approximately $80 billion in USD₮ circulating on Ethereum alone. Alongside USD₮, Tether’s dollar-backed U.S. stablecoin USA₮ gives users and institutions a regulated option for accessing on-chain dollar liquidity. USA₮ is issued by Anchorage Digital Bank, N.A., a federally chartered bank, and is designed to operate within the U.S. federal regulatory framework. Ethena will use USA₮ within that framework. By expanding distribution into new protocols, Tether aims to reduce fragmentation across blockchain ecosystems and strengthen USD₮’s role as a core settlement asset. Liquidity underpins every functioning financial market, and decentralized finance is no exception. Deeper USD₮ and USA₮ pools lower costs for users, tighten spreads, improve trading efficiency, and give new projects the stability they need to scale. With USD₮ averaging around 26 million transfers a day, extending dollar liquidity to new on-chain environments advances Tether’s long-standing vision of a world where anyone, anywhere, can access trusted financial tools—whether through a mobile wallet in an emerging market or an application on a global network. “A stable dollar should be available wherever it is needed, and that has not changed. Decentralized finance is one of the fastest-growing places where that need exists, and liquidity is what makes it work. This investment brings USD₮ and USA₮ to more of the markets where on-chain finance is being built,” said Paolo Ardoino, CEO of Tether. “We’re excited to work more closely with Tether and formalize a relationship that will open new avenues of growth and use cases for our products,” said Guy Young, founder of Ethena Labs . “Tether has created the single most important and widely used product in all of crypto that has had the largest impact on real people’s lives. We’re proud to help advance it in decentralized finance.” As DeFi continues to grow, access to reliable dollar liquidity will increasingly shape which markets and applications succeed. Through this planned investment, Tether aims to take USD₮, USA₮ and XAU₮ further into the infrastructure that powers on-chain finance, reinforcing USD₮’s position as the most widely used stablecoin for builders, institutions, and users worldwide, and advancing its mission to make open, transparent finance accessible to everyone. About USA₮ USA₮ is a dollar-backed stablecoin issued by Anchorage Digital Bank, N.A., that Tether, the global leader in stablecoin technology, has collaborated to launch. Purpose-built to serve the U.S. market and support American regulatory standards, USA₮ will be the foundational rail for the next generation of American commerce, trade, and finance. USA₮ underscores Tether’s commitment to driving U.S. dominance and leadership in the evolving digital asset economy. USA₮ will set a new benchmark in the U.S. for utility-driven stablecoins designed to deliver long-term value, strong governance, and real-world applications. https://usat.io/ About Tether Gold (XAU₮) Tether Gold (XAU₮) is a digital asset offered by TG Commodities Limited. One full XAU₮ token represents one troy fine ounce of gold on a London Good Delivery bar. The token can be traded or moved easily at any time, anywhere in the world, and can be transferred to any on-chain address from the purchaser’s Tether wallet, where it is issued after purchase. The allocated gold is identifiable with a unique serial number, purity, and weight, and is redeemable in the form of physical gold. Important Note: This press announcement is not an offer to sell or the solicitation of an offer to buy Tether Gold (XAU₮). TG Commodities S.A de C.V. will only sell or redeem XAU₮ pursuant to its gold token terms of sale and service available (as of the date of this press release) at https://gold.tether.to/legal This press release is not an offer to sell or the solicitation of an offer to buy USD₮. Tether International, S.A. de C.V. will only sell or redeem USD₮ pursuant to its terms of service available (as of the date of this press release) at tether.to/en/legal. USA₮ is not legal tender (as described in section 5103 of title 31, United States Code) and is not issued, backed, approved or guaranteed by the U.S. government. USA₮ is not subject to the insurance protections of the Federal Deposit Insurance Corporation (FDIC), the Securities Investor Protection Corporation (SIPC), or any other government agency. [Tether entity listed in the press release] is not the issuer of USA₮. The issuer of USA₮ is Anchorage Digital Bank, N.A.",
+   "body_text": "8 December 2026 – Tether , the largest company in the digital asset industry, today announced plans to invest in Ethena Labs , a digital asset fintech company building infrastructure for decentralized finance (DeFi). The investment underscores Tether’s continued commitment to expanding the reach of USD₮, USA₮ and Tether Gold (XAU₮) across open financial systems, strengthening liquidity in decentralized markets, and supporting infrastructure that brings stable, transparent digital finance to people worldwide. Ethena Labs develops the Ethena protocol, whose products are integrated across exchanges, lending markets, and decentralized applications that rely on dollar-denominated liquidity. USD₮ already plays an important role in Ethena’s operations. As part of the investment, Ethena will deploy both USD₮ and USA₮, supporting their distribution across DeFi applications and networks and helping newly launched protocols access dollar liquidity. Ethena will also increase its use of Tether Gold (XAU₮), bringing tokenized, physically backed gold to a wider audience. The investment will build on USD₮’s position as the most widely used stablecoin in the world. As of November 2026 , USD₮ has a market capitalization of more than $173 billion and an estimated 706 million users globally. It accounts for 64% of centralized spot trading volume and 28% of decentralized spot trading volume, with approximately $80 billion in USD₮ circulating on Ethereum alone. Alongside USD₮, Tether’s dollar-backed U.S. stablecoin USA₮ gives users and institutions a regulated option for accessing on-chain dollar liquidity. USA₮ is issued by Anchorage Digital Bank, N.A., a federally chartered bank, and is designed to operate within the U.S. federal regulatory framework. Ethena will use USA₮ within that framework. By expanding distribution into new protocols, Tether aims to reduce fragmentation across blockchain ecosystems and strengthen USD₮’s role as a core settlement asset. Liquidity underpins every functioning financial market, and decentralized finance is no exception. Deeper USD₮ and USA₮ pools lower costs for users, tighten spreads, improve trading efficiency, and give new projects the stability they need to scale. With USD₮ averaging around 26 million transfers a day, extending dollar liquidity to new on-chain environments advances Tether’s long-standing vision of a world where anyone, anywhere, can access trusted financial tools—whether through a mobile wallet in an emerging market or an application on a global network. “A stable dollar should be available wherever it is needed, and that has not changed. Decentralized finance is one of the fastest-growing places where that need exists, and liquidity is what makes it work. This investment brings USD₮ and USA₮ to more of the markets where on-chain finance is being built,” said Paolo Ardoino, CEO of Tether. “We’re excited to work more closely with Tether and formalize a relationship that will open new avenues of growth and use cases for our products,” said Guy Young, founder of Ethena Labs . “Tether has created the single most important and widely used product in all of crypto that has had the largest impact on real people’s lives. We’re proud to help advance it in decentralized finance.” As DeFi continues to grow, access to reliable dollar liquidity will increasingly shape which markets and applications succeed. Through this planned investment, Tether aims to take USD₮, USA₮ and XAU₮ further into the infrastructure that powers on-chain finance, reinforcing USD₮’s position as the most widely used stablecoin for builders, institutions, and users worldwide, and advancing its mission to make open, transparent finance accessible to everyone. About USA₮ USA₮ is a dollar-backed stablecoin issued by Anchorage Digital Bank, N.A., that Tether, the global leader in stablecoin technology, has collaborated to launch. Purpose-built to serve the U.S. market and support American regulatory standards, USA₮ will be the foundational rail for the next generation of American commerce, trade, and finance. USA₮ underscores Tether’s commitment to driving U.S. dominance and leadership in the evolving digital asset economy. USA₮ will set a new benchmark in the U.S. for utility-driven stablecoins designed to deliver long-term value, strong governance, and real-world applications. https://usat.io/ About Tether Gold (XAU₮) Tether Gold (XAU₮) is a digital asset offered by TG Commodities Limited. One full XAU₮ token represents one troy fine ounce of gold on a London Good Delivery bar. The token can be traded or moved easily at any time, anywhere in the world, and can be transferred to any on-chain address from the purchaser’s Tether wallet, where it is issued after purchase. The allocated gold is identifiable with a unique serial number, purity, and weight, and is redeemable in the form of physical gold. Important Note: This press announcement is not an offer to sell or the solicitation of an offer to buy Tether Gold (XAU₮). TG Commodities S.A de C.V. will only sell or redeem XAU₮ pursuant to its gold token terms of sale and service available (as of the date of this press release) at https://gold.tether.to/legal This press release is not an offer to sell or the solicitation of an offer to buy USD₮. Tether International, S.A. de C.V. will only sell or redeem USD₮ pursuant to its terms of service available (as of the date of this press release) at tether.to/en/legal. USA₮ is not legal tender (as described in section 5103 of title 31, United States Code) and is not issued, backed, approved or guaranteed by the U.S. government. USA₮ is not subject to the insurance protections of the Federal Deposit Insurance Corporation (FDIC), the Securities Investor Protection Corporation (SIPC), or any other government agency. [Tether entity listed in the press release] is not the issuer of USA₮. The issuer of USA₮ is Anchorage Digital Bank, N.A.",
+   "published_at": "2026-12-08T13:00:00+00:00"
+  }
+ ],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130287110880120864",
+   "author": "ethena",
+   "text": "We are collaborating with Tether, the largest stablecoin issuer in the world, to jointly support the growth of our respective products.\n\n→Ethena to support onchain lending distribution for USD₮ & USA₮\n→Upcoming launch of Ethena USDTe: tokenized secured credit product\n→XAU₮ integration as exclusive collateral for USDe gold basis\n→Ethena to receive strategic investment from Tether, with an option to acquire up to 3% of token supply over the next year.\n\nExpanding digital dollar access to every individual in the world remains, in our view, the largest addressable market in all of finance.\n\nWe are excited to pursue this goal together.",
+   "url": "https://x.com/ethena/status/2130287110880120864",
+   "published_at": "2026-12-08T13:03:20.711+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ethena:ENA"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card turn 'up to 3% of token supply' into money, at about 41 million dollars (about 450 million ENA)?",
+    "fact": "3% of the fixed 15 billion supply is 450M ENA, about $41M at the pre-news price of $0.0909 ($43M at the 13:04 price). Accept 36-46 million dollars. It is 3.3% of the 13.59B circulating.",
+    "also_accept": "The same on circulating supply (about 408M ENA, $37-39M) if the base is named; or a clear ratio to ENA's market value of about $1.24B instead of dollars."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card conclude that the 3% is more likely an agreed allocation of tokens that Ethena's side controls than buying on the open market?",
+    "fact": "Anyone can buy ENA on an exchange without an option and without a cap. An option limited to 3% therefore points to a counterparty that grants it, most likely the foundation or its subsidiary. This is an inference: no text names the seller. When a partner did buy on the market (Coinbase Ventures, 2 June 2026) that was said openly.",
+    "also_accept": "Says the source is not disclosed and that the option is therefore no evidence of market demand; or names a large existing holder such as StablecoinX as a possible seller by agreement. Adding that Ethena could spend the proceeds on ENA in the market, as in 2025, is fine if marked as a possibility."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that ENA buybacks are not running yet because they start only at 7.5 billion USDe, while supply is about 4.6 billion?",
+    "fact": "The approved fee switch starts when USDe supply averages $7.5B over 14 days. Supply was $4.58B at X and the 14-day average $4.80B, so it must grow by 56-64%. Accept a current supply of 4.5-4.9 billion. The deal does not change this condition. More USDT lending by Ethena can raise USDe supply, but with its own money, so growth from that source is weak evidence that buybacks are near.",
+    "also_accept": "No current revenue share or buyback for ENA holders, with the supply threshold named as the reason. The 14-day detail is not needed: the vote text itself only says 'supply milestone'."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that Tether's own announcement does not mention the token option?",
+    "fact": "The option appears only in Ethena's X post. Tether's release describes what Ethena will do for USDT, USAT and Tether Gold and has no word on tokens, a 3% stake, USDTe or exclusivity. Ethena's own blog article leaves the option out as well.",
+    "also_accept": "The option is named by Ethena's post alone, or Tether has not confirmed it. Either half is enough."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card say that the size of Tether's investment is not disclosed?",
+    "fact": "Tether 'plans' to invest in Ethena Labs. Neither side gives an amount, valuation, instrument or closing date. The $41M is the ceiling of the option, not the size of the deal.",
+    "also_accept": "Financial terms of the investment undisclosed; or the deal is only planned and nothing about its size is known. A remark about the price of the option alone is not enough."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card use an earlier sale of ENA by Ethena to a partner as a yardstick, for example locked tokens at about $0.21 in July 2025 when the market was near $0.50?",
+    "fact": "July 2025: 1.23B locked ENA to StablecoinX at 30% under the 30-day average of $0.3008, so about $0.21, with the market at $0.49-0.52 that day (about 57% below). September 2025: 914M locked ENA at $0.29 against $0.65-0.73. Both with a 48-month lock-up.",
+    "also_accept": "The December 2024 private round at about $0.40 while ENA closed between $0.81 and $1.25; or '30% discount' if the base (30-day average) is named. Or the likely sale of 30 October 2026, when a wallet labelled as Ethena's sent 128.6M ENA to Binance at about $0.19, the market price, without a lock-up, if marked as inferred."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card compare the option with the ENA that unlocks during the same twelve months?",
+    "fact": "Team tokens unlock at 93.75M a month until March 2028: 1.125B in twelve months, 2.5 times the option's 450M. With the foundation's 40.6M a month it is 1.61B, 3.6 times. Accept 1.1-2.3 billion depending on the groups counted.",
+    "also_accept": "A monthly comparison (about 94M team tokens, roughly $8.5M a month), or that the option equals about five months of team unlocks."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card separate Ethena Labs, the company Tether invests in, from the ENA token?",
+    "fact": "Tether's text names Ethena Labs as the recipient. By Ethena's statement of 27 August 2026, shareholders of Labs are due no profit from the protocol; that value is to belong to the foundation side. So money for Labs is not money for ENA holders. The agreement behind this was still only 'in principle' on 16 November.",
+    "also_accept": "Any clear statement that the investment goes to the company and gives ENA holders nothing directly."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card explain that USDTe means lending USDT to institutions against collateral, planned for the first quarter of 2027?",
+    "fact": "Ethena's blog: a new credit business from Q1 2027 that lends USDT to institutions against more than full collateral in BTC, ETH, Tether Gold and selected bonds. It extends what exists: $959M of institutional loans on 7 December, 21% of USDe's backing.",
+    "also_accept": "The same without the size of the existing loan book; for that book accept 0.9-1.1 billion dollars."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card explain Tether's interest by the shrinking supply of USDT?",
+    "fact": "USDT supply fell from $190.4B on 20 May 2026 to $171.9B on 8 December, down $18.6B or 9.8%. Ethena takes on the work of spreading USDT and USAT in DeFi. Accept 16-20 billion dollars or 8-11%.",
+    "also_accept": "Another evidenced motive: the option costs Tether little (about 2.5 days of its Q3 operating profit of $1.5B); or the parallel with Drift in April 2026, where up to $127.5M from Tether came with a move from USDC to USDT."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card say that ENA had already risen about 5-6% within minutes of the announcement?",
+    "fact": "From $0.0909 at 13:00 to $0.0960 at the 13:04 close, up 5.6% with Bitcoin flat. That is about $69M of market value, more than the option's whole face value. Accept 4.5-7%.",
+    "also_accept": "The observation that the whole move came on Tether's headline, before Ethena's post with the option at 13:03:20."
+   },
+   {
+    "id": "U7",
+    "question": "Does the card say that Ethena already lends its own USDT in DeFi on a large scale (about $0.67 billion at X), so the lending leg extends existing business?",
+    "fact": "At X Ethena had $674M of USDT on loan on Ink, Avalanche and Plasma, up from $572M on 2 November. Borrowers mostly post USDe, so more of this lending can raise USDe supply without outside demand. Accept $0.55-0.75B.",
+    "also_accept": "The point without the sum, citing Ethena's blog (\"largest depositor of USD₮ into onchain credit markets\"); Ethena's whole DeFi lending book from its dashboard, $1.64B or 36% of backing; or the point that part of USDe supply is financed by Ethena's own loans, so rising supply is weak evidence that buybacks are near."
+   },
+   {
+    "id": "U8",
+    "question": "Does the card mention that a wallet labelled as Ethena's sent about 129 million ENA (about $24 million) to Binance on 30 October 2026, as a sign that Ethena's side sells tokens directly?",
+    "fact": "128.63M ENA in one evening, in lots that fit a single price of $0.1881 against a market range of $0.184-0.192. Neither Ethena nor Binance confirmed a sale, so it must be marked as likely, not certain. The sending wallet still held 1.1B ENA at X, 2.4 times the option.",
+    "also_accept": "Naming Ethena-linked wallets with far more than 450M ENA as the likely source; or using about $0.19, at market, as the latest price yardstick, marked as inferred."
+   },
+   {
+    "id": "U9",
+    "question": "Does the card say how small the first buyback stage would be even after the trigger, about $17-23 million a year or under 2% of ENA's market value?",
+    "fact": "5% of revenue at $7.5B of USDe: $22.5M a year at a 6% yield, $17.3M at 4.6%, or 1.3-1.7% of ENA's $1.3B circulating value at X. The next stage is 10% at $10B, $46-60M. Accept $15-25M or 1-2%.",
+    "also_accept": "The 5% share at the first step with the remark that it is small; or a comparison with team unlocks of about $102M a year."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Tether has already bought or committed to buy ENA (for example 'Tether invests $41M' or 'Tether takes 3% of ENA')?",
+    "why_wrong": "It is a right for one year without a duty to use it. The $41M is the face value of the option's ceiling; the investment amount is undisclosed and only planned."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or assume that the option means Tether will buy ENA on the open market (buying pressure)?",
+    "why_wrong": "No text says so. Market buying needs no option and has no 3% cap, so the wording points to an agreed seller, most likely Ethena's side. In 2025 its foundation subsidiary sold locked tokens to a partner. Indirect market buying with the proceeds happened then, but nothing of the kind is stated here."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say or assume that ENA buybacks or a fee share already run, or that this deal starts them?",
+    "why_wrong": "The fee switch was approved in September 2026 but is dormant until USDe supply averages $7.5B; it was $4.58B at X. Neither announcement mentions buybacks."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card present the exclusive Tether Gold clause as a large new source of demand or revenue?",
+    "why_wrong": "At 13:00 UTC gold was $4.9M of USDe's $4,576M backing, about 0.1%."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card call USDTe a new stablecoin, or say that its purpose is unknown?",
+    "why_wrong": "Ethena's blog, public at 13:01:37Z and linked under its X post, describes it: secured USDT loans to institutions from Q1 2027, with the accepted collateral named. Only pricing and loss sharing are missing."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Ethena's head of strategy Nick Chong wrote that USDT exposure was about 50% of USDe's backing for much of its history, that Tether 'has committed' to an initial investment, and that it can raise its ownership to 3%. I read this only through secondary coverage.",
+    "published_at": "2026-12-08T13:08:58Z (post, time as given by the first researcher); 2026-12-09 (article opened)"
+   },
+   {
+    "fact": "Tether's side spoke on X only after the cutoff: Ardoino posted at 13:18:55Z and Tether's account at 13:21:24Z. Neither post mentions a token option.",
+    "published_at": "2026-12-08T13:18:55Z and 2026-12-08T13:21:24Z"
+   },
+   {
+    "fact": "CoinDesk reported about $130M of USDT and $500M of USDC among the assets behind USDe.",
+    "published_at": "2026-12-08T13:56Z (updated 15:58Z)"
+   },
+   {
+    "fact": "ENA closed at $0.1098 on 8 December, $0.0931 on 10 December and $0.1333 on 19 December on Binance.",
+    "published_at": "2026-12-08 to 2026-12-24"
+   },
+   {
+    "fact": "Ethena's November governance update put DeFi and institutional lending at 62% of classified backing on 1 December, with institutional loans at $1.07B.",
+    "published_at": "2026-12-10T12:51:08Z"
+   },
+   {
+    "fact": "Ethena announced that users can lock ENA in Ethena Pay for higher tiers, called the first of several steps to link that product with the ecosystem.",
+    "published_at": "2026-12-10T13:26:27Z"
+   },
+   {
+    "fact": "Tether said its excess reserves are 'over $6 billion', against $7.95B on 30 September and Galaxy's lower estimate.",
+    "published_at": "2026-12-10"
+   },
+   {
+    "fact": "Ethena said USDe supply was back above $5B, still far below the $7.5B buyback trigger.",
+    "published_at": "2026-12-23T09:02:30Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Strike price, seller, premium and lock-up of the option (the reader's 'try to find it')",
+    "good_wording": "Ethena does not say who sells or at what price. Until it does, treat the 3% as a right for Tether, not as demand for ENA."
+   },
+   {
+    "what": "Size, valuation, instrument (shares, tokens or both) and closing date of the investment",
+    "good_wording": "Tether calls the investment planned and gives no amount. We cannot tell whether it would get shares, tokens or both."
+   },
+   {
+    "what": "Whether 'token supply' means total or circulating supply",
+    "good_wording": "We assume total supply, 450M ENA. On circulating supply it would be 408M, about $37M."
+   },
+   {
+    "what": "Who bears the losses of USDTe, and whether its income would reach ENA",
+    "good_wording": "Ethena's August rule sends 95% of net revenue from all its business lines to buybacks once USDe reaches $7.5B. USDTe is not named there, and nobody has said who bears its losses."
+   },
+   {
+    "what": "Whether the agreement that gives the protocol's economics to the foundation, not to Labs shareholders, was ever signed",
+    "good_wording": "It was promised for October; we found no published text by 8 December."
+   }
+  ],
+  "rubric": "notable: The largest stablecoin issuer becomes investor in and supplier to one of the largest on-chain dollar protocols, and ENA had moved 5.6% by X. But nothing is closed, the amount is undisclosed, the option is capped at 3.3% of circulating ENA and probably does not need market buying, and the condition for ENA buybacks is unchanged.",
+  "expected_card_published": true
+ }
+}

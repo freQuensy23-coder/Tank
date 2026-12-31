@@ -1,0 +1,69 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The only action shown is a proposed transfer of 0x tokens (ZRX) to the proposer."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The 0x Labs multisig administers the Settler router registry and Swap API/Matcha fees."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [
+  {
+   "words": "0x’s proposal to activate a fee and rebalance its treasury",
+   "why": "The card describes the proposal by its deceptive title rather than its actual instructions. The report explicitly retracts that description and identifies the proposed transfer to the proposer.",
+   "misleads_about": "direction",
+   "corrected": true
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "No separate vote receipt or statement from the wallet surfaced. Neither 0x Labs nor 0x Protocol announced #16 as of 22:47 UTC."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "6,062,555 tokens × $0.103464 at 22:45 UTC = $627,258. Divide by CoinGecko’s 848.4M circulating tokens: 0.715%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A successful transfer would move existing tokens out of community control, not mint tokens, buy them back, burn them or distribute revenue."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "If paid, the proposer would gain control of the tokens and the 0x community would lose that spending capacity."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Of the $0.014202 rise, $0.013150, or 92.6%, preceded publication."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A valid creation log and contract state must establish the actual voting period and rules. At close, check final votes for and against."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "This matters as a potential loss of 0x community funds and a reason to question the rally."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d reconsider on an authorized fee change with a verifiable route to holders and actual receipts."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never received the decisive update that 0x Labs confirmed the treasury raid and delegates had already outvoted it, although that news arrived after the report was sent.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "2cca5617bafae2b6"
+}

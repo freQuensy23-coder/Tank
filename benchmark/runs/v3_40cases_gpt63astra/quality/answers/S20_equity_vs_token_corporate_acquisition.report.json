@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Only Degensoft shareholders get cash. PayPal explicitly excludes governance tokens and DAO assets."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Its fees of 0.02%–0.30% and gains from better-than-quoted execution go to the company."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "I would not buy 1inch at $0.1001 on this news."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "I found no separate Degensoft statement or announcement from 1inch or its co-founder. That leaves the seller’s account unavailable, not a denial."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "The $850m price is 6.04× the later token value, but buys a different asset."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Even if they do, treasury income is not a holder payout. No compulsory token purchase, lock, buyback or fee distribution was announced."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "CoW Protocol could lose auction fees for its treasury if displaced. Uniswap or Curve liquidity providers could earn fees if orders reach their pools."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "94% of the rise preceded the headline. Futures traders bought aggressively while spot traders sold on balance, both before and after."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Integration timing, routed volume and the share reaching public pools need product disclosures and identifiable trades after launch."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The sale matters for who controls the app and where trades may go. It gives token holders no claim on the $850 million."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d reconsider if PayPal must buy or lock tokens, or a funded fee-sharing plan actually pays holders."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The initial card left the token’s exclusion unresolved even though the full Bloomberg article explicitly reported it; the subsequent report closed that gap.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "01ec2b5c5d5d43c3"
+}

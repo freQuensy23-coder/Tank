@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4EHD748FMXRD2K761H44T7",
+    "statement": "The Block reports that LayerZero Labs published code on GitHub to transfer tokens to and from JPMorgan’s Kinexys settlement network.",
+    "token_ids": [
+      "layerzero:ZRO"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "layerzero"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:JPMorgan"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T21:43:33.457042+00:00",
+    "last_news_at": "2026-12-30T21:43:43.576313+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

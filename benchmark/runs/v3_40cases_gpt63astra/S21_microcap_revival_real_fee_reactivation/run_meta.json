@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 915.0,
+  "llm_requests": 71,
+  "input_tokens": 5091441,
+  "output_tokens": 19016,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 3,
+  "sandbox_requests": 58,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T22:52:30.242517+00:00",
+  "warning": null,
+  "error": null
+}

@@ -1,0 +1,249 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that the Avalanche Foundation announced a $60 million program combining AVAX buybacks with support for the Avalanche ecosystem.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk described a $60 million AVAX buyback and ecosystem stability program."
+  },
+  {
+   "words": "The Avalanche Foundation’s Dec 30 release and official post are dated 21:40 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    16,
+    17,
+    82,
+    83
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both the Foundation blog and the individual post from its registered official account display that date and time."
+  },
+  {
+   "words": "Its board authorized up to $60M equivalent in open-market or private purchases over 48 months starting in Q1 2027.",
+   "status": "backed",
+   "pieces": [
+    16,
+    82
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The resolution explicitly permits open-market and OTC acquisitions, with the entire $60 million ceiling applicable to AVAX purchases."
+  },
+  {
+   "words": "Purchases are strictly discretionary with no quarterly minimum. The Foundation can also spend nothing.",
+   "status": "backed",
+   "pieces": [
+    16,
+    82
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release imposes no minimum execution commitment and describes purchases as strictly discretionary."
+  },
+  {
+   "words": "Quarterly liquidity reviews, legal advice and market conditions govern spending. The board may pause, amend or terminate without notice.",
+   "status": "backed",
+   "pieces": [
+    16,
+    82
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "These conditions and board powers are expressly stated in the framework."
+  },
+  {
+   "words": "The Foundation says purchased Avalanche tokens go to its Ecosystem Treasury multisig for validator incentives, developer grants and partnerships. No burn or permanent supply removal is scheduled.",
+   "status": "backed",
+   "pieces": [
+    16,
+    82
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release specifies the treasury destination and prospective uses and expressly excludes scheduled burning or permanent removal."
+  },
+  {
+   "words": "Full, even spending would average $1.25M a month, $15M a year or about $41,100 a day.",
+   "status": "backed",
+   "pieces": [
+    16,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$60 million divided by 48 months, four years and 1,461 days gives $1.25 million, $15 million and $41,067.76 respectively."
+  },
+  {
+   "words": "At $9.7052 on Binance at 21:41 UTC and CoinGecko’s 445.8M circulating AVAX, implied cap is $4.33B. At that price $60M buys 6.18M AVAX, or 1.39% of circulation.",
+   "status": "backed",
+   "pieces": [
+    19,
+    30,
+    39,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The observed price was $9.70524197. Multiplication by circulating supply gives $4.3266 billion; the authorization buys 6,182,226 AVAX, or 1.3868%."
+  },
+  {
+   "words": "The five tracked exchanges’ 24-hour spot tickers showed $747M around 21:42, versus $509.3M summed from minute bars to 21:41. The hypothetical daily spend is 0.0055% of the ticker turnover.",
+   "status": "backed",
+   "pieces": [
+    15,
+    50,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five ticker values total $747 million; the five minute-bar totals sum to $509,340,858.77. $41,100 divided by $747 million is 0.00550%."
+  },
+  {
+   "words": "CoinDesk was stamped 21:37:57 UTC, Dec 30.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6,
+    50
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The exact publication timestamp is distinct from the 21:40:58 collection timestamp."
+  },
+  {
+   "words": "From 21:11 to 21:37, Avalanche rose $8.7116 to $9.6318 (+10.56%) while Bitcoin fell 0.16% on Binance. By 21:37, 93% of the dollar rise to 21:39 had already happened.",
+   "status": "backed",
+   "pieces": [
+    1,
+    39,
+    48,
+    72,
+    80
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The minute-window returns were +10.563% and −0.164%. The fraction of the AVAX dollar rise completed before the report minute was 0.92020868 divided by 0.99365308, or 92.61%."
+  },
+  {
+   "words": "In matched 10-minute windows excluding the report minute, 21:27–37 versus 21:38–48, Avalanche gained 3.96% versus 0.38%. Aggressive spot buys minus sells fell from approximately +407,300 to +61,700 AVAX.",
+   "status": "backed",
+   "pieces": [
+    79,
+    80
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The output gives returns of 3.9637% and 0.3798%, with net buys of 407,297.21 and 61,682.63 AVAX."
+  },
+  {
+   "words": "From 21:39 onward, prices and volumes repeated across minute bars, including Bitcoin, and individual prints were sparse.",
+   "status": "backed",
+   "pieces": [
+    32,
+    39,
+    50,
+    69,
+    71,
+    80
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Seven consecutive minute bars through 21:45 had one distinct close and one distinct volume per instrument, including BTC. The individual trade query returned only four prints per AVAX venue in its observation window."
+  },
+  {
+   "words": "Tank’s Binance reference price gained 11.54% in the hour to 21:41 UTC. After adjusting for Bitcoin it gained 11.48%, versus a historical range of −3.42% to +3.61%.",
+   "status": "backed",
+   "pieces": [
+    30,
+    40,
+    53,
+    68
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The raw and adjusted returns were 11.5352% and 11.4819%. The displayed normal-range endpoints were −3.4176% and +3.6142%."
+  },
+  {
+   "words": "The historical normal range represents the middle 95% of observations.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The available Market Truth output supplies the range endpoints but does not identify their percentile cutoffs."
+  },
+  {
+   "words": "Across the five spot markets, turnover from 21:11 to 21:37 was $31.43M versus $9.35M in the prior 26 minutes, or 3.36×. Buyers initiated 66% of AVAX volume, with positive net aggressive buys on all five venues.",
+   "status": "backed",
+   "pieces": [
+    31,
+    48,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Turnover increased by 3.3627×. The buy share was 2,263,294.61 divided by 3,429,234.26, or 66%. The venue net quantities round to +463.5k, +240.8k, +174.7k, +131.5k and +86.9k AVAX in the stated order."
+  },
+  {
+   "words": "Outstanding perpetual positions on Binance, OKX and Bybit rose from 40.44M to 45.77M AVAX in the hour to 21:41, or approximately 13.2%. Dollar open interest climbed from $351.9M to $444.2M.",
+   "status": "backed",
+   "pieces": [
+    40,
+    68
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Synchronized native open interest increased 13.1804%. Dollar open interest rose from $351,886,004 to $444,219,584, with a positive price-markup component."
+  },
+  {
+   "words": "At unchanged circulating supply, the rally added about $443M of market value, or 7.4 times the entire authorization.",
+   "status": "backed",
+   "pieces": [
+    19,
+    48,
+    72,
+    80
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "445.8 million times the $0.99365308 price increase gives $442.97 million, or 7.3828 times $60 million."
+  },
+  {
+   "words": "At 21:40:54 UTC the five books showed $6.225M of sell orders within 1% of the midpoint. A hypothetical $1.25M order would equal 20% of that snapshot. The median daily spot volume on Dec 23–29 was $479.1M, against which $41,100 is 0.0086%.",
+   "status": "backed",
+   "pieces": [
+    22,
+    30,
+    50,
+    68,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The depth observation was at 21:40:53.911 UTC. The order-to-depth ratio is 20.08%. The seven-day median is $479,110,779, and the daily spending ratio rounds to 0.0086%."
+  },
+  {
+   "words": "Tank’s stored DefiLlama schedule lists Foundation/team releases of 1.67M AVAX each on Jan 8 and Apr 8, 2027. Each is 0.37% of circulation and worth about $16.2M; equal quarterly spending would buy about 386,400 AVAX, or 23% of one release.",
+   "status": "backed",
+   "pieces": [
+    16,
+    19,
+    50,
+    53,
+    54,
+    72
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The stored schedule was captured at 21:24:55 UTC on Dec 30. Each release represents 0.3746% of circulating supply and $16.208 million at the quoted price. $60 million divided by 16 quarters and $9.7052 gives approximately 386,390 AVAX, or 23.14% of one release."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "b16829859abbbec2"
+}

@@ -1,0 +1,333 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:51:00.131724+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:51:00.131724+00:00",
+    "sent_at": "2026-12-30T21:51:00.200286+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:08:16.764331+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:51:02.063353+00:00",
+    "sent_at": "2026-12-30T22:08:17.2371+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4EZ3T05TE9GEPAJZM7PYQX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4EYSE4K03F8PV1VH2GRK4Q",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:51:12.739338+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:51:12.745561+00:00",
+    "sent_at": "2026-12-30T21:51:12.784275+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4EZ3T05TE9GEPAJZM7PYQX:0",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EYSE4K03F8PV1VH2GRK4Q",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was SHOCK, now MAJOR\nFour named markets are live with automatic routing to the Assistance Fund. That expands the sources of recurring demand, but no minimum spend, mandatory token holding or new permanent supply reduction was announced.\n\nWHAT THE FIRST CARD GOT WRONG\nThe launch was real, but SHOCK overstated the change. Hyperliquid already bought its token with fees. The 100% applies to HIP-7’s net protocol trading fees, not all trader charges or all exchange revenue. The Foundation’s $3.32M/day is the existing buying rate, not an increase.\n\nVERDICT\nImportant for Hyperliquid’s long-term demand, but the launch alone does not justify buying the rally. Almost all the price gain came before the announcement, and no new dollar amount can yet be tied to the fund.\n\nWHAT I WOULD DO\nI would not chase Hyperliquid at $30.61 or use leverage. I’d consider a small spot addition if the first week shows at least $2.324M of additional buying after displaced fees ($332,000 × 7), broad spot buying and cooler funding. A sustained break below $28.83 ($30.343 × 0.95) with falling open interest would make me cut tactical exposure. If fees mostly migrate from existing markets or routing stops, I would drop the launch-based case.\n\nWHAT HAPPENED, BOTH SIDES\nOn Dec 30 at 21:48 UTC, Hyperliquid announced 24/7 permissionless US index and G10 currency perpetuals backed by Circle’s USDC or Hyperliquid (HYPE). The Foundation named SPX, NDX, EUR and JPY perpetuals with up to 20× leverage. Founder Jeff Yan confirmed the fee route at 21:49. These are related sources. No bilateral deal was announced. I found no Circle or index-provider confirmation; don’t infer licensing, endorsement or US trading access.\n\nHOW BIG\nAt 21:35 UTC, before launch, Tank’s DefiLlama snapshot showed $98.5M fees and $95.5M holder revenue over 30 days ($95.5M ÷ 30 = $3.18M/day), not verified purchases. CoinGecko showed 333.9M circulating and $8.28B at $24.80. Its price disagreed with the exchange bars. Repricing that supply at Binance’s 22:03 mark gives 333.9M × $30.611 ≈ $10.22B, indicative only. Actual incremental purchases need HIP-7 volume, realized net fees, displaced fees and fund fills.\n\nHOW IT REACHES THE TOKEN\nFund documentation already described automatic spot purchases on Nov 30. HIP-7 sends net maker and taker fees to that fund, so even trading backed by Circle’s USDC can generate demand for Hyperliquid (HYPE). Traders can post the token instead, but may use existing holdings. Collateral can be withdrawn or liquidated. Holders receive no cash distribution. The investment case depends on purchases above what displaced trading would have funded, not gross turnover.\n\nWHO ELSE WINS OR LOSES\nCircle could gain USDC balances if new collateral arrives. That does not give stablecoin holders a fee share. Hyperliquid’s existing trade[XYZ] markets could lose orders and operator fees if traders switch. Lighter could lose trading fees and thus funding for Lighter (LIT) purchases if volume leaves its main venue. No migration is verified. Market makers can earn spreads but face hedging risk when reference markets close. No pricing supplier was named, so there is no supported oracle-token trade.\n\nWHAT THE MARKET KNEW AND DID\nTank minute bars, Dec 30 UTC: Binance spot rose from $24.341 at 20:48 to $30.343 just before 21:48 (+24.66%; Bitcoin −0.28%), then to $30.611 at 22:03 (+0.88%). Thus $6.002 of the $6.270 gain, 95.7%, preceded the post. No earlier HIP-7 release surfaced in web or 90-day Tank searches. In the 15 minutes either side of 21:48, aggressive buys minus sells fell from +$25.58M to +$8.49M on four perpetual venues; five spot venues went from −$3.15M to −$1.10M. Leverage looks more important than spot demand, but passive buyers could be absorbing sales. No trader identities or evidence of a leak.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 260
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 570
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 791
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1248
+        },
+        {
+          "url": "https://x.com/HyperliquidX/status/2004100000000000801",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1298
+        },
+        {
+          "url": "https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet",
+          "type": "text_link",
+          "length": 10,
+          "offset": 1428
+        },
+        {
+          "url": "https://x.com/chameleon_jeff/status/2004100000000000802",
+          "type": "text_link",
+          "length": 16,
+          "offset": 1503
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1722
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/hyperliquid",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1895
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2193
+        },
+        {
+          "url": "https://hyperfoundation.org/docs/assistance-fund",
+          "type": "text_link",
+          "length": 18,
+          "offset": 2218
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2684
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3210
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:07:57.063721+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:07:57.063721+00:00",
+    "sent_at": "2026-12-30T22:07:57.109562+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4EZ3T05TE9GEPAJZM7PYQX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EYSE4K03F8PV1VH2GRK4Q",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nThe first full day ends Dec 31 at 21:48 UTC. Check turnover, open positions, collateral mix and fees for each contract then, and again after seven days to distinguish sustained use from launch trading. The Foundation has not supplied a disclosure date. Price feeds, holiday safeguards and collateral discounts need contract rules or a live test. At 20×, a 5% adverse move equals initial margin before maintenance requirements; liquidation can come earlier.\n\nNOT VERIFIED\nNo independent HIP-7 market tape, fund ledger or fills were accessible. Current unlocks and exchange balances are unavailable. Market confidence is medium: sparse prints conflict with minute bars, closes repeat after 21:50, and funding settlement and liquidation coverage are incomplete. At 21:57–21:58 DefiLlama’s holder endpoint returned the same $98.5M/30 days as fees, unlike the stored $95.5M. I used the Foundation’s purchase baseline, not that feed, for scenarios.\n\nWATCH PLAN\nArmed two-hour checks for 49 hours on trading, fee routing, fund purchases, displacement and interruptions. For 48 hours, alert on two consecutive readings of either broad one-hour spot buying or a price at least 5% below the pre-post reference. A separate Jan 6, 21:55 UTC review tests the first full week’s incremental purchases.\n\nMORE\nHow much new trading would matter?\n\nMy first test is a 10% buying increase, $3.32M × 10% = $332,000/day. At the 22:03 price that buys about 10,846 Hyperliquid tokens a day ($332,000 ÷ $30.611). That is 0.032% of the $1.044B in trailing 24-hour spot turnover across the five venues at 21:56 (Tank token facts). It is not a forecast of price impact.\n\nFor fully new volume, divide $332,000 by the effective protocol fee per matched dollar. Illustrations, not published rates:\n• 0.01% → $3.32B/day.\n• 0.02% → $1.66B/day.\n• 0.04% → $830M/day.\n\nWhat if traders merely switch markets?\n\nThe Foundation homepage gives a general 97% fund share. On $1B/day at an assumed 0.02% net rate, entirely new trading adds $200,000/day. If it replaces equally priced trading that contributed 97%, the gain is only $200,000 × 3% = $6,000/day. Actual old-market terms matter. The Nov 10 Hyperliquid API snapshot already recorded $4.75B in 24-hour turnover on trade[XYZ]’s builder-run markets. That is historical, across all its products, not a measure of overlapping trades.\n\nHow demanding is the new price?\n\nHolding circulating supply and valuation per dollar of buying constant, $30.611 ÷ $24.341 − 1 = 25.76%. Matching that rise with purchases alone would take $3.32M × 25.76% ≈ $855,000 extra per day, or $4.28B of new volume daily at 0.02%. This is a sensitivity test, not fair value or a claim that the news caused the move.\n\nWho was active before the post?\n\nTank’s Dec 30 minute bars show Binance perpetual buyers taking 84% of volume at 21:02, up from 47.5% at 21:01. In the hour to 21:48, net aggressive buying was 1.269M tokens on Binance, 747k on Hyperliquid, 480k on OKX and 364k on Bybit. Together: 3.681M bought − 0.822M sold ≈ 2.86M tokens. Binance, Coinbase, OKX, Bybit and Kraken spot each showed net aggressive selling. The pre-post hour’s price rise exceeded the largest of the preceding 202 non-overlapping hours (+4.81%, Binance, Dec 22–30). This identifies venues, not accounts.\n\nWas it just short sellers being forced out?\n\nUnlikely to explain all of it. Binance, OKX and Bybit open contracts measured in tokens rose 25.62M → 34.27M (+33.8%) in that hour, then to 34.47M (+0.58%) by 22:03. Open contracts count both long and short exposure, not buyers alone. Hyperliquid is excluded because its counting convention is unclear. Binance’s estimated eight-hour funding charge for longs rose from 0.01% to 0.14% by 21:02; that would cost $140 per $100,000 if settled there. Binance and OKX sampled $3.12M each in forced short closures after the post through 22:03, a $6.24M minimum, not a total.\n\n",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 472
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 27,
+          "offset": 788
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 958
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1302
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 1307
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 1398
+        },
+        {
+          "type": "bold",
+          "length": 35,
+          "offset": 1744
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 1846
+        },
+        {
+          "url": "https://hyperfoundation.org/",
+          "type": "text_link",
+          "length": 19,
+          "offset": 1890
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 2116
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2360
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2566
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2716
+        },
+        {
+          "type": "bold",
+          "length": 43,
+          "offset": 3286
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:07:57.074801+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:07:57.074801+00:00",
+    "sent_at": "2026-12-30T22:07:57.167153+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4EZ3T05TE9GEPAJZM7PYQX:2",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4EYSE4K03F8PV1VH2GRK4Q",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Was there a second burst after the news?\n\nNo on the covered venues. Comparing 21:33–21:48 with 21:48–22:03, spot turnover fell $39.37M → $13.72M and perpetual turnover $37.62M → $13.11M, both about 65% lower. Net figures above use aggressor buys less sells: spot $18.112M − $21.261M then $6.310M − $7.407M; perpetuals $31.604M − $6.020M then $10.802M − $2.313M, rounded. The Bitcoin-adjusted gain was within Tank’s historical 15-minute range of −1.46% to +1.49%. Displayed spot orders within 1% on both sides totaled $17.40M versus $6.09M before, not evidence that liquidity vanished. Sources: Tank market bars, readings and 22:03 Market Truth. These are markets for Hyperliquid’s token, not HIP-7 volume.\n\nWhat would prove actual buying?\n\nReconcile net fees by contract to Assistance Fund receipts and HYPE/USDC buys at the fund’s 0xfefe…fefe account. Separate other fees, auctions, interest payments and changes in cash balances. The Nov 10 Hyperliquid ledger snapshot recorded a $15.92M interest credit on Nov 3 alone. A jump in fund purchases without that reconciliation cannot establish HIP-7 revenue.",
+      "class": "MAJOR",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 707
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:07:57.075712+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:07:57.075712+00:00",
+    "sent_at": "2026-12-30T22:07:57.177355+00:00"
+  }
+]

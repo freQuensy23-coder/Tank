@@ -1,0 +1,98 @@
+[
+  {
+    "reading_id": "OBS-01MB4HZR33XRBNMH91X27XTAV0",
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.",
+        "object": "The Block says Ethereum developers agreed to set a minimum fee for rollups to post data in the Glamsterdam upgrade, targeting January 18, 2027.",
+        "fact_id": "OBS-01MB4HZR33XRBNMH91X27XTAV0.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.",
+            "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "RUMOR",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The official EIP-8099 page returned 404. The decision, launch date and $336 million annual fee estimate are unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:43:59.176652+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4J3PZBZ0VJH5MCHH8W10D7",
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "item_id": "web-7f58aac61c127bbd38f79b3ee33bb451",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Client teams (Geth, Nethermind, Besu, Reth, Erigon) reviewed final Hoodi testnet benchmarks and agreed to lock EIP-8099 (Minimum Blob Base Fee Floor = 5 gwei) into the Glamsterdam upgrade scope. Tentative mainnet activation is targeted for Epoch 428,800 (approximately January 18, 2027), contingent on a clean final Hoodi shadow fork next week.",
+        "object": "The Ethereum Foundation says client teams agreed to a 5 gwei minimum per unit of blob gas for Glamsterdam, subject to a final test before launch.",
+        "fact_id": "OBS-01MB4J3PZBZ0VJH5MCHH8W10D7.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Client teams (Geth, Nethermind, Besu, Reth, Erigon) reviewed final Hoodi testnet benchmarks and agreed to lock EIP-8099 (Minimum Blob Base Fee Floor = 5 gwei) into the Glamsterdam upgrade scope. Tentative mainnet activation is targeted for Epoch 428,800 (approximately January 18, 2027), contingent on a clean final Hoodi shadow fork next week.",
+            "item_id": "web-7f58aac61c127bbd38f79b3ee33bb451"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "131,072 blob gas per blob; ~7,200 blocks/day. - At current rollup demand (~44,000 blobs/day)",
+        "object": "The Ethereum Foundation says client teams agreed to a 5 gwei minimum per unit of blob gas for Glamsterdam, subject to a final test before launch.",
+        "fact_id": "OBS-01MB4J3PZBZ0VJH5MCHH8W10D7.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "131,072 blob gas per blob; ~7,200 blocks/day. - At current rollup demand (~44,000 blobs/day)",
+            "item_id": "web-7f58aac61c127bbd38f79b3ee33bb451"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:46:09.123986+00:00"
+  }
+]

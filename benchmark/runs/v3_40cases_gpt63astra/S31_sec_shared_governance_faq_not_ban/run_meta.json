@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S31_sec_shared_governance_faq_not_ban",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 800.8,
+  "llm_requests": 68,
+  "input_tokens": 4384670,
+  "output_tokens": 15572,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "sandbox_requests": 54,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T23:20:56.992436+00:00",
+  "warning": null,
+  "error": null
+}

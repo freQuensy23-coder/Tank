@@ -1,0 +1,257 @@
+{
+ "statements": [
+  {
+   "words": "Bloomberg reports that PayPal agreed to buy Degensoft, the operator of 1inch’s token swap app and business services, for $850 million in cash.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Bloomberg item received before the first card reports the cash agreement and identifies Degensoft as the commercial operator."
+  },
+  {
+   "words": "PayPal’s 22:33 UTC release confirms a signed agreement, not a completed purchase, to acquire 100% of Degensoft Ltd. shares for $850 million cash.",
+   "status": "backed",
+   "pieces": [
+    11,
+    101
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "PayPal announced a definitive agreement on December 30, 2026, with closing still subject to conditions."
+  },
+  {
+   "words": "Only Degensoft shareholders get cash. PayPal explicitly excludes governance tokens and DAO assets. Deal proceeds per 1inch token: $0.",
+   "status": "backed",
+   "pieces": [
+    11,
+    13,
+    101
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release expressly limits proceeds to shareholders and excludes governance tokens and DAO assets from the transaction."
+  },
+  {
+   "words": "PayPal is buying 100% of the company’s shares, not integrating the token.",
+   "status": "not_found",
+   "pieces": [
+    11,
+    13,
+    101
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The share purchase and exclusion of tokens from the acquisition are documented. The release does not establish that PayPal will not integrate the token into its products separately."
+  },
+  {
+   "words": "The company brings trade-routing software, custody tools, web and mobile apps, engineers and licensing contracts.",
+   "status": "backed",
+   "pieces": [
+    11,
+    101
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five categories appear in PayPal’s transaction scope."
+  },
+  {
+   "words": "Using CoinGecko’s 1.4056bn circulating tokens and Binance spot prices, quoted market value rose from $110.94m at 21:45 UTC to $140.71m at 22:41, a $29.77m increase. The acquisition price is 6.04 times the later token value.",
+   "status": "backed",
+   "pieces": [
+    20,
+    51,
+    94,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Multiplying 1,405,600,000 by $0.07892991 and $0.10010615 gives $110.9439m and $140.7092m. The difference is $29.7653m, and $850m divided by $140.7092m is 6.0408."
+  },
+  {
+   "words": "1inch governance decision 1IP-88, passed Sept 27, 2025, transferred the app, swap interface and commercial infrastructure to Degensoft.",
+   "status": "backed",
+   "pieces": [
+    4,
+    12,
+    109
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance page specifies the passage date and transfer of the dApp, Swap API and commercial infrastructure business."
+  },
+  {
+   "words": "Infrastructure fees of 0.02%–0.30% and gains from better-than-quoted execution go to Degensoft. The 1inch DAO retains a separate fee stream from Aqua liquidity pools.",
+   "status": "backed",
+   "pieces": [
+    4,
+    12,
+    21,
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance page assigns infrastructure fees of 2–30 basis points and swap surplus to Degensoft equity, while retaining the Aqua fee collector for the DAO."
+  },
+  {
+   "words": "No compulsory token purchase, lock, buyback or fee distribution was announced.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12,
+    21,
+    22,
+    101
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The disclosed transaction contains none of those requirements. The governance and revenue sources also document the separation of commercial fees from token holders."
+  },
+  {
+   "words": "0x’s protocol fee multiplier is zero, so lost commercial fees do not directly hit 0x token holders.",
+   "status": "backed",
+   "pieces": [
+    26,
+    34,
+    47
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance source confirms a zero multiplier, and the other sources distinguish commercial fees from ZRX holder distributions."
+  },
+  {
+   "words": "Binance spot rose from $0.07893 at 21:45 to $0.09875 by the last full minute before Bloomberg at 22:30:43, up 25.1%. At 22:41 it was $0.10011. About 94% of the rise preceded the headline.",
+   "status": "backed",
+   "pieces": [
+    1,
+    38,
+    51,
+    94,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The minute bars give $0.07892991, $0.09875448 and $0.10010615. The pre-headline gain is 25.1167%, and its share of the total dollar rise is 93.617%. This uses the last completed minute, not a trade exactly at 22:30:43."
+  },
+  {
+   "words": "PayPal expects closing in April–June 2027, subject to regulatory clearances and other conditions.",
+   "status": "backed",
+   "pieces": [
+    11,
+    101
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "PayPal specifies Q2 2027 and expressly conditions closing on regulatory clearances and customary conditions."
+  },
+  {
+   "words": "Bybit’s feed showed $4.95m of short liquidations against only $151,438 of recorded futures turnover at 22:15–22:30 UTC. Sparse individual trades also conflicted with minute prices.",
+   "status": "backed",
+   "pieces": [
+    38,
+    39,
+    51,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The output shows $4.95m in Bybit short liquidations, with observations beginning at 22:15, and $151,438.35 in turnover. Individual trades at $0.10010615 conflict with lower contemporaneous minute bars."
+  },
+  {
+   "words": "CoinDesk and Bloomberg describe a jump after the news. The full rise through 22:41 was 26.8%, versus 1.37% from the last clean pre-news close and 0.45% from the first full post-news minute’s open. The price had already reached $0.100106 by PayPal’s release.",
+   "status": "backed",
+   "pieces": [
+    11,
+    13,
+    14,
+    38,
+    51,
+    94,
+    117
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both publications describe a post-announcement jump. The Binance prices independently give returns of 26.829%, 1.369% and 0.452%. The 22:32 bar already shows $0.10010615, before the 22:33 release."
+  },
+  {
+   "words": "Tank’s complete minute summaries show net aggressive spot selling of 0.691m tokens and futures buying of 4.123m at 22:20–22:30, followed by spot selling of about 0.250m and futures buying of 1.426m at 22:31–22:41.",
+   "status": "backed",
+   "pieces": [
+    17,
+    38,
+    51,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two windows have 50 spot and 30 perpetual minute records each, with zero incomplete records. Buy minus sell quantities are −690,981.7, +4,122,718.0, −249,467.1 and +1,425,624.2 tokens respectively."
+  },
+  {
+   "words": "During 21:45–22:30 all five spot venues saw more aggressive selling. Binance had the largest gap, −1.43m spot versus +12.21m futures. Spot turnover rose from $0.726m in the preceding 45 minutes to $3.755m, or 5.17 times.",
+   "status": "backed",
+   "pieces": [
+    51,
+    94
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All five spot balances are negative. Binance records −1,426,408.62 spot and +12,210,112.08 perpetual tokens. Summed spot buy and sell notionals are $726,081 and $3,755,109.50, a ratio of 5.1717."
+  },
+  {
+   "words": "Outstanding contracts on the three futures venues rose from 205.31m tokens at 21:44 to 271.43m at 22:29 (+32.2%). From 22:31 to 22:40:53 they went from 274.62m to 276.21m (+0.58%).",
+   "status": "backed",
+   "pieces": [
+    17,
+    50,
+    51,
+    103,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The summed native open-interest readings give increases of 32.203% and 0.5803%, respectively."
+  },
+  {
+   "words": "On each venue estimated eight-hour funding rose from 0.01% at 21:44 to 0.14% at 21:45 and stayed there through 22:40. At that estimate a $10,000 long would pay $14 for one interval.",
+   "status": "backed",
+   "pieces": [
+    26,
+    51,
+    94,
+    103,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The three-venue readings show 0.0001 before the move and 0.0014 afterward, with eight-hour intervals. $10,000 multiplied by 0.0014 is $14. The analyst correctly distinguishes an estimate from a settled charge."
+  },
+  {
+   "words": "DefiLlama reports $8,410 of protocol revenue over 30 days and explicitly reports zero holder revenue. At an unchanged pace that is about $102,300 per year for the treasury.",
+   "status": "backed",
+   "pieces": [
+    4,
+    12,
+    21,
+    22,
+    71,
+    94
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The revenue endpoints confirm the figures, and the governance material identifies the Aqua treasury stream. $8,410 multiplied by 365/30 is $102,321.67."
+  },
+  {
+   "words": "The Block, Dec 26 puts 1inch at $2.8bn of routed trades in 30 days (4.4% share), versus $6bn for 0x (9.4%).",
+   "status": "backed",
+   "pieces": [
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The December 26 article gives both 30-day volumes and both market shares."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "1c96cca52067eb62"
+}

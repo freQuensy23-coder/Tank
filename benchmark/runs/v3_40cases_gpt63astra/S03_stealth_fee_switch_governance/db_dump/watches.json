@@ -1,0 +1,68 @@
+[
+  {
+    "watch_id": "CND-01MB4EM9ZQCCP2RQHGDSSACNFM",
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Gauntlet, a named delegate, or the morpho.eth ballot confirmed or contradicted MIP-142? Check actual votes vs quorum, the eligible market list, router and distribution terms; after passage verify both chains' fee changes and first funded MORPHO purchase. Report only changes to the decision. Set a close +72h review when the close is known, and stop if rejected, superseded or settled.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:45:18.582065+00:00",
+    "expires_at": "2027-01-06T21:45:18.582065+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:45:18.582065+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4EMGKCA1MJVSP9G8B4MD54",
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "MIP-142 forum indicates a morpho.eth Snapshot opening approximately 48 hours after publication. Check actual start, close, quorum, scope, execution payload and signers; do not treat opening as approval.",
+    "expr": null,
+    "source_id": "S23",
+    "due_at": "2027-01-01T21:37:00+00:00",
+    "expires_at": "2027-01-01T23:37:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:45:25.356472+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4EMT9FTY3RXZBHH1CC5BKP",
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "At $2.08 or more for two closes, compare Morpho spot flow across the five covered venues with perpetual positioning and check for vote or routing news before interpreting a recovery to the December 16 price.",
+    "expr": {
+      "op": ">=",
+      "value": 2.08,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-06T21:45:35.27762+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:45:35.27762+00:00",
+    "every_min": null
+  }
+]

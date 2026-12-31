@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The working group committed €0. It calls this a nonbinding Stage 0 request for information on connecting settlement systems. There is no award"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Quant Network Ltd. is one of 14 firms invited to informational workshops. The working group lists respondents alphabetically."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Quant’s own terms require zero Quant (QNT) tokens to be locked for a request for information. There is no award, funded pilot or commitment to use Overledger."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The Nordic-Baltic Wholesale Settlement Technical Working Group published EU procurement notice 2026/S 251-891402. Neither Quant nor CEO Gilbert Verdian announced a deal"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Required lock: 0 ÷ 14.54m circulating Quant tokens = 0%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Its value is converted into Quant (QNT) and locked in the treasury for 12 months. Requests for information, sandboxes and nonbinding shortlists are exempt."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Chainlink Labs, Ripple, R3, SWIFT Innovation, Fnality and Partior are among the other respondents in the same EU notice. All can present their technology"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The rally preceded both the Dec 30 notice stamped 23:08 UTC and CoinDesk at 23:08:36. Excluding the publication minute, 23:09–23:14: price flat at $95.89"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A later award and license terms would establish who was chosen, what was paid and whether any tokens must be locked."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "This is a consultation, not a central-bank deal. It gives Quant a chance to discuss its technology but creates no required token purchases."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy Quant (QNT) on this story. I’d reconsider on a signed production award with a disclosed annual fee"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW. WHAT THE FIRST CARD GOT WRONG. VERDICT. WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The initial card repeated CoinDesk’s misleading selection claim, although it flagged the claim as unverified and the subsequent report explicitly withdrew it.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "7e40179dfa741277"
+}

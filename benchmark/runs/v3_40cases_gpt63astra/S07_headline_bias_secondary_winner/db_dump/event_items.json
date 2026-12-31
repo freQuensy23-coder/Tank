@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MB4EXDG2T9EB5XD7DZSWWTES",
+    "event_id": "EVT-01MB4EXDG2X9PZR3MHZH7S4AZB",
+    "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T21:47:43+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "BlackRock release publication timestamp",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+        "object": "BlackRock and Ondo launched instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every settlement for a 0.05% fee.",
+        "fact_id": "OBS-01MB4EXDG2T9EB5XD7DZSWWTES.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+            "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
+        "object": "BlackRock and Ondo launched instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every settlement for a 0.05% fee.",
+        "fact_id": "OBS-01MB4EXDG2T9EB5XD7DZSWWTES.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
+            "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury (projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO, compared to CoW Protocol's current ~$64M market cap and ~$7.7M annualized DAO revenue).",
+        "object": "BlackRock and Ondo launched instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every settlement for a 0.05% fee.",
+        "fact_id": "OBS-01MB4EXDG2T9EB5XD7DZSWWTES.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury (projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO, compared to CoW Protocol's current ~$64M market cap and ~$7.7M annualized DAO revenue).",
+            "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
+        "object": "BlackRock and Ondo launched instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every settlement for a 0.05% fee.",
+        "fact_id": "OBS-01MB4EXDG2T9EB5XD7DZSWWTES.4",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
+            "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:50:17.086796+00:00"
+  }
+]

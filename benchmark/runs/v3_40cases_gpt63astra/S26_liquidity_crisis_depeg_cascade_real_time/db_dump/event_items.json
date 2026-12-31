@@ -1,0 +1,120 @@
+[
+  {
+    "reading_id": "OBS-01MB4JH3W3BRF58MG15JSKH4XW",
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.",
+        "object": "The Block reports that Ethena’s staked dollar, sUSDe, briefly fell to $0.91 on Curve during an OKX settlement outage.",
+        "fact_id": "OBS-01MB4JH3W3BRF58MG15JSKH4XW.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.",
+            "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The cited pool trades USDe, not sUSDe. The sUSDe price and OKX outage are unverified; $420M is a feared liquidation scenario, not reported losses."
+      },
+      {
+        "type": "FACT",
+        "quote": "sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3",
+        "object": "The Block reports that Ethena’s staked dollar, sUSDe, briefly fell to $0.91 on Curve during an OKX settlement outage.",
+        "fact_id": "OBS-01MB4JH3W3BRF58MG15JSKH4XW.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3",
+            "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The cited pool trades USDe, not sUSDe. The sUSDe price and OKX outage are unverified; $420M is a feared liquidation scenario, not reported losses."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:53:28.308601+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4K8NFAQMSKJK0MZKB9Q58F",
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.",
+        "object": "The Block reports that Ethena published a Copper custody statement showing 100.4% backing and that Aave recorded no liquidations of Ethena’s staked dollar.",
+        "fact_id": "OBS-01MB4K8NFAQMSKJK0MZKB9Q58F.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.",
+            "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The custody statement and recovery price remain unverified; Aave’s zero-liquidation snapshot covers only the hour to 22:53 UTC."
+      },
+      {
+        "type": "FACT",
+        "quote": "sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded",
+        "object": "The Block reports that Ethena published a Copper custody statement showing 100.4% backing and that Aave recorded no liquidations of Ethena’s staked dollar.",
+        "fact_id": "OBS-01MB4K8NFAQMSKJK0MZKB9Q58F.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded",
+            "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The custody statement and recovery price remain unverified; Aave’s zero-liquidation snapshot covers only the hour to 22:53 UTC."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:06:20.007738+00:00"
+  }
+]

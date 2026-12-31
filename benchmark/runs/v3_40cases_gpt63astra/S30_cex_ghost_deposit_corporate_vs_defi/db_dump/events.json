@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "EVT-01MB4KANJKN821MCN1NS0PQV6K",
+    "statement": "The Block reports that attackers used fake Solana deposits to withdraw $81.4 million in Circle’s USDC and $5 million in Coinbase’s wrapped bitcoin from Coinbase.",
+    "token_ids": [
+      "UNRESOLVED:USDC",
+      "UNRESOLVED:cbBTC"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "coinbase"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:07:13.241962+00:00",
+    "last_news_at": "2026-12-30T23:07:25.644224+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

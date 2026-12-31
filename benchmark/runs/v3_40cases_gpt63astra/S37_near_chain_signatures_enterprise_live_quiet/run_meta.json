@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S37_near_chain_signatures_enterprise_live_quiet",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 614.8,
+  "llm_requests": 51,
+  "input_tokens": 2854732,
+  "output_tokens": 12736,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "sandbox_requests": 16,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T23:31:19.669858+00:00",
+  "warning": null,
+  "error": null
+}

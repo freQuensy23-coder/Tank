@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": true,
+   "with_it": "Wait on NEAR",
+   "without_it": "Wait on NEAR",
+   "decides": false,
+   "why": "The card presented an unverified burn rate as settled. The report explicitly withdrew that certainty and modeled both rates. Neither scenario changes the decision to wait for demonstrated paid usage and broader spot buying."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "6ce004bf50afb1a4"
+}

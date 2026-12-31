@@ -1,0 +1,24 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for verified EUL buybacks",
+   "without_it": "Wait for verified EUL buybacks",
+   "decides": false,
+   "why": "The DAO report dates execution to December 25, not December 30. The error distorts the price-movement window, but correcting it would not change the recommendation to await recurring settlements."
+  },
+  {
+   "id": "C2",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for verified EUL buybacks",
+   "without_it": "Wait for verified EUL buybacks",
+   "decides": false,
+   "why": "Rule 6 is broken because the report presents a five-day-old execution as occurring on the alert date. The correction changes catalyst freshness, not the underlying event or the decision to wait for EUL buyback evidence."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "79bd2da7c246e927"
+}

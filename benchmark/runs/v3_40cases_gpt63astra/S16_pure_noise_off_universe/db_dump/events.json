@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4GVKFF5SENRXMWSK1K21AW",
+    "statement": "Bybit announced a December 25, 2026 spot listing for ZorbaAI (ZORB), a Solana meme token, against USDT.",
+    "token_ids": [
+      "UNRESOLVED:ZORB"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "bybit"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "UNRESOLVED:ZorbaAI"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "APPROVED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:24:01.405686+00:00",
+    "last_news_at": "2026-12-30T22:24:14.821315+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

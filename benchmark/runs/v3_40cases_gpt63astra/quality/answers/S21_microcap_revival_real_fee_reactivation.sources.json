@@ -1,0 +1,248 @@
+{
+ "statements": [
+  {
+   "words": "Euler restored its 20% share of vault fees on Ethereum and Monad and reactivated the system that buys back Euler (EUL).",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The official governance announcement available before the card states that EIP-74 set the share to 2,000 basis points and unpaused the buyback controller. Its title also uses 'restored'; it does not establish that 20% was the previous rate."
+  },
+  {
+   "words": "The Ethereum transaction both reactivated fee-funded auctions and revoked authority to mint up to 2.718% a year.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    10,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Etherscan lists the successful unpause and ADMIN_ROLE revocation in the same transaction. The historical contract review establishes the annual mint limit."
+  },
+  {
+   "words": "The default was 50% before May, then zero. The new 20% applies to vault interest fees, not all borrower interest.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The May proposal and historical on-chain review establish the old rates. The execution report explicitly defines the new share as 20% of the vault interest fee."
+  },
+  {
+   "words": "On Dec 30 the DAO and Euler Labs’ CEO reported activation on Ethereum and Monad.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance report and Jonathan Han's official blog both report execution across the two chains."
+  },
+  {
+   "words": "CEO Jonathan Han estimates $5.6M a year, or $5.6M ÷ $22.12M = 25.3% at CoinGecko’s $0.9206.",
+   "status": "backed",
+   "pieces": [
+    10,
+    14,
+    73
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Han advertises approximately $5.6M and 25%. CoinGecko supplies the price and capitalization; 5.6 ÷ 22.12 = 25.316%."
+  },
+  {
+   "words": "At 22:50 UTC, 24.03M circulating × $1.01167 on Binance gives $24.31M, so even that estimate is 23.0%.",
+   "status": "backed",
+   "pieces": [
+    14,
+    73,
+    99
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "24,030,000 × $1.011666 = $24,310,333.98; $5.6M divided by that capitalization is 23.035%."
+  },
+  {
+   "words": "$28M gross interest × 20% = $5.6M skips the vault fee. At an illustrative 10% fee and full collection, $28M × 10% × 20% = $560,000 a year, or 2.30% of $24.31M.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    73
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The published fee base is the vault interest fee. Applying the stated illustrative assumptions gives $560,000 and 2.3035%, rather than applying 20% directly to gross interest."
+  },
+  {
+   "words": "In the weekly auction described by the DAO, bidders pay Euler tokens for accrued fees as the asking price falls. The DAO names its treasury as recipient.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The execution report describes weekly Dutch auctions converting accrued fees into EUL routed to the DAO Treasury. Etherscan gives the initial price in EUL."
+  },
+  {
+   "words": "At unchanged vault fees, curators previously keeping the full fee now keep 80% in affected vaults.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical review identifies the combined curator and protocol fee. Moving the protocol share from zero to 20% leaves 80% for the curator under the stated assumptions."
+  },
+  {
+   "words": "The execution report calls $310M on Monad and $170M on Ethereum healthy. Its $28M annual borrower interest implies $28M ÷ $480M = 5.83% a year. Monad accounts for $310M ÷ $480M = 64.6% of loans.",
+   "status": "backed",
+   "pieces": [
+    6,
+    73
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The execution report gives the loan balances and annual interest. The calculated ratios are 5.833% and 64.583%, respectively."
+  },
+  {
+   "words": "Tank’s Nov 10 on-chain review of six networks found $0.56M of annual vault fees on $5.66M of interest in vaults below 99% utilization: 9.9%. It classified another $196.1M of loans at or above 99% utilization separately.",
+   "status": "backed",
+   "pieces": [
+    5,
+    73
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical review reports both utilization groups. $0.56M ÷ $5.66M = 9.894%. It also records nine Ethereum vaults with individual 50% overrides."
+  },
+  {
+   "words": "The Ethereum transaction sets an opening ask of 25,000 Euler tokens, worth 25,000 × $1.01167 ≈ $25,292 at 22:50 UTC.",
+   "status": "backed",
+   "pieces": [
+    11,
+    73,
+    99
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Etherscan reports initPrice=25000 EUL. At the observed Binance price, the ask is worth $25,291.65, not evidence of a completed sale."
+  },
+  {
+   "words": "CoinGecko reports 27.18M total tokens. The former annual option was 27.18M × 2.718% ≈ 738,752 Euler tokens, equivalent to 3.07% of the 24.03M circulating. It was discretionary, not scheduled issuance.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    14,
+    73
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The contract review describes an authorized mint at most once per 365 days. The calculation gives 738,752.4 EUL, or 3.0743% of circulating supply."
+  },
+  {
+   "words": "May’s decision was public. Dec 27 reporting still described zero capture. The DAO says approval was unanimous and execution occurred at 02:30 UTC on Dec 30. The explorer page displays 22:34 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6,
+    11,
+    12,
+    29,
+    38
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The sources contain each of these dates and statements. The report correctly distinguishes the DAO's claimed execution time from the explorer page's displayed time and the 22:35 forum announcement."
+  },
+  {
+   "words": "From 02:30 to 22:35 Binance spot rose $1.00631 ÷ $0.85985 − 1 = 17.0%.",
+   "status": "backed",
+   "pieces": [
+    57
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script reports $0.859845 to $1.006311, a 17.034% increase."
+  },
+  {
+   "words": "In the 15 minutes before the 22:35 post, Euler rose from $0.98065 to $1.00631 (+2.62%); aggressive buys minus sells were 48,998 − 22,296 = +26,702 Euler tokens. In the next 15 minutes it reached $1.01167 (+0.53%); 50,133 − 17,766 = +32,367. All three venues were positive.",
+   "status": "backed",
+   "pieces": [
+    57,
+    74,
+    99,
+    100,
+    101,
+    106
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank's minute bars give the stated rounded prices, returns and net flows. Binance, Coinbase and Kraken each show positive imbalances in both windows."
+  },
+  {
+   "words": "Binance and Bybit futures positions barely changed: 3,113,200 → 3,113,203 tokens.",
+   "status": "backed",
+   "pieces": [
+    100,
+    101
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Synchronized native open interest went from 3,113,200.2692 to 3,113,202.5940 EUL. Tank classified the change as within its normal range."
+  },
+  {
+   "words": "From 22:24 to 22:35 UTC, three-venue spot volume was $59,429 versus a median $29,110 for rolling 11-minute periods from Dec 22 to 22:24 on Dec 30: 2.04×. Binance’s 2.60% gain exceeded the prior sample maximum of 1.20%. Bitcoin fell 0.04%.",
+   "status": "backed",
+   "pieces": [
+    58,
+    70,
+    71,
+    74
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The benchmark gives $59,428.79 ÷ $29,109.95 = 2.0415, a 2.5964% EUL return versus a 1.2035% historical maximum, and a −0.0431% BTC return."
+  },
+  {
+   "words": "From 22:17 to 22:35, Tank’s individual prints show $482,500 of buys against just $52,846 + $26,127 = $78,973 of total three-venue minute volume.",
+   "status": "backed",
+   "pieces": [
+    89,
+    99
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The individual prints total $482,500. Minute-bar buys and sells total $78,973.68, or $78,973 when the two displayed components are rounded separately. The discrepancy between the datasets is real."
+  },
+  {
+   "words": "DefiLlama fees, revenue and holder revenue all returned the same $3.75M for 30 days with no daily series.",
+   "status": "backed",
+   "pieces": [
+    21,
+    22,
+    23
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three API responses report total30d of 3,750,000 and an empty totalDataChart."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "effc1a9c2bae8fae"
+}

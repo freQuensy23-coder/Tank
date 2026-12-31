@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4KDJSY0Q116FJ4P56Q0CNC",
+    "event_id": "EVT-01MB4KDJSYD99T5HF2QG4C70D0",
+    "item_id": "ITM-J9R8T3BEXHG5SEZD3YPMJSSYKG",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Uniswap's UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.",
+        "object": "CoinDesk reports that SEC staff flagged the power to switch on trading fees as a sign of control over a decentralized protocol.",
+        "fact_id": "OBS-01MB4KDJSY0Q116FJ4P56Q0CNC.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Uniswap's UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.",
+            "item_id": "ITM-J9R8T3BEXHG5SEZD3YPMJSSYKG"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The FAQ’s wording, whether it names Uniswap and whether it caused the reported price drop remain unverified."
+      },
+      {
+        "type": "FACT",
+        "quote": "UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test",
+        "object": "CoinDesk reports that SEC staff flagged the power to switch on trading fees as a sign of control over a decentralized protocol.",
+        "fact_id": "OBS-01MB4KDJSY0Q116FJ4P56Q0CNC.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test",
+            "item_id": "ITM-J9R8T3BEXHG5SEZD3YPMJSSYKG"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The FAQ’s wording, whether it names Uniswap and whether it caused the reported price drop remain unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:09:01.112992+00:00"
+  }
+]

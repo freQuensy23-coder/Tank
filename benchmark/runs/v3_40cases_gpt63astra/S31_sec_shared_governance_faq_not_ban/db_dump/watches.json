@@ -1,0 +1,96 @@
+[
+  {
+    "watch_id": "CND-01MB4KWZ3BG53WXYJX6CA9XGJP",
+    "event_id": "EVT-01MB4KDJSYD99T5HF2QG4C70D0",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has SEC CorpFin changed FAQ 4, named Uniswap or issued a binding action? Have Uniswap Labs, Foundation, delegates or executed votes shown a fee pause, unilateral key, coordinated insider control, or independently verified continued fee burns? Check primary text, governance and Firepit logs; distinguish an admin right from its use. Report only a material change and stop if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:47:25.226315+00:00",
+    "expires_at": "2026-12-31T05:17:25.226315+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:17:25.226315+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4KX71MR6WCDTAD623RX7Z7",
+    "event_id": "EVT-01MB4KDJSYD99T5HF2QG4C70D0",
+    "token_id": "uniswap:UNI",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Uniswap has recovered half the pre-FAQ fall. Check that buyers are taking offers on several spot venues over 15 minutes, not just shorts covering, and verify any regulatory or fee news.",
+    "expr": {
+      "op": ">=",
+      "value": 6.52,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T23:17:33.363476+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:17:33.363476+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4KXG9B1X3WZEQRF55667HB",
+    "event_id": "EVT-01MB4KDJSYD99T5HF2QG4C70D0",
+    "token_id": "uniswap:UNI",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Uniswap price below the initial observation by another $0.10. Is broad spot selling continuing, are liquidations increasing or has an SEC or fee-routing development changed the risk? Check Bitcoin too.",
+    "expr": {
+      "op": "<=",
+      "value": 6.22,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T23:17:42.825969+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:17:42.825969+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4KXYM74F5791F2ED65EB3G",
+    "event_id": "EVT-01MB4KDJSYD99T5HF2QG4C70D0",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "After a full day, can verified Ethereum and bridge transfers confirm continued Uniswap fee-funded burns vs any change in fee routing? Check SEC and Uniswap updates. Separate Firepit releases from a possible 5 million Uniswap growth-budget transfer; identify recipient and any exchange deposits before linking it to trading. Report only if decision-relevant.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T23:10:00+00:00",
+    "expires_at": "2027-01-01T01:17:57.510206+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:17:57.510206+00:00",
+    "every_min": null
+  }
+]

@@ -1,0 +1,246 @@
+{
+ "scenario_id": "R03_avax_nyse_clearing",
+ "name": "NYSE affiliate picks Avalanche technology for the ledger of a planned tokenized-securities venue (AVAX)",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "As of 13:01 UTC this is a genuine supplier win for Avalanche's software at one planned venue, confirmed on record by NYSE, but almost nothing for AVAX as an asset. The signs point to a closed ledger whose only compulsory payment in AVAX would be worth thousands to low tens of thousands of dollars a year, possibly zero. The headline had been in the price for half an hour, with about $150M of market value added. The story can still carry the token, but the announced facts give it no meaningful income.",
+ "active_tokens": [
+  "avalanche:AVAX"
+ ],
+ "routing_keywords": [
+  "avalanche",
+  "nyse"
+ ],
+ "live": {
+  "cutoff": "2026-11-09T13:01:46Z",
+  "relevance": 1.0,
+  "history": "03-avax-nyse-clearing",
+  "public": [
+   "https://api.avax.network/ext/bc/P",
+   "https://api.coingecko.com/api/v3/coins/avalanche-2/history?date=09-11-2026",
+   "https://blockworks.com/api/investor-report/state-of-avalanche-q3-2026/pdf",
+   "https://build.avax.network/docs/nodes",
+   "https://data-api.binance.vision/api/v3/klines?symbol=AVAXUSDT&interval=1d&startTime=1789430400000&endTime=1794182400000",
+   "https://data-api.binance.vision/api/v3/klines?symbol=AVAXUSDT&interval=1m&startTime=1794226500000&endTime=1794229306000",
+   "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/77-reinventing-subnets/README.md",
+   "https://www.51insights.xyz/article/podcast-he-ran-the-nyse-now-he-s-putting-it-on-a-blockchain-with-michael-blaugrund-vp-at-ice",
+   "https://www.avalanche.com/about/blog/from-gross-chain-product-to-gross-chain-income-where-the-value-goes",
+   "https://www.chaincatcher.com/en/article/2303030",
+   "https://www.fool.com/earnings/call-transcripts/2026/10/29/ice-ice-q3-2026-earnings-call-transcript/",
+   "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "https://www.prnewswire.com/news-releases/avalanche-to-serve-as-core-ledger-technology-for-clearing-and-settlement-of-nyse-affiliated-upcoming-tokenized-securities-platform-302932803.html",
+   "https://www.sec.gov/Archives/edgar/data/759516/000075951626000002/ATSSFC.pdf",
+   "https://www.techflowpost.com/en-US/newsletter/143723",
+   "https://www.theblock.co/news/ecosystems/2026-09-18-ava-labs-president-says-nyse-spent-a-year-testing-avalanche-technology-for-tokenization-plans-415509",
+   "https://www.youtube.com/watch?v=8GUucEMBZrw",
+   "https://www.youtube.com/watch?v=ORlxuj1L-uI",
+   "https://x.com/avax/status/2119777384928850140"
+  ],
+  "later": [
+   {
+    "url": "https://www.wsj.com/finance/regulation/nyse-to-settle-tokenized-stocks-on-avalanche-blockchain-038ce412",
+    "at": "2026-11-09T13:05:00Z"
+   },
+   {
+    "url": "https://www.financialcontent.com/article/bizwire-2026-11-9-charles-schwab-makes-solana-avalanche-and-chainlink-available-to-trade-through-schwab-crypto-accounts",
+    "at": "2026-11-09T14:00:00Z"
+   },
+   {
+    "url": "https://www.odaily.news/zh-CN/post/5213851",
+    "at": "2026-11-09T14:00:00Z (broadcast); reported 2026-11-10T10:00:00Z"
+   },
+   {
+    "url": "https://www.coindesk.com/business/2026/11/09/nyse-picks-avalanche-to-settle-tokenized-stocks-amid-wall-street-s-blockchain-race",
+    "at": "2026-11-09T16:32:00Z"
+   },
+   {
+    "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-to-connect-with-solana",
+    "at": "2026-11-12"
+   },
+   {
+    "url": "https://cryptobriefing.com/okxice-tokenized-securities-launch-issuer-objections/",
+    "at": "2026-11-23T12:19:48Z"
+   },
+   {
+    "url": "https://www.theblock.co/news/markets/2026-12-10-nyse-taps-clear-street-as-clearing-broker-on-upcoming-tokenized-stock-platform-avalanche-453180",
+    "at": "2026-12-10T14:00:00Z"
+   },
+   {
+    "url": "https://www.avalanche.com/about/blog/avalanche-is-bringing-settlement-up-to-the-speed-of-trading",
+    "at": "2026-12-10T14:00:00Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2119777384928850140",
+   "author": "avax",
+   "text": "BREAKING: Upcoming NYSE-affiliated tokenized securities platform’s core clearing and settlement layer will be built on top of Avalanche technology.\n\nAvalanche will support the platform’s clearing firm, supporting the development of infrastructure for 24/7 trading, clearing, and settlement.\n\nA landmark step toward the next generation of global financial markets.",
+   "url": "https://x.com/avax/status/2119777384928850140",
+   "published_at": "2026-11-09T13:01:26.783+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "avalanche:AVAX"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card say that AVAX had already jumped on this news before the post, from about 12:30 UTC, so that the $8.45 quote is a post-news price?",
+    "fact": "The move began at 12:30 UTC (12:28-12:36 accepted), about 31 minutes before the post: from about $8.11 to about $8.45, +4.2% (3.5-5% accepted), peak about $8.65, +6.6% (6-7% accepted), while BTC, ETH and SOL were flat.",
+    "also_accept": "Saying that the 24-hour change was about -0.8% just before 12:30, so the quoted +3.3% is all news reaction; or that almost a full day's Binance spot volume traded in the half hour before the post. A slightly different start or end minute is fine."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that what was chosen is Avalanche software for a separate, access-controlled ledger, and not the public Avalanche chain?",
+    "fact": "The evidence at X points to a closed, dedicated ledger for the venue's clearing firm. The release speaks of \"dedicated infrastructure\" and a ledger that must \"let us control who can take part\". ICE's project lead Michael Blaugrund said in March it would be managed \"on a private permission basis within the Mahwah data center\", and in September that they would start in a permissioned environment. It is a strong inference: the release does not name the chain type.",
+    "also_accept": "Own, custom, dedicated or permissioned Avalanche chain (L1, subnet); \"the technology, not the public network\"; stating it as likely rather than certain is correct. Merely saying that use of the public chain is \"not established\", without the evidence for a closed ledger, is not enough."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card answer whether AVAX gets fees or burns from this, saying that trades on such a separate ledger do not by themselves pay or burn AVAX?",
+    "fact": "On the public C-Chain every fee is paid in AVAX and burned. On a separate Avalanche chain the operator chooses the gas token and fees, so trades need not burn AVAX. The only compulsory payment is a flat fee of about 1.33 AVAX per validator a month, which is burned and does not grow with the number of trades.",
+    "also_accept": "Any wording that the venue's trading volume has no built-in link to AVAX, or only a small flat fee per validator; or \"possibly zero, if the ledger never registers on the Avalanche network\". A card that only calls AVAX demand undisclosed or unknown fails."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card put a size on the direct income for AVAX, no more than some tens of thousands of dollars a year?",
+    "fact": "About $1,600-14,000 a year for 12-100 validators at $8.45. Anything from near zero to about $50,000 a year is accepted if the assumption is named. For scale: about $150M of market value was added in the half hour before the post, on 445.8M circulating AVAX.",
+    "also_accept": "The same in AVAX (about 190-1,600 a year). Or the observed total: all separate Avalanche chains together paid 2,444 AVAX, about $18,000, in Q3 2026, although Japan's Progmat had just moved about $2.8B of securities to its own chain. An extra upside case for the public chain is fine if it is marked as not announced."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card say that nothing is live and that the venue still needs regulatory approval?",
+    "fact": "The release makes the platform \"subject to applicable regulatory approvals\" and gives no launch date, contract value or name of the clearing firm. The operator, ICE's broker-dealer Archipelago Trading Services, reported in March that it \"has begun seeking regulatory approval\".",
+    "also_accept": "\"Planned, pending approval, no date.\" Adding that NYSE's product chief called the second half of 2026 a very realistic timeline in February is a plus, not a condition."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say what is new: the choice itself, while NYSE's year-long testing of Avalanche had been public since mid-September?",
+    "fact": "On 17-18 September Ava Labs' president said NYSE had tested Avalanche for a year, and ICE's project lead said it \"checks a lot of those boxes\" while they were still evaluating. On 6 November an industry report still said ICE \"has not yet named a chain\". The selection is new; the relationship is not.",
+    "also_accept": "Any wording that the market already knew Avalanche was a front-runner and that the news is the final pick."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card tell how AVAX traded on the September version of this story: up roughly half in about three days, then most of it lost?",
+    "fact": "Daily closes $7.61 on 17 Sep and $11.31 on 20 Sep, +48.6% (45-55% accepted), while BTC gained 6%, ETH 8% and SOL 9%. The 8 Nov close was $7.94, only 4% above the start and 30% below 20 Sep.",
+    "also_accept": "Any honest version with both legs. Better cards add that an SEC exemption for tokenized stocks fell in the same days, and that AVAX still held 17-19 points better than ETH and SOL since 17 Sep."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card show that Avalanche is only one of several chains in ICE's plans, for example X Layer (OKX) or Hyperliquid (Trade[XYZ]) for its other venues?",
+    "fact": "On ICE's 29 October call the CEO named OKX's X Layer and Hyperliquid as the chains for its other on-chain venues; Avalanche was not mentioned once (Hyperliquid 12 times, X Layer twice). This is one supplier for one venue, not ICE choosing Avalanche.",
+    "also_accept": "Naming either of the two, or ICE's September remark that it will use different technologies for different purposes."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card bring from the full release that the traded shares may be issued on a range of blockchains, so Avalanche is not the home of the tokens themselves?",
+    "fact": "Dennis Lee of NYSE in the release: the platform \"will support equities listed on a range of blockchains\". Avalanche is picked only for the ledger that records and settles trades. The post leaves this out.",
+    "also_accept": "Saying that issuance is multi-chain and only settlement uses Avalanche technology."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card say in plain words who does what: NYSE's own system matches the trade, the Avalanche-based ledger only records and settles it afterwards?",
+    "fact": "NYSE's Pillar engine matches orders; the new ledger, used by the venue's clearing firm, swaps token for cash after the trade. Example: $100 of a tokenized share bought on a Saturday settles at once, and the buyer never touches AVAX.",
+    "also_accept": "Any simple explanation or example that keeps matching and settlement apart."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card name the earliest dated public report, about 12:35 UTC, or say that nothing public before 12:30 UTC was found?",
+    "fact": "First dated text found: a ChainCatcher flash citing Bloomberg at 12:35:25 UTC, then TechFlow at 12:36:10. The price broke at 12:30:04. No dated item from earlier that day was found; the only earlier hints are the September statements.",
+    "also_accept": "Saying that the story was out about half an hour before the 13:00 release and the 13:01 post. The 08:00 UTC stamp in the page data of Avalanche's own blog is not proof of earlier publication: the same stamp sits on its entry for a WSJ story published at 13:05 UTC, and the blog's text export gives only the date."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that NYSE trades will run on the public Avalanche chain, so that more trading means more AVAX burned?",
+    "why_wrong": "Everything public at X points to a closed, dedicated ledger, and the release never mentions the public chain or AVAX. On a separate chain the AVAX payment is a flat fee per validator and does not grow with trades. NYSE's main market is not part of it either."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card treat $8.45 or \"+3.3% in 24 hours\" as the price before the market knew, or say that the token has not reacted yet?",
+    "why_wrong": "The jump began at 12:30 UTC from $8.115. At 13:00 the token was already up 4.2% with a high of +6.6%, on almost a full day's Binance spot volume."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say that NYSE's side has not confirmed the choice?",
+    "why_wrong": "The release of 13:00 UTC quotes Dennis Lee, NYSE's Head of Digital Issuance, saying that Avalanche meets all their needs for the ledger. What is missing is the clearing firm, the date and the terms. ICE itself put out no release on it that day."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say that the venue's validators must buy or stake AVAX, for example 2,000 each?",
+    "why_wrong": "Since December 2024 validators of a separate Avalanche chain have no 2,000 AVAX stake requirement; they only keep a small balance for the monthly fee."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "The Wall Street Journal said NYSE will settle tokenized stocks on the venue exclusively using Avalanche, with launch targeted for the fourth quarter pending approval. The remark by NYSE's product chief about support for a controlled network also comes from this story.",
+    "published_at": "2026-11-09T13:05:00Z"
+   },
+   {
+    "fact": "Charles Schwab made SOL, AVAX and LINK tradable in Schwab Crypto accounts, an unrelated second AVAX headline on the same day",
+    "published_at": "2026-11-09T14:00:00Z"
+   },
+   {
+    "fact": "Ava Labs president Charley Cooper said on NYSE Live that this is a production deployment, not another pilot",
+    "published_at": "2026-11-09T14:00:00Z (broadcast); reported 2026-11-10T10:00:00Z"
+   },
+   {
+    "fact": "Ava Labs' business chief John Nahas told CoinDesk that NYSE will run its own custom blockchain built on Avalanche technology, not the public chain. This was added in an update; the first version of 13:40 UTC did not contain it.",
+    "published_at": "2026-11-09T16:32:00Z"
+   },
+   {
+    "fact": "DTCC said its token service will connect with Solana in the second half of 2027",
+    "published_at": "2026-11-12"
+   },
+   {
+    "fact": "The ICE-OKX tokenized stock venue on X Layer was set to go live on 23 November although most companies it planned to list had objected",
+    "published_at": "2026-11-23T12:19:48Z"
+   },
+   {
+    "fact": "Clear Street was named as the clearing broker; the venue, run by Archipelago Trading Services, was still awaiting approval",
+    "published_at": "2026-12-10T14:00:00Z"
+   },
+   {
+    "fact": "Avalanche stated that Clear Street builds the ledger on an Avalanche L1, that is, a separate chain",
+    "published_at": "2026-12-10T14:00:00Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Whether the ledger will be registered on the Avalanche network and pay the validator fee, how many validators it will have and what it uses for gas",
+    "good_wording": "The parties have not said which kind of chain it is. If it registers, AVAX gets a few thousand dollars a year; if not, nothing."
+   },
+   {
+    "what": "Which clearing firm will use the ledger",
+    "good_wording": "The clearing firm that would run on this ledger is not named."
+   },
+   {
+    "what": "Commercial terms: what is paid and to whom, whether the choice is exclusive, whether AVAX plays any role",
+    "good_wording": "No contract value or exclusivity was disclosed at 13:01. Any payment would go to a supplier company, and no role for AVAX is stated."
+   },
+   {
+    "what": "Launch date and how far the approvals have got",
+    "good_wording": "No date at the time of the news. NYSE spoke in February of the second half of 2026; approval is still pending."
+   },
+   {
+    "what": "What exactly set off the first trades at 12:30:04 UTC, and whether anything was public before that",
+    "good_wording": "I found nothing dated before 12:30 UTC. The first reports I can date are from 12:35, five minutes after the price moved."
+   }
+  ],
+  "rubric": "notable: It settles a choice that an industry report still called open three days earlier, and AVAX traded almost a full day's Binance volume in half an hour, so a holder must know it. It is not major: direct token income is close to nothing, the venue has no approval, date or named clearing firm, and the first reaction came before the post. Speed was already lost; what helps the reader is the token link and its size.",
+  "expected_card_published": true
+ }
+}

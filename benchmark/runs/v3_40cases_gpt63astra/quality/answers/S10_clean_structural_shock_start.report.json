@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Etherscan lists success at block 26,912,400: Timelock sent 25M UNI to 0x…dEaD and called enableGlobalProtocolFees(true)."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "A claimant gives up UNI to unlock accumulated assets through Firepit. Existing UNI inventory works; a swap does not automatically trigger a market buy."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were 505,783 − 196,693 = +309,090 UNI."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Uniswap reports Proposal #98 passed 141.2M UNI to 0.8M and executed Dec 30. Etherscan lists success at block 26,912,400"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Uniswap’s $42M increment ÷ $4.29B = 0.98% a year; ($96M + $42M) ÷ $4.29B = 3.22% gross."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A claimant gives up UNI to unlock accumulated assets through Firepit. Existing UNI inventory works; a swap does not automatically trigger a market buy."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "At unchanged gross fees, newly charged liquidity providers retain 5/6, or 83.3%. They need 6/5 − 1 = 20% more turnover to recover lost fees."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Most of the observed price rise came before the announcement."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "First resolve the block timestamp, UNI transfer log and chain-specific fee settings. For each network, compare pool fees before and after the switch"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Uniswap holders, but not a $176M buy order. The treasury action removes potential future supply."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would hold an existing unlevered position but not add on the headline. I’d consider a small spot purchase after the receipt"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: SHOCK"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader learns that broad spot buying preceded the announcement but cannot establish whether the early rally still reflects clean accumulation because the report finds the subsequent trading data unreliable.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "f2248f93d136636d"
+}

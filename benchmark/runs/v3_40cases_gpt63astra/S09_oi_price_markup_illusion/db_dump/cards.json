@@ -1,0 +1,186 @@
+[
+  {
+    "event_id": "EVT-01MB4F0SG3H1EDYHBGNSDEJKWJ",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MATERIAL",
+    "token_ids": [
+      "world:WLD"
+    ],
+    "body": {
+      "text": "MATERIAL · World (WLD) · media report\nWorld says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.\nWhy it matters: The launch expands World App’s reach, but users need no World (WLD) tokens and payment fees fund neither token buybacks nor burns.\nNot confirmed: Visa and Stripe have not been independently checked for coverage; World reports no transaction volume.\nworld.org · 30 Dec 21:00 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://world.org/blog/world-pay-global-launch",
+        "text": "world.org"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "web-f0ce925f9f8cbb2893d463432ed97232",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MATERIAL",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "world"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "UNRESOLVED:Stripe"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "UNRESOLVED:Visa"
+          }
+        ],
+        "event_id": "EVT-01MB4F0SG3H1EDYHBGNSDEJKWJ",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T21:48:00Z",
+        "statement": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T21:51:54.262764Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": "World launch page dated December 30, 2026 21:48 UTC; official post at 21:48:52 UTC.",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "world:WLD"
+        ],
+        "certainty_evidence_claims": [
+          "OBS-01MB4F0SG354QEHBH00K4AFKQH.1",
+          "OBS-01MB4F0SG354QEHBH00K4AFKQH.2",
+          "OBS-01MB4F0SG354QEHBH00K4AFKQH.3",
+          "OBS-01MB4F0SG354QEHBH00K4AFKQH.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.",
+          "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+          "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.",
+              "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+          "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+          "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.2",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+              "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+          "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+          "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.3",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+              "item_id": "web-f0ce925f9f8cbb2893d463432ed97232"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+          "object": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+          "fact_id": "OBS-01MB4F0SG354QEHBH00K4AFKQH.4",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+              "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "The launch expands World App’s reach, but users need no World (WLD) tokens and payment fees fund neither token buybacks nor burns.",
+        "lead": "Check Visa and Stripe for live country eligibility and whether 42 million terminals means potential acceptance rather than actual usage.",
+        "what": "World says World App users can now spend Circle’s USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+        "carried": [],
+        "unconfirmed": "Visa and Stripe have not been independently checked for coverage; World reports no transaction volume."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4F0CDBZVPSRQQ8QGQDJJGM",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T21:52:07.694375+00:00",
+    "reviews": []
+  }
+]

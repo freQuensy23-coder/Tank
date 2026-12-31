@@ -1,0 +1,39 @@
+[
+  {
+    "reading_id": "OBS-01MB4GVKFFZK4ZDX8B487KRCY5",
+    "event_id": "EVT-01MB4GVKFF5SENRXMWSK1K21AW",
+    "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform. Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC.",
+        "object": "Bybit announced a December 25, 2026 spot listing for ZorbaAI (ZORB), a Solana meme token, against USDT.",
+        "fact_id": "OBS-01MB4GVKFFZK4ZDX8B487KRCY5.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform. Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC.",
+            "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:24:14.821315+00:00"
+  }
+]

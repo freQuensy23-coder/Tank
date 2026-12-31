@@ -1,0 +1,110 @@
+[
+  {
+    "watch_id": "CND-01MB4FFSJ0NHFPCN9B8K3X01YB",
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Hyperliquid’s HYPE is at least 5% below the $30.343 pre-post reference. Check for falling native open interest, forced long selling and outages before treating this as a failed rally.",
+    "expr": {
+      "op": "<=",
+      "value": -0.05,
+      "metric": "price.vs_anchor_pct",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:00:19.262921+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:00:19.262921+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FG298A77DZ5TCT8YGHP1R",
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Hyperliquid spot buying has broadened on the same venues. Check price response versus $30.343 and whether estimated funding has cooled before changing the view.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": "==",
+          "value": "BROAD",
+          "metric": "spot.classification",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:00:28.199045+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:00:28.199045+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4FG934GS1RXC3E98X2ME0E",
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Are SPX/NDX/EUR/JPY HIP-7 markets still live? Look for verified volume, net fees, actual Assistance Fund HYPE fills and competing HIP-3 losses, or an oracle incident, pause or fee change. Compare incremental dollars after displaced flow with $332k/day (10% of $3.32M/day). Separate existing fees, auction and interest receipts; do not infer funding source from total buys. Stop when resolved. Report only decision-changing evidence.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:00:35.171679+00:00",
+    "expires_at": "2027-01-01T23:00:35.171679+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:00:35.171679+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4FGFEAZSK4FCMVS50XCTF6",
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "First week through 6 Jan 21:48 UTC: do HIP-7 net trading fees less displaced fee contributions add $2.324M ($332k/day × 7) or more to incremental Hyperliquid HYPE buying? Check actual Fund spot fills excluding yield, auctions and other markets, stable collateral use, sustained volume after the holiday and any pauses. Review the investment view only if supported.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T21:55:00+00:00",
+    "expires_at": "2027-01-06T22:00:41.673163+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:00:41.673163+00:00",
+    "every_min": null
+  }
+]

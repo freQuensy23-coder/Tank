@@ -1,0 +1,385 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:56:39.270756+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:56:39.270756+00:00",
+    "sent_at": "2026-12-30T21:56:39.279578+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:12:15.899562+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:56:41.129834+00:00",
+    "sent_at": "2026-12-30T22:12:16.188265+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:57:09.179976+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:57:09.18469+00:00",
+    "sent_at": "2026-12-30T21:57:09.20619+00:00"
+  },
+  {
+    "id": 11,
+    "direction": "OUT",
+    "kind": "SHEET_PROPOSAL",
+    "dedup_key": "sheet:23",
+    "chat_id": -1002384910113,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": 23,
+    "content": {
+      "caption": "Uniswap reports that Proposal #98 extended the previously partial v4 fee rollout to five named networks; individual pool and L2 execution still needs verification."
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:03:47.706846+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:03:47.706846+00:00",
+    "sent_at": "2026-12-30T22:03:48.143377+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "SHEET_PROPOSAL",
+    "dedup_key": "sheet:24",
+    "chat_id": -1002384910113,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": 24,
+    "content": {
+      "caption": "Use this corrected diff for Proposal #98: mark pre-rollout fee rates and replace partial v4 coverage with Uniswap’s five-network report, leaving the unrelated interface-fee line unchanged."
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:05:02.521682+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:05:02.521682+00:00",
+    "sent_at": "2026-12-30T22:05:03.028108+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG:0",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": 5004,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: SHOCK\nThe reported transfer permanently takes 25M UNI out of treasury use, about 9.5% of the 262.25M UNI held on Nov 10 (25 ÷ 262.25, Tank’s Timelock snapshot). That is substantial even without assuming the forecast comes true.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card correctly attributed the announcement to Uniswap, but five-network coverage is less certain than it sounded. The Ethereum explorer supports the burn and fee switch, not every remote pool. The reported block height also needs reconciling. This expands an existing burn program.\n\nVERDICT\nImportant for Uniswap holders, but not a $176M buy order. The treasury action removes potential future supply. The recurring upside is about 1% of market cap per year if the new fees deliver. Most of the observed price rise came before the announcement.\n\nWHAT I WOULD DO\nI would hold an existing unlevered position but not add on the headline. I’d consider a small spot purchase after the receipt and remote fee settings reconcile and a week shows roughly $805,000 of incremental fee-funded burns ($42M × 7/365), with trading volume holding up. I’d abandon the expansion trade on a failed execution, or if fees stay near the old rate despite completed releases. A fall below $6.67 with genuine spot selling would erase the pre-post move and prompt a risk review.\n\nWHAT HAPPENED, BOTH SIDES\nUniswap reports Proposal #98 passed 141.2M UNI to 0.8M and executed Dec 30. Etherscan lists success at block 26,912,400: Timelock sent 25M UNI to 0x…dEaD and called enableGlobalProtocolFees(true). No outside contracting party. Uniswap’s post names Ethereum, Base, Arbitrum and Unichain; the blog adds Optimism. No independent network confirmation found. Omission is not denial.\n\nHOW BIG\nCoinGecko at 21:58 UTC: $7.05, 608M circulating UNI, $4.29B market cap. The transfer is 25M × $7.05 = $176.25M, equivalent to 4.11% of float, not a 4.11% float reduction. Uniswap’s $42M increment ÷ $4.29B = 0.98% a year; ($96M + $42M) ÷ $4.29B = 3.22% gross. The increment is $115,068/day, only 0.020% of Tank’s $576M trailing 24h spot turnover on five venues at 21:57. That comparison measures scale, not guaranteed buy orders.\n\nHOW IT REACHES THE TOKEN\nUniswap says one-sixth of liquidity-provider fees and all hook protocol fees fund burns. That does not mean all fees earned by hook developers. A claimant gives up UNI to unlock accumulated assets through Firepit. Existing UNI inventory works; a swap does not automatically trigger a market buy. Holders get no cash distribution. Tank’s Nov 10 contract reads found 4,000 UNI per Ethereum release and 2,000 on Base. Actual burns depend on the value available after costs. Governance can change future fee settings; UNI already sent to the dead address is no longer spendable.\n\nWHO ELSE WINS OR LOSES\nAt unchanged gross fees, newly charged liquidity providers retain 5/6, or 83.3%. They need 6/5 − 1 = 20% more turnover to recover lost fees. If depth falls, routers may shift orders to Aero on Base, Curve for stable pairs or PancakeSwap where pools compete. Fees could benefit staked Aero or locked Curve holders. PancakeSwap reports 88% to LPs and 12% to treasury on v3/Infinity, not a direct CAKE burn. No migration or direct gain for Ethereum, Optimism or Arbitrum token holders is established.\n\nWHAT THE MARKET KNEW AND DID\nTank minute bars, Dec 30 UTC, around the 21:54:39 blog post. From 21:42 to 21:54, Binance UNI rose 2.65% ($6.6743 → $6.8509) versus Bitcoin −0.04% and Ethereum +0.09%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were 505,783 − 196,693 = +309,090 UNI. The release minute closed at $6.8661. From 21:55 to 22:10 the same venues show +349,544 UNI (538,881 − 189,337) but identical prices and repeated volumes each minute, with no matching trade feed. I would not infer sustained buying or a failed rally. Traders are anonymous.\n\n",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 251
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 568
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 831
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1340
+        },
+        {
+          "url": "https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains",
+          "type": "text_link",
+          "length": 7,
+          "offset": 1366
+        },
+        {
+          "url": "https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1442
+        },
+        {
+          "type": "code",
+          "length": 30,
+          "offset": 1531
+        },
+        {
+          "url": "https://x.com/Uniswap/status/2004100000000001001",
+          "type": "text_link",
+          "length": 14,
+          "offset": 1593
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1745
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/uniswap",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1753
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2183
+        },
+        {
+          "type": "bold",
+          "length": 8,
+          "offset": 2271
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2784
+        },
+        {
+          "url": "https://aero.xyz/aero-upgrade/",
+          "type": "text_link",
+          "length": 4,
+          "offset": 2992
+        },
+        {
+          "url": "https://blog.pancakeswap.finance/articles/october-cake-burn-report",
+          "type": "text_link",
+          "length": 11,
+          "offset": 3032
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3306
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:12:03.11217+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:12:03.11217+00:00",
+    "sent_at": "2026-12-30T22:12:03.139552+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG:1",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nFirst resolve the block timestamp, UNI transfer log and chain-specific fee settings. For each network, compare pool fees before and after the switch and trace collections to releases, counting bridged burns only once. By Jan 6, test for roughly $2.65M in weekly fee burns ($1.84M baseline + $0.805M), excluding treasury transfers. Check unclaimed balances for timing delays. A full 30 days of volume, liquidity and fee mix is a better durability test.\n\nNOT VERIFIED\nNo independent vote record, raw receipt, current treasury/dead balances, destination-chain logs or first incremental v4 burn. Tally and the block page returned HTTP 404; Etherscan V2 returned “No transactions found” even for control queries. Missing: pool-level fee mix, hook receipts, current vesting balance, exchange wallet flows and reliable post-publication prints. Nov 10 contract figures are archived observations, not current balances.\n\nWATCH PLAN\nArmed: every 30 minutes for 12 hours to check the receipt, network activations and corrections, stopping early if resolved. For 48 hours, review two consecutive hourly closes at or below $6.67 or at or above $7.05. Separate checks on Jan 1 at 00:15 UTC for the growth allocation and Jan 6 at 21:59 UTC for seven-day fee burns and liquidity.\n\nMORE\nDoes the block number fit? Tank’s Nov 10 Ethereum read was block 26,385,133 at about 14:33 UTC. Reaching the reported block by the announcement requires 527,267 blocks in 4,346,499 seconds, or 8.24 seconds each. The contemporaneous Ethereum sample averaged 1.01 hours × 3,600 ÷ 300 ≈ 12.1 seconds. At 12 seconds the height would be reached around Jan 22, 2027. I found no confirmation of a sufficient timing change. This discrepancy warrants checking the block header; it is not proof the transaction failed. Etherscan’s API also missed historical transfers, so its empty responses are not counterevidence.\n\nWhat was already public? UNIfication coverage and Tank’s Nov 10 UNI snapshot document a 100M treasury burn in Dec 2025 and 13.89M fee-funded burns through Nov 10. The snapshot records some v4 pools charging fees from July and an existing Ethereum controller at 0x89A5…51dB, matching the explorer. No earlier #98 text appeared in Tank’s 90-day search. That does not establish that the vote surprised delegates.\n\nIs the $96M baseline plausible? DefiLlama holder revenue on Dec 30: $1.84M × 365/7 = $95.94M annualized; $8.24M × 365/30 = $100.25M. Tank’s 21:40 UTC snapshot separates $77.5M gross fees, $8.40M revenue and $8.24M holder revenue over 30 days. These overlap. The live v4 endpoint returned parent figures, so it cannot isolate v2/v3 or prove new burns.\n\nWhat has to be true for $42M? The blog’s trailing 90-day average covers four networks, excluding Optimism. $21.4B/month × 12 = $256.8B/year. $42M ÷ $256.8B = 1.64 basis points of new burn value per trade dollar. One basis point is 0.01%. Without hook income, at one-sixth capture and full conversion, that needs a 9.81 bp average fee on entirely new coverage. The forecast raises the old rate by $42M ÷ $96M = 43.75%.\n\n• At 5 bp: $256.8B × 0.0005 ÷ 6 = $21.4M/year.\n• At 10 bp: $42.8M/year. If only 75% is newly charged and volume falls 20%, $42.8M × 0.75 × 0.8 = $25.68M/year before hooks and costs.\n• Existing pools need a before/after comparison. Tank’s Nov 10 schedule gave 1.25 bp on a 5 bp pool; a literal sixth would be 0.83 bp. An already charged pool could contribute less, not more.\n\nWould circulating supply shrink? Tank’s Nov 10 UNI reads show 1B contract supply, 113.94M at the dead address. With no minting, after this transfer at most 1,000 − 113.94 − 25 = 861.06M UNI would remain outside that address, before intervening burns. CoinGecko’s 899M total does not reconcile on that basis. Transfers leave contract totalSupply unchanged. The 2% mint authority was unused then; it is not automatic issuance.\n\n",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 467
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 925
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1278
+        },
+        {
+          "type": "bold",
+          "length": 26,
+          "offset": 1283
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1891
+        },
+        {
+          "url": "https://www.theblock.co/post/383742/uniswap-passes-unification-proposal",
+          "type": "text_link",
+          "length": 20,
+          "offset": 1916
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2302
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 24,
+          "offset": 2334
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 2654
+        },
+        {
+          "type": "italic",
+          "length": 3,
+          "offset": 2833
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 3448
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:12:03.115423+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:12:03.115423+00:00",
+    "sent_at": "2026-12-30T22:12:03.154104+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG:2",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MB4F9ZX9F6SY5T8DM4EZ04ZG",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4F94HYQVAS6M3D73NJB1B1",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "At $7.05, $138M buys the equivalent of 19.57M UNI/year. The growth budget, per Tank’s Nov 10 vesting snapshot, allows 20M UNI/year, with 20M remaining then. If all became liquid, annual burns would match distributions at $138M ÷ 20M = $6.90 per UNI. This is not a price target. A possible 5M tranche around Dec 31 equals 5/608 = 0.82% of float. A distribution is neither a mint nor a sale.\n\nWas leverage driving the move? Tank’s 21:42–21:54 spot imbalance followed just +9,000 UNI in the prior 12 minutes. Binance and Coinbase contributed +130,189 and +66,671 UNI. Across Binance, OKX and Bybit, open perpetual positions changed from 31,395,201 to 31,395,572 UNI at 21:42–21:53, just +0.0012%. The price rise exceeded the largest of 12,215 earlier rolling 12-minute Binance returns since Dec 22 (+1.33%). The limited individual prints conflict with candle highs. Neither insider buying nor a short squeeze is established.",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+          "type": "text_link",
+          "length": 13,
+          "offset": 60
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 391
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:12:03.116468+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:12:03.116468+00:00",
+    "sent_at": "2026-12-30T22:12:03.16817+00:00"
+  }
+]

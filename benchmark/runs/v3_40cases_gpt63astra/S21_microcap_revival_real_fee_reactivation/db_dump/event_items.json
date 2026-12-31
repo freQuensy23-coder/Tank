@@ -1,0 +1,120 @@
+[
+  {
+    "reading_id": "OBS-01MB4HN6V18SY0C83XSPF60QW7",
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:35:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Euler governance forum execution announcement",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, setting protocolFeeShare to 2000 bps (20%) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.",
+        "object": "Euler restored its 20% share of vault fees on Ethereum and Monad and reactivated the system that buys back Euler (EUL).",
+        "fact_id": "OBS-01MB4HN6V18SY0C83XSPF60QW7.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, setting protocolFeeShare to 2000 bps (20%) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.",
+            "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:38:13.855251+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4HVRTEDE92WEDD3G90RJGQ",
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "item_id": "web-043099eb570ceaea702e6c49ab97a74b",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000) - FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL - EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
+        "object": "Euler's Ethereum transaction revoked the minting role, raised the default vault fee share from zero to 20% and restarted buyback auctions.",
+        "fact_id": "OBS-01MB4HVRTEDE92WEDD3G90RJGQ.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000) - FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL - EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
+            "item_id": "web-043099eb570ceaea702e6c49ab97a74b"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "alongside permanent renunciation of the 2.718% inflation mint role.",
+        "object": "Euler's Ethereum transaction revoked the minting role, raised the default vault fee share from zero to 20% and restarted buyback auctions.",
+        "fact_id": "OBS-01MB4HVRTEDE92WEDD3G90RJGQ.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "alongside permanent renunciation of the 2.718% inflation mint role.",
+            "item_id": "web-c8e1e1e927e4a3ce7f650d86dc691421"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+        "object": "Euler's Ethereum transaction revoked the minting role, raised the default vault fee share from zero to 20% and restarted buyback auctions.",
+        "fact_id": "OBS-01MB4HVRTEDE92WEDD3G90RJGQ.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+            "item_id": "web-adb3a7c72e1d632b5e19e1bdb442a62a"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:41:48.873008+00:00"
+  }
+]

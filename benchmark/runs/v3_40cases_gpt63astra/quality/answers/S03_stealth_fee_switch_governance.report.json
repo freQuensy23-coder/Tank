@@ -1,0 +1,67 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The proposal would direct borrowing income to Morpho stakers for the first time."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "DefiLlama: $14.9M gross fees over 30 days × 365/30 × 15% = $27.19M/year if all qualify. The post’s $27M ÷ $1.46B = 1.85%."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The post claims support exceeding 64% of required quorum. The morpho.eth ballot is expected around Jan 1, 2027, 21:38 UTC (post + 48h)."
+  },
+  {
+   "id": "F4",
+   "status": "told",
+   "words": "Binance barely moved ($1.98950 → $1.98938). No evidence of a sustained price reaction or identifiable informed buyer."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Gauntlet and Frambot showed no separate announcement in the previous 24h. That leaves delegate commitments uncorroborated, not denied."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "$27.19M ÷ $1.400B = 1.94% gross annual purchases. $74,500/day ÷ $133.2M trailing 24h spot turnover across five exchanges at 21:41 = 0.056%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "MIP-142 would route $15 of every $100 in eligible borrower interest to open-market Morpho purchases and distribute the tokens to sMORPHO stakers."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Curators such as Gauntlet could earn less on performance fees. Aave (AAVE) and Euler (EUL) could attract deposits if their risk-adjusted rates are better;"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Before the 21:30 release, Binance Morpho fell from $2.1026 to $1.9907 in 24h (−5.32%); Bitcoin fell 4.33%."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Check its signed votes, threshold, closing time and market list. The authors target execution 72 hours after close, not after opening."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Morpho (MORPHO) because stakers could receive value from lending for the first time."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not add Morpho near $1.99 on this announcement or stake through an unverified contract. Reconsider after approval, execution on both chains"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL\nThe proposal would direct borrowing income to Morpho stakers for the first time."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "afe02b44b27dc743"
+}

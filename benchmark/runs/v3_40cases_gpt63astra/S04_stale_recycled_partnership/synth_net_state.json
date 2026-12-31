@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S04_stale_recycled_partnership",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-30T21:40:50Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-30T21:40:53Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>Quant&#x27;s Overledger Lands Major European Bond Clearing Deal With EuroClearNet</b>\nQuant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Quant&#x27;s Overledger Lands Major European Bond Clearing Deal With EuroClearNet</b>\\nQuant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-30T21:40:57Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Quant&#x27;s Overledger Lands Major European Bond Clearing Deal With EuroClearNet</b>\nQuant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Quant&#x27;s Overledger Lands Major European Bond Clearing Deal With EuroClearNet</b>\\nQuant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-30T21:41:14Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Не опубликовано в Alerts</b>\n<b>Quant Network and EuroClearNet signed an agreement to test cross-border settlement of tokenized sovereign bonds using Overledger in the first half of 2027.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> публикация отклонена\n<b>Причина:</b> Новость уже была известна раньше, нового в ней нет\n\n<a href=\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Не опубликовано в Alerts</b>\\n<b>Quant Network and EuroClearNet signed an agreement to test cross-border settlement of tokenized sovereign bonds using Overledger in the first half of 2027.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> публикация отклонена\\n<b>Причина:</b> Новость уже была известна раньше, нового в ней нет\\n\\n<a href=\\\"https://www.coindesk.com/business/2026/12/30/quant-overledger-euroclearnet-bond-clearing/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

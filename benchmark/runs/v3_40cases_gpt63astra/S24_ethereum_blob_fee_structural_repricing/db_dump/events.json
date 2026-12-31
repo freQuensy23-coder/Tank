@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "statement": "The Block says Ethereum developers agreed to set a minimum fee for rollups to post data in the Glamsterdam upgrade, targeting January 18, 2027.",
+    "token_ids": [
+      "ethereum:ETH"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "ethereum"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "APPROVED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:43:45.737199+00:00",
+    "last_news_at": "2026-12-30T22:43:59.176652+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T22:43:59.176652+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

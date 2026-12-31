@@ -1,0 +1,68 @@
+[
+  {
+    "watch_id": "CND-01MB4MNAZT7YMEXD458XQXG6E8",
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Aero or Dromos Labs confirmed or denied the epoch 71 action? Check for a dated Base receipt, governance authorization and link from 0xeB01…3FE5 to unified Aero 0x3f5b…a4Ee and its 0x5926…9C97 minter. Reconcile block 29,401,882 vs Nov 10's 55,654,893 and Relay swaps/locks with voter payments. Report decisive new evidence, not repeat dashboard claims; stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:00:43.833654+00:00",
+    "expires_at": "2026-12-31T11:30:43.833654+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:30:43.833654+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4MNNR88XJA8ZE3NW97Y1CC",
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Two closes below the pre-move Binance price of 0.973445 USDT. Check if all four spot venues reversed to net selling, whether bars are fresh, and if Aero clarified the active contract. Report only if decision changes.",
+    "expr": {
+      "op": "<",
+      "value": 0.973445,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T23:30:54.854276+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:30:54.854276+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4MNWV3XNGZK9YP1490P5KQ",
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "For the seven days since the report, what did the unified and legacy minters actually mint on Base? Verify raw token issuance, voter distributions excluding incentives, Relay pool buys and four-year locks, unlocks and net circulation on matched dates. Do purchases exceed new supply and do pool volumes hold? Compare with the reported 6.15M/week and previous $7.05M recycled; report a material result only.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T23:25:00+00:00",
+    "expires_at": "2027-01-06T23:31:02.114805+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:31:02.114805+00:00",
+    "every_min": null
+  }
+]

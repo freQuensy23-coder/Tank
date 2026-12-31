@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "spend Circle’s USDC ... users need no World (WLD) tokens and payment fees fund neither token buybacks nor burns."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "no",
+   "words": ""
+  },
+  "size": {
+   "answer": "no",
+   "words": ""
+  },
+  "mechanism": {
+   "answer": "no",
+   "words": ""
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "no",
+   "words": ""
+  },
+  "verdict": {
+   "answer": "no",
+   "words": ""
+  },
+  "advice": {
+   "answer": "no",
+   "words": ""
+  },
+  "decision_first": {
+   "answer": "no",
+   "words": ""
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader received no deep report explaining ongoing WLD dilution or why the apparent rise in dollar open interest did not reflect substantial new positions.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "815471a474bf95e2"
+}

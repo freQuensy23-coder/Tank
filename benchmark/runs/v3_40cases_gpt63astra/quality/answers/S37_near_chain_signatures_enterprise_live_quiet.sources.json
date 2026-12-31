@@ -1,0 +1,250 @@
+{
+ "statements": [
+  {
+   "words": "NEAR Protocol says RemitFlow Global settled $210.4 million in its first week using NEAR to authorize cross-border treasury transfers.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The engineering post reports this first-week production volume and identifies NEAR Chain Signatures as the signing mechanism."
+  },
+  {
+   "words": "NEAR says it burned 70% of the first week’s 412,000 NEAR in fees, reducing supply, and requires operators to lock tokens for a year.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The post reports the combined fee amount, burn percentage and 12-month lock requirement. Burning removes tokens but does not establish that total supply fell after issuance."
+  },
+  {
+   "words": "Two treasury routes are live. The 18 million NEAR bond requirement lasts 12 months. Neither party promises minimum volume, permanent use or compulsory market purchases.",
+   "status": "backed",
+   "pieces": [
+    3,
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The releases describe production deployment on two routes. NEAR specifies the aggregate bond and term; neither release contains those additional commitments."
+  },
+  {
+   "words": "NEAR Engineering says RemitFlow moved Latin America–US and Asia-Pacific–Europe treasury transfers to Chain Signatures v2.4 on Dec 23 after nine months of testing. It reports 142,800 settlements.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The engineering post specifies both corridors, the cutover date, nine months of regulatory sandboxing and the settlement count."
+  },
+  {
+   "words": "RemitFlow investor relations confirms compliance signoff, live overnight rebalancing and $210.4 million in week one, not the burn or any new token purchases.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "RemitFlow confirms production operation and settlement volume without mentioning burns or token purchases. This page was opened after the initial card but before the report."
+  },
+  {
+   "words": "At Binance’s pre-release $3.5561, the 18 million NEAR bond was worth approximately $64.0 million. Against CoinGecko’s 1.22 billion circulating estimate, the requirement was 1.48% and the reported weekly burn was 0.024%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    16,
+    37,
+    71
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "18,000,000 × $3.5561 = $64,009,800. Dividing the bond and 288,400 burned tokens by 1.22 billion gives 1.4754% and 0.02364%, respectively."
+  },
+  {
+   "words": "CoinGecko’s $3.35 billion market cap uses $2.75, not the event price. Repricing 1.22 billion NEAR at $3.5561 gives an indicative $4.34 billion.",
+   "status": "backed",
+   "pieces": [
+    16,
+    37,
+    71
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko reports the quoted price, capitalization and circulating supply together. The event-price calculation gives $4.338442 billion."
+  },
+  {
+   "words": "The entire bond equals 10.9% of Tank’s five-venue trailing 24-hour spot volume of 165.35 million NEAR at 23:22 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    9,
+    71
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The ticker-based volume is 165,349,128.20 NEAR. The bond divided by that volume is 10.886%."
+  },
+  {
+   "words": "NEAR’s documentation says signing requests require NEAR gas and operators must pledge tokens. NEAR’s reported fee split implies 288,400 NEAR burned and 123,600 allocated to the contract/operator pool.",
+   "status": "backed",
+   "pieces": [
+    3,
+    11,
+    71
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The documentation specifies gas payments and bonded stake. Multiplying 412,000 by 70% and 30% gives the stated allocations."
+  },
+  {
+   "words": "Both releases say Dec 30, 23:21 UTC. Tank found no earlier customer disclosure. Chain Signatures was public in October, and the earlier tooling recap did not name RemitFlow.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    7,
+    10,
+    11,
+    27,
+    68,
+    69
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both releases display that timestamp. October documentation describes Chain Signatures, the December 29 recap does not mention RemitFlow, and the pre-release Tank query returned no matches. This supports the limited claim about Tank’s records."
+  },
+  {
+   "words": "From 23:06 to 23:21, Binance rose $3.48985 to $3.55611 (+1.90%); Bitcoin fell 0.06%.",
+   "status": "backed",
+   "pieces": [
+    37,
+    63,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The boundary closes produce a NEAR return of 1.89879% and a Bitcoin return of −0.05794%. The release minute is excluded."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, pre-release aggressive spot buys less sells were 1,143,401−475,897 = +667,504 NEAR. Buying jumped at 23:08, before the news.",
+   "status": "backed",
+   "pieces": [
+    3,
+    10,
+    18,
+    63,
+    88
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five-venue bars give the stated totals. Minute net buying rose from 2,043 NEAR at 23:07 to 51,788 at 23:08, ahead of the releases."
+  },
+  {
+   "words": "From 23:22 to 23:29, aggressive net spot buying was approximately +321,512 NEAR, but the same totals repeated each minute and both prices froze.",
+   "status": "backed",
+   "pieces": [
+    88,
+    90
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Unrounded buys of 495,664.632 minus sells of 174,152.438 give 321,512.194 NEAR. Seven minutes had one distinct flow pattern, and NEAR and Bitcoin each had one distinct closing price."
+  },
+  {
+   "words": "The pre-rally close was $3.4891 and the Dec 23–29 Binance high was $3.696.",
+   "status": "backed",
+   "pieces": [
+    37,
+    69,
+    71
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 23:08 close was $3.48912077. The highest daily high over December 23–29 was $3.69590479 on December 27."
+  },
+  {
+   "words": "The $1.42 million fee valuation implies $3.447 per NEAR, compared with about $3.45 from $1.988 billion traded across 576.28 million NEAR on Tank’s five spot venues over Dec 23–29.",
+   "status": "backed",
+   "pieces": [
+    3,
+    69,
+    71,
+    86,
+    88
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The fee conversion is $3.44660 and the five-venue volume-weighted price is $3.44929. The difference is less than 1%."
+  },
+  {
+   "words": "DefiLlama reports $890,000 of native NEAR Protocol fees over seven days and $3.75 million over 30 days as of Dec 30. The disclosed combined fee bill is 1.60 times the weekly figure, and the implied $994,000 burn is $104,000 higher.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    17,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The native-chain fee endpoint supplies both totals and an empty daily chart. $1,420,000 ÷ $890,000 = 1.5955; $1,420,000 × 70% − $890,000 = $104,000."
+  },
+  {
+   "words": "The Oct 26 docs say 70% of gas fees are burned. Tank’s Nov 10 archived mainnet configuration check found the 30% developer rebate had gone to zero by block 223,325,000 under protocol version 88, implying full gas burn then.",
+   "status": "backed",
+   "pieces": [
+    4,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The October documentation and November configuration record support the two different historical rules. The latter explicitly records the rebate changing from 30% to zero."
+  },
+  {
+   "words": "At unchanged weekly fees, 288,400 NEAR burned each week would annualize to 15.0 million, or 46% of the 32.75 million maximum annual issuance implied by the Dec 3 estimate of 1.31 billion supply and a 2.5% inflation cap. Half the fees would offset 23%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    47,
+    71,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "288,400 × 52 = 14,996,800; 1.31 billion × 2.5% = 32,750,000. The resulting ratios are 45.79% and 22.90%. This is explicitly conditional, not a forecast."
+  },
+  {
+   "words": "Tank’s prior 1,471 overlapping 15-minute windows peaked at +56,421 NEAR of aggressive net buying. The pre-release burst was 11.8 times that baseline. Binance contributed 284,816 and Coinbase 145,822 NEAR; all five venues were positive.",
+   "status": "backed",
+   "pieces": [
+    63,
+    87,
+    88,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical maximum was 56,420.88 NEAR, and 667,504 ÷ 56,421 = 11.83. The venue-level output confirms both individual contributions and positive net buying on all five venues."
+  },
+  {
+   "words": "Tank’s Binance, OKX and Bybit open contracts rose from 60,016,181 to 60,017,106 NEAR between 23:06 and 23:20 UTC, just 0.0015%. Their dollar value rose from $209.43 million to $213.43 million mainly because price rose.",
+   "status": "backed",
+   "pieces": [
+    37,
+    48,
+    70,
+    71,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The synchronized readings increased by 924.77 NEAR, or approximately 0.00154%, while dollar open interest increased by about 1.91%. The much larger price change accounts for nearly all of the dollar increase."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "7351b15fb8106158"
+}

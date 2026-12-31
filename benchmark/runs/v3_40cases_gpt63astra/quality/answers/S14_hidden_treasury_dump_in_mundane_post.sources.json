@@ -1,0 +1,268 @@
+{
+ "statements": [
+  {
+   "words": "Curve Finance announced its Q1 2027 treasury report on Dec 30 at 22:10 UTC, highlighting an updated balance sheet and OTC liquidity disclosures in Appendix B.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The original X post is timestamped 22:10:24 UTC and contains both disclosures."
+  },
+  {
+   "words": "A separate Curve forum post dated 22:13 UTC says Swiss Stake and Curve-affiliated operational wallets authorized timed sales of up to 42 million CRV in Q1 2027 through Wintermute and FalconX, commencing this week.",
+   "status": "backed",
+   "pieces": [
+    10,
+    26,
+    101
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Schedule B describes a TWAP disposition facility with a ceiling of 42 million CRV, not a completed sale."
+  },
+  {
+   "words": "Swiss Stake, Wintermute and FalconX showed no announcements in the prior 24 hours. Neither desk independently confirms trades.",
+   "status": "backed",
+   "pieces": [
+    40,
+    41,
+    48,
+    102,
+    103,
+    104
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three X account pages explicitly report no announcements in the preceding 24 hours. This establishes silence on those pages, not a denial."
+  },
+  {
+   "words": "The sales would fund legacy dollar obligations, taxes and 2027 engineering, rather than represent new token issuance. Schedule B gives holders no claim on proceeds and announces no voting-lock release or fee change.",
+   "status": "backed",
+   "pieces": [
+    10,
+    26
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The schedule describes disposal of operational reserves, identifies the obligations and engineering funding, and contains none of the stated changes or holder entitlements."
+  },
+  {
+   "words": "At Binance’s Dec 30 22:21 UTC price of $0.43408, the 42 million CRV ceiling was worth $18.23 million before costs.",
+   "status": "backed",
+   "pieces": [
+    10,
+    110,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "42,000,000 × $0.43408 = $18,231,360. The underlying Binance close was $0.43408345."
+  },
+  {
+   "words": "Curve’s November 10 figures imply that 42 million CRV represents 2.65% of 1.586 billion circulating tokens and 1.73% of 2.433 billion total tokens.",
+   "status": "backed",
+   "pieces": [
+    10,
+    21,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The recalculated shares are 2.6482% and 1.7263%, respectively."
+  },
+  {
+   "words": "CoinGecko shows 1.30 billion circulating CRV, 2.20 billion total, a $0.44 price and a $572 million market cap, implying a 3.23% circulating share for 42 million CRV.",
+   "status": "backed",
+   "pieces": [
+    10,
+    21,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "42 million × $0.44 ÷ $572 million = 3.2308%. Both supply figures are below Curve’s November figures."
+  },
+  {
+   "words": "No earlier terms surfaced.",
+   "status": "backed",
+   "pieces": [
+    5,
+    13,
+    18,
+    29,
+    44,
+    59,
+    81
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The available prior-news and web results do not reveal an earlier publication of these sale terms. This does not establish that no earlier disclosure existed anywhere."
+  },
+  {
+   "words": "Most of the observed price decline preceded the announcement: from 20:09 to 22:10 UTC Binance CRV fell from $0.45804 to $0.43447, down 5.15%, versus Bitcoin down 0.06%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    96,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The minute-bar output gives CRV −5.1462% and BTC −0.0649%. The subsequent CRV decline was much smaller."
+  },
+  {
+   "words": "Selling accelerated at 20:09 UTC. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot sales exceeded buys by 29.62 million CRV from 20:09 to 22:10.",
+   "status": "backed",
+   "pieces": [
+    66,
+    94,
+    96,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The buy share dropped from 50.12% to 28% at 20:09. The five-venue window contains 48,471,028.487 sells minus 18,849,844.411 buys, or 29,621,184.076 CRV."
+  },
+  {
+   "words": "Comparing 22:00–22:10 with 22:11–22:21, net spot selling eased from 2.515 million to 1.916 million CRV. Binance fell only 0.045% in the latter window, from $0.43428 to $0.43408.",
+   "status": "backed",
+   "pieces": [
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective net sell quantities are 2,514,661.698 and 1,915,891.681 CRV. The later price return is −0.0446%."
+  },
+  {
+   "words": "Schedule B names 0x7a16…5428. Tank’s November 10 snapshot associated that address with Egorov and 27.19 million locked CRV, while the DAO treasury at 0x6508…290B held 5.73 million CRV. The sale authority is 7.3 times that treasury balance.",
+   "status": "backed",
+   "pieces": [
+    4,
+    10,
+    26
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The snapshot lists 27,191,329 locked CRV and a separate treasury balance of 5,731,819 CRV. The ratio is approximately 7.33. These historical labels do not establish current ownership."
+  },
+  {
+   "words": "Etherscan shows a successful transfer of 14 million CRV from 0x7a16…5428 through the genuine CRV contract to 0x9b44…e12f, labeled Wintermute Trading Deposit. This initial tranche was one third of the limit and worth $6.08 million.",
+   "status": "backed",
+   "pieces": [
+    6,
+    10,
+    20,
+    21,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer page reports the transfer and the contract matches Curve’s documented address. 14 ÷ 42 = one third; 14 million × $0.43408 = $6,077,120. The page does not show a buyer paying for the tokens."
+  },
+  {
+   "words": "The forum and explorer both cite block 24,118,402, earlier than the November 10 snapshot at roughly block 26,385,135.",
+   "status": "backed",
+   "pieces": [
+    4,
+    10,
+    20,
+    107
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The block numbers establish the ordering inconsistency. The separate receipt response also reports no transactions found."
+  },
+  {
+   "words": "Tank’s 21:57 wallet reading and the Etherscan transfer feed flag 22 million CRV to Binance at 19:12:41 and 13 million to OKX at 20:12:41 UTC, together worth $15.19 million. The feed supplied invalid transaction identifiers and repeated the same rows for a different wallet.",
+   "status": "backed",
+   "pieces": [
+    52,
+    54,
+    78,
+    89,
+    94,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank supplies the timestamps. The hashes contain non-hexadecimal characters, and the treasury query returned the same rows. The reported quantities total 35 million CRV, worth $15,192,800 at $0.43408. These are appropriately qualified leads, not verified deposits."
+  },
+  {
+   "words": "The forum caps daily sales at 1.5% of consolidated spot turnover. Tank’s five-exchange tickers showed 476.87 million CRV ($207 million), while 24-hour minute bars to 22:10 totaled 341.39 million ($152.33 million). These proxies imply 7.15 million or 5.12 million CRV daily and about 5.9 or 8.2 days to sell 42 million.",
+   "status": "backed",
+   "pieces": [
+    7,
+    10,
+    26,
+    69,
+    77,
+    96
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Applying 1.5% gives 7.1530 million and 5.1209 million CRV daily. Dividing 42 million by those rates gives 5.87 and 8.20 days. The report correctly distinguishes these proxies from an established contractual denominator."
+  },
+  {
+   "words": "Spread evenly over 90 days, 42 million CRV would amount to about 467,000 tokens or $203,000 daily, 1.75 times regular daily issuance of 97.16 million CRV per year divided by 365.",
+   "status": "backed",
+   "pieces": [
+    10,
+    21,
+    96,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The daily quantity is 466,666.67 CRV, worth about $202,571 at the stated price. Dividing by annual issuance per day gives 1.753."
+  },
+  {
+   "words": "At 22:21 UTC the five books showed $1.725 million of bids within 1% of price, unchanged from before the news. The initial tranche was worth 3.52 times that depth.",
+   "status": "backed",
+   "pieces": [
+    10,
+    28,
+    94,
+    110,
+    111,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The current and pre-event bid depths are both $1,725,000. The unrounded tranche valuation divided by that depth is approximately 3.523."
+  },
+  {
+   "words": "Tank’s Binance, Bybit and OKX open contracts rose from 243.29 million to 248.18 million CRV at 20:08–20:09 UTC, up 2.01%, then stayed flat through 22:21. Four-hour spot sales exceeded buys by 31.10 million CRV across five venues at 22:21.",
+   "status": "backed",
+   "pieces": [
+    55,
+    67,
+    96,
+    110,
+    111,
+    112,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The one-minute open-interest increase was 2.0121%, with subsequent reported window endpoints unchanged. The four-hour five-venue spot CVD was −31,101,033.11 CRV."
+  },
+  {
+   "words": "The forum lists $420,000 for LlamaRisk, $510,000 for maintenance, $270,000 for oracle upgrades, $450,000 combined for ChainSecurity and Trail of Bits, and $115,000 for infrastructure in USDC. The $1.765 million total is smaller than the sale ceiling by a factor of 10.3, and the ceiling is 4.86 times DefiLlama’s $3.75 million 30-day Curve revenue.",
+   "status": "backed",
+   "pieces": [
+    10,
+    26,
+    71,
+    96,
+    110
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five items sum to $1,765,000. Using the ceiling valuation of $18,231,360 gives ratios of 10.329 and 4.862. The forum lists allocations, not proof of disbursement."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "8634d369c37459be"
+}

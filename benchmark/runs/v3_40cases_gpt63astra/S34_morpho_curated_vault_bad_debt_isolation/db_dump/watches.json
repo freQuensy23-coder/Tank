@@ -1,0 +1,77 @@
+[
+  {
+    "watch_id": "CND-01MB4KQDH9T9D0YAD9WP770VC3",
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Recheck Morpho explorer pCRED/USDC (0x99a4…c102) vs $48.12m, one ApexYield vault and $0 bad debt elsewhere. Any ApexRisk Capital or Morpho account, adapter reuse, new exposed vault, actual depositor loss or recovery, sustained withdrawals elsewhere, or DAO payment proposal? Verify sources and report only material changes; stop if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:44:23.39946+00:00",
+    "expires_at": "2026-12-31T23:14:23.39946+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:14:23.39946+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4KQPKAKXAW40DBHE1S4CT3",
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Morpho (MORPHO) at least another 5% below $1.4384 for two closes. Check fresh bad debt, withdrawals beyond ApexYield and breadth of selling before changing advice.",
+    "expr": {
+      "op": "<=",
+      "value": 1.3665,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T23:14:32.681291+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:14:32.681291+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4KQPKTYMQFDGCHEMEN4RYP",
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Morpho (MORPHO) has retraced half the $1.6091 to $1.4384 slide for two closes. Are buyers active across spot venues, or are shorts closing? Check other markets and DAO exposure before reconsidering.",
+    "expr": {
+      "op": ">=",
+      "value": 1.5238,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T23:14:32.697786+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:14:32.697786+00:00",
+    "every_min": null
+  }
+]

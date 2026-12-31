@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "65,412,400 were unused emissions. ... Cancelling those rewards prevents dilution; it does not take existing holders’ tokens off the market."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "PancakeSwap’s reported buyback was worth $4.784 million, not $125 million. That is meaningful, but there is no evidence that one-fifth of circulating supply disappeared."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The October report says the approved transition gives liquidity providers 88% and the treasury 12% of v3 and Infinity fees"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "On Dec 30, PancakeSwap’s burn feed reported 68,012,400 CAKE sent to the dead address. ... The recipient is an unusable address, not a counterparty"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "The buyback alone was $4.784M/$584.2M = 0.82% of reference market cap, or 2.60M/317.6M = 0.82% of circulation"
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Cancelling those rewards prevents dilution; it does not take existing holders’ tokens off the market. Fee-funded purchases create demand when executed, not again when burned."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Binance, Coinbase, Bybit and Kraken could earn trading fees from the activity; nothing identifies them as the protocol’s execution venues."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Before CoinDesk at 22:24:10, 21:58–22:24: $1.8064 → $2.0354 (+12.68%) ... 22:25–22:35: flat at $2.05375 ... Buying preceded the article, not necessarily public information."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Did PancakeSwap accumulate fees for several weeks or accelerate purchases? Dated swaps into the fee collector and the next burn breakdown would distinguish them."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "PancakeSwap’s reported buyback was worth $4.784 million, not $125 million. That is meaningful, but there is no evidence that one-fifth of circulating supply disappeared."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d trim leverage added on the headline ... I’d reassess momentum above $2.10 with broad spot buying"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was SHOCK, now MATERIAL ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report correctly separates the $4.784 million buyback from the headline burn but leaves readers without the key context that the buyback itself was routine.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "051c977376b2247e"
+}

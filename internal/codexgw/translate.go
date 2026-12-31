@@ -1,13 +1,14 @@
 package codexgw
 
 import (
+	"os"
 	"slices"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const model = "gpt-6.1-sol"
+var model = func() string { if m := os.Getenv("TANK_BENCH_MODEL"); m != "" { return m }; return "gpt-6.1-sol" }()
 
 var platformOnly = []string{"max_output_tokens", "temperature", "prompt_cache_retention", "prompt_cache_options"}
 
