@@ -263,6 +263,44 @@ func TestPort_replays_mutation_and_remaps_captured_generated_ids(t *testing.T) {
 	}
 }
 
+func TestADateThatAPriceBroughtBackIsReplayedByItsName(t *testing.T) {
+	event := "EVT-00000000000000000000000001"
+	for name, want := range map[string]Status{"Holders sell": Completed, "Another name": Diverged} {
+		s := newStage(t)
+		c := s.given(record.Record{
+			"story": record.Record{"event_id": event, "known_at": "2020-03-01T12:00:30Z"},
+			"messages": []any{
+				record.Record{"at": "2020-03-01T12:01:00Z", "kind": "NEW_ITEM", "item": "i1"},
+				record.Record{"at": "2020-03-01T12:10:00Z", "kind": "MILESTONE", "milestone": name},
+			},
+			"calls": []any{
+				record.Record{"n": 1, "at": "2020-03-01T12:02:00Z", "tool": "schedule_milestone", "arguments": date()},
+				record.Record{"n": 2, "at": "2020-03-01T12:02:10Z", "tool": "schedule_milestone", "arguments": record.Record{
+					"milestone": "Holders sell", "due_at": "2020-03-02T12:00:00Z", "token_id": uniswap, "move_percent": -5.0,
+				}},
+				record.Record{"n": 3, "at": "2020-03-01T12:02:50Z", "tool": "decide", "arguments": silence()},
+				record.Record{"n": 4, "at": "2020-03-01T12:10:10Z", "tool": "decide", "arguments": silence()},
+			},
+		})
+		report, err := s.run(c, CapturedTools)
+		must(t, err)
+		if report.Status != want {
+			t.Fatalf("%s: %s %v %v", name, report.Status, report.Failure, report.Divergence)
+		}
+		if want == Diverged {
+			same(t, record.Str(report.Divergence, "reason"), notFired)
+			continue
+		}
+		fired := map[string]string{}
+		for _, row := range report.Output.Milestones {
+			fired[record.Str(row, "text")] = record.Str(row, "status")
+		}
+		if fired["Holders sell"] != "FIRED" || fired["First day of the fee"] != "ARMED" {
+			t.Fatal(fired)
+		}
+	}
+}
+
 func (s *stage) ends(c *Case, status Status, reason string) *Report {
 	s.t.Helper()
 	report, err := s.run(c, FreshSession)
