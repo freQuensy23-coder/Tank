@@ -2,6 +2,7 @@ package tank_test
 
 import (
 	"context"
+	"encoding/json"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -21,6 +22,15 @@ func repoConfigDir(t *testing.T) string {
 	return abs
 }
 
+type customSink struct {
+	received []tank.Alert
+}
+
+func (c *customSink) Deliver(_ context.Context, alert tank.Alert) (string, error) {
+	c.received = append(c.received, alert)
+	return "42", nil
+}
+
 func TestUSStockDomain_NVDA_PureImport(t *testing.T) {
 	ctx := context.Background()
 	fakeWeb := tank.NewMemoryWeb(map[string]tank.WebPage{
@@ -29,7 +39,7 @@ func TestUSStockDomain_NVDA_PureImport(t *testing.T) {
 			Text:  "SANTA CLARA — NVIDIA raises Q4 FY2027 revenue guidance to $42.5B on Blackwell Ultra shipments.",
 		},
 	}, nil)
-	sink := tank.NewMemorySink()
+	sink := &customSink{}
 	sb := tank.NewMemorySandbox(map[string][]byte{
 		"/workspace/token-context/nasdaq:NVDA.md": []byte("# NVIDIA (NVDA)\nMarket cap: $3.4T. Primary exchange: NASDAQ."),
 	})
@@ -43,22 +53,30 @@ func TestUSStockDomain_NVDA_PureImport(t *testing.T) {
 	const stockPrompt = "You are a US equities event analyst monitoring NASDAQ/NYSE stocks for material earnings and guidance catalysts."
 
 	eng, err := tank.New(tank.Spec{
-		ConfigDir:              repoConfigDir(t),
-		Model:                  "gpt-6.3-astra",
-		PromptNote:             "Domain: US Equities",
-		LLM:                    llm,
-		WebSearch:              fakeWeb,
-		WebFetch:               fakeWeb,
-		Sandbox:                sb,
-		DisableBrowser:         true,
-		Delivery:               sink,
-		Classifier:             tank.AcceptAllClassifier(),
-		DisableSources:         true,
-		DisableSupply:          true,
-		DisableTelegramPolling: true,
+		ConfigDir:      repoConfigDir(t),
+		Model:          "gpt-6.3-astra",
+		PromptNote:     "Domain: US Equities",
+		LLM:            llm,
+		WebSearch:      fakeWeb,
+		WebFetch:       fakeWeb,
+		Sandbox:        sb,
+		DisableBrowser: true,
+		Delivery:       sink,
+		Classifier:     tank.AcceptAllClassifier(),
+		Tools: []tank.Tool{
+			{
+				Name:        "lookup_sec_filing",
+				Description: "Look up recent SEC 8-K filings for a ticker.",
+				Parameters:  json.RawMessage(`{"type":"object","properties":{"ticker":{"type":"string"}},"required":["ticker"]}`),
+				Run: func(_ context.Context, args json.RawMessage) (string, error) {
+					return `{"form":"8-K","status":"filed"}`, nil
+				},
+			},
+		},
 		Domain: &tank.DomainSpec{
-			Name:   "us-equities",
-			Prompt: stockPrompt,
+			Name:            "us-equities",
+			BenchmarkSymbol: "SPY",
+			Prompt:          stockPrompt,
 			Assets: []tank.Asset{
 				{ID: "nasdaq:NVDA", Name: "NVIDIA Corporation", Symbol: "NVDA", Sector: "US_SEMICONDUCTORS", Aliases: []string{"Nvidia", "$NVDA"}, OfficialSites: []string{"nvidianews.nvidia.com"}},
 				{ID: "nyse:SPY", Name: "SPDR S&P 500 ETF", Symbol: "SPY", Sector: "US_INDEX"},
@@ -91,11 +109,13 @@ func TestUSStockDomain_NVDA_PureImport(t *testing.T) {
 	}
 	for _, toolName := range preview.ToolNames {
 		if strings.HasPrefix(toolName, "browser_") {
-			t.Errorf("browser tool %q leaked despite custom memory sandbox / DisableBrowser", toolName)
+			t.Errorf("browser tool %q leaked despite DisableBrowser", toolName)
 		}
 	}
-	if !slices.Contains(preview.ToolNames, "decide") || !slices.Contains(preview.ToolNames, "web_search") {
-		t.Errorf("expected core tools decide & web_search in %v", preview.ToolNames)
+	for _, wantTool := range []string{"decide", "web_search", "lookup_sec_filing"} {
+		if !slices.Contains(preview.ToolNames, wantTool) {
+			t.Errorf("expected tool %q in %v", wantTool, preview.ToolNames)
+		}
 	}
 
 	hits, err := fakeWeb.Search(ctx, "NVIDIA guidance")
@@ -135,8 +155,9 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		Classifier:     tank.AcceptAllClassifier(),
 		DisableBrowser: true,
 		Domain: &tank.DomainSpec{
-			Name:   "crude-oil",
-			Prompt: oilPrompt,
+			Name:            "crude-oil",
+			BenchmarkSymbol: "RAW",
+			Prompt:          oilPrompt,
 			Assets: []tank.Asset{
 				{ID: "ice:BRENT", Name: "Brent Crude Oil", Symbol: "BRENT", Sector: "ENERGY_CRUDE", Aliases: []string{"Brent", "North Sea Brent"}},
 				{ID: "nymex:WTI", Name: "WTI Crude Oil", Symbol: "WTI", Sector: "ENERGY_CRUDE"},
@@ -160,27 +181,9 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		t.Errorf("system prompt missing custom oil prompt")
 	}
 
-	reg := model.NewRegistry(model.Snapshot{
-		TokenID:         "ice:BRENT",
-		BenchmarkSymbol: "RAW",
-		Tokens: []model.Token{
-			{TokenID: "ice:BRENT", Symbol: "BRENT"},
-			{TokenID: "nymex:WTI", Symbol: "WTI"},
-		},
-		Instruments: []model.Instrument{
-			{InstrumentID: "ice:futures:BRENT-USD", TokenID: "ice:BRENT", Venue: "ice", Market: "FUTURES"},
-			{InstrumentID: "nymex:futures:WTI-USD", TokenID: "nymex:WTI", Venue: "nymex", Market: "FUTURES"},
-		},
-	})
-	if !reg.Benchmark {
-		t.Errorf("expected Benchmark=true raw-return mode for non-BTC oil domain")
-	}
-	if !slices.Equal(reg.Candidates, []string{"ice:futures:BRENT-USD"}) {
-		t.Errorf("expected futures candidate for Brent crude, got %v", reg.Candidates)
-	}
-
 	overrides, err := tank.BuildDomainOverrides(tank.DomainSpec{
-		Name: "crude-oil",
+		Name:            "crude-oil",
+		BenchmarkSymbol: "RAW",
 		Assets: []tank.Asset{
 			{ID: "ice:BRENT", Name: "Brent Crude Oil", Symbol: "BRENT", Sector: "ENERGY_CRUDE"},
 		},
@@ -190,6 +193,9 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatalf("BuildDomainOverrides failed: %v", err)
+	}
+	if !strings.Contains(string(overrides["registry.yaml"]), "benchmark_symbol: RAW") {
+		t.Errorf("expected benchmark_symbol: RAW in generated registry.yaml:\n%s", string(overrides["registry.yaml"]))
 	}
 	base, err := config.Resolve(config.Settings{ConfigDir: repoConfigDir(t)})
 	if err != nil {

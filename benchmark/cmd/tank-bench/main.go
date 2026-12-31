@@ -30,7 +30,7 @@ func main() {
 		sandboxName = "tank-sandbox"
 	}
 	modelID := os.Getenv("TANK_BENCH_MODEL")
-	transport := tank.NewWorldTransport(tank.WorldTransportConfig{
+	transport := newWorldTransport(worldTransportConfig{
 		WorldAddr: addr,
 		LLMURL:    os.Getenv("TANK_BENCH_LLM_URL"),
 		LLMKey:    os.Getenv("TANK_BENCH_LLM_KEY"),
@@ -39,14 +39,16 @@ func main() {
 		Clock:     clk,
 	})
 
-	spec := tank.Spec{
-		Clock:               clk,
-		Transport:           transport,
-		MarketDatabase:      os.Getenv("TANK_BENCH_MARKET"),
-		SandboxName:         sandboxName,
-		Model:               modelID,
-		DisableBrowser:      os.Getenv("TANK_SANDBOX_NO_BROWSER") == "1",
+	svc := tank.ServiceSpec{
+		Spec: tank.Spec{
+			Clock:          clk,
+			Transport:      transport,
+			MarketDatabase: os.Getenv("TANK_BENCH_MARKET"),
+			SandboxName:    sandboxName,
+			Model:          modelID,
+			DisableBrowser: os.Getenv("TANK_SANDBOX_NO_BROWSER") == "1",
+		},
 		StubCaptureResolver: true,
 	}
-	os.Exit(tank.RunCLI(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, spec))
+	os.Exit(tank.RunCLI(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, svc))
 }

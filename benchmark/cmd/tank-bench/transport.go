@@ -1,4 +1,4 @@
-package tank
+package main
 
 import (
 	"bufio"
@@ -16,7 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/pkg/tank"
 )
 
 const (
@@ -26,13 +26,13 @@ const (
 	ownLogin   = "codex"
 )
 
-type WorldTransportConfig struct {
+type worldTransportConfig struct {
 	WorldAddr string
 	LLMURL    string
 	LLMKey    string
 	LLMModel  string
 	LLMLogDir string
-	Clock     Clock
+	Clock     tank.Clock
 	Direct    *http.Transport
 }
 
@@ -42,19 +42,15 @@ type worldTransport struct {
 	llmKey   string
 	llmModel string
 	llmLog   string
-	clock    Clock
+	clock    tank.Clock
 	direct   *http.Transport
 	llmSeq   atomic.Int64
 }
 
-func NewWorldTransport(cfg WorldTransportConfig) http.RoundTripper {
+func newWorldTransport(cfg worldTransportConfig) http.RoundTripper {
 	direct := cfg.Direct
 	if direct == nil {
 		direct = &http.Transport{MaxIdleConns: 64, IdleConnTimeout: 90 * time.Second}
-	}
-	clk := cfg.Clock
-	if clk == nil {
-		clk = clock.System{}
 	}
 	if cfg.LLMLogDir != "" {
 		_ = os.MkdirAll(cfg.LLMLogDir, 0o700)
@@ -65,7 +61,7 @@ func NewWorldTransport(cfg WorldTransportConfig) http.RoundTripper {
 		llmKey:   cfg.LLMKey,
 		llmModel: cfg.LLMModel,
 		llmLog:   cfg.LLMLogDir,
-		clock:    clk,
+		clock:    cfg.Clock,
 		direct:   direct,
 	}
 }
@@ -119,7 +115,7 @@ func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
 		target = req.URL.String()
 	}
 	if target == "" {
-		target = "http://127.0.0.1:18899/acc/dek/v1/responses"
+		return nil, errors.New("TANK_BENCH_LLM_URL must be set (or 'codex')")
 	}
 
 	var resp *http.Response

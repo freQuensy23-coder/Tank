@@ -28,6 +28,7 @@ type Capabilities struct {
 	Model                  loop.Model
 	ModelGateway           contracts.ModelGateway
 	Sandbox                contracts.Sandbox
+	WrapSandbox            func(contracts.Sandbox) contracts.Sandbox
 	DisableBrowser         bool
 	Searcher               contracts.Searcher
 	PageFetcher            contracts.PageFetcher
