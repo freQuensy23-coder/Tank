@@ -196,8 +196,8 @@ BEGIN
   INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, send, reason, model, prompt_version, build, created_at)
   SELECT 'DEC-' || i.item_id, i.event_id, i.session_id, 'item:' || i.item_id, i.item_id, false,
     coalesce(nullif(regexp_replace(i.outcome, '^NO_EVENT: ?', ''), ''), 'No reason was recorded.'),
-    s.model, s.prompt_version, 'unknown', coalesce((SELECT max(m.created_at) FROM tank.agent_messages m
-      WHERE m.session_id = i.session_id AND m.kind = 'INPUT' AND split_part(m.dedup_key, ':', 2) = i.item_id), s.last_input_at)
+    s.model, s.prompt_version, 'unknown', coalesce((SELECT m.created_at FROM tank.agent_messages m
+      WHERE m.session_id = i.session_id AND m.dedup_key = 'item:' || i.item_id), s.last_input_at)
   FROM tank.items i JOIN tank.agent_sessions s USING (session_id)
   WHERE i.status = 'DONE' AND i.event_id IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM tank.decisions d WHERE d.item_id = i.item_id)

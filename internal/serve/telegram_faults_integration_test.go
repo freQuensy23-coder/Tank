@@ -212,9 +212,11 @@ func TestADeletedFirstAlertAndLaterAlerts(t *testing.T) {
 	w.becomes("alert:D1-1", "SENT 1")
 	w.bot.Delete(alertsChat, alert)
 	w.queueAlert(1, 2, "second", "")
-	w.becomes("alert:D1-2", "FAILED 5 HTTP 400")
-	w.until("the notice", func() bool { return strings.Contains(strings.Join(w.texts(opsChat), "\n"), "D1-2") })
+	w.becomes("alert:D1-2", "SENT 1")
 	p.stop()
+	if later := w.sentTo(alertsChat, 2)[1]; later.Text != "second" || later.ReplyTo != 0 {
+		t.Errorf("the later alert is %+v", later)
+	}
 	w.sound()
 }
 
