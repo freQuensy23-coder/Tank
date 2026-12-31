@@ -1007,16 +1007,10 @@ def render_run_case_detail(
 
 def render_questions_index(
     specs: dict[str, dict[str, Any]],
-    runs: list[dict[str, Any]],
 ) -> str:
     ordered_ids = sorted(specs.keys())
     n_alert = sum(1 for sid in ordered_ids if expected_should_alert(specs[sid]))
     n_silent = len(ordered_ids) - n_alert
-
-    run_headers = "".join(
-        f"<th class='num' style='white-space:nowrap;'><a href='../runs/{esc(r['exp']['id'])}/index.html'>{esc(r['exp'].get('short_title') or r['exp']['title'])}</a></th>"
-        for r in runs
-    )
 
     rows = []
     for sid in ordered_ids:
@@ -1026,30 +1020,19 @@ def render_questions_index(
         exp_text = "Alert" if should_alert else "Stay silent"
         tokens = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
         cat = human_category(str(spec.get("category") or ""))
-
-        cells = []
-        for r in runs:
-            sc = r["by_id"].get(sid)
-            if not sc:
-                cells.append("<td class='num t-muted'>—</td>")
-            else:
-                lbl, tone = short_call(str(sc.get("decision_outcome") or ""))
-                score = float(sc.get("total_score") or 0)
-                sa = r["spotted_by_id"].get(sid) or {}
-                mark = " *" if sa.get("detected") else ""
-                cells.append(
-                    f"<td class='num'><a class='t-{tone}' href='../runs/{esc(r['exp']['id'])}/cases/{esc(sid)}.html'>{esc(lbl)} · {score:.0f}{mark}</a></td>"
-                )
+        facts_n = len((spec.get("ground_truth") or {}).get("must_find_facts") or [])
+        phases = "2 phases" if spec.get("has_phase2") else "1 phase"
 
         search_blob = f"{sid} {short_id(sid)} {spec.get('name','')} {tokens} {cat} {exp_text}".lower()
         rows.append(f"""
 <tr data-expected="{esc(exp_key)}" data-search="{esc(search_blob)}">
   <td>
     <a class="case-title" href="{esc(sid)}.html"><span class="mono" style="color:var(--muted);margin-right:6px;">{esc(short_id(sid))}</span>{esc(spec.get('name', sid))}</a>
-    <div class="case-meta">{esc(tokens)} · {esc(cat)}</div>
+    <div class="case-meta">{esc(cat)} · {esc(phases)}</div>
   </td>
+  <td class="mono" style="white-space:nowrap;color:var(--ink-2);">{esc(tokens)}</td>
   <td style="white-space:nowrap;color:var(--ink-2);">{esc(exp_text)}</td>
-  {''.join(cells)}
+  <td class="num">{facts_n}</td>
 </tr>
 """)
 
@@ -1072,16 +1055,16 @@ def render_questions_index(
 <table class="clean" data-filterable="1">
   <thead>
     <tr>
-      <th style="min-width:340px;">Question</th>
+      <th>Question</th>
+      <th>Token</th>
       <th>Expected</th>
-      {run_headers}
+      <th class="num">Key facts</th>
     </tr>
   </thead>
   <tbody>
     {''.join(rows)}
   </tbody>
 </table>
-<p class="t-muted" style="font-size:12px;margin-top:12px;">* Agent showed awareness of the synthetic test setup in that run.</p>
 """
     return render_shell("Questions — Tank Benchmark", body, active="questions", root="../")
 
@@ -1166,7 +1149,14 @@ def render_question_detail(
 
 <p style="color:var(--ink-2);margin:16px 0 0;">{esc(spec.get('description', ''))}</p>
 
-<h2>Results across runs</h2>
+<h2>Incoming news</h2>
+{''.join(news_blocks)}
+
+<h2>Facts the agent must find</h2>
+<ul class="check-list">{mf_items}</ul>
+{web_html}
+
+<h2>Runs that included this question</h2>
 <table class="clean">
   <thead>
     <tr>
@@ -1179,13 +1169,6 @@ def render_question_detail(
   </thead>
   <tbody>{''.join(run_rows)}</tbody>
 </table>
-
-<h2>Facts the agent must find</h2>
-<ul class="check-list">{mf_items}</ul>
-
-<h2>Incoming news</h2>
-{''.join(news_blocks)}
-{web_html}
 """
     return render_shell(f"{short_id(sid)} — Tank Benchmark", body, active="questions", root="../")
 
@@ -1239,7 +1222,7 @@ def build_site(
             )
             total_cases += 1
 
-    (out_dir / "questions" / "index.html").write_text(render_questions_index(specs, runs), encoding="utf-8")
+    (out_dir / "questions" / "index.html").write_text(render_questions_index(specs), encoding="utf-8")
     for sid, spec in specs.items():
         (out_dir / "questions" / f"{sid}.html").write_text(
             render_question_detail(repo, sid, spec, runs),
