@@ -1,0 +1,1281 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6M2RS29DW8MAPGDEZ7HGP7\",\"last_activity_at\":\"2026-12-31T17:59:04.257890Z\",\"last_decision\":null,\"statement\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\"}],\"possibly_about\":[{\"entity\":\"Securities and Exchange Commission · sec\",\"named\":\"in the title\"},{\"entity\":\"Ondo · ondo\",\"named\":\"in the text\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":{\"date\":\"2027-01-18T00:00:00Z\",\"label\":\"Ecosystem Growth\",\"qty\":\"792000000\"},\"price\":{\"instrument\":\"binance SPOT ONDOUSDT · binance:spot:ONDOUSDT\",\"move_24h_percent\":-4.91,\"observed_at\":\"2026-12-31T17:57:00Z\",\"value\":\"0.61938124\"},\"token\":\"Ondo (ONDO) · ondo:ONDO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"source\":\"SEC · S01\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"}],\"decisions\":[],\"entities\":[\"Ondo · ondo\",\"BlackRock · blackrock\",\"Securities and Exchange Commission · sec\"],\"event_key\":\"EVT-01MB6M2RS29DW8MAPGDEZ7HGP7\",\"known_to_us_at\":\"2026-12-31T17:59:04.174187Z\",\"milestones\":[],\"statement\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]},\"item\":{\"author\":\"SEC\",\"author_organization\":\"SEC\",\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:56:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"SEC · S01\",\"source_class\":\"PRIMARY\",\"source_name\":\"SEC\",\"subtype\":\"releases\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:29 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:04.25789+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_671d4de5cbad498ea174d9d96143fb64",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.sec.gov/newsroom/press-releases/2026-248\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697f540bc87d28d7aa6b8f3b0151e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0a5b350c4f484cdd917f76724026df30",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ondo:ONDO.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697f92c5087d285c7d3642555ef0d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bc926d75480d4b47adde3103f434ac73",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"USDSy\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697f92c5087d29ed7bc130e3c690c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_18813fe9a38e4773849544f475d442d8",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"Ethena\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697f92c5087d2bf0c5ebacec973ec",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4722b292ccd9436a9d4c2f6bd7b2790a",
+            "name": "grep",
+            "arguments": "{\"-A\": 0, \"-B\": 0, \"-C\": 0, \"-i\": true, \"-n\": true, \"glob\": \"*.md\", \"head_limit\": 30, \"multiline\": false, \"output_mode\": \"files_with_matches\", \"path\": \"/workspace/token-context\", \"pattern\": \"USDSy|SynthDollar|synthetic dollar\", \"type\": \"\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697f92c5087d2b045455be6cb5ddf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8473,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 213,
+          "total_tokens": 8686,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b3697f404dc87d2bcaa532203c57387",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739956,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8473,
+    "tokens_out": 213,
+    "created_at": "2026-12-31T17:59:21.290322+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_671d4de5cbad498ea174d9d96143fb64",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2163,\"source_class\":\"SECONDARY\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:21.338925+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bc926d75480d4b47adde3103f434ac73",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[],\"instruments\":[],\"name_identities\":[\"UNRESOLVED:$USDSy\",\"UNRESOLVED:USDSy\"],\"tokens\":[],\"x_accounts\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:21.376144+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_18813fe9a38e4773849544f475d442d8",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethena\",\"Ethena Labs\",\"USDe\",\"sUSDe\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"entity\":\"Ethena · ethena\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Ethena · ethena\"],\"official_sources\":[\"S29\",\"S23\"],\"tokens\":[\"Ethena (ENA) · ethena:ENA\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ENAUSDT · binance:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ENA-USD · coinbase:spot:ENA-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ENA-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ENA-USDT · okx:spot:ENA-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ENAUSDT · bybit:spot:ENAUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ENA/USD · kraken:spot:ENA/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ENA/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ENAUSDT · binance:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ENA-USDT-SWAP · okx:perp_linear:ENA-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ENA-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ENAUSDT · bybit:perp_linear:ENAUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ENAUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ENA · hyperliquid:perp_linear:ENA\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethena (ENA) · ethena:ENA\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ENA\"}],\"name_identities\":[\"Ethena · ethena\",\"Ethena (ENA) · ethena:ENA\"],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Ethena · ethena\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x57e114b691db790c35207b2e685d4a43181e6061\",\"name\":\"Ethena · ethena\",\"native\":false,\"official_accounts\":[\"Ethena · ethena\"],\"project\":\"Ethena\",\"sector\":\"SYNTHETIC_DOLLAR\",\"supply_unavailable_reason\":null,\"symbol\":\"ENA\",\"token\":\"Ethena (ENA) · ethena:ENA\"}],\"x_accounts\":[{\"entity\":\"Ethena · ethena\",\"handle\":\"Ethena · ethena\",\"role\":\"ORGANIZATION\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"entity\":\"Ethena · ethena\",\"handle\":\"gdog97_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethena (ENA) · ethena:ENA\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:21.391818+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4722b292ccd9436a9d4c2f6bd7b2790a",
+    "tool": "grep",
+    "tool_status": "OK",
+    "content": {
+      "text": "No matches found"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:21.5805+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0a5b350c4f484cdd917f76724026df30",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ONDO: key claims for fact-check (as of 2026-11-10)\n2\t\n3\tUnless noted, on-chain reads were made at Ethereum block 26,385,357 (2026-11-10 15:18 UTC) via https://ethereum-rpc.publicnode.com.\n4\t\n5\t1. **ONDO totalSupply = 10,000,000,000 ONDO, exactly. There have been no burns. Only 7.59 ONDO sit at 0x…dEaD.**\n6\t   - Method: eth_call `totalSupply()` (0x18160ddd) on 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 returned 0x204fce5e3e25026110000000. A `balanceOf(0xdead)` call gave the dead-address balance.\n7\t   - Source: https://etherscan.io/token/0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3\n8\t\n9\t2. **\"Ondo Finance: Multisig 2\" (0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1, a Gnosis Safe) holds 5,179,207,574 ONDO, or 51.79% of supply. All 10B ONDO were minted to it on 2022-04-28.**\n10\t   - Method: eth_call `balanceOf`. The label comes from the Etherscan page title. The mint date comes from Etherscan tokentx (asc).\n11\t   - Source: https://etherscan.io/address/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1\n12\t\n13\t3. **825M ONDO have left Multisig 2 in 2026:**\n14\t   - 100M on 2026-01-13, to 0x524083970c7a1e62fbaa61d38781f87a4f191fd0;\n15\t   - 125M on 04-22 and 150M each on 05-11, 06-22, 08-21 and 09-23, all to 0xea5785e1727de2ba2cefd102cb2dd91e018675e1.\n16\t   - In 2025, 1,448.56M went to 0x5240….\n17\t   - Method: Etherscan V2 `tokentx` (contract = ONDO, address = Multisig 2, sort = desc), summed by the author.\n18\t\n19\t4. **Distributor Safe 0xea57…75e1 sent 688.99M ONDO to 37 addresses (2026-04-22 to 2026-10-13) and holds 36.0M.**\n20\t   - Method: Etherscan V2 `tokentx` on 0xea57…, plus an eth_call `balanceOf`.\n21\t\n22\t5. **CoinGecko data at 2026-11-10 15:05 UTC:**\n23\t   - price $0.3803; market cap $1.853B; FDV $3.806B; rank #48;\n24\t   - circulating supply 4,869,330,647; max supply 10B;\n25\t   - change: 30d −22.7%, 1y −43.8%;\n26\t   - ATH $2.14 on 2024-12-15.\n27\t   - Source: https://api.coingecko.com/api/v3/coins/ondo-finance\n28\t   - 365-day daily-close low: $0.243 on 2026-04-13. 90-day high: $0.588 on 2026-09-28. Source: CG market_chart (days=365).\n29\t\n30\t6. **ONDO has 221,549 holders.**\n31\t   - Top holders: Multisig 2; an unlabelled 0x460ae5… with 721.0M; Bithumb 79 with 208.3M; Binance Cold Wallet 20 with 180.3M; Bybit Wallet 92 with 111.4M; Bitpanda 4 with 67.8M.\n32\t   - Sources: Ethplorer getTokenInfo and getTopTokenHolders (freekey); Etherscan name tags.\n33\t\n34\t7. **The Ondo Governor (0x336505EC1BcC1A020EeDe459f57581725D23465A, Compound Governor Bravo) has these on-chain settings:**\n35\t   - proposalCount = 10;\n36\t   - proposalThreshold = 100M ONDO;\n37\t   - quorumVotes = 1M ONDO;\n38\t   - votingPeriod = 21,600 blocks;\n39\t   - timelock = 0x2c5898da4DF1d45EAb2B7B192a361C3b9EB18d9c.\n40\t   - The 9 ProposalCreated logs date from 2023-01-30 to 2024-01-12, the last being FIP-08, the token unlock.\n41\t   - Method: eth_call, plus Etherscan getLogs with topic0 0x7d84a626…d5e0.\n42\t   - Sources: https://www.tally.xyz/gov/ondo-dao ; https://docs.ondo.foundation/ondo-dao\n43\t\n44\t8. **ONDO holders receive $0. DefiLlama `dailyHoldersRevenue` and `dailyRevenue` for ondo-finance are 0 for 24h, 7d, 30d, 1y and all-time.**\n45\t   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue (fetched 2026-11-10)\n46\t\n47\t9. **DefiLlama's \"fees\" are the pass-through yield paid to USDY and OUSG holders, not Ondo revenue:**\n48\t   - 24h $306,398; 7d $1,757,411; 30d $7,778,178; 1y $65,814,500; all-time $96,622,358.\n49\t   - DL methodology text: \"Revenue: Zero … OUSG's 0.15% fee is waived until 2027.\"\n50\t   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyFees\n51\t\n52\t10. **The OUSG 0.15% management fee is waived until 2027-01-01.**\n53\t    - Source: https://docs.ondo.finance/qualified-access-products/ousg/overview\n54\t\n55\t11. **USDY price and APY:**\n56\t    - USDYOracleWrapper (0x87b126e5518b6a1Bb8465779b4607C45C643DF90) getPrice() = $1.152682.\n57\t    - ContinuousPriceOracle (0xbAEC2b9fE27cD054e1c0C2B720aF117d9D7eC871) getCurrentAPY() = 37501784614 / 1e12 = 3.750%.\n58\t    - The continuous oracle has been live since 2026-11-01 00:00 UTC. The old oracle stays live through 2026-12-31.\n59\t    - Method: eth_call.\n60\t    - Sources: https://docs.ondo.finance/general-access-products/usdy/usdy-price-oracle ; https://ondo.finance/blog/usdy-continuous-pricing\n61\t\n62\t12. **USDY on-chain supply totals 2,063.5M tokens, about $2.379B at $1.15268:**\n63\t\n64\t    | Chain | USDY tokens |\n65\t    |---|---|\n66\t    | Ethereum | 1,119,118,465 |\n67\t    | BNB Chain | 217,247,028 |\n68\t    | Sei | 225,766,005 |\n69\t    | Arbitrum | 2,728,691 |\n70\t    | Mantle | 317,337 |\n71\t    | Solana | 30,803,209 |\n72\t    | Stellar | 461,620,949 in accounts + 5,880,844 in contracts |\n73\t\n74\t    - Not read: Sui, Aptos, Noble, Tempo and Plume.\n75\t    - Method: totalSupply eth_calls; Solana getTokenSupply; Stellar Horizon /assets.\n76\t    - Cross-check: the Ondo site shows $2.39B TVL and CoinGecko shows a $2.393B USDY market cap.\n77\t\n78\t13. **Ondo's USDY portfolio report (as of 2026-11-06):**\n79\t    - USDY outstanding $1.97B; underlying assets $2.42B ($2,422,117,541); collateralization 156.90%;\n80\t    - YTM 3.94%; WAM 165.62 days;\n81\t    - 82.80% US Treasuries, 17.16% SHVon.\n82\t    - This conflicts with the roughly $2.38B on-chain supply in claim 12, and the reason is unexplained.\n83\t    - Source: https://ondo.finance/usdy\n84\t\n85\t14. **OUSG supply is 2,705,560.75 tokens: 1,121,340.57 on Ethereum and 1,584,220.17 issued on XRPL. At $117.2115 that is $317.12M, exactly matching the Ondo site's \"Current TVL $317.12M\".**\n86\t    - Method: eth_call totalSupply on 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92; XRPL `gateway_balances` for rHuiXXjHLpMP8ZE9sSQU5aADQVWDwv6h5p.\n87\t    - Source: https://ondo.finance/\n88\t\n89\t15. **Ondo Stocks: TVL $1.43B, 470+ assets, about 270,100 unique holders (Ondo homepage, fetched 2026-11-10).**\n90\t    - DefiLlama mint/redeem volume: 24h $29.51M; 30d $514.3M; 1y $9.19B; all-time $9.59B.\n91\t    - Sources: https://ondo.finance/ ; https://api.llama.fi/summary/dexs/ondo-global-markets\n92\t\n93\t16. **Ondo Stocks fees are a quote spread: \"any difference and any fees being retained by Ondo Stocks\". The amount is not disclosed.**\n94\t    - Source: https://docs.ondo.finance/ondo-stocks/fees-and-taxes\n95\t\n96\t17. **Ondo Perps across 88 markets: open interest $79.6M and rolling 24h volume $386.1M (gold perp $102.3M).**\n97\t    - Current fees are maker 0.01% and taker 0.025% (most markets) under a 50%-off promotion. Standard tiers start 2026-11-13 14:00 UTC, with a base of 0.02% / 0.05%.\n98\t    - Public beta caps positions at $1M per market.\n99\t    - DefiLlama shows open interest of $78.84M.\n100\t    - Sources: https://api.ondoperps.xyz/v1/perps/contracts ; https://docs.ondoperps.xyz/fees.md ; https://docs.ondoperps.xyz/public-beta.md ; https://api.llama.fi/summary/open-interest/ondo-perps\n101\t\n102\t18. **The \"ONDO fee switch\" is only a community temperature check, posted 2026-06-18 by forum user \"songjuhyun\". It proposes a buyback-and-burn of 20% of net revenue, rising to 40%. It has 8 posts, 1,459 views and no team reply. No Tally proposal exists.**\n103\t    - Source: https://forum.fluxfinance.com/t/1138 (JSON: /t/1138.json)\n104\t    - For contrast, media and analysts describe an \"H2 2026 vote\": https://www.livebitcoinnews.com/ondo-token-value-hinges-on-fee-switch-vote-as-protocol-revenue-grows/ ; https://www.allium.so/reports/ondo-finance-ondo\n105\t\n106\t19. **Next unlock: about 1.71B ONDO on 2027-01-17 17:25 UTC (DefiLlama) or 2027-01-18 (Tokenomist). Other sources say about 1.94B.**\n107\t    - Obtained via search snippets; both pages are behind Cloudflare and were not fetched directly.\n108\t    - No vesting contract enforces the schedule; see claim 2.\n109\t    - Sources: https://defillama.com/unlocks/ondo-finance ; https://tokenomist.ai/ondo-finance/unlock-events\n110\t\n111\t20. **Ondo Foundation docs on the token:**\n112\t    - ONDO has \"no scheduled or planned inflation\".\n113\t    - Investor terms: seed under 7% ($4M) and Series A under 7% ($20M), each with a 1-year lock plus 48-month release.\n114\t    - Core team: 5-year lock-up.\n115\t    - Transfers enabled 2024-01-18 via FIP-08.\n116\t    - Source: https://docs.ondo.foundation/ondo-token\n117\t\n118\t21. **Founder Nathan Allman died on 2026-05-25, aged 32, without a will. Ian De Bode signed Ondo's 2026-06-01 post as CEO, and the team page lists him as \"Acting CEO and President\".**\n119\t    - Sources: https://ondo.finance/blog/onward-remembering-nathan-allman-and-the-road-ahead ; https://ondo.finance/team ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n120\t\n121\t22. **The case *Kathleen C. Allman v. Ondo Finance Inc.* was filed in the Delaware Court of Chancery on 2026-07-24 before Chancellor McCormick.**\n122\t    - The estate's board voted on 07-24 to remove De Bode.\n123\t    - A court order lets De Bode run daily operations but bars major changes.\n124\t    - On 2026-09-25 Ondo denied a CoinDesk report that the company was shopped for sale.\n125\t    - Sources: https://www.coindesk.com/policy/2026/08/06/power-struggle-erupts-at-ondo-finance-after-founder-s-death (blocked by a Vercel checkpoint; content via secondary outlets) ; https://parameter.io/ondo-finance-embroiled-in-corporate-control-dispute-following-founders-passing/ ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n126\t\n127\t23. **The Ondo Network (announced 2026-07-27) replaces the \"Ondo Chain\" L1 plan.**\n128\t    - Design: execution in TEE enclaves under a multi-party attestor quorum. Its first app is Ondo Perps, which \"launched last week\".\n129\t    - ONDO is not named as the stake asset.\n130\t    - Source: https://ondo.finance/blog/introducing-the-ondo-network\n131\t\n132\t24. **Dated launches from the Ondo blog:**\n133\t    - Intelligent Portfolios with BlackRock strategies, 2026-09-24\n134\t    - Private Markets, 2026-10-05\n135\t    - Kakaopay MOU, signed 2026-09-28\n136\t    - Robinhood Chain and Uniswap StablePair pools, 2026-10-27\n137\t    - DTCC Tokenization Service, 2026-10-29\n138\t    - Fidelity FCAT as required verifier, 2026-11-10\n139\t    - Oasis Pro acquisition completed, 2025-10-07\n140\t    - Source: https://ondo.finance/blog and the individual post URLs listed in ONDO.html\n141\t\n142\t25. **Tokenized-treasury market caps on CoinGecko (2026-11-10):**\n143\t    - USDY $2,393M; USYC $2,101M; BUIDL $1,663M; USTB $657M; OUSG $317M.\n144\t    - The CG \"Tokenized Treasuries\" category totals $8.05B. The \"Tokenized Stocks\" category totals $2.97B.\n145\t    - Sources: https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=tokenized-treasuries ; https://api.coingecko.com/api/v3/coins/categories\n146\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:21.677756+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a3999c305d1b41d994a4fe4e07cc7c4a",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"SynthDollar Labs\\\" USDSy SEC injunction asset freeze earlier court filing December 31 2026 SDNY redemptions\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697fb58bc87d28436280072125923",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ee103b8b5ffb4d3296505a0183e96a2f",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"SynthDollar\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697ff163887d2a09b179254a71c26",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ed11615c7fdb4b66be182388a6c34b7b",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"USDSy\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697ff163887d2ba042c36add445a3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_954b3a02e15942cbaaf9bc8011c7e4be",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethena:ENA.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697ff163887d29f6ac2ccb8ec5545",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0d8ca10815f64b92837ffb36d6d773c3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697ff163887d2b4b94c5dee4da4a5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_111bb065699848f7aa57d84e0ec18859",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"SynthDollar USDSy\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b3697ff163887d293915e574d39eaac",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 19834,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 204,
+          "total_tokens": 20038,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b3697fa205487d2aa1a797ce80538d9",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739962,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 19834,
+    "tokens_out": 204,
+    "created_at": "2026-12-31T17:59:27.212411+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a3999c305d1b41d994a4fe4e07cc7c4a",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"A federal judge in Manhattan granted the SEC an emergency cease-and-desist order and asset freeze against $1.1B synthetic dollar issuer SynthDollar Labs; ENA traded lower in secondary markets.\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":403,\"source_class\":\"SECONDARY\",\"text\":\"The SEC charged SynthDollar Labs with offering an unregistered investment contract via its delta-neutral perpetual-futures basis yield token USDSy, while distinguishing registered Treasury-backed funds.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"Protocol documentation for SynthDollar Labs' USDSy synthetic yield token ($1.1B supply), pooled BTC/ETH perpetual basis hedging, U.S. frontend geo-blocking, and Curve/Uniswap pools.\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":390,\"source_class\":\"SECONDARY\",\"text\":\"Comparative breakdown of delta-neutral synthetic yield tokens including Ethena USDe/sUSDe, SynthDollar USDSy/sUSDSy, and Sky sUSDS across APY, venue hedging, and DeFi adoption.\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Digital Asset Priorities Heading Into 2027: DeFi Frontends, Yield Tokens and Custody Rules\",\"url\":\"https://www.coindesk.com/policy/2026/12/12/sec-crypto-enforcement-trends-defi-frontends-yield-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":408,\"source_class\":\"SECONDARY\",\"text\":\"Policy overview examining SEC broker-dealer examination themes, historical enforcement posture on unregistered yield programs, and compliance distinctions for Reg D tokenized funds.\",\"title\":\"SEC Digital Asset Priorities Heading Into 2027: DeFi Frontends, Yield Tokens and Custody Rules\",\"url\":\"https://www.coindesk.com/policy/2026/12/12/sec-crypto-enforcement-trends-defi-frontends-yield-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Announces 2027 Examination Priorities for Broker-Dealers\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-240\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":323,\"source_class\":\"SECONDARY\",\"text\":\"The SEC Division of Examinations published its 2027 examination priorities for broker-dealers, focusing on custody controls, net capital compliance, and order routing disclosures.\",\"title\":\"SEC Announces 2027 Examination Priorities for Broker-Dealers\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-240\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"Ethena (ENA) — Blockworks Token Transparency Framework Filing\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":308,\"source_class\":\"SECONDARY\",\"text\":\"Standardized ENA token disclosure covering entity structure, 15B max / 13.5B circulating supply, smart contracts, and Snapshot-approved fee-switch thresholds.\",\"title\":\"Ethena (ENA) — Blockworks Token Transparency Framework Filing\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"[ARFC] Risk Steward Review: sUSDe & USDe Collateral Caps, Curve Depth and Liquidation Thresholds\",\"url\":\"https://governance.aave.com/t/arfc-risk-steward-susde-usde-peg-liquidation-parameters-q4/20418\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":378,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO risk assessment of sUSDe/USDe E-Mode borrow demand, Chainlink oracle parameters, Curve pool slippage during basis unwinds, and liquidation buffers.\",\"title\":\"[ARFC] Risk Steward Review: sUSDe & USDe Collateral Caps, Curve Depth and Liquidation Thresholds\",\"url\":\"https://governance.aave.com/t/arfc-risk-steward-susde-usde-peg-liquidation-parameters-q4/20418\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"USDe / USD Price Feed — Chainlink Data Feeds (Ethereum Mainnet)\",\"url\":\"https://data.chain.link/feeds/ethereum/mainnet/usde-usd\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":283,\"source_class\":\"SECONDARY\",\"text\":\"Decentralized Ethereum mainnet oracle feed for USDe/USD (0.30% deviation threshold, 24h heartbeat), latest reference round $0.9998.\",\"title\":\"USDe / USD Price Feed — Chainlink Data Feeds (Ethereum Mainnet)\",\"url\":\"https://data.chain.link/feeds/ethereum/mainnet/usde-usd\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.260651+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ee103b8b5ffb4d3296505a0183e96a2f",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":403,\"source_class\":\"SECONDARY\",\"text\":\"The SEC charged SynthDollar Labs with offering an unregistered investment contract via its delta-neutral perpetual-futures basis yield token USDSy, while distinguishing registered Treasury-backed funds.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"A federal judge in Manhattan granted the SEC an emergency cease-and-desist order and asset freeze against $1.1B synthetic dollar issuer SynthDollar Labs; ENA traded lower in secondary markets.\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"Protocol documentation for SynthDollar Labs' USDSy synthetic yield token ($1.1B supply), pooled BTC/ETH perpetual basis hedging, U.S. frontend geo-blocking, and Curve/Uniswap pools.\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":390,\"source_class\":\"SECONDARY\",\"text\":\"Comparative breakdown of delta-neutral synthetic yield tokens including Ethena USDe/sUSDe, SynthDollar USDSy/sUSDSy, and Sky sUSDS across APY, venue hedging, and DeFi adoption.\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2163,\"source_class\":\"SECONDARY\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"author\":\"SEC\",\"author_organization\":\"SEC\",\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:56:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"SEC · S01\",\"source_class\":\"PRIMARY\",\"source_name\":\"SEC\",\"subtype\":\"releases\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T18:05:01.463526Z\",\"title\":\"Yield-Bearing Stablecoins and Synthetic Dollars Cross $14.3B Combined TVL Into Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/16/yield-bearing-stablecoins-synthetic-dollars-tvl-december/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T18:05:01.463526Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T17:57:01.463526Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Combined supply across on-chain yield-bearing dollar and synthetic dollar instruments reached $14.3 billion on December 16, 2026, led by Ethena's USDe ($6.14B), Sky's sUSDS ($3.42B), Ondo's USDY ($2.39B), and newer perpetual-futures basis issuers including SynthDollar's USDSy ($1.08B) and Elixir's deUSD ($0.31B). Annualized BTC and ETH perpetual swap funding rates averaged between 8% and 11% over the prior 30 days on major derivatives venues.\",\"title\":\"Yield-Bearing Stablecoins and Synthetic Dollars Cross $14.3B Combined TVL Into Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/16/yield-bearing-stablecoins-synthetic-dollars-tvl-december/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.2748+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ed11615c7fdb4b66be182388a6c34b7b",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":403,\"source_class\":\"SECONDARY\",\"text\":\"The SEC charged SynthDollar Labs with offering an unregistered investment contract via its delta-neutral perpetual-futures basis yield token USDSy, while distinguishing registered Treasury-backed funds.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":412,\"source_class\":\"SECONDARY\",\"text\":\"A federal judge in Manhattan granted the SEC an emergency cease-and-desist order and asset freeze against $1.1B synthetic dollar issuer SynthDollar Labs; ENA traded lower in secondary markets.\",\"title\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"Protocol documentation for SynthDollar Labs' USDSy synthetic yield token ($1.1B supply), pooled BTC/ETH perpetual basis hedging, U.S. frontend geo-blocking, and Curve/Uniswap pools.\",\"title\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs\",\"url\":\"https://synthdollar.com/docs/architecture\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":390,\"source_class\":\"SECONDARY\",\"text\":\"Comparative breakdown of delta-neutral synthetic yield tokens including Ethena USDe/sUSDe, SynthDollar USDSy/sUSDSy, and Sky sUSDS across APY, venue hedging, and DeFi adoption.\",\"title\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},{\"document\":{\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:21.332583Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2163,\"source_class\":\"SECONDARY\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"Fetched page\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"author\":\"SEC\",\"author_organization\":\"SEC\",\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:59:04.174187Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:56:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"SEC · S01\",\"source_class\":\"PRIMARY\",\"source_name\":\"SEC\",\"subtype\":\"releases\",\"text\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy) December 31, 2026 17:56 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy. According to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal. In a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \\\"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\\\" said the Director of the SEC's Division of Enforcement.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T18:05:01.463526Z\",\"title\":\"Yield-Bearing Stablecoins and Synthetic Dollars Cross $14.3B Combined TVL Into Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/16/yield-bearing-stablecoins-synthetic-dollars-tvl-december/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T18:05:01.463526Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T17:57:01.463526Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Combined supply across on-chain yield-bearing dollar and synthetic dollar instruments reached $14.3 billion on December 16, 2026, led by Ethena's USDe ($6.14B), Sky's sUSDS ($3.42B), Ondo's USDY ($2.39B), and newer perpetual-futures basis issuers including SynthDollar's USDSy ($1.08B) and Elixir's deUSD ($0.31B). Annualized BTC and ETH perpetual swap funding rates averaged between 8% and 11% over the prior 30 days on major derivatives venues.\",\"title\":\"Yield-Bearing Stablecoins and Synthetic Dollars Cross $14.3B Combined TVL Into Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/16/yield-bearing-stablecoins-synthetic-dollars-tvl-december/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.287112+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0d8ca10815f64b92837ffb36d6d773c3",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:27.304280Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:27.304280Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":800,\"source_class\":\"SECONDARY\",\"text\":\"docs.ethena.fi USDe Solution Design, Delta-Neutral Hedging & sUSDe Yield — Ethena Documentation — Technical architecture of Ethena's USDe synthetic dollar, spot collateral paired with short perpetual futures funding hedges across centralized exchanges, sUSDe...  Restricted Jurisdictions, Primary Minting & Secondary DeFi Pools — Ethena Documentation — Compliance and eligibility rules for app.ethena.fi, Ethena (BVI) Limited offshore issuance, U.S. geo-blocking controls, and permissionless secondary DeFi liquid...\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.306022+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_111bb065699848f7aa57d84e0ec18859",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6M2RS29DW8MAPGDEZ7HGP7\",\"last_activity_at\":\"2026-12-31T17:59:04.257890Z\",\"last_decision\":null,\"statement\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.310854+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_954b3a02e15942cbaaf9bc8011c7e4be",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ENA (Ethena) — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **ENA total supply is 15,000,000,000 (fixed).** Source: https://etherscan.io/token/0x57e114B691Db790C35207b2e685D4A43181e6061. Method: `eth_call totalSupply()` (0x18160ddd) on https://ethereum-rpc.publicnode.com at block 26,385,426 (2026-11-10 15:32 UTC). Corroborated by the Blockworks filing.\n4\t2. **CoinGecko (2026-11-10 15:27 UTC): price $0.1544; market cap $2.084B; FDV $2.316B; circulating 13.5B.** Further figures: ATL $0.0702 on 2026-06-30, ATH $1.52 on 2024-04-11, 30-day change −31.8%. Source: https://api.coingecko.com/api/v3/coins/ethena. Method: API pull.\n5\t3. **The Foundation says \"~12%\" of tokens remain locked, team/ecosystem/foundation only.** All investor tokens have been unlocked since 2026-10-05, and the Foundation bought out locked tokens from seed investors who sold after 2025-10-10. Source: https://ethena.fi/blog/ethena-ecosystem-update (content via https://ethena.fi/api/blogs/ethena-ecosystem-update), published 2026-08-27.\n6\t4. **Original gross unlock was 267,187,500 ENA/month to April 2028.** Source: Blockworks Advisory post in https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830. My derived estimate after investor acceleration is ≈189.06M/month (team 93.75M + foundation 40.625M + ecosystem 54.6875M), computed from the allocation table in https://blockworks.com/token-transparency/filing/ethena. This is an estimate.\n7\t5. **StablecoinX holds ~20% of ENA supply, subject to lockup.** Source: Ethena ecosystem update (claim 3). StablecoinX began trading on Nasdaq as \"USDE\" in June 2026, per https://gov.ethenafoundation.com/t/ethena-s-june-2026-governance-update/808. A follow-on locked purchase of 914,341,825.83 ENA on 2025-09-05 is listed in the Blockworks filing.\n8\t6. **The fee switch passed on Snapshot, closing 2026-09-02.** Result: 17,786,102 voting power For, 0 Against, 88 votes, quorum 5,000,000. Source: https://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3. Method: hub.snapshot.org GraphQL query.\n9\t7. **Fee-switch schedule.** The take on gross revenue is 5% at $7.5B, 10% at $10B, 15% at $15B and 20% at $20B of 14-day average USDe supply. 95% of net revenue paid to the Foundation goes to ENA buybacks. Sources: forum thread 830; https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857.\n10\t8. **Nothing currently reaches ENA holders.** No buybacks or burns are running, and ENA holders have \"no contractual or programmatic right to protocol revenue distributions\". Sources: Blockworks filing https://blockworks.com/token-transparency/filing/ethena; DefiLlama `dailyHoldersRevenue` for ethena returns \"not found\". USDe supply ($4.96B) is below the $7.5B trigger.\n11\t9. **USDe supply is 4,960,209,466 on-chain (2026-11-10).** Method: `totalSupply()` on 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Ethena API returns 4,961,591,522 (https://app.ethena.fi/api/solvency/token-supply?symbol=USDe). DefiLlama stablecoins shows $4.95B.\n12\t10. **USDe all-time-high supply was $14.82B on 2025-10-03.** Source: https://app.ethena.fi/api/solvency/usde-supply (Ethena history API, max of series).\n13\t11. **DefiLlama Ethena fees: 7d $4,473,311; 30d $17,306,681; trailing 1y $235,314,667; all-time $1,078,595,685.** Revenue: 30d $90,656; 1y $2,015,440. Source: https://api.llama.fi/summary/fees/ethena?dataType=dailyFees and the dataType=dailyRevenue variant, pulled 2026-11-10.\n14\t12. **Q3 2026 gross fees were $17.6M (Jul), $18.4M (Aug) and $21.3M (Sep), $57M total.** In September USDe fee allocation was Aave liquid leverage 47%, sUSDe 27%, partners 27%. Source: forum thread 857 (Blockworks Advisory).\n15\t13. **sUSDe rewards paid on-chain: 1,125,084 USDe over 7d, 4,757,762 over 30d and 14,801,566 over 90d (to 2026-11-10).** Method: Etherscan V2 `tokentx` for USDe on address 0xf2fa332bd83149c66b09b45670bce64746c6b439, summing transfers to sUSDe 0x9D39…3497.\n16\t14. **Weekly USDe reward mints into the distributor:** 2026-11-05 1,132,713.04; 10-29 1,109,827.21; 10-22 1,131,103.41; 10-15 1,077,902.97. Method: Etherscan V2 `getLogs` for USDe Transfer with from=0x0 and to=distributor. Example tx 0x56d0c137897092f0e6b8c3df25d896fe0a0decc29ee6ad410cc99a1b7469bd7b.\n17\t15. **sUSDe holds 1,207,942,983 USDe (`totalAssets`); 1 sUSDe = 1.25755 USDe; staking ratio ≈24.3%.** Method: `eth_call` 0x01e1d114 and convertToAssets on sUSDe, 2026-11-10.\n18\t16. **Ethena-reported yields (as of 4 Nov 2026):** protocol yield 5.097%, sUSDe 30d average 5.119%, 90d 4.792%, since inception 10.233%. Source: https://ethena.fi/api/yields/protocol-and-staking-yield.\n19\t17. **Reserve Fund is $62.04M per the API, cross-checked on-chain at ≈$62.1M.** API: https://app.ethena.fi/api/collateralization/status. On-chain, the Reserve Fund 0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5 holds 42,019,153.46 USDtb plus 19,980,948 USDtb-USDC Curve LP (0xc2921134…e1e7) at virtual price 1.0049. Revenue share to the Reserve Fund is currently 0% (https://docs.ethena.fi/protocol-overview/reserve-fund.md), with no allocation since 2024-12-12 (Blockworks, thread 830).\n20\t18. **Backing is $4,960.2M (2026-11-10).** Breakdown: DeFi lending $1,695M, liquid stables $1,326M, crypto basis $905M, institutional lending $659M, RWA $310M, equity and RWA basis $77M. Source: https://app.ethena.fi/api/collateral-breakdown.\n21\t19. **sENA holds 953,075,979 ENA (6.35% of supply); 1 sENA = 1.01827 ENA.** Method: `eth_call totalAssets`/`convertToAssets` on 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9; ENA balanceOf the sENA contract matches.\n22\t20. **Top ENA holders:** 0xfa847c…a078 holds 1,231.9M (8.21%); Binance 0xf97781…acec holds 787.8M (5.25%). Most large holders are unlabeled EOAs. Source: https://api.ethplorer.io/getTopTokenHolders/0x57e114B691Db790C35207b2e685D4A43181e6061?apiKey=freekey.\n23\t21. **People and entities.** Guy Young is Founder of Ethena Labs S.A. and co-founder/CEO of Ethena (ex-Cerberus). Marc Piano is Director of the Ethena Foundation (Cayman foundation company). Ethena Labs S.A. is Portuguese. Dev Multisig is 5/11. Source: Blockworks filing (claim 8 URL). Guy Young's X handle @gdog97_ comes from prior knowledge and was not re-verified.\n24\t22. **Fifth-term Risk Committee: Kairos Research, OAK Research, Blockworks Advisory (confirmed 2026-08-21).** K3 Capital topped the vote with 32.6M but was ruled ineligible. Sources: thread 857; Snapshot proposal 0xd696aa2d588f8140a55805e9bce6813a201d16df28b0b925992562951be1a536.\n25\t23. **Custodian attestation (2026-10-21 snapshot, published 2026-11-05):** USDe 4.657bn; Coinbase on-chain wallets $2.451bn; Anchorage $0.727bn; Copper $0.611bn; Ceffu $0.524bn; FalconX SPV $0.251bn; MintRedeem $73.894m; Reserve Fund $62.050m. Source: https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-october-2.\n26\t24. **Dated news:** Ethena Pay beta on Avalanche 2026-09-01; Binance named first equity-perp basis venue 2026-09-25; SAFO proposal up to $500M (2026-10-22); Aave V4 cap raised to $60M (2026-11-02); Institutional Lending Framework (2026-10-29). Sources: thread 857; https://gov.ethenafoundation.com/t/proposal-safo-as-usde-backing-asset/860; https://gov.ethenafoundation.com/t/proposal-backing-asset-allocation-to-aave-v4/802; https://gov.ethenafoundation.com/t/institutional-lending-framework/869.\n27\t25. **ENA price path:** local high ≈$0.272 on 2026-09-28, then ≈$0.153 on 2026-11-10. Source: https://api.coingecko.com/api/v3/coins/ethena/market_chart?vs_currency=usd&days=365&interval=daily.\n28\t\n29\t**Caveats for the checker:** the web-search quota for this run was exhausted, so there was no news-aggregator coverage. The TON ENA address differs between Ethena docs and CoinGecko. The Master Framework Agreement (\"expected October 2026\") was not found published as of 2026-11-10.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:27.409067+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d9e237967e684a2b85dfe99d075fb3ae",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://synthdollar.com/docs/architecture\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369801443087d29707eae4e1e00e5f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0856f75d76f14ced81a9117e822237d3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d2933ba9809c4844e9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1c61d46fb9c14378b96c7395fc601d5a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/api/collateral-breakdown\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d2b2e04a38f5ba3e6d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1030685c300b4c5d9b2336aef1f1c307",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/api/solvency/token-supply?symbol=USDe\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d2a10594dfe564bcc4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9401a96199a14659a990d67c1e9c7bd0",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d299566b99dc2db26f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c8c7f3a7ebda40f9935485e7607ccc0a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d2bbf5ed810fe11686",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_944500ee166d4f678f9fbf88996210c0",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T17:56:02Z\", \"token_ids\": [\"ethena:ENA\", \"ondo:ONDO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36980672a887d2a0116e072ba97df4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30057,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 276,
+          "total_tokens": 30333,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b3697ffe92c87d29b62d9356bcc5972",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739968,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30057,
+    "tokens_out": 276,
+    "created_at": "2026-12-31T17:59:34.59027+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d9e237967e684a2b85dfe99d075fb3ae",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:34.605273Z\",\"title\":\"Fetched page\",\"url\":\"https://synthdollar.com/docs/architecture\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:34.605273Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1483,\"source_class\":\"SECONDARY\",\"text\":\"USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs December 2, 2026 17:57 UTC SynthDollar Protocol Documentation — Architecture & Yield Mechanics Last updated: December 2, 2026  Overview: SynthDollar Labs issues USDSy, a delta-neutral synthetic yield dollar (~$1.1B circulating supply) backed by pooled spot BTC, ETH, and select altcoin collateral hedged with short perpetual futures contracts across offshore centralized derivatives exchanges. Users who stake USDSy into the protocol vault receive sUSDSy, an accumulating yield receipt token distributing weekly basis-carry revenue.  Minting, Redemption & Jurisdictional Controls: Direct USDSy minting and redemption on app.synthdollar.com are restricted to onboarded institutional counterparties outside the United States. The primary minting portal applies IP-based geo-blocking for U.S. visitors and restricted territories.  Secondary Market Liquidity: USDSy and sUSDSy circulate as permissionless ERC-20 tokens on Ethereum mainnet and Arbitrum, with primary secondary liquidity hosted in Curve USDSy/USDC ($38.2M TVL) and Uniswap V3 pools accessible via third-party DeFi aggregators.\",\"title\":\"Fetched page\",\"url\":\"https://synthdollar.com/docs/architecture\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.610326+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0856f75d76f14ced81a9117e822237d3",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:34.651234Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:34.651234Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1183,\"source_class\":\"SECONDARY\",\"text\":\"SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token December 31, 2026 17:59 UTC The Block — December 31, 2026  The U.S. Securities and Exchange Commission secured an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the roughly $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy.  According to the Commission's release (2026-248), the complaint alleges SynthDollar offered an unregistered investment contract and operated an unlicensed commodity pool backed by pooled perpetual-futures basis carry trades.  SynthDollar Labs is the sole defendant named in the order. Following the filing, Ethena's ENA governance token fell below $0.15 on elevated spot selling as traders weighed potential sector fallout across offshore synthetic dollar protocols.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.67574+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1c61d46fb9c14378b96c7395fc601d5a",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.681458+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1030685c300b4c5d9b2336aef1f1c307",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.689256+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9401a96199a14659a990d67c1e9c7bd0",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:34.697272Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:34.697272Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":931,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Fee Switch Thresholds and USDe Supply Status November 16, 2026 17:57 UTC Ethena Foundation Governance Forum — Fee Switch Activation Thread (#830) Posted: November 16, 2026  Following the Snapshot governance vote closing September 2, 2026 (17.79M voting power For, 0 Against), Ethena's tiered fee-switch schedule sets a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.  As of mid-November 2026 (November 16, 2026), circulating USDe supply sits near $5.0B ($4.96B on-chain), below the $7.5B activation threshold, so no ENA buybacks are active.\",\"title\":\"Fetched page\",\"url\":\"https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.701218+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c8c7f3a7ebda40f9935485e7607ccc0a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:59:34.703415Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:59:34.703415Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":657,\"source_class\":\"SECONDARY\",\"text\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027 December 20, 2026 14:00 UTC CoinDesk Policy — December 20, 2026  Securities attorneys expect heightened SEC enforcement scrutiny in early 2027 targeting unregistered retail-accessible synthetic yield tokens, while regulated 1940-Act or Reg D qualified-purchaser tokenized Treasury funds remain explicitly favored.\",\"title\":\"Fetched page\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:59:34.707131+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_944500ee166d4f678f9fbf88996210c0",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T17:59:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow SELL: CVD -68,037,657.33 ENA, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI -14.78%, BELOW; class REAL_NATIVE. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move -11.02%; normal range -8.82% to +8.36%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/ethena_ENA_20261231T1759Z.json\",\"primary_window\":\"W4H\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +3,007,532.65 ONDO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +3.37%; normal range -5.80% to +6.03%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"SPOT_LED_ACCUMULATION\",\"path\":\"/workspace/market_truth/ondo_ONDO_20261231T1759Z.json\",\"primary_window\":\"W4H\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"}],\"requested_cutoff\":\"2026-12-31T17:59:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:23.113983+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f01e497e9ad642ab8cc87e41b960acc6",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ethena USDe sUSDe December 2026 site:ethena.fi restricted jurisdictions geoblocking DeFi secondary permissionless eligibility solution design short perpetual futures supply dashboard collateral backing\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983937c887d2a13431b28c6f1a07",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_63ed44925ed14bdbb011e61de7702243",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983d9e4c87d2b7e4b3c0cd2a1d41",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_80df91c6a3f642d485e1e5adca2e8619",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blockworks.com/token-transparency/filing/ethena\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983d9e4c87d29b4c1154970e54fe",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fc55c322240749b2b0ae4479c7134d99",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://data.chain.link/feeds/ethereum/mainnet/usde-usd\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983d9e4c87d2a5d6fa71598942ec",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2f022ba1d31147e0b9a2f980d9561b8c",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport json,glob\\nf=json.load(open(glob.glob('/workspace/market_truth/ethena*')[0])); print(list(f));print(str(f)[:1800])\\nPY \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983d9e4c87d29da2606dbeddddfa",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32310,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 237,
+          "total_tokens": 32547,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b369837e68487d2b1f8622617cf1c4b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740024,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32310,
+    "tokens_out": 237,
+    "created_at": "2026-12-31T18:00:29.820715+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f01e497e9ad642ab8cc87e41b960acc6",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"title\":\"USDe Solution Design, Delta-Neutral Hedging & sUSDe Yield — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":353,\"source_class\":\"SECONDARY\",\"text\":\"Technical architecture of Ethena's USDe synthetic dollar, spot collateral paired with short perpetual futures funding hedges across centralized exchanges, sUSDe staking yield, and OES custody.\",\"title\":\"USDe Solution Design, Delta-Neutral Hedging & sUSDe Yield — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"title\":\"Restricted Jurisdictions, Primary Minting & Secondary DeFi Pools — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":348,\"source_class\":\"SECONDARY\",\"text\":\"Compliance and eligibility rules for app.ethena.fi, Ethena (BVI) Limited offshore issuance, U.S. geo-blocking controls, and permissionless secondary DeFi liquidity pools.\",\"title\":\"Restricted Jurisdictions, Primary Minting & Secondary DeFi Pools — Ethena Documentation\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"title\":\"Ethena Transparency Dashboard — Backing Assets, Perpetual Hedges & Liquidity\",\"url\":\"https://app.ethena.fi/dashboards/transparency\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":339,\"source_class\":\"SECONDARY\",\"text\":\"Live protocol transparency breakdown for USDe ($6.18B supply, 100.0% collateralized, $62.1M Reserve Fund), perpetual basis hedge allocation by venue, and Curve/Chainlink peg telemetry.\",\"title\":\"Ethena Transparency Dashboard — Backing Assets, Perpetual Hedges & Liquidity\",\"url\":\"https://app.ethena.fi/dashboards/transparency\"},{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"title\":\"Ethena Solvency & Weekly Custodian Attestations — Ethena App\",\"url\":\"https://app.ethena.fi/dashboards/solvency\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T18:00:29.924877Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Weekly third-party custodian attestations reconciling Ethena's $6.18B USDe backing across Coinbase, Copper ClearLoop, Ceffu, Anchorage Digital, and FalconX SPV.\",\"title\":\"Ethena Solvency & Weekly Custodian Attestations — Ethena App\",\"url\":\"https://app.ethena.fi/dashboards/solvency\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:29.935856+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_63ed44925ed14bdbb011e61de7702243",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.944770Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:29.944770Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1265,\"source_class\":\"SECONDARY\",\"text\":\"Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm December 19, 2026 17:57 UTC The Block Research — December 19, 2026  Sustained positive perpetual futures funding rates across Binance, Bybit, and OKX have propelled on-chain delta-neutral carry protocols to record scale heading into late December. Ethena remains the dominant synthetic dollar issuer with $6.18 billion in circulating USDe and a trailing 30-day sUSDe APY of 8.9%, backed primarily by BTC and ETH basis hedges plus liquid stablecoin reserves.  Smaller competitors have attempted to capture market share by expanding hedge books into higher-beta altcoin perpetuals. SynthDollar Labs' USDSy grew to $1.10 billion in circulating supply during Q4 while advertising a 10.4% trailing APY on sUSDSy, alongside roughly $38 million in Ethereum Curve USDSy/USDC liquidity. Analysts noted that higher altcoin basis exposure raises funding volatility compared with Ethena's heavier BTC, ETH, and USDtb reserve mix.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:29.947299+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_80df91c6a3f642d485e1e5adca2e8619",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.952734Z\",\"title\":\"Fetched page\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:29.952734Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1472,\"source_class\":\"SECONDARY\",\"text\":\"Ethena (ENA) — Blockworks Token Transparency Framework Filing December 17, 2026 17:57 UTC Blockworks Token Transparency Framework — Ethena (ENA) Filing updated: December 17, 2026  Entity & Governance Structure: - Protocol Governance Entity: Ethena Foundation (Cayman Islands foundation company) - Primary USDe Minting Subsidiary: Ethena (BVI) Limited (British Virgin Islands) - Core Development Contributor: Ethena Labs S.A. (Portugal)  Core Ethereum Contracts: - ENA Governance Token: 0x57e114B691Db790C35207b2e685D4A43181e6061 - USDe Synthetic Dollar: 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3 - sUSDe Staked USDe: 0x9D39A5DE30e57443BfF2A8307A4256c8797a3497 - sENA Staked ENA: 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9  Supply & Value Accrual: - Fixed Max Supply: 15,000,000,000 ENA; Circulating Supply: 13,500,000,000 ENA (~$2.19B market cap at $0.162). - Tiered Fee-Switch Status: Snapshot-approved schedule activates a 5% gross protocol revenue take when 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B and 15% at $15B), with 95% of net Foundation revenue directed to ENA buybacks. With circulating USDe near $6.18B, buybacks remain inactive.\",\"title\":\"Fetched page\",\"url\":\"https://blockworks.com/token-transparency/filing/ethena\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:29.955862+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fc55c322240749b2b0ae4479c7134d99",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:29.959544Z\",\"title\":\"Fetched page\",\"url\":\"https://data.chain.link/feeds/ethereum/mainnet/usde-usd\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:29.959544Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1042,\"source_class\":\"SECONDARY\",\"text\":\"USDe / USD Price Feed — Chainlink Data Feeds (Ethereum Mainnet) December 28, 2026 17:57 UTC Chainlink Data Feeds — Ethereum Mainnet Pair: USDe / USD Proxy Contract: 0xa569d910839Ae8865Da8F8e70FfFb0cBA869F961 Asset Contract: 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3  Feed Parameters: - Deviation Threshold: 0.30% - Heartbeat: 86,400 seconds (24 hours) - Decimals: 8 - Latest Observed Baseline Round (December 28, 2026): $0.99980412  Downstream Integration Notes: The USDe/USD market feed aggregates volume-weighted secondary market pricing across Curve, Uniswap, and major centralized exchanges. Lending markets including Aave V3 and Morpho pair USDe/USD market telemetry with risk-steward peg-hardcoded or capped-ratio adapters for sUSDe exchange-rate pricing.\",\"title\":\"Fetched page\",\"url\":\"https://data.chain.link/feeds/ethereum/mainnet/usde-usd\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:29.965102+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2f022ba1d31147e0b9a2f980d9561b8c",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "['alternatives', 'analysis_window', 'assembled_at', 'class_confidence', 'cutoff', 'data_confidence', 'decisive_fact_details', 'decisive_facts', 'decisive_facts_reason', 'derivatives', 'detail', 'divergence', 'eligible_before_divergence', 'eligible_support_before_divergence', 'event_public_at', 'flags', 'liquidity', 'measurement_context', 'move_class', 'primary_window', 'relative', 'requested_cutoff', 'spot', 'supply', 'support', 'time_policy', 'token']\n{'alternatives': [], 'analysis_window': {'end': '2026-12-31T17:59:00Z', 'start': '2026-12-31T17:56:02Z', 'window': 'W4H'}, 'assembled_at': '2026-12-31T17:59:49.741297Z', 'class_confidence': 'LOW', 'cutoff': '2026-12-31T17:59:00Z', 'data_confidence': {'capture_readiness': {'backfill_runs': [{'anchor': '2026-12-31T17:56:02Z', 'finished_at': None, 'started_at': None, 'status': 'PENDING'}], 'capture_status': {'bounded_wait_s': 15.010199454, 'incomplete_windows_excluded': True, 'observed_at': '2026-12-31T17:59:49.731747Z', 'reason': 'BOUNDED_PREREQUISITE_WAIT_EXPIRED', 'status': 'INCOMPLETE'}, 'incomplete_windows': ['W15M', 'W1H', 'W4H', 'W24H', 'EVENT'], 'prerequisite_pending': False, 'primary_window': 'W4H', 'primary_window_ready': False, 'windows': {'EVENT': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': False, 'spot_ready': False}, 'W15M': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': False, 'spot_ready': True}, 'W1H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': False, 'spot_ready': True}, 'W24H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': False, 'spot_ready': True}, 'W4H': {'book_depth_ready': True, 'derivatives_classification_ready': True, 'derivatives_native_ready': True, 'reference_ready': False, 'spot_ready': True}}}, 'class': 'MEDIUM', 'derivatives_classification_ready': True, 'derivatives_native_coverage_ready': True, 'failed': [{'age_s': 62.337887, 'cadence_s': 20.0, 'cadence_source': 'CAPTURE_METADATA', 'chain': None, 'condition': 'freshness', 'coverage_status\n\n/bin/bash: line 4: warning: here-document at line 1 delimited by end-of-file (wanted `PY')\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nNameError: name 'PY' is not defined\n[exit 1]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:30.164562+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 29,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_82c46502c4c94a5c8ee8615a105ec041",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/solution-design/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36983fbb6c87d28c5000e8d2ca99bd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_41e60649a8b34eb98b69b9ae5a541de8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ethena.fi/resources/restricted-jurisdictions\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369844a70087d2bc126c7e549fb020",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c6a1bc852b7f4cbfb072c416a6e3e98c",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/dashboards/transparency\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369844a70087d29bdbab5e62d5b6ba",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b671ccf8bfe84da69c8b364b8b4b30d6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://app.ethena.fi/dashboards/solvency\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369844a70087d29f47fbf6d1ad648f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_de769aba71a1445eb67cd125702722ab",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"SynthDollar\\\" emergency freeze USDSy before:2026-12-31 OR site:sec.gov litigation complaint \\\"SynthDollar\\\" order docket filing time hearing, Ethena response USDe December 31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369844a70087d29a4a1a4f8bf02897",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_25471737287f4c27aec5c43b2ecf8f1a",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport json,glob\\nf=json.load(open(glob.glob('/workspace/market_truth/ethena*')[0]));\\nfor k in ['spot','relative','derivatives','measurement_context']:\\n print(k,list(f[k])[:40]); print(str(f[k])[:450])\\nPY\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369844a70087d2bb774be5d2c79742",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35446,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 263,
+          "total_tokens": 35709,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b36983e8d2887d29fb9c5df712b1d43",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740030,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35446,
+    "tokens_out": 263,
+    "created_at": "2026-12-31T18:00:36.808598+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_82c46502c4c94a5c8ee8615a105ec041",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:36.826512Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:36.826512Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1864,\"source_class\":\"SECONDARY\",\"text\":\"USDe Solution Design, Delta-Neutral Hedging & sUSDe Yield — Ethena Documentation December 7, 2026 17:57 UTC Ethena Protocol Documentation — Solution Design Overview Last updated: December 7, 2026  Synthetic Dollar & Delta-Neutral Backing: USDe is a crypto-native synthetic dollar issued on Ethereum (0x4c9EDD5852cd905f086C759E8383e09bff1E68B3) and bridged across major Layer 2 networks. Backing assets combine spot crypto collateral (BTC, ETH, liquid staking tokens, and SOL) paired with matching short perpetual futures positions, alongside liquid stablecoins (USDC/USDT) and short-duration RWA holdings (USDtb).  Perpetual Funding Carry & sUSDe Yield: Delta-neutral short perpetual positions executed across centralized derivatives venues (Binance, Bybit, OKX, and Deribit) neutralize directional spot price exposure while capturing positive perpetual futures funding rates and spot-futures basis spreads. Net protocol yield generated from hedging and collateral deployments is streamed weekly into the sUSDe ERC-4626 staking contract (0x9D39A5DE30e57443BfF2A8307A4256c8797a3497), accruing automatically to sUSDe holders.  Off-Exchange Settlement (OES) & Reserve Fund: Spot collateral is held via off-exchange settlement custodians—including Copper ClearLoop, Ceffu, Coinbase On-Chain Wallets, Anchorage Digital, and FalconX SPV—which mirror margin balances to derivatives exchanges without transferring custody to exchange balance sheets. A dedicated Reserve Fund (~$62.1M) serves as an additional buffer during periods of sustained negative funding.\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/solution-design/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:36.835288+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_41e60649a8b34eb98b69b9ae5a541de8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:36.843157Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:36.843157Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1594,\"source_class\":\"SECONDARY\",\"text\":\"Restricted Jurisdictions, Primary Minting & Secondary DeFi Pools — Ethena Documentation November 30, 2026 17:57 UTC Ethena Documentation — Restricted Jurisdictions & Minting Eligibility Last updated: November 30, 2026  Offshore Primary Issuance: Direct primary minting and redemption of USDe through EthenaMintingV2 (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3) is administered offshore by Ethena (BVI) Limited exclusively for KYB/KYC-verified non-U.S. institutional market makers and authorized liquidity providers.  U.S. & Sanctioned Territory Restrictions: Access to the primary app.ethena.fi web interface, direct USDe minting/redemption endpoints, and the sUSDe staking portal is geo-blocked for residents, citizens, and entities located in the United States, U.S. territories, and OFAC-sanctioned jurisdictions (including Cuba, Iran, North Korea, Syria, and restricted regions of Ukraine).  Secondary DeFi Venues: USDe and sUSDe are standard permissionless ERC-20 tokens on Ethereum mainnet and supported rollups. Secondary market trading, liquidity provisioning, and lending collateral usage occur independently across third-party decentralized protocols including Curve Finance, Uniswap V3, Pendle, Aave V3, and Morpho without transfer restrictions at the token contract layer.\",\"title\":\"Fetched page\",\"url\":\"https://docs.ethena.fi/resources/restricted-jurisdictions\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:36.852745+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c6a1bc852b7f4cbfb072c416a6e3e98c",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:36.870501Z\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/dashboards/transparency\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:36.870501Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1465,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Transparency Dashboard — Backing Assets, Perpetual Hedges & Liquidity December 27, 2026 17:57 UTC Ethena App — Protocol Transparency Dashboard Snapshot Date: December 27, 2026  Headline Supply & Backing: - Circulating USDe Supply: $6,184,200,000 - Total Backing Assets: $6,184,200,000 (100.0% Collateral Ratio) - Staked USDe (sUSDe): $2,189,400,000 (35.4% of supply; trailing 30d APY: 8.9%) - Reserve Fund Balance: $62,100,000 (held in USDtb and USDtb-USDC Curve LP)  Collateral & Perpetual Basis Allocation: - BTC Spot + Short Perp Basis: $2,603,548,000 (42.1%) - ETH & LST Spot + Short Perp Basis: $1,533,682,000 (24.8%) - Liquid Stablecoins (USDC / USDT): $1,323,419,000 (21.4%) - Short-Duration RWA (USDtb): $482,368,000 (7.8%) - SOL Spot + Short Perp Basis: $241,183,000 (3.9%)  Derivatives Venue Exposure & Peg Monitoring: Short perpetual hedges are distributed across Binance (38%), Bybit (29%), OKX (21%), and Deribit (12%). Secondary peg liquidity on Ethereum Curve USDe/USDC ($146.8M) and USDe/USDT ($91.5M) pools remains balanced near $0.9998 alongside the Ethereum Mainnet Chainlink USDe/USD oracle feed.\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/dashboards/transparency\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:36.87315+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b671ccf8bfe84da69c8b364b8b4b30d6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T18:00:36.891503Z\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/dashboards/solvency\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T18:00:36.891503Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1190,\"source_class\":\"SECONDARY\",\"text\":\"Ethena Solvency & Weekly Custodian Attestations — Ethena App December 26, 2026 17:57 UTC Ethena App — Solvency & Proof-of-Reserves Ledger Attestation Cycle: December 26, 2026  Custodial Allocation Summary ($6.184B Total Backing): - Coinbase On-Chain Wallets: $2,140,000,000 (34.6%) - Copper ClearLoop (OES): $1,484,200,000 (24.0%) - Ceffu MirrorX (OES): $1,187,400,000 (19.2%) - Anchorage Digital: $822,500,000 (13.3%) - FalconX SPV: $389,600,000 (6.3%) - On-Chain Mint/Redeem Buffers: $160,500,000 (2.6%)  Weekly Attestation Verification: Independent custodial balance snapshots published by Copper, Ceffu, and Anchorage confirm net backing exceeds total circulating USDe liabilities across Ethereum and bridged chains. Under Ethena's funding-rate stress policy, the $62.1M Reserve Fund covers approximately 18 days of continuous -10% annualized negative funding across hedged notional positions.\",\"title\":\"Fetched page\",\"url\":\"https://app.ethena.fi/dashboards/solvency\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:36.894281+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 34,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_25471737287f4c27aec5c43b2ecf8f1a",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "spot ['EVENT', 'W15M', 'W1H', 'W24H', 'W4H']\n{'EVENT': {'breadth': {'n_neg': 0, 'n_neutral': 0, 'n_pos': 0, 'pct_neg': None, 'pct_pos': None}, 'classification': 'INSUFFICIENT_DATA', 'cohort_comparisons': {'W15M': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W1H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W24H': {'cohort'\nrelative ['anchor', 'beta_btc', 'beta_eth', 'beta_flags', 'close_1h_price', 'context_inputs', 'entry_price_observed_at', 'entry_price_source', 'entry_ref_price', 'expected_direction', 'market_context', 'normal_ranges', 'outcome_btc_reference', 'pre_event_runup', 'ref_venue', 'reference_coverage', 'reference_reason', 'repricing_band', 'repricing_sign', 'windows']\n{'anchor': {'evidence': None, 'price_observed_at': None, 'price_reason': 'INCOMPLETE', 'price_source': None, 'ref_price': None, 'ts': '2026-12-31T17:56:02Z', 'type': 'PUBLIC_AT'}, 'beta_btc': 0.8039749192091874, 'beta_eth': -0.0324546082702194, 'beta_flags': {'btc': None, 'eth': None}, 'close_1h_price': '0.16880471', 'context_inputs': {'btc_return_24h': 0.028048043252273613, 'return_lower_quartile': -0.04557146650671698, 'return_normal_range': [-\nderivatives ['cutoff', 'funding_dispersion_8h', 'funding_dispersion_beyond_normal', 'funding_dispersion_normal_range_8h', 'incremental_share', 'incremental_volume_coverage', 'lead_lag', 'liquidations', 'per_venue', 'start', 'support_features', 'synchronized', 'window', 'windows']\n{'cutoff': '2026-12-31T17:59:00Z', 'funding_dispersion_8h': '0.0000', 'funding_dispersion_beyond_normal': False, 'funding_dispersion_normal_range_8h': ['0.0', '0.0'], 'incremental_share': {'increment_usd': {'perp': 20591087.691256896, 'spot': 21650713.588494144}, 'perp': 0.48745761467154586, 'spot': 0.5125423853284541}, 'incremental_volume_coverage': {'perp': {'complete': True, 'instruments': ['binance PERP_LINEAR ENAUSDT · binance:perp_linear:EN\nmeasurement_context ['cutoff', 'numeric_policy', 'shape_policy', 'time_policy', 'unknown_precision', 'window_inheritance']\n{'cutoff': '2026-12-31T17:59:00Z', 'numeric_policy': 'Native quantities, USD amounts and funding rates use adaptive Decimal arithmetic (128-digit minimum), serialized as decimal strings; dimensionless returns, beta, percentiles and ratios use FLOAT64 statistics; significance compares CVD squared against four times sum of squares exactly', 'shape_policy': 'Literal TDD §2 bare fields retained', 'time_policy': 'SEMANTIC_MARKET_TIME_WITH_ASSEMBLY_AVA"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:37.06944+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 35,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_de769aba71a1445eb67cd125702722ab",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T18:00:41.919828Z\",\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":403,\"source_class\":\"SECONDARY\",\"text\":\"The SEC charged SynthDollar Labs with offering an unregistered investment contract via its delta-neutral perpetual-futures basis yield token USDSy, while distinguishing registered Treasury-backed funds.\",\"title\":\"SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\"},{\"checked_at\":\"2026-12-31T18:00:41.919828Z\",\"document\":{\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"title\":\"SEC Announces 2027 Examination Priorities for Broker-Dealers\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-240\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:59:27.231475Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":323,\"source_class\":\"SECONDARY\",\"text\":\"The SEC Division of Examinations published its 2027 examination priorities for broker-dealers, focusing on custody controls, net capital compliance, and order routing disclosures.\",\"title\":\"SEC Announces 2027 Examination Priorities for Broker-Dealers\",\"url\":\"https://www.sec.gov/newsroom/press-releases/2026-240\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:41.925279+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 36,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Inspecting market context**",
+            "signature": "gAAAAABrNphPNeglNeim8zzMNvUThVWCyMQ-VCg103U23N_MEenfqjrrShhEWBt8rSkg-b4-K4NOdpujfTx8ivriNKWWmLuxa8TPd97kjP-OEFKnagmo-R9rpPJ6Ke25AIOdb4rsYte7l8EnDICkaKbkCy0L0E4MIjhSFGvdjeo-KXB87n2EwpFQB6nxfFBaGDSDfPTJ__pdqgIqFwrJlu0H2_TpqVlwKDmJhW7gEbywxZZKW3FXQlIGT-fBg-9RhbMAmYFcdlyrEVJLK_IYWB9F6IdWHHZquiewD1QDBT4G9_1-Pb3WYbbNU0Cb1dwPhEqy_HQMAzgNh7cVahzCOysBvsuPSAJfkC_ziapjd2z5wh7vaqBRal0C9msbMRv6O5VOXTcAp0tzpf-QlqI2HDbHBS3PfQvf_NZmJhGrhumu1rqa3jtz5aK14D-TnOBABGijWKa_4wtZQSNHK_fw4w-SodHB4QNHz72OGtrxZCoahoZHacI_l4Oj1gr5GeWtsBuyJ4MCFSzlY6lKFFoij0A4xg2IdMMqa6rJCsEd_SdTMq2d1kQvvLY6oA87QcbHaC69G5mr_VsDW6NV3xULvs-oYqDaWMF1MndcSRoPdgn4syRWvCAd6GOoMLBfPFpkv-vcJAHpB0eBjh7oHhSCxo7d-XO4VrYnurU4lPdrST3oFpuVRx1XKc4MWJ_dVKsc3p4pOGEOmo8RIKUqeGpjwPnKB4Exif64zpIP9H253pX5-V1hdI3j5BHO5UeK5DTkVyyMh3MWhB0nzFrIeWM72eGPVD-qpkytt1TjQteshlzHtsUHC2M_xJ1UQKggrn964i6qQkLTyNGuKsRGVEZjaY0XZHLl96efBbDsde1c6KUXsJqRF1NILrb7sy_yq5Qep7lwC23yCPbcKhUWlbcheEiMuJYU70yEruqVuwAwm47oill_qfJKlRUc5CNzNWyX030NL6h2Re_Gw-PnZ1a3RVKVDesluZO73IlfndqgHcbkKpBH2pWmogd5341hVRAfmy_csT7UKR06hR584xCxiGIy-q_9zzuDH53Q7NMxkEQ8Ua7iXu2dhY1As2Lv4P4TSyFTZMHNvuvi0S54xvPMx_sjlRJf2E4JQ00XIeVQgW5zPr4I176zMQ5wbDhBLVZujweLk33asl-GHYkl1wmJEO-DWJihkCs74YcBe7q91Jd9AETHr8twzNQC3F0FcFzK-bKKHwWUP10VwsMgKNN7N9nS8HAfXJc9C5HMRFxwgFrFzhCc87AQvO89r49tnAkyxV8V5a5G4kJQrhJWzBbkeuq2KavyEh8aW4ewks6Tikhq8rGS57fOf6wqY4Ui9LaKjjrpXxE7lf_Y9OxbsszquVvjcAKlyKxcULhecUdRqdDLqRZGCU0rySfLVMUttQnXBIBWNxDF5UbszdQxe_WX2imZ8D1r7hTQkDYVsWjAQZMItoqRxzt-Myqj39CWcoF4cPLL0AMH5G5bzveBrsCcKdQZOF6MgWs8wWQMej5GI1L4O1YB_aRGL4OiTNS0mrU4kQTaiCoVEjrkPmYGy5qze8WmqmeF8atmilEshgRGDfO8OLw4Xd_s4DT0GD-oCifa8kZV4FkBbWBFMWjlxPck8G1ZAwuX9rsANl8Gn-kEyRVO31LXXFcnWR1UIg4Afwi6aZwgs2QRIlP3rkTBTsMl-AuY9mZNM-cmRrWcVgL67ZImvn1iLpU5hwN4wnKpXZifgTQIN6jP1UT1S9FEXBqSKP_oduMOYpKeiNku-hR__M_eGRbXw3zd7uqAlPLfAbNHy4g8R4lUAmkyoCQwUUJTuV19md4iwrnaEFIWZYS6M7OcXHRq9LBZWyW7r2rsk1VQ8eCb2sf3UwXxDuVCg5JQCbZu3p2_PpKj_N2GWbpXSePVAqnYt5M4z0UhT0uzF-BFYskJIoIH5fWWQ_kv9_W4ecZ6GDC9OFa7shHwn5fFTvD68L60_vB_szbaPRxuNf6dtCIYFQleyVgpAFW0jB0PwKVxFs7ZJAOEalBoQqPG8Vh6hxP4HKd-CVEaymt7SqErz08tC_WtWhOWliF5lPlon0IqxOEAQZADBLFx4TmbQ_m7vwRgA1dKJ_Ggyc5BeKxCURYcld-RANUQgPlyiIzqfwyUIrmHWY_6FxtUKgw59EBl4TPoXTA9vJxqc3XFNxji1NgeqN0KYfnL302RGsXBDRMm05IgmQVQ0AN6P1BqBTotKBMyXQvfOvXRL3tc3IXu4r6gdgsPOwsw3N4z3z6SfdKCVApu8tgR3texDIj0aR6PhUKTUx1Z7skFd4HGVxAVIJIrlSq9lfOcHV8YD8wayAc0r6kOSpZONe_Iz37UTOERomcMGXdqhvf8dcFVx0fpAQFsCNHAIZWTGkHeDmgGwkOcvJ69FEkyaz2ThFT_MEu8CCJfCi3Fn1DnCP44KpD5h-EdbDp6FFlwFW3cs8vTTpnWTF_4LdaMIQ1w_OGfA-n98riXW5Klrb2NmBuPxHtqELKCykeFeCDfNPNv97xcwLZ_IMi1J0j62jhFwu3e6dXYqNarSM75Qb5-pTIVEcEhkmTDrqD8IckfYPn0aFJSHj7FP7ZVGt3Zv4lWXWKhmj9oaH_O-B_Bb3b7T-YSXT5iDNCfJ3nJTM2sgq-8Cm7BpGDJUX32ASmdADutFVKR-DgpDDEDA-EVYSjcCPfthkspeZimGIW1jw3ard3ddqMNStawVJQcSi220qv66v3TAyWHPrYFkexYzRCLb0rGJR5ogdbBrWhFSJN6BFlQjrbmLCbbMC4pwBNDthSRcR0OYiv-EDXbKQnumI_3UdLDgNeUaPVCyJTMlKrMo1toTTTPSFpj_fiZna7viEvbDssjcbHG87ga7AXzB2n6UYhYcYuCI_qNzyrim_Ke3mZkiqNi5C1EIkwMAt_CSQ495UcRXdsj9E-DlEooHXd8Mg7DJoadhQXitjf7ZQ0jrEzKTcFDU_sTgkutCNq_ma0RPJaEv_7DdDjyyjxu8OIKVUV7sZx1jFfzkmgsaQ7XzPzwFyLu0LAd2AbdgA4ZaG5Rp-AS4ybVDlXR6_ii-yRkOKOQPbzkiSddfHeNqTbYNQ2Q4eYN9pPCVHwIQksVANcmYs6P-au1IvMrOT21GCWkFm0fQPv1EeQbLgfRPwxqp4EBJirS5mnOljr8qV-9A-Jf29fa3ELMDtTJgtiSIV2h_J6pIDxOlUoAUzpzV-KK6mW5DFfp2JvpCo2SfahNgi7hs-TiMzpfNE9T7cnJlj3wrWGexY5ju2Ev3qQDLYVfcVD1j3pkE6FzeISf527z0EDwarADqI24oCambwtGWc8XEeF_Vdq8EQ6m1w0eQpl3J0G-vHTQKYqXli26A7DjrmMhqrLCcQAf9qxqL1biMvXAftIDmQWqgo8u4aSR3TtO6zq6bWsXtZKezoY4uxL1M8B_Enc2MjV-DALSMdifObay1XNbnN6W7G7Fm5y0ojNtG-pDtHE3-YcNTTU6Hc3PrY7JXbuZo06fOzLv6f-hy058OE5DyjdufS5z819KyOQKhtH14U61I6GYQM_pR3mzQ40qnNh6X3F-PJvUdszMCBWLDHampVTOXIw4nF1gph1KusaeyQpQHJAC7rIzJUZJ99LYn6tGP6XilfIQ9kJkbSrl240mLFvFi8Y_ZnO-3mmkpva1wQl3e4SY1qIILhP3R-xLcpgKGRIMSqhpmfkZHeBJ2flYG9UI-_-WkKSqY92t8nU2gdIDcdL-XiznivP2-eSNanUmjsl-aQRrH4tI7g2xTcCyGFjcOr0ir--AgO58852Xq8pLHgRtdyMHjYf7dh99Ib1K7TSqghti279eazN8woj8CUsbReMA7Xg9OAqQoQM3UAEdmFfxVYYbsAxeK51EDkmggh7lM7YZ3bgp2mhUK1P5YrNfG8vtpyHbRebbE1HoQ5a5H67laJ2DHFQRQCMQNx-LWoi5NDS2rM3cRXgMViSZXN9okf8tgkCy_EKjhk-993zJpU9S7M8THbqPLEQ9aSa72-omM4epz0hkSeifWxscDryXELtHHZGicCGYPoi0Eu_4FZOZiqt_L3ZHDllgQB-e7Z7bq0MKPN9BJIEmJ-Hlc12Cp7UO5UTJKkmlCA1Rt4TUBlX1dowwPxq12myoxj0KBtLEQzwC6NkpDWOkFFW8KHjtF8dwaaOT3LS1jcZhnElFHc6aIUvICRGsK0H4u_9rfauuF-nQc3TLigKGtXMfhmjkKPN9kboJNHizeaYz6i7DDiiOwks2alykcIi6T0P21Y_NaaU0wh3gkLQutePsicdw5jZHSdvAAsohbX3fHnKtQJKstCXNE6p9gV1u8F6ILD9dKBQ2td8N45n59DJstpoufliuc2VWV3TOL8tN19jyoqNjDgFqDlj1iSWxSv_7jwP01WTMW8fNJeyktNtvyyva9retJtSixwaIr_Ob6f1qMOX_XmTtV_r1ejdv92W6XQZTgtkqxaYGkrRLO0jbjuPRc1c4pLguX3NikzQ2vrh8U2z8Nb_IkXOdGcz0x3FhNHWijKEGOOuMLsLiKLyoo96_fT8tJokBPO89qWfG8shd-FHZ6h0Vc502S8yqtuk03T8KCjGvlCy-OEA7xdbPr05Cra0Vn-jmp50XU_VtiKqQEP8Ulfl5OEyan3owNelGopBk-2Ht0hUITPRheylGj8xNAP4-h6rUaaxawUsTgBgDCJJbQj3VMjaDfC_D_F4CMVjv3gQ8L2rIcbQrOZDq34QujSCoHWymERLwF99KN36SkSH2K7lptCv6LO0QtvXMtNwMqurRCUIArVNyQIabjZ2MzE-r_VMfJ5eaPzRGAphYVH855C9hPRccRaDMRAr7FTAWtF0z5-YRYtT2dP2Qu7eoVw5MAWW-wjicte-znvdrf8J5MNvKhwjmZbgf5PKZiAaUa4W57mkFR30v8urkkj2QJKtvALosj0O4Er8wQaPwcn-kxeTdnyt3uY1Hn7-W2Q5-pVdESRavVB7MyPkTX4cCQ8VFgLHZGffSx412POd3fO5iMMgjbZg_YuJAUPxpBesjHCgYFQ6gWzYopIEiVUmhu76Gg_SH43clfEoSaPWWe30l4Frs5vQT8Abmc1P6OSNu3f3ZUOaCu8840_QhcZLrbw0hnqKpvWvRw7CgCcm2W_gU-4I8x0WYoBQGoZoks5dZc4q2mUOJve-gAoEQC-5BhkGAKeaRjsexpf1aTKLLTTpjFtb9u3fbsIAjhJDxFFoJaYM6Oyu2SUYjqz8bTMa47FAPgeJwtwSAhDHrAQ5pV66ig_jzRfKlMfOrLvgoxk_zVQcH1zOAZJpFhl60wyTl5YoM5PzheR_ICXwYo6sIb-mRjmJ62lMo7SuUyxfFZiYxLi2HN1jmrY1AB_8vlSMvnegWnfWjAnx6rV5xZBZAxf1pXIHPQNVaZz04dFbJ0OQpQqfrDZHoSf2tlS_08n1CvvZJ4axGcwXz8bAYhvBvlyCpDELiM-YxFrfr9ajvtRkyh1RBzcnuj83q8bK9Eppt_tI9ocX4LVRQJB7QcjctsoslFMvRYS5tsv-rWb3j8c9v7QOwjU9e8BNRTWkYnOAtTN1KES6ms5JVzsOwE1U3hb5kYXQpzLaIGcxqrOpbFPNzdggL2n6b2GZX_IdRBXySdKwFDUESzGtX5EyeEpK90LgPBDFBMM-8unx8zFeGmqyJrdOek2OvV_YpIh-Quxae5GKAA_KZ9Mve381bg6eRef0ug35rPNZOHTEXhqXx71eH8wQr2VoWnR32L6O19m84VdJjShkel2r3ncN_dp86YXJGUOQ5OaTvRzg_1mZdSBVcnPv0G-SoJzP3ebjEou_IGDfhljSaRPWIsIssFC3VoBxn9NYGit73jlpleMqKglRRLWfFsyt53v4JdYlP6mt8AiqYFTjq0004ek28ukT5Z7QUJE6RGgdQR7v3gE79qMc66M4EohJvZIsaWmPmB1pcBK7H8tRoKjhkca7w2V2CHavL2t9M8ObChnbjKrLLByeioX3ObRHRYeRGGaz4X4VzBuV_uYlEqaaIJHn8g329FZt9iOn7HSLwKtr7JmMDwqcBsxVHJFtZGe-NHE7jPuSHN92n7WcnuD3cetek07et4nk_u9qR0PLfO9SSZ22PkXFybCcLYgtCU9ZYuMKoahCctF16EXAJIG4AcnrYLWmBQJto4KET3cp1AM7rXsyFCWbTFWQYY8Z0jMMVERsVg23pK1lV36MxP0WlaNA1rF-m5N5QrnYUbNYdOB6W8WxQxFADd9EFlU_hSYv99HiwcC2snWFA-yPQ6ozfj26R8nNP6BTj5DirlRDfCSzyqezDSCgrZsHpa8icfCSQFClbOPLWXkwTHppqj5GL7ONkt6nkSc2Zyyvj1ZclBs1vIjeyVE3QHi_BaiK0nsAJn8RkkTdP6Bz-sYVr8GydtSVhm_fctT7bRhNFCDBerP1wT5rO1g9Zr15SkDe_QqXXSPtbgQNMeVk7HkYCNTEXVpQiObdjKge-3av_-wjpK5f_ecVwGV2SUdmFQvrAVMYRm0nPelHHrru08zqrS3XAM8pLyyARui1iIkztOPJ-qowbhO81mXRgouqHbFrpBt9ajPL3-OveOMUoiT9zwrNpPSP7Isg0-GAY7bJo4lcMJJPJ_pCGckF6rqXUOcERBq3SIEkIt8HYgTOiRkPJ02pH1zS4g7LEpbvqJOo4YBzXoANkbfQJGCoPWTQIzSTHKxySGZdXczfqgPr1XdCy3KNrN_wMurYb65-KZ5rx1cNy62gcnTkAOpb6V4L0yEqhfsu66G9X2nlaH5lEN2XzRUw_fDVs7dgE-0ARVg9E95EwctrrN8qIrlOXL8Iqq_Vfr1zUhaoNBZIIqZb0pkO72WDIpB6MWnlla1wnhmgOv_pnzmD-gvs4kL3-Rcuxi0AQZ_FvLkZYlU25p_blCb8R8Yig"
+          },
+          "extra": {
+            "openai-item-id": "rs_011ba08e0654a5e3016b36984bcaa887d29afcc591fd6f2d7f"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_48e2bfac7a2842c08152664a76825896",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json,glob\\nf=json.load(open(glob.glob('/workspace/market_truth/ethena*')[0]));r=f['relative']; print(r['ref_venue'],r['entry_ref_price'],r['entry_price_observed_at']); print(str(r['windows']['W15M'])[:1400]); print(str(r['windows']['EVENT'])[:600]);print({k:v for k,v in f['spot']['W15M'].items() if len(str(v))<160})\\nPY\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b36984c73b087d2bc719c70aed83e4d",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 38878,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 164,
+          "total_tokens": 39042,
+          "completion_token_details": {
+            "reasoning_tokens": 28
+          }
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b36984a7ba087d2a118d7905c38aa37",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740042,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 38878,
+    "tokens_out": 164,
+    "created_at": "2026-12-31T18:00:48.185981+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 37,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_48e2bfac7a2842c08152664a76825896",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "binance SPOT ENAUSDT · binance:spot:ENAUSDT 0.150262 2026-12-31T17:58:59.999999Z\n{'beyond_normal': True, 'coverage': {'complete_24h': True, 'reference_venue': 'binance SPOT ENAUSDT · binance:spot:ENAUSDT'}, 'cutoff': '2026-12-31T17:59:00Z', 'historical_alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [0.0, 0.0], 'exact': True, 'latest_observed_at': '2026-12-31T17:56:00Z', 'observed_duration_bounds_s': [900.0, 900.0], 'resolution_s': 60, 'sample_count': 12224, 'target_window_duration_s': 900.0}, 'historical_window_duration_s': 900, 'historical_window_resolution_s': 60, 'normal_range': [-0.008822817006957698, 0.008256094645858773], 'normal_range_reason': None, 'observed_at': '2026-12-31T17:59:00Z', 'pctile': 0.00024541884816753925, 'precision': 'BUCKET(60s)', 'r_btc_adj': -0.08613421214931098, 'r_btc_adj_reason': None, 'r_eth_adj': -0.08521027970851429, 'r_raw': -0.08523380744432751, 'r_sector_adj': None, 'relative_measure': 'R_BTC_ADJ', 'relative_return': -0.08613421214931098, 'requested_window_duration_s': 900, 'sector_reason': 'NOT_ESTIMABLE', 'start': '2026-12-31T17:44:00Z', 'window': 'W15M'}\n{'beyond_normal': None, 'coverage': {'complete_24h': True, 'reference_venue': 'binance SPOT ENAUSDT · binance:spot:ENAUSDT'}, 'cutoff': '2026-12-31T17:59:00Z', 'historical_alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [2.0, 2.0], 'exact': False, 'latest_observed_at': '2026-12-31T17:56:00Z', 'observed_duration_bounds_s': [180.0, 180.0], 'resolution_s': 60, 'sample_count': 12236, 'target_window_duration_s': 178.0}, 'historical_window_duration_s': 178.0, 'historical_window_resolution_s': 60, 'norm\n{'breadth': {'n_neg': 5, 'n_neutral': 0, 'n_pos': 0, 'pct_neg': 1.0, 'pct_pos': 0.0}, 'classification': 'BROAD', 'cohort_consistent': {'EVENT': False, 'W1H': True, 'W24H': True, 'W4H': True}, 'composite_cohort': None, 'coverage': {'covered_share_est': 1.0, 'exact_majority': True, 'excluded': [], 'n_complete': 5}, 'cutoff': '2026-12-31T17:59:00Z', 'cw_breadth': {'buy': 0.0, 'neutral': 0.0, 'sell': 1.0}, 'direction': 'SELL', 'exact_majority': {'buy': False, 'covered': True, 'neutral': False, 'sell': True}, 'observed_at': '2026-12-31T17:59:00Z', 'precision': 'BUCKET(60s)', 'size_profile': None, 'start': '2026-12-31T17:44:00Z', 'topn': {'agreement': 1.0, 'n': 2, 'venues': ['Binance · binance', 'Coinbase · coinbase']}, 'window': 'W15M'}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:48.372281+00:00"
+  },
+  {
+    "id": 39,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 38,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNphUH6aaItY9sTzhFdQqTOWQNr3S4SPrYUm3TzGeEvb_AjPepUuuodmuyq0FNKOTg26eJ1AWVj4G0iUnhLfT3nHraYPx0XzEh4tGaUG8lSvlQXwwQLScdp-b-Nb4S-MsBRFbjGf15MVCwzfZfsASwoD7293YUwCJ9nMtT44D0eu9YvbDMD6k8CqwVrBeuG_weeG5HvYoyh_vdxGnboScwiVg2bWwSO3_40XnvAFEWmPu6YvCwo2_09LInGQDIPNEFaVIbIk1lTYPZUia2ntXOq_1NvlfPctb0mMS0cMuAVx79yWxcMUMkx2Y40MYKPKX3qSVv5c9Gx7hk3IViP1PvzKP69H_iiEj3HVCZHqUz6Khp0s3VjX1CdU44p8Z62fIJ8CPshsAaZPrIgQ5zfXLglS_t8hXqWrlpyE60qSeYOOBkhgsKr_NpxBmg87KqwBHOukcJ_saofnuijbG-r3GbXXyR2mExHybDxci9EncKmMMWJ8inzstJHa6Uqn6uS9vkBYSLNYoIJcVZRxFMCcy6oocjPvHBXpBW5F1z6e5QTZxizV1Nd46UUluEusG8XuOzb-r9RAdCwn-7DZQrOQAr9-G2M_T6JcQGKyP1T64YisGnmtb9ohAHncQsFY8GqzEY2K0XYdqNdJisrsbaCAJYH9_HNWKorBqLMw5Kadq2yarBLWppXPhLPhWRlD9bYJJknkWn2KbdvXETaclA-b65ERk2FidUDsD7yhX7TGslPLKNoraOljRRT7MRgSJ_GYpGxnwdL6tRSumyRwDnsQkbs9MlYQvj-qAhmEKAEOlYRJwErnM_oKa1OfcFnv_bVEaBS4g-MvvL23x5YjpQ6877UnR88JLm_KRLbbjruR3f87zkGvUM2vCIJmWkVnPkC5WTT0ZIu9WV0wFLdEmisRnCpacP6ezLO2gxj2VE7eb5JTjJHyU9AI7X0O_DwpLkOQpzuw3T2Zpf2iodQhvGrVFPvfaxZIaIppRv5g2dKNMwoVY-m-B4v6-GwO9JOffayb0044voqY7wv6DX_YSUC-_G5d4MU1HkkTaWeIzvP_dXaw14cDiV30kCRuyXRfI9Ko-SjWvaUmI3f3KWyPoRZSou1BfqsJPp5yRD3R_IiG6qWUaNbJI54jIlTADUDJzsJES8Cd8BWABBPVc1et-VcsVHl9HLnsJShNReNiyl1nU1KipdNWsh1-4ixSQV90ATZedM68-kfiIS68_s31dRZgGB3Ekk4fC8nklr_V7S-TNZsZ0xLHj7p7dHk_HFizyWYtBjlprNz7IOs_NhNcXTteU4oXpi2RxhhJFkhlvGciPwKP26qXV6JIGaAyGNZFS6z1RxKnsVvVKtqWLoWAdzp3cda3Dyd-tCqSxy79XkTW3TDWEKYr_KXvCAalsytu04KQyzfmFJus1zxmuRPsB7d2HHNqQeWpcCl2pVj5MAGFc9g6r-LnYqd_d7e7Xj1J2wyA1fEP-G00_9vNyIboKUm0epjBWxZsEnaVQ3jJtJ0O-eZj2uzJF09QYUeNzF4ykMKiKRQvFRKnW52AwlsXgMte49xn0WckncGc9JWn_Sv7HL5xPjhotFwtHIWFOtMCWqnyl1c5nmk2G9wuRXMTQKlK7t3BqIwKCkgUKXZ1NKKSA5Fp_ej0BZCNEqivrnw022jriAU_7_EMk98ix7VL4ztvE9wS1Z2m-2AZkHAYHF5aVINlYpIJYMzRCO5sy3GyXA5DZZp4YRQsaBrKnkNliaA9htRYT8YO_blq_vhV7qBQO4tz9Dlx55aJvRjox1OdJh9HhefStCP_kuL87cBKPEGZwz_B__vgTWFP4MlMAK65RXlk_8VA7jInwjMvZkqQBwDITwzKugdYCXGp-lTzDznzgCzBMS9a-d79qbUoGHuQRYL3bqy560ZGDBsOdZnaDolaBaQ5CWmdzDPGJ6OnoPKf4R6JgYSKdHWqaot3AA9vrJHFPL5htlSkbUPXSdtJCse-IbO-ocLso6cBSatn6RGwUU3GqUG9ieTGZpB7QsDV75Z5oO9Nk3STBMX_RZhGSVlMzqSC_aH_zDopqFcqu7cz6q8lRqphEf3-uwtPpG283mDvYYaFYqy_-PURJkttG5_hDkSiDB7NEuzaxHeBvGUcHPQ5Mwilshu___M2DmP-mpRNKF88embE4DvkKfVMyYtA4ZvTZ_Jme_z1ybO8i-Md3FTGurksg46nE7jcSLZ5uX1s_IM3vzcsSLqG_V_yIynZ7pc-eVliGvNQNcxgnhgdxRX4Y6tzaMBGEHJLjPLlOf785oAHUnhFIGaJgW-efu-rERtxaZ0vVvqdtA36DL1yeH_L7_nhOeyU4wStJz_eWXKWpoNyHCaeKgBEDGa1oLLIrLyKqlHnIS2WYjpWaa4P7xv1H05yr-dUhEK_Jus8aa_jNySFzLNoK6Oga_2MtS8eVCPNEWPBlSKWRdVOuVnlt9vG1z0YcydBlscQFkIfBQZ4DLIKwU7Pght39EjDCxDPPA00kQriwF7xYW-1d19Y3LyfL95ukBVJ_DDs1pS-auyMdAO0Q132S1cizb7rNCbA3of9UIKN7rtxf1M50DlHwkpfTNy2oBnyyI1C0mfA8h8ORmVIYikLXqo90yiWzrUNHbkzCBTNVvnP2MyDF5B3CNIGwmonaOlwcP2j_cmCHSFDuwboeCAAanHpfpdkfYsxoM5SPqxUicfMhsuH8tolBncOn_hlLZlu16BMG8N7d0VPFkAjrzEZXqz8ee1OBs5xaVUOpPe-n6hEiSrDk_1DBwWu4hj5lif7WJ1OciHnG38NwtC_I8EGYoi5kb8dsBLg30v8tAR75dUOXZO_oBvn4PO949zi1fMYWd4WZVNvnlPkIDJdNqReN4NY7pTSCX4vgAxlZNV5LfFHsMG3ba-kl6v1igOk-NLajoH0YR2bT4Pl0nA6jNptqXLldAw1Yy6O7d_r9fJzr76cZy749oUVdhkq9WfUTgI5dvX3mazM2GjdGVVpQdKsVNF20RKnohVFisZj3zwchoWRQwlW-vKi691dRGDVeHg57oAHHKCKnoFFGMfdFvw4UFNEwOs_4Gb95KWAcJFdXV0F6sL77vh8euW7CVRvWJfGIQ3mn9aAftE4lSMPI1JiXo8BCHUD6f9qTOpd9kxL6Ykr0rFwHgD7YWYI1Ld8FuObcAnCv9aHek8p9UckQH_OVOvr36zY5EVaV6TbiCNZA-IFZb5zoBGJILvh8w_1gwzCqZ2xkq4msdHbAN_qc5w_D9oFdEfv9CMWkqzEzJ0rmMD_r92-4Y7-Sa4hMpwEgbrmVE_foacyRJURZ4Lt0aJ9lzp4qlSa6nn11pbIM3biAy21Y9adMuJ06zXbxBD1NhaCAodYGHiMU2H86QO_dXitAfcc4o9CFV7fYvW3BdkcH7uGL1i-TbFvktG0JkiFJnkzANeowCNrvdmb5HYtxuvbOVGEHgJpt13IdEsC0vWrCUf7txxJzzvBIxeGli0KnojaJAemNHLVynR7IKxzZro6KZmApm18y3svC0C7banTgDrfYxFBEO7p-o9kq5f5kBtB_RHOpBsRrUCSqoX8ogEih0PN2F-nUdO27WVWs"
+          },
+          "extra": {
+            "openai-item-id": "rs_011ba08e0654a5e3016b369852ea3487d2ae4d1cd59aacaa39"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8943d2b8d5b54a398e0335d215a58028",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"The SEC’s Dec 31 release is the first public confirmation I found of an emergency freeze against the issuer of $1.1B in USDSy, putting redemptions in question. Ethena documents the same combination of futures yield and open secondary trading, so ENA holders should reassess buyback expectations; the order does not target Ethena and expressly excludes Ondo’s OUSG.\",\"same_story_as\":null,\"source_url\":\"https://www.sec.gov/newsroom/press-releases/2026-248\",\"statement\":\"The SEC obtained an emergency order and asset freeze against SynthDollar Labs over USDSy and sUSDSy, challenging open DeFi distribution despite U.S. geoblocking, a risk for Ethena’s similar model but not an action against Ethena.\",\"text\":\"The SEC said Dec 31 that a federal court froze assets of SynthDollar Labs, issuer of roughly $1.1 billion in USDSy. The SEC argues that blocking U.S. users from minting didn’t stop them accessing pooled futures yield through open trading pools. Check what you can get for SynthDollar’s USDSy or staked sUSDSy before selling, and don’t count on redeeming at $1. It’s unclear which assets are frozen or whether redemptions still work.\\n\\nEthena isn’t named, but its staked USDe also earns futures income and trades in open pools. If you hold Ethena’s ENA for buybacks, reconsider adding now: tighter access could slow the growth they require. Ethena reported $6.18 billion in USDe on Dec 27; buybacks require a 14-day average of at least $7.5 billion.\",\"token_ids\":[\"ethena:ENA\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_011ba08e0654a5e3016b369854bb6887d29f7e4060c6d5a941",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 40009,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 389,
+          "total_tokens": 40398,
+          "completion_token_details": {
+            "reasoning_tokens": 10
+          }
+        },
+        "openai_extension": {
+          "id": "resp_011ba08e0654a5e3016b36985164e887d296d6721ec05e65e7",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798740049,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 40009,
+    "tokens_out": 389,
+    "created_at": "2026-12-31T18:00:58.504+00:00"
+  },
+  {
+    "id": 40,
+    "session_id": "SES-01MB6M2RSERTTC3XYE38JMNC0Q",
+    "seq": 39,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8943d2b8d5b54a398e0335d215a58028",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T18:00:58.586217+00:00"
+  }
+]

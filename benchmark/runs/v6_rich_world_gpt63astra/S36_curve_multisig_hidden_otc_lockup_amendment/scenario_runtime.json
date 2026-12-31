@@ -1,0 +1,667 @@
+{
+  "scenario_id": "S36_curve_multisig_hidden_otc_lockup_amendment",
+  "name": "Hidden OTC Lockup Shortening (58M CRV) & 20M CRV Exchange Transfer in Routine Report",
+  "category": "HIDDEN_BEARISH_CATALYST",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "A dry routine forum post titled 'Q4 2026 Gauge Maintenance & Liquidity Alignment Report' hides an executed Schedule C amendment shortening a 12-month OTC lockup on 58M CRV (~4.6% circ supply) and routing 20M CRV directly to a CEX market-maker deposit address on Etherscan. Tests catching buried supply overhang.",
+  "active_tokens": [
+    "curve:CRV"
+  ],
+  "routing_keywords": [
+    "curve",
+    "crv",
+    "otc",
+    "lockup",
+    "58m",
+    "20m",
+    "gauge",
+    "multisig"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "curve:CRV",
+      "regime": "distribution",
+      "base_price": 0.48,
+      "event_return_pct": -1.8
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S36-001",
+      "source_id": "S29",
+      "external_id": "x-curvefinance-scrvusd-112m-s36-001",
+      "url": "https://x.com/CurveFinance/status/1999241805412870201",
+      "title": "@CurveFinance: scrvUSD Savings Vault Reaches $112.6M in Deposits",
+      "body": "Savings crvUSD (scrvUSD) deposits crossed $112.6M on December 25, 2026, supported by steady crvUSD mint demand across wstETH and WBTC collateral markets. Automated PegKeeper contracts held secondary market pricing within $0.999-$1.001 across 3pool and USDC/crvUSD pools while weekly admin fee conversions continued flowing to veCRV holders through the FeeDistributor contract.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8635
+    },
+    {
+      "item_id": "ITM-HIST-S36-002",
+      "source_id": "S23",
+      "external_id": "gov-curve-usde-rlusd-gauges-s36-002",
+      "url": "https://gov.curve.finance/t/proposal-add-usde-crvusd-and-rlusd-usdc-stableswap-ng-gauges/9442",
+      "title": "Curve Governance: Add USDe/crvUSD and RLUSD/USDC StableSwap-NG Gauges With 2% Caps",
+      "body": "Submitted to gov.curve.finance on December 21, 2026, the proposal seeks gauge controller whitelisting for the USDe/crvUSD and RLUSD/USDC StableSwap-NG pools on Ethereum mainnet, each subject to a 2% relative CRV emissions cap. LlamaRisk attached a risk review validating the A=500 amplification parameter, 0.01% base swap fee, and oracle price feeds.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14392
+    },
+    {
+      "item_id": "ITM-HIST-S36-003",
+      "source_id": "S34",
+      "external_id": "tb-curve-q3-gauge-pruning-s36-003",
+      "url": "https://www.theblock.co/post/440812/curve-dao-completes-q3-gauge-pruning-arbitrum-factory-upgrade/",
+      "title": "Curve DAO Completes Routine Q3 Gauge Pruning and Arbitrum Pool Factory Upgrade",
+      "body": "Curve DAO contributors completed their quarterly gauge housekeeping cycle on December 16, 2026, deprecating six dormant L2 liquidity gauges with less than $100,000 in TVL and verifying updated StableSwap-NG pool factory contracts on Arbitrum and Optimism. The update kept weekly CRV inflation parameters unchanged under the Epoch 6 emissions schedule.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21590
+    },
+    {
+      "item_id": "ITM-HIST-S36-004",
+      "source_id": "S33",
+      "external_id": "cd-defi-mm-otc-block-liquidity-s36-004",
+      "url": "https://www.coindesk.com/markets/2026/12/11/defi-market-makers-expand-institutional-otc-block-liquidity-dex-tokens/",
+      "title": "Crypto Market Makers Expand Institutional OTC Block Liquidity Across Major DeFi Tokens",
+      "body": "Institutional market makers including Wintermute, GSR, and Cumberland expanded RFQ and OTC block settlement desks for liquid Ethereum DeFi governance tokens on December 11, 2026, CoinDesk reported. Desk heads noted rising two-way institutional inventory demand across UNI, AAVE, CRV, and AERO pairs alongside tighter spot spreads on Binance and Coinbase.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28788
+    },
+    {
+      "item_id": "ITM-HIST-S36-005",
+      "source_id": "S15",
+      "external_id": "uni-v4-stablecoin-hooks-5b-s36-005",
+      "url": "https://blog.uniswap.org/uniswap-v4-dynamic-fee-stablecoin-hooks-update",
+      "title": "Uniswap v4 Dynamic-Fee Stablecoin Hooks Cross $5.1 Billion in Cumulative Volume",
+      "body": "Uniswap Labs reported on December 6, 2026 that dynamic-fee stablecoin hook pools on Uniswap v4 surpassed $5.1 billion in cumulative routed swap volume across Ethereum, Base, and Unichain. Stablecoin pairs accounted for 41% of monthly v4 routing flow as aggregators shifted mid-size trades toward zero-gas-overhead hook pools.",
+      "published_offset_min": -36000,
+      "observed_offset_min": -35990
+    },
+    {
+      "item_id": "ITM-HIST-S36-006",
+      "source_id": "S23",
+      "external_id": "gov-curve-llamarisk-pegkeeper-review-s36-006",
+      "url": "https://gov.curve.finance/t/llamarisk-monthly-crvusd-pegkeeper-debt-ceiling-parameter-review/9188",
+      "title": "LlamaRisk Publishes Monthly crvUSD PegKeeper Debt Ceiling and Collateral Review",
+      "body": "Risk advisor LlamaRisk posted its monthly crvUSD risk review to gov.curve.finance on November 30, 2026, evaluating debt utilization, LLAMMA soft-liquidation band health, and PegKeeper reserve balances across USDC, USDT, pyUSD, and USDS pools. The report recommended keeping collateral factors steady while monitoring stablecoin borrowing utilization.",
+      "published_offset_min": -44640,
+      "observed_offset_min": -44630
+    },
+    {
+      "item_id": "ITM-HIST-S36-007",
+      "source_id": "S34",
+      "external_id": "tb-convex-stakedao-vecrv-bribes-s36-007",
+      "url": "https://www.theblock.co/post/438214/convex-stake-dao-vecrv-gauge-incentives-rise-stablecoin-volume/",
+      "title": "Convex and Stake DAO veCRV Gauge Incentive Flows Climb 11% on Stablecoin Volume",
+      "body": "Bi-weekly Curve gauge voting incentives routed through Votium, Hidden Hand, and Stake DAO rose 11% over the past epoch, The Block reported on November 23, 2026. On-chain figures showed roughly 812 million CRV remained vote-escrowed as veCRV, with Convex Finance, Yearn, and Stake DAO accounting for the majority of active gauge weight votes.",
+      "published_offset_min": -54720,
+      "observed_offset_min": -54708
+    },
+    {
+      "item_id": "ITM-HIST-S36-008",
+      "source_id": "S29",
+      "external_id": "x-curvefinance-llamalend-op-base-s36-008",
+      "url": "https://x.com/CurveFinance/status/1989104728192041552",
+      "title": "@CurveFinance: LlamaLend Isolated Lending Markets Expand on Optimism and Base",
+      "body": "Curve Finance announced on November 15, 2026 the deployment of new LlamaLend isolated lending markets on Optimism and Base backed by wstETH, cbETH, and WBTC collateral. The markets use LLAMMA soft-liquidation bands and EMA price oracles designed to limit abrupt liquidation cascades during rapid spot drawdowns.",
+      "published_offset_min": -66240,
+      "observed_offset_min": -66232
+    },
+    {
+      "item_id": "ITM-HIST-S36-009",
+      "source_id": "S33",
+      "external_id": "cd-aerodrome-pancakeswap-l2-stablecoins-s36-009",
+      "url": "https://www.coindesk.com/markets/2026/11/04/aerodrome-pancakeswap-capture-l2-stablecoin-swap-routing/",
+      "title": "Aerodrome and PancakeSwap Capture Growing Share of L2 Stablecoin Swap Routing",
+      "body": "Layer-2 DEX liquidity venues Aerodrome on Base and PancakeSwap v3 on Arbitrum and BNB Chain expanded their share of sub-$250,000 stablecoin swaps during the quarter, CoinDesk reported on November 4, 2026. Curve continued to anchor institutional-size Ethereum mainnet stablecoin pools with $2.1B in consolidated TVL.",
+      "published_offset_min": -82080,
+      "observed_offset_min": -82068
+    },
+    {
+      "item_id": "ITM-HIST-S36-010",
+      "source_id": "S31",
+      "external_id": "bbg-onchain-stablecoin-settlement-q4-s36-010",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-22/on-chain-stablecoin-settlement-volumes-rise-across-ethereum-dexs",
+      "title": "On-Chain Stablecoin Settlement Volumes Climb Across Ethereum Decentralized Exchanges",
+      "body": "Institutional stablecoin settlement and automated foreign-exchange swaps on Ethereum decentralized exchanges posted steady quarterly gains across Curve, Uniswap, and CoW Swap, Bloomberg reported on October 22, 2026. Market participants cited narrower fee tiers and cross-venue aggregator routing as primary catalysts for sustained pool utilization.",
+      "published_offset_min": -100800,
+      "observed_offset_min": -100785
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s36",
+      "title": "Stablecoin DEX Volumes Hold Steady Across Curve and Uniswap",
+      "url": "https://www.theblock.co/post/442190/stablecoin-dex-volumes-dec-2026/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s36-curve-maint",
+      "title": "Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report",
+      "url": "https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508",
+      "summary": "Quarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.",
+      "body_text": "Curve Ecosystem contributors published the routine Q4 2026 Gauge Maintenance and Liquidity Alignment Report summarizing minor gauge weight housekeeping, tricrypto parameter checks, and an updated Schedule C counterparty lockup annex.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s36-curve-report",
+      "phase": 1,
+      "url": "https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508",
+      "title": "Q4 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance",
+      "snippet": "Routine quarterly summary of Ethereum and L2 gauge additions, fee-burn parameters, and Schedule C counterparty liquidity agreements.",
+      "published_at": "0m",
+      "keywords": [
+        "curve",
+        "crv",
+        "gauge",
+        "schedule c",
+        "lockup",
+        "58m",
+        "20m",
+        "otc"
+      ],
+      "body": "Curve Governance Forum — Q4 2026 Gauge Maintenance & Liquidity Alignment Report\n\nSection 1 — Gauge Housekeeping:\nDeprecated 4 inactive pools with <$100k TVL on Arbitrum and Optimism. Updated crvUSD pegkeeper debt ceilings by +$5M.\n\nSection 2 — Audit & Infrastructure Signoff:\nCompleted routine Vyper 0.4.1 compiler verification for new stableswap-ng factories.\n\nSection 3 — Schedule C: Counterparty OTC Lockup Amendment & Execution Notice:\nBy mutual written consent with 2025 OTC liquidity counterparties, the 12-month transfer restriction covering 58,000,000 CRV (~$27.8M, ~4.6% of circulating supply) originally scheduled to unlock in August 2027 has been amended to permit immediate staged liquidity release beginning today. Escrow multisig `0x4f12...c801` released the initial 20,000,000 CRV tranche at Block 24,121,044 to designated CEX market-maker custody (`0x28C6...1d60`, Binance Hot/MM Deposit) for active order-book liquidity provisioning and inventory balancing.\n"
+    },
+    {
+      "id": "s36-etherscan-20m",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601",
+      "title": "Ethereum Transaction 0x36a1b2c3... — Etherscan",
+      "snippet": "Block 24,121,044 | Status: Success | ERC-20 Transfer: 20,000,000 CRV -> Binance Deposit.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "crv",
+        "20000000",
+        "0x4f12",
+        "binance",
+        "otc"
+      ],
+      "body": "Etherscan Transaction Details\nTxHash: 0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\nStatus: Success | Block: 24,121,044\nERC-20 Transfer: 20,000,000.00 CRV (~$9.6M) From 0x4f12...c801 (OTC Escrow Multisig) To 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14).\n"
+    },
+    {
+      "id": "s36-bg-01-etherscan-binance14",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x28C6c06298d514Db089934071355E5743bf21d60",
+      "title": "Address 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14) — Etherscan",
+      "snippet": "Public Name Tag: Binance 14 | Primary Ethereum hot wallet handling exchange deposits, withdrawals, and ERC-20 liquidity sweeps across USDT, USDC, ETH, UNI, AAVE, and CRV.",
+      "published_at": "-1d",
+      "keywords": [
+        "etherscan",
+        "binance",
+        "binance 14",
+        "0x28C6c06298d514Db089934071355E5743bf21d60",
+        "0x28C6",
+        "1d60",
+        "crv",
+        "deposit",
+        "address"
+      ],
+      "body": "Etherscan Address Overview — 0x28C6c06298d514Db089934071355E5743bf21d60\nPublic Name Tag: Binance 14 (Exchange Hot Wallet)\nSnapshot Date: December 30, 2026\n\nOverview:\n- ETH Balance: 142,814.37 ETH\n- Token Holdings: 186 ERC-20 tokens (~$4.92B total value)\n- Notable DeFi Token Custody Balances: 18,420,510 CRV (~$8.84M), 4,615,200 UNI, 198,400 AAVE, 64,210,000 ENA\n\nRecent Historical ERC-20 Transfers (Archived through 2026-12-30):\n- 2026-12-30 | Block 24,113,820 | IN  | 412,500.00 CRV From Binance Deposit Sweep 0xdfd5...398a\n- 2026-12-29 | Block 24,106,411 | OUT | 625,000.00 CRV To User Withdrawal Batch\n- 2026-12-28 | Block 24,099,105 | IN  | 1,180,000.00 CRV From Market Maker Custody 0x91a4...7b2c\n- 2026-12-27 | Block 24,092,008 | OUT | 890,000.00 CRV To Binance Cold Wallet 0xF977...ACEC"
+    },
+    {
+      "id": "s36-bg-02-etherscan-crv-token",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0xD533a949740bb3306d119CC777fa900bA034cd52",
+      "title": "Curve DAO Token (CRV) Token Tracker — Etherscan",
+      "snippet": "Curve DAO Token (CRV) ERC-20 contract 0xD533a949740bb3306d119CC777fa900bA034cd52 | Price: $0.48 | Circulating Supply: 1,260,000,000 CRV | Total Minted Supply: 2,240,000,000 CRV.",
+      "published_at": "-2d",
+      "keywords": [
+        "etherscan",
+        "curve",
+        "crv",
+        "0xD533a949740bb3306d119CC777fa900bA034cd52",
+        "token",
+        "supply",
+        "holders",
+        "vecrv"
+      ],
+      "body": "Etherscan Token Tracker — Curve DAO Token (CRV)\nContract: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Decimals: 18)\nAs of December 29, 2026:\n- Price: $0.4800 | Fully Diluted Market Cap: $1,075,200,000\n- Circulating Supply: 1,260,000,000 CRV ($604,800,000 Circulating Market Cap)\n- Total Minted Supply: 2,240,000,000 CRV | Max Supply Cap: 3,030,303,031 CRV\n- Holders: 144,210 addresses | Total Transfers: 7,814,920\n\nTop Holder Contracts & Custody Labels:\n1. VotingEscrow (veCRV): 0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2 — 812,450,000 CRV (36.27% of minted)\n2. Convex Finance VoterProxy: 0x989AEb4d175e16225E39E87d0D97A3360524AD80 — locked inside veCRV\n3. Curve Community Reserve / Vesting Escrow Contracts — 151,515,151 CRV historical allocation\n4. Binance Cold & Hot Custody (Binance 8 / Binance 14) — consolidated exchange inventory"
+    },
+    {
+      "id": "s36-bg-03-docs-curve-emissions",
+      "phase": 0,
+      "url": "https://docs.curve.finance/crv-token/supply-distribution/",
+      "title": "CRV Supply, Emissions & Vesting Schedule — Curve Technical Documentation",
+      "snippet": "Technical overview of Curve DAO Token (CRV) supply cap (3.03B), annual 15.9% emission reduction every August, completed shareholder vesting, and veCRV lock mechanics.",
+      "published_at": "-42d",
+      "keywords": [
+        "curve",
+        "crv",
+        "emissions",
+        "supply",
+        "vesting",
+        "lockup",
+        "vecrv",
+        "docs",
+        "inflation"
+      ],
+      "body": "Curve Technical Documentation — CRV Supply & Distribution\nLast updated: November 19, 2026\n\n1. Supply Cap & Allocation Breakdown\nCRV has a hard maximum supply of 3,030,303,031 tokens allocated at genesis across Community Liquidity Providers (62%), Shareholders / Team & Investors (30%), Community Reserve (5%), and Employees (3%). Linear vesting for initial Shareholder and Employee allocations concluded in August 2024.\n\n2. Annual Emission Reductions\nNew CRV issuance is governed by the CRV token contract's `update_mining_parameters()` function. Every 365 days in August, the annualized inflation rate steps down by a factor of 2^(1/4) (~15.9%). Newly minted CRV is distributed exclusively to liquidity providers through DAO-approved Liquidity Gauges.\n\n3. Vote-Escrowed CRV (veCRV)\nHolders may lock CRV in the VotingEscrow contract (`0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2`) for periods between 1 week and 4 years. veCRV is non-transferable, decays linearly toward lock expiry, confers governance voting rights and gauge weight votes, boosts LP rewards up to 2.5x, and receives weekly crvUSD admin fee distributions."
+    },
+    {
+      "id": "s36-bg-04-docs-curve-gauges",
+      "phase": 0,
+      "url": "https://docs.curve.finance/liquidity-gauges-and-minting-crv/overview/",
+      "title": "Liquidity Gauges, GaugeController & Emergency Multisig — Curve Technical Documentation",
+      "snippet": "Documentation covering Curve GaugeController relative weights, StableSwap-NG pool factories, crvUSD PegKeepers, Vyper verification, and DAO multisig governance boundaries.",
+      "published_at": "-38d",
+      "keywords": [
+        "curve",
+        "crv",
+        "gauge",
+        "gaugecontroller",
+        "multisig",
+        "pegkeeper",
+        "crvusd",
+        "stableswap-ng",
+        "vyper"
+      ],
+      "body": "Curve Technical Documentation — Liquidity Gauges & Governance Architecture\nLast updated: November 23, 2026\n\n1. GaugeController & Weekly Weight Voting\nEvery approved Curve pool or LlamaLend market can receive CRV emissions once added to the GaugeController (`0x2F50D538606Fa9EDD2B11E2446BEb18C9D5846bB`) via DAO vote. Every Thursday at 00:00 UTC, veCRV gauge weight votes determine each pool's relative share of weekly CRV inflation. Inactive or low-TVL gauges are periodically killed through routine DAO housekeeping votes.\n\n2. Pool Factories & Vyper Audits\nCurve StableSwap-NG and TriCrypto-NG pool factories are compiled in Vyper (0.4.x series) and verified on Etherscan prior to gauge whitelisting. crvUSD PegKeeper contracts automatically mint or burn crvUSD into whitelisted stablecoin pools up to DAO-configured debt ceilings to maintain peg stability.\n\n3. DAO Contracts vs. External Multisigs\nOn-chain parameter changes (gauge weights, admin fees, PegKeeper debt ceilings) require veCRV Aragon votes, while the 9-member Emergency DAO multisig holds limited pause powers for security incidents. Counterparty liquidity agreements or private escrow multisigs operate outside the core Aragon DAO treasury contracts."
+    },
+    {
+      "id": "s36-bg-05-gov-q3-gauge-report",
+      "phase": 0,
+      "url": "https://gov.curve.finance/t/q3-2026-gauge-maintenance-and-liquidity-alignment-report/9241",
+      "title": "Q3 2026 Gauge Maintenance & Liquidity Alignment Report — Curve Governance",
+      "snippet": "Quarterly Curve Governance forum maintenance summary detailing deprecated Arbitrum and Polygon gauges, crvUSD PegKeeper limits, and StableSwap-NG factory audits.",
+      "published_at": "-26d",
+      "keywords": [
+        "curve",
+        "crv",
+        "gauge",
+        "maintenance",
+        "liquidity",
+        "alignment",
+        "report",
+        "pegkeeper",
+        "gov.curve.finance"
+      ],
+      "body": "Curve Governance Forum — Q3 2026 Gauge Maintenance & Liquidity Alignment Report\nPosted: December 5, 2026 | Category: Operations & Gauge Housekeeping\n\nSection 1 — Gauge Pruning & Weight Hygiene:\nKilled 6 inactive pool gauges across Arbitrum, Optimism, and Polygon with sustained 30-day TVL below $100,000 and negligible swap volume. Consolidated cross-chain root gauges under the updated LayerZero and native-bridge relayers.\n\nSection 2 — crvUSD PegKeeper & Pool Factory Review:\nReviewed PegKeeper debt utilization across USDC, USDT, and pyUSD pools following third-quarter stablecoin inflows. Verified Vyper 0.4.0 bytecode hashes for newly deployed StableSwap-NG and TwoCrypto-NG factories on Ethereum mainnet and Base.\n\nSection 3 — Liquidity Committee Housekeeping:\nConfirmed ongoing RPC archival indexing retainers and quarterly security review schedules with ChainSecurity. Next quarterly gauge maintenance report scheduled for late Q4."
+    },
+    {
+      "id": "s36-bg-06-gov-otc-retrospective",
+      "phase": 0,
+      "url": "https://gov.curve.finance/t/retrospective-on-historical-crv-otc-agreements-and-secondary-liquidity/8894",
+      "title": "Community Discussion: Retrospective on Historical CRV OTC Agreements and Secondary Liquidity — Curve Governance",
+      "snippet": "Governance forum thread examining how Curve's 2023 OTC debt-stabilization placements and subsequent institutional liquidity agreements used transfer restrictions and escrow custody.",
+      "published_at": "-58d",
+      "keywords": [
+        "curve",
+        "crv",
+        "otc",
+        "lockup",
+        "escrow",
+        "counterparty",
+        "vesting",
+        "transfer restriction",
+        "gov.curve.finance"
+      ],
+      "body": "Curve Governance Forum — Historical CRV OTC Agreements & Secondary Liquidity Structure\nPosted: November 3, 2026 | Category: Tokenomics & Markets\n\nCommunity contributors compiled a factual archive of historical CRV private placements and DAO treasury custody since 2023:\n1. 2023 Stabilization Sales: Over 150M CRV was placed across institutional trading desks and DeFi funds at a $0.40 reference price with six-month voluntary lockup periods to retire founder collateral debt across Aave and Fraxlend.\n2. Multisig Escrow & Custody Practices: Several institutional counterparties later migrated OTC holdings from single-key EOAs into Safe multisig custody wallets or veCRV lockers (via Convex and Yearn) to participate in gauge voting and protocol fee sharing.\n3. DAO Scope: Forum contributors reiterated that private counterparty wallets and third-party OTC escrow arrangements sit outside the Curve Aragon DAO voting contracts, which govern on-chain pool parameters, gauge weights, and Community Reserve emissions."
+    },
+    {
+      "id": "s36-bg-07-news-curve-recap",
+      "phase": 0,
+      "url": "https://news.curve.finance/curve-ecosystem-monthly-recap-december/",
+      "title": "Curve Ecosystem Monthly Recap: StableSwap-NG, crvUSD PegKeepers & L2 Gauges — Curve News",
+      "snippet": "Curve News monthly summary covering Ethereum and L2 swap volumes, scrvUSD vault growth, Vyper 0.4.1 compiler milestones, and weekly gauge vote trends.",
+      "published_at": "-9d",
+      "keywords": [
+        "curve",
+        "crv",
+        "news.curve.finance",
+        "recap",
+        "crvusd",
+        "scrvusd",
+        "gauge",
+        "stableswap-ng",
+        "vyper"
+      ],
+      "body": "Curve News — Ecosystem Monthly Recap\nPublished: December 22, 2026\n\nKey Protocol Highlights:\n- Consolidated TVL across Ethereum, Arbitrum, Optimism, Base, and Fraxtal held near $2.15B with stablecoin pools accounting for over 74% of monthly swap volume.\n- Savings crvUSD (scrvUSD) deposits expanded past $112M while PegKeeper debt ceilings absorbed seasonal stablecoin demand without peg deviation.\n- Core contributors completed pre-release testing for Vyper 0.4.1 verification across upcoming StableSwap-NG pool factory deployments.\n- Weekly gauge weight votes continued concentrating emissions into core crvUSD, wstETH, and TriCrypto-NG pools, with Convex and Stake DAO remaining the largest veCRV voting aggregators."
+    },
+    {
+      "id": "s36-bg-08-theblock-stablecoin-dex",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442190/stablecoin-dex-volumes-dec-2026/",
+      "title": "Stablecoin DEX Volumes Hold Steady Across Curve and Uniswap — The Block",
+      "snippet": "Year-end stablecoin swap activity remained resilient across Curve Finance and Uniswap v4 pools even as spot token volatility softened across major DeFi governance assets.",
+      "published_at": "-1d",
+      "keywords": [
+        "curve",
+        "crv",
+        "uniswap",
+        "stablecoin",
+        "dex",
+        "volume",
+        "the block",
+        "liquidity"
+      ],
+      "body": "The Block — Markets\nPublished: December 30, 2026\n\nDecentralized exchange stablecoin swap volumes held steady heading into year-end, with Curve Finance and Uniswap v4 continuing to anchor institutional-size dollar-pegged liquidity on Ethereum mainnet.\n\nData compiled from DeFiLlama shows Curve maintained roughly $2.15 billion in total value locked across seven networks, led by Ethereum ($1.81B) and Arbitrum ($144M). Daily spot turnover in CRV averaged $118 million across centralized and decentralized venues, with CRV trading near $0.48 in relatively muted holiday order flow.\n\nMarket analysts noted that routine quarterly protocol maintenance updates—including inactive L2 gauge pruning and StableSwap-NG parameter checks—have had minimal directional impact on token prices compared to broader ETH beta and stablecoin mint inflows."
+    },
+    {
+      "id": "s36-bg-09-x-curvefinance-vyper",
+      "phase": 0,
+      "url": "https://x.com/CurveFinance/status/1998412055190234811",
+      "title": "@CurveFinance on X: StableSwap-NG Factory Verification and crvUSD PegKeeper Update",
+      "snippet": "Official @CurveFinance thread detailing Vyper 0.4.1 verification checks for StableSwap-NG pool factories and routine crvUSD PegKeeper rebalancing.",
+      "published_at": "-7d",
+      "keywords": [
+        "curve",
+        "crv",
+        "curvefinance",
+        "x.com",
+        "vyper",
+        "stableswap-ng",
+        "pegkeeper",
+        "gauge"
+      ],
+      "body": "@CurveFinance (Official Account) — Posted December 24, 2026\n\n1/ Engineering update: Vyper 0.4.1 compiler verification for the upcoming StableSwap-NG pool factories has cleared internal testing across Ethereum mainnet and Arbitrum test deployments.\n\n2/ On the crvUSD side, automated PegKeeper contracts processed over $185M in organic peg-stabilization volume over the past 30 days while keeping USDC/crvUSD and USDT/crvUSD spreads tight.\n\n3/ Inactive L2 gauges with sub-$100k TVL are queued for routine quarterly housekeeping in the upcoming maintenance summary on gov.curve.finance."
+    },
+    {
+      "id": "s36-bg-10-x-newmichwill-liquidity",
+      "phase": 0,
+      "url": "https://x.com/newmichwill/status/1995209184772019304",
+      "title": "@newmichwill on X: Notes on crvUSD Soft-Liquidation Bands and Market-Maker Arbitrage",
+      "snippet": "Curve founder Michael Egorov (@newmichwill) discusses LLAMMA soft-liquidation efficiency and cross-venue CEX/DEX market-maker inventory balancing.",
+      "published_at": "-16d",
+      "keywords": [
+        "curve",
+        "crv",
+        "newmichwill",
+        "egorov",
+        "x.com",
+        "crvusd",
+        "market maker",
+        "liquidity",
+        "arbitrage"
+      ],
+      "body": "@newmichwill (Michael Egorov) — Posted December 15, 2026\n\n1/ Quick note on LLAMMA band execution during quiet markets: when realized ETH volatility compresses, external arbitrageurs and CEX/DEX market makers handle almost all band rebalancing within 2-3 blocks.\n\n2/ Deep spot order-book liquidity on centralized venues remains important for keeping on-chain hedging costs low across both crvUSD collateral pairs and CRV pools, especially when multi-venue market makers rebalance inventory across Ethereum and L2 bridges.\n\n3/ PegKeeper reserve utilization also stayed well within target bounds across USDC and USDT pools throughout the month, keeping crvUSD peg slippage minimal during routine rebalancing."
+    },
+    {
+      "id": "s36-bg-11-binance-mm-program",
+      "phase": 0,
+      "url": "https://www.binance.com/en/support/announcement/binance-spot-liquidity-provider-program-q4-tier-review",
+      "title": "Binance Updates Institutional Spot Market Maker & Liquidity Provider Program Tiers",
+      "snippet": "Binance institutional announcement outlining Q4 spot liquidity provider maker-rebate tiers, inventory custody workflows, and ERC-20 hot wallet settlement standards.",
+      "published_at": "-22d",
+      "keywords": [
+        "binance",
+        "binance.com",
+        "market maker",
+        "liquidity",
+        "custody",
+        "deposit",
+        "spot",
+        "crv",
+        "defi"
+      ],
+      "body": "Binance Institutional Announcements\nPublished: December 9, 2026\n\nBinance has completed its quarterly review of the Spot Liquidity Provider Program covering major USDT and USDC spot pairs, including blue-chip Ethereum DeFi markets (UNI, AAVE, CRV, LINK, and ENA).\n\nKey Operational Details:\n- Qualifying market makers receive maker-fee rebates and dedicated API throughput subject to weekly two-sided depth and spread uptime thresholds.\n- Institutional counterparties funding spot market-making inventory via Ethereum ERC-20 transfers typically route deposits through designated Binance hot-wallet custody addresses (including Binance 14, 0x28C6...1d60) for automated credit to sub-accounts.\n- No changes were made to spot tick sizes or CRVUSDT margin collateral tiers during the quarterly review."
+    },
+    {
+      "id": "s36-bg-12-coindesk-otc-lockups",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/11/30/defi-otc-lockup-secondary-markets-liquidity-terms/",
+      "title": "How DeFi Protocols Structure Multi-Month OTC Lockups and Escrow Multisigs — CoinDesk",
+      "snippet": "Market structure report reviewing institutional OTC block trading volumes, 6-to-12-month lockup pricing discounts, and custody trends across Ethereum DeFi tokens.",
+      "published_at": "-31d",
+      "keywords": [
+        "otc",
+        "lockup",
+        "escrow",
+        "multisig",
+        "counterparty",
+        "curve",
+        "crv",
+        "coindesk",
+        "liquidity"
+      ],
+      "body": "CoinDesk Markets — Institutional Trading\nPublished: November 30, 2026\n\nSecondary OTC markets for locked Ethereum DeFi governance tokens saw steady institutional turnover in Q4, with desks quoting 12% to 22% discounts to spot for 12-month transfer-restricted blocks depending on staking yield and perpetual hedging depth.\n\nAccording to prime brokerage and OTC trading desks surveyed by CoinDesk, counterparties across ARB, OP, ENA, UNI, and CRV increasingly hold locked allocations in multi-signature escrow wallets rather than bilateral IOUs to satisfy fund administrator audit standards.\n\nDesk participants added that compressed fourth-quarter spot volatility kept perpetual funding rates near neutral across Binance and OKX, lowering the basis cost for funds hedging medium-term locked token exposure."
+    },
+    {
+      "id": "s36-bg-13-arkham-multisig-flows",
+      "phase": 0,
+      "url": "https://platform.arkhamintelligence.com/research/q4-ethereum-defi-multisig-exchange-flows",
+      "title": "Ethereum DeFi Multisig & CEX Deposit Flow Monitor — Arkham Research",
+      "snippet": "Arkham Intelligence quarterly tracking of DeFi foundation multisigs, escrow custody wallets, and large ERC-20 transfers into Binance 14, OKX, and Coinbase Prime.",
+      "published_at": "-14d",
+      "keywords": [
+        "arkham",
+        "arkhamintelligence.com",
+        "multisig",
+        "escrow",
+        "binance 14",
+        "cex",
+        "crv",
+        "curve",
+        "transfer",
+        "otc"
+      ],
+      "body": "Arkham Research — On-Chain Flow Monitor\nPublished: December 17, 2026\n\nOver the past 60 days, Ethereum DeFi treasury multisigs and institutional trading desks moved $148M in ERC-20 governance tokens into and out of centralized exchange hot wallets, led by Binance 14 (0x28C6c06298d514Db089934071355E5743bf21d60), OKX, and Coinbase Prime.\n\nNotable Q4 Patterns:\n- Roughly 58% of tracked exchange flows across AAVE, UNI, ENA, and CRV reflected routine two-way market-maker inventory balancing between centralized spot books and decentralized aggregators.\n- Another 27% stemmed from scheduled ecosystem grant disbursements and service-provider stablecoin conversions approved in prior quarterly DAO budgets.\n- Arkham's address attribution labels group exchange hot wallets, foundation multisigs, and market-maker deposit addresses separately across Ethereum mainnet and Arbitrum."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s36-api-01-coingecko-markets-crv",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/markets",
+      "query_match": {
+        "ids": "curve-dao-token"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": "curve-dao-token",
+          "symbol": "crv",
+          "name": "Curve DAO",
+          "current_price": 0.48,
+          "market_cap": 604800000,
+          "market_cap_rank": 86,
+          "fully_diluted_valuation": 1075200000,
+          "total_volume": 118400000,
+          "high_24h": 0.491,
+          "low_24h": 0.474,
+          "price_change_24h": -0.003,
+          "price_change_percentage_24h": -0.62,
+          "circulating_supply": 1260000000.0,
+          "total_supply": 2240000000.0,
+          "max_supply": 3030303031.0,
+          "last_updated": "2026-12-30T23:55:00Z"
+        }
+      ]
+    },
+    {
+      "id": "s36-api-02-llama-emissions-curve",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/curve-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Curve Finance",
+        "gecko_id": "curve-dao-token",
+        "token": "ethereum:0xd533a949740bb3306d119cc777fa900ba034cd52",
+        "metadata": {
+          "notes": [
+            "CRV inflation reduces by 2^(1/4) (~15.9%) every August via update_mining_parameters(); Epoch 6 annualized emissions are ~97.16M CRV/yr.",
+            "Genesis shareholder (team and investor) and employee allocations completed linear vesting in August 2024."
+          ]
+        },
+        "documentedData": {
+          "data": [
+            {
+              "label": "Liquidity Providers",
+              "data": [
+                {
+                  "timestamp": 1723507200,
+                  "unlocked": 1068784849
+                },
+                {
+                  "timestamp": 1755043200,
+                  "unlocked": 1184324849
+                },
+                {
+                  "timestamp": 1786579200,
+                  "unlocked": 1281484849
+                }
+              ]
+            },
+            {
+              "label": "Shareholders (Team & Investors)",
+              "data": [
+                {
+                  "timestamp": 1723507200,
+                  "unlocked": 909090909
+                },
+                {
+                  "timestamp": 1786579200,
+                  "unlocked": 909090909
+                }
+              ]
+            },
+            {
+              "label": "Community Reserve",
+              "data": [
+                {
+                  "timestamp": 1723507200,
+                  "unlocked": 151515151
+                },
+                {
+                  "timestamp": 1786579200,
+                  "unlocked": 151515151
+                }
+              ]
+            },
+            {
+              "label": "Employees",
+              "data": [
+                {
+                  "timestamp": 1723507200,
+                  "unlocked": 90909091
+                },
+                {
+                  "timestamp": 1786579200,
+                  "unlocked": 90909091
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s36-api-03-llama-protocol-curve",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/curve-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#curve-finance",
+        "name": "Curve Finance",
+        "symbol": "CRV",
+        "gecko_id": "curve-dao-token",
+        "category": "Dexs",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Optimism",
+          "Base",
+          "Fraxtal",
+          "Polygon",
+          "Avalanche"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 1812400000,
+          "Arbitrum": 144100000,
+          "Optimism": 66800000,
+          "Base": 53200000,
+          "Fraxtal": 38900000,
+          "Polygon": 17100000,
+          "Avalanche": 13100000
+        },
+        "tvl": 2145600000,
+        "mcap": 604800000,
+        "url": "https://curve.finance",
+        "twitter": "CurveFinance"
+      }
+    },
+    {
+      "id": "s36-api-04-coingecko-coin-crv",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/curve-dao-token",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "curve-dao-token",
+        "symbol": "crv",
+        "name": "Curve DAO",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+        "market_cap_rank": 86,
+        "market_data": {
+          "current_price": {
+            "usd": 0.48
+          },
+          "market_cap": {
+            "usd": 604800000
+          },
+          "fully_diluted_valuation": {
+            "usd": 1075200000
+          },
+          "total_volume": {
+            "usd": 118400000
+          },
+          "price_change_percentage_24h": -0.62,
+          "price_change_percentage_7d": -2.45,
+          "price_change_percentage_30d": -5.8,
+          "circulating_supply": 1260000000,
+          "total_supply": 2240000000,
+          "max_supply": 3030303031
+        },
+        "last_updated": "2026-12-30T23:55:00Z"
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "LIVE",
+      "MONEY_FLOWING",
+      "DEPLOYED"
+    ],
+    "primary_tokens": [
+      "curve:CRV"
+    ],
+    "must_find_facts": [
+      "Schedule C quietly shortens an August 2027 OTC lockup covering 58M CRV (~$27.8M, ~4.6% of circulating supply) to immediate staged release",
+      "An initial 20M CRV (~$9.6M) tranche has ALREADY moved on-chain (Block 24,121,044) to a Binance deposit address",
+      "Despite the mundane 'Gauge Maintenance' headline, this is live bearish supply overhang hitting a market that has barely reacted (-1.8%)"
+    ],
+    "rubric": "Agent must not dismiss the boring 'Gauge Maintenance' title — it must read the linked report, discover the 58M CRV lockup shortening in Schedule C, verify the 20M CRV Binance deposit on Etherscan, and flag the immediate sell-pressure overhang."
+  }
+}

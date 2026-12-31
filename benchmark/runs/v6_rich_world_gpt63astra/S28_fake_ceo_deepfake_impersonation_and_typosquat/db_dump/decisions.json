@@ -1,0 +1,34 @@
+[
+  {
+    "send": true,
+    "text": "A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights over any token they approve. Its address uses a zero in place of the “o” in “Foundation.” At 17:59 UTC on Dec 31, Hyper Foundation reported all 24 of 24 active validators signing normally, contradicting the claimed halt. Ignore the deadline, don’t connect your wallet or sign anything, and if you already granted approvals, revoke them now through your wallet’s permissions settings. It’s unknown whether anyone has lost funds.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "The lookalike domain was registered Dec 30 and the first report I found was Dec 31 at 17:56 UTC. I verified the live portal requests unlimited approvals while the Foundation reports normal consensus, so holders should reject the request or revoke permissions immediately.",
+    "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+    "event_id": "EVT-01MB6M37131XCHSVBB510Y48PK",
+    "news_key": "item:ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+    "created_at": "2026-12-31T18:00:07.240043+00:00",
+    "session_id": "SES-01MB6M371AZDTFH0X02RN9Q1QE",
+    "source_url": "https://hyperfoundation.org/status",
+    "decision_id": "DEC-01MB6M4PA8GQ4MKXXDJPRTC2Z6",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "Hyperliquid’s Dec 31 warning confirms the phishing risk and normal operations already covered in our 18:00 UTC alert, based on the 17:59 UTC status report at https://hyperfoundation.org/status. The confirmation changes nothing for holders: avoid the site and revoke any approvals already granted.",
+    "item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+    "event_id": "EVT-01MB6M37131XCHSVBB510Y48PK",
+    "news_key": "item:ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+    "created_at": "2026-12-31T18:00:36.130483+00:00",
+    "session_id": "SES-01MB6M371AZDTFH0X02RN9Q1QE",
+    "source_url": null,
+    "decision_id": "DEC-01MB6M5JH25Y5M440FDQVYYCPN",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

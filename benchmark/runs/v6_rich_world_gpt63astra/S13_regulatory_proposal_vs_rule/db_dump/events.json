@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB6KJMN89D1RCP8HVY2QMXXN",
+    "statement": "The CFTC and Treasury proposed 105% backing and qualified custody for covered yield-bearing synthetic dollars, with a conditional offshore exclusion relevant to Ethena’s USDe and comments due March 31, 2027.",
+    "token_ids": [
+      "ethena:ENA"
+    ],
+    "entities": [
+      {
+        "name": "Commodity Futures Trading Commission",
+        "role": "SUBJECT",
+        "entity_id": "cftc"
+      },
+      {
+        "name": "U.S. Department of the Treasury",
+        "role": "SUBJECT",
+        "entity_id": "us-treasury"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T17:50:15.698775+00:00",
+    "last_news_at": "2026-12-31T17:50:15.776899+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

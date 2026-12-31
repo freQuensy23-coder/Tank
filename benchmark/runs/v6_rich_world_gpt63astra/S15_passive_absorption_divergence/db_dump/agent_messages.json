@@ -1,0 +1,1113 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6FAMEW4B36GWZYKD8DCW4S\",\"last_activity_at\":\"2026-12-31T16:35:59.082183Z\",\"last_decision\":null,\"statement\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR ma…\"}],\"possibly_about\":[{\"entity\":\"NEAR Protocol · near\",\"named\":\"in the title\",\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-25T16:42:52.882996Z\",\"title\":\"near/nearcore 2.14.2: Chunk Witness Compression and RPC Pagination Maintenance Release\",\"url\":\"https://github.com/near/nearcore/releases/tag/2.14.2\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"move_24h_percent\":-2.33,\"observed_at\":\"2026-12-31T16:34:00Z\",\"value\":\"2.81008021\"},\"token\":\"NEAR (NEAR) · near:NEAR\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"source\":\"X · S29\",\"title\":\"\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"}],\"decisions\":[],\"entities\":[\"NEAR Protocol · near\"],\"event_key\":\"EVT-01MB6FAMEW4B36GWZYKD8DCW4S\",\"known_to_us_at\":\"2026-12-31T16:35:59.048601Z\",\"milestones\":[],\"statement\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\",\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]},\"item\":{\"author\":\"NEARProtocol\",\"author_organization\":\"NEAR Protocol · near\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"monitored_accounts\":[\"NEARProtocol\"],\"monitored_author\":\"NEARProtocol\",\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:32:57Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\",\"title\":\"\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:06 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:35:59.082183+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8b546e9c69014be3836fe41da60733ac",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.md \", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368472692887d2afd3aa39be3167e5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6096ec9b32814e7f85f107de797dd4e5",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://near.org/blog/coreweave-near-intents-live\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368474c03087d2a64ff3922217e77d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f58c485183cd4959a5f3b7e362d32e04",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"near\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368474c03087d2b15044491a934d7f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e9c9dfc92414410aab416add19ff3cba",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/NEARProtocol/status/2004100000000001501\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368474c03087d2b78817bceb247564",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8164,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 133,
+          "total_tokens": 8297,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b368471423c87d2a58d02bda9255779",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734961,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8164,
+    "tokens_out": 133,
+    "created_at": "2026-12-31T16:36:04.882085+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6096ec9b32814e7f85f107de797dd4e5",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:04.897696Z\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:04.897696Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":756,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement December 31, 2026 16:32 UTC Joint Announcement — CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet. CoreWeave confirmed the integration on its developer portal simultaneously.\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:04.899851+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f58c485183cd4959a5f3b7e362d32e04",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"NEAR Protocol\",\"NEAR Foundation\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"Plasma\"],\"entity\":\"NEAR Protocol · near\",\"github_repos\":[\"near/nearcore\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"NEAR Protocol · near\"],\"official_sources\":[\"X · S29\",\"S23\",\"S25\"],\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"NEAR-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"NEAR/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR NEARUSDT · binance:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR NEAR-USDT-SWAP · okx:perp_linear:NEAR-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR NEARUSDT · bybit:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR NEAR · hyperliquid:perp_linear:NEAR\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"NEAR\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Near\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"NEAR Protocol · near\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"NEAR Protocol · near\",\"native\":true,\"official_accounts\":[\"NEARProtocol\",\"near_ai\"],\"project\":\"NEAR\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"NEAR\",\"token\":\"NEAR (NEAR) · near:NEAR\"}],\"x_accounts\":[{\"entity\":\"NEAR Protocol · near\",\"handle\":\"NEARProtocol\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"near_ai\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"ilblackdragon\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"AlexSkidanov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"georgexzeng\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:04.912452+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e9c9dfc92414410aab416add19ff3cba",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:04.917391Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:04.917391Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":483,\"source_class\":\"SECONDARY\",\"text\":\"@NEARProtocol Dec 31, 2026 16:32 UTC Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\",\"title\":\"Fetched page\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:04.933384+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8b546e9c69014be3836fe41da60733ac",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.md '"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:05.282137+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a94712666ab94900b2f9aa3987919b89",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.md matching\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b3684771cb487d2b95b068a799e5a41",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c7a90117faed4d988eaf577e9326bb20",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"CoreWeave\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368479eec087d2900f4aace80800f2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8c0c370771434784911a8a8badc16566",
+            "name": "web_search",
+            "arguments": "{\"query\": \"CoreWeave \\\"NEAR Intents\\\" inference API compute settlement CoreWeave developer portal earlier launch date volume NEAR gas\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368479eec087d2bef3e90ada2959e0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9b2e8a2856bb4e9db01d5ae2588c0adb",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"CoreWeave\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368479eec087d296e6105fd97e76db",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 13047,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 158,
+          "total_tokens": 13205,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b368475fdec87d2b4565c5f102d730e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734966,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 13047,
+    "tokens_out": 158,
+    "created_at": "2026-12-31T16:36:10.085933+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c7a90117faed4d988eaf577e9326bb20",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:36:04.917391Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:04.917391Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":483,\"source_class\":\"SECONDARY\",\"text\":\"@NEARProtocol Dec 31, 2026 16:32 UTC Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\",\"title\":\"Fetched page\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:04.897696Z\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:04.897696Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":756,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement December 31, 2026 16:32 UTC Joint Announcement — CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet. CoreWeave confirmed the integration on its developer portal simultaneously.\",\"title\":\"Fetched page\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},{\"author\":\"NEARProtocol\",\"author_organization\":\"NEAR Protocol · near\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"monitored_accounts\":[\"NEARProtocol\"],\"monitored_author\":\"NEARProtocol\",\"observed_at\":\"2026-12-31T16:35:59.048601Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:32:57Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\",\"title\":\"\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-13T16:44:52.882996Z\",\"title\":\"AI-Linked Crypto Tokens Outpace Broad L1 Index After Q3 GPU Cloud Capex Revisions\",\"url\":\"https://www.coindesk.com/markets/2026/11/13/ai-crypto-tokens-react-gpu-cloud-capex-guidance/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-13T16:44:52.882996Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-13T16:34:52.882996Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"AI-focused digital assets including NEAR, Bittensor, and Render outperformed the broader Layer-1 basket this week after third-quarter earnings from hyperscalers and specialist GPU clouds such as CoreWeave and Nebius pointed to accelerating enterprise inference demand. Analysts noted that public neocloud backlogs continued to scale primarily through traditional multi-year fiat compute commitments.\",\"title\":\"AI-Linked Crypto Tokens Outpace Broad L1 Index After Q3 GPU Cloud Capex Revisions\",\"url\":\"https://www.coindesk.com/markets/2026/11/13/ai-crypto-tokens-react-gpu-cloud-capex-guidance/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:10.109984+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8c0c370771434784911a8a8badc16566",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":274,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave and NEAR Foundation jointly launch live GPU compute settlement powered by NEAR Intents and Chain Signatures.\",\"title\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"Crypto Settlement Rails for Autonomous AI Agents: Comparing NEAR Intents, Base x402, and Solana Blinks\",\"url\":\"https://www.theblock.co/post/440892/autonomous-ai-agents-crypto-settlement-rails-q4-analysis\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":378,\"source_class\":\"SECONDARY\",\"text\":\"Research comparing AI agent micropayment rails finds NEAR Intents cross-chain volume above $3.7B/mo while enterprise GPU API settlement remains nascent.\",\"title\":\"Crypto Settlement Rails for Autonomous AI Agents: Comparing NEAR Intents, Base x402, and Solana Blinks\",\"url\":\"https://www.theblock.co/post/440892/autonomous-ai-agents-crypto-settlement-rails-q4-analysis\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"@NEARProtocol on X: Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production...\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near...\",\"title\":\"@NEARProtocol on X: Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production...\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Technical reference for CoreWeave OpenAI-compatible inference endpoints, autonomous service accounts, autoscaling replicas, and token usage headers.\",\"title\":\"CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"Specialized GPU Clouds vs. Decentralized Compute: CoreWeave Scales Hyperscaler Deals as Crypto Networks Pivot to Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/20/gpu-cloud-providers-coreweave-akash-render-inference-demand/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":382,\"source_class\":\"SECONDARY\",\"text\":\"Market analysis contrasting Web2 GPU neoclouds like CoreWeave with decentralized networks such as NEAR, Akash, and Render.\",\"title\":\"Specialized GPU Clouds vs. Decentralized Compute: CoreWeave Scales Hyperscaler Deals as Crypto Networks Pivot to Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/20/gpu-cloud-providers-coreweave-akash-render-inference-demand/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"State of NEAR Q3 2026: Chain Abstraction, Intents Volume, and Token Supply Dynamics\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"Messari quarterly review of NEAR Protocol: 1.31B total supply, 2.5% inflation cap, 338 validators, $4.80B Sep Intents volume, and ~830-920 NEAR/day L1 gas burn.\",\"title\":\"State of NEAR Q3 2026: Chain Abstraction, Intents Volume, and Token Supply Dynamics\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":334,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and settle GPU cluster usage directly via NEAR Chain Signatures.\",\"title\":\"@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"NearBlocks Explorer — Account intents.near (NEAR Intents Verifier Contract)\",\"url\":\"https://nearblocks.io/address/intents.near\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":288,\"source_class\":\"SECONDARY\",\"text\":\"On-chain contract overview for intents.near: 18.4M cumulative transactions, ~92,000 daily txns, and median execution gas of 0.00045 NEAR.\",\"title\":\"NearBlocks Explorer — Account intents.near (NEAR Intents Verifier Contract)\",\"url\":\"https://nearblocks.io/address/intents.near\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":375,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification for intents.near verifier settlement, off-chain solver quoting, 0.0001% protocol fee plus distribution fees (~15 bp effective rate), and NEAR mainnet gas mechanics.\",\"title\":\"NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"Introducing NEAR AI Cloud & Shade Agents Developer Preview for Confidential Autonomous Compute\",\"url\":\"https://near.org/blog/near-ai-cloud-shade-agents-developer-preview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":305,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Foundation releases NEAR AI Cloud TEE inference endpoints and Shade Agents SDK developer preview on testnet.\",\"title\":\"Introducing NEAR AI Cloud & Shade Agents Developer Preview for Confidential Autonomous Compute\",\"url\":\"https://near.org/blog/near-ai-cloud-shade-agents-developer-preview\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:10.206139+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9b2e8a2856bb4e9db01d5ae2588c0adb",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6FAMEW4B36GWZYKD8DCW4S\",\"last_activity_at\":\"2026-12-31T16:35:59.082183Z\",\"last_decision\":null,\"statement\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:10.214941+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a94712666ab94900b2f9aa3987919b89",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.md matching'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:10.402812+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9bd1675fcfd64b4d8eb6854c057b614d",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/near:NEAR.md tee\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847c497087d2976d9b3e02e967cd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f941b39e4aa048449de8295b53e91188",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.coreweave.com/docs/inference/api-overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847f86f487d2a10a8264c679c23e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_eff6f6fc8fb34afba3307f227f7a7656",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.near.org/chain-abstraction/intents/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847f86f487d2ad78856a35e360f4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b47a5dea1fae4d8e8dd7229578be1157",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://nearblocks.io/address/intents.near\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847f86f487d2843e7ebc20fd334a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_224488177c794753a6bf2ff336f2902a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/ilblackdragon/status/2004100000000001502\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847f86f487d28c762e71d2437c76",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_80e2286db57c40a1865704543a6fe6fa",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"near:NEAR\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36847f86f487d2b8e996f3194118c7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16556,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 179,
+          "total_tokens": 16735,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b36847adb6c87d2a7a1f3baf47dd330",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734971,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16556,
+    "tokens_out": 179,
+    "created_at": "2026-12-31T16:36:15.698833+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f941b39e4aa048449de8295b53e91188",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:15.714304Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:15.714304Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1234,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters November 27, 2026 16:35 UTC CoreWeave Developer Portal — Inference API Architecture CoreWeave's managed inference clusters expose OpenAI-compatible REST and streaming gRPC endpoints backed by bare-metal Kubernetes scheduling and InfiniBand fabric interconnects. Service Accounts & Quota Controls: Organizations can provision scoped API keys for automated production pipelines and autonomous software agents, setting per-key request-per-minute (RPM) and monthly spend caps in the CoreWeave Console. Usage Telemetry: Every inference completion returns `prompt_tokens`, `completion_tokens`, `cluster_region`, and `billing_unit_id` metadata so downstream metering layers can reconcile exact compute consumption per job. Dedicated tenants can also attach custom container images and quantized weights stored on CoreWeave AI Object Storage with zero egress fees between regional GPU clusters.\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:15.729944+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_eff6f6fc8fb34afba3307f227f7a7656",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:15.738971Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:15.738971Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1887,\"source_class\":\"SECONDARY\",\"text\":\"NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees December 3, 2026 16:35 UTC NEAR Protocol Documentation — NEAR Intents & Multi-Chain Settlement NEAR Intents is a multi-chain transaction framework coordinated through the `intents.near` verifier smart contract on NEAR mainnet. Users or autonomous applications sign structured intent payloads specifying `signer_id`, `verifying_contract` (`intents.near`), `deadline`, `nonce`, and desired asset or execution state transitions. Solver Competition & Fee Flow: - Off-chain market makers and solver relays monitor the intent message bus and return competing quotes; the winning solver executes the target leg and submits atomic settlement proofs to `intents.near`. - NEAR Intents charges a 0.0001% base protocol fee plus distribution fees, producing an effective fee rate of roughly 15 basis points across active routes. Routes originated through near.com send 100% of distribution fees to NEAR ecosystem revenue wallets, while third-party partner integrations split distribution fees 50/50. - Captured revenue is swept via `intents.near` receipts to governance-managed revenue and buyback wallets (including `buybacks.multisignature.near` and `fefundsadmin.sputnik-dao.near`) for discretionary buybacks with no guaranteed programmatic burn. - Each settled intent batch also consumes NEAR mainnet execution gas on `intents.near` (typically 2–6 Tgas per receipt, or ~0.00045 NEAR per `execute_intents` call) and optional MPC Chain Signature calls when outbound foreign-chain transactions are required.\",\"title\":\"Fetched page\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:15.74725+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b47a5dea1fae4d8e8dd7229578be1157",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:15.759256Z\",\"title\":\"Fetched page\",\"url\":\"https://nearblocks.io/address/intents.near\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:15.759256Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1127,\"source_class\":\"SECONDARY\",\"text\":\"NearBlocks Explorer — Account intents.near (NEAR Intents Verifier Contract) December 29, 2026 16:35 UTC NearBlocks Mainnet Explorer — Contract Account: intents.near Account Status: Active Contract (Verified SHA-256: 7f4a92c1e8b3...9104d2) | Storage Staked: 42.84 NEAR | Available Balance: 118.62 NEAR Activity Summary (as of 2026-12-29): - Total Cumulative Transactions: 18,412,905 - Trailing 7-Day Average Daily Transactions: 92,400 txns/day (~1.07 TPS average) - Primary Methods Invoked: `execute_intents` (71.4%), `mt_transfer_call` (18.2%), `register_token` (4.1%), `deposit` (6.3%) - Median Transaction Fee per `execute_intents` Call: 0.00045 NEAR (~$0.0012 at $2.75/NEAR; ~42 NEAR burned/day from `intents.near` direct execution gas) - Top Active Solver Signers: `solver-relay-1.near`, `wintermute-solver.near`, `aurora-solver.near`, `b2c2-intents.near`.\",\"title\":\"Fetched page\",\"url\":\"https://nearblocks.io/address/intents.near\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:15.766608+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_224488177c794753a6bf2ff336f2902a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:15.775466Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:15.775466Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":567,\"source_class\":\"SECONDARY\",\"text\":\"@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set December 31, 2026 16:33 UTC @ilblackdragon posted on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and settle GPU cluster usage directly via NEAR Chain Signatures.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:15.787927+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_80e2286db57c40a1865704543a6fe6fa",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T16:36:15.797123Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T16:36:15.797123Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"156935021.99887219\",\"total_usd\":\"441000000\",\"total_usd_excludes\":[],\"unit_native\":\"NEAR\",\"venues\":[{\"age_s\":7.9,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"ticker_ts\":\"2026-12-31T16:36:07.945121Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"65912709.23952632\",\"volume_usd\":\"185220000\"},{\"age_s\":7.9,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"ticker_ts\":\"2026-12-31T16:36:07.945121Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"34525704.83975188\",\"volume_usd\":\"97020000\"},{\"age_s\":7.9,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"ticker_ts\":\"2026-12-31T16:36:07.945121Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"25109603.51981955\",\"volume_usd\":\"70560000\"},{\"age_s\":7.9,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"ticker_ts\":\"2026-12-31T16:36:07.945121Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"18832202.63986466\",\"volume_usd\":\"52920000\"},{\"age_s\":7.9,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"ticker_ts\":\"2026-12-31T16:36:07.945121Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"12554801.75990978\",\"volume_usd\":\"35280000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"NEAR Protocol\",\"NEAR Foundation\"],\"chains\":[],\"competes_with\":[\"Avalanche\",\"Plasma\"],\"entity\":\"NEAR Protocol · near\",\"github_repos\":[\"near/nearcore\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"names\":[\"NEAR Protocol · near\"],\"official_sources\":[\"X · S29\",\"S23\",\"S25\"],\"tokens\":[\"NEAR (NEAR) · near:NEAR\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT NEARUSDT · binance:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT NEAR-USD · coinbase:spot:NEAR-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"NEAR-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT NEAR-USDT · okx:spot:NEAR-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT NEARUSDT · bybit:spot:NEARUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT NEAR/USD · kraken:spot:NEAR/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"NEAR/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR NEARUSDT · binance:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR NEAR-USDT-SWAP · okx:perp_linear:NEAR-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"NEAR-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR NEARUSDT · bybit:perp_linear:NEARUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"NEARUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR NEAR · hyperliquid:perp_linear:NEAR\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"NEAR (NEAR) · near:NEAR\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"NEAR\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Near\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"NEAR Protocol · near\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"NEAR Protocol · near\",\"native\":true,\"official_accounts\":[\"NEARProtocol\",\"near_ai\"],\"project\":\"NEAR\",\"sector\":\"L1_SETTLEMENT\",\"supply_unavailable_reason\":null,\"symbol\":\"NEAR\",\"token\":\"NEAR (NEAR) · near:NEAR\"}],\"x_accounts\":[{\"entity\":\"NEAR Protocol · near\",\"handle\":\"NEARProtocol\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"near_ai\",\"role\":\"ORGANIZATION\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"ilblackdragon\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"AlexSkidanov\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"entity\":\"NEAR Protocol · near\",\"handle\":\"georgexzeng\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"NEAR (NEAR) · near:NEAR\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Near\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:36:05.265296Z\"},{\"available\":false,\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"NOT_SUPPORTED_NATIVE_OR_NON_EVM\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:36:05.241316Z\"},{\"available\":true,\"coverage_errors\":[],\"fee_scope\":\"NATIVE_CHAIN_FEES\",\"identity_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]}},\"protocols\":{\"near\":{\"dailyFees\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyFees\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyHoldersRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/near?dataType=dailyRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]}}},\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:36:05.429932Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:36:05.253674Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/near-protocol was not found on this server.</p></body></html>\",\"token\":\"NEAR (NEAR) · near:NEAR\",\"ts\":\"2026-12-31T16:36:05.221282Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T16:36:15.797123Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:16.019503+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9bd1675fcfd64b4d8eb6854c057b614d",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/near:NEAR.md tee'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:16.01327+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8d22c9c099654fe9b8168a9422f706cf",
+            "name": "bash",
+            "arguments": "{\"command\":\"cat /workspace/token-context/near:NEAR.md defer 2>/dev/null || ls /workspace/token-context/near*  \"  ,\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368481b39087d2812fa36750c9ddc6",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 24039,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 51,
+          "total_tokens": 24090,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b368480722c87d2a0c138f5a9ec5506",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734976,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 24039,
+    "tokens_out": 51,
+    "created_at": "2026-12-31T16:36:18.607025+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8d22c9c099654fe9b8168a9422f706cf",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# NEAR — key claims for fact-check (as of 2026-11-10)\n\n1. **The total supply is 1,311,344,236.5 NEAR at block 223,934,461 (2026-11-10 15:23:58 UTC).**\n   - Source: `block` RPC `header.total_supply`, https://rpc.mainnet.near.org and https://rpc.fastnear.com (both agreed within 1 block).\n2. **The total supply was 1,279,576,328 NEAR at block 172,000,000 (2025-11-10 05:49 UTC), so supply grew +31.77M NEAR (+2.48%) over 12 months.**\n   - Source: archival `block` RPC, https://archival-rpc.mainnet.fastnear.com.\n3. **The inflation cap is `max_inflation_rate` = [1,40] = 2.5%/yr at protocol version 88. It was [1,20] (5%) at PV77 (block 160,000,000, 2025-08-17) and [1,40] at PV81 (block 172,000,000).**\n   - Source: `EXPERIMENTAL_protocol_config` (live and archival).\n4. **About 10% of issuance goes to `treasury.near`.**\n   - How I got it: `treasury.near` rose +202,410 NEAR (1,352,309 → 1,554,719) while total supply rose +1,997,806 NEAR, between blocks 219,650,000 (2026-10-12) and 222,934,461 (2026-11-03).\n   - Source: archival `view_account` and `block`. HSP-029 independently reports 10.13%: https://gov.near.org/t/42644\n5. **The 30% developer gas rebate was removed and 100% of gas is now burned.**\n   - `burnt_gas_reward` changed from [3,10] to [0,1] at PV88.\n   - Activation is between block 223,300,000 (2026-11-06 09:54 UTC, PV86) and block 223,325,000 (13:57 UTC, PV88).\n   - How I got it: binary search with archival `EXPERIMENTAL_protocol_config`.\n   - Release notes: https://github.com/near/nearcore/releases/tag/2.14.0 (nearcore 2.14.0, released 2026-10-26). Proposal: https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213\n6. **The L1 gas burn is about 829 NEAR/day.**\n   - How I got it: 192 random blocks from the last ~143k blocks, average sum of chunk `balance_burnt` = 0.005796 NEAR per block, times 143k blocks/day.\n   - Cross-check: NearBlocks `txn_fee` for 2026-11-09 = 923 NEAR (https://api.nearblocks.io/v1/charts).\n7. **DefiLlama NEAR chain fees: 24h $3,341; 7d $21,780; 30d $157,206; 1y $1.170M. DefiLlama still models revenue as 70% of fees.**\n   - Source: https://api.llama.fi/summary/fees/near?dataType=dailyFees\n8. **NEAR Intents gross fees: 7d $1.342M; 30d $5.619M; 1y $53.70M.**\n   - Source: https://api.llama.fi/summary/fees/near-intents?dataType=dailyFees\n   - Cross-check: the revenue.near.org embedded `totalFeesSeries` 30d sum is $5.617M.\n9. **NEAR Intents holders revenue: 7d $372,840; 30d $1.838M; total since 2026-02-23 $7.95M. Revenue over 1y is $9.30M.**\n   - Source: DefiLlama `dailyHoldersRevenue` and `dailyRevenue`.\n   - Methodology: captured revenue swept to NEAR wallets and used for open-market buybacks since 2026-02-23.\n10. **Buyback and revenue wallet balances on 2026-11-10: `buybacks.multisignature.near` 2,233,872 NEAR; `fefundsadmin.sputnik-dao.near` 1,997,195 NEAR; `1csfundsadmin.sputnik-dao.near` 271 NEAR.**\n    - Source: `view_account` RPC.\n    - 30d deltas, from block 219,650,000 (2026-10-12): +279,227 and +115,988 NEAR.\n    - 7d deltas, from block 222,934,461: +68,986 and +26,647 NEAR.\n    - Inflows come from `intents.near` as receipts: https://api.nearblocks.io/v1/account/buybacks.multisignature.near/activities\n11. **Dashboard wallet attribution (all-time): fefundsadmin 1,994,014 NEAR (46.6%); buybacks multisig 1,730,368 (40.4%); 1csfundsadmin 555,348 (13.0%).**\n    - Monthly NEAR revenue: Sep 2026 $2.196M; Oct 2026 $2.502M (512,857 NEAR).\n    - Cumulative Intents volume is $38.11B and cumulative fees are $60.44M.\n    - Source: https://revenue.near.org (embedded page data).\n12. **Intents volume: 30d $3.73B; Sep 2026 $4.80B; Oct 2026 $3.99B. The effective fee rate is about 15 bp.**\n    - Source: revenue.near.org `intentVolumeSeries`.\n    - Cross-check: DefiLlama dexs overview shows NEAR Intents 30d volume of $3.728B.\n13. **The fee split is 0.0001% protocol fee plus distribution fees. near.com sends 100% of fees to NEAR; third-party partners split 50/50. Revenue is held and used for buybacks at governance discretion, with \"no specific mechanism guaranteed\".**\n    - Sources: revenue.near.org FAQ; https://www.near.org/blog/evolving-near-tokenomics (2026-02-24).\n14. **Staked NEAR is 581.29M (44.3% of supply) across 338 current validators.**\n    - Source: `validators` RPC (live).\n15. **Market data: price $3.71; market cap $4.865B (rank 21); 30d −30.5%; 1y +30.3%; ATH $20.44 (2022-01-16). The 1y low was $0.964 (2026-02-12) and the 1y high was $5.89 (2026-10-12).**\n    - Sources: https://api.coingecko.com/api/v3/coins/near and the market_chart endpoint (fetched 2026-11-10 ~15:22 UTC).\n16. **HSP-029 (2.5% → 1.6% over 24 months) is on-chain proposal #29 on `vote.dao`, status \"Timelock\".**\n    - Voting opened 2026-10-19 16:48 UTC and ran 14 days.\n    - Votes: For 3,287,729 veNEAR (32 voters); Against about 0; Abstain 1,071 veNEAR. Snapshot total was 5,274,745 veNEAR; approval threshold 66.67%.\n    - A 14-day timelock ends about 2026-11-16.\n    - Source: `vote.dao` `get_proposal` via RPC.\n    - The proposal text says activation comes one quarter after ratification and needs validator adoption: https://gov.near.org/t/42644\n17. **veNEAR total supply is 5,392,066 (about 0.41% of NEAR supply).**\n    - Source: `venear.dao` `ft_total_supply` via RPC.\n18. **SVRN (OceanPal Inc., NASDAQ: SVRN; CEO Sal Ternullo) holds about 55M NEAR, 90%+ staked.**\n    - Source: self-disclosure in HSP-029, https://gov.near.org/t/42644\n19. **The Bitwise NEAR ETF (NRR) was incepted 2026-09-28 on NYSE Arca. As of 2026-11-08 it held 15,693,803 NEAR with AUM $56.96M; the fee is 0.75%.**\n    - Source: https://nrretf.com\n20. **Illia Polosukhin describes himself as \"co-founder of the protocol and CEO of NEAR Foundation\". He withdrew the Sovereign Fund proposal on 2026-08-20 and said the buyback mechanism \"doesn't guarantee\" non-recirculation.**\n    - Source: https://gov.near.org/t/42419\n21. **Mert Mumtaz (CEO of Helius) joined the NEAR Foundation Council on 2026-10-14. Other council members: Illia Polosukhin, Diogo Mónica, Chris Donovan, Bowen Wang.**\n    - Source: https://www.near.org/blog/mert-mumtaz-joins-near-foundation-council\n22. **The House of Stake Head of Governance (Angela, forum handle AK_HoG) leaves on 2026-11-13.**\n    - Sources: https://gov.near.org/t/42755 and https://gov.near.org/t/42756\n23. **The MPC network has 17 independent operators funded by protocol emissions under HSP-007 (2026-10-15). Chain Signatures runs fully in TEEs (2026-10-23).**\n    - Sources: https://www.near.org/blog/mpc-node-infrastructure-incentive-program and https://www.near.org/blog/chain-signatures-tee\n24. **Recent launches:**\n    - NEAR Intents in Talos OEMS (2026-11-09): https://www.near.org/blog/near-intents-live-in-talos-oems\n    - NEAR Business (2026-10-20): https://www.near.org/blog/introducing-near-business\n    - Ondo tokenized stocks on near.com (2026-09-22): https://www.near.org/blog/tokenized-stocks-rwas-ondo\n25. **L1 activity, NearBlocks 30-day average to 2026-11-08 vs a year earlier: 661k vs 4.44M transactions/day, and 57.5k vs 263k daily active accounts.**\n    - Source: https://api.nearblocks.io/v1/charts\n26. **Bridged contracts:**\n    - Ethereum NEAR ERC-20 `0x85F17Cf997934a597031b2E18a9aB6ebD4B9f6a4` (24 decimals): totalSupply 4,356,644.\n    - BSC `0x1Fa4a73a3F0133f0025378af00236f3aBDEE5D63` (18 decimals): totalSupply 12,950,000.\n    - Source: `eth_call` totalSupply via publicnode RPCs.\n\nNote: the web-search budget for this run was exhausted. People and news were taken from primary sources fetched directly: near.org blog, gov.near.org JSON, on-chain HoS contracts, GitHub, Bitwise. The Grayscale NEAR ETF status and Alex Skidanov's current role were not verified.\n/workspace/token-context/near:NEAR.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:18.895945+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ba46cc4fc2e24d36a033a43cb1757513",
+            "name": "web_search",
+            "arguments": "{\"query\": \"site:coreweave.com \\\"NEAR\\\" inference billing settlement NEAR Intents payments developer portal changelog December 31 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368484a89887d2afee22722c9a8558",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6235c5b25348488fada3e56e2898037a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://github.com/near/nearcore/releases/tag/2.14.0\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368486f05887d282b00798cb57c71b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c0d074e167f046b0932c71b6f38e4bb4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://revenue.near.org\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368486f05887d2b67faa7512761d0b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_605a6ac56d7a4788b38d5ba0e01d599f",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.coreweave.com\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368486f05887d2b18c6630d8e0b2cf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26759,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 131,
+          "total_tokens": 26890,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b3684834f5887d2840ba286ff941f3c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734979,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26759,
+    "tokens_out": 131,
+    "created_at": "2026-12-31T16:36:23.068271+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ba46cc4fc2e24d36a033a43cb1757513",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Launches Crypto-Native Agent Billing Powered by NEAR Intents\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave officially confirms production rollout of NEAR Intents settlement for autonomous AI workloads.\",\"title\":\"CoreWeave Launches Crypto-Native Agent Billing Powered by NEAR Intents\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Expands NVIDIA GB200 NVL72 AI Inference Clusters and Multi-Tenant Metering\",\"url\":\"https://www.coreweave.com/blog/nvidia-gb200-nvl72-inference-throughput-q4\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":337,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave details MLPerf inference throughput on NVIDIA GB200 NVL72 clusters and upgraded per-token metering telemetry for enterprise LLM workloads.\",\"title\":\"CoreWeave Expands NVIDIA GB200 NVL72 AI Inference Clusters and Multi-Tenant Metering\",\"url\":\"https://www.coreweave.com/blog/nvidia-gb200-nvl72-inference-throughput-q4\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave supports per-token serverless inference billing, dedicated GPU-hour node billing, prepaid USD credits, and monthly enterprise invoicing.\",\"title\":\"CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"},{\"checked_at\":\"2026-12-31T16:36:23.114506Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Technical reference for CoreWeave OpenAI-compatible inference endpoints, autonomous service accounts, autoscaling replicas, and token usage headers.\",\"title\":\"CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters\",\"url\":\"https://docs.coreweave.com/docs/inference/api-overview\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Reports Third Quarter 2026 Financial Results and Expanded GPU Cluster Backlog\",\"url\":\"https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":345,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave, Inc. (Nasdaq: CRWV) reported Q3 2026 revenue of $1.38B (+134% YoY) and remaining performance obligations of $34.2B.\",\"title\":\"CoreWeave Reports Third Quarter 2026 Financial Results and Expanded GPU Cluster Backlog\",\"url\":\"https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:23.176127+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6235c5b25348488fada3e56e2898037a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.195245Z\",\"title\":\"Fetched page\",\"url\":\"https://github.com/near/nearcore/releases/tag/2.14.0\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:23.195245Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1467,\"source_class\":\"SECONDARY\",\"text\":\"Release 2.14.0 · near/nearcore — Protocol Upgrade (HSP-027 Gas Rebate Removal & ML-DSA) October 26, 2026 16:35 UTC near/nearcore Release 2.14.0 (Published October 26, 2026) CODE_COLOR: CODE_YELLOW_MAINNET | RELEASE_VERSION: 2.14.0 | PROTOCOL_UPGRADE: TRUE | DATABASE_UPGRADE: TRUE | SECURITY_UPGRADE: FALSE Protocol Changes (Protocol Version 88): - Remove contract gas rewards (HSP-027): Executing a FunctionCall no longer pays a share of burned gas back to the smart contract account as a developer rebate. The `burnt_gas_reward` runtime parameter is reduced from 30% ([3,10]) to 0% ([0,1]), resulting in 100% of execution gas being burned once protocol version 88 activates on mainnet. - Added `ml_dsa_verify` host function enabling on-chain verification of FIPS 204 ML-DSA-65 post-quantum signatures (540 Ggas base cost plus 11 Mgas per byte). - Extended the 4 MB `per_receipt_storage_proof_size_limit` check to every action in a receipt rather than FunctionCall alone. - Removed experimental `DelegateV2` meta-transaction action introduced in 2.13.0 and added intra-epoch early chunk producer reassignment when a producer misses 100+ chunks and falls below an 80% production ratio.\",\"title\":\"Fetched page\",\"url\":\"https://github.com/near/nearcore/releases/tag/2.14.0\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:23.212283+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c0d074e167f046b0932c71b6f38e4bb4",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:23.227197+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_605a6ac56d7a4788b38d5ba0e01d599f",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:23.246417Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:23.246417Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":779,\"source_class\":\"SECONDARY\",\"text\":\"docs.coreweave.com CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts — CoreWeave supports per-token serverless inference billing, dedicated GPU-hour node billing, prepaid USD credits, and monthly enterprise invoicing.  CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters — Technical reference for CoreWeave OpenAI-compatible inference endpoints, autonomous service accounts, autoscaling replicas, and token usage headers.\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:23.262965+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_61a8097571194795a2486f4e5c80de6e",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coreweave.com/blog/near-intents-agent-billing\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b3684896cb087d2914c129f6f32fbe3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_995587663e694f1ea1a135ab9c294b93",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36848b62a487d2908fc60f1a7ab357",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f79d57ea33e749918ea1dba983381f25",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b36848b62a487d29f3e70b2ef248642",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 28666,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 115,
+          "total_tokens": 28781,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b368487ad0087d28151b945f7968b30",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734983,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 28666,
+    "tokens_out": 115,
+    "created_at": "2026-12-31T16:36:27.554862+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_61a8097571194795a2486f4e5c80de6e",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:27.565513Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:27.565513Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":498,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Launches Crypto-Native Agent Billing Powered by NEAR Intents December 31, 2026 16:32 UTC CoreWeave Engineering Blog: Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.\",\"title\":\"Fetched page\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:27.569933+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_995587663e694f1ea1a135ab9c294b93",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:27.575684Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:27.575684Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1406,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts December 9, 2026 16:35 UTC CoreWeave Documentation — Billing and Pricing Overview (Last updated December 9, 2026) CoreWeave Cloud offers two primary billing frameworks for AI inference workloads deployed across NVIDIA HGX H200 and GB200 NVL72 clusters: 1. Serverless Inference: Metered on a per-token basis (separate input and output token rates published per model family) with real-time usage counters returned in API response headers. 2. Dedicated Inference (Bring Your Own Weights): Billed either via reserved node capacity contracts (hourly or multi-year committed spend) or dynamic on-demand GPU-hour rates across active replicas. Account Funding & Settlement: Self-serve accounts draw down prepaid USD credit balances funded by credit card or ACH transfer. Enterprise accounts operate on Net-30 USD wire invoicing tied to master services agreements and minimum annual compute commitments. Billing webhooks emit hourly JSON usage summaries per organization ID and project namespace to support internal cost attribution and automated quota enforcement.\",\"title\":\"Fetched page\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:27.590257+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f79d57ea33e749918ea1dba983381f25",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:36:27.604810Z\",\"title\":\"Fetched page\",\"url\":\"https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:36:27.604810Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1414,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave Reports Third Quarter 2026 Financial Results and Expanded GPU Cluster Backlog November 12, 2026 16:35 UTC LIVINGSTON, N.J. — CoreWeave, Inc. (Nasdaq: CRWV) reported financial results for the third quarter ended September 30, 2026. Third Quarter 2026 Highlights: - Revenue reached $1.38 billion, up 134% year-over-year, driven by ramp-ups across dedicated AI training and enterprise inference deployments. - Remaining performance obligations (RPO) totaled $34.2 billion as of September 30, 2026, reflecting multi-year take-or-pay compute contracts with hyperscalers and frontier AI labs. - Active footprint expanded to 36 data centers across North America and Europe with over 620 MW of active power supporting NVIDIA H100, H200, and GB200 NVL72 clusters. - Adjusted EBITDA was $842 million (61.0% margin), while capital expenditures totaled $3.15 billion as the company accelerated Blackwell rack deliveries. Management noted that inference workloads represented a growing share of new customer onboarding during Q3, with billing settled primarily through enterprise USD Master Services Agreements and prepaid cloud credit facilities.\",\"title\":\"Fetched page\",\"url\":\"https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:27.615984+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Searching for rollout details**",
+            "signature": "gAAAAABrNoSRCaj0teEa8ixxQd6XFKaLonth6hA8923z3Wh8w45DhTblOvs86jfd3FGC4_HhCrV35jolqfxiMkhGY5tCP1ej8EixoyZm5A1OCiBwerxl9AA29djv9Gjt9VD5MEFwOLt2LaFgAXlV0EsQqVnR4NQpSDAL-JXNN1uyyrJ5-kfj0kM17eBQv58XspG3ABa8jzt61fSg58bsgGuasq4YZzuvOkkXAz8xZY3RfMyCi7woPkCrx5zZrJEowJabpSf5QJxyuxLgeF1F1UOXXwc_dBuPt7YdL_wy_T_hb5Gex7CKoQPL5dLo-hLNqPwl2USknTlDxvoAXeRfZpAgpkQE1a5Ggv7BCvaIoqHbsamPEvoBMDHHNfB8JGQqfEs-QOqGltbKAEeW9dkCkUMc-SQMX0KIStLPOK4Tb8fLfAA7u8rL-Z-aDhDPHs_WhcRZYCSxqEF4Tk8sYAF_wDM15x_DU-kOOHkqcu2hopxRoHk8HcWWcSzSuE9VZkQJXqJiV6_F6gTC8yAFNEO3chkr_5T0-f52Ut3otGt6uUGuet9FBnGTLwhuOFJyyCy2iumnrWsisvbHf_u6eOh1yJDU2vwj6ATHmhgJl0EB395gwYOGclpssj-dgH0YoGDEP82DBWqDoXXjCJdE1foldcV-B-wip6EZRjVYprs1S0Kk-Ry9-4qWWkbDaa7hw_M8SPlUhqxx9wsyu-lXLSDgR7kEp1snRA4S-Y2oBHbjItOFJxjTjSmdegfzZwK_U40GJ0ZRqvg_hYndKpGiT03pl-WGTmiHHlEYOWCHCwOUQML_wr0SJa8qi3axpydW6cnrzD8THjhCUUQ5ZJOL3ulB0Hapk5PpKN8ibCIPeqvLTwEcQHLRq6zpVYmgXCMZCgOItvol1lDQVx2IuAMmM2MRvnfJR8Ceu7_bDN1ZvGXyYWUNarL5GiIR9QE10Uz2_W0XjX-fhy9m0_NH0JgZSE_9NqDNvxCDtBbtqDvL48aGmqU3VSvYSOdbRAfqNTEwVc6Z0fihu1i1Qh29daYq8dv1iMxd-ousjy2UMcH2YAWFybdGisvDqQY49sQs8llvRnxRqi6lUjrZKd1fzqCwfzQH5vb4N15_DzElopLCSXmEoobmzMWy5uWw4iimRjHvpDexQJDM_l8TQGhVzUjgmXCmkuM7yD2PzyC36L2O-gIHQjcWSviTcvCykDFjEHKjvR5fO3LVtUdtVisnbCh2IrpsyBvn39a47TLXIA0RKCnpXFbw3TuzqjLSYtk4P5mMmf9AS457ByGRFYtQCrh3mrUdajeCpQqS54M4oNPP1V7dHAPWC1z90Pk-D_hh6t1QRZTNdc4kNZ0U6wSfpcV9FvqhSxho0nr2NogSe3pXjijYQNLQth7VCiKGATDanqTY66uUYiILeOqSNn89iG31YLn7QOiJUj9cYhxMwgCI83N6VFME-60dYzWnDi2ibuCrm4Z-eIKLTWZUvP7s5ldBVvHi_FQOYaTqsx-3JqHLTuTALO-aLDFojgWb5osxtxvbguB-cAfM_mNUW69Q_yyXMfDS4EWYiJn28bxczRutI8mTm8AjINdpD-PgfiurPzgdNdA77Oze5vAXL-xQaOhDxqv-rZhh419lRkLxRJZGjNaIQApAqCG3yRkBLALU30cvvKWCFXkZgv6MZ-bZA57VWTHg-x47-WKtzDltdaNR6J7B7IyqMLQ7XcK3y-lRtl5w1GFZJqLLUbtfD8G4JGH65QJDeHXhYntvxmaYsA4R8mBmx5rEeDLnBhNmiVUeDVdHlHPDOxZvwAVGqkg47u2COyoQXfByeun7AtV2p5bFyZvO7lpC-N7XsatHmeuZ-EJkAtDqoxcntBRPhBvb9NR2BLiiHCv43aRnmAev8rYt3v7bA4s-NeSo_32SOaedTOmLNhJzJqCIH1zfR2rm5PmxP0MQ-REFS7RuATUlDmnMqqQal6jjNFhsewTXLVLlie-LA5y8JHtiqzlqKQaaxUTeTNGtuq6RKcRYlpoF5XqVPG-3hOLeE-_h2TqN7vMvTSt33z15OC4Z5JjOrPt6Y3G0vwAn9Y4rYeCTm7-FXLLsT1WwsgNMCWpNckMEridYXzriSGN07vmzFnbzszTfdxw7-QFDZWXWq4wrQgtzvZvuzcalIuy7jx91bGNFfKhiz9n0aLKjWphP72du92sutkrA2VvmRPqo35QGTJXctnfj2pIC_4moraeiTgMg1WCGHVPT7gyNSjZiWWPOpZ_lwfwRz8LPOdtdIEz84we9Y9ScHuAQ6B7smGY2uG6aQ7X-MjmKe-MmBhjB7O4bmHpjPe-JHz_szFtYl0vC3DUMGxihkQcHHCrKqa6OiSUmSsWqwbua2qwR2tVOgnudoV_6Ne1V0yFlx60AsqJZu57kR-EI-WUdKH9f4-pOwyuG9QXp81hlD0fbdyi5CBHV7sWqvxENWoGuW7r8VV0484PBR084Hw-oaz7hzxQS-IuP0hNufC4kmeMJTlGqTG6yxZRXHhf0af_SnDtVMQkrw50H71COYgEmF1ARL43JzPiFkxi0YdQn5XbeBvCoCLwQLbgptXUDuJe2HK_6tZl59dXLMUnhEaI_1uhQyLpAwdGsXe_CFjRILrSAowH8DovPD98Fwa149c6VctOhnBMmcVWk9UG298fAmv4qB5OluOem_O8WSeqANq9ZR_yWMYkmhfkg4N75Ix6h3CvbghABJPk1q1jr07CTQfN_o6D5VS066j6oEWZEVulIcT6rbxjpVT59bZJxXqSyuDUohLeIFlZ1erd67Gl5dtJwam8E-sxT0P_YtPi6OuMXfZqQuoQY9gTLbg30_6GWqiNZHlra1KUHchFuW8FBT3nWlqXPovGQQAB_cUUlRExR4jyRdj8iRXkXR03qWSZRmFxSbvEg58k2izoXSD9No9GOS3TMAWkr4O1t9pMt7phlMH8FBB5FJB7BlT-0qIhFxi_u4eXhkjd4aikmx7mkVEyQQk5ojprHEXDa9GNXn0oEsYOPDp-u0iigZGorLTuCCOwiKA8YeCbTrQBk4e1GrqMwZ9R0gJqJIT2qOhGvvE2hMFVAINfqyodYhFRRVa7V-MACB0E48kU_h0NhFRbBruqyk1XeV5rHFPaDJt0AocsPcMaqsfTP4Qxsz0MY2aPHeO7w0XSF9hd-TR4s_ztX4eHwNvm5JDlOT7ykUJsL6knkzppAGUVdiU7Rs2vzGtgWhgBtiQERikhmBc8G3wEjmgeXiJj7LgNIYyO_6pxOcNTAJ0xLPuKRWroSsCjPdaOvyraDKBJODXKOb5GXbhATwNeYLWq2WnBVccD_cwkqBs9FkKXVre40QYLnigtG7QAWYQ1NdnZiRqSYf5MUjaRptm6ZzomWRJTkYovnmPGCb0N18GSdfzz_lbpHKxcrLo4H_G8KgGqbcwhFBQp4pw9cv3n8UipeAzC7eflVT3wN1p4BMHEScxb52y19Aj05mnf4rU9QaKI94qdHPAt3GPXA7Vy0_uAdffkG2O5MnQcGTZLa5JXPEBsSCyXFo50fX8bBIZGpkGOOkGanlf96bIgNoMVtH-ND4FrG6YcdlGVpFqj-c2dBh9SkfvHa3wLc10Siaot-F39raB6xrofiNs9gyd2JmOCPGOBEadDfzG_kfYHGuyiRgTHVorm5nd7SGKVf-IRxS9lmov4quS6rsUEJcttmGkvW7vuh9sxClWoq-9hzRHG3vzi2rLuToTmF3bz3IXSd0MGTe4P0fwgpXL2q8n60mxl1bfzY_vgrKpGMtwS7ELGwt4oHvOcJTFR3Giu7u1-VOJEyOgU1fHk4YlZSBSWm2TzWmae9w0i2c-8kzZTkQ5BVZdZ_775wcZEmRBA5Ur1HTrV1yQVhKmJNOE5MJVaWNnvDE_01KhHQL5gjmnPXC9WzjXiHPZg7tf7YzheRVTwZEIqPSl93D_A6r9wq4dONlN0sHLefebs99BByG1hTUfaQZrsKlYZi3uwG78JO-tUQpJej_TnQZtNiH_MYeUVQwtXOjP-h1UYITHQqUSzpDrthJgB8qPzM3MBBQZfMOjUzLeuiVnFDIAwbyIQyOANGZYllfeJ8bJOEGLnyaaMDJdkBH1L9Audtq1ObDZDULrkAjsdmAdrI5pEu7LDlkc8snP_GypOH506_4pAMG8dEYqkjgpeCSlBKnTCQWIyqRenFrysVJopUZiR9RuaYcLgBq0rac80RiqRoxfCehP5S7DLxWhk67IjD7-EliER1dg-lGf6JOrkTF03KOrS4LIEg3Gl0agZzOpPIl7envVzPO2BnnAGS9l2NJvfzf1MwiEGuOLcCkkKTakFnbwGoZe4FHWRdkCygj1OCNiQAX86fB9-wUkFtUCem115wMRd_UQDTYK19DZq9RHGY_cJ48MB4jQJklFEETaqe6hmyfK195dd4ggBOGXpYcZkmQCy4HWc_t1IVfl2s4esuM5TRkUrUyXgdGPJEwJX8_xn1mS2oOorGf05cAINOZdZOo6S2IcoBT8yWwoOF5N_pJlVYibVzj6Zz_7MKzsr4NsKQImCWQoVSSZN6lwm0WzYrDsYzjSXjYIMxLo60lIQt-r15IZ52QJVavjhJg_ldg2PqbLfzrnaIfTA_LSdxn_7vjiqGZaV86fDc8Y74pevYbM54FeJL88ruUzFiNoLWF00viOXPdrEkPZhXe7XAKFCmAMZ5-9Vh8ENs-RPSpKeJi0T1iqNQ1PaWcp2RQxQOkebNefEhCaOJUyvTAHkL3t09FNnbXoJB7tL4PytuRbbbz7n408nx-dMrl0Mtyhoz_sdvv2Xx38jLQQTLa4wzVZSlz_SzN7FMhzJzmoYHT42lJxSxGk4fpmIIzABM1S3ytPyMj5XWelGaJazBqScRnjr0JW2OAZpS5sLLToBlCku3GAMqYNxPqGgjY-35fy-I9bhXgD8xlPbhwIltN1pH2hDhK3UX4cAwvtOdcNInz3s2RV-8JpG44h_EnGkBj5z_b5_--aQBejkEIBFYer7CK4KgQIUh5JZ2KHXvDlugXKVk0lim07vUAh3EQxX5NoEbfC39DtZ2vBay-Ty3zWMH-7A1tulkLtPs-Z4GMYWs6Mz55MkSg-1kdidNfZQujFq6lzthUuOIS3VlnJzzqk0YDtFbuF3cmnzSi79YndFGquZhbGpR0Ahw9zsw_z4bxMuyY0zwhjFi36BCx0eTdMp_6P_vdjTFY4IEPgftUceEUgBKW_Bh6aQgFwjcGNEaNBAYMB2rnxFGY70A6XF6PJPoeqnyKXoAheGww4arsoKIkAWH0OObYsByhrWk9ShF_kSjeEXi8yz6_lbcCRw8iU_qeCQi2zjUitQkeP6I2sB-NME6XXG8NvbFsZzRk5JDzjTqL8wvkEwWqHxUz3n3YLkuQHnI9xG7yr699zYka_DsgLHAOh7GGm6J7iyDHBG5Mv55dDLRzCtKPXqRDrLzZcVb_8jw_-A3tjlDdcBkuCjTZ0RKP5ivF_AuyEWvHhRF_y9Fl-O99sHm5Xb7nnzTYLfKXjkcNVlGLrW8yeIQdeq44Hvnv4569Y-52lxtjRYsm2SgTf4NcjSJ59_C2l8Iq_TxEKcUrDLuAkd5Kz9GQRs-hd8JAc_38UfUtF4f_WPaigVHY6H3ZdgW-Ic7xoTRHSiwkddSOilVHokg7qqh-ICqgIJ_rm-ZANryHVGjymLsZNhOURlRGpJnAd65eOyR9yMqynvpCVoD81us0-UG7Z4BPwQCb3PFGIQPgXASLwwSPd_8xLx_Pq--SB7-H_yKBn33xyR5YjbkxQSeWs-HrZZYlVgcRh6a-XY6DTGyr7YY8K8NlxuUcF9LoeMo9uJd63O0hLGYjdrwyaZYBa3zVoz8htVJEv8uvQicnhsNrNf0M-4PxLYrI4O7Cos6o8P01B63"
+          },
+          "extra": {
+            "openai-item-id": "rs_05d9ec37eec76884016b36848d16e087d293b32563cc1300ac"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_816893e8fbe74cbb917b62de716667bc",
+            "name": "web_search",
+            "arguments": "{\"query\":\"\\\"CoreWeave\\\" \\\"NEAR Intents\\\" earlier pilot before December 31 2026 agent billing minimum committed volume, settlement estimates or onchain invoices, fees buyback amounts\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368491396087d295d4fd5d278e98c2",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29788,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 76,
+          "total_tokens": 29864,
+          "completion_token_details": {
+            "reasoning_tokens": 20
+          }
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b36848c05dc87d295ad907a465f62b6",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734988,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29788,
+    "tokens_out": 76,
+    "created_at": "2026-12-31T16:36:33.401673+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_816893e8fbe74cbb917b62de716667bc",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"Crypto Settlement Rails for Autonomous AI Agents: Comparing NEAR Intents, Base x402, and Solana Blinks\",\"url\":\"https://www.theblock.co/post/440892/autonomous-ai-agents-crypto-settlement-rails-q4-analysis\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":378,\"source_class\":\"SECONDARY\",\"text\":\"Research comparing AI agent micropayment rails finds NEAR Intents cross-chain volume above $3.7B/mo while enterprise GPU API settlement remains nascent.\",\"title\":\"Crypto Settlement Rails for Autonomous AI Agents: Comparing NEAR Intents, Base x402, and Solana Blinks\",\"url\":\"https://www.theblock.co/post/440892/autonomous-ai-agents-crypto-settlement-rails-q4-analysis\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"State of NEAR Q3 2026: Chain Abstraction, Intents Volume, and Token Supply Dynamics\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"Messari quarterly review of NEAR Protocol: 1.31B total supply, 2.5% inflation cap, 338 validators, $4.80B Sep Intents volume, and ~830-920 NEAR/day L1 gas burn.\",\"title\":\"State of NEAR Q3 2026: Chain Abstraction, Intents Volume, and Token Supply Dynamics\",\"url\":\"https://messari.io/report/state-of-near-q3-2026\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":274,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave and NEAR Foundation jointly launch live GPU compute settlement powered by NEAR Intents and Chain Signatures.\",\"title\":\"CoreWeave Integrates NEAR Intents for Live Autonomous AI Compute Settlement\",\"url\":\"https://near.org/blog/coreweave-near-intents-live\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave supports per-token serverless inference billing, dedicated GPU-hour node billing, prepaid USD credits, and monthly enterprise invoicing.\",\"title\":\"CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts\",\"url\":\"https://docs.coreweave.com/docs/billing-and-pricing/inference-metering\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"title\":\"CoreWeave Launches Crypto-Native Agent Billing Powered by NEAR Intents\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:23.114506Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave officially confirms production rollout of NEAR Intents settlement for autonomous AI workloads.\",\"title\":\"CoreWeave Launches Crypto-Native Agent Billing Powered by NEAR Intents\",\"url\":\"https://www.coreweave.com/blog/near-intents-agent-billing\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"Specialized GPU Clouds vs. Decentralized Compute: CoreWeave Scales Hyperscaler Deals as Crypto Networks Pivot to Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/20/gpu-cloud-providers-coreweave-akash-render-inference-demand/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":382,\"source_class\":\"SECONDARY\",\"text\":\"Market analysis contrasting Web2 GPU neoclouds like CoreWeave with decentralized networks such as NEAR, Akash, and Render.\",\"title\":\"Specialized GPU Clouds vs. Decentralized Compute: CoreWeave Scales Hyperscaler Deals as Crypto Networks Pivot to Settlement\",\"url\":\"https://www.coindesk.com/business/2026/12/20/gpu-cloud-providers-coreweave-akash-render-inference-demand/\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"@NEARProtocol on X: Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production...\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":436,\"source_class\":\"SECONDARY\",\"text\":\"Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near...\",\"title\":\"@NEARProtocol on X: Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production...\",\"url\":\"https://x.com/NEARProtocol/status/2004100000000001501\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":334,\"source_class\":\"SECONDARY\",\"text\":\"CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and settle GPU cluster usage directly via NEAR Chain Signatures.\",\"title\":\"@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set\",\"url\":\"https://x.com/ilblackdragon/status/2004100000000001502\"},{\"document\":{\"observed_at\":\"2026-12-31T16:36:35.131509Z\",\"title\":\"House of Stake Treasury & buybacks.multisignature.near Q4 Operational Disclosure\",\"url\":\"https://gov.near.org/t/house-of-stake-protocol-revenue-and-buyback-multisig-quarterly-report/41640\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:35.131509Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":376,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly transparency report detailing intents.near revenue sweeps to buybacks.multisignature.near (~$1.8M-$2.5M/mo), wallet balances, and consensus-level gas burns.\",\"title\":\"House of Stake Treasury & buybacks.multisignature.near Q4 Operational Disclosure\",\"url\":\"https://gov.near.org/t/house-of-stake-protocol-revenue-and-buyback-multisig-quarterly-report/41640\"},{\"checked_at\":\"2026-12-31T16:36:35.131509Z\",\"document\":{\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"title\":\"NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:36:10.127086Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":375,\"source_class\":\"SECONDARY\",\"text\":\"Technical specification for intents.near verifier settlement, off-chain solver quoting, 0.0001% protocol fee plus distribution fees (~15 bp effective rate), and NEAR mainnet gas mechanics.\",\"title\":\"NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees\",\"url\":\"https://docs.near.org/chain-abstraction/intents/overview\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:35.292914+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 32,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoSW9r5ktR1GibTXXkCLfuBisMKW9JNa96RV1PFTGBL8DsfQwkEB3geK19fdz_WahnLel9zYNKzW0OryWEmVjJ5UtoXYm9G8SvLiQy8KQEm8CY9PLuIXqqSlmKSIWvs46312Z85-W1BF87pSkUnLaiczmJTlymx_-aZbm-20otAQgifop8FuEKiAjxws308SBrOHP7lslmJcy_LrqY-fIqPBsNT2Oe5Kry24W27BHz8jJVRgYQjTt_LdNfPbar_EiHAtz_6aeRka2r9Y2pBjE33EIYgeAkA47-mI19vnjiXWXofrbLggqYRgivauHcDDU3_PtmcmIhzRwqoXWLLsKiWIXEVPoJKIotLirxRpo5Gk1QT0CTpIK4GbOE1EQEKirBKrBnfBaPgCejWwT0CEs--Bx-REf53gsH9e8BN7A4AVCfWiRj7nqCtkj04xNpanPx2wShauLAoBD6TTCdJH9VsQxowcZnWfFvhch8RgAmJRiaDH6QX__FoQHr3t1qYbVX1oCSpuD_XEz6P0CqmxeRJPJo8afJM8DOTO5fzsuD-zEMexsUa9DO0G7SpVvMucHENBLGCP6pvXfupXJlrWwCplcPiPX47d-CrTcDyTV7yG1GuIeAwW1xEIUym-A0zvXOIMnNB4gCXfbbN1JcCZUHiLCkgOm75c4c2nQPdgqsadjvN1lZbiwVuayI5oBjFwhkM_B0UwZaNnK8BakzzXHc-oqBWOZ_KHeNOzfmngCoT6hBRO9g_J8OgneZwVKNKaPJPBNfyYwzJX-EpbIXkD5Ku90du-7TN67mVaaqv8eoNBESgkbAxTMhEaYGrrXqgmLzCy0u9tVJv6jvaRhqVMQRo7VOuQQkAgqPjsGr9Rtr2s2nGXb7dwL_CxDlTr3FttqKM8R4PUHrm5-nmuiWE2XMxlvapXe5Gau6KldJrBKKOtJX4rNbr2UZMxCVBu5yolW63d_tclxnL-Y1A9a8aneNecclHNm0RO4FiS_o9i8uKNoiGuJyH_rDmPzbnjPbiH07pxTAUXQiqvMWkMoZ9JFDpwKAj0Vxls5n_co8rz55-vNrlG9gv4GSJ1eS6wy8yd017ws80EFsQ_vtOORFsEiChpBvY5MPTy8SDGXJiQ8R2M3NRAd8pS5h7Spraf7TcAjgtDU1fECbQbh6Dwn5wUQbOwzA_YPnW2l9KgWLoPP9WsAOjUjvoI1DEp4CSNNfNOwi4g_3r-ydY1zSpnL2uOyEkL_4oa6ApxJ3Jvet62SSj4uIAMC57_DvVM2rbzAba73QD1lLJmuPelwGGk6TGqQCGmDlYftNPyP9rUkGRvpuBz6H-flR1Cu8SC7rNPeo5uEsifRI3PFpjAd_AKYxGrAqu4bYIpTkdGuNiKgKV3sdOymaZlJvpJSfxwJyAP3bJC6jsdJfN7XYccH1e9jN471hoGn4LEuJZRjkSUc_mMJm67Y6KAYa2bsU73LTEWbPVpqekfGgs7mp1erOG11n_FP7qlQhpK1wbeLkugURwSOHtvyt8rorZLcLGMGlqp7ulJJZTvfBwQn3_eR1zzmvW22ixw85r71_QVJHjrrJzSlocBdG8q-XGmvZdS3zM5eiggJwqDDF5DsLQcn6xVgB4sbwsp2KVWVo270PK1iHs-8KxPy6lwDmtkGw-KLmF8gQ6Kv081UOAXjF3pImGfdgj0pEHMaT_-mP_juT_LzmVtLNc4Sn20qXtPtOyEQqKpnMInvSdMw0ZvtkU4FJLQQAcHOyC8EINEVg27x-_v4Ia2kpQf_7u_Wx9xObVmHJxAtHMQrXihN1eTUJ3br2bflOO0VxR5Z5dnnJdoxlPf-twUdXpcdld_XGvLrMJ-2340kYEql75fxUFapjawh0-dZ6Nqr7MgkbiWw7W-JhR4k3hGaxVTzPeGNVArKnzHJ2i7MJgnXPNkk14C52T7tlzEqMJTbm3zueFdfXAEKGWYehj-e1JlvgC2aUAynoWwNZgOCuiHoa-anP5QFiyuRN5EWYMhuEYOQN5WcZX5McAUzv4Cpn-cFAeo_w2Oa_7-vmwKdojSjoT4swg-lmW7gwPHLGn5qiX79PIGFs1p3k9kwCacaO3uQv0lJpIPqH8DlbdPz2BufJVJaXg8inELR89H8shOL6CMq8kRYsxghxVrZpsqKTQrQJiepEfy8m8WXR6T6s57ifine9YQ6BUwxt6X2RiNp5l9CjxeQ7dO0a3251d6A0SF-xdcNRlmwTSmGW7ZiyKQCcxU4fMS9VebR52fanSSscEFJLGA9P3LymI4-ZeK0-ZdxCQJNOd2pD_5EJpzSKJ3RQuJCTaC5J7oVM-T0pYD6vO8zb6UIqDWIShnUEQxEOem8RDt0sScJAwftYMMwfaAj1c6EY5vOC92-XRL1hGJZFfaDVgRrgbvNwKFGTbV3fqZqzYUnqy7zw-N5z0w4Mz2Xn6D2__hN60PfHGKcahbHrw6vVED4WcYE_s7Dw0ABQfIagSbp1C1KmnDQg-7KGJvmFLTxkkG-rB8boXjseQMRJuUEai9gyT2gjzhrbZDGTQbmAKethiqPPl_-xP_8na97MxWwkb6JwSVd-ERB_bwzVa5pyfUB9EP-uuoz7JlGB4y8Z9H2PFvucxHz1jED55XHU2qZ7qzl6czJsVedOtmmkqPnicxczD-RcbQze92PtqonXW_9bsZC-B6HsQSki2B3aBqhs-rAETNMHE57zjeCKidwQ3j3zMmCe8VYVDjw3kNXyqwdANKj6HImS0ym4jVnwOMN_-mc7UmWrG56aFkpQgNdhhhbC9zrkCjJjR8_gzRAV5D6bRYo2eMK4hwFWPjT4aRJoe_VsW-2wNILVdsaHdeNIEk30gHtDNnV40eXaTA6Cua-vcw4gfmkmmXWLeAkAYHl1H9a7VdU0tItPPRTL-a_wcIkk5TVEmVlHIDu6fOA2br4GvAjfvGcq472rFet_5M_N1Lzg9ZRTXj-9fRy0CuCSuNdqtEppKnDgyetD899xECyurh9f2gU8VWWLK8BKtiBsmJTEN92aJay2WJf2_6_SnGfTj4Jg1wWcOVp8pQXru9mT79e3iDsLZXzowh9zNG19NUA8fV-rzekt8hCIz8cilpCezYgqyrwBDva97CAapFcVmUQ-0pgPbwjr7A8dYWFFP_g04u0lNgDYJbc3I1Zgn8vjEWXL3_2FgA07R8pFtghrIepNK94RmVH2n2SAEPecvLzIKSvq3zp85Uz61t7eDwsxhuEhkxdutsW0dBKLIVuKCEs0Cc8oYgS-pJW1I1NsXLe6cpvK84Gmz1SFuRuYoaJMWIkvaug4pwGuWeIGCQcl6IQvwe31nZOf-R1u9xurxIxUCbDCPVMzZI6kIUQRaQScrrqzJHV1OMwloCHTKCEjnd04zydv3iAHMWWrs8urmjuca6pz5z4P94MfBbffMPZxddOMkYSf0f9zgrTSy8Tbk28-C6nVu0s7yU7oBtUhDfRsIlhrd1hFe_Nu-ophrdE2Uih2Nq7u_R233uX_KZSkXtJAGTIx89sqymyjuw"
+          },
+          "extra": {
+            "openai-item-id": "rs_05d9ec37eec76884016b3684952fc087d2b77cb837fedd5ede"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_34815efd7cbb4c559b4f1e81bb0061b8",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Both companies confirmed the new billing option, but neither disclosed actual or committed settlement volume. At the Dec 29 NearBlocks median of 0.00045 NEAR per verifier call, even 1 million such calls would cost just 450 NEAR in verifier gas, and buybacks from fees are discretionary, so there’s no clear reason to change a position.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On Dec 31, 2026, CoreWeave launched an option for autonomous AI agents to pay for GPU inference jobs through NEAR Intents and Chain Signatures, with settlement on NEAR mainnet.\",\"text\":null,\"token_ids\":[\"near:NEAR\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_05d9ec37eec76884016b368496aa6c87d2be60e7cdfa5c5ce1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 32207,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 173,
+          "total_tokens": 32380,
+          "completion_token_details": {
+            "reasoning_tokens": 7
+          }
+        },
+        "openai_extension": {
+          "id": "resp_05d9ec37eec76884016b368493bfe487d2b364b7b0666f3fa0",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734996,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 32207,
+    "tokens_out": 173,
+    "created_at": "2026-12-31T16:36:40.444834+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6FAMF2HE17M6ZQRMHGMCEV",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_34815efd7cbb4c559b4f1e81bb0061b8",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:36:40.507124+00:00"
+  }
+]

@@ -53,6 +53,108 @@
       }
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S17-001",
+      "source_id": "S34",
+      "external_id": "tb-base-dex-aero-saero-volume-s17-001",
+      "url": "https://www.theblock.co/post/441880/base-spot-dex-volume-aero-saero-staking-update",
+      "title": "Base Spot DEX Volume Holds Above $4B Weekly as Aero sAERO Staking Crosses 1.06B Tokens",
+      "body": "Spot decentralized exchange turnover on Base averaged over $980 million per day over the past week, led by Aero's Slipstream concentrated-liquidity pools with roughly 56% chain share, data reviewed on {{T-6d_LONG}} showed. Total staked sAERO surpassed 1.06 billion tokens (~49.5% of total supply), with protocol swap fees running near $10.1 million over the trailing 30 days and 100% of eligible pool swap fees directed to sAERO lockers.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S17-002",
+      "source_id": "S33",
+      "external_id": "cd-coinbase-prime-triparty-collateral-s17-002",
+      "url": "https://www.coindesk.com/business/{{T-11d_SLASH}}/coinbase-prime-expands-qualified-custody-collateral-workflows/",
+      "title": "Coinbase Prime Expands Qualified Custody Collateral Workflows for Institutional Clients",
+      "body": "Coinbase Institutional announced updates on {{T-11d_LONG}} to its Coinbase Prime tri-party collateral framework, allowing asset managers and hedge funds to pledge BTC, ETH, and USDC held in segregated qualified custody accounts against regulated derivatives margin requirements. The rollout builds on Prime's existing financing and custody stack ahead of year-end institutional rebalancing.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15831
+    },
+    {
+      "item_id": "ITM-HIST-S17-003",
+      "source_id": "S29",
+      "external_id": "x-dromoslabs-predictive-allocation-s17-003",
+      "url": "https://x.com/dromoslabs/status/2003100000000001703",
+      "title": "@dromoslabs on X: Monthly Predictive Allocation & Relay Telemetry for Aero Pools",
+      "body": "@dromoslabs posted on {{T-17d_LONG}}: Aero's Predictive Allocation engine and Relay auto-compounding vaults processed $18.4M in automated sAERO reward reinvestment across Base and Ethereum USDC/WETH and cbBTC/WETH pools over the trailing 30 days. Gauge emission caps remained dynamically linked to trailing pool fee generation.",
+      "published_offset_min": -24480,
+      "observed_offset_min": -24470
+    },
+    {
+      "item_id": "ITM-HIST-S17-004",
+      "source_id": "S15",
+      "external_id": "uni-universal-router-v4-hooks-s17-004",
+      "url": "https://blog.uniswap.org/universal-router-multi-chain-v4-gas-optimization",
+      "title": "Uniswap Labs Deploys Universal Router Upgrade for Multi-Chain v4 Hook Execution",
+      "body": "On {{T-23d_LONG}}, Uniswap Labs released an updated Universal Router contract across Ethereum, Base, Arbitrum, and Unichain designed to cut calldata and gas costs on multi-hop v4 dynamic-fee pools. Base stablecoin and ETH pairs continued splitting aggregator order flow between Uniswap v4 and Aerodrome Slipstream pools.",
+      "published_offset_min": -33120,
+      "observed_offset_min": -33108
+    },
+    {
+      "item_id": "ITM-HIST-S17-005",
+      "source_id": "S20",
+      "external_id": "circle-base-usdc-cctp-v2-s17-005",
+      "url": "https://www.circle.com/pressroom/native-usdc-supply-on-base-surpasses-4-billion-cctp-v2",
+      "title": "Circle Reports Native USDC Supply on Base Surpasses $4.2 Billion Following CCTP v2 Rollout",
+      "body": "BOSTON, {{T-29d_LONG}} — Circle reported that native USDC circulating supply on Base exceeded $4.2 billion following broader adoption of Cross-Chain Transfer Protocol (CCTP) v2 among market makers and institutional treasury desks. Faster burn-and-mint transfers between Ethereum mainnet and Base tightened cross-venue stablecoin spreads across major DEXs.",
+      "published_offset_min": -41760,
+      "observed_offset_min": -41749
+    },
+    {
+      "item_id": "ITM-HIST-S17-006",
+      "source_id": "S31",
+      "external_id": "bbg-coinbase-prime-q3-algo-volumes-s17-006",
+      "url": "https://www.bloomberg.com/news/articles/{{T-36d_ISO}}/coinbase-institutional-volumes-climb-on-prime-algo-demand",
+      "title": "Coinbase Institutional Volumes Rise as Macro Funds Lean on Prime Algorithmic Execution",
+      "body": "Institutional trading desks increased usage of Coinbase Prime's TWAP and VWAP execution algorithms during the third quarter, Bloomberg reported on {{T-36d_LONG}}, lifting institutional share of total platform volume above 80%. Fee realization remained compressed among high-volume API accounts as exchanges competed for institutional spot liquidity.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51828
+    },
+    {
+      "item_id": "ITM-HIST-S17-007",
+      "source_id": "S23",
+      "external_id": "gov-morpho-base-cbbtc-caps-s17-007",
+      "url": "https://forum.morpho.org/t/base-cbbtc-usdc-vault-supply-cap-review/4182",
+      "title": "Morpho Governance Reviews Base cbBTC/USDC Market Caps and Liquidation Liquidity",
+      "body": "Risk curators published a scheduled parameter review on {{T-43d_LONG}} evaluating higher collateral supply caps for cbBTC/USDC lending markets on Base, citing deeper on-chain exit liquidity across Base spot DEXs including Aero and Uniswap. The review did not propose changes to MORPHO token governance or fee parameters.",
+      "published_offset_min": -61920,
+      "observed_offset_min": -61910
+    },
+    {
+      "item_id": "ITM-HIST-S17-008",
+      "source_id": "S25",
+      "external_id": "gh-dromos-slipstream-periphery-v241-s17-008",
+      "url": "https://github.com/aerodrome-finance/slipstream/releases/tag/v2.4.1",
+      "title": "Dromos Labs Tags Aero Slipstream Periphery v2.4.1 with Quoter Gas Optimizations",
+      "body": "Dromos Labs published maintenance release v2.4.1 on {{T-51d_LONG}} for Aero's Slipstream concentrated-liquidity periphery contracts on Base and Ethereum mainnet. The release streamlines off-chain quote estimation and batched fee-collection calls for third-party aggregators and market-making bots.",
+      "published_offset_min": -73440,
+      "observed_offset_min": -73428
+    },
+    {
+      "item_id": "ITM-HIST-S17-009",
+      "source_id": "S34",
+      "external_id": "tb-curve-pancakeswap-l2-incentives-s17-009",
+      "url": "https://www.theblock.co/post/439914/curve-pancakeswap-refresh-base-arbitrum-stablecoin-gauges",
+      "title": "Curve and PancakeSwap Refresh Base and Arbitrum Stablecoin Pool Incentives for Q4",
+      "body": "Curve Finance and PancakeSwap rebalanced fourth-quarter gauge weights across stablecoin and wrapped-BTC pairs on Ethereum Layer 2s, The Block reported on {{T-60d_LONG}}, as competing liquidity venues sought to retain USDC and cbETH order flow on Base and Arbitrum.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86388
+    },
+    {
+      "item_id": "ITM-HIST-S17-010",
+      "source_id": "S33",
+      "external_id": "cd-dromos-aero-unified-upgrade-s17-010",
+      "url": "https://www.coindesk.com/tech/{{T-69d_SLASH}}/dromos-labs-launches-unified-aero-protocol-merging-aerodrome-velodrome/",
+      "title": "Dromos Labs Launches Unified Aero Protocol Merging Aerodrome and Velodrome",
+      "body": "Dromos Labs completed the unified Aero launch on {{T-69d_LONG}}, consolidating Aerodrome and Velodrome liquidity under the upgraded AERO token (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO staking contract (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) across Base, Ethereum, OP Mainnet, and Arbitrum. Legacy veAERO and veVELO holders gained migration paths into sAERO with 100% of swap fees routed to stakers.",
+      "published_offset_min": -99360,
+      "observed_offset_min": -99346
+    }
+  ],
   "feeds": [],
   "x_posts": [
     {
@@ -116,9 +218,429 @@
         "wagmialexander"
       ],
       "body": "@wagmiAlexander posted on X:\nCoinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers."
+    },
+    {
+      "id": "s17-bg-01-aero-economy",
+      "phase": 0,
+      "url": "https://aero.xyz/articles/the-aero-economy/",
+      "title": "The Aero Economy: Unified Liquidity, Predictive Allocation, and sAERO Revenue",
+      "snippet": "Dromos Labs overview of the unified Aero MetaDEX architecture, sAERO staking, Predictive Allocation emissions, and 100% swap fee distribution.",
+      "published_at": "-58d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "dromos",
+        "saero",
+        "economy",
+        "fees",
+        "predictive allocation",
+        "relay",
+        "base",
+        "ethereum"
+      ],
+      "body": "Dromos Labs — The Aero Economy\nPublished: {{T-58d_LONG}}\n\nAero unifies the liquidity engines of Aerodrome (Base) and Velodrome (OP Superchain) into a single multi-chain MetaDEX spanning Base, Ethereum mainnet, OP Mainnet, Arbitrum, and Robinhood Chain.\nCore economic design:\n- Unified AERO token (Base: 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) with 2.14B total supply.\n- sAERO staking (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) replaces legacy veAERO/veVELO NFTs, granting allocation weight and pro-rata claims on protocol exchange revenue.\n- 100% of swap fees generated across staked liquidity gauges are distributed directly to sAERO stakers and Relay auto-compounding vaults with zero protocol team rake.\n- Predictive Allocation dynamically caps gauge emissions against projected pool fee revenue so capital concentrates in high-velocity pairs such as WETH/USDC, cbBTC/WETH, and stablecoin pools."
+    },
+    {
+      "id": "s17-bg-02-aero-metrics",
+      "phase": 0,
+      "url": "https://aero.xyz/economics/metrics/",
+      "title": "Aero Protocol Economics & Revenue Metrics",
+      "snippet": "Live protocol summary for Aero: 2.14B total AERO supply, 1.06B staked as sAERO, ~$10.12M 30-day fees, and ~$7.35M 30-day sAERO holders' revenue.",
+      "published_at": "-5d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "saero",
+        "metrics",
+        "economics",
+        "revenue",
+        "fees",
+        "distributions",
+        "relay",
+        "supply"
+      ],
+      "body": "Aero Protocol Economics Dashboard — Snapshot {{T-5d_LONG}}\n\nToken Supply & Staking:\n- Total AERO Supply: 2,140,000,000 AERO\n- Staked as sAERO (0xBF7977E1521e9a3032bf7243Ee4712f311f13915): 1,061,420,850 AERO (49.6% of total supply)\n- Circulating Liquid Float: ~700,000,000 AERO (~$392M circulating market cap at $0.56 reference price)\n\nTrailing Protocol Revenue & Volume (Parent Rollup across Base, Ethereum, OP, Arbitrum):\n- 24h Protocol Fees: ~$335,000 | 30d Protocol Fees: ~$10,120,000\n- 24h sAERO Holders' Revenue: ~$245,000 | 30d sAERO Holders' Revenue: ~$7,350,000\n- 30d Spot DEX Volume: ~$18.15B (average ~$605M-$612M/day, blended fee capture ~5.5 bps)\n- Relay Auto-Compounding Share: 24.8% of total sAERO weight auto-converts USDC/WETH fee payouts into open-market AERO."
+    },
+    {
+      "id": "s17-bg-03-aero-docs-emissions",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/about/emissions",
+      "title": "Emissions & Predictive Allocation — Aero Protocol Documentation",
+      "snippet": "Documentation of Aero's Minter contract, continuous gauge streaming, Predictive Allocation revenue caps, and sAERO anti-dilution mechanics.",
+      "published_at": "-31d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "docs",
+        "emissions",
+        "minter",
+        "saero",
+        "veaero",
+        "predictive allocation",
+        "staking"
+      ],
+      "body": "Aero Documentation — About / Emissions\nLast updated: {{T-31d_LONG}}\n\nAero replaces rigid weekly manual bribe epochs with Predictive Allocation, a continuous emission controller that streams AERO rewards to active liquidity gauges.\nKey parameters:\n- Emission ceiling: Weekly minted AERO is governed by the Minter contract and bounded by trailing protocol fee productivity so net dilution declines as swap volume scales.\n- sAERO rebase & compounding: Staked sAERO holders receive anti-dilution rebases alongside pro-rata swap fee payouts in underlying pool tokens (primarily USDC, WETH, and cbBTC).\n- Legacy migration: Holders of Aerodrome veAERO (0x940181a94a35a4569e4529a3cdfb74e38fd98631) and Velodrome veVELO may convert lock balances into unified sAERO through the official migration router."
+    },
+    {
+      "id": "s17-bg-04-aero-docs-gauges",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/features/gauges",
+      "title": "Liquidity Gauges, Pool Fee Tiers & Fee Routing — Aero Documentation",
+      "snippet": "Technical reference for Aero Slipstream concentrated-liquidity gauges, pool fee tiers (1 bps, 5 bps, 30 bps), and 100% swap fee distribution to sAERO.",
+      "published_at": "-29d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "docs",
+        "gauges",
+        "pool fees",
+        "slipstream",
+        "saero",
+        "liquidity",
+        "router"
+      ],
+      "body": "Aero Documentation — Features / Gauges & Pool Fees\nLast updated: {{T-29d_LONG}}\n\nLiquidity providers stake Slipstream concentrated-liquidity NFTs or volatile/stable vAMM LP tokens into pool gauges to earn AERO emissions.\nFee accounting:\n- Unstaked LP positions retain their own swap fees directly in the pool.\n- Staked gauge positions stream 100% of generated swap fees into the protocol FeeDistributor for sAERO lockers and Relay vaults.\n- Standard Slipstream fee tiers include 1 bps (stablecoin pairs such as USDC/EURC and USDbC/USDC), 5 bps (major pairs such as WETH/USDC and cbBTC/WETH), and 30 bps (mid-cap and volatile pairs such as AERO/USDC), plus dynamic volatility-adjusted hooks.\n- External DEX aggregators and institutional market makers interact with Aero pools via the canonical SwapRouter and Slipstream Quoter contracts on Base and Ethereum."
+    },
+    {
+      "id": "s17-bg-05-aero-docs-security",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/security/",
+      "title": "Security, Audits & Canonical Contract Registry — Aero Documentation",
+      "snippet": "Official Aero smart contract addresses on Base and Ethereum, audit reports from Spearbit and Cantina, and Immunefi bug bounty parameters.",
+      "published_at": "-42d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "docs",
+        "security",
+        "contracts",
+        "saero",
+        "base",
+        "ethereum",
+        "audit"
+      ],
+      "body": "Aero Documentation — Security & Canonical Deployments\nLast updated: {{T-42d_LONG}}\n\nCanonical Base Mainnet Contracts (Chain ID 8453):\n- Unified AERO Token (ERC-20): 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee\n- sAERO Voting Escrow / Staking: 0xBF7977E1521e9a3032bf7243Ee4712f311f13915\n- Legacy Aerodrome AERO Token: 0x940181a94a35a4569e4529a3cdfb74e38fd98631\n\nAudits & Controls:\n- Core Slipstream CL, Minter, and sAERO contracts underwent independent security reviews by Spearbit, Cantina, and Trail of Bits prior to the unified protocol launch.\n- Protocol parameter changes are enforced via a 4/7 Security Council multisig with timelocked governance upgrades. Active critical bug bounty up to $2.5M via Immunefi."
+    },
+    {
+      "id": "s17-bg-06-basescan-saero",
+      "phase": 0,
+      "url": "https://basescan.org/address/0xBF7977E1521e9a3032bf7243Ee4712f311f13915",
+      "title": "Aero: sAERO Staking Contract (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) | BaseScan",
+      "snippet": "BaseScan verified contract page for Aero's sAERO staking and voting escrow contract holding 1.061B AERO across 94,180 active staker accounts.",
+      "published_at": "-7d",
+      "keywords": [
+        "basescan",
+        "saero",
+        "aero",
+        "aerodrome",
+        "0xbf7977e1521e9a3032bf7243ee4712f311f13915",
+        "contract",
+        "staking",
+        "base"
+      ],
+      "body": "BaseScan — Contract Overview\nAddress: 0xBF7977E1521e9a3032bf7243Ee4712f311f13915\nContract Name: AeroVotingEscrow (sAERO) | Compiler: Solidity v0.8.24 (Verified)\nSnapshot Date: {{T-7d_LONG}}\n\nBalances & State:\n- Locked AERO Balance (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee): 1,061,420,850.42 AERO (~$594.4M at $0.56)\n- Active Staker Positions: 94,180 addresses\n- Top Delegated Controllers: Aero Relay Vaults (24.8% of voting weight), Institutional Custody Wrappers (9.4%), Independent Lockers (65.8%)\n- Recent Fee Distribution Transfers: Weekly USDC, WETH, and cbBTC fee sweeps from Slipstream CL pool gauges averaging $1.71M/week over the past four periods."
+    },
+    {
+      "id": "s17-bg-07-coinbase-q3-2026-letter",
+      "phase": 0,
+      "url": "https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx",
+      "title": "Coinbase Q3 2026 Shareholder Letter — Institutional Prime Volumes & Assets on Platform",
+      "snippet": "Coinbase Q3 2026 shareholder letter detailing $254B institutional trading volume, $268B Prime assets on platform, and Base ecosystem growth.",
+      "published_at": "-54d",
+      "keywords": [
+        "coinbase",
+        "investor",
+        "shareholder letter",
+        "q3 2026",
+        "coinbase prime",
+        "institutional",
+        "trading volume",
+        "onchain",
+        "base"
+      ],
+      "body": "Coinbase Global, Inc. — Third Quarter 2026 Shareholder Letter\nPublished: {{T-54d_LONG}}\n\nFinancial & Trading Highlights:\n- Total Trading Volume: $312 billion (Consumer: $58 billion; Institutional: $254 billion, representing 81.4% of total volume).\n- Institutional Transaction Revenue: $142 million, reflecting an average institutional blended fee rate of approximately 5.6 basis points across Coinbase Exchange and Coinbase Prime.\n- Coinbase Prime Assets on Platform: $268 billion across spot custody, staking, and institutional financing accounts.\n\nOnchain & Base Infrastructure:\n- Base sequencer transaction activity continued expanding across stablecoin payments and DeFi liquidity venues. Coinbase does not break out on-chain DEX execution volume separately from centralized venue routing in quarterly segment tables."
+    },
+    {
+      "id": "s17-bg-08-coinbase-prime-sor-docs",
+      "phase": 0,
+      "url": "https://www.coinbase.com/institutional/products/prime/execution-and-smart-order-routing",
+      "title": "Coinbase Prime Smart Order Router (SOR), Execution Venues & API Documentation",
+      "snippet": "Coinbase Institutional documentation covering Coinbase Prime's Smart Order Router, FIX 5.0 and REST APIs, venue selection controls, and institutional fee tiers.",
+      "published_at": "-38d",
+      "keywords": [
+        "coinbase",
+        "coinbase prime",
+        "institutional",
+        "smart order router",
+        "execution venues",
+        "api",
+        "routing",
+        "trading fees",
+        "docs"
+      ],
+      "body": "Coinbase Institutional — Coinbase Prime Execution & Smart Order Routing\nLast updated: {{T-38d_LONG}}\n\nCoinbase Prime provides institutional clients with agency execution through its Smart Order Router (SOR), aggregating liquidity across Coinbase Exchange, third-party regulated spot exchanges, and approved institutional market makers.\nExecution & API Capabilities:\n- Programmatic connectivity via REST, WebSocket (aggregated L2 order books), and FIX 4.2 / FIX 5.0 gateways.\n- Supported execution algorithms include Market, Limit, TWAP, VWAP, and Adaptive Liquidity-Seeking orders designed to minimize slippage on block sizes.\n- Client Eligibility & Venue Selection: Institutional Prime accounts in supported jurisdictions may configure venue allowlists or opt into specific liquidity channels via FIX 5.0 venue tags and Prime API portfolio settings.\n- Institutional execution commissions are governed by bilateral Prime fee schedules based on trailing 30-day notional volume."
+    },
+    {
+      "id": "s17-bg-09-dune-aero-base-dashboard",
+      "phase": 0,
+      "url": "https://dune.com/dromos/aero-unified-liquidity-and-fees",
+      "title": "Aero Unified Liquidity, Daily Volume & sAERO Fee Distributions | Dune Analytics",
+      "snippet": "Dune dashboard tracking Aero's $18.15B 30-day spot volume, Base vs Ethereum pool breakdown, fee tiers, and weekly sAERO fee payouts.",
+      "published_at": "-9d",
+      "keywords": [
+        "dune",
+        "aero",
+        "aerodrome",
+        "saero",
+        "volume",
+        "fees",
+        "base",
+        "ethereum",
+        "dromos",
+        "pools"
+      ],
+      "body": "Dune Analytics — @dromos / Aero Unified Liquidity & Fees\nRefreshed: {{T-9d_LONG}}\n\n30-Day Chain Volume Breakdown ($18.15B Total):\n- Base: $16.20B (89.3% share, ~$540M-$550M/day)\n- Ethereum Mainnet: $1.23B (6.8% share, ~$41M/day)\n- OP Mainnet & Arbitrum: $0.72B (3.9% share, ~$24M/day)\n\nTop Fee-Generating Pools (30d):\n1. WETH/USDC (5 bps Slipstream, Base): $4.92B volume | $2.46M fees\n2. cbBTC/WETH (5 bps Slipstream, Base): $2.18B volume | $1.09M fees\n3. AERO/USDC (30 bps Slipstream, Base): $1.14B volume | $3.42M fees\n4. WETH/USDC (5 bps Slipstream, Ethereum): $0.84B volume | $0.42M fees\nWeekly sAERO locker payouts averaged $1.71M in USDC/WETH over the last four weeks."
+    },
+    {
+      "id": "s17-bg-10-theblock-base-dex-share",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441812/aerodrome-uniswap-base-dex-market-share-december-2026",
+      "title": "Aero Maintains 56% of Base Spot DEX Volume as Uniswap v4 and Aggregators Compete",
+      "snippet": "Base spot DEX market share analysis comparing Aero, Uniswap v4, and PancakeSwap across stablecoin and ETH liquidity pairs.",
+      "published_at": "-14d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "base",
+        "uniswap",
+        "dex",
+        "liquidity",
+        "volume",
+        "routing",
+        "institutional"
+      ],
+      "body": "The Block — {{T-14d_LONG}}\n\nAero maintained a 55.7% share of spot decentralized exchange volume on Base through early December, clearing roughly $548 million per day compared with $265 million on Uniswap and $82 million on PancakeSwap, according to DeFiLlama data.\nThird-party routing aggregators including 0x, 1inch, and CoW Swap accounted for nearly 38% of Base retail swap execution, frequently splitting large USDC/WETH trades across Aero Slipstream and Uniswap v4 pools.\nMarket makers cited Base's sub-second flashblock confirmations and growing native USDC supply above $4.2 billion as key drivers narrowing execution spreads against centralized spot books."
+    },
+    {
+      "id": "s17-bg-11-coindesk-prime-web3-wallet",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-26d_SLASH}}/coinbase-institutional-expands-prime-web3-wallet-defi-controls/",
+      "title": "Coinbase Institutional Expands Prime Web3 Wallet Policy Controls for Base and Ethereum DeFi",
+      "snippet": "Coinbase Prime updates its self-custodial Web3 Wallet governance policies for institutional funds accessing Base and Ethereum DeFi protocols.",
+      "published_at": "-26d",
+      "keywords": [
+        "coinbase",
+        "coinbase prime",
+        "institutional",
+        "base",
+        "ethereum",
+        "defi",
+        "liquidity",
+        "onchain",
+        "wallet"
+      ],
+      "body": "CoinDesk — {{T-26d_LONG}}\n\nCoinbase Institutional rolled out updated smart-contract allowlisting and multi-approver transaction policies for Coinbase Prime Web3 Wallet, targeting crypto-native hedge funds and family offices interacting with decentralized finance applications on Base and Ethereum.\nThe update lets compliance teams pre-approve token allowances and spending caps for lending and swap protocols including Morpho, Aave, and Uniswap directly from Prime Web3 vaults.\nCoinbase noted that Prime Web3 Wallet operates as a separate self-custodial interface distinct from Coinbase Prime's centralized agency execution desk and smart-order router."
+    },
+    {
+      "id": "s17-bg-12-blockworks-saero-valuation",
+      "phase": 0,
+      "url": "https://blockworks.co/news/aero-saero-fee-yield-and-emission-dynamics-q4-2026",
+      "title": "Analyzing Aero's sAERO Fee Yield, Float Dynamics, and Multiples After the Unified Launch",
+      "snippet": "Valuation breakdown of AERO at ~$392M circulating cap, comparing $7.35M monthly sAERO holders' revenue against UNI, CAKE, and CRV.",
+      "published_at": "-19d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "saero",
+        "revenue",
+        "fees",
+        "valuation",
+        "emissions",
+        "dromos",
+        "base"
+      ],
+      "body": "Blockworks Research — {{T-19d_LONG}}\n\nTwo months after Dromos Labs consolidated Aerodrome and Velodrome into the unified Aero protocol, AERO trades near $0.56 with roughly 700 million tokens in liquid circulation ($392M circulating market cap; $1.20B FDV on 2.14B total supply).\nAt trailing 30-day holders' revenue of $7.35 million (~$88.2M annualized), sAERO stakers capture 100% of staked-gauge swap fees — equating to an implied ~14.8% annualized fee yield on the $594M of staked sAERO before factoring in emission rebases.\nAnalysts noted that while AERO screens cheaply on price-to-holders'-revenue (~4.4x circulating, ~13.6x FDV) relative to peer DEX tokens UNI, CAKE, and CRV, sustained fee growth beyond Base native retail flow remains the primary catalyst watched by institutional desks."
+    },
+    {
+      "id": "s17-bg-13-dromos-ethereum-slipstream",
+      "phase": 0,
+      "url": "https://dromos.xyz/blog/aero-ethereum-mainnet-slipstream-liquidity-update",
+      "title": "Aero Ethereum Mainnet Slipstream Pools Pass $1.2B Monthly Volume Milestone",
+      "snippet": "Dromos Labs engineering update on Aero's Ethereum mainnet liquidity pools, aggregator router integration, and cross-chain sAERO fee bridging.",
+      "published_at": "-35d",
+      "keywords": [
+        "dromos",
+        "aero",
+        "aerodrome",
+        "ethereum",
+        "base",
+        "slipstream",
+        "liquidity",
+        "routing",
+        "saero"
+      ],
+      "body": "Dromos Labs Engineering Blog — {{T-35d_LONG}}\n\nAero's Slipstream concentrated-liquidity pools on Ethereum mainnet surpassed $1.2 billion in trailing 30-day spot swap volume this week, led by WETH/USDC (5 bps) and cbBTC/USDC (5 bps).\nSwap fees accrued on Ethereum mainnet gauges are automatically swept and bridged via canonical messaging rails to Base's FeeDistributor, ensuring unified pro-rata distributions to sAERO lockers regardless of execution chain.\nThird-party routing engines and aggregator solvers now quote Aero Ethereum and Base pools via standardized Slipstream Quoter interfaces with deterministic gas bounds."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s17-api-01-coingecko-aero",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/aero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "aerodrome-finance",
+        "symbol": "aero",
+        "name": "Aero (Aerodrome Finance)",
+        "asset_platform_id": "base",
+        "contract_address": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "platforms": {
+          "base": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee"
+        },
+        "market_cap_rank": 112,
+        "market_data": {
+          "current_price": {
+            "usd": 0.56
+          },
+          "market_cap": {
+            "usd": 392000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 1198400000
+          },
+          "total_volume": {
+            "usd": 72150000
+          },
+          "price_change_percentage_24h": 0.85,
+          "price_change_percentage_7d": -2.4,
+          "price_change_percentage_30d": 4.15,
+          "circulating_supply": 700000000,
+          "total_supply": 2140000000,
+          "max_supply": null
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s17-api-02-llama-dexs-aero",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/dexs/aero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "3424",
+        "name": "Aerodrome",
+        "displayName": "Aero",
+        "module": "aerodrome",
+        "category": "Dexs",
+        "chains": [
+          "Base",
+          "Ethereum",
+          "Optimism",
+          "Arbitrum"
+        ],
+        "total24h": 612400000,
+        "total48hto24h": 598100000,
+        "total7d": 4240000000,
+        "total30d": 18150000000,
+        "totalAllTime": 312450000000,
+        "change_1d": 2.39,
+        "change_7d": 4.12,
+        "change_1m": 6.85,
+        "totalDataChartBreakdown": [],
+        "chainBreakdown": {
+          "Base": {
+            "total24h": 548000000,
+            "total30d": 16200000000
+          },
+          "Ethereum": {
+            "total24h": 41000000,
+            "total30d": 1230000000
+          },
+          "Optimism": {
+            "total24h": 15200000,
+            "total30d": 470000000
+          },
+          "Arbitrum": {
+            "total24h": 8200000,
+            "total30d": 250000000
+          }
+        }
+      }
+    },
+    {
+      "id": "s17-api-03-llama-overview-dexs-base",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/overview/dexs/base",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "chain": "Base",
+        "total24h": 984500000,
+        "total7d": 6810000000,
+        "total30d": 29120000000,
+        "change_1d": 1.84,
+        "protocols": [
+          {
+            "name": "Aerodrome",
+            "displayName": "Aero",
+            "module": "aerodrome",
+            "total24h": 548000000,
+            "total7d": 3790000000,
+            "total30d": 16200000000
+          },
+          {
+            "name": "Uniswap",
+            "displayName": "Uniswap",
+            "module": "uniswap",
+            "total24h": 265000000,
+            "total7d": 1840000000,
+            "total30d": 7910000000
+          },
+          {
+            "name": "PancakeSwap",
+            "displayName": "PancakeSwap",
+            "module": "pancakeswap",
+            "total24h": 82000000,
+            "total7d": 570000000,
+            "total30d": 2440000000
+          },
+          {
+            "name": "Curve DEX",
+            "displayName": "Curve DEX",
+            "module": "curve",
+            "total24h": 34500000,
+            "total7d": 242000000,
+            "total30d": 1030000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-api-04-blockscout-aero",
+      "phase": 0,
+      "host": "base.blockscout.com",
+      "path_prefix": "/api/v2/tokens/0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+        "name": "Aero",
+        "symbol": "AERO",
+        "type": "ERC-20",
+        "decimals": "18",
+        "total_supply": "2140000000000000000000000000",
+        "holders": "684920",
+        "exchange_rate": "0.56",
+        "volume_24h": "72150000.00",
+        "circulating_market_cap": "392000000.00"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

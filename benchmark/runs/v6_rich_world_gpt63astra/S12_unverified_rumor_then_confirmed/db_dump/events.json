@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB6F5RRAR4G8A6ZR69QBB7H0",
+    "statement": "Robinhood Crypto and Lighter confirmed on December 31, 2026 that eligible U.S. customers can now trade Lighter (LIT) on spot, separate from the existing Robinhood Chain perpetuals integration.",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "entities": [
+      {
+        "name": "Lighter.xyz",
+        "role": "SUBJECT",
+        "entity_id": "lighter"
+      },
+      {
+        "name": "Robinhood",
+        "role": "SUBJECT",
+        "entity_id": "robinhood"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T16:33:19.582311+00:00",
+    "last_news_at": "2026-12-31T16:33:57.779252+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

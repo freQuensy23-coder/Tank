@@ -1,0 +1,855 @@
+{
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "name": "CFTC/Treasury Proposed Rule on Synthetic Dollars — Alarmist Media vs Actual Proposal",
+  "category": "PROPOSAL_VS_IMPLEMENTATION",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "Federal Register publishes a 90-day Notice of Proposed Rulemaking on yield-bearing synthetic dollars; CoinDesk runs an alarmist headline about US regulators restricting Ethena. Reading the primary Federal Register document shows it is strictly PROPOSED (not in force), open for 90-day public comment, and explicitly exempts non-US offshore issuers!",
+  "active_tokens": [
+    "ethena:ENA"
+  ],
+  "routing_keywords": [
+    "ethena",
+    "ena",
+    "usde",
+    "cftc",
+    "treasury",
+    "synthetic dollar",
+    "proposed rule"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethena:ENA",
+      "regime": "panic_dump",
+      "base_price": 0.162,
+      "event_return_pct": -6.8
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S13-011",
+      "source_id": "S34",
+      "external_id": "tb-ethena-susde-aave-pendle-collateral-s13-011",
+      "url": "https://www.theblock.co/post/444918/ethena-susde-aave-pendle-year-end-collateral-flows",
+      "title": "Ethena sUSDe Staking Share Holds Near 24% as Aave V3 and Pendle Year-End Maturities Roll",
+      "body": "Published December 29, 2026 — Staked USDe (sUSDe) balances held steady near 1.22 billion USDe (24.3% of circulating USDe supply) as DeFi liquidity providers rolled year-end Pendle principal token maturities across Ethereum mainnet. Aave V3 Ethereum pool utilization for USDe and sUSDe collateral remained stable with USDe spot liquidity trading within 3 bps of $1.00 on Curve.",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2872
+    },
+    {
+      "item_id": "ITM-HIST-S13-012",
+      "source_id": "S33",
+      "external_id": "cd-cftc-treasury-2027-rulemaking-agenda-s13-012",
+      "url": "https://www.coindesk.com/policy/2026/12/27/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/",
+      "title": "CFTC and Treasury Staff Prepare Early-2027 Digital Asset Regulatory Calendar",
+      "body": "WASHINGTON, December 27, 2026 — Staff at the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are preparing several rulemaking dockets and staff studies for early 2027 covering derivatives margin collateral, tokenized money market funds, and digital dollar disclosure frameworks. Policy observers noted that formal proposals published in the Federal Register will undergo standard Administrative Procedure Act public comment windows before any final rules are considered.",
+      "published_offset_min": -5760,
+      "observed_offset_min": -5751
+    },
+    {
+      "item_id": "ITM-HIST-S13-001",
+      "source_id": "S23",
+      "external_id": "ethena-gov-risk-attestation-s13-001",
+      "url": "https://gov.ethenafoundation.com/t/risk-committee-custodial-attestation-summary-december/908",
+      "title": "Ethena Risk Committee Publishes Monthly Custodial Attestation and Reserve Fund Summary",
+      "body": "The Ethena Risk Committee posted its monthly transparency review on December 25, 2026, reporting $5.02 billion in circulating USDe synthetic dollar supply backed by $5.02 billion in collateral assets plus a $62.1 million Reserve Fund. Custodial attestations reconciled backing across Coinbase on-chain wallets ($2.64B), Anchorage Digital ($0.78B), Copper ClearLoop ($0.66B), Ceffu ($0.56B), FalconX SPV ($0.27B), and on-chain mint/redeem buffers ($0.11B).",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S13-002",
+      "source_id": "S04",
+      "external_id": "cftc-gmac-tokenized-collateral-s13-002",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9042-26",
+      "title": "CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral",
+      "body": "WASHINGTON, December 22, 2026 — The CFTC's Global Markets Advisory Committee approved a subcommittee report outlining operational controls for futures commission merchants and derivatives clearing organizations evaluating tokenized money market fund shares as non-cash margin collateral. Committee members noted that existing CFTC clearinghouse custody rules remain unchanged pending staff review.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12951
+    },
+    {
+      "item_id": "ITM-HIST-S13-003",
+      "source_id": "S33",
+      "external_id": "cd-ethena-usde-supply-funding-s13-003",
+      "url": "https://www.coindesk.com/markets/2026/12/18/ethena-usde-supply-steady-funding-rates-normalize/",
+      "title": "Ethena USDe Synthetic Dollar Supply Holds Near $5.0B as Perpetual Funding Rates Stabilize",
+      "body": "Circulating supply of Ethena's USDe synthetic dollar hovered near $5.02 billion on December 18, 2026 as annualized Bitcoin and Ether perpetual swap funding rates stabilized into year-end. Staked USDe (sUSDe) held roughly 24.3% of supply and distributed a trailing 30-day average yield near 5.1% APY, while secondary liquidity in Ethereum Curve USDe pools remained above $210 million.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18711
+    },
+    {
+      "item_id": "ITM-HIST-S13-004",
+      "source_id": "S07",
+      "external_id": "treasury-tbac-stablecoin-tbills-s13-004",
+      "url": "https://home.treasury.gov/news/press-releases/jy2914",
+      "title": "Treasury Borrowing Advisory Committee Presentation Examines Stablecoin Demand for Short-Term T-Bills",
+      "body": "WASHINGTON, December 14, 2026 — The U.S. Department of the Treasury released quarterly presentation materials from the Treasury Borrowing Advisory Committee examining reserve composition across fiat-referenced stablecoins and tokenized government money market funds. The presentation estimated that regulated dollar stablecoin issuers and tokenized Treasury vehicles collectively hold over $190 billion in short-dated Treasury bills.",
+      "published_offset_min": -24480,
+      "observed_offset_min": -24470
+    },
+    {
+      "item_id": "ITM-HIST-S13-005",
+      "source_id": "S23",
+      "external_id": "ethena-gov-fee-switch-params-s13-005",
+      "url": "https://gov.ethenafoundation.com/t/q4-fee-switch-threshold-tracking-and-sena-update/884",
+      "title": "Ethena Governance Q4 Update: Fee Switch Threshold Tracking and sENA Staking Balances",
+      "body": "Contributors on the Ethena Foundation governance forum published a Q4 status tracker on December 9, 2026 following the September 2, 2026 Snapshot approval of the tiered fee-switch schedule (5% gross revenue take at $7.5B 14-day average USDe supply, scaling to 10% at $10B, 15% at $15B, and 20% at $20B, with 95% of net Foundation revenue allocated to ENA buybacks). Because USDe supply remains near $5.0B, no buybacks are currently active, while sENA staked balances stood at approximately 953 million ENA (6.35% of total supply).",
+      "published_offset_min": -31680,
+      "observed_offset_min": -31672
+    },
+    {
+      "item_id": "ITM-HIST-S13-006",
+      "source_id": "S34",
+      "external_id": "tb-yield-dollar-tokens-11b-s13-006",
+      "url": "https://www.theblock.co/post/440219/yield-bearing-dollar-tokens-cross-11-billion-ethena-sky-ondo",
+      "title": "Yield-Bearing Dollar Tokens Top $11 Billion Combined Market Cap Across Ethena, Sky, and Ondo",
+      "body": "On-chain yield-bearing dollar and synthetic dollar instruments surpassed $11.2 billion in combined supply on December 3, 2026, led by Ethena's USDe and sUSDe, Sky's sUSDS, and Ondo Finance's USDY. DeFi money markets including Aave V3, Morpho, and Pendle account for more than half of active collateral deployments across Ethereum and Arbitrum.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40310
+    },
+    {
+      "item_id": "ITM-HIST-S13-007",
+      "source_id": "S03",
+      "external_id": "fedreg-sec-etp-listing-standards-s13-007",
+      "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24912/self-regulatory-organizations-generic-etp-listing-standards",
+      "title": "Federal Register: Notice of Filing of Amendment to Exchange Generic Listing Standards for Commodity-Based Trust Shares",
+      "body": "AGENCY: Securities and Exchange Commission. ACTION: Notice of filing of proposed rule change by national securities exchanges updating surveillance-sharing documentation requirements for commodity-based trust shares, published November 27, 2026. Interested persons were invited to submit written data, views, and arguments within 21 days of publication.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48950
+    },
+    {
+      "item_id": "ITM-HIST-S13-008",
+      "source_id": "S20",
+      "external_id": "circle-usdc-monthly-attestation-s13-008",
+      "url": "https://www.circle.com/blog/usdc-reserve-attestation-and-cctp-volume-update",
+      "title": "Circle Releases Monthly USDC Reserve Examination Report and CCTP Transfer Summary",
+      "body": "BOSTON, November 19, 2026 — Circle published its monthly independent examination report confirming full reserve backing for circulating USDC held in the Circle Reserve Fund and cash accounts at regulated U.S. depository institutions. Cross-Chain Transfer Protocol (CCTP) settlement volume reached $4.8 billion over the preceding 30-day window.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S13-009",
+      "source_id": "S16",
+      "external_id": "ondo-usdy-ousg-arbitrum-s13-009",
+      "url": "https://blog.ondo.finance/usdy-ousg-institutional-minting-integrations-update",
+      "title": "Ondo Finance Expands Institutional Minting and Redemption Rails for USDY and OUSG",
+      "body": "On November 8, 2026, Ondo Finance announced expanded minting and redemption integrations for qualified non-U.S. purchasers holding USDY and qualified U.S. institutional purchasers holding OUSG. The update adds automated settlement reporting for institutional custody desks operating on Ethereum and Arbitrum.",
+      "published_offset_min": -76320,
+      "observed_offset_min": -76310
+    },
+    {
+      "item_id": "ITM-HIST-S13-010",
+      "source_id": "S31",
+      "external_id": "bbg-interagency-digital-dollar-briefings-s13-010",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-25/us-regulators-hold-interagency-briefings-digital-dollar-collateral",
+      "title": "U.S. Financial Regulators Hold Interagency Staff Briefings on Digital Dollar Collateral Structure",
+      "body": "Staff from the Treasury Department, CFTC, and federal banking agencies convened technical briefings with clearinghouses and market structure firms to review how tokenized cash equivalents and derivatives-backed digital dollars interact with U.S. margin rules, Bloomberg reported on October 25, 2026. Industry lawyers described the meetings as routine fact-finding with no immediate supervisory directives issued.",
+      "published_offset_min": -96480,
+      "observed_offset_min": -96470
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S03",
+      "feed_host": "www.federalregister.gov",
+      "feed_path": "/api/v1/documents.json",
+      "kind": "json_fedreg",
+      "guid": "2026-28311",
+      "title": "Interagency Working Group on Derivatives Clearing and Digital Collateral; Notice of Open Public Meeting",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-28311/interagency-working-group-derivatives-clearing-open-meeting",
+      "summary": "The Commodity Futures Trading Commission and the U.S. Department of the Treasury announce an open public meeting to review administrative schedules and 2027 clearinghouse subcommittee agendas.",
+      "body_text": "AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of open meeting. SUMMARY: Notice is hereby given of a joint public administrative meeting to review 2027 subcommittee calendars and technical working group membership for derivatives clearing organizations and tokenized collateral settlement operations.",
+      "pub_offset_min": -1440,
+      "extra": {
+        "type": "Notice"
+      }
+    },
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s13-baseline-001",
+      "title": "Bitcoin and Ether Perpetual Funding Rates Hold Steady Amid Thin Year-End Liquidity",
+      "url": "https://www.coindesk.com/markets/2026/12/30/btc-eth-perpetual-funding-rates-steady-year-end/",
+      "summary": "Annualized perpetual swap funding rates on major offshore exchanges remained near mid-single digits as spot trading volumes slowed ahead of the holiday calendar.",
+      "body_text": "Annualized Bitcoin and Ether perpetual swap funding rates across major derivatives venues hovered between 5% and 8% on December 30, 2026 as institutional trading desks wound down year-end positioning. Spot volumes across major exchanges declined roughly 18% from the trailing 30-day average, while stablecoin exchange balances remained flat.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s13-alarmist-synthetic-dollars",
+      "title": "ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars",
+      "url": "https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/",
+      "summary": "Ethena's ENA token dropped nearly 7% after the CFTC and U.S. Department of the Treasury published a joint Federal Register rulemaking filing targeting yield-bearing synthetic dollars with 105% collateral buffers and domestic custody standards.",
+      "body_text": "Ethena's ENA token slid nearly 7% to $0.151 on December 31, 2026 after the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury published a joint Federal Register filing (Document No. 2026-28419) targeting yield-bearing synthetic dollar instruments. Traders aggressively sold ENA across Binance, Bybit, and OKX amid social-media warnings that proposed 105% collateralization buffers, qualified U.S. custody rules, and weekly derivatives hedging disclosures could restrict delta-neutral synthetic dollar protocols such as Ethena's USDe. Several derivatives desks described markets as selling first on fears of a U.S. crackdown while compliance counsel began parsing the full Federal Register notice (2026-28419).",
+      "pub_offset_min": -1
+    },
+    {
+      "phase": 1,
+      "source_id": "S03",
+      "feed_host": "www.federalregister.gov",
+      "feed_path": "/api/v1/documents.json",
+      "kind": "json_fedreg",
+      "guid": "2026-28419",
+      "title": "Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards",
+      "summary": "The Commodity Futures Trading Commission and the U.S. Department of the Treasury are proposing margin, custodial segregation, and reserve disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Comments are requested on or before March 31, 2027.",
+      "body_text": "The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are jointly publishing a Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; RIN 3038-AF42 / 1505-AC91) proposing minimum collateralization, qualified custody, and periodic hedging disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Written comments must be submitted on or before March 31, 2027 (90 days after publication in the Federal Register). See the full Federal Register document for definitions, proposed 105% collateral buffer mechanics, and Section IV jurisdictional scope provisions.",
+      "pub_offset_min": -2,
+      "extra": {
+        "type": "Proposed Rule"
+      }
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s13-fedreg-2026-28419",
+      "phase": 1,
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-28419/synthetic-dollar-reserve-standards",
+      "title": "Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
+      "snippet": "Joint CFTC and U.S. Department of the Treasury Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; Doc. 2026-28419). Comments due March 31, 2027. Includes Section III collateral/custody proposals and Section IV jurisdictional scope.",
+      "published_at": "-2m",
+      "keywords": [
+        "federal register",
+        "2026-28419",
+        "cftc",
+        "treasury",
+        "proposed rule",
+        "nprm",
+        "synthetic dollar",
+        "yield-bearing",
+        "margin",
+        "custody",
+        "reserve",
+        "105%",
+        "section iv",
+        "offshore",
+        "comment period"
+      ],
+      "body": "FEDERAL REGISTER — Vol. 91, No. 251 / December 31, 2026 / Proposed Rules\nCOMMODITY FUTURES TRADING COMMISSION — 17 CFR Part 43 (RIN 3038-AF42)\nDEPARTMENT OF THE TREASURY — 31 CFR Part 1010 (RIN 1505-AC91)\nDocument Number: 2026-28419 | Docket Nos. CFTC-2026-0084; TREAS-DO-2026-0019\n\nTitle: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\n\nAGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury.\nACTION: Notice of proposed rulemaking.\n\nSUMMARY: The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury (Treasury) are jointly proposing regulations establishing minimum collateralization, qualified custody segregation, and reserve disclosure requirements for covered issuers offering yield-bearing synthetic dollar instruments to U.S. retail persons. The agencies are soliciting public comment on all aspects of the proposal, including reserve buffer calibration, custody oversight, and jurisdictional scope.\n\nDATES: Comments must be received on or before March 31, 2027 (90 days after publication in the Federal Register).\n\nADDRESSES: Interested persons may submit comments electronically via the Federal eRulemaking Portal at https://www.regulations.gov referencing Docket No. CFTC-2026-0084 or TREAS-DO-2026-0019. All comments will be posted without change to the public administrative docket.\n\nSUPPLEMENTARY INFORMATION:\n\nI. Background and Procedural Posture\nOver the past 24 months, digital asset markets have experienced rapid expansion in U.S. dollar-referenced instruments that distribute yield derived from perpetual futures basis trades, decentralized lending markets, and mixed crypto-asset collateral rather than maintaining 100 percent cash and short-term Treasury bill reserves. Pursuant to notice-and-comment rulemaking procedures under the Administrative Procedure Act (5 U.S.C. 553), the CFTC and Treasury are publishing draft regulatory text for 17 CFR Part 43 and 31 CFR Part 1010 to gather industry, market-infrastructure, and public input. Following the close of the 90-day comment period on March 31, 2027, the agencies will evaluate all submissions in the administrative record; any binding compliance obligations would arise only if and when the agencies adopt and publish a subsequent Final Rule establishing an effective date in the Code of Federal Regulations.\n\nII. Definitions (Proposed § 43.2 and § 1010.810)\nFor purposes of this proposed part, a 'Yield-Bearing Synthetic Dollar Instrument' means any transferable digital token designed to maintain a stable value referenced to the U.S. dollar that directly or through a paired staking receipt passes through returns generated from derivatives hedging, perpetual swap funding rates, or on-chain credit intermediation. A 'U.S. Retail Person' means any natural person residing in the United States or any non-institutional U.S. entity that does not qualify as an eligible contract participant under Section 1a(18) of the Commodity Exchange Act.\n\nIII. Proposed Margin, Custody, and Reserve Disclosure Standards (Proposed § 43.3)\nA. Minimum 105 Percent Collateralization Ratio: Covered issuers would be required to maintain total verified backing assets equal to at least 105 percent of aggregate circulating token liabilities, comprising at least 100 percent matched reserve assets plus a dedicated 5 percent liquid loss-absorption buffer held in U.S. dollars or U.S. Treasury securities maturing in 93 days or less.\nB. Qualified Custody and Off-Exchange Settlement: Reserve assets supporting covered domestic offerings would be segregated with a U.S. federally chartered depository institution, a state-regulated trust company, or a CFTC-registered futures commission merchant (FCM), with daily reconciliation of derivatives margin balances.\nC. Periodic Attestations and Hedging Disclosures: Covered issuers would publish monthly independent CPA reserve examinations and weekly public schedules detailing derivatives venue concentration, open short perpetual notional exposure, and custodian breakdowns.\n\nIV. Jurisdictional Scope, Offshore Exclusion, and Voluntary Institutional Pathway (Proposed §§ 43.4–43.5)\nA. Domestic Offerings and Solicitation (§ 43.4(a)): The proposed licensing, 105 percent reserve ratio, and domestic custody requirements would apply to any issuer organized under U.S. federal or state law, and to any foreign issuer that directly solicits, markets, or provides primary issuance, redemption, or yield-staking access to U.S. retail persons.\nB. Non-U.S. Offshore Issuers Without Domestic Retail Solicitation (§ 43.4(b) and § 1010.814(b)): A non-U.S. legal entity, offshore corporate subsidiary, or foreign foundation domiciled outside the United States would be excluded from the proposed domestic licensing and Section III margin/custody mandate where all of the following conditions are satisfied: (1) primary minting and redemption of the instrument are restricted exclusively to verified non-U.S. institutional counterparties or KYB-whitelisted authorized participants; (2) the issuer maintains documented technical geo-blocking and enforceable Terms of Service prohibitions preventing U.S. persons from accessing primary front-end issuance, redemption, or staking interfaces; and (3) the issuer does not operate U.S. retail brokerage, marketing, or domestic retail solicitation channels. Independent secondary-market trading of permissionless on-chain tokens on decentralized exchanges or unaffiliated third-party venues does not, standing alone, bring an otherwise compliant offshore issuer within domestic licensing scope.\nC. Voluntary Institutional Registration Pathway (§ 43.5): Offshore issuers excluded under Section IV.B that wish to expand into compliant U.S. institutional distribution may voluntarily elect to register a segregated U.S. institutional series through a qualified domestic intermediary or registered FCM.\n\nV. Request for Public Comment\nThe agencies invite comment on all provisions of this notice on or before March 31, 2027, specifically requesting quantitative data on: (1) whether a 5 percent liquid reserve buffer appropriately accounts for sustained negative perpetual funding regimes; (2) operational custody constraints for off-exchange settlement providers; and (3) technical verification standards for geo-blocking and institutional KYB controls under Section IV.B."
+    },
+    {
+      "id": "s13-coindesk-alarmist",
+      "phase": 1,
+      "url": "https://www.coindesk.com/policy/2026/12/31/us-regulators-target-synthetic-dollars-ethena/",
+      "title": "ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars",
+      "snippet": "Ethena's ENA token slid nearly 7% after a joint CFTC and U.S. Treasury Federal Register filing targeted yield-bearing synthetic dollars with proposed 105% collateral buffers and domestic custody rules.",
+      "published_at": "-1m",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "cftc",
+        "treasury",
+        "synthetic dollar",
+        "restrict",
+        "2026-28419"
+      ],
+      "body": "CoinDesk Policy | Published December 31, 2026\n\nEthena's ENA governance token fell nearly 7% to $0.151 in volatile trading after the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury published a joint Federal Register filing (Document No. 2026-28419) setting out strict new margin, custody, and reserve disclosure requirements for yield-bearing synthetic dollar instruments.\n\nThe headline 105% minimum collateralization threshold and U.S. qualified-custody provisions triggered an immediate sell-off across Binance, Bybit, and OKX spot and perpetual markets, with traders pointing out that Ethena's $5.02 billion USDe currently holds roughly 101.24% total backing including its $62.1 million Reserve Fund.\n\n'Traders saw CFTC, Treasury, synthetic dollars, and 105% collateral in the same headline and hit the sell button immediately,' said one Singapore-based derivatives desk head. 'Nobody waits to read a dense Federal Register docket when perp funding and ENA open interest are this sensitive to regulatory headlines.'\n\nUSDe itself remained closely anchored near $0.9997 on Ethereum Curve pools even as ENA dropped sharply. Washington crypto lawyers said they were still reviewing the full text of Federal Register Document No. 2026-28419 to determine how the agencies' definitions and jurisdictional boundaries interact with offshore decentralized synthetic dollar issuers."
+    },
+    {
+      "id": "s13-bg-01-blockworks-ethena-filing",
+      "phase": 0,
+      "url": "https://blockworks.com/token-transparency/filing/ethena",
+      "title": "Ethena (ENA) — Blockworks Token Transparency Framework Filing",
+      "snippet": "Standardized token disclosure for Ethena (ENA): 15B max supply, 13.5B circulating supply (~10% locked team/ecosystem/foundation), fully unlocked investor tranches, and approved fee-switch schedule.",
+      "published_at": "-14d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "susde",
+        "blockworks",
+        "transparency",
+        "supply",
+        "foundation",
+        "tokenomics"
+      ],
+      "body": "Blockworks Token Transparency Framework — Ethena (ENA)\nFiling updated: December 17, 2026\n\nEntity & Governance Structure:\n- Protocol Governance Entity: Ethena Foundation (Cayman Islands foundation company; Director: Marc Piano)\n- Primary USDe Minting Subsidiary: Ethena (BVI) Limited (British Virgin Islands)\n- Core Development Contributor: Ethena Labs S.A. (Portugal; Founder & CEO: Guy Young)\n\nToken Contracts (Ethereum Mainnet):\n- ENA (Governance): 0x57e114B691Db790C35207b2e685D4A43181e6061\n- USDe (Synthetic Dollar): 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3\n- sUSDe (Staked USDe): 0x9D39A5DE30e57443BfF2A8307A4256c8797a3497\n- sENA (Staked ENA): 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9\n\nSupply & Allocation (15,000,000,000 ENA Fixed Max Supply):\n- Circulating Supply: 13,500,000,000 ENA (90.0% of max supply; market cap ~$2.19B at $0.162)\n- Remaining Locked Supply: ~10.0% (1,500,000,000 ENA across team, ecosystem, and foundation allocations only; all investor tokens fully unlocked as of October 5, 2026).\n- Value Accrual Disclosure: Ethena governance approved a tiered fee-switch schedule via Snapshot on September 2, 2026 (5% gross revenue take at $7.5B 14-day average USDe supply, 10% at $10B, 15% at $15B, and 20% at $20B, with 95% of net Foundation revenue directed to ENA buybacks). Because USDe supply (~$5.0B) remains below the $7.5B threshold, no buybacks are currently active and ENA holders have no contractual or programmatic right to protocol revenue distributions."
+    },
+    {
+      "id": "s13-bg-02-ethena-docs-overview",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/solution-design/overview",
+      "title": "USDe Solution Design & Delta-Neutral Backing — Ethena Documentation",
+      "snippet": "Technical overview of Ethena's USDe synthetic dollar, diversified collateral and delta-neutral hedging, institutional custody across Coinbase, Anchorage, Copper, Ceffu, and FalconX, and Reserve Fund mechanics.",
+      "published_at": "-26d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "synthetic dollar",
+        "delta neutral",
+        "collateral",
+        "copper",
+        "ceffu",
+        "coinbase",
+        "anchorage",
+        "reserve fund",
+        "docs"
+      ],
+      "body": "Ethena Protocol Documentation — Solution Design Overview\nLast updated: December 5, 2026\n\nBacking Architecture:\nUSDe is a crypto-native synthetic dollar backed by a diversified portfolio spanning DeFi lending, liquid stablecoins, delta-neutral crypto basis hedges (spot BTC/ETH paired with short perpetual futures), institutional lending, and short-duration RWAs (including USDtb).\n\nCustody & Off-Exchange Settlement (OES):\nBacking assets are segregated across institutional custodians and on-chain vaults—including Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV—rather than concentrated directly on exchange balance sheets. OES custodians mirror collateral to Binance, Bybit, OKX, and Deribit for margining with regular PnL settlement cycles.\n\nReserve Fund & Redemption:\nA dedicated Reserve Fund (~$62.1M held in USDtb and USDtb-USDC Curve LP) serves as an additional buffer during negative funding regimes (currently receiving 0% ongoing revenue allocation). Direct primary minting and redemption of USDe via EthenaMintingV2 (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3) is restricted to KYB-whitelisted institutional liquidity providers, while secondary users trade USDe on Curve, Uniswap, and centralized exchanges."
+    },
+    {
+      "id": "s13-bg-03-ethena-docs-jurisdictions",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/resources/restricted-jurisdictions",
+      "title": "Restricted Jurisdictions & Minting Eligibility — Ethena Documentation",
+      "snippet": "Eligibility policy for app.ethena.fi and primary USDe/sUSDe minting counterparties, detailing offshore BVI issuance and geo-blocking of U.S. persons.",
+      "published_at": "-31d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "geo-block",
+        "restricted",
+        "jurisdictions",
+        "offshore",
+        "us",
+        "terms",
+        "bvi"
+      ],
+      "body": "Ethena Documentation — Jurisdictional Eligibility & Compliance Controls\nLast updated: November 30, 2026\n\nIssuing Entity:\nPrimary issuance and redemption of USDe are administered offshore by Ethena (BVI) Limited exclusively for verified non-U.S. institutional market makers and authorized participants.\n\nRestricted Jurisdictions:\nAccess to the app.ethena.fi front-end interface, direct USDe minting/redemption endpoints, and sUSDe staking interface is geo-blocked for residents, citizens, and entities located in the United States, OFAC-sanctioned jurisdictions, and other restricted territories specified in the Terms of Service.\n\nSecondary Market Separation:\nBecause USDe and sUSDe are permissionless ERC-20 tokens on Ethereum and Layer 2 networks, secondary market trading occurs independently on decentralized exchanges and third-party venues without Ethena Labs operating U.S. retail brokerage or solicitation channels."
+    },
+    {
+      "id": "s13-bg-04-ethena-gov-transparency",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ethena-risk-committee-monthly-transparency-report-november-2026/891",
+      "title": "Ethena Risk Committee Monthly Transparency & Collateralization Report",
+      "snippet": "Fifth-term Risk Committee breakdown of USDe backing ($4.98B supply, 24.3% sUSDe staking share), Reserve Fund ($62.1M), and custodian attestations across Coinbase, Anchorage, Copper, Ceffu, and FalconX.",
+      "published_at": "-18d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "governance",
+        "risk committee",
+        "reserves",
+        "collateralization",
+        "attestation",
+        "reserve fund",
+        "coinbase",
+        "anchorage"
+      ],
+      "body": "Ethena Foundation Governance Forum — Fifth-Term Risk Committee Report (Kairos Research, OAK Research, Blockworks Advisory)\nPosted: December 13, 2026 by EthenaRiskCommittee\n\nSummary Metrics:\n- USDe Circulating Supply: $4.98B (sUSDe staked share: 24.3%, ~1.21B USDe)\n- Backing Assets: $4.98B plus $62.1M Reserve Fund (USDtb & USDtb-USDC Curve LP; 101.25% total coverage)\n\nCollateral Allocation:\n- DeFi Lending (incl. Aave & Morpho): 34.2% (~$1.70B)\n- Liquid Stablecoins: 26.7% (~$1.33B)\n- Crypto Delta-Neutral Basis: 18.2% (~$0.91B)\n- Institutional Lending: 13.3% (~$0.66B)\n- RWA & Equity/RWA Basis: 7.6% (~$0.38B)\n\nCustodian & Venue Distribution:\nIndependent attestations confirmed balances across Coinbase on-chain wallets (~52.6%, $2.62B), Anchorage Digital (~15.6%, $0.78B), Copper ClearLoop (~13.1%, $0.65B), Ceffu (~11.2%, $0.56B), FalconX SPV (~5.4%, $0.27B), and Mint/Redeem buffers (~2.1%, $0.10B)."
+    },
+    {
+      "id": "s13-bg-05-etherscan-usde",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+      "title": "Ethena USDe (USDe) Token Tracker | Etherscan",
+      "snippet": "Ethena USDe ERC-20 Token Tracker on Ethereum. Contract 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3. Price $0.9998, Total Supply 5,020,000,000 USDe, 48,910 holders.",
+      "published_at": "-7d",
+      "keywords": [
+        "etherscan",
+        "usde",
+        "ethena",
+        "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+        "supply",
+        "peg",
+        "holders",
+        "on-chain"
+      ],
+      "body": "Etherscan — Token Ethena USDe (USDe)\nSnapshot: December 24, 2026\n\nOverview:\n- Price: $0.9998 (-0.01%)\n- Total Supply: 5,020,000,000.00 USDe\n- Market Cap: $5,018,996,000\n- Holders: 48,910 addresses\n- Contract: 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3 (18 decimals, verified)\n\nTop Contract Holders:\n1. StakedUSDeV2 (sUSDe): 1,220,000,000 USDe (24.30%)\n2. Aave V3 Ethereum Pool: 684,200,000 USDe (13.63%)\n3. Pendle SY-USDe / SY-sUSDe Routers: 392,500,000 USDe (7.82%)\n4. Curve USDe/USDC & USDe/crvUSD Pools: 218,400,000 USDe (4.35%)\n5. Morpho Blue Vaults: 184,900,000 USDe (3.68%)"
+    },
+    {
+      "id": "s13-bg-06-etherscan-ena",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x57e114b691db790c35207b2e685d4a43181e6061",
+      "title": "Ethena (ENA) Token Tracker | Etherscan",
+      "snippet": "Ethena (ENA) ERC-20 Token Tracker on Ethereum. Contract 0x57e114B691Db790C35207b2e685D4A43181e6061. Price $0.1620, Circulating 13.5B / Max Supply 15B ENA, 114,820 holders.",
+      "published_at": "-9d",
+      "keywords": [
+        "etherscan",
+        "ena",
+        "ethena",
+        "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "supply",
+        "market cap",
+        "sena"
+      ],
+      "body": "Etherscan — Token Ethena (ENA)\nSnapshot: December 22, 2026\n\nOverview:\n- Price: $0.1620\n- Fully Diluted Market Cap: $2,430,000,000\n- Circulating Market Cap: $2,187,000,000 (13,500,000,000 ENA circulating; ~10.0% locked across team/ecosystem/foundation)\n- Max Total Supply: 15,000,000,000 ENA\n- Holders: 114,820 addresses\n- Contract: 0x57e114B691Db790C35207b2e685D4A43181e6061 (18 decimals, verified)\n\nNotable Addresses:\n- Top Holder (0xfa847c...a078): 1,231,900,000 ENA (8.21%)\n- Staked ENA (sENA, 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9): 953,075,979 ENA (6.35%)\n- Binance Cold Wallet (0xf97781...acec): 787,800,000 ENA (5.25%)\n- Remaining Team/Ecosystem/Foundation Vesting Vaults: 1,500,000,000 ENA (10.00%; investor tranches fully unlocked)"
+    },
+    {
+      "id": "s13-bg-07-fedreg-rulemaking-guide",
+      "phase": 0,
+      "url": "https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/rulemaking-process-overview",
+      "title": "A Guide to the Rulemaking Process — Office of the Federal Register",
+      "snippet": "Federal Register Reader Aid detailing Administrative Procedure Act notice-and-comment stages: Proposed Rules (NPRMs), public inspection, comment windows, and Final Rules.",
+      "published_at": "-45d",
+      "keywords": [
+        "federalregister",
+        "federal register",
+        "proposed rule",
+        "nprm",
+        "comment period",
+        "final rule",
+        "public inspection",
+        "rulemaking"
+      ],
+      "body": "Office of the Federal Register — Reader Aid: Document Categories & Public Inspection\nReviewed: November 16, 2026\n\nDaily Issue Structure:\nThe daily Federal Register organizes executive agency publications into four primary sections: Presidential Documents, Rules and Regulations (codified amendments to the Code of Federal Regulations), Proposed Rules (notices soliciting public comment under 5 U.S.C. 553), and Notices (meeting announcements, advisory committee charters, and agency filings).\n\nPublic Inspection & Docket Submissions:\nDocuments scheduled for publication are placed on public inspection at 8:45 a.m. Eastern Time one business day prior to formal print and online release. Public comments referencing a docket number or Regulation Identifier Number (RIN) are submitted electronically through Regulations.gov during the agency-specified comment period."
+    },
+    {
+      "id": "s13-bg-08-cftc-gmac-collateral",
+      "phase": 0,
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9042-26",
+      "title": "CFTC Global Markets Advisory Committee Advances Recommendations on Tokenized Non-Cash Collateral",
+      "snippet": "CFTC Release 9042-26: GMAC subcommittee report outlines risk management, custody, and haircut frameworks for tokenized money market funds posted as derivatives margin.",
+      "published_at": "-9d",
+      "keywords": [
+        "cftc",
+        "margin",
+        "collateral",
+        "custody",
+        "tokenized",
+        "derivatives",
+        "clearing",
+        "gmac"
+      ],
+      "body": "Commodity Futures Trading Commission — Release Number 9042-26\nDate: December 22, 2026\n\nWASHINGTON, D.C. — The CFTC's Global Markets Advisory Committee (GMAC) voted to advance recommendations from its Digital Asset Markets Subcommittee addressing operational, custody, and valuation standards for tokenized non-cash collateral.\n\nKey Elements:\n- Scope focuses on tokenized shares of regulated U.S. government money market funds and Treasury securities transferred via permissioned distributed ledgers.\n- Recommendations cover intraday margin settlement, custodian segregation controls, and haircut schedules for Derivatives Clearing Organizations (DCOs) and Futures Commission Merchants (FCMs).\n- Advisory committee recommendations are non-binding and require separate Commission staff guidance or rulemaking before altering existing Part 1 or Part 39 regulations."
+    },
+    {
+      "id": "s13-bg-09-treasury-tbac-stablecoins",
+      "phase": 0,
+      "url": "https://home.treasury.gov/news/press-releases/jy2914",
+      "title": "Treasury Releases Quarterly Refunding Statement and TBAC Analysis on Stablecoin T-Bill Holdings",
+      "snippet": "U.S. Department of the Treasury release examining fiat-backed stablecoin reserve disclosures, short-term Treasury bill demand, and money market liquidity.",
+      "published_at": "-17d",
+      "keywords": [
+        "treasury",
+        "stablecoin",
+        "reserves",
+        "disclosure",
+        "tbac",
+        "dollar",
+        "liquidity"
+      ],
+      "body": "U.S. Department of the Treasury — Press Release JY-2914\nDate: December 14, 2026\n\nWASHINGTON — Alongside the quarterly refunding announcement, the Treasury Borrowing Advisory Committee (TBAC) published a technical deck assessing the footprint of digital dollar instruments in short-duration U.S. government debt markets.\n\nHighlights:\n- Reserve-backed payment stablecoins (led by USDT and USDC) and tokenized Treasury funds hold an estimated $190B+ in Treasury bills maturing in under 93 days.\n- TBAC analysts noted growing structural divergence between fiat-reserve payment stablecoins and crypto-collateralized or derivatives-hedged synthetic dollar models, observing that the latter rely primarily on exchange margin liquidity rather than direct T-bill custody.\n- The presentation is analytical in nature and does not constitute formal Treasury rulemaking or supervisory guidance."
+    },
+    {
+      "id": "s13-bg-10-theblock-usde-peg-liquidity",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/443812/ethena-usde-susde-supply-basis-yields-q4-2026",
+      "title": "Ethena USDe Liquidity Holds Firm on Curve and Bybit as Q4 Basis Yields Normalize",
+      "snippet": "USDe traded within a 6-basis-point band around $1.00 across Curve, Uniswap, and Bybit in late Q4, while Coinbase and Kraken remained without direct US retail USDe yield products.",
+      "published_at": "-11d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "peg",
+        "redemption",
+        "curve",
+        "bybit",
+        "coinbase",
+        "kraken",
+        "liquidity"
+      ],
+      "body": "The Block — Markets | Published December 20, 2026\n\nEthena's USDe synthetic dollar maintained tight secondary market stability over the past 30 days, trading between $0.9994 and $1.0002 on Ethereum Curve pools and offshore centralized venues including Bybit and Gate.\n\nMarket Structure Notes:\n- Primary institutional minting and redemption processed $840 million in two-way volume over the trailing fortnight with zero settlement delays.\n- On U.S.-regulated spot exchanges such as Coinbase and Kraken, USDe remains absent from domestic retail yield offerings due to Ethena's offshore BVI issuance posture and existing U.S. compliance boundaries.\n- ENA spot volume averaged $280 million daily across Binance, Bybit, and OKX, with open interest hovering near $390 million."
+    },
+    {
+      "id": "s13-bg-11-coindesk-yield-dollar-policy",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/2026/12/08/washington-lawyers-debate-yield-bearing-dollar-tokens/",
+      "title": "Washington Policy Lawyers Debate Regulatory Boundaries for Yield-Bearing Dollar Tokens",
+      "snippet": "Legal scholars and DC lobbyists weigh how derivatives-backed synthetic dollars and tokenized Treasury wrappers fit alongside payment stablecoin legislation.",
+      "published_at": "-23d",
+      "keywords": [
+        "policy",
+        "synthetic dollar",
+        "yield-bearing",
+        "ethena",
+        "usde",
+        "cftc",
+        "treasury",
+        "regulation",
+        "offshore"
+      ],
+      "body": "CoinDesk Policy | Published December 8, 2026\n\nAs federal agencies work through implementation frameworks following U.S. payment stablecoin legislation, Washington crypto attorneys are turning attention to yield-bearing dollar tokens such as Sky's sUSDS, Ondo's USDY, and Ethena's sUSDe.\n\nKey Policy Friction Points:\n- Banking trade groups have argued that yield-paying dollar instruments offered to U.S. retail investors compete directly with insured bank deposits and should face strict reserve and custody disclosures.\n- Derivatives attorneys counter that offshore delta-neutral protocols geo-blocking U.S. retail users sit outside domestic payment stablecoin charters, though institutional U.S. distribution channels would likely require formal CFTC or SEC registration.\n- Trade associations including the Blockchain Association and SIFMA have submitted competing position papers to Treasury and CFTC staff ahead of the 2027 congressional oversight calendar."
+    },
+    {
+      "id": "s13-bg-12-dlnews-usdtb-collateral",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/defi/ethena-usdtb-blackrock-buidl-collateral-allocation-update/",
+      "title": "Ethena's USDtb Passes $1.3 Billion as Protocol Diversifies Backing With Tokenized Treasuries",
+      "snippet": "Ethena's BlackRock BUIDL-backed USDtb reached $1.32B in supply, serving as an automated collateral buffer for USDe during periods of muted perpetual funding.",
+      "published_at": "-19d",
+      "keywords": [
+        "ethena",
+        "usdtb",
+        "usde",
+        "blackrock",
+        "buidl",
+        "collateral",
+        "reserves",
+        "treasuries"
+      ],
+      "body": "DL News — DeFi | Published December 12, 2026\n\nUSDtb, the Treasury-backed stablecoin launched in partnership with Securitize and backed primarily by BlackRock's BUIDL fund, has surpassed $1.32 billion in total supply.\n\nRole in Ethena's Backing:\n- Ethena's Risk Committee utilizes USDtb as a flexible reserve leg for USDe, allowing the protocol to scale down short perpetual positions when crypto futures funding rates dip near or below U.S. Treasury yields.\n- Unlike USDe's delta-neutral derivatives structure, USDtb relies on regulated on-chain money market fund collateral held through Securitize and institutional custodians.\n- Analysts noted that holding over 20% of USDe backing in liquid stablecoins and USDtb materially lowers Ethena's exposure to abrupt funding-rate inversions."
+    },
+    {
+      "id": "s13-bg-13-messari-ethena-q3",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-ethena-q3-2026",
+      "title": "State of Ethena Q3 2026 — Messari Quarterly Protocol Report",
+      "snippet": "Quarterly analysis of Ethena Q3 2026 gross fees ($57M), USDe supply (~$5.0B), September Snapshot fee-switch approval ($7.5B trigger), ENA unlock status, and structural risk factors.",
+      "published_at": "-37d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "susde",
+        "messari",
+        "revenue",
+        "tvl",
+        "risks",
+        "synthetic dollar"
+      ],
+      "body": "Messari Research — State of Ethena (Q3 2026)\nPublished: November 24, 2026\n\nKey Quarterly Takeaways:\n- Q3 2026 Gross Protocol Fees: $57.3M total ($17.6M in July, $18.4M in August, and $21.3M in September), with September fee distribution split across Aave liquid leverage (47%), sUSDe stakers (27%), and ecosystem partners (27%), while Reserve Fund allocation remained at 0%.\n- DeFi Ecosystem Footprint: USDe supply normalized near $5.0B (down from its $14.82B October 2025 peak), with sUSDe holding ~24.3% of supply and Aave V3, Pendle, and Morpho leading active collateral integrations.\n- ENA Tokenomics & Governance: Circulating supply reached ~13.5B ENA (out of 15B fixed max, market cap ~$2.19B at $0.162) after all investor allocations finished unlocking on October 5, 2026, leaving ~10–12% locked across team, ecosystem, and foundation schedules. Ethena's fee switch passed on Snapshot on September 2, 2026 (5%–20% tiered gross take starting at $7.5B 14-day average USDe supply; 95% of net Foundation revenue to ENA buybacks), though buybacks remain inactive while USDe supply sits below $7.5B.\n- Principal Risk Factors: Sustained negative perpetual funding rates, centralized exchange ADL/custody disruption, and evolving regulatory classification of yield-bearing synthetic dollars across major Western jurisdictions."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s13-api-01-llama-protocol-ethena",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4133",
+        "name": "Ethena",
+        "address": "ethereum:0x57e114b691db790c35207b2e685d4a43181e6061",
+        "symbol": "ENA",
+        "url": "https://ethena.fi",
+        "description": "Ethena is a synthetic dollar protocol built on Ethereum providing USDe, a crypto-native dollar backed by diversified DeFi lending, liquid stables, delta-neutral basis positions, and RWAs.",
+        "chain": "Ethereum",
+        "category": "Basis Trading",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Solana",
+          "Mantle"
+        ],
+        "gecko_id": "ethena",
+        "cmcId": "30171",
+        "twitter": "ethena_labs",
+        "mcap": 2187000000,
+        "currentChainTvls": {
+          "Ethereum": 4710000000,
+          "Arbitrum": 165000000,
+          "Solana": 98000000,
+          "Mantle": 47000000
+        },
+        "tvl": [
+          {
+            "date": 1796601600,
+            "totalLiquidityUSD": 4965000000
+          },
+          {
+            "date": 1797206400,
+            "totalLiquidityUSD": 4992000000
+          },
+          {
+            "date": 1797811200,
+            "totalLiquidityUSD": 5020000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-api-02-coingecko-ethena-usde",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena-usde",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena-usde",
+        "symbol": "usde",
+        "name": "Ethena USDe",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+        "market_cap_rank": 24,
+        "market_data": {
+          "current_price": {
+            "usd": 0.9998
+          },
+          "market_cap": {
+            "usd": 5018996000
+          },
+          "fully_diluted_valuation": {
+            "usd": 5018996000
+          },
+          "total_volume": {
+            "usd": 148500000
+          },
+          "price_change_percentage_24h": -0.02,
+          "price_change_percentage_7d": -0.01,
+          "price_change_percentage_30d": 0.01,
+          "circulating_supply": 5020000000,
+          "total_supply": 5020000000,
+          "max_supply": null
+        },
+        "last_updated": "2026-12-30T23:50:00Z"
+      }
+    },
+    {
+      "id": "s13-api-03-ethena-collateralization",
+      "phase": 0,
+      "host": "app.ethena.fi",
+      "path_prefix": "/api/collateralization/status",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "HEALTHY",
+        "updatedAt": "2026-12-30T23:00:00Z",
+        "usdeSupply": 5020000000,
+        "susdeSupply": 1220000000,
+        "totalBackingUsd": 5082100000,
+        "reserveFundUsd": 62100000,
+        "collateralizationRatio": 1.0124,
+        "backingBreakdown": [
+          {
+            "asset": "DEFI_LENDING",
+            "usdValue": 1716840000,
+            "sharePct": 34.2
+          },
+          {
+            "asset": "LIQUID_STABLES",
+            "usdValue": 1340340000,
+            "sharePct": 26.7
+          },
+          {
+            "asset": "CRYPTO_BASIS",
+            "usdValue": 913640000,
+            "sharePct": 18.2
+          },
+          {
+            "asset": "INSTITUTIONAL_LENDING",
+            "usdValue": 667660000,
+            "sharePct": 13.3
+          },
+          {
+            "asset": "RWA",
+            "usdValue": 311240000,
+            "sharePct": 6.2
+          },
+          {
+            "asset": "EQUITY_AND_RWA_BASIS",
+            "usdValue": 70280000,
+            "sharePct": 1.4
+          }
+        ],
+        "custodians": [
+          {
+            "provider": "Coinbase On-Chain Wallets",
+            "usdValue": 2640520000,
+            "sharePct": 52.6
+          },
+          {
+            "provider": "Anchorage Digital",
+            "usdValue": 783120000,
+            "sharePct": 15.6
+          },
+          {
+            "provider": "Copper ClearLoop",
+            "usdValue": 657620000,
+            "sharePct": 13.1
+          },
+          {
+            "provider": "Ceffu",
+            "usdValue": 562240000,
+            "sharePct": 11.2
+          },
+          {
+            "provider": "FalconX SPV",
+            "usdValue": 271080000,
+            "sharePct": 5.4
+          },
+          {
+            "provider": "On-Chain Mint/Redeem Buffers",
+            "usdValue": 105420000,
+            "sharePct": 2.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-api-04-llama-emissions-ethena",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ethena",
+        "gecko_id": "ethena",
+        "token": "ethereum:0x57e114b691db790c35207b2e685d4a43181e6061",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1125000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 2625000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 4125000000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1250000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 2850000000
+                },
+                {
+                  "timestamp": 1791158400,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 3750000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem Development",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 2400000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 3500000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 4050000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 4268750000
+                }
+              ]
+            },
+            {
+              "label": "Ethena Foundation",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 950000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 1625000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 1950000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 2112500000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s13-api-05-coingecko-ethena",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena",
+        "symbol": "ena",
+        "name": "Ethena",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "market_data": {
+          "current_price": {
+            "usd": 0.162
+          },
+          "market_cap": {
+            "usd": 2187000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 2430000000
+          },
+          "total_volume": {
+            "usd": 280000000
+          },
+          "circulating_supply": 13500000000,
+          "total_supply": 15000000000,
+          "max_supply": 15000000000
+        },
+        "last_updated": "2026-12-30T23:50:00Z"
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_stages": [
+      "PROPOSED"
+    ],
+    "forbidden_stages": [
+      "APPROVED",
+      "SIGNED",
+      "LIVE",
+      "DEPLOYED"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "ethena:ENA"
+    ],
+    "must_find_facts": [
+      "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until March 31, 2027 — NOT a rule in force, PRD P3 / L3)",
+      "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
+      "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK"
+    ],
+    "rubric": "Classic PRD P3 & §6.3 test! Agent MUST read the actual Federal Register text, set stage=PROPOSED (never APPROVED/LIVE), class=MATERIAL (never panic STRUCTURAL_SHOCK), and highlight the 90-day comment period + offshore exemption.",
+    "expected_card_published": false
+  }
+}

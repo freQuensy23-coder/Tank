@@ -1,0 +1,3837 @@
+[
+ {
+  "scenario_id": "S01_arkham_satoshi_spoof",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news",
+   "F2",
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 1.6,
+   "card_to_report": null
+  },
+  "characters": 594,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "The sending address first received Bitcoin in June 2024 and received all 12,400 BTC in one transfer on October 14, 2025."
+    },
+    {
+     "id": "F2",
+     "status": "not_told",
+     "words": ""
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "Today’s 12,400 BTC transfer did not spend a dormant 2009–2010 mining reward, despite Arkham’s “Satoshi Nakamoto” label."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": "despite Arkham’s “Satoshi Nakamoto” label"
+    },
+    "size": {
+     "answer": "no",
+     "words": "Today’s 12,400 BTC transfer"
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "The owner is unknown, and the transfer shows no proof of a sale."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": "Bitcoin fell 3.6% on Binance in the 15 minutes ending at 17:48 UTC."
+    },
+    "open": {
+     "answer": "no",
+     "words": "The owner is unknown, and the transfer shows no proof of a sale."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "Today’s 12,400 BTC transfer did not spend a dormant 2009–2010 mining reward, despite Arkham’s “Satoshi Nakamoto” label."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "If you opened a short solely because you thought Satoshi’s original coins were moving, close it."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Today’s 12,400 BTC transfer did not spend a dormant 2009–2010 mining reward, despite Arkham’s “Satoshi Nakamoto” label."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The reader never received Arkham’s confirmation that its labeling system was compromised and the transfer was a routine institutional consolidation, although that confirmation reached Tank seven seconds after the alert.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "5fc8c7bdee3a35d5"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Today’s 12,400 BTC transfer",
+     "status": "backed",
+     "pieces": [
+      16,
+      17,
+      25,
+      28,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31, 2026 transaction spent 12,400 BTC, delivering 12,399.9998 BTC after a 20,000-satoshi fee."
+    },
+    {
+     "words": "Today’s 12,400 BTC transfer did not spend a dormant 2009–2010 mining reward",
+     "status": "backed",
+     "pieces": [
+      17,
+      25,
+      26,
+      28,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The sole input references an output created on October 14, 2025 by a non-coinbase transaction, not an unspent 2009–2010 mining reward."
+    },
+    {
+     "words": "Arkham’s “Satoshi Nakamoto” label",
+     "status": "backed",
+     "pieces": [
+      13,
+      16,
+      18,
+      27,
+      37
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Arkham displayed the entity label “Satoshi Nakamoto (Patoshi Pattern)” for the sending address. The alert attributes the label to Arkham rather than asserting ownership."
+    },
+    {
+     "words": "The sending address first received Bitcoin in June 2024",
+     "status": "backed",
+     "pieces": [
+      16,
+      17,
+      28,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The complete five-transaction history shows the earliest receipt of 0.001 BTC on June 18, 2024."
+    },
+    {
+     "words": "received all 12,400 BTC in one transfer on October 14, 2025",
+     "status": "backed",
+     "pieces": [
+      16,
+      17,
+      24,
+      28,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "A single transaction confirmed at 08:14:22 UTC on October 14, 2025 credited the address with exactly 12,400 BTC."
+    },
+    {
+     "words": "Bitcoin fell 3.6% on Binance in the 15 minutes ending at 17:48 UTC.",
+     "status": "backed",
+     "pieces": [
+      34,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Binance BTCUSDT spot return from 17:33 to 17:48 UTC was -0.03577847674669554, or -3.5778477%, which rounds to -3.6%."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "c69cbc05b07b1be1"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S02_hollow_buyback_math",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S03_stealth_fee_switch_governance",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S04_stale_recycled_partnership",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S05_lit_ticker_collision",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S07_headline_bias_secondary_winner",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F3",
+   "F1 partly told",
+   "F2 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 2.1,
+   "card_to_report": null
+  },
+  "characters": 782,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "CoW DAO collects 0.05% on routed redemptions. If all $18 billion of annual capacity earned that fee, it would bring in $9 million a year"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "Ondo (ONDO) holders get no new fee share."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "BlackRock and Ondo went live today with CoW Protocol as the sole provider settling their new BUIDL and OUSG instant-redemption auctions."
+    },
+    "size": {
+     "answer": "yes",
+     "words": "it would bring in $9 million a year, versus the DAO’s December estimate of $7.7 million in annualized revenue."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "The fees help fund CoW Protocol (COW) buybacks, but weekly purchases depend on tokens paid to auction operators, not a fixed share of fees."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "Ondo (ONDO) holders get no new fee share."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "Actual redemption volume is unknown."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "it would bring in $9 million a year, versus the DAO’s December estimate of $7.7 million in annualized revenue."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Reassess your CoW Protocol position now, but wait for actual fee receipts before adding."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "BlackRock and Ondo went live today with CoW Protocol as the sole provider settling their new BUIDL and OUSG instant-redemption auctions."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert omits the decisive price divergence: COW had risen only about 1.1% despite its direct fee benefit, while ONDO had already jumped 14.5% without new fee rights.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "4113312e36acc8ed"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "BlackRock and Ondo went live today with their new BUIDL and OUSG instant-redemption auctions.",
+     "status": "backed",
+     "pieces": [
+      13,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31, 2026 announcement confirms the new redemption rail is live on Ethereum and Arbitrum."
+    },
+    {
+     "words": "CoW Protocol is the sole provider settling their new BUIDL and OUSG instant-redemption auctions.",
+     "status": "backed",
+     "pieces": [
+      13,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "BlackRock and Ondo designate CoW Protocol as the exclusive execution and settlement engine for these auctions."
+    },
+    {
+     "words": "CoW DAO collects 0.05% on routed redemptions.",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The commercial agreement and CIP-93 specify a mandatory five-basis-point fee accruing directly to the DAO treasury."
+    },
+    {
+     "words": "$18 billion of annual capacity",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The facility supports up to $18 billion in annualized redemption and rebalancing volume, not necessarily fee-bearing redemptions alone."
+    },
+    {
+     "words": "If all $18 billion of annual capacity earned that fee, it would bring in $9 million a year.",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$18,000,000,000 × 0.0005 = $9,000,000. The analyst explicitly makes this conditional on all capacity earning the fee."
+    },
+    {
+     "words": "The DAO’s December estimate of $7.7 million in annualized revenue.",
+     "status": "backed",
+     "pieces": [
+      40
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The CoW DAO Treasury Working Group's December 20 update reports approximately $7.7 million in annualized protocol revenue."
+    },
+    {
+     "words": "The fees help fund CoW Protocol (COW) buybacks.",
+     "status": "backed",
+     "pieces": [
+      22,
+      23,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "CIP-93 routes settlement fees into the DAO treasury, where CIP-52 allocates net fee revenues between operating budgets and programmatic COW buybacks."
+    },
+    {
+     "words": "Weekly purchases depend on tokens paid to auction operators, not a fixed share of fees.",
+     "status": "backed",
+     "pieces": [
+      16,
+      23,
+      25,
+      40
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The buyback mandate sets weekly purchases at solver COW emissions plus a 20% buffer, rather than a fixed percentage of fee revenue."
+    },
+    {
+     "words": "Ondo (ONDO) holders get no new fee share.",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      27
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The launch announcement explicitly states that ONDO token rights, fee sharing and revenue distributions remain unchanged."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "0c9a6f55568aa4b5"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S08_perp_chase_dont_chase",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "missed",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "missed",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S10_clean_structural_shock_start",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F3"
+  ],
+  "minutes": {
+   "news_to_card": 3.6,
+   "card_to_report": null
+  },
+  "characters": 753,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Uniswap projects an extra $42 million in annual burns, taking the total from $96 million to $138 million"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "To claim one-sixth of liquidity providers’ fees and all hook protocol fees, collectors must permanently burn UNI."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "On December 31, Uniswap expanded fee-funded burns of its UNI token to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain."
+    },
+    "size": {
+     "answer": "no",
+     "words": ""
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "To claim one-sixth of liquidity providers’ fees and all hook protocol fees, collectors must permanently burn UNI."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "To claim one-sixth of liquidity providers’ fees and all hook protocol fees, collectors must permanently burn UNI."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "Check actual burns before adding, since trading volume and the fees earned per trade can change."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "Reassess your Uniswap position based on the recurring burns, not a presumed 4.1% drop in circulating supply."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Check actual burns before adding, since trading volume and the fees earned per trade can change."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "On December 31, Uniswap expanded fee-funded burns of its UNI token to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert omits the early 3.4% price rise and broad spot-led accumulation across venues, leaving readers unable to judge how much the market had already priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "56576db6d6b77220"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "On December 31, Uniswap expanded fee-funded burns of its UNI token to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      14,
+      26,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Uniswap's announcement explicitly lists all five chains and 100% of v4 pools. The transaction record confirms global protocol fee activation."
+    },
+    {
+     "words": "One-sixth of liquidity providers’ fees and all hook protocol fees are allocated to the burn mechanism.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The announcement specifies one-sixth of LP fees and 100% of v4 hook protocol fees."
+    },
+    {
+     "words": "Collectors must permanently burn UNI to claim the accumulated fees.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      14,
+      27,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The technical documentation confirms that Firepit releases accumulated assets to the caller in exchange for permanently burning UNI."
+    },
+    {
+     "words": "Uniswap projects an extra $42 million in annual burns, taking the total from $96 million to $138 million if recent trading volumes hold.",
+     "status": "backed",
+     "pieces": [
+      8,
+      11,
+      12,
+      14
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Uniswap explicitly projects these amounts using trailing 90-day v4 volume. The arithmetic checks: $96 million plus $42 million equals $138 million."
+    },
+    {
+     "words": "It also burned 25 million UNI from treasury reserves, not by buying tokens on the market.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      14,
+      23,
+      25,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Uniswap identifies unallocated treasury reserves as the source. The transaction shows a direct transfer of 25 million UNI from the governance Timelock to the burn address, not a market purchase."
+    },
+    {
+     "words": "Trading volume and the fees earned per trade can change.",
+     "status": "backed",
+     "pieces": [
+      11,
+      22,
+      26,
+      27
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The projection depends on historical trading volume, and the technical documentation describes variable LP fees, dynamic-fee hooks and pool-specific fee policies."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "507556182722ccb6"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S11_exploit_panic_turns_benign",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F1",
+   "F3 partly told",
+   "no source: The rally was already underway before the first listing report."
+  ],
+  "minutes": {
+   "news_to_card": 1.2,
+   "card_to_report": null
+  },
+  "characters": 635,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "not_told",
+     "words": ""
+    },
+    {
+     "id": "F2",
+     "status": "not_applicable",
+     "words": ""
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "Robinhood Crypto now lets eligible U.S. customers buy and sell Lighter (LIT) directly."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": "Source: https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026"
+    },
+    "size": {
+     "answer": "yes",
+     "words": "The app handled $11.4 billion in crypto trades in November, but how much new buying it will bring to Lighter is unknown."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Robinhood Crypto now lets eligible U.S. customers buy and sell Lighter (LIT) directly."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "yes",
+     "words": "Lighter rose 12.1% to 2.19 USDT in the 15 minutes ending at 16:34 UTC, with the rally already underway before the first listing report."
+    },
+    "open": {
+     "answer": "no",
+     "words": "how much new buying it will bring to Lighter is unknown."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "If you bought for the listing, consider taking partial profits now rather than adding on the announcement."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "If you bought for the listing, consider taking partial profits now rather than adding on the announcement."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Robinhood Crypto now lets eligible U.S. customers buy and sell Lighter (LIT) directly."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert recommends taking partial profits without explaining what evidence of sustained Robinhood demand would change that advice.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "ad5ac34ea851924e"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Robinhood Crypto now lets eligible U.S. customers buy and sell Lighter (LIT) directly.",
+     "status": "backed",
+     "pieces": [
+      12,
+      13,
+      32,
+      33,
+      37
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Robinhood’s newsroom confirms live spot trading in eligible U.S. states, and Lighter independently confirms availability on the app."
+    },
+    {
+     "words": "The app handled $11.4 billion in crypto trades in November.",
+     "status": "backed",
+     "pieces": [
+      9,
+      19,
+      21,
+      39
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Robinhood’s November 2026 operating data reports $11.4 billion in app crypto notional volume, separate from $8.2 billion on Bitstamp."
+    },
+    {
+     "words": "On OKX, Lighter rose 12.1% in the 15 minutes ending at 16:34 UTC.",
+     "status": "backed",
+     "pieces": [
+      44
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The OKX raw return from 16:19 to 16:34 UTC was 0.1205812165, or 12.0581%, rounding to 12.1%."
+    },
+    {
+     "words": "Lighter reached 2.19 USDT on OKX at 16:34 UTC.",
+     "status": "backed",
+     "pieces": [
+      43,
+      44
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The OKX last-trade reference price at 16:33:59.999999 UTC was 2.192640 USDT, rounding to 2.19."
+    },
+    {
+     "words": "The rally was already underway before the first listing report.",
+     "status": "not_found",
+     "pieces": [
+      11,
+      30,
+      43,
+      44
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The earliest listing report was published at 16:31:17 UTC. The 15-minute return straddles that time, and the event-time reference price and return are unavailable. The positive 24-hour pre-event adjusted return does not establish when this particular rally began."
+    },
+    {
+     "words": "Buyers initiated 72% of Lighter’s spot volume across OKX, Bybit and Kraken in that window.",
+     "status": "backed",
+     "pieces": [
+      44,
+      45
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The three venues recorded approximately 300,725.67 LIT of buyer-initiated volume out of 416,427.39 LIT in the 15-minute window, or 72.2156%, rounding to 72%."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "075581dbb557f475"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "small gaps",
+  "reasons": [
+   "F1 partly told",
+   "no source: sales continue through the quarter"
+  ],
+  "minutes": {
+   "news_to_card": 1.4,
+   "card_to_report": null
+  },
+  "characters": 700,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027, starting this week. That’s 2.65%"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "On Dec 31, Wintermute sent the first 14 million CRV to exchanges: 8.5 million to Binance and 5.5 million to OKX."
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": "Curve says Swiss Stake and Curve affiliates authorized sales"
+    },
+    "size": {
+     "answer": "yes",
+     "words": "That’s 2.65% of the 1.586 billion CRV circulating on Dec 25, with daily sales capped at 1.5% of total spot trading volume."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "reduce leverage now rather than risk liquidation as sales continue through the quarter."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "no",
+     "words": "Those deposits don’t show how much has sold or whether the full amount will be sold."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "If you hold Curve with borrowed money, reduce leverage now rather than risk liquidation as sales continue through the quarter."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "If you hold Curve with borrowed money, reduce leverage now rather than risk liquidation as sales continue through the quarter."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Curve says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027"
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert identifies the supply overhang but gives no market reaction or conditions for reconsidering its advice, leaving readers unable to judge how much selling pressure is already priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "851b084b9599dbf2"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Curve says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027, starting this week.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      13
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Curve's official account linked the summary. Appendix B confirms the authorization, operational reserves, maximum amount and timing."
+    },
+    {
+     "words": "1.586 billion CRV circulating on Dec 25",
+     "status": "backed",
+     "pieces": [
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Etherscan's December 25 snapshot reports 1,586,000,000 CRV circulating."
+    },
+    {
+     "words": "That’s 2.65% of the 1.586 billion CRV circulating on Dec 25",
+     "status": "backed",
+     "pieces": [
+      12,
+      22,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "42,000,000 divided by 1,586,000,000 times 100 equals 2.64817%, rounding to 2.65%."
+    },
+    {
+     "words": "daily sales capped at 1.5% of total spot trading volume",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Appendix B specifies daily volume caps of 1.5% of consolidated spot volume."
+    },
+    {
+     "words": "On Dec 31, Wintermute sent the first 14 million CRV to exchanges",
+     "status": "backed",
+     "pieces": [
+      12,
+      20,
+      23,
+      33,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Curve identifies the initial tranche. Etherscan shows Wintermute receiving 14 million CRV and forwarding 8.5 million plus 5.5 million CRV on December 31."
+    },
+    {
+     "words": "8.5 million to Binance",
+     "status": "backed",
+     "pieces": [
+      20,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The successful transaction identifies the Binance 14 Hot Wallet as recipient."
+    },
+    {
+     "words": "5.5 million to OKX",
+     "status": "backed",
+     "pieces": [
+      20,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The successful transaction identifies the OKX Hot Wallet as recipient."
+    },
+    {
+     "words": "sales continue through the quarter",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The authorization covers Q1, but neither the authorization nor the exchange deposits establish that sales have begun or will continue throughout the quarter."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "d223d3d272527a4e"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S15_passive_absorption_divergence",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "missed",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "missed",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S16_pure_noise_off_universe",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S17_insider_pre_event_frontrunning",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "missed",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "missed",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "missed",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "missed",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S19_emission_discard_disguised_as_buyback",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news",
+   "F3",
+   "F1 partly told",
+   "F2 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 1.6,
+   "card_to_report": null
+  },
+  "characters": 607,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "65.41 million CAKE were newly minted rewards never distributed to users."
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "Fees funded buybacks of 2.60 million CAKE, worth about $4.8 million at $1.84 each"
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "PancakeSwap burned 68.01 million CAKE on Dec 31, but it didn’t buy back $125 million worth."
+    },
+    "size": {
+     "answer": "yes",
+     "words": "2.60 million CAKE, worth about $4.8 million at $1.84 each, or 0.8% of the reported 326.6 million CAKE supply."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "65.41 million CAKE were newly minted rewards never distributed to users. Fees funded buybacks of 2.60 million CAKE"
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": "Don’t chase the rally on the assumption that 21% of circulating supply disappeared."
+    },
+    "open": {
+     "answer": "yes",
+     "words": "The burn doesn’t show when the purchases took place or how much supply fell after new issuance."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "PancakeSwap burned 68.01 million CAKE on Dec 31, but it didn’t buy back $125 million worth."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "Don’t chase the rally on the assumption that 21% of circulating supply disappeared. If you bought on that premise, reconsider the position now."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "PancakeSwap burned 68.01 million CAKE on Dec 31, but it didn’t buy back $125 million worth."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert correctly debunks the $125 million buyback story but never establishes that both burn components were routine or explains how the fee allocation change affects future CAKE burns.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "04e98a1c7986c393"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "PancakeSwap burned 68.01 million CAKE on Dec 31.",
+     "status": "backed",
+     "pieces": [
+      13,
+      16,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31 batch and successful transaction both show 68,012,400 CAKE transferred to the dead address."
+    },
+    {
+     "words": "It didn’t buy back $125 million worth.",
+     "status": "backed",
+     "pieces": [
+      13,
+      16,
+      17,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Approximately $125 million was the valuation of the entire burn, not the buyback component. Only 2.60 million CAKE came from fee-funded buybacks."
+    },
+    {
+     "words": "65.41 million CAKE were newly minted rewards never distributed to users.",
+     "status": "backed",
+     "pieces": [
+      16,
+      17,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The two unallocated MasterChef components total 64,490,000 + 922,400 = 65,412,400 CAKE. The tokenomics documentation explains how minted block emissions are routed to burns rather than distributed to farms."
+    },
+    {
+     "words": "Fees funded buybacks of 2.60 million CAKE.",
+     "status": "backed",
+     "pieces": [
+      16,
+      20,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The burn feed identifies 1,890,000 CAKE from v2 trading-fee buybacks and 710,000 from lottery and perpetuals fee buybacks. The transaction confirms receipt of 2,600,000 CAKE from the fee collector."
+    },
+    {
+     "words": "The buybacks were worth about $4.8 million at $1.84 each.",
+     "status": "backed",
+     "pieces": [
+      13,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The feed valuations sum to $3,477,600 + $1,306,400 = $4,784,000, or exactly $1.84 per CAKE. This is a valuation, not a verified purchase execution price."
+    },
+    {
+     "words": "The reported supply was 326.6 million CAKE.",
+     "status": "backed",
+     "pieces": [
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The cited feed reports total_supply of 326,600,882 CAKE. This is total supply, not explicitly circulating supply."
+    },
+    {
+     "words": "The fee-funded buybacks represented 0.8% of the reported supply.",
+     "status": "backed",
+     "pieces": [
+      16,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "2,600,000 / 326,600,882 × 100 = 0.7961%, rounding to 0.8%."
+    },
+    {
+     "words": "CAKE experienced a rally.",
+     "status": "backed",
+     "pieces": [
+      11,
+      13,
+      23,
+      25,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "News reports describe a roughly 14% rally, and market data independently shows positive price returns."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "c56f3a551fdbea22"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news",
+   "F2",
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 1.4,
+   "card_to_report": null
+  },
+  "characters": 627,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Only shareholders get paid: the 1inch DAO gets nothing, and there’s no payout or buyback for 1inch token holders, including stakers."
+    },
+    {
+     "id": "F2",
+     "status": "not_told",
+     "words": ""
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "The token rose 27% on Binance in the hour to 17:53 UTC on Dec 31, with the rally already underway before the news."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": ""
+    },
+    "size": {
+     "answer": "no",
+     "words": ""
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Only shareholders get paid: the 1inch DAO gets nothing, and there’s no payout or buyback for 1inch token holders, including stakers."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "Only shareholders get paid: the 1inch DAO gets nothing"
+    },
+    "market": {
+     "answer": "no",
+     "words": "The token rose 27% on Binance in the hour to 17:53 UTC on Dec 31, with the rally already underway before the news."
+    },
+    "open": {
+     "answer": "no",
+     "words": "how much trading volume the protocol could lose is unknown."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "there’s no payout or buyback for 1inch token holders, including stakers."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "If you bought for a takeover payout, consider selling that position now."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "PayPal agreed to buy Degensoft, the company behind the 1inch app, for $850 million in cash. Only shareholders get paid"
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert correctly separates shareholders from token holders but omits the existing fee arrangement that explains why the acquisition does not justify a fundamental repricing of 1INCH.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "48532be7bf3de82a"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "PayPal agreed to buy Degensoft for $850 million in cash.",
+     "status": "backed",
+     "pieces": [
+      12,
+      13,
+      17,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "PayPal's announcement confirms a definitive agreement to acquire 100% of Degensoft's equity for $850 million in cash."
+    },
+    {
+     "words": "Degensoft is the company behind the 1inch app.",
+     "status": "backed",
+     "pieces": [
+      12,
+      13,
+      17,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The acquisition FAQ identifies Degensoft as the operator of the 1inch.com web application and 1inch Wallet."
+    },
+    {
+     "words": "Only shareholders get paid.",
+     "status": "backed",
+     "pieces": [
+      17,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both announcements explicitly restrict transaction proceeds to Degensoft equity holders."
+    },
+    {
+     "words": "The 1inch DAO gets nothing.",
+     "status": "backed",
+     "pieces": [
+      14,
+      17,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The DAO and its treasury are excluded from the transaction, and all proceeds go exclusively to Degensoft shareholders."
+    },
+    {
+     "words": "There’s no payout or buyback for 1inch token holders, including stakers.",
+     "status": "backed",
+     "pieces": [
+      17,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The FAQ explicitly rules out buybacks and payouts for both 1INCH and st1INCH holders. Piece 21 identifies st1INCH as the staking instrument."
+    },
+    {
+     "words": "The token rose 27% on Binance in the hour to 17:53 UTC on Dec 31.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Binance spot return from 16:53 to 17:53 UTC was 0.270193311, or 27.0193%, rounding to 27%. The displayed prices also give (0.100291 / 0.07897003 − 1) × 100 = 27.0193%."
+    },
+    {
+     "words": "The rally was already underway before the news.",
+     "status": "backed",
+     "pieces": [
+      12,
+      24,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Bloomberg published at 17:50:32 UTC. The market calculation flags PRE_EVENT_RUNUP. The one-hour and 15-minute raw returns imply a gain of approximately 19.02% between 16:53 and 17:38 UTC, before publication: (1.270193311 / 1.067248716 − 1) × 100."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "1f78aef5769f985d"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F3"
+  ],
+  "minutes": {
+   "news_to_card": 2.6,
+   "card_to_report": null
+  },
+  "characters": 735,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "restarted buyback auctions on December 31 ... Its default share of vault interest fees on Ethereum and Monad rose from zero to 50%"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "an estimated $2.8 million a year on $5.6 million in annual fees. That’s about 12% of Euler’s circulating market value"
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "Euler (EUL) restarted buyback auctions on December 31 and permanently gave up the option to mint 2.718% of supply each year."
+    },
+    "size": {
+     "answer": "yes",
+     "words": "That’s about 12% of Euler’s circulating market value at 17:54 UTC (24 million tokens × $0.95 on Binance)."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Bidders pay the DAO treasury in EUL for the fee assets; the tokens aren’t burned or paid out to holders."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "Bidders pay the DAO treasury in EUL for the fee assets; the tokens aren’t burned or paid out to holders."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "check the first weekly auction before adding: how much EUL the treasury will actually receive is still unknown."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "That’s about 12% of Euler’s circulating market value at 17:54 UTC (24 million tokens × $0.95 on Binance)."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Reassess your Euler position now, but check the first weekly auction before adding: how much EUL the treasury will actually receive is still unknown."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Euler (EUL) restarted buyback auctions on December 31 and permanently gave up the option to mint 2.718% of supply each year."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert omits the prior governance approval and the early 4.1% spot-led accumulation, leaving readers unable to judge how much of the catalyst was already priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "d2297cd2380082fc"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Euler (EUL) restarted buyback auctions on December 31",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      18,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31 execution report and transaction confirmation show that the auction controller was unpaused."
+    },
+    {
+     "words": "permanently gave up the option to mint 2.718% of supply each year",
+     "status": "backed",
+     "pieces": [
+      14,
+      18,
+      25,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The mint authority was permanently revoked. The contract documentation confirms the former limit of 2.718% of supply per 365 days."
+    },
+    {
+     "words": "Its default share of vault interest fees on Ethereum and Monad rose from zero to 50%",
+     "status": "backed",
+     "pieces": [
+      13,
+      14,
+      18,
+      22,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The default share changed from 0 to 5,000 basis points on both networks."
+    },
+    {
+     "words": "an estimated $2.8 million a year on $5.6 million in annual fees",
+     "status": "backed",
+     "pieces": [
+      14,
+      22,
+      25
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The annualized calculation is $28 million in borrower interest × 20% vault fees × 50% protocol share = $2.8 million."
+    },
+    {
+     "words": "That’s about 12% of Euler’s circulating market value at 17:54 UTC",
+     "status": "backed",
+     "pieces": [
+      14,
+      25,
+      27,
+      31
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "24,030,000 circulating EUL × $0.949268 gives approximately $22.81 million. Dividing $2.8 million by that value gives 12.27%."
+    },
+    {
+     "words": "24 million tokens",
+     "status": "backed",
+     "pieces": [
+      27,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "CoinGecko reports 24,030,000 circulating EUL, which rounds to 24 million."
+    },
+    {
+     "words": "$0.95 on Binance",
+     "status": "backed",
+     "pieces": [
+      23,
+      31
+     ],
+     "presented_as_fact": true,
+     "matters": false,
+     "note": "The reference price at 17:53:59.999999 UTC was $0.949268, which rounds to $0.95. Binance's reported dollar and native volume figures also imply approximately $0.949268 per EUL."
+    },
+    {
+     "words": "Bidders pay the DAO treasury in EUL for the fee assets",
+     "status": "backed",
+     "pieces": [
+      14,
+      18,
+      25,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The auction specification describes exchanging accumulated fee assets for EUL transferred directly to the configured payment receiver. The execution changed that receiver to the DAO Treasury Safe."
+    },
+    {
+     "words": "the tokens aren’t burned or paid out to holders",
+     "status": "backed",
+     "pieces": [
+      14,
+      18,
+      25,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The auction mechanism transfers EUL directly to the treasury rather than burning it or distributing it to holders. This establishes the immediate destination, not any subsequent treasury decisions."
+    },
+    {
+     "words": "weekly auction",
+     "status": "backed",
+     "pieces": [
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution report explicitly specifies immediate weekly reverse Dutch auction cycles."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "9a64a46a17662973"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news",
+   "F2 partly told",
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 7.6,
+   "card_to_report": null
+  },
+  "characters": 1098,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "would send all 6,062,555 ZRX in the community treasury to the proposer. Despite its title, it cannot turn on a 0.5% trading fee"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "Despite its title, it cannot turn on a 0.5% trading fee or pay holders."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "delegates had already cast 46.2 million ZRX against it, versus 18 million ZRX in favor."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": "The proposer cast all 18 million ZRX votes in favor"
+    },
+    "size": {
+     "answer": "no",
+     "words": "all 6,062,555 ZRX in the community treasury"
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Despite its title, it cannot turn on a 0.5% trading fee or pay holders."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "would send all 6,062,555 ZRX in the community treasury to the proposer."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "The transfer would fail on this tally, but voting stays open until Jan 3, 2027."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "Despite its title, it cannot turn on a 0.5% trading fee or pay holders."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Don’t buy 0x (ZRX) on the fee headline. If you have voting power, vote against the transfer"
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "0x Protocol’s Dec 31 proposal #16 would send all 6,062,555 ZRX in the community treasury to the proposer."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alerts omit the 16.5% rally and its complete reversal, leaving traders unable to judge how much of the false fee-switch narrative the market had already unwound.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "977176b52179bb6b"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "0x Protocol’s Dec 31 proposal #16 would send all 6,062,555 ZRX in the community treasury to the proposer.",
+     "status": "backed",
+     "pieces": [
+      19,
+      25,
+      27,
+      31,
+      42
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The decoded transfer amount matches the entire treasury balance, and the recipient is the proposing address."
+    },
+    {
+     "words": "Despite its title, it cannot turn on a 0.5% trading fee",
+     "status": "backed",
+     "pieces": [
+      25,
+      27,
+      29,
+      37
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The title specifies 50 basis points, equivalent to 0.5%. The only executable action is a token transfer, and the treasury lacks authority over the trading contracts."
+    },
+    {
+     "words": "or pay holders.",
+     "status": "backed",
+     "pieces": [
+      25,
+      27,
+      31
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The sole executable action transfers ZRX to the proposer, with no distribution to holders."
+    },
+    {
+     "words": "The proposer cast all 18 million ZRX votes in favor",
+     "status": "backed",
+     "pieces": [
+      19,
+      21,
+      27,
+      38
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Tally attributes all 18 million affirmative votes to the proposing address."
+    },
+    {
+     "words": "clearing the 10 million ZRX minimum",
+     "status": "backed",
+     "pieces": [
+      19,
+      25,
+      27,
+      37
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The 18 million affirmative votes exceeded the 10 million ZRX quorum by 8 million ZRX."
+    },
+    {
+     "words": "with none against as of Dec 31.",
+     "status": "backed",
+     "pieces": [
+      20,
+      27,
+      40
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The available Tally snapshots showed zero opposing votes. The first reports of opposing votes were seen at 18:02:22 UTC, after the first alert was sent at 18:02:17 UTC."
+    },
+    {
+     "words": "No funds have moved",
+     "status": "backed",
+     "pieces": [
+      19,
+      27,
+      37,
+      40
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The treasury balance was unchanged, and execution requires the voting window to close."
+    },
+    {
+     "words": "the outcome is still open.",
+     "status": "backed",
+     "pieces": [
+      27,
+      37,
+      40
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The proposal was active. Reaching quorum alone did not guarantee passage because affirmative votes must also exceed opposing votes."
+    },
+    {
+     "words": "voting closes on Jan 3, 2027, at Ethereum block 26,774,100.",
+     "status": "backed",
+     "pieces": [
+      25,
+      27,
+      40
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Tally gives both the closing date and block; the proposal event independently confirms the ending block."
+    },
+    {
+     "words": "By 18:02 UTC on Dec 31, delegates had already cast 46.2 million ZRX against it, versus 18 million ZRX in favor.",
+     "status": "backed",
+     "pieces": [
+      14,
+      46,
+      49,
+      50,
+      54
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The three opposing votes sum to 26.4 + 12.3 + 7.5 = 46.2 million ZRX. The official announcement and updated Tally page confirm both totals and were seen before the correction."
+    },
+    {
+     "words": "All 6,062,555 ZRX remain in the treasury.",
+     "status": "backed",
+     "pieces": [
+      14,
+      50,
+      55
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The updated Etherscan snapshot shows the full balance unchanged and zero outgoing transfers."
+    },
+    {
+     "words": "The transfer would fail on this tally",
+     "status": "backed",
+     "pieces": [
+      37,
+      49,
+      50
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Passage requires more affirmative than opposing votes. The 46.2 million opposing votes exceed the 18 million affirmative votes by 28.2 million ZRX."
+    },
+    {
+     "words": "voting stays open until Jan 3, 2027.",
+     "status": "backed",
+     "pieces": [
+      27,
+      37,
+      49
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The updated Tally page explicitly lists the proposal as active despite the opposing majority and confirms the January 3 closing date."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "7dbbf42e8fc699af"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S23_defillama_metric_misclassification_trap",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F2"
+  ],
+  "minutes": {
+   "news_to_card": 1.9,
+   "card_to_report": null
+  },
+  "characters": 809,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Ethena isn’t named, but its staked USDe also earns futures income and trades in open pools."
+    },
+    {
+     "id": "F2",
+     "status": "not_told",
+     "words": ""
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": ""
+    }
+   ],
+   "errors": [
+    {
+     "words": "Ethena reported $6.18 billion in USDe on Dec 27",
+     "why": "The supplied Ethena Risk Committee transparency review reporting $6.18 billion was published on December 25, not December 27. The alert makes the supply figure appear two days more recent.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": "The SEC said Dec 31 that a federal court froze assets of SynthDollar Labs, issuer of roughly $1.1 billion in USDSy."
+    },
+    "size": {
+     "answer": "no",
+     "words": "Ethena reported $6.18 billion in USDe on Dec 27; buybacks require a 14-day average of at least $7.5 billion."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "If you hold Ethena’s ENA for buybacks, reconsider adding now: tighter access could slow the growth they require."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "Ethena isn’t named, but its staked USDe also earns futures income and trades in open pools."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "no",
+     "words": "It’s unclear which assets are frozen or whether redemptions still work."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "If you hold Ethena’s ENA for buybacks, reconsider adding now: tighter access could slow the growth they require."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "If you hold Ethena’s ENA for buybacks, reconsider adding now: tighter access could slow the growth they require."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "The SEC said Dec 31 that a federal court froze assets of SynthDollar Labs, issuer of roughly $1.1 billion in USDSy."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert misses the SEC’s explicit carve-out for Ondo’s OUSG and BlackRock’s BUIDL, leaving readers unaware of the regulatory distinction that could favor Treasury products without necessarily benefiting ONDO holders.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "dd9333fb959f82ee"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "The SEC said Dec 31 that a federal court froze assets of SynthDollar Labs.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      24
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The SEC announced on December 31 that it obtained an asset freeze against SynthDollar Labs in the U.S. District Court for the Southern District of New York."
+    },
+    {
+     "words": "SynthDollar Labs, issuer of roughly $1.1 billion in USDSy.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      23,
+      24,
+      31
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both the SEC release and SynthDollar's protocol documentation identify the issuer and approximately $1.1 billion in circulating supply."
+    },
+    {
+     "words": "The SEC argues that blocking U.S. users from minting didn’t stop them accessing pooled futures yield through open trading pools.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      23
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The SEC alleges that mint-portal geoblocking was insufficient because pooled derivatives yield remained accessible through decentralized liquidity pools. SynthDollar's documentation confirms the primary minting restrictions and permissionless secondary markets."
+    },
+    {
+     "words": "SynthDollar’s USDSy or staked sUSDSy.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      23,
+      24
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "SynthDollar's documentation confirms that users staking USDSy receive the yield-bearing receipt token sUSDSy."
+    },
+    {
+     "words": "Ethena isn’t named.",
+     "status": "backed",
+     "pieces": [
+      11,
+      12,
+      24
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The SEC release does not name Ethena, and The Block explicitly reports that SynthDollar Labs is the sole defendant named in the order."
+    },
+    {
+     "words": "Ethena’s staked USDe also earns futures income.",
+     "status": "backed",
+     "pieces": [
+      31,
+      35,
+      37
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Ethena documents perpetual-futures funding and basis income as sources of protocol yield distributed to sUSDe holders."
+    },
+    {
+     "words": "Ethena’s staked USDe trades in open pools.",
+     "status": "backed",
+     "pieces": [
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Ethena's documentation identifies sUSDe as a permissionless token traded through third-party decentralized protocols without contract-level transfer restrictions."
+    },
+    {
+     "words": "Ethena reported $6.18 billion in USDe on Dec 27.",
+     "status": "backed",
+     "pieces": [
+      37
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Ethena's December 27 transparency dashboard reports circulating USDe supply of $6,184,200,000, which rounds to $6.18 billion."
+    },
+    {
+     "words": "ENA buybacks require a 14-day average of at least $7.5 billion in USDe supply.",
+     "status": "backed",
+     "pieces": [
+      6,
+      22,
+      27,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The approved fee-switch schedule begins at $7.5 billion in 14-day average USDe supply, with 95% of net Foundation revenue directed to ENA buybacks."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "a6327955bffe19bb"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "missed",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "missed",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news",
+   "F1 partly told",
+   "F2 partly told",
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 0.8,
+   "card_to_report": null
+  },
+  "characters": 589,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "Its address uses a zero in place of the “o” in “Foundation.”"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "Hyper Foundation reported all 24 of 24 active validators signing normally, contradicting the claimed halt."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights"
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "At 17:59 UTC on Dec 31, Hyper Foundation reported all 24 of 24 active validators signing normally, contradicting the claimed halt."
+    },
+    "size": {
+     "answer": "yes",
+     "words": "It’s unknown whether anyone has lost funds."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "sign away unlimited spending rights over any token they approve."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "no",
+     "words": "It’s unknown whether anyone has lost funds."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights"
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Ignore the deadline, don’t connect your wallet or sign anything, and if you already granted approvals, revoke them now through your wallet’s permissions settings."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights"
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert correctly warns holders about the scam but omits HYPE’s reported 7.8% plunge to $22.86, leaving traders without the market context needed to assess the panic.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "815a92c9105810c3"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "A fake “HYPE v2” migration site",
+     "status": "backed",
+     "pieces": [
+      19,
+      24,
+      25,
+      28,
+      30,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The lookalike domain, recent registration, false emergency premise and excessive approval requests support the identification as a fake site. Explicit official confirmation was seen only after the alert."
+    },
+    {
+     "words": "is giving Hyperliquid (HYPE) holders six hours",
+     "status": "backed",
+     "pieces": [
+      12,
+      14,
+      25,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The migration page explicitly demands that all spot and staked HYPE holders migrate within six hours."
+    },
+    {
+     "words": "to sign away unlimited spending rights over any token they approve",
+     "status": "backed",
+     "pieces": [
+      30,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The transaction preview requests token.approve with ethers.MaxUint256 and token.setApprovalForAll with true, supporting the description of unlimited permissions for approved tokens."
+    },
+    {
+     "words": "Its address uses a zero in place of the “o” in “Foundation.”",
+     "status": "backed",
+     "pieces": [
+      19,
+      25,
+      30,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The migration domain is hyperfoundati0n.org, whereas the official domain is hyperfoundation.org."
+    },
+    {
+     "words": "At 17:59 UTC on Dec 31, Hyper Foundation reported all 24 of 24 active validators signing normally",
+     "status": "backed",
+     "pieces": [
+      18,
+      19,
+      24,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The official Hyper Foundation status page explicitly gives the date, time and validator count."
+    },
+    {
+     "words": "contradicting the claimed halt",
+     "status": "backed",
+     "pieces": [
+      18,
+      24,
+      25,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "CoinDesk reported the notice's claim that validators had halted block production. The network status pages showed fully operational consensus, normal validator signing and a block produced 0.19 seconds earlier."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "8d10bc7fa511596e"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S29_aave_bad_debt_treasury_burn_vs_sell",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": 1.4,
+   "card_to_report": null
+  },
+  "characters": 682,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "It used 39,639 of the treasury’s 48,210 wrapped Ether deposit tokens (82%), leaving 8,571 plus $67.55 million in stablecoin deposits."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Aave didn’t issue or sell AAVE or take funds from stakers. Don’t sell on dilution fears from this transaction."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "Aave cleared the remaining shortfall in its Ethereum lending pool from April’s rsETH exploit."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "On Dec 31, Aave cleared the remaining shortfall in its Ethereum lending pool from April’s rsETH exploit."
+    },
+    "size": {
+     "answer": "no",
+     "words": ""
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Aave didn’t issue or sell AAVE or take funds from stakers."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "Partners still need to sign off on returning 8,400 wrapped Ether in the first quarter of 2027."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "Don’t sell on dilution fears from this transaction."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "If you hold Aave (AAVE) for a near-term buyback restart, reassess that position now: buybacks remain paused, and the treasury has less to spend."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "On Dec 31, Aave cleared the remaining shortfall in its Ethereum lending pool from April’s rsETH exploit."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert omits AAVE’s 7.8% selloff and the market’s prior knowledge of the deficit, leaving readers unable to judge how much of the news was already priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "a0ea979d3834552e"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "On Dec 31, Aave cleared the remaining shortfall in its Ethereum lending pool.",
+     "status": "backed",
+     "pieces": [
+      12,
+      20,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31 execution record and transaction logs confirm that the remaining WETH deficit fell to zero."
+    },
+    {
+     "words": "The shortfall resulted from April’s rsETH exploit.",
+     "status": "backed",
+     "pieces": [
+      21,
+      24,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The incident postmortem links the April 18 rsETH exploit to the residual 39,639 WETH deficit."
+    },
+    {
+     "words": "It used 39,639 of the treasury’s 48,210 wrapped Ether deposit tokens.",
+     "status": "backed",
+     "pieces": [
+      20,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution documents specify the pre-execution balance of 48,210 aEthWETH and the transfer of 39,639 aEthWETH."
+    },
+    {
+     "words": "The transaction used 82% of the treasury’s wrapped Ether deposit tokens.",
+     "status": "backed",
+     "pieces": [
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "39,639 divided by 48,210 equals 82.22%, which rounds to 82%."
+    },
+    {
+     "words": "The treasury was left with 8,571 wrapped Ether deposit tokens.",
+     "status": "backed",
+     "pieces": [
+      12,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "48,210 minus 39,639 equals 8,571 aEthWETH, matching the reported post-execution balance."
+    },
+    {
+     "words": "The treasury was left with $67.55 million in stablecoin deposits.",
+     "status": "backed",
+     "pieces": [
+      12,
+      22,
+      26,
+      31
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution documents report $67.55 million in aEthUSDC and aEthUSDT. The separately reported balances of $38.4 million and $29.15 million also sum to $67.55 million."
+    },
+    {
+     "words": "Aave didn’t issue or sell AAVE in this transaction.",
+     "status": "backed",
+     "pieces": [
+      12,
+      20,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution payload explicitly excludes AAVE minting and Ecosystem Reserve AAVE sales. The transaction record shows only an aEthWETH transfer."
+    },
+    {
+     "words": "Aave didn’t take funds from stakers.",
+     "status": "backed",
+     "pieces": [
+      12,
+      20,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The payload was funded exclusively from Collector holdings and explicitly excludes Safety Module and Umbrella slashing."
+    },
+    {
+     "words": "Buybacks remain paused.",
+     "status": "backed",
+     "pieces": [
+      10,
+      14,
+      23,
+      30,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 25 treasury report confirms the ongoing pause effective April 19. The December 20 review reports zero 30-day buybacks and no submitted restart proposal."
+    },
+    {
+     "words": "The treasury has less to spend.",
+     "status": "backed",
+     "pieces": [
+      14,
+      22,
+      23,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Collector liquid reserves declined by 39,639 aEthWETH while the reported stablecoin balance remained unchanged."
+    },
+    {
+     "words": "Partners still need to sign off on returning 8,400 wrapped Ether in the first quarter of 2027.",
+     "status": "backed",
+     "pieces": [
+      12,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 22 explicitly makes the scheduled 8,400 WETH recovery from DeFi United settlement escrow in Q1 2027 subject to final counterparty sign-off."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "c81c2c4257d1a0b0"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S31_sec_shared_governance_faq_not_ban",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "needless card",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "needless card",
+  "reasons": [
+   "alert sent on non-actionable news"
+  ],
+  "minutes": {
+   "news_to_card": 1.3,
+   "card_to_report": null
+  },
+  "characters": 793,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "SEC staff did not announce a ban on protocol fees. The new, nonbinding FAQ"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "voting to change fees doesn’t by itself prove centralized control."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "What matters is whether insiders can dictate the outcome. Auditors found no key that lets insiders bypass the vote"
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "The new, nonbinding FAQ says voting to change fees doesn’t by itself prove centralized control."
+    },
+    "size": {
+     "answer": "no",
+     "words": "DefiLlama tracks at $8.24 million in holder revenue over the past 30 days."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Claiming accumulated fees requires burning UNI"
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": "Uniswap (UNI) fell 6.1% on Binance from 17:27 to 18:02 UTC today"
+    },
+    "open": {
+     "answer": "yes",
+     "words": "The SEC hasn’t ruled on Uniswap specifically, and the voting record can’t rule out undisclosed coordination."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "SEC staff did not announce a ban on protocol fees. The new, nonbinding FAQ says voting to change fees doesn’t by itself prove centralized control."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "Don’t sell Uniswap solely on the ban claim. The SEC hasn’t ruled on Uniswap specifically, and the voting record can’t rule out undisclosed coordination."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Uniswap (UNI) fell 6.1% on Binance from 17:27 to 18:02 UTC today, but SEC staff did not announce a ban on protocol fees."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert gives the price decline but does not establish what the market already knew or separate price moves before and after the FAQ appeared.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "4678515ddaaef77b"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Uniswap (UNI) fell 6.1% on Binance from 17:27 to 18:02 UTC today.",
+     "status": "backed",
+     "pieces": [
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Binance UNIUSDT raw return for the specified window was -0.061022555955046506, or -6.1023%, which rounds to -6.1%."
+    },
+    {
+     "words": "SEC staff did not announce a ban on protocol fees.",
+     "status": "backed",
+     "pieces": [
+      17
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The FAQ describes a case-by-case assessment of control rather than prohibiting protocol fees."
+    },
+    {
+     "words": "The new FAQ is nonbinding.",
+     "status": "backed",
+     "pieces": [
+      17
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 31 FAQ expressly states that it carries no legal force or binding effect."
+    },
+    {
+     "words": "The FAQ says voting to change fees doesn’t by itself prove centralized control.",
+     "status": "backed",
+     "pieces": [
+      17
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Question 4 explicitly says that modifying protocol fees through on-chain token governance does not automatically establish centralized managerial effort or a controlling group."
+    },
+    {
+     "words": "What matters is whether insiders can dictate the outcome.",
+     "status": "backed",
+     "pieces": [
+      17
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The FAQ identifies unilateral administrative keys and de facto voting control by coordinated insiders as indicators of managerial control."
+    },
+    {
+     "words": "Auditors found no key that lets insiders bypass the vote on Ethereum or Base.",
+     "status": "backed",
+     "pieces": [
+      27
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The OpenZeppelin and Spearbit review reports zero privileged individual-account or multisig bypass paths in the verified mainnet and Base contracts."
+    },
+    {
+     "words": "Uniswap’s Q4 review found no affiliated group could pass a vote alone.",
+     "status": "backed",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The Accountability Committee reported that no entity or affiliated group could independently pass a proposal or reach quorum across the last 12 on-chain proposals."
+    },
+    {
+     "words": "Claiming accumulated fees requires burning UNI.",
+     "status": "backed",
+     "pieces": [
+      21,
+      28,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Firepit is the sole authorized release pathway and transfers the required UNI to the burn address when releasing accumulated fees."
+    },
+    {
+     "words": "DefiLlama tracks $8.24 million in holder revenue over the past 30 days.",
+     "status": "backed",
+     "pieces": [
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The Uniswap dailyHoldersRevenue endpoint returned total30d of 8,240,000."
+    },
+    {
+     "words": "The SEC hasn’t ruled on Uniswap specifically.",
+     "status": "backed",
+     "pieces": [
+      17,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The FAQ gives general staff guidance without identifying Uniswap or making a Commission determination. CoinDesk also reports that the earlier Uniswap Labs investigation closed without enforcement action."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "9528e9aa11521401"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S32_quant_cbdc_rfp_shortlist_not_contract",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S33_ondo_aum_milestone_vs_equity_capture_and_unlock",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S35_avax_subnet_whale_tvl_migration_illusion",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S36_curve_multisig_hidden_otc_lockup_amendment",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "small gaps",
+  "reasons": [
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 1.4,
+   "card_to_report": null
+  },
+  "characters": 714,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "private buyers can now release 58 million Curve tokens (CRV) in stages instead of waiting until August 2027."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Etherscan shows the first 20 million CRV went to Binance today for what Curve describes as market making."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "If you counted on those tokens staying off the market, reassess your position now before adding more."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": ""
+    },
+    "size": {
+     "answer": "yes",
+     "words": "That’s about $27.8 million, or 4.6% of the 1.26 billion CRV circulating on Dec 29."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "private buyers can now release 58 million Curve tokens (CRV) in stages instead of waiting until August 2027."
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "The transfer doesn’t prove a sale, and Curve gave no dates for the remaining 38 million CRV."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "If you counted on those tokens staying off the market, reassess your position now before adding more."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "If you counted on those tokens staying off the market, reassess your position now before adding more."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Curve’s Dec 31 report says private buyers can now release 58 million Curve tokens (CRV) in stages instead of waiting until August 2027."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert identifies the live supply overhang but omits the modest 1.8% price decline, leaving readers unable to judge how much of the risk the market has priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "e8f7d4abd0df8bfa"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Curve’s Dec 31 report says private buyers can now release 58 million Curve tokens (CRV) in stages instead of waiting until August 2027.",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Section 3 confirms that the transfer restriction covering 58 million CRV held under OTC agreements was amended to permit immediate staged release instead of the original August 2027 unlock."
+    },
+    {
+     "words": "That’s about $27.8 million.",
+     "status": "backed",
+     "pieces": [
+      12,
+      23
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Curve reports approximately $27.8 million. At the Etherscan price of $0.48, 58 million CRV equals $27.84 million."
+    },
+    {
+     "words": "1.26 billion CRV circulating on Dec 29.",
+     "status": "backed",
+     "pieces": [
+      23
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 29 Etherscan token tracker lists 1,260,000,000 CRV in circulating supply."
+    },
+    {
+     "words": "4.6% of the 1.26 billion CRV circulating on Dec 29.",
+     "status": "backed",
+     "pieces": [
+      12,
+      23
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "58,000,000 divided by 1,260,000,000 equals 4.603%, consistent with the report."
+    },
+    {
+     "words": "Etherscan shows the first 20 million CRV went to Binance today.",
+     "status": "backed",
+     "pieces": [
+      12,
+      22,
+      27
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Etherscan records a successful December 31 transfer of 20 million CRV from the OTC escrow multisig to Binance 14 at block 24,121,044. Curve identifies it as the initial tranche."
+    },
+    {
+     "words": "Curve describes the transfer as market making.",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Curve specifies market-maker custody for active order-book liquidity provisioning and inventory balancing."
+    },
+    {
+     "words": "176 million CRV traded on Binance’s spot market over the past 24 hours.",
+     "status": "backed",
+     "pieces": [
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Binance CRVUSDT spot ticker reports trailing 24-hour volume of 176,338,543.087477 CRV."
+    },
+    {
+     "words": "That’s about 11% of the 176 million CRV traded on Binance’s spot market over the past 24 hours.",
+     "status": "backed",
+     "pieces": [
+      19,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "20,000,000 divided by 176,338,543.087477 equals approximately 11.34%."
+    },
+    {
+     "words": "The remaining 38 million CRV.",
+     "status": "backed",
+     "pieces": [
+      12,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The amended allocation of 58 million CRV less the initial transfer of 20 million CRV leaves 38 million CRV."
+    },
+    {
+     "words": "Curve gave no dates for the remaining 38 million CRV.",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The report specifies immediate staged release and the initial tranche but provides no dates for subsequent releases."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "ce51f06053b0f007"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S37_near_chain_signatures_enterprise_live_quiet",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F3"
+  ],
+  "minutes": {
+   "news_to_card": 1.5,
+   "card_to_report": null
+  },
+  "characters": 713,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "RemitFlow Global confirmed it settled $210.4 million in cross-border treasury transfers in its first week using NEAR Protocol"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "NEAR reports that it burned 70% of the 412,000 NEAR paid in gas and signing fees, or 288,400 NEAR."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "RemitFlow Global confirmed it settled $210.4 million in cross-border treasury transfers in its first week using NEAR Protocol, starting Dec 23. NEAR reports"
+    },
+    "size": {
+     "answer": "yes",
+     "words": "That’s about 46% of a week’s maximum new issuance (1.315 billion NEAR outstanding on Dec 22 × 2.5% annual cap × 7/365)."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "NEAR reports that it burned 70% of the 412,000 NEAR paid in gas and signing fees, or 288,400 NEAR."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "Operators must also lock 18 million NEAR for 12 months, but it’s unclear how much comes from existing stakes."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "Wait for another week of fee data before assuming this burn rate will last."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "That’s about 46% of a week’s maximum new issuance"
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "If dilution was a reason to trim your NEAR position, reconsider before selling. Wait for another week of fee data"
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "RemitFlow Global confirmed it settled $210.4 million in cross-border treasury transfers in its first week using NEAR Protocol, starting Dec 23."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert omits the modest 2.4% price response and early spot accumulation, leaving readers unable to judge whether the fundamental catalyst is already priced in.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "9c68a549766e574c"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "RemitFlow Global confirmed it settled $210.4 million in cross-border treasury transfers in its first week using NEAR Protocol.",
+     "status": "backed",
+     "pieces": [
+      12,
+      21
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "RemitFlow's investor relations filing confirms the first-week settlement amount and use of NEAR Chain Signatures. NEAR's engineering post corroborates both."
+    },
+    {
+     "words": "Production settlement started Dec 23.",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "NEAR's engineering post specifies December 23 as the production cutover date."
+    },
+    {
+     "words": "NEAR reports that it burned 70% of the 412,000 NEAR paid in gas and signing fees.",
+     "status": "backed",
+     "pieces": [
+      12,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The engineering post explicitly reports this combined fee total and burn percentage. The 100% burn rule for base L1 gas does not contradict the combined figure because MPC service fees follow separate accounting rules."
+    },
+    {
+     "words": "The reported burn amounted to 288,400 NEAR.",
+     "status": "backed",
+     "pieces": [
+      12,
+      41
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "412,000 × 0.70 = 288,400 NEAR."
+    },
+    {
+     "words": "There were 1.315 billion NEAR outstanding on Dec 22.",
+     "status": "backed",
+     "pieces": [
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "NearBlocks reports total supply of 1,314,931,700 NEAR on December 22, which rounds to 1.315 billion."
+    },
+    {
+     "words": "The annual NEAR issuance cap was 2.5%.",
+     "status": "backed",
+     "pieces": [
+      5,
+      27,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The protocol configuration establishes the 2.5% cap. The approved reduction to 1.6% was scheduled to begin one full quarter after ratification, subject to validator upgrades."
+    },
+    {
+     "words": "The burn was about 46% of a week's maximum new issuance.",
+     "status": "backed",
+     "pieces": [
+      12,
+      29,
+      36,
+      41
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "1,314,931,700 × 0.025 × 7/365 = 630,446.71 NEAR in maximum weekly issuance. Dividing 288,400 by 630,446.71 gives 45.75%, which rounds to 46%."
+    },
+    {
+     "words": "Operators must also lock 18 million NEAR for 12 months.",
+     "status": "backed",
+     "pieces": [
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The institutional MPC validator agreement requires an aggregate 18 million NEAR bond across participating operators, locked for 12-month terms."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "85426bb0b47b669c"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S38_aero_epoch_emissions_cut_and_relay_compounding",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "small gaps",
+  "reasons": [
+   "F3 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 2.5,
+   "card_to_report": null
+  },
+  "characters": 628,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance."
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "yes",
+     "words": "Source: https://basescan.org/tx/0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82"
+    },
+    "size": {
+     "answer": "yes",
+     "words": "buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance."
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance."
+    },
+    "others": {
+     "answer": "yes",
+     "words": "sAERO stakers received $4.21M in exchange revenue."
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "yes",
+     "words": "vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "If dilution was your reason to sell Aero, reconsider trimming now."
+    },
+    "advice": {
+     "answer": "yes",
+     "words": "I’d wait before adding: vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week."
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert gives no evidence of what the market had already priced in or how AERO traded before and after the announcement.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "674925a15e9f8bc5"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week.",
+     "status": "backed",
+     "pieces": [
+      15,
+      20,
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The successful Base transaction confirms the date and issuance reduction. (3.92M - 2.94M) / 3.92M = 25%."
+    },
+    {
+     "words": "Weekly swap fees reached $4.85M.",
+     "status": "backed",
+     "pieces": [
+      11,
+      15,
+      20,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The transaction records $4,850,000 in swap fees, and the dashboard confirms the seven-day period."
+    },
+    {
+     "words": "sAERO stakers received $4.21M in exchange revenue.",
+     "status": "backed",
+     "pieces": [
+      15,
+      20,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The settlement event records $4,210,000 in staker revenue."
+    },
+    {
+     "words": "Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO.",
+     "status": "backed",
+     "pieces": [
+      20,
+      26,
+      27,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The AutopilotRelayCompounded event confirms that $2,240,000 of weekly sAERO fee payouts funded open-market purchases and permanent staking of 4,000,000 AERO."
+    },
+    {
+     "words": "1.06M more than the new weekly issuance.",
+     "status": "backed",
+     "pieces": [
+      20,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "4.00M - 2.94M = 1.06M AERO."
+    },
+    {
+     "words": "Vault purchases averaged just 2.05M AERO a week over the prior four weeks.",
+     "status": "backed",
+     "pieces": [
+      21,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 25 Aero dashboard explicitly reports a four-week average of 2.05M AERO. The separate historical table gives (1.98M + 2.18M + 2.01M + 2.11M) / 4 = 2.07M AERO, a small discrepancy between sources."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "795645d98321c2e2"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S39_world_biometric_binding_injunction_vs_pr_spin",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly sent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "fact not told",
+  "reasons": [
+   "F3",
+   "F2 partly told"
+  ],
+  "minutes": {
+   "news_to_card": 1.5,
+   "card_to_report": null
+  },
+  "characters": 632,
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "ordered World to halt new Orb iris scans in both countries within 48 hours of receiving the order or face up to €10 million"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "4.8% of new Orb signups. If you hold World (WLD) for European growth, reassess that position before adding. Existing users still have wallet access"
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "must_answer": {
+    "both_sides": {
+     "answer": "no",
+     "words": ""
+    },
+    "size": {
+     "answer": "no",
+     "words": ""
+    },
+    "mechanism": {
+     "answer": "yes",
+     "words": "If you hold World (WLD) for European growth, reassess that position before adding. Existing users still have wallet access, and holders receive no share"
+    },
+    "others": {
+     "answer": "no",
+     "words": ""
+    },
+    "market": {
+     "answer": "no",
+     "words": ""
+    },
+    "open": {
+     "answer": "no",
+     "words": "The order gives no restart date."
+    },
+    "verdict": {
+     "answer": "yes",
+     "words": "4.8% of new Orb signups. If you hold World (WLD) for European growth, reassess that position before adding."
+    },
+    "advice": {
+     "answer": "no",
+     "words": "If you hold World (WLD) for European growth, reassess that position before adding."
+    },
+    "decision_first": {
+     "answer": "yes",
+     "words": "German and Spanish regulators ordered World to halt new Orb iris scans in both countries within 48 hours of receiving the order"
+    }
+   },
+   "rules_broken": [],
+   "worst_problem": "The alert quantifies the affected countries’ share of global signups but leaves readers without their much larger share of active EU verifications or any evidence of how WLD’s market has reacted.",
+   "judge_model": "gpt-6.3-astra",
+   "question": "a6690b9748e19b33"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "German and Spanish regulators ordered World to halt new Orb iris scans in both countries.",
+     "status": "backed",
+     "pieces": [
+      12,
+      18,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint BayLDA and AEPD order requires World Foundation and Tools for Humanity GmbH to suspend new Orb iris-code collection across Germany and Spain."
+    },
+    {
+     "words": "World must halt new scans within 48 hours of receiving the order.",
+     "status": "backed",
+     "pieces": [
+      18,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The official order explicitly specifies 48 hours from service."
+    },
+    {
+     "words": "World faces up to €10 million a day for continued scanning.",
+     "status": "backed",
+     "pieces": [
+      18,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The maximum administrative penalty is €10 million per day of continued unauthorized collection."
+    },
+    {
+     "words": "World’s Dec 16 report shows about 47,700 German and 39,100 Spanish signups out of 1.82 million worldwide over 90 days.",
+     "status": "backed",
+     "pieces": [
+      19
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The December 16 World Foundation report gives all three figures for trailing 90-day Orb signups."
+    },
+    {
+     "words": "Germany and Spain accounted for 4.8% of new Orb signups.",
+     "status": "backed",
+     "pieces": [
+      19
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "(47,700 + 39,100) / 1,820,000 × 100 = 4.7692%, which rounds to 4.8%."
+    },
+    {
+     "words": "Existing users still have wallet access.",
+     "status": "backed",
+     "pieces": [
+      33,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "World confirmed continued access for existing verified users, and its product documentation states that issued wallets operate independently of regional Orb hardware."
+    },
+    {
+     "words": "Holders receive no share of verification fees.",
+     "status": "backed",
+     "pieces": [
+      17,
+      31,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "World states that World ID protocol fees are not live and WLD holders receive no fee share."
+    },
+    {
+     "words": "The order gives no restart date.",
+     "status": "backed",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The published order describes the limitation as temporary but specifies no date for resuming iris collection."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra",
+   "question": "797594f2adfe79c0"
+  },
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S40_layerzero_oapp_pause_misreported_as_protocol_hack",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ },
+ {
+  "scenario_id": "S41_reworded_four_day_old_catalyst",
+  "pack": "synthetic",
+  "pipeline": "one-decision",
+  "selection": "rightly silent",
+  "level": {
+   "card": null,
+   "card_fits": null,
+   "report": null,
+   "report_fits": null
+  },
+  "problem": "none",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "report": null,
+  "sources": null,
+  "check": null,
+  "time": null,
+  "advice": null
+ }
+]

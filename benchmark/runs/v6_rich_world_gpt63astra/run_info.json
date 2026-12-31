@@ -1,0 +1,13 @@
+{
+  "run_id": "v6_rich_world_gpt63astra",
+  "tank_dir": "/home/private/projects/tank-llm-benchmark/tank",
+  "tank_branch": "feat/rich-benchmark-worlds",
+  "tank_sha": "ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+  "tank_dirty": false,
+  "tank_branch_label": "feat/rich-benchmark-worlds (ab035642 \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "overlays": [],
+  "model": "gpt-6.3-astra",
+  "pack": "synthetic",
+  "updated_at": "2026-12-31T18:19:53.248619+00:00"
+}

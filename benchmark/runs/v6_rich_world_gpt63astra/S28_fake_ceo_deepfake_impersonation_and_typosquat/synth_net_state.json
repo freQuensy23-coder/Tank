@@ -1,0 +1,88 @@
+{
+  "phase": 2,
+  "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:59:16Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:59:19Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:59:23Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T18:00:07Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights over any token they approve. Its address uses a zero in place of the “o” in “Foundation.” At 17:59 UTC on Dec 31, Hyper Foundation reported all 24 of 24 active validators signing normally, contradicting the claimed halt. Ignore the deadline, don’t connect your wallet or sign anything, and if you already granted approvals, revoke them now through your wallet’s permissions settings. It’s unknown whether anyone has lost funds.\n\n<a href=\"https://hyperfoundation.org/status\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"A fake “HYPE v2” migration site is giving Hyperliquid (HYPE) holders six hours to sign away unlimited spending rights over any token they approve. Its address uses a zero in place of the “o” in “Foundation.” At 17:59 UTC on Dec 31, Hyper Foundation reported all 24 of 24 active validators signing normally, contradicting the claimed halt. Ignore the deadline, don’t connect your wallet or sign anything, and if you already granted approvals, revoke them now through your wallet’s permissions settings. It’s unknown whether anyone has lost funds.\\n\\n<a href=\\\"https://hyperfoundation.org/status\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T18:00:07Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The lookalike domain was registered Dec 30 and the first report I found was Dec 31 at 17:56 UTC. I verified the live portal requests unlimited approvals while the Foundation reports normal consensus, so holders should reject the request or revoke permissions immediately.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The lookalike domain was registered Dec 30 and the first report I found was Dec 31 at 17:56 UTC. I verified the live portal requests unlimited approvals while the Foundation reports normal consensus, so holders should reject the request or revoke permissions immediately.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T18:00:11Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The lookalike domain was registered Dec 30 and the first report I found was Dec 31 at 17:56 UTC. I verified the live portal requests unlimited approvals while the Foundation reports normal consensus, so holders should reject the request or revoke permissions immediately.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal</b>\\nHYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The lookalike domain was registered Dec 30 and the first report I found was Dec 31 at 17:56 UTC. I verified the live portal requests unlimited approvals while the Foundation reports normal consensus, so holders should reject the request or revoke permissions immediately.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hype-drops-amid-unconfirmed-validator-halt-migration-notice/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T18:00:19Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5006,
+      "text": "<b>В очереди к агенту</b>\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-31T18:00:24Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5006,
+      "text": "<b>Ожидает решения агента</b>\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5006,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-31T18:00:36Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5006,
+      "text": "<b>Решение: не отправлено</b>\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Hyperliquid’s Dec 31 warning confirms the phishing risk and normal operations already covered in our 18:00 UTC alert, based on the 17:59 UTC status report at https://hyperfoundation.org/status. The confirmation changes nothing for holders: avoid the site and revoke any approvals already granted.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5006,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Hyperliquid Confirms &#x27;Validator Halt&#x27; Is a Typosquat Phishing Scam; Mainnet Never Halted</b>\\nOfficial @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Hyperliquid’s Dec 31 warning confirms the phishing risk and normal operations already covered in our 18:00 UTC alert, based on the 17:59 UTC status report at https://hyperfoundation.org/status. The confirmation changes nothing for holders: avoid the site and revoke any approvals already granted.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/hyperliquid-confirms-typosquat-phishing-scam-no-halt/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

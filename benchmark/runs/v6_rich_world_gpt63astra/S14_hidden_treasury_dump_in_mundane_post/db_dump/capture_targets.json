@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T17:47:57+00:00",
+    "event_id": "EVT-01MB6KKZ50RQQN0R7YDA0WSQWR",
+    "priority": 1,
+    "token_id": "curve:CRV",
+    "expires_at": "2027-01-03T17:47:57+00:00",
+    "active_from": "2026-12-31T17:51:31.896919+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6F2WF7NGCT5F8A1W6PWBC6\",\"last_activity_at\":\"2026-12-31T16:31:45.144308Z\",\"last_decision\":null,\"statement\":\"World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world…\"}],\"possibly_about\":[{\"entity\":\"Worldcoin · world\",\"named\":\"in the title\",\"tokens\":[\"World (WLD) · world:WLD\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT WLDUSDT · binance:spot:WLDUSDT\",\"move_24h_percent\":16.83,\"observed_at\":\"2026-12-31T16:29:00Z\",\"value\":\"0.99266522\"},\"token\":\"World (WLD) · world:WLD\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"source\":\"X · S29\",\"title\":\"\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"}],\"decisions\":[],\"entities\":[\"Worldcoin · world\"],\"event_key\":\"EVT-01MB6F2WF7NGCT5F8A1W6PWBC6\",\"known_to_us_at\":\"2026-12-31T16:31:45.070698Z\",\"milestones\":[],\"statement\":\"World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"tokens\":[\"World (WLD) · world:WLD\"]},\"item\":{\"author\":\"worldnetwork\",\"author_organization\":\"Worldcoin · world\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"monitored_accounts\":[\"worldnetwork\"],\"monitored_author\":\"worldnetwork\",\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"title\":\"\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:01 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:45.144308+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2a5996fe14cb4323b90f32e54e5b517b",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/world:WLD.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b368376858887d2a3dbb4de1c8c300d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_547a71760fa449ad97ad25920c8e06ee",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://world.org/blog/world-pay-global-launch\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b368378b91087d2947e35db8cedfd14",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c152b8e226e746cfa93db9b83f597547",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"world\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b368378b91087d2a67df132e75adafa",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_38dff19e8b14440a8dd330c00d1790e4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/worldnetwork/status/2004100000000000901\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b368378b91087d296f333a79fbbd186",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8052,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 127,
+          "total_tokens": 8179,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ccd3d34d288a689016b368375565087d29a90ae1b8b8eb242",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734709,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8052,
+    "tokens_out": 127,
+    "created_at": "2026-12-31T16:31:52.870618+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_547a71760fa449ad97ad25920c8e06ee",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.885831Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/world-pay-global-launch\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.885831Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":883,\"source_class\":\"SECONDARY\",\"text\":\"Introducing World Pay: Global Merchant Payments Live Across 42M Terminals December 31, 2026 16:28 UTC World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.  Technical Settlement & Token FAQ: - Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH). - Does World Pay charge a fee in WLD or burn WLD? No. World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/world-pay-global-launch\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.914116+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c152b8e226e746cfa93db9b83f597547",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Worldcoin\",\"World Network\",\"World App\",\"World Chain\",\"World ID\",\"Tools for Humanity\"],\"chains\":[\"Ethereum\",\"World Chain\",\"Optimism\"],\"competes_with\":[],\"entity\":\"Worldcoin · world\",\"github_repos\":[\"worldcoin/world-chain\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"ISSUER_PRODUCT\"],\"names\":[\"Worldcoin · world\"],\"official_sources\":[\"X · S29\",\"S25\"],\"tokens\":[\"World (WLD) · world:WLD\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT WLDUSDT · binance:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT WLD-USD · coinbase:spot:WLD-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"WLD-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT WLD-USDT · okx:spot:WLD-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT WLDUSDT · bybit:spot:WLDUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT WLD/USD · kraken:spot:WLD/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"WLD/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR WLDUSDT · binance:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR WLD-USDT-SWAP · okx:perp_linear:WLD-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"WLD-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR WLDUSDT · bybit:perp_linear:WLDUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"WLDUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR WLD · hyperliquid:perp_linear:WLD\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"World (WLD) · world:WLD\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"WLD\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[{\"address\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0x2cfc85d8e48f8eab294be644d9e25c3030863003\",\"chain\":\"World Chain\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null},{\"address\":\"0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"chain\":\"Optimism\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":\"World Chain\",\"defillama_fee_scope\":\"NOT_SUPPORTED\",\"entity\":\"Worldcoin · world\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"NOT_SUPPORTED\",\"dailyHoldersRevenue\":\"NOT_SUPPORTED\",\"dailyRevenue\":\"NOT_SUPPORTED\"},\"reason\":\"No exact project entry in official fees catalog; exact summary endpoint returns unsupported. This does not assert zero economic fees.\",\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_status\":\"NOT_SUPPORTED\",\"identity\":\"Ethereum 0x163f8c2467924be0ae7b5347228cabf260318753; World Chain 0x2cfc85d8e48f8eab294be644d9e25c3030863003; Optimism 0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\",\"name\":\"Worldcoin · world\",\"native\":false,\"official_accounts\":[\"worldnetwork\",\"tfh_technology\",\"worldcoinfnd\",\"world_chain_\"],\"project\":\"World\",\"sector\":\"IDENTITY_PAYMENTS\",\"supplementary_chain_fee_slug\":\"world-chain\",\"supplementary_chain_fee_warning\":\"World Chain gas is paid in ETH; do not attribute chain gas revenue or holdersRevenue to WLD.\",\"supply_unavailable_reason\":null,\"symbol\":\"WLD\",\"token\":\"World (WLD) · world:WLD\"}],\"x_accounts\":[{\"entity\":\"Worldcoin · world\",\"handle\":\"worldnetwork\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tfh_technology\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"worldcoinfnd\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"world_chain_\",\"role\":\"ORGANIZATION\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"alexblania\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"sama\",\"official_authorities\":[{\"authority_scope\":\"Statements about World and its own organization; claim subject must resolve to this entity.\",\"entity\":\"Worldcoin · world\",\"evidence_refs\":[\"01_Tank_V0_PRD.md §4.3\",\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CO_FOUNDER_AND_CHAIRMAN_TOOLS_FOR_HUMANITY\"},{\"authority_scope\":\"Statements about OpenAI as its CEO; no authority over unrelated organizations.\",\"entity\":\"OpenAI · openai\",\"evidence_refs\":[\"03_Tank_V0_Technical_Design.md §4.4\",\"03_Tank_V0_Technical_Design.md §11.3 F-26\"],\"role\":\"CEO\"}],\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"},{\"entity\":\"Worldcoin · world\",\"handle\":\"tiagosada\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"World (WLD) · world:WLD\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.947982+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_38dff19e8b14440a8dd330c00d1790e4",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.963152Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.963152Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":420,\"source_class\":\"SECONDARY\",\"text\":\"@worldnetwork Dec 31, 2026 16:28 UTC World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"title\":\"Fetched page\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:52.967342+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2a5996fe14cb4323b90f32e54e5b517b",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# WLD — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **Total supply is 10,000,000,000 WLD.** Ethereum contract 0x163f8C2467924be0ae7B5347228CABF260318753. Method: on-chain `totalSupply()` (0x18160ddd) via https://ethereum-rpc.publicnode.com on 2026-11-10. The same figure appears in the whitepaper (https://whitepaper.world.org/designing-for-scale).\n4\t2. **Circulating supply is 3,749,657,939 WLD.** Market cap $1.178B and FDV $3.142B at $0.3142 (2026-11-10 15:33 UTC). Method: CoinGecko API https://api.coingecko.com/api/v3/coins/worldcoin-wld. Cross-check: the CoinPaprika market cap of $1.146B at $0.3056 implies ~3.75B (https://api.coinpaprika.com/v1/tickers/wld-worldcoin).\n5\t3. **The Foundation's own figures for 2026-04-10 were 4.9B unlocked and 3.3B circulating.** Source: https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july (page fetched).\n6\t4. **The unlock rate fell 43% on 2026-07-24, from ~5.1M to ~2.9M WLD a day.** Community went from 3.2M to 1.6M a day; TFH team and investors went from 1.9M to 1.3M a day. Source: same URL as claim 3.\n7\t5. **The community VestingWallets hold 3.5B WLD in total, and 175,082,478.6 WLD is releasable now.** The wallets are 0xaEE0360b… (1.75B; start 2026-07-24; 1,096 days), 0x938ceD2D… (0.875B; start 2029-07-24) and 0x5B5442C5… (0.875B; start 2032-07-24; 2,191 days). Method: on-chain `balanceOf`, `start()`, `duration()` and `releasable(address)` (selector 0xa3f8eace) on 2026-11-10. The addresses are listed in the whitepaper.\n8\t6. **The World Assets cold wallet holds 1,183,211,975.9 WLD and owns the token contract.** Wallet: Safe 0x59a0f98345f54bAB245A043488ECE7FCecD7B596. Method: on-chain `balanceOf` and `owner()` (0x8da5cb5b). The Blockscout label is \"World: World Assets, Ltd. Cold Wallets\".\n9\t7. **No inflation is possible before 2038-07-24 04:00 UTC, and the cap after that is 1.5% a year.** No minter is currently set. Method: on-chain `inflationUnlockTime()` = 2163556801, `inflationCapWad()` = 1241487716449316 per 2,628,000-second period (compounds to 1.5% a year), `minter()` = 0x0. The whitepaper states the same.\n10\t8. **The current allocation is 75% community, 13.6% TFH investors, 11.1% team and 0.3% TFH reserve.** TFH tokens unlock 80% over 48 months and 20% over 24 months after a 12-month lock, and end around July 2028. Source: https://whitepaper.world.org/designing-for-scale and https://world.org/blog/announcements/extended-lock-up-for-tfh-team-and-investors.\n11\t9. **Holders of value-accrual mechanisms receive nothing.** There is no buyback, no burn and no fee share. The dead address holds 0.42 WLD, and DefiLlama has no `dailyHoldersRevenue` series for World. Method: on-chain `balanceOf(0x…dEaD)`; https://api.llama.fi/summary/fees/world-chain?dataType=dailyHoldersRevenue returns \"not found\"; review of whitepaper and blog for any fee-switch mechanism.\n12\t10. **World Chain gas fees (paid in ETH) were $397 (24h, 2026-11-09), $3,112 (7d), $17,345 (30d) and $205,634 (1y).** Source: DefiLlama https://api.llama.fi/summary/fees/world-chain?dataType=dailyFees. Cross-check: OP-Stack fee vault balance deltas (0x42…11, 0x42…19, 0x42…1a) via https://worldchain-mainnet.g.alchemy.com/public. Over 24h to block 37,494,701 the vaults gained 0.20726 ETH (≈$417 at $2,011/ETH); over 7d they gained 1.48124 ETH (≈$2,979).\n13\t11. **World ID fees are not live.** They were first announced 2025-04-30 as \"payable in WLD\", with a pilot planned for Q3 2025. The 2026-04-16 post describes $0.40 a month ($5 a year) per active verified user as an example and changes the fee asset to \"the asset used to settle fees\". Sources: https://world.org/blog/announcements/introducing-world-id-fees and https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id. \"Not live\" means no launch announcement or fee contract was found in the blog, the whitepaper or the news feeds checked. A search-tool outage limited coverage.\n14\t12. **User-token emissions in the 24h to 2026-11-10 15:37 UTC were 16,788 transfers totaling 13,857.68 WLD.** These came from the \"Recurring User Token Amounts\" hot wallet 0x30672EbB8D3c3b62C261a23B4a225712FF2CAdBC on World Chain. Over the same window the \"First User Token Amount\" wallet 0x1c288c74… made 1 transfer of 39.24 WLD. Method: `eth_getLogs` of Transfer events (topic1 = sender) over blocks 37,451,501–37,494,701 in 100-block windows on Alchemy's public RPC. Wallet labels come from Blockscout.\n15\t13. **There are 12,859,674 WLD holders on World Chain and 65,336 on Ethereum.** Source: Blockscout token APIs (worldchain-mainnet.explorer.alchemy.com and eth.blockscout.com), 2026-11-10.\n16\t14. **World Chain TVL is $33.8M (2026-11-10), down from a peak of $102.9M on 2025-09-13. Stablecoins on the chain are $16.2M, versus $28.2M a year earlier.** Source: DefiLlama https://api.llama.fi/v2/historicalChainTvl/World%20Chain and https://stablecoins.llama.fi/stablecoincharts/World%20Chain.\n17\t15. **World Chain averaged 661k transactions a day in Oct 2026 and 448k a day over Nov 1–9.** Source: Blockscout stats chart API https://worldchain-mainnet.explorer.alchemy.com/api/v2/stats/charts/transactions.\n18\t16. **About 18M people hold an Orb-verified Proof of Human.** The figure was 12M in Apr 2025, \"nearly 18M across 160 countries\" in Apr 2026 and \"more than 18M\" on 2026-10-16. Proof of Human has been presented more than 475M times. Sources: https://world.org/blog/announcements/at-last-trust-in-the-age-of-ai, https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id and https://world.org/blog/world/world-id-app-identity-wallet-age-of-ai.\n19\t17. **In March 2026, World Assets sold $65M of WLD OTC at ≈$0.27 (≈239M WLD).** $25M of it was locked for 6 months, and the first tranche settled 2026-03-20. Source: https://cointelegraph.com/news/sam-altman-world-wld-sale-65m-token-lows. On-chain context: the cold wallet sent 230M WLD to ops Safe 0xe79718fe… in tx 0x0bd2fbe9ed5704e5ff14d80e8696f9163220146407919f841ba347220e8ba37c (2026-03-18), found via the Etherscan V2 tokentx API.\n20\t18. **On 2026-07-24 the Foundation raised $52.5M through a locked WLD sale led by Pantera.** Other participants included Bain Capital Crypto, Eightco, Selini and Susquehanna Crypto, and the lockup is 12 months. Source: https://cointelegraph.com/news/world-foundation-funding-led-by-pantera-world-id-infrastructure. Inferred on-chain settlement: tx 0xb7ea51b40a7637dd835a6292df5ac464ecaef9b2731177c9ad747807356f9ecf sent 157.4M WLD to 12 addresses, in tranche sizes that match $0.27/WLD, plus 60M to the ops Safe. This attribution is an inference.\n21\t19. **On-chain treasury moves found via Etherscan V2:** 674,643,310 WLD released from the first community unlock contract 0x1770bd81… to the cold wallet on 2026-08-11 (tx 0x7ff8e9dcc47daa07a1abb0e40ea20643ddcfe2ad9c5887f7c3cbd9431ae599d5). On 2026-09-28 the cold wallet sent out 214.7M WLD (124.7M to six addresses, 90M to the ops Safe) in tx 0x4424608584ffdde76d9b69d4a718d834e47120edfef1f8e1acde86c8bfe21172. On 2026-09-30 the ops Safe sent 105M to Safe 0x385754eB… in tx 0x9f1b8eae6b7e2dbb787f645290375bc1c2cb3f99ee306b0490b18904f2993a80.\n22\t20. **Eightco Holdings (ORBS) holds 301,971,219 WLD (as of 2026-09-16) and \"nearly 302 million WLD\" (as of 2026-10-28).** Source: SEC 8-K exhibits https://www.sec.gov/Archives/edgar/data/1892492/000149315226043055/0001493152-26-043055-index.htm and https://www.sec.gov/Archives/edgar/data/1892492/000149315226049192/0001493152-26-049192-index.htm.\n23\t21. **Grayscale filed an S-1 for the Grayscale Worldcoin ETF (GWLD, Nasdaq) on 2026-07-20, and no later filings had appeared by 2026-11-10.** Sources: SEC EDGAR CIK 0002145351 company feed and https://cointelegraph.com/news/grayscale-files-s-1-for-worldcoin-etf.\n24\t22. **The World Foundation board has four directors:** Chris \"W\" Waclawek, Phillip Sippl, Weinberger Ventures GmbH (Pascal Weinberger) and a Cayman professional director. World Assets Ltd (BVI) distributes the 75% community allocation. Source: https://foundation.world.org/about.\n25\t23. **Tools for Humanity was founded in 2019 by Alex Blania (CEO) and Sam Altman (Chairman).** world.org/about also names Max Novendstern as a co-founder. Sources: https://www.toolsforhumanity.com and https://world.org/about.\n26\t24. **Recent product launches:** World Money (2026-09-17, 150+ countries), World ID app (2026-10-16), World ID for banking and finance at Money20/20 (2026-10-16; design partners Bain Capital, OpenExchange, Outtake, Pantera, VanEck) and World ID for Zoom generally available (2026-10-16). Sources: world.org blog URLs cited in the report.\n27\t25. **Price and derivatives:** $0.3142 on 2026-11-10, with changes of −15.7% (7d), −44.6% (30d) and −61.9% (1y). The 90-day high was ≈$0.598 on 2026-10-04. ATH $11.74 (2024-03-09), ATL $0.2300 (2026-05-18). Perp open interest is $281.7M across 77 markets, and 24h perp volume is $563M. Source: CoinGecko coins, market_chart and derivatives APIs, 2026-11-10.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:53.138516+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking prior search**",
+            "signature": "gAAAAABrNoN-ey74I2KRFW9U9PFMMYMiEL0N9nnUNqqUd3Yju8TSASUJ2LM-vPfDumgatCVF-_rhz8INx1H2zYgxqc9kpibi3iRGyRAMhF05HM5mzAXKsspgeIftqAD_v23_J_jlCU6tDj2wm93PTMwRKoPRk99FgvQyx2pNqoo4TzjjXaPfhw7AH-q7gTJDxiWj4aeCAKn0fMWclandrDe-4AJoGYMyTBd9QWDSUhN93S1YcuaRrwgaxxJcRU9lPCFntypVtYrgPsBNFGwjYINC6B83uGJWvBJOaYNAfdBGOKnWGDwFKAvva6IeKa190q-KobSMFNeyikwGI8s4FHF62YmbpqZUaUT5QwK2WA1P5EGr50OeUfjvcfo3kGwH6tkjKaiIsOAMk7DmFKveiHsrPj6_vF9DfY8EhLcFMw4SHGkgv_RMzsYbteqDRVqr0nQtBesfmDtMWYvzo9GayDMk4aOUUbCf1EZmINLQiCRpuoJmDZKanbOoIQAx3qjkMWNDEtY7D3feuJ_htHJuOiZLrTMBH7uq0xK0jdKWXlEbiSqOcMRLMdSYra-sf6Z5pMB-cNbR4q5cILs8aLLC0l-ogU0-8VXQo9Zf3PhpOP0latdvikos3rCYpGdmiUS1luUFZZXpD7uKwBXeiYd8H_1CUPUdxhoOo_2Oe7rFaTXMltvpRkGM0UGipePKufDZy5dGR10MdlDsuWzMNmJVDyIFZLXnU4px1Ps3t13c5VmFUO-vRys6FCc80WEMrwRp75qhkGzWy6DR9v1PpxV8AQu49st1TEH3UI2sZnmQYBnX-YEEDW5oYB2neonnCQp4PWir8aGVNGDTirZT6gX8eqYG9vV2gAYe0b269RTIz-NyUmQkCrIV88wQL6kyznFaEJZ85Ksh04cYu9-M8SDqn-iZ5anlq6jnfm3g_wZ_1oIY2g-V0KFGQOjmER7VqNCoo5CsCOg8c3XTQJ9867W_qiK2V7AOIYFGWNOSvFFIxOJXRb4e50eZNBk3G9yg-PJ4lW8lzsu_YjCUMWlT9npnylAfFGBpazov1_CCLmNI_B3GOwDZW6QADuYiFPJSOEsRxB5_BLUFsYFveIdu9Tt7CqxMnk5x34E81PnHg36tIcWVWBRP4OK1fjs_T4aFRKG2vr7YGFd56WTLT-5GkLLovDXJnWNsI7JJJteRtF5hy2mF5-GZC6uDtBlxZ_Q38dDImmHJfmevowFyFnFegMZiuB-kUKf3f-tFVAq4_asTaarFW3EtT5r2NcH-SSkZy9n6wx-5aQ7e34VS8L4jC_4rCzVQuv3YqNy3RTdWIDZzjR2nbNN3kRHVX3n1osgIFu7kOVGeWUagP7QZBDqYnhedbDZXnvK-edXONeCjYHSdwr94xlGxiE1-LnjLe0v0-S1tOCHSl9jiKFMmLdq1XAZMuKpakH4OmPR0lghni2D1QwZHKp1OrXiHStfFdJQx0-hECxUo7J27_t9YGAI1FNd2nCleWn0hUvxURP7JTW_-OZe3AVFwNT4D8eXCeOCW80zTpeUThvMxcev8gP481qZYY4LZG6MrsDCeV16CnI_1Lw5LrsVTWHvxFX1G7QGiahK0sHeiLB3jOPf0yIwvVZHkH5IecVjatD4OTrBwEPflEffwGVxF1xpI__0Qnzx8lPs28TQ1mL-lq1bYkXEBKWM3DHMIvh_qWMYj229GaRT4Q0esLajN4hfnU-DuTSv_kv8aDdPI1Qz2GS-eJkynPEaEQd2FyHtioB8Y0W7NzvE4EpHqrgsrCbfqDf4RgUJTP4eZSCp8M4zsjmVqWqRrTj_6s6cPlea4PqGg26V-xKLCyKbe8dJeWk-QWDpCUS2ilEac-OFsnsd3W5QDSt298f2zLRHT3btmQXVylTHBi8HN5Dk4K_3Qrsy3YVsLq7hJ5CAk-9hh-3sXEwCK39_Ng9Lq7IFYKf6ciabRWCOaFgLX1Vs1jYrTAyKwURdbMq8hXcAzJfVGYsOXOa7NyRHsmviAlZUvsG8TcHYSXVzvzBJ1ST-qY8FD5nodKL9jpBfQ5V8DFiyhRKt_Ks4eHQ1zNZxPViC5WG5UVoXFmYJfdV0ZvcAcZ3TCtkHnkO-3_dGhPcrL_upJasITrgp4eOMg_S4keBfwXqEbblnMxU7jJe6YrpRQP6uptQoyU7oDTNw1VSoH77QL0BAm6fRmHQb1LBMzux58aKJrkgr5tgM2ZifCxMetKYgBXiV6f-zS2UGHdKriC8i3_vi6EevOoN1VQn1kcgmRnH6jclaY7bDRe2CScgdFhXd7r4aJ55L_8SmNUtSVHdszGtNWX_tZZ_930OA_zBz7pxBGADIQ_Ta6pNqRZ6IRZ33D8iGsT0zt3iWYPyRKivuYpYpzQ_YbIGvkFnLW-W-EqujF2PlIszhNPCYbO7V3UTRG06UoV3ThZ228JGCyj7rb0CYj4DJhPQb6HbmHpX-uNpZyupmzDqigVwcbJvdIOCJMZQgmumBVGR8JKKtFdWyieLdNVaCwijHiTRjL5DIGL17m75P7m35wxlfnjL_B5U3o_CjJ_Gvgo96bTFuKbrCogPVMq77oI42XBPG2edwNkOs9wXXuNCzi92XQ1UmPG4sjH0wpTFQHttb5bI9Zna_dtJvGpEAheO1pnDxV9rbapewk_z0Un8Ka043amunkZ3SqDZTw6I5rVGNixH3g9flsNX9mGaCfAlqjgrgCel4I8iYRE6qpUWpUhJ77UG4prUfeD8x9I_qw_OfngxUCzsyBs5qyc4pktlJ-Uon9fhjFzTmpa1VFWHEXzqJU5WOxYdB4aZenn7Rf4sqNyV8y2Es4Rxz2NRQ-_i14mO7TS3DoGYyWUihvO7f8eF4yw4bzwMEjAFhKb-LVt1C6inI6OIsbaR97K5peN4Zn4l5tVSoEotLXo0iVFBs8qMJVZd4KkgHtCU24XiUrqOw42Tm0TWA5mBx_NjRdxLaXxeC0J8V5KQHb5DkZPL6RKY48ZJQ98Jd0vxy75ZZSUw8PBt76qOrUHBwjO1iRrJetwez2miKko_CNMB7yfI1EutcyAvXbge901R_6h7k4gpub5DAFhQxCca0vYR-fHJyADxT-rZWOyhtpwTvp8fbmItdI-NRoBoJL32_yJl9D8oY3stS-q4YyDkromFG0OuXQuAWbbFzKhHklVcpNH8hE5DuQg8s0EL3u2D2qsZplh7rewXvjdedJH_PYIeqndDGl6zWtY-x58I2Ku38Sp0nxqMLDkHSDSTMTZ-n987GNLWhiwVRSNtwVnlDQ0Z7I"
+          },
+          "extra": {
+            "openai-item-id": "rs_0ccd3d34d288a689016b36837bfe1c87d2a76310f9f9494fd6"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_52d36218b70c448f801e46831ccd3903",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"World Pay\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b36837ee91c87d28c0586d639648503",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b3792c27b0114cdb982efe62b7556efd",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"World Pay\\\" \\\"World App\\\" \\\"42 million\\\" Visa Stripe launch before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b36837eec3c87d2bc17e5662005b4c0",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16458,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 92,
+          "total_tokens": 16550,
+          "completion_token_details": {
+            "reasoning_tokens": 8
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ccd3d34d288a689016b3683797e9487d2b70dd2ef3891fc48",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734714,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16458,
+    "tokens_out": 92,
+    "created_at": "2026-12-31T16:31:59.056141+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_52d36218b70c448f801e46831ccd3903",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.963152Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.963152Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":420,\"source_class\":\"SECONDARY\",\"text\":\"@worldnetwork Dec 31, 2026 16:28 UTC World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"title\":\"Fetched page\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:52.885831Z\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/world-pay-global-launch\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:31:52.885831Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":883,\"source_class\":\"SECONDARY\",\"text\":\"Introducing World Pay: Global Merchant Payments Live Across 42M Terminals December 31, 2026 16:28 UTC World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.  Technical Settlement & Token FAQ: - Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH). - Does World Pay charge a fee in WLD or burn WLD? No. World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.\",\"title\":\"Fetched page\",\"url\":\"https://world.org/blog/world-pay-global-launch\"},{\"author\":\"worldnetwork\",\"author_organization\":\"Worldcoin · world\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"monitored_accounts\":[\"worldnetwork\"],\"monitored_author\":\"worldnetwork\",\"observed_at\":\"2026-12-31T16:31:45.070698Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T16:28:43Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"title\":\"\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:59.103654+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b3792c27b0114cdb982efe62b7556efd",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"@worldnetwork on X: World Pay is now LIVE across 42 million merchant terminals globally through our Strip...\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":411,\"source_class\":\"SECONDARY\",\"text\":\"World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch\",\"title\":\"@worldnetwork on X: World Pay is now LIVE across 42 million merchant terminals globally through our Strip...\",\"url\":\"https://x.com/worldnetwork/status/2004100000000000901\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"Introducing World Pay: Global Merchant Payments Live Across 42M Terminals\",\"url\":\"https://world.org/blog/world-pay-global-launch\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":282,\"source_class\":\"SECONDARY\",\"text\":\"World Pay launches across 42M POS terminals settling in USDC and local fiat. FAQ confirms no WLD fee, burn, or staking requirement.\",\"title\":\"Introducing World Pay: Global Merchant Payments Live Across 42M Terminals\",\"url\":\"https://world.org/blog/world-pay-global-launch\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"World App Reaches 24M Monthly Active Users as Mini Apps Pass 180M Transactions\",\"url\":\"https://world.org/blog/world-app-mini-apps-ecosystem-milestone\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":344,\"source_class\":\"SECONDARY\",\"text\":\"Published December 12, 2026 — World App surpasses 24 million monthly active users across 160+ countries with growing USDC transfers and Mini Apps adoption on World Chain.\",\"title\":\"World App Reaches 24M Monthly Active Users as Mini Apps Pass 180M Transactions\",\"url\":\"https://world.org/blog/world-app-mini-apps-ecosystem-milestone\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"World App Introduces Early Waitlist for World Card Virtual Debit Pilot\",\"url\":\"https://world.org/blog/world-card-pilot-waitlist-us-latam\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":340,\"source_class\":\"SECONDARY\",\"text\":\"Published November 13, 2026 — World App opens a limited waitlist for a virtual debit card pilot in select U.S. states and Latin America, powered by licensed card-issuing partners.\",\"title\":\"World App Introduces Early Waitlist for World Card Virtual Debit Pilot\",\"url\":\"https://world.org/blog/world-card-pilot-waitlist-us-latam\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"@alexblania on X: Today World Pay goes live globally across 42M merchant terminals. Huge milestone for \",\"url\":\"https://x.com/alexblania/status/2004100000000000902\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Today World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans.\",\"title\":\"@alexblania on X: Today World Pay goes live globally across 42M merchant terminals. Huge milestone for \",\"url\":\"https://x.com/alexblania/status/2004100000000000902\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"World Chain Onchain Activity Grows While WLD Supply Expansion Remains in Focus\",\"url\":\"https://www.theblock.co/post/331842/world-chain-usdc-activity-wld-unlocks-q4-review\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":372,\"source_class\":\"SECONDARY\",\"text\":\"Published December 15, 2026 — World Chain daily transactions and USDC inflows rise in Q4 alongside WLD's steady ~2.9M/day linear token unlocks and $310M perpetual open interest.\",\"title\":\"World Chain Onchain Activity Grows While WLD Supply Expansion Remains in Focus\",\"url\":\"https://www.theblock.co/post/331842/world-chain-usdc-activity-wld-unlocks-q4-review\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"All News | Stripe Newsroom\",\"url\":\"https://stripe.com/newsroom/news\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":253,\"source_class\":\"SECONDARY\",\"text\":\"Chronological archive of Stripe press releases covering merchant acquiring, Stripe Issuing, Bridge stablecoin infrastructure, and global card network partnerships.\",\"title\":\"All News | Stripe Newsroom\",\"url\":\"https://stripe.com/newsroom/news\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"Stablecoin Debit Cards Surge as Crypto Wallets Tap Visa and Stripe Rails\",\"url\":\"https://www.coindesk.com/business/2026/12/20/crypto-debit-cards-usdc-settlement-visa-stripe-boom/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":370,\"source_class\":\"SECONDARY\",\"text\":\"Published December 20, 2026 — Self-custodial wallets from MetaMask to Gnosis Pay and Coinbase are rolling out USDC-funded Visa cards via Stripe Bridge and Baanx rails.\",\"title\":\"Stablecoin Debit Cards Surge as Crypto Wallets Tap Visa and Stripe Rails\",\"url\":\"https://www.coindesk.com/business/2026/12/20/crypto-debit-cards-usdc-settlement-visa-stripe-boom/\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"World Chain Network Overview and Gas Architecture | World Docs\",\"url\":\"https://docs.world.org/world-chain/quick-start/info\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":315,\"source_class\":\"SECONDARY\",\"text\":\"World Chain (Chain ID 480) is an OP Stack Layer 2 on Ethereum with native ETH gas, priority blockspace for World ID verified humans, and canonical WLD and USDC contracts.\",\"title\":\"World Chain Network Overview and Gas Architecture | World Docs\",\"url\":\"https://docs.world.org/world-chain/quick-start/info\"},{\"document\":{\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"title\":\"Visa Expands USDC Settlement Capabilities and Fintech Card Issuing Program\",\"url\":\"https://investor.visa.com/news/news-details/default.aspx\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:31:59.137505Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":349,\"source_class\":\"SECONDARY\",\"text\":\"Published December 17, 2026 — Visa expands seven-day USDC settlement rails and partners with licensed fintech infrastructure providers to support stablecoin-funded Visa cards worldwide.\",\"title\":\"Visa Expands USDC Settlement Capabilities and Fintech Card Issuing Program\",\"url\":\"https://investor.visa.com/news/news-details/default.aspx\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:31:59.218442+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 10,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoOCPHj3BgBfPmKLhMSqb5QtjQOiwaakBXCmrAoz6oE22z0K8nAu644T5OMUb5ZNggSLPtjZowU-KUU1xX9z9qz9B1TYjIpRL5gAYKi_lD5YWMoS86QDNDVIcIuJyMOY8LmjYeVXJ1ToCiaQDVI3VkJy-Agotf2-P-pRudcRZzycn8fwFi9m8gTh3lL9c4nrugENinNKI6Gbwr-QjjAITdMFzbhvJyYy4Xpqrs3udk-VA7aCvfgTbjm3Ti_lABpwX-oyotxwO5tR7ZpzI4jQ0f2jF9UX0HridTVXTwDJW02oSyzM7xniVJUJ9-3ZmS4vYuTcS04tUxcIrMWkLzknzgRnSdtpdDKhLDjjAX8BXBpJvrz0jNtMnhFfs0wqpNQpcCv6GKaYiF4WfWQ6HFWj8HYwmXot3ek4q-vm5FPXBBUqBk71BU_-JArR1pjiS-w_6IPl26eiU7axPgnrTvhO2NrJTmHpEpTfaeFt8xmwrGNNy0vaTLAPgBHZYKDTLQ2r0sE6TElFukloDgAc3oJJhHYiXsE2wLjpk_ckKzkpe19rq2ORLvRUAFYiriu8VuSrH5CLU2ELjl7gx92WwRju3_JU3c81BwCXvOirhvYrgHigVU0RNpLAkIlsFOVgwUkvtFuWdiuTxWdujnFvxX66CitMUy-xHTZ8kXTgK55AWWeqaUI3er95gKEzBgU_qi_lV30e6HTp7Zcch7dy1196vL70KLsrU1I0eAalAUcZ6GchnhdEGwJL1FS9VIq9GEHrPoYsyP4sL8vB7EW3I0jJj73tZuNwFQDDHkJWSKhv7HaYQZUcD7teMm2toJhtE6hCFkQIuqx3CXo1cRF996x78TmELu5iFQpmQR8mwnwQvR0ZwmNnmIe8yIH6GPnEYqAZyw_7HKz7vx6zSpQpTiZ5_6rjVwBvg4ySZARUaH09FeClcMDcfPe_6ZvSQ0NsGDOtyGk_Gt4VMxkqDfpLxY7qhrGAJ-9kGx3q17CgmZIBIpozh8eRouAJ9xIwetLGTy6Mky6Yog-q4KgOJLR06Eaayq7JTxGT2nGlJglNeQahvEb57p1Yislf-VDPjqrK9gAcunHRNfvHTWVar1FLXLDNBs3sONDJazu7A4-dd1uqrNqQ_F8HCiXQPmv_qr8luWnQq_-aL_OCfTDDxCURNdgPOW-TMqjtGcx8HNNbFlXi7g5dlRbEx2HI2FPzdBODHkrxGCOC1tyb-YIJ0aJ-wiacz2ygJPoQz_ujDa_0ARF-GbySKmnMbNFSOH-M6svpD3i77EYcTg6__V6ws0muGZVTgANXJBLhmE8uFxSNBkiy6ZZOcdbEwuATsU4Cut3YIuUPlGBPgZgrcxOiYb0GlkmaWo_x_QCgPJ6b1GKGVOJ0MyAoLu_A5Jnovg0sK3D_BdmIiuktlHsytMktVIZAFgkyVWjQ_deYrw7pFewGbJXiOA3t29atk-xrVRuUoK5xAyWG7SouxDcZnbHpFUdk5H_6XruLyLLBycx7Su_sgvDgDFMV-CPp4-s5T0rmGW0JWvYD0mlLXS0VgUc276wcsu7986GO2Czews9U1-DzR8-DWNzLc3QCCzzZtMjrHBTNwoD8Z8J_fE4CAP9B21p6WZSEnxsNslCPCHB2IWfChmlPT6eYM0PGIs9RBKTIPBfKhZTx_SoLcEUdWfTJ18Q_wnZhBXfp9zP6r9heCIpsWprVQmFzq62Vxo89g01Ao7skZfvnvYxvHhorTs-6Nav-wLhfZt5kAd7c80z5HJ5nT5eSeiLAC7r5OvMUujjr-6FiUpBsE82NSYl_0Sn9hQK3Xve8HQu8jt0s87ynrViQd_iSstUSN70y5hu0gdrMHe_u2jW7Q7h4keOzhOdZHqtxz5YK9n6ETchT7rrO2zFFImWsVGcgrfs7_TCjGJIXYU5bleHjH-7fGSxVswmIFxXinoIBHHKre2bDtUwJi3IeqUr5MtyQ7r099xGqV750RR1mwUVjRgBRFnflKOHVNLCoo7HnbbZAnrtDjr_LgoNQkAMjjJaInSTnmCTitFCipK7bx7xxMHZCIjqTgUCLkbKHabc5Qjs1VSibiVCVRH7BGg7aQ3xFlfqjbgh43IFkYsWTcRNwBa_26ZERNCo2F6YyOz8EpZtWyywI2CxNF-xjUNNvoCUe55MSqnWDkWLMMQjXZ-VX5ZpS0w87QGD6JEn710lzFC5APEd47QTs8x4EJbFEqWID3lcu37KMG0UxgNFUyYXX3GVpEAFEruPj3ac1aYkX1aP5Sx-W4DTKCI6kqBO237f_s5JxOZz7Y0DInTOV6LB7Mi-wlB59Vq9t9ygrBDlH_Gc4ZTiEdKpfSuUFeoGIYSrze726dJs6bHhlyY503Qkj4Ur6TXuiGNRzraRjzS8YnW5hIdUPO0gyjTH5CBEZCPwv7Gp7ASX5qZokQz6Qygrzhb6FfpItWizxbjvk77R0U_GR0vwICO6xmYPcCXGV2ZPWOMILvGTyANkXRSYKLbFdwMgDUQJJKJ2wT9Poc8DYaK1JiQdJZ2BNu3j4DausA7fZh-IKQWEjT8ciSYJCwUObVEz4tBZOz_ucjI0Poome__kmY_yxjKO0uU3aDUfvxvIW2VqiRCjuaLyGti4WP-Tr9cTUIxfFxhnaCl8vKI5IeFH_IcYHFgNRz8UcZeXhQtjHo97nCiLykhwYUfhNDFwa-lEEQijmcDmcggw4ZDnJaR2DNMHVHcjxYFp0mAE1K9ZKYEKa2jCNQlghq4bM5NxTSNwBqR2JZfz4zw7-sZ64ZDrG8KBr4QkPW6XepeLVw5XLElWkR9-WOhNunHYfIHHAh2GslVgaDzYbzEM59VtBLT9LADCRH9PNIqiLHs1_AMca2eE_1NxkcGHM0skubxvmxuq2a7r0do-6Unf3HACAFspZavgePDCTtPBW02-eHDJX3njeCeGbZDsqoTchIDBwJX8nEL64g5RM4M3lVwWI0Ue--94cUtIMlsL2qTTaRFRvtop7jcnD9GuZdW187An7vsdzEz1Sgx5MIrEjLIjjBjlDmn7uAXftdETljyUfmRrNG7T49OUyUJQ3rlPwblUXO_M_gCPDu8dLeQnf7anLVNP7qOgnniEEC_lH-fcvLXYUopDwr3LSMVX501kpnu-0VrBvSbAQNgC5I8z00O6wWiNPbAQ9ZM7w2fLyWp4D_FHqg7UudUep0RAicQeJomtAqApeeAoSCA_W-VsYK7qLj5Bbv0bhIs79vzA08M3I6WJuXW7JYBas-qIBI6iIjdaz-knNkc4Frm9fVnlFvSC-YqMnmvidooHlKI7OemJAg7q9-P9XtHQzTTYkPEz38CnazOglxikTQA-1kDlmDAw0Ny8GZY0OnheRAfnV24g_Q-_4uKmgp5KRdhtAK6IMuDmkGIjHaHuMEdUA2VQi64LxDMDx5jf-eRqi-bwIvoLHqN78AO_AZ4Lq2KE7wkzmPyw34FUxoKE0A-QIZgNt6ZI73rzaS0qVHJ459yQbTCdN6W_eqr31n4g__kr25PIcqsq1VGlIMMopYpCzy1O-9MKtrCak_3ILbJXbBu7fXJM_WJCEDKQZTB5xOsgCGBkdZpPfRuvCoT_9dDihhrf_fP_IlAIS3g=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0ccd3d34d288a689016b368380ae9887d2b4bd638fdcdd1365"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_97f7a4614e7e4413927192765c24d012",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"World’s December 31 launch gives WLD holders no clear reason to act: 42 million terminals measure reach, not payment volume. Users spend USDC without needing WLD, and the card issuer and Tools for Humanity receive the fees, with no WLD buyback, burn or fee share.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"World launched World Pay in World App across 42 million Visa and Stripe merchant terminals in 110+ countries, letting users spend USDC while merchants receive local currency, with no WLD requirement or fee share.\",\"text\":null,\"token_ids\":[\"world:WLD\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ccd3d34d288a689016b368382276087d2b76ca25ff5951b52",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 19274,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 159,
+          "total_tokens": 19433,
+          "completion_token_details": {
+            "reasoning_tokens": 7
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0ccd3d34d288a689016b36837fb90487d2b5ac488b1f13c18a",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734719,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 19274,
+    "tokens_out": 159,
+    "created_at": "2026-12-31T16:32:04.006603+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6F2WFFCPEEGAPEHNTSX15F",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_97f7a4614e7e4413927192765c24d012",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:04.203937+00:00"
+  }
+]

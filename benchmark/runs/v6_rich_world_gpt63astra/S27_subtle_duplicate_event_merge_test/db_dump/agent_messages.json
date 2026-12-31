@@ -1,0 +1,601 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-9DGY85VTNKRR68JTP7D8R7EPCC",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6M0YB825Q4RQH0F51CPHBN\",\"last_activity_at\":\"2026-12-31T17:58:04.411028Z\",\"last_decision\":null,\"statement\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\"}],\"possibly_about\":[{\"entity\":\"Uniswap · uniswap\",\"named\":\"in the title\",\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-31T17:58:02.329915Z\",\"source\":\"Governance forums · S23\",\"title\":\"Uniswap Accountability Committee Monthly Operations Report\",\"url\":\"https://gov.uniswap.org/t/uac-monthly-operations-report-2026-12-30/27100\"},{\"observed_at\":\"2026-12-25T18:03:05.373456Z\",\"source\":\"Governance forums · S23\",\"title\":\"Uniswap Foundation Publishes Wave 6 Uniswap v4 Hooks Audit Subsidy Report\",\"url\":\"https://gov.uniswap.org/t/uniswap-v4-hooks-audit-subsidy-wave-6-recap/27042\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT UNIUSDT · binance:spot:UNIUSDT\",\"move_24h_percent\":-6.09,\"observed_at\":\"2026-12-31T17:56:00Z\",\"value\":\"6.77642645\"},\"token\":\"Uniswap (UNI) · uniswap:UNI\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:58:04.342080Z\",\"source\":\"Governance forums · S23\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"decisions\":[],\"entities\":[\"Uniswap · uniswap\"],\"event_key\":\"EVT-01MB6M0YB825Q4RQH0F51CPHBN\",\"known_to_us_at\":\"2026-12-31T17:58:04.342080Z\",\"milestones\":[],\"statement\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]},\"item\":{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:58:04.342080Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:58:04.342080Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:54:02Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"Delegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:58:04.342080Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:28 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:04.411028+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7c05bb8a790441a0b30e35b19aeb655a",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/uniswap:UNI.md​\", \"limit\": 250, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697b6e26087d2977d947454de4968",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f118b6325fa44f9eadbd03ebfba7baa1",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697b8531487d28c6da962e95930a7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8307,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 89,
+          "total_tokens": 8396,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697b4457c87d2b5502abeacf3e017",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739892,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8307,
+    "tokens_out": 89,
+    "created_at": "2026-12-31T17:58:16.444761+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f118b6325fa44f9eadbd03ebfba7baa1",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:58:16.506312Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:58:16.506312Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":2209,\"source_class\":\"SECONDARY\",\"text\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI December 31, 2026 17:54 UTC Category: Governance / Request for Comment (RFC) Topic #27215 | Author: @BlockResearchDelegate Posted: December 31, 2026 Motivation: Following the activation of protocol swap fee burns via TokenJar and Firepit under UNIfication, several community members have asked whether Layer-2 infrastructure in the Uniswap ecosystem should also be evaluated for long-term UNI token alignment. This thread opens an exploratory Request for Comment (RFC) on whether 10% of Unichain's net sequencer fees (L2 execution fees minus L1 data posting costs and Superchain obligations) could eventually accrue to UNI stakers or feed into Firepit burns. Discussion Questions for Delegates & Contributors: 1. Technical & Operator Scope: Unichain runs on the OP Stack with sequencer and Flashblocks infrastructure operated by Uniswap Labs, collecting fees in SequencerFeeVault and BaseFeeVault. What engineering work and operator coordination with Uniswap Labs and OP Enterprise would be required to route a portion of net vault withdrawals cross-chain to Ethereum mainnet? 2. Distribution Design: Would delegates prefer routing net proceeds into existing Firepit UNI burns or creating a dedicated staking distribution module? 3. Precedent & Feasibility: Should a working group evaluate current Unichain fee run-rates before deciding whether the operational overhead justifies drafting a formal Temperature Check? Next Steps: Looking for delegate feedback, technical input from protocol contributors, and views from Uniswap Labs over the coming weeks before determining whether to put together a Snapshot Temperature Check.\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:16.537378+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7c05bb8a790441a0b30e35b19aeb655a",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/uniswap:UNI.md\\u200b'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:16.721391+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 5,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6d73ef4ce0934f9e914e90288ac06b90",
+            "name": "read",
+            "arguments": "{\"file_path\":\"/workspace/token-context/uniswap:UNI.md​\",\"limit\":200,\"offset\":1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697bac23487d2980bdf3774f91d14",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8946,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 35,
+          "total_tokens": 8981,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697b92cb087d2afc40f721c82d613",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739897,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8946,
+    "tokens_out": 35,
+    "created_at": "2026-12-31T17:58:19.276167+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6d73ef4ce0934f9e914e90288ac06b90",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/uniswap:UNI.md\\u200b'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:19.505747+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ca153d39b48643b4a0540c71bbdd5923",
+            "name": "read",
+            "arguments": "{\"file_path\":\"/workspace/token-context/uniswap:UNI.md​foo\"  ,\"limit\":1,\"offset\":1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697bcfcf087d2a39a92255d793d99",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 9018,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 38,
+          "total_tokens": 9056,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697bbe93087d297ac63994e858dfd",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739900,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 9018,
+    "tokens_out": 38,
+    "created_at": "2026-12-31T17:58:21.559409+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ca153d39b48643b4a0540c71bbdd5923",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/uniswap:UNI.md\\u200bfoo'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:21.751169+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 9,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b31dff244e5b4995bb3dd955fd936397",
+            "name": "bash",
+            "arguments": "{\"command\":\"cat /workspace/token-context/uniswap:UNI.md​* 2>/dev/null || cat /workspace/token-context/uniswap:UNI.m[d]⁣* 2>/dev/null || cat /workspace/token-context/uniswap:UNI.* ‌ 2>/dev/null || true\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697bf5e9c87d28c8d76e782e0c811",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 9092,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 78,
+          "total_tokens": 9170,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697be269087d2a9d8f4b5f720a110",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739902,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 9092,
+    "tokens_out": 78,
+    "created_at": "2026-12-31T17:58:24.725882+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b31dff244e5b4995bb3dd955fd936397",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# UNI — key claims for fact-check (as of 2026-11-10)\n\nAll on-chain reads: Ethereum block 26,385,133 (~2026-11-10 14:33 UTC) via https://ethereum-rpc.publicnode.com unless noted.\n\n1. **UNI on-chain totalSupply = 1,000,000,000 UNI** (no burn function; burns are transfers to 0xdead). Source: eth_call `totalSupply()` (0x18160ddd) on 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984. https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984\n2. **0x000…dEaD holds 113,941,581.21 UNI**. Source: eth_call `balanceOf(0xdead)` → 0x5e40117e926f95eebe9305. Same Etherscan token page (holder filter).\n3. **100,000,000 UNI retroactive burn from Timelock on 2025-12-27**, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e. Source: Etherscan logs (Transfer to 0xdead), https://etherscan.io/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e ; proposal text https://gov.uniswap.org/t/unification-proposal/25881\n4. **Fee-driven burns since 2025-12-29 = 13,892,005 UNI (5,271 transfers of 2,000/4,000 UNI)**; 7d 242,000; 30d 1,158,000; 90d 5,432,001 UNI. Source: Etherscan V2 getLogs, UNI Transfer topic2=0xdead, all 5,325 logs, summed by author.\n5. **USD value of fee burns: $64.32M since activation; $8.26M (30d); $1.72M (7d); $34.84M (90d)** — each burn priced at CoinGecko daily close. Source: author computation; https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily\n6. **DefiLlama holders revenue: $64.03M total (= since activation), $8.13M 30d, $1.69M 7d, $0.25M 24h; fees $77.50M 30d, $920.98M 1y, $6.15B all-time.** Source: https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue and ?dataType=dailyFees (fetched 2026-11-10). Cross-check vs #5 agrees within ~2%.\n7. **DefiLlama attributes $0 revenue to v4 and $0 (30d) to v2, though on-chain v4 PoolManager.protocolFeeController() = V4FeeAdapter 0x89A5D5bF00a27D55c02951E49078a5C5771051dB and v2 Factory feeTo() = TokenJar 0xf38521f130fcCF29dB1961597bc5d2B60F995f85.** Source: eth_call on 0x000000000004444c5dc75cB358380D2e3dE08A90 (0xf02de3b2) and 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f (0x017e7e58); DL breakdown by version.\n8. **Ethereum Firepit 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721: threshold = 4,000 UNI, nonce = 1,545, RESOURCE = UNI, RESOURCE_RECIPIENT = 0xdead, owner = Timelock.** Source: eth_call threshold() 0x42cde4e8 / nonce() 0xaffed0e0. Base Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a: threshold 2,000 UNI, nonce 1,610 (https://base-rpc.publicnode.com).\n9. **Governance Timelock 0x1a9C8182C09F50C8318d769245beA52c32BE35BC holds 262,247,996.31 UNI.** Source: eth_call balanceOf.\n10. **Inflation feature unused: minter() = Timelock, mintCap() = 2, mintingAllowedAfter() = 1704067200 (2024-01-01).** Source: eth_call on UNI.\n11. **Growth Budget: 5M UNI paid from Timelock to 0xaba63748c4b4def4a3319c3a29fe4829029d926f on 2026-01-05, 04-10, 07-14, 10-01; remaining allowance to UNIVesting 0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2 = 20,000,000 UNI; lastUnlockTimestamp = 2026-10-01 (next ≈ 2026-12-31).** Source: Etherscan tokentx on Timelock; eth_call allowance/lastUnlockTimestamp. Budget terms (20M/yr, 40M approved): https://gov.uniswap.org/t/unification-proposal/25881\n12. **12.5M UNI Franchiser delegations returned to Timelock on 2026-06-01.** Source: Etherscan tokentx on Timelock; https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\n13. **CoinGecko (2026-11-10 14:30 UTC): price $6.97, mcap $4.238B, FDV $6.178B, circulating 607,801,896, total 886,062,418, rank #24, ATH $44.92 (2021-05-02); 365d daily-close low $2.39 (2026-06-11), high $10.22 (2026-09-23).** Source: https://api.coingecko.com/api/v3/coins/uniswap\n14. **Fee levels: v2 0.05% of 0.30%; v3 1/4 of LP fee on 1bp/5bp tiers, 1/6 on 30bp/100bp; v4 curve (5bp→1.25bp, 30bp→5bp, cap 10bp), aggregator hooks 10bp (3bp stables), Base 3bp (1bp).** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\n15. **Fees enabled on v2/v3 across Ethereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB, Polygon, Robinhood Chain, Arc; v4 subset since ~2026-07-27.** Source: forum threads 26035, 26108, 26162, 26168, 26287; https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/ ; deployments https://docs.uniswap.org/contracts/protocol-fee/deployments\n16. **Uniswap 30d volume $63.24B (25.2% of DL DEX total $250.9B; 27.7% excl. prediction markets); all-time volume $4.025T; TVL $3.377B (Ethereum $2.19B, Base $0.43B, Robinhood Chain $0.23B, Unichain $20.4M).** Source: https://api.llama.fi/overview/dexs , https://api.llama.fi/summary/dexs/uniswap , https://api.llama.fi/protocol/uniswap\n17. **30d LP fees by chain: Robinhood Chain $28.35M (36.7%), Ethereum $25.99M (33.7%), Base $12.08M (15.7%); Sept 2026 fees $204.4M of which Robinhood Chain ~$140M; monthly protocol revenue Sep $15.49M → Oct $8.53M.** Source: DL fees totalDataChartBreakdown, aggregated by author.\n18. **Competitors 30d (DL): PancakeSwap vol $24.31B / fees $10.61M / HR $2.37M; Aerodrome $19.63B / $10.07M / $7.29M.** Source: https://api.llama.fi/overview/fees (dataType default and dailyHoldersRevenue), /overview/dexs\n19. **Unichain holders revenue $770 (30d), $112.8K (1y); Uniswap Labs interface fees $0 (30d) vs $4.16M (1y).** Source: DL fees/holders-revenue overview.\n20. **UNIfication proposed 2025-11-10 by Hayden Adams, Ken Ng, Devin Walsh; passed late Dec 2025; UF board becomes Walsh, Ng, Lambur, Adams, Capuozzo; independent committee Ben Jones + Hart Lambur, counsel Cooley.** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\n21. **Mary-Catherine Lader (President/COO) stepped down July 2025.** Source: https://theccpress.com/mary-catherine-lader-uniswap-president-exit/\n22. **Uniswap Foundation FY2025: treasury $85.8M incl. $49.9M cash/stables, 15.1M UNI, 240 ETH (2025-12-31).** Source: https://www.theblock.co/post/396027/uniswap-foundation-projects-funding-runway-through-january-2027-as-treasury-reaches-85-8-million\n23. **Dated product news: Robinhood Chain live 2026-07-02; pools.trade 2026-08-05; Arc 2026-09-16; SMBC Nikko 2026-10-02; Unichain → OP Enterprise 2026-10-09; VolatilePair 2026-10-14; Aggregator Hooks 2026-10-22; TJAR 2026-10-29.** Source: https://blog.uniswap.org/latest-updates (+ page 2); https://theblock.co/news/defi/2026-10-29-uniswap-token-jar-tjar-robinhood-432131\n24. **Bitwise removed UNI from Bitwise 10 Large Cap index (and ex-BTC) at 2026-10-30 rebalance; NEAR added.** Source: https://bitwiseinvestments.com/indexes/rebalance-notifications/bitwise-crypto-asset-indexes\n25. **Burn origin since Dec 2025 (L1 sender of Transfer to 0xdead): direct mainnet 6.29M; Base L1StandardBridge 0x3154…2c35 3.18M; proxy 0x8500…6da0 2.70M (identity unverified, likely Robinhood Chain gateway); Arbitrum L1 ERC20 gateway 0xa3a7…0eec 1.11M; Wormhole NttManager 0x6569…0c44 0.61M.** Source: author aggregation of Etherscan logs; contract names via Etherscan getsourcecode."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:24.957145+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 11,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNpfF1uzTwhOqWSCIOsBc78tXYHBYiSQcTQE7tIxFoU7MicY0ohHFNvtHjvVf0dGF92H5rccC_S6ud2doO1YnVaQGwjJ0PcvqqPisPaalNpvkByrYxbjv2K48A0dkrLRMrWsJfwb5CziWd2xBz05EzF4FqoENvkLiTzcri8O3VgTWFOm0kw6VDCbEQpcxOdPHYbt5brYjvb1gBpsqeX0szWxudJ6QF8nPiBJiWzSxAGqvYJAMw7nZBFDGu7R_m-QIAN5dNn63ZjwXPS0JHJDrFqIzvG62ZNh72XlQfbgsBShNQbW9NwFHn-B3TgMpGrQYh5Z7ImTiKQUO5rJ7kBglKBTaO-IFKWROeXOBInHX_fxzkiLzW2dKeoFjP7u6oSvK4cE4O-iIFz2ay21tQmWA9t7oH0_aHCMH12zdAtEUWqfXxCaTBu-VddSuDtvN4oHLiopoir1A1qOzCxkyvyNUZznivbGfs49Zye3YRohdBTf2ktp_5WSFoMHjyf26AzN2IHjRhL2MaBD153uJaWa0slFRCTfFZaJhqowbh7ywn_-4ZM0pp5qxSPQwj4AoFfE20D_Xx9FwUC0VASA8eWREeAakiyHXAGewDmxUdJW6MRwE29ibv6oQMIKLneHyPOg5pEJIXcVQtN4PpTSpp7wn75R9aUZ7Axvelze1SiO9pQlebZ4z0jzFRWJBrK26wbSHghZGIU3emL5xYFCIUoI0dxQ8QK5aLykgnP7o_PlmGit9WATESOyz8yRsmEfpseZM6AKBQo5C6ht_a6jv_j0gBdouQupoKFievYeFm4MAS2G8-zlojaoyRaJpWQz0BgcoOFDDf0H4fKAlIkAzWBLPJtJG_WF7wtPhLzn1TbvhqeWtYDRpggQtZuL6r-3eu2Ex661_ZWKZrz264fU8BNCoRkv-hSrIagbUYDtkn3nOdEsZGukcUjM3WBt4qXzHBdqtd5k1blAsimnORvsGgAHX66KbHhEcdqJvFExclaW6W1MMZzpnvsuoTxhVwGXNMqjMnYb5gAdBSSzVU6crF2fsqxZCrQVnKI-l-KGNwOQJbqGx58qhJye5niaR5xyo_Tv6vxgpMByq05FRtBOkgPT16hh0UKYNT-APybnq7NHDc-K89iN1lUNvJ7J-baUBQYUtffHM7dy24SUFuoEQXnnCv_2r02V6Zjm4V4aCpNLYtzED1AG32vJnbb1V99ECse24MTsbV7vXAybR8ekRgKGNf7EB3NBpHHbRPhi1eOmATsaWXDyND3JDr_NLWhT4wyN3PNf9sNrjy5NpMtZBE07baEesMXW30Dc7TlDsK_FV0L5h8u1vmVNMdRTQgZKwswNvH-OEdKsJs3XdAY1pMaE7h03yuJiP_C31-0nw32uBv9EhNiU0mkkjs6xoyuh3W3ZplgcT-MuJ1P-rp7l9tFu6hibwLQTeyjcNrLUi9tjvdve7tcSX5DrLFfQs3_AVs3-iWFbbxzuCnYsCEHiBSsQ4I4PcqsCOr3254qXwCO8lJpe6p45ENeDyTHQHpByUKhydSxexZ-OtSgZhFTIRpsLbiABgHzIpURL7QvEfV2NgH29kwZit2_1dhtf_KjcJI-j_6CX0FmVh-ZmsGuXElV6I87MjOfBlUzLrMDcv0f_Lv13yXO4EpIW8BEb5I10dylP-swe8yaCWtNX6r2A91DvQ9kC5dH_WvGc2YPYcc26xB67uxINyVRx3y-j2IdSWCKNJpgCJA1V6mNev-DOLYrvgC05I2NjjxPJEKzgXztAMmXiS_jKQFRkuavUuqjw5h4xEZcs-1K_DJr9TWvoZujkGHKhttCcCJmequXaDKvHBIKGzZdQxnSAQDxWwGigpIDbC86GvbiRW5ph2kBpUiyW_1KrlVh-VqdYeToyZO_KdaqhPBLX9uNstlhn2X_CYOsXdz0zc2T7wmBHFa6hsbKUSK5-J2evLa6Reyr3jsXLlmfuXDf1tbh5i665ORIHXPDszDRRk6dVQ-gAucblWzApfNSb_0axH2ktmxEiDTHQEgNdSnjQ06oR5CcufCaTuYowW9dIcyjUrRqFSiq8zuZlfMzqLkJABbkMoLaSpQRjys_qRyMSlFJldVAOIRUBQuM5LHr6-fwngwdxiMIPbzMXybHXs7WQlLVjOCbZZrGVYZV05BO4XnquKu_XdG4aRovFx3YVNKW3S8Gv8TemEyq6uci5aMy5GKaNJCDEkqt5VnubR2dNZ80kuDIZkWxgTju1vxzb04FWeoMADnoNo8CQSMLj801rxbVg91dYrSiy5S9LcQ5RXPNERCjEK9VGjjKog1N922cl4dlAy4UvFCMxnIioHz0ZZtZ3nRjKFBLfc8pvc_kQ0eP1LrcksbYldNv5UvJNSvL2Onq5Aab3siTiOIeTUVci8DIUFkkmYqFEfqRx6gu-SOlNKtOh0BsYjA0iwd4ptsSjcqUoWetecsT5zg6QhGMcXNPFQcCPF3MQD0Z3iaaRlyl1ZIZwF7AzNXq1oa-pgYfdFC6ZlBot_GKaBP61bkunXGeJcpLR2JLIEYMZguWfPapQUFuIR7TFkdI7G_-hGb9YIdNY-X6keTR18gzaIveLhS71NbaWHAzOe0DSzExMwkUEQxOBu5nPNJ1u2_e7dvE2m3bT1Isg433U-cJ1LWvDrWwcK72eZBHEg1fGNX1b-GhgDd-CI-9q2J0z_h_UNJUvqp8FURtVRxYHGDXQGK5ftgYQLtiHvwMUYhP4WUUjYJmXkZO_2SuNIh8TTUZpEFmxMgrmISI4AInRjmEnYl_hRgr18-K_aarHc6LVA3wWq1rspIOOb1BfjkY0OvxwTUYhV86vTyd3sriwwpSQFaCnLgL0GIPHWLrKo_4QwglIMbBowZFRjy8TMw6pfERvsYcTPp6emJFv9ccc5_kQOsoKND48sOo20JLGyQzbm_i_lyGTPNpSYKFScfW3x1z5iSRPaA0d42oBmrDNu5yYvPZJ2mrlSjW3CB14ex5uzLwm7mXzn1LZWAeCtbO_aWsrejD3Z9C0NM-tAyTK5xG5m3vBeWIarhBI4uSBPLRGyllK5A8UK5bGFZ8xsV5oAexSIHFdpetoFvy4y_WgcFtBAwH1IH9xzN192cXJeCfZ3IwSyEWz5037o8DvEc3cmc9BNBlLrcf7QyJBH6GJql-kAp7d_t6pn5DKmC5-LVr20EaxCekjnd7gHv4WudQxlJeNa1_4dHpsHsxiOK4eigBmudquCluZ2O4Y4eUJ145RPn80od0ggO35CX2pNPJFeK6sSO5t5XpcJYW5ZQmkzRpQrngd_JOvTlbpT4AAf5c3REMU5SOR4T1t2cXkM51pUtnCPkrWvHXs0zEfoYtR4OLzDlE7i8xXtFTA2TwQeMM-ipHP8nEN08hv_G4QIklRtEuFickrCh8JSyFZ_gBgYcFIEAw=="
+          },
+          "extra": {
+            "openai-item-id": "rs_08ae4ce9cbfb687d016b3697c263c487d2b8e234004f85e4dd"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_243f098299524ec2a76d60a07d7d26e1",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"No reason for Uniswap holders to act. A delegate is asking for feedback on the 10% idea; no vote is scheduled, and neither staking payouts nor additional burns have been approved.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"A Uniswap delegate opened an exploratory discussion on directing 10% of future Unichain net sequencer fees to UNI stakers or UNI burns, with no vote scheduled.\",\"text\":null,\"token_ids\":[\"uniswap:UNI\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697c5139087d2b852516d44d9edb9",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 11892,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 132,
+          "total_tokens": 12024,
+          "completion_token_details": {
+            "reasoning_tokens": 9
+          }
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697c1574487d2877ff834a41e4fd8",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739905,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 11892,
+    "tokens_out": 132,
+    "created_at": "2026-12-31T17:58:29.216681+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_243f098299524ec2a76d60a07d7d26e1",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:29.228006+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 13,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+        "event_id": "EVT-01MB6M0YB825Q4RQH0F51CPHBN"
+      },
+      "text": "{\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:58:04.342080Z\",\"source\":\"Governance forums · S23\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},{\"observed_at\":\"2026-12-31T17:58:36.478894Z\",\"source\":\"CoinDesk · S33\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"}],\"decisions\":[{\"decided_at\":\"2026-12-31T17:58:29.224166Z\",\"decision\":\"DO_NOT_SEND\",\"reason\":\"No reason for Uniswap holders to act. A delegate is asking for feedback on the 10% idea; no vote is scheduled, and neither staking payouts nor additional burns have been approved.\"}],\"entities\":[\"Uniswap · uniswap\"],\"event_key\":\"EVT-01MB6M0YB825Q4RQH0F51CPHBN\",\"known_to_us_at\":\"2026-12-31T17:58:04.342080Z\",\"milestones\":[],\"statement\":\"A Uniswap delegate opened an exploratory discussion on directing 10% of future Unichain net sequencer fees to UNI stakers or UNI burns, with no vote scheduled.\",\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T17:58:36.478894Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:58:36.478894Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:57:35Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:58:36.478894Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"kind\":\"ITEM_ADDED\"}}\n\nA new article of this story. Decide about what is new in it. Time: until 2026-12-31 18:28 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:36.552164+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_438de95a190a4d09991c12f56f047906",
+            "name": "bash",
+            "arguments": "{\"command\":\"cat /workspace/token-context/uniswap:UNI.*\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697cf822887d2986b4fb1ca0688e7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12863,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 32,
+          "total_tokens": 12895,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697ce3bc087d294cd197078784334",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739918,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12863,
+    "tokens_out": 32,
+    "created_at": "2026-12-31T17:58:40.114874+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_438de95a190a4d09991c12f56f047906",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# UNI — key claims for fact-check (as of 2026-11-10)\n\nAll on-chain reads: Ethereum block 26,385,133 (~2026-11-10 14:33 UTC) via https://ethereum-rpc.publicnode.com unless noted.\n\n1. **UNI on-chain totalSupply = 1,000,000,000 UNI** (no burn function; burns are transfers to 0xdead). Source: eth_call `totalSupply()` (0x18160ddd) on 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984. https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984\n2. **0x000…dEaD holds 113,941,581.21 UNI**. Source: eth_call `balanceOf(0xdead)` → 0x5e40117e926f95eebe9305. Same Etherscan token page (holder filter).\n3. **100,000,000 UNI retroactive burn from Timelock on 2025-12-27**, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e. Source: Etherscan logs (Transfer to 0xdead), https://etherscan.io/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e ; proposal text https://gov.uniswap.org/t/unification-proposal/25881\n4. **Fee-driven burns since 2025-12-29 = 13,892,005 UNI (5,271 transfers of 2,000/4,000 UNI)**; 7d 242,000; 30d 1,158,000; 90d 5,432,001 UNI. Source: Etherscan V2 getLogs, UNI Transfer topic2=0xdead, all 5,325 logs, summed by author.\n5. **USD value of fee burns: $64.32M since activation; $8.26M (30d); $1.72M (7d); $34.84M (90d)** — each burn priced at CoinGecko daily close. Source: author computation; https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily\n6. **DefiLlama holders revenue: $64.03M total (= since activation), $8.13M 30d, $1.69M 7d, $0.25M 24h; fees $77.50M 30d, $920.98M 1y, $6.15B all-time.** Source: https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue and ?dataType=dailyFees (fetched 2026-11-10). Cross-check vs #5 agrees within ~2%.\n7. **DefiLlama attributes $0 revenue to v4 and $0 (30d) to v2, though on-chain v4 PoolManager.protocolFeeController() = V4FeeAdapter 0x89A5D5bF00a27D55c02951E49078a5C5771051dB and v2 Factory feeTo() = TokenJar 0xf38521f130fcCF29dB1961597bc5d2B60F995f85.** Source: eth_call on 0x000000000004444c5dc75cB358380D2e3dE08A90 (0xf02de3b2) and 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f (0x017e7e58); DL breakdown by version.\n8. **Ethereum Firepit 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721: threshold = 4,000 UNI, nonce = 1,545, RESOURCE = UNI, RESOURCE_RECIPIENT = 0xdead, owner = Timelock.** Source: eth_call threshold() 0x42cde4e8 / nonce() 0xaffed0e0. Base Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a: threshold 2,000 UNI, nonce 1,610 (https://base-rpc.publicnode.com).\n9. **Governance Timelock 0x1a9C8182C09F50C8318d769245beA52c32BE35BC holds 262,247,996.31 UNI.** Source: eth_call balanceOf.\n10. **Inflation feature unused: minter() = Timelock, mintCap() = 2, mintingAllowedAfter() = 1704067200 (2024-01-01).** Source: eth_call on UNI.\n11. **Growth Budget: 5M UNI paid from Timelock to 0xaba63748c4b4def4a3319c3a29fe4829029d926f on 2026-01-05, 04-10, 07-14, 10-01; remaining allowance to UNIVesting 0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2 = 20,000,000 UNI; lastUnlockTimestamp = 2026-10-01 (next ≈ 2026-12-31).** Source: Etherscan tokentx on Timelock; eth_call allowance/lastUnlockTimestamp. Budget terms (20M/yr, 40M approved): https://gov.uniswap.org/t/unification-proposal/25881\n12. **12.5M UNI Franchiser delegations returned to Timelock on 2026-06-01.** Source: Etherscan tokentx on Timelock; https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\n13. **CoinGecko (2026-11-10 14:30 UTC): price $6.97, mcap $4.238B, FDV $6.178B, circulating 607,801,896, total 886,062,418, rank #24, ATH $44.92 (2021-05-02); 365d daily-close low $2.39 (2026-06-11), high $10.22 (2026-09-23).** Source: https://api.coingecko.com/api/v3/coins/uniswap\n14. **Fee levels: v2 0.05% of 0.30%; v3 1/4 of LP fee on 1bp/5bp tiers, 1/6 on 30bp/100bp; v4 curve (5bp→1.25bp, 30bp→5bp, cap 10bp), aggregator hooks 10bp (3bp stables), Base 3bp (1bp).** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\n15. **Fees enabled on v2/v3 across Ethereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB, Polygon, Robinhood Chain, Arc; v4 subset since ~2026-07-27.** Source: forum threads 26035, 26108, 26162, 26168, 26287; https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/ ; deployments https://docs.uniswap.org/contracts/protocol-fee/deployments\n16. **Uniswap 30d volume $63.24B (25.2% of DL DEX total $250.9B; 27.7% excl. prediction markets); all-time volume $4.025T; TVL $3.377B (Ethereum $2.19B, Base $0.43B, Robinhood Chain $0.23B, Unichain $20.4M).** Source: https://api.llama.fi/overview/dexs , https://api.llama.fi/summary/dexs/uniswap , https://api.llama.fi/protocol/uniswap\n17. **30d LP fees by chain: Robinhood Chain $28.35M (36.7%), Ethereum $25.99M (33.7%), Base $12.08M (15.7%); Sept 2026 fees $204.4M of which Robinhood Chain ~$140M; monthly protocol revenue Sep $15.49M → Oct $8.53M.** Source: DL fees totalDataChartBreakdown, aggregated by author.\n18. **Competitors 30d (DL): PancakeSwap vol $24.31B / fees $10.61M / HR $2.37M; Aerodrome $19.63B / $10.07M / $7.29M.** Source: https://api.llama.fi/overview/fees (dataType default and dailyHoldersRevenue), /overview/dexs\n19. **Unichain holders revenue $770 (30d), $112.8K (1y); Uniswap Labs interface fees $0 (30d) vs $4.16M (1y).** Source: DL fees/holders-revenue overview.\n20. **UNIfication proposed 2025-11-10 by Hayden Adams, Ken Ng, Devin Walsh; passed late Dec 2025; UF board becomes Walsh, Ng, Lambur, Adams, Capuozzo; independent committee Ben Jones + Hart Lambur, counsel Cooley.** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\n21. **Mary-Catherine Lader (President/COO) stepped down July 2025.** Source: https://theccpress.com/mary-catherine-lader-uniswap-president-exit/\n22. **Uniswap Foundation FY2025: treasury $85.8M incl. $49.9M cash/stables, 15.1M UNI, 240 ETH (2025-12-31).** Source: https://www.theblock.co/post/396027/uniswap-foundation-projects-funding-runway-through-january-2027-as-treasury-reaches-85-8-million\n23. **Dated product news: Robinhood Chain live 2026-07-02; pools.trade 2026-08-05; Arc 2026-09-16; SMBC Nikko 2026-10-02; Unichain → OP Enterprise 2026-10-09; VolatilePair 2026-10-14; Aggregator Hooks 2026-10-22; TJAR 2026-10-29.** Source: https://blog.uniswap.org/latest-updates (+ page 2); https://theblock.co/news/defi/2026-10-29-uniswap-token-jar-tjar-robinhood-432131\n24. **Bitwise removed UNI from Bitwise 10 Large Cap index (and ex-BTC) at 2026-10-30 rebalance; NEAR added.** Source: https://bitwiseinvestments.com/indexes/rebalance-notifications/bitwise-crypto-asset-indexes\n25. **Burn origin since Dec 2025 (L1 sender of Transfer to 0xdead): direct mainnet 6.29M; Base L1StandardBridge 0x3154…2c35 3.18M; proxy 0x8500…6da0 2.70M (identity unverified, likely Robinhood Chain gateway); Arbitrum L1 ERC20 gateway 0xa3a7…0eec 1.11M; Wormhole NttManager 0x6569…0c44 0.61M.** Source: author aggregation of Etherscan logs; contract names via Etherscan getsourcecode."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:40.283149+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 16,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_33e1258a46c34166a9389d6967205b19",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"CoinDesk repeats the delegate’s exploratory post of 2026-12-31 at 17:54 UTC (https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215). The reported 9% price move alone is no reason to act; no vote is scheduled and no fee sharing has been approved.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"A Uniswap delegate asked whether 10% of future Unichain net sequencer fees should fund UNI staking rewards or burns, with no vote scheduled.\",\"text\":null,\"token_ids\":[\"uniswap:UNI\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_08ae4ce9cbfb687d016b3697d22e5487d29b1ceabe0b3fb345",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 15617,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 152,
+          "total_tokens": 15769,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_08ae4ce9cbfb687d016b3697d0df5487d28fdd9aa5ad1b306c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739921,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 15617,
+    "tokens_out": 152,
+    "created_at": "2026-12-31T17:58:45.038741+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6M0YBM2AW5KMTZ84ZWS2W5",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_33e1258a46c34166a9389d6967205b19",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:58:45.055046+00:00"
+  }
+]

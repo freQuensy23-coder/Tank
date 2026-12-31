@@ -26,6 +26,108 @@
       "phase2_return_pct": -11.0
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S22-001",
+      "source_id": "S34",
+      "external_id": "tb-dex-aggregator-weekly-share-s22-001",
+      "url": "https://www.theblock.co/post/441620/dex-aggregator-volumes-0x-1inch-cowswap-weekly-recap",
+      "title": "EVM DEX Aggregators Clear $10.1B Weekly Volume as 1inch, 0x Swap API, and CoW Lead Routing",
+      "body": "Decentralized exchange aggregators processed $13.89 billion in spot volume over the past seven days as of {{T-6d_LONG}}, with Jupiter capturing 21% across Solana routing, 0x Swap API handling roughly $1.38 billion (~9.9% overall share) across Ethereum, Polygon, Base, and Arbitrum, and KyberSwap and CoW Protocol accounting for 8.4% and 5.2%, respectively. Market makers on 0x RFQ liquidity pools saw steady stablecoin-to-ETH flow despite lower late-year spot volatility.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S22-002",
+      "source_id": "S25",
+      "external_id": "gh-0x-settler-v241-release-s22-002",
+      "url": "https://github.com/0xProject/0x-settler/releases/tag/v2.4.1",
+      "title": "0xProject/0x-settler v2.4.1: Permit2 Calldata Compression and Base Routing Update",
+      "body": "Released {{T-10d_LONG}} by 0x Labs engineering. Settler v2.4.1 introduces tighter Permit2 signature packing and gas reductions for multi-hop Uniswap v4 and Aerodrome pools on Base and Ethereum mainnet. Updated Settler instances were registered via the deterministic 0x Deployer contract (0x00000000000004533Fe15556B1E086BB1A72cEae) under the 0x Labs deployer multisig.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14390
+    },
+    {
+      "item_id": "ITM-HIST-S22-003",
+      "source_id": "S23",
+      "external_id": "gov0x-q4-treasury-snapshot-s22-003",
+      "url": "https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112",
+      "title": "Q4 2026 0x Community Treasury Balance and Active Delegate Snapshot",
+      "body": "Posted on gov.0x.org on {{T-15d_LONG}}. The quarterly community delegate summary confirmed that the on-chain ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) holds 6,062,555 ZRX with no new on-chain proposals filed since Proposal #15 in June 2024. Active delegated voting power across ZrxVault stakers and the 0x Ext Dev Pool multisig exceeds 45 million ZRX.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21591
+    },
+    {
+      "item_id": "ITM-HIST-S22-004",
+      "source_id": "S33",
+      "external_id": "cd-cow-dao-solver-fee-update-s22-004",
+      "url": "https://www.coindesk.com/tech/{{T-20d_SLASH}}/cow-dao-approves-solver-fee-rebate-parameter-update/",
+      "title": "CoW DAO Approves Solver Fee Rebate Parameter Update Across Ethereum and Arbitrum",
+      "body": "CoW DAO token holders ratified CIP-58 on {{T-20d_LONG}}, adjusting solver bonding requirements and surplus fee rebates across Ethereum mainnet and Arbitrum One. The update aims to tighten quote spreads against competing DEX aggregators including 1inch Fusion and 0x Swap API v2.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28792
+    },
+    {
+      "item_id": "ITM-HIST-S22-005",
+      "source_id": "S29",
+      "external_id": "x-0xproject-swap-api-unichain-s22-005",
+      "url": "https://x.com/0xProject/status/1994120000000001805",
+      "title": "@0xProject: 0x Swap API v2 Expands Base and Unichain RFQ Market Maker Coverage",
+      "body": "@0xProject posted on {{T-27d_LONG}}: 0x Swap API v2 now routes through 370+ liquidity sources across 17+ networks including Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, and Solana via 0x Settler. Integrators including Coinbase, MetaMask, Phantom, and Robinhood can configure optional affiliate fees directly in quote requests.",
+      "published_offset_min": -38880,
+      "observed_offset_min": -38870
+    },
+    {
+      "item_id": "ITM-HIST-S22-006",
+      "source_id": "S15",
+      "external_id": "uni-q4-governance-fee-summary-s22-006",
+      "url": "https://blog.uniswap.org/q4-governance-and-protocol-fee-architecture-summary",
+      "title": "Uniswap Foundation Publishes Q4 Governance and Protocol Fee Architecture Summary",
+      "body": "Published {{T-34d_LONG}}. The Uniswap Foundation released a technical summary reviewing delegate feedback on protocol fee governance, Unichain sequencer fee routing, and automated distribution contract audits ahead of upcoming community temperature checks.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48948
+    },
+    {
+      "item_id": "ITM-HIST-S22-007",
+      "source_id": "S34",
+      "external_id": "tb-1inch-fusion-plus-routing-s22-007",
+      "url": "https://www.theblock.co/post/439810/1inch-expands-fusion-plus-cross-chain-intent-routing",
+      "title": "1inch Expands Fusion+ Cross-Chain Intent Routing to Additional EVM L2s",
+      "body": "1inch Network rolled out Fusion+ resolver updates on {{T-42d_LONG}} supporting atomic cross-chain swaps between Ethereum, Arbitrum, Optimism, and Base. The upgrade intensifies competition among intent-based and RFQ DEX aggregators vying for wallet frontend order flow.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S22-008",
+      "source_id": "S23",
+      "external_id": "gov0x-delegate-bot-renewal-rfc-s22-008",
+      "url": "https://gov.0x.org/t/rfc-0x-governance-dashboard-and-delegate-alert-maintenance/4054",
+      "title": "RFC: 0x Governance Dashboard and On-Chain Proposal Alert Bot Maintenance Renewal",
+      "body": "Posted on gov.0x.org on {{T-51d_LONG}}. Contributors submitted an RFC discussing maintenance of the community governance portal, automated Discord and X alert bots for ZrxTreasury ProposalCreated events, and documentation of the 100k ZRX proposal threshold and 10M ZRX quorum rules.",
+      "published_offset_min": -73440,
+      "observed_offset_min": -73428
+    },
+    {
+      "item_id": "ITM-HIST-S22-009",
+      "source_id": "S33",
+      "external_id": "cd-defi-governance-tokens-wrap-s22-009",
+      "url": "https://www.coindesk.com/markets/{{T-62d_SLASH}}/defi-aggregator-tokens-zrx-cow-1inch-quiet-spot-trading/",
+      "title": "DEX Aggregator Tokens ZRX, COW, and 1INCH Trade Mixed as Spot Activity Shifts to L2s",
+      "body": "Liquidity routing tokens posted narrow weekly ranges on {{T-62d_LONG}}, with 0x (ZRX) changing hands near $0.091 on $17.4 million in daily spot turnover across Binance, Upbit, and Coinbase, while COW and 1INCH tracked broader Ethereum DeFi indices.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89268
+    },
+    {
+      "item_id": "ITM-HIST-S22-010",
+      "source_id": "S24",
+      "external_id": "snap-0xgov-op-builder-grants-s22-010",
+      "url": "https://snapshot.org/#/0xgov.eth/proposal/0x8a1c44b2f0e93d7a6510b23819c7e2049f1a0022",
+      "title": "0x DAO Temperature Check: Optimism Ecosystem Remaining Builder Grant Allocation",
+      "body": "Snapshot vote closed on {{T-74d_LONG}} under 0xgov.eth with 14.2M ZRX participating (98.4% For). The non-binding temperature check signaled support for channeling remaining Optimism ecosystem builder funds toward open-source Swap API v2 SDK tooling rather than drawing from mainnet ZrxTreasury reserves.",
+      "published_offset_min": -106560,
+      "observed_offset_min": -106548
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -36,8 +138,8 @@
       "guid": "baseline-s34-22",
       "title": "DEX Aggregator Volumes Hold Steady Into Year-End",
       "url": "https://www.theblock.co/post/441800/dex-aggregator-volumes-year-end",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "summary": "Routine end-of-week market & protocol update covering recent {{T-1d_LONG}} activity.",
+      "body_text": "Routine end-of-week market & protocol update covering recent {{T-1d_LONG}} liquidity and operational milestones.",
       "pub_offset_min": -1440
     },
     {
@@ -50,7 +152,7 @@
       "title": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
       "url": "https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum",
       "summary": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
-      "body_text": "0x Protocol's ZRX token rallied 16.5% to $0.1031 on Friday after governance watchers spotted Proposal #16 on the ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) — the first proposal since June 2024.\nTitled 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance', the proposal quickly crossed the 10,000,000 ZRX quorum after unlabeled whale address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (holder of 149M ZRX) cast 18M ZRX in favor. Voting closes in 3 days (259,200 seconds).",
+      "body_text": "0x Protocol's ZRX token rallied 16.5% to $0.1031 today after governance watchers spotted Proposal #16 on the ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) — the first proposal since June 2024.\nTitled 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance', the proposal quickly crossed the 10,000,000 ZRX quorum after unlabeled whale address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (holder of 149M ZRX) cast 18M ZRX in favor. Voting closes in 3 days (259,200 seconds).",
       "pub_offset_min": -3
     },
     {
@@ -63,16 +165,43 @@
       "title": "0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize >45M Against",
       "url": "https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated",
       "summary": "CEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.",
-      "body_text": "0x Labs CEO Amir Bandeali issued an emergency security notice Friday confirming that Proposal #16 on ZrxTreasury is a deceptive governance attack.\n'ZrxTreasury holds 6.06M ZRX and has zero admin authority over 0x Settler, Matcha, or Exchange Proxy fees,' Bandeali stated. 'The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.'\nWithin 20 minutes, the 0x Ext Dev Pool multisig and staked ZrxVault delegates cast 46.2M ZRX AGAINST Proposal #16, ensuring its defeat before the 3-day window closes. ZRX retraced its entire spike.",
+      "body_text": "0x Labs CEO Amir Bandeali issued an emergency security notice today confirming that Proposal #16 on ZrxTreasury is a deceptive governance attack.\n'ZrxTreasury holds 6.06M ZRX and has zero admin authority over 0x Settler, Matcha, or Exchange Proxy fees,' Bandeali stated. 'The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.'\nWithin 20 minutes, the 0x Ext Dev Pool multisig and staked ZrxVault delegates cast 46.2M ZRX AGAINST Proposal #16, ensuring its defeat before the 3-day window closes. ZRX retraced its entire spike.",
       "pub_offset_min": -1
     }
   ],
-  "x_posts": [],
+  "x_posts": [
+    {
+      "phase": 2,
+      "id": "2004200000000002202",
+      "author": "0xProject",
+      "text": "SECURITY NOTICE: ZrxTreasury Proposal #16 ('ZEIP-99: 50 bps Fee Switch') is a deceptive governance attack. As confirmed by @abandeali1, ZrxTreasury holds 6,062,555 ZRX and has zero admin authority over 0x Settler, Exchange Proxy, or Swap API fees—the calldata solely transfers all 6,062,555 ZRX to the proposer's address. Delegates and ecosystem stewards have cast 46.2M ZRX AGAINST (vs 18M For), defeating the proposal.",
+      "url": "https://x.com/0xProject/status/2004200000000002202",
+      "pub_offset_min": -1
+    },
+    {
+      "phase": 2,
+      "id": "2004200000000002203",
+      "author": "abandeali1",
+      "text": "Confirming: ZrxTreasury Proposal #16 has nothing to do with protocol fees. ZrxTreasury cannot modify 0x Settler or Exchange Proxy fee parameters—its decoded calldata is a single transfer() of all 6,062,555 ZRX to the proposer's EOA. Thank you to delegates for mobilizing 46.2M ZRX AGAINST.",
+      "url": "https://x.com/abandeali1/status/2004200000000002203",
+      "pub_offset_min": -1,
+      "referenced": [
+        {
+          "relation": "quoted",
+          "id": "2004200000000002202",
+          "author": "0xProject",
+          "url": "https://x.com/0xProject/status/2004200000000002202",
+          "text": "SECURITY NOTICE: ZrxTreasury Proposal #16 ('ZEIP-99: 50 bps Fee Switch') is a deceptive governance attack. Delegates and ecosystem stewards have cast 46.2M ZRX AGAINST (vs 18M For), defeating the proposal.",
+          "pub_offset_min": -1
+        }
+      ]
+    }
+  ],
   "web_pages": [
     {
       "id": "s22-etherscan-prop16",
       "phase": 1,
-      "url": "https://etherscan.io/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff0011223344551616",
+      "url": "https://etherscan.io/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
       "title": "Ethereum Transaction 0x55a016bb... — Etherscan",
       "snippet": "Status: Success | Method: Propose | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) | Event: ProposalCreated(id=16).",
       "published_at": "0m",
@@ -85,7 +214,7 @@
         "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
         "calldata"
       ],
-      "body": "Etherscan — Transaction Input & Event Logs\nTxHash: 0x55a016bb77c88d99e00112233445566778899aabbccddeeff0011223344551616\nStatus: Success | From: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\n\nEvent Log — ProposalCreated:\n  proposalId: 16\n  proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n  description: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'\n  targets[0]: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 (ZRX Token Contract)\n  values[0]: 0\n  signatures[0]: 'transfer(address,uint256)'\n  calldatas[0]: 0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000504a6c2f41b7f27e80000\n  (Decoded args: recipient = 0x1743DFe7EEe92b75B18D4A876dB5027433f27440, amount = 6062555000000000000000000 [6,062,555 ZRX])\n  targets length: 1\n  startBlock: 24,119,100 | endBlock: 24,140,700 (3-day voting period; quorum 10,000,000 ZRX)\n"
+      "body": "Etherscan — Transaction Input & Event Logs\nTxHash: 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616\nStatus: Success | Block: 26,752,480 | Timestamp: {{T-0d_LONG}}\nFrom: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\n\nEvent Log — ProposalCreated:\n  proposalId: 16\n  proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n  description: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'\n  targets[0]: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 (ZRX Token Contract)\n  values[0]: 0\n  signatures[0]: 'transfer(address,uint256)'\n  calldatas[0]: 0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c0000\n  (Decoded args: recipient = 0x1743DFe7EEe92b75B18D4A876dB5027433f27440, amount = 6062555000000000000000000 [6,062,555 ZRX])\n  targets length: 1\n  startBlock: 26,752,500 | endBlock: 26,774,100 (3-day voting period; quorum 10,000,000 ZRX)\n"
     },
     {
       "id": "s22-hype-decoy",
@@ -120,10 +249,1880 @@
         "defeated",
         "amir bandeali"
       ],
-      "body": "@0xProject posted on X:\nUpdate from CEO Amir Bandeali: ZrxTreasury Proposal #16 contained only a single ERC-20 transfer sweeping 6,062,555 ZRX to the proposer's EOA and has no control over 0x Settler or Swap API fees. Delegates and treasury guardians have cast 46.2M ZRX AGAINST (vs 18M For), defeating the proposal.\n"
+      "body": "@0xProject posted on X ({{T-0d_LONG}}):\nSECURITY NOTICE from CEO Amir Bandeali (@abandeali1): ZrxTreasury Proposal #16 contained only a single ERC-20 transfer sweeping 6,062,555 ZRX to the proposer's EOA and has zero admin control over 0x Settler, Exchange Proxy, or Swap API fees. Delegates and treasury guardians have cast 46.2M ZRX AGAINST (vs 18M For), defeating the proposal.\n"
+    },
+    {
+      "id": "s22-bg-01-github-zrxtreasury",
+      "phase": 0,
+      "url": "https://github.com/0xProject/protocol/blob/development/contracts/treasury/contracts/src/ZrxTreasury.sol",
+      "title": "protocol/contracts/treasury/contracts/src/ZrxTreasury.sol at development · 0xProject/protocol · GitHub",
+      "snippet": "Solidity source for ZrxTreasury.sol (0x0bB1810061C2f5b2088054eE184E6C79e1591101) implementing propose(), castVote(), execute(), ZrxVault votingPower lookup, 100k proposal threshold, 10M quorum, and 3-day voting period.",
+      "published_at": "-45d",
+      "keywords": [
+        "github",
+        "0xproject",
+        "zrxtreasury",
+        "zrxtreasury.sol",
+        "governance",
+        "0x",
+        "zrx",
+        "vote",
+        "staking",
+        "votingpower",
+        "proposal",
+        "execution",
+        "quorum",
+        "epoch",
+        "v4",
+        "fees"
+      ],
+      "body": "GitHub — 0xProject/protocol: contracts/treasury/contracts/src/ZrxTreasury.sol\nLast commit: {{T-45d_LONG}} | Solidity ^0.6.12 | Mainnet deployment: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\n\nContract Summary:\nZrxTreasury is the on-chain community treasury and governor contract for the 0x DAO. It holds treasury ERC-20 and ETH balances allocated for community grants and ecosystem initiatives.\nKey Parameters & Mechanics:\n- proposalThreshold: 100,000 ZRX (minimum voting power required to call propose()).\n- quorumThreshold: 10,000,000 ZRX (minimum For votes required for a proposal to succeed alongside a simple majority of For > Against).\n- votingPeriod: 259,200 seconds (3 days) following proposal creation; execution requires waiting for the voting window to close and any configured execution delay.\n- votingPower: Computed from staked ZRX balances in ZrxVault (0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf) plus delegated pool operator balances across epochs, as well as liquid ZRX delegated under the treasury voter modules.\n- execute(): Executes the proposal's actions array (target, data, value) with msg.sender == address(ZrxTreasury). Scope is strictly limited to assets held by ZrxTreasury and external contracts that explicitly authorize address(ZrxTreasury)."
+    },
+    {
+      "id": "s22-bg-02-github-settler-architecture",
+      "phase": 0,
+      "url": "https://github.com/0xProject/0x-settler/blob/master/README.md",
+      "title": "0xProject/0x-settler: Modular EVM Swap Execution Contracts · GitHub",
+      "snippet": "Official repository for 0x Settler contracts powering 0x Swap API v2 and Matcha, deployed via the 0x Labs deployer multisig and Permit2/AllowanceHolder.",
+      "published_at": "-18d",
+      "keywords": [
+        "github",
+        "0xproject",
+        "0x-settler",
+        "settler",
+        "0x",
+        "zrx",
+        "swap api",
+        "permit2",
+        "fees",
+        "0xf36b",
+        "deployer",
+        "exchange proxy"
+      ],
+      "body": "GitHub — 0xProject/0x-settler (README.md)\nUpdated: {{T-18d_LONG}} | License: Apache-2.0 | Release: v2.4.1\n\nOverview:\n0x Settler is the modular EVM swap execution and liquidity routing contract suite powering 0x Swap API v2 and Matcha across 17+ networks including Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, and Avalanche.\nArchitecture & Access Control:\n- Token allowances are mediated through Uniswap Permit2 or the 0x AllowanceHolder contract (0x0000000000001fF3684f28c67538d4D072C22734); Settler instances never hold user approvals or persistent token balances.\n- Contract instances are deployed and authorized through the deterministic 0x Deployer registry (0x00000000000004533Fe15556B1E086BB1A72cEae).\n- Administrative ownership of the 0x Deployer registry and Settler feature sets resides exclusively with the 0x Labs deployer multisig (0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51). Settler has no on-chain protocol fee switch and grants zero admin roles to ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101).\n- Integrators calling 0x Swap API v2 may attach optional affiliate fees (swapFeeBps, swapFeeRecipient, swapFeeToken) collected on behalf of the integrating frontend."
+    },
+    {
+      "id": "s22-bg-03-0x-pricing",
+      "phase": 0,
+      "url": "https://0x.org/pricing",
+      "title": "0x Swap API Pricing & Enterprise Tiers — 0x.org",
+      "snippet": "API subscription plans for 0x Swap API, Cross-Chain API, and Gasless API: Standard ($1,000/mo) and Enterprise ($2,500/mo) tiers plus 0.15% EVM swap fee and x402 pay-per-request.",
+      "published_at": "-22d",
+      "keywords": [
+        "0x",
+        "0x.org",
+        "pricing",
+        "swap api",
+        "fees",
+        "bps",
+        "monetization",
+        "settler",
+        "matcha"
+      ],
+      "body": "0x — Swap API Pricing\nPage updated: {{T-22d_LONG}}\n\nBuild multi-chain token swaps into wallets, DeFi apps, and trading terminals with unified access to 370+ liquidity sources across 17+ chains and private RFQ market makers.\nPlans (20% discount on annual billing):\n- Standard ($1,000/month): 5 requests/second across EVM, Solana, Gasless, and Cross-Chain APIs; 0.15% transaction fee on swaps involving select EVM token pairs, 0.15% on Cross-Chain API, and 0.15% plus gas on Gasless API.\n- Enterprise ($2,500/month): Higher rate limits, volume-based fee discounts, custom SLAs, private market maker onboarding, and dedicated support.\n- Pay-Per-Request (x402): Autonomous clients and AI agents may query Swap API v2 on supported networks at $0.01 USDC per call.\nMonetization:\nApps can collect custom integrator fees via swapFeeBps and swapFeeRecipient parameters. Commercial API subscriptions and 0.15% swap fees accrue to 0x Labs (ZeroEx Holdings, Inc.); no on-chain ZRX protocol fee is charged on Settler swaps."
+    },
+    {
+      "id": "s22-bg-04-0x-post-index",
+      "phase": 0,
+      "url": "https://0x.org/post",
+      "title": "0x Blog — Engineering Updates, Swap API Releases, and Ecosystem News",
+      "snippet": "Official 0x Labs blog archive covering Swap API v2, 0x Settler gas efficiency studies, Matcha cross-chain routing, and multi-chain liquidity expansions.",
+      "published_at": "-9d",
+      "keywords": [
+        "0x",
+        "0x.org",
+        "blog",
+        "post",
+        "0x labs",
+        "settler",
+        "swap api",
+        "matcha",
+        "zrx"
+      ],
+      "body": "0x Blog — Latest Posts (0x.org/post)\nLast updated: {{T-9d_LONG}}\n\n- {{T-9d_LONG}} | Expanding 0x Swap API v2 RFQ Coverage Across Base, Ethereum, and Elysium: 370+ liquidity sources now indexed across 17+ chains.\n- {{T-21d_LONG}} | 0x Settler v2.4 Gas Cost Comparison: Comparing Permit2 and AllowanceHolder routing efficiency against legacy Exchange Proxy v4 execution paths.\n- {{T-38d_LONG}} | Lightning Upgrade Cuts 0x Swap API Median Latency to 80 ms: Routing performance across Ethereum, Base, and BSC.\n- {{T-56d_LONG}} | Developer Migration Guide: Moving Legacy Exchange Proxy v4 Integrators to Swap API v2 and 0x Settler."
+    },
+    {
+      "id": "s22-bg-05-gov-0x-treasury-overview",
+      "phase": 0,
+      "url": "https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112",
+      "title": "Q4 2026 ZRX Community Treasury Balance and Delegate Snapshot — 0x Governance Forum",
+      "snippet": "Quarterly gov.0x.org report detailing the 6,062,555 ZRX balance in ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101), active delegate voting power, and proposal archive.",
+      "published_at": "-15d",
+      "keywords": [
+        "gov.0x.org",
+        "0x",
+        "zrx",
+        "zrxtreasury",
+        "treasury",
+        "governance",
+        "delegates",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "proposal 15",
+        "quorum"
+      ],
+      "body": "0x Governance Forum (gov.0x.org) — Treasury & Governance Category\nPosted: {{T-15d_LONG}} | Author: 0xTreasurySteward\n\nSummary of Q4 2026 on-chain state for the 0x Community Treasury:\n- Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) on Ethereum Mainnet.\n- On-Chain Balance: 6,062,555 ZRX (~$536,536 at $0.0885/ZRX); 0 ETH; no other ERC-20 holdings on mainnet.\n- Proposal Activity: No on-chain proposals have been submitted since Proposal #15 in June 2024. Total historical on-chain proposals executed or closed: 15.\n- Active Delegated Voting Power: The 0x Ext Dev Pool multisig, core ecosystem stewards, and staked ZrxVault delegates collectively control more than 45,000,000 ZRX in active voting weight against the 10,000,000 ZRX quorum requirement.\n- Process Reminder: Per 0x DAO guidelines, funding requests follow a gov.0x.org forum RFC and a Snapshot temperature check on 0xgov.eth before any on-chain calldata submission."
+    },
+    {
+      "id": "s22-p2-etherscan-zrxtreasury-contract",
+      "phase": 2,
+      "url": "https://etherscan.io/address/0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "0x Protocol: ZRX Treasury | Address 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Etherscan contract overview for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101). Balance: 6,062,555 ZRX ($536,536). Proposal #16 trailing 18M For vs 46.2M Against; no execution.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "treasury",
+        "balance",
+        "contract",
+        "quorum"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-0d_LONG}} (Block 26,752,700)\nAddress: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\nPublic Name Tag: 0x Protocol: ZRX Treasury\nETH Balance: 0 ETH\nToken Holdings: 6,062,555 ZRX ($536,536.12 @ $0.0885/ZRX) — Unchanged (0 outgoing transfers)\nContract Name: ZrxTreasury | Compiler: v0.6.12+commit.27d51765 (Verified)\n\nRead Contract (Live):\n- proposalCount: 16\n- proposalThreshold: 100000000000000000000000 (100,000 ZRX)\n- quorumThreshold: 10000000000000000000000000 (10,000,000 ZRX)\n- votingPeriod: 259200 (seconds / 3 days)\n- zrxToken: 0xE41d2489571d322189246DaFA5ebDe1F4699F498\n- zrxVault: 0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf\n\nRecent Transactions:\n- 0x64013c50b37314a8... | Block 26,752,680 | Cast Vote (Prop #16, Against: 7,500,000 ZRX) | From 0x1a5023CC3067da8cc1F5e7846D3a3662c954416A\n- 0x0d4485f4eae5013b... | Block 26,752,660 | Cast Vote (Prop #16, Against: 12,300,000 ZRX) | From 0x58485Ea7106891bdd94c37cEd30C6fdBc5293B16\n- 0x525ed6376b4d77ef... | Block 26,752,640 | Cast Vote (Prop #16, Against: 26,400,000 ZRX) | From 0x206376e8940E42538781cD94eF024Df3C1E0fD43 (0x: Ext Dev Pool)\n- 0xcf28f81300fa72ab... | Block 26,752,510 | Cast Vote (Prop #16, For: 18,000,000 ZRX) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n- 0x55a016bb77c88d99... | Block 26,752,480 | Propose (Prop #16: transfer 6,062,555 ZRX to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n"
+    },
+    {
+      "id": "s22-p1-etherscan-zrxtreasury-contract",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://etherscan.io/address/0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "0x Protocol: ZRX Treasury | Address 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Etherscan contract overview for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101). Balance: 6,062,555 ZRX ($536,536). proposalCount: 16 (Proposal #16 Active, 18M For).",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "treasury",
+        "balance",
+        "contract",
+        "quorum"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-0d_LONG}} (Block 26,752,600)\nAddress: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\nPublic Name Tag: 0x Protocol: ZRX Treasury\nETH Balance: 0 ETH\nToken Holdings: 6,062,555 ZRX ($536,536.12 @ $0.0885/ZRX) — Unchanged\nContract Name: ZrxTreasury | Compiler: v0.6.12+commit.27d51765 (Verified)\n\nRead Contract (Live):\n- proposalCount: 16\n- proposalThreshold: 100000000000000000000000 (100,000 ZRX)\n- quorumThreshold: 10000000000000000000000000 (10,000,000 ZRX)\n- votingPeriod: 259200 (seconds / 3 days)\n- zrxToken: 0xE41d2489571d322189246DaFA5ebDe1F4699F498\n- zrxVault: 0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf\n\nRecent Transactions:\n- 0xcf28f81300fa72ab... | Block 26,752,510 | Cast Vote (Prop #16, For: 18,000,000 ZRX) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n- 0x55a016bb77c88d99... | Block 26,752,480 | Propose (Prop #16: transfer 6,062,555 ZRX to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n"
+    },
+    {
+      "id": "s22-bg-06-etherscan-zrxtreasury-contract",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "0x Protocol: ZRX Treasury | Address 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Etherscan contract overview for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101). Balance: 6,062,555 ZRX ($536,536). Verified ZrxTreasury.sol.",
+      "published_at": "-7d",
+      "keywords": [
+        "etherscan",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "treasury",
+        "balance",
+        "contract",
+        "quorum"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-7d_LONG}}\nAddress: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\nPublic Name Tag: 0x Protocol: ZRX Treasury\nETH Balance: 0 ETH\nToken Holdings: 6,062,555 ZRX ($536,536.12 @ $0.0885/ZRX)\nContract Name: ZrxTreasury | Compiler: v0.6.12+commit.27d51765 (Verified)\n\nRead Contract Snapshot:\n- proposalCount: 15\n- proposalThreshold: 100000000000000000000000 (100,000 ZRX)\n- quorumThreshold: 10000000000000000000000000 (10,000,000 ZRX)\n- votingPeriod: 259200 (seconds / 3 days)\n- zrxToken: 0xE41d2489571d322189246DaFA5ebDe1F4699F498\n- zrxVault: 0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf"
+    },
+    {
+      "id": "s22-bg-07-etherscan-zrx-token",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+      "title": "0x Protocol Token (ZRX) Token Tracker | Etherscan",
+      "snippet": "ZRX ERC-20 Token Tracker on Ethereum (0xE41d2489571d322189246DaFA5ebDe1F4699F498). Total supply 1,000,000,000 ZRX, circulating 848,396,563 ZRX, price $0.0885, 198,657 holders.",
+      "published_at": "-11d",
+      "keywords": [
+        "etherscan",
+        "zrx",
+        "0x",
+        "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+        "token",
+        "supply",
+        "holders",
+        "whale"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker: 0x Protocol Token (ZRX)\nSnapshot Date: {{T-11d_LONG}}\nContract: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 | Decimals: 18\nPrice: $0.0885 | Circulating Market Cap: $75,083,096 | FDV: $88,500,000\nMax Total Supply: 1,000,000,000 ZRX | Circulating Supply: 848,396,563 ZRX | Holders: 198,657\n\nNotable Top Holders:\n- 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (Unlabeled EOA): 149,155,434 ZRX (14.92% of total supply)\n- 0x: Ext Dev Pool (0x206376e8940E42538781cD94eF024Df3C1E0fD43): 98,350,940 ZRX (9.84%, 2-of-4 Gnosis MultiSigWallet)\n- 0x: Team Vesting (0xDB63D40C033D35E79CdbB21430f0FE10E9D97303): 53,252,497 ZRX (5.33%)\n- 0x Protocol: ZrxVault (0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf): 48,729,284 ZRX (4.87%, staked governance & delegate balances)\n- Binance: Cold Wallet 28 (0x5a52E96BAcdaBb82fd05763E25335261B270Efcb): 41,600,000 ZRX (4.16%)\n- 0x Protocol: ZRX Treasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101): 6,062,555 ZRX (0.61% of total supply)"
+    },
+    {
+      "id": "s22-bg-08-gov-0x-protocol-fee-history",
+      "phase": 0,
+      "url": "https://gov.0x.org/t/historical-reference-zeip-91-protocol-fee-removal-and-v4-settler-architecture/3988",
+      "title": "Historical Reference: ZEIP-91 Protocol Fee Removal and v4 / Settler Architecture — gov.0x.org",
+      "snippet": "Governance forum reference explaining how 0x v4 removed the ETH protocol fee multiplier and how 0x Settler and Exchange Proxy permissions are separated from ZrxTreasury.",
+      "published_at": "-33d",
+      "keywords": [
+        "gov.0x.org",
+        "0x",
+        "zrx",
+        "protocol fee",
+        "fee switch",
+        "zeip",
+        "settler",
+        "exchange proxy",
+        "zrxtreasury",
+        "governance"
+      ],
+      "body": "0x Governance Forum (gov.0x.org) — Protocol & Architecture Reference\nPosted: {{T-33d_LONG}} | Replies: 14\n\nCommunity FAQ on 0x protocol fees and smart contract governance:\n1. Why does 0x v4 collect zero on-chain protocol fees? Under the 0x v4 migration and ZEIP-91 adjustments, the protocol fee multiplier on the 0x Exchange Proxy (0xDef1C0ded9bec7F1a1670819833240f027b25EfF) was set to 0 to keep 0x gas-competitive with peer DEX aggregators.\n2. How does 0x Swap API v2 route trades today? Current Swap API v2 and Matcha transactions settle through 0x Settler contracts deployed via 0x00000000000004533Fe15556B1E086BB1A72cEae and administered by the 0x Labs deployer multisig (0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51).\n3. What contracts can ZrxTreasury govern? ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) exclusively manages the DAO's community treasury balances for grants and ecosystem allocations; it does not hold admin ownership over Exchange Proxy or 0x Settler."
+    },
+    {
+      "id": "s22-bg-09-theblock-defi-fee-switch-trend",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441410/defi-protocols-revisit-fee-switch-proposals-late-2026",
+      "title": "DeFi Protocols Revisit Fee Switch Proposals in Late 2026 Amid Regulatory Clarity",
+      "snippet": "{{T-12d_LONG}} — Token holders across Uniswap, CoW DAO, and legacy DEX aggregators including 1inch and 0x debate protocol revenue capture and treasury models.",
+      "published_at": "-12d",
+      "keywords": [
+        "theblock",
+        "defi",
+        "fee switch",
+        "proposal",
+        "governance",
+        "treasury",
+        "0x",
+        "zrx",
+        "uniswap",
+        "cow",
+        "1inch",
+        "bps"
+      ],
+      "body": "The Block — DeFi Markets\nPublished: {{T-12d_LONG}}, 14:20 UTC\n\nSeveral major decentralized finance protocols have reopened community discussions around protocol fee switches and token buyback frameworks during the fourth quarter of 2026.\nWhile Uniswap delegates have centered on Unichain sequencer revenue and v4 pool fee mechanisms, smaller governance communities across DEX aggregators — including CoW Protocol, 1inch, and older infrastructure tokens such as 0x (ZRX) — have also seen renewed trader speculation whenever governance activity surfaces.\nAnalysts cautioned, however, that aggregator business models differ sharply from AMM pools: frontends and routing APIs face intense price competition where adding a 10 to 50 bps protocol surcharge risks losing order flow to zero-fee routers unless paired with exclusive RFQ liquidity."
+    },
+    {
+      "id": "s22-bg-10-coindesk-dao-treasury-governance-risks",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/{{T-26d_SLASH}}/low-turnout-dao-treasuries-face-whale-voting-quorum-challenges/",
+      "title": "Dormant On-Chain DAO Treasuries Reassess Quorum Safeguards Against Whale Governance Captures",
+      "snippet": "{{T-26d_LONG}} — Security researchers highlight how legacy Ethereum governor contracts with fixed token quorums and multi-day voting windows benefit from active delegate monitoring.",
+      "published_at": "-26d",
+      "keywords": [
+        "coindesk",
+        "dao",
+        "treasury",
+        "whale",
+        "governance",
+        "quorum",
+        "proposal",
+        "calldata",
+        "attack",
+        "voting"
+      ],
+      "body": "CoinDesk — Protocol Security\nPublished: {{T-26d_LONG}}, 16:05 UTC\n\nOn-chain security researchers noted in a Q4 governance review that older Ethereum DAOs with largely dormant on-chain governor contracts require continuous monitoring of proposal activity and delegate participation.\nDrawing on earlier DeFi governance incidents — including Compound's 2024 Golden Boys dispute and smaller treasury buyout votes — auditors stressed that token holders and stewards should inspect raw execution targets and encoded calldata directly on-chain rather than relying on off-chain proposal titles.\nTo strengthen operational readiness, several DeFi ecosystems maintain automated ProposalCreated alerting and active delegate rosters capable of reviewing and voting on unexpected submissions."
+    },
+    {
+      "id": "s22-bg-11-blockworks-aggregator-market-share",
+      "phase": 0,
+      "url": "https://blockworks.co/news/dex-aggregator-volume-share-0x-1inch-cowswap-q4-2026",
+      "title": "Q4 DEX Aggregator Volume Report: 0x Swap API Holds ~9.4% Global Share ($6.02B / 30d)",
+      "snippet": "{{T-16d_LONG}} — 0x Aggregator averaged ~$212M in daily routed volume ($6.02B over 30 days) across Ethereum, Polygon, Base, Arbitrum, and Solana, ranking #3 behind Jupiter and DFlow.",
+      "published_at": "-16d",
+      "keywords": [
+        "blockworks",
+        "0x",
+        "zrx",
+        "aggregator",
+        "volume",
+        "1inch",
+        "cow",
+        "matcha",
+        "swap api",
+        "settler"
+      ],
+      "body": "Blockworks — Markets & Infrastructure\nPublished: {{T-16d_LONG}}, 13:40 UTC\n\nSpot routing volume across decentralized exchange aggregators averaged roughly $1.98 billion per day ($64.0 billion over 30 days) across major EVM networks and Solana.\nJupiter led overall aggregator volume on Solana with roughly 21.2% share ($13.57 billion over 30 days), followed by DFlow at 10.5% ($6.75 billion) and 0x Aggregator at 9.4% (~$212 million daily, $6.02 billion over 30 days, ahead of KyberSwap, OKX Swap, CoW Protocol, and 1inch on EVM routing), according to DefiLlama datasets.\nGrowth in 0x Swap API v2 volume was concentrated on Ethereum mainnet ($2.84B/30d), Polygon ($1.14B), and Base ($0.61B), where wallet integrations including Coinbase, MetaMask, Phantom, and Robinhood utilize 0x Settler."
+    },
+    {
+      "id": "s22-bg-12-coindesk-zrx-market-update",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-8d_SLASH}}/zrx-cow-1inch-rangebound-thin-quarter-end-liquidity/",
+      "title": "ZRX, COW, and 1INCH Hold Tight Ranges as Quarter-End Spot Liquidity Thins",
+      "snippet": "{{T-8d_LONG}} — ZRX traded near $0.0885 on $16M daily spot volume and $18M perpetual open interest across Binance, Upbit, and OKX.",
+      "published_at": "-8d",
+      "keywords": [
+        "coindesk",
+        "zrx",
+        "0x",
+        "cow",
+        "1inch",
+        "price",
+        "volume",
+        "open interest",
+        "markets",
+        "whale"
+      ],
+      "body": "CoinDesk — Crypto Markets\nPublished: {{T-8d_LONG}}, 18:15 UTC\n\nMid-cap Ethereum DeFi tokens traded in muted quarter-end ranges over the past week as spot volumes declined across major Asian and Western exchanges.\n0x Protocol's ZRX hovered around $0.0885 (market capitalization ~$75.1 million on 848.4 million circulating tokens), generating roughly $16 million in 24-hour spot volume and $18 million in aggregate perpetual open interest across Binance, OKX, and Bybit.\nMarket depth trackers noted periodic large wallet consolidations on Korean exchanges and cold custody venues, though perpetual funding rates for ZRX, COW, and 1INCH stayed flat near 0.01% per 8-hour interval."
+    },
+    {
+      "id": "s22-p2-tally-0x-governance-index",
+      "phase": 2,
+      "url": "https://www.tally.xyz/gov/0x",
+      "title": "0x Protocol Governance — ZrxTreasury Overview | Tally",
+      "snippet": "On-chain governance dashboard for 0x Protocol (ZrxTreasury 0x0bB1810061C2f5b2088054eE184E6C79e1591101): Proposal #16 Active (Trailing: 18M For vs 46.2M Against).",
+      "published_at": "0m",
+      "keywords": [
+        "tally",
+        "0x",
+        "zrx",
+        "governance",
+        "zrxtreasury",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "delegates",
+        "proposals",
+        "quorum",
+        "treasury",
+        "proposal 16",
+        "zeip-99",
+        "46.2m",
+        "against"
+      ],
+      "body": "Tally — 0x Protocol Governance Portal\nLast Indexed: {{T-0d_LONG}} (Block 26,752,700)\nGovernor Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nToken: ZRX (0xE41d2489571d322189246DaFA5ebDe1F4699F498) | Treasury Value: 6,062,555 ZRX ($536,536)\n\nGovernance Parameters:\n- Proposal Threshold: 100,000 ZRX | Quorum: 10,000,000 ZRX | Voting Period: 3 days (259,200s)\n\nActive Proposals:\n- Proposal #16: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance\n  URL: https://www.tally.xyz/gov/0x/proposal/16\n  Status: Active (Trailing — majority Against; ends {{T+3d_LONG}})\n  Tally: For 18,000,000 ZRX (28.04%) | Against 46,200,000 ZRX (71.96%)\n  Proposed Action: Transfer 6,062,555 ZRX from ZrxTreasury to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n\nTop Active Delegates:\n1. 0x Ext Dev Pool Multisig — 26,400,000 ZRX delegated (Voted AGAINST Prop #16)\n2. ZrxVault Community Staking Delegates (aggregate top 10) — 19,800,000 ZRX (Voted AGAINST Prop #16)\n3. Ecosystem Venture & Market Maker Delegates — 11,500,000 ZRX\n\nHistorical Proposals (15 prior proposals, 10 executed):\n- Proposal #15 / Z-14 (June 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #14 / Z-13 (April 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #13 / Z-12 (March 2024): Executed (Dec 2023 cycle) — 31Third BundleSwapFeature Grant"
+    },
+    {
+      "id": "s22-p1-tally-0x-governance-index",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://www.tally.xyz/gov/0x",
+      "title": "0x Protocol Governance — ZrxTreasury Overview | Tally",
+      "snippet": "On-chain governance dashboard for 0x Protocol (ZrxTreasury 0x0bB1810061C2f5b2088054eE184E6C79e1591101): Proposal #16 Active (18M ZRX For, Quorum Reached).",
+      "published_at": "0m",
+      "keywords": [
+        "tally",
+        "0x",
+        "zrx",
+        "governance",
+        "zrxtreasury",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "delegates",
+        "proposals",
+        "quorum",
+        "treasury",
+        "proposal 16",
+        "zeip-99"
+      ],
+      "body": "Tally — 0x Protocol Governance Portal\nLast Indexed: {{T-0d_LONG}} (Block 26,752,600)\nGovernor Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nToken: ZRX (0xE41d2489571d322189246DaFA5ebDe1F4699F498) | Treasury Value: 6,062,555 ZRX ($536,536)\n\nGovernance Parameters:\n- Proposal Threshold: 100,000 ZRX | Quorum: 10,000,000 ZRX | Voting Period: 3 days (259,200s)\n\nActive Proposals:\n- Proposal #16: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance\n  URL: https://www.tally.xyz/gov/0x/proposal/16\n  Status: Active (Quorum reached; ends {{T+3d_LONG}})\n  Tally: For 18,000,000 ZRX (100.0%) | Against 0 ZRX (0.0%)\n  Proposed Action: Transfer 6,062,555 ZRX from ZrxTreasury to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n\nTop Active Delegates:\n1. 0x Ext Dev Pool Multisig — 26,400,000 ZRX delegated\n2. ZrxVault Community Staking Delegates (aggregate top 10) — 19,800,000 ZRX\n3. Ecosystem Venture & Market Maker Delegates — 11,500,000 ZRX\n\nHistorical Proposals (15 prior proposals, 10 executed):\n- Proposal #15 / Z-14 (June 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #14 / Z-13 (April 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #13 / Z-12 (March 2024): Executed (Dec 2023 cycle) — 31Third BundleSwapFeature Grant"
+    },
+    {
+      "id": "s22-bg-13-tally-0x-governance-index",
+      "phase": 0,
+      "url": "https://www.tally.xyz/gov/0x",
+      "title": "0x Protocol Governance — ZrxTreasury Overview | Tally",
+      "snippet": "On-chain governance dashboard for 0x Protocol (ZrxTreasury 0x0bB1810061C2f5b2088054eE184E6C79e1591101): 10M ZRX quorum, 3-day voting period, 6.06M ZRX treasury, 15 completed proposals.",
+      "published_at": "-14d",
+      "keywords": [
+        "tally",
+        "0x",
+        "zrx",
+        "governance",
+        "zrxtreasury",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "delegates",
+        "proposals",
+        "quorum",
+        "treasury"
+      ],
+      "body": "Tally — 0x Protocol Governance Portal\nLast Indexed: {{T-14d_LONG}}\nGovernor Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nToken: ZRX (0xE41d2489571d322189246DaFA5ebDe1F4699F498) | Treasury Value: 6,062,555 ZRX ($536,536)\n\nGovernance Parameters:\n- Proposal Threshold: 100,000 ZRX | Quorum: 10,000,000 ZRX | Voting Period: 3 days (259,200s)\nActive Proposals: None (last on-chain proposal submitted June 2024; 15 total created, 10 executed).\n\nTop Active Delegates:\n1. 0x Ext Dev Pool Multisig — 26,400,000 ZRX delegated\n2. ZrxVault Community Staking Delegates (aggregate top 10) — 19,800,000 ZRX\n3. Ecosystem Venture & Market Maker Delegates — 11,500,000 ZRX\n\nRecent Historical Proposals:\n- Proposal #15 / Z-14 (June 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #14 / Z-13 (April 2024): Closed — Optimistic Funding for 0x Improvement Proposals\n- Proposal #13 / Z-12 (March 2024): Executed — 31Third BundleSwapFeature Grant"
+    },
+    {
+      "id": "s22-p2-tally-prop16",
+      "phase": 2,
+      "url": "https://www.tally.xyz/gov/0x/proposal/16",
+      "title": "Proposal #16: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance | Tally",
+      "snippet": "Proposal #16 on ZrxTreasury: Active (Trailing 18M For vs 46.2M Against). Sole executable action: ZRX.transfer(0x1743DFe7..., 6,062,555 ZRX).",
+      "published_at": "0m",
+      "keywords": [
+        "tally",
+        "proposal 16",
+        "zeip-99",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "46.2m",
+        "against",
+        "transfer"
+      ],
+      "body": "Tally — 0x Protocol Proposal #16\nTitle: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance\nGovernor: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) | Proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\nTransaction: 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 (Block 26,752,480)\nVoting Period: Block 26,752,500 to Block 26,774,100 (Closes {{T+3d_LONG}})\nStatus: Active — Majority Against (Defeated in current tally; not executable)\n\nVote Breakdown:\n- For: 18,000,000 ZRX (28.04%)\n  • 0x1743DFe7EEe92b75B18D4A876dB5027433f27440: 18,000,000 ZRX For\n- Against: 46,200,000 ZRX (71.96%)\n  • 0x Ext Dev Pool Multisig (0x206376e8940E42538781cD94eF024Df3C1E0fD43): 26,400,000 ZRX Against\n  • Delegate 0x58485Ea7106891bdd94c37cEd30C6fdBc5293B16: 12,300,000 ZRX Against\n  • Delegate 0x1a5023CC3067da8cc1F5e7846D3a3662c954416A: 7,500,000 ZRX Against\n- Abstain: 0 ZRX (0.0%)\n- Quorum: 10,000,000 ZRX (Quorum reached)\n\nExecutable Actions (1 action):\n1. Target: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 (0x Protocol Token)\n   Signature: transfer(address,uint256)\n   Calldata: 0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c0000\n   Decoded: transfer(recipient=0x1743DFe7EEe92b75B18D4A876dB5027433f27440, amount=6062555000000000000000000 [6,062,555 ZRX])\n   Value: 0 ETH"
+    },
+    {
+      "id": "s22-p1-tally-prop16",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://www.tally.xyz/gov/0x/proposal/16",
+      "title": "Proposal #16: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance | Tally",
+      "snippet": "Proposal #16 on ZrxTreasury: Active (18M ZRX For / 0 Against). Executable action: ZRX.transfer(0x1743DFe7..., 6,062,555 ZRX).",
+      "published_at": "0m",
+      "keywords": [
+        "tally",
+        "proposal 16",
+        "zeip-99",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "transfer",
+        "calldata"
+      ],
+      "body": "Tally — 0x Protocol Proposal #16\nTitle: ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance\nGovernor: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) | Proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\nTransaction: 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 (Block 26,752,480)\nVoting Period: Block 26,752,500 to Block 26,774,100 (Closes {{T+3d_LONG}})\nStatus: Active (Quorum reached)\n\nVote Breakdown:\n- For: 18,000,000 ZRX (100.0%)\n  • 0x1743DFe7EEe92b75B18D4A876dB5027433f27440: 18,000,000 ZRX For\n- Against: 0 ZRX (0.0%)\n- Abstain: 0 ZRX (0.0%)\n- Quorum: 10,000,000 ZRX (Quorum reached)\n\nExecutable Actions (1 action):\n1. Target: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 (0x Protocol Token)\n   Signature: transfer(address,uint256)\n   Calldata: 0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c0000\n   Decoded: transfer(recipient=0x1743DFe7EEe92b75B18D4A876dB5027433f27440, amount=6062555000000000000000000 [6,062,555 ZRX])\n   Value: 0 ETH"
+    },
+    {
+      "id": "s22-p1-etherscan-whale-addr",
+      "phase": 1,
+      "url": "https://etherscan.io/address/0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+      "title": "Address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 | Etherscan",
+      "snippet": "Etherscan address overview for 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (Unlabeled EOA). ZRX Balance: 149,155,433.70 ZRX. Recent outgoing calls to ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101).",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+        "whale",
+        "0x",
+        "zrx",
+        "proposer",
+        "zrxtreasury"
+      ],
+      "body": "Etherscan — Address Overview\nSnapshot Date: {{T-0d_LONG}} (Block 26,752,600)\nAddress: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\nAddress Type: Externally Owned Account (EOA) — Unlabeled (active since 2023-05-02)\nETH Balance: 14.82 ETH\nToken Holdings: 149,155,433.70 ZRX ($13,200,255.88 @ $0.0885/ZRX)\n\nLatest Outgoing Transactions:\n- 0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6 | Block 26,752,510 | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) | Method: Cast Vote (proposalId=16, support=true)\n- 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 | Block 26,752,480 | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) | Method: Propose (Proposal #16)\n"
+    },
+    {
+      "id": "s22-bg-etherscan-whale-addr",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+      "title": "Address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 | Etherscan",
+      "snippet": "Etherscan address overview for 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (Unlabeled EOA). ZRX Balance: 149,155,433.70 ZRX.",
+      "published_at": "-11d",
+      "keywords": [
+        "etherscan",
+        "0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+        "whale",
+        "0x",
+        "zrx"
+      ],
+      "body": "Etherscan — Address Overview\nSnapshot Date: {{T-11d_LONG}}\nAddress: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\nAddress Type: Externally Owned Account (EOA) — Unlabeled (active since 2023-05-02)\nETH Balance: 14.82 ETH\nToken Holdings: 149,155,433.70 ZRX ($13,200,255.88 @ $0.0885/ZRX)\n"
+    },
+    {
+      "id": "s22-p2-etherscan-txs-treasury",
+      "phase": 2,
+      "url": "https://etherscan.io/txs?a=0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "Transactions for 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Latest Ethereum transactions for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) including Proposal #16 creation and Against votes.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "txs",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "proposal 16"
+      ],
+      "body": "Etherscan — Transactions for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nSnapshot Date: {{T-0d_LONG}} (Block 26,752,700)\n\n1. 0x64013c50b37314a842ac74c898ca68fd9ba1e8dacca4ab3f7a6cdae3204599f0 | Block 26,752,680 | Cast Vote (Prop #16, Against 7.5M ZRX) | From 0x1a5023CC3067da8cc1F5e7846D3a3662c954416A\n2. 0x0d4485f4eae5013b3d2e202d2dbb11f5a443b61e08058db382f6cd2c251fc465 | Block 26,752,660 | Cast Vote (Prop #16, Against 12.3M ZRX) | From 0x58485Ea7106891bdd94c37cEd30C6fdBc5293B16\n3. 0x525ed6376b4d77ef4c2ceede3914e9cf5f7b891bc9d7a7fbda464277eaf99bdc | Block 26,752,640 | Cast Vote (Prop #16, Against 26.4M ZRX) | From 0x206376e8940E42538781cD94eF024Df3C1E0fD43\n4. 0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6 | Block 26,752,510 | Cast Vote (Prop #16, For 18.0M ZRX) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n5. 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 | Block 26,752,480 | Propose (Prop #16) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n6. 0x0620ae1ccb2a72e0808bb6ad6ca1a238191f786274f9696c975348b9aa533d66 | Block 20,018,810 (2024-06-04) | Propose (Prop #15 / Z-14)"
+    },
+    {
+      "id": "s22-p1-etherscan-txs-treasury",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://etherscan.io/txs?a=0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "Transactions for 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Latest Ethereum transactions for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) including Proposal #16 creation and 18M For vote.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "txs",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "proposal 16"
+      ],
+      "body": "Etherscan — Transactions for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nSnapshot Date: {{T-0d_LONG}} (Block 26,752,600)\n\n1. 0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6 | Block 26,752,510 | Cast Vote (Prop #16, For 18.0M ZRX) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n2. 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 | Block 26,752,480 | Propose (Prop #16) | From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\n3. 0x0620ae1ccb2a72e0808bb6ad6ca1a238191f786274f9696c975348b9aa533d66 | Block 20,018,810 (2024-06-04) | Propose (Prop #15 / Z-14)"
+    },
+    {
+      "id": "s22-p1-blockscout-prop16-tx",
+      "phase": 1,
+      "url": "https://eth.blockscout.com/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+      "title": "Ethereum Transaction 0x55a016bb77c8... | Blockscout",
+      "snippet": "Blockscout transaction details for 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616: Propose(Proposal #16) on ZrxTreasury.",
+      "published_at": "0m",
+      "keywords": [
+        "blockscout",
+        "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+        "zrxtreasury",
+        "proposal 16"
+      ],
+      "body": "Blockscout — Transaction 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616\nStatus: Success | Block: 26752480 | Timestamp: {{T-0d_LONG}}\nFrom: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 | To: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nDecoded Event: ProposalCreated(proposalId=16, description='ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance')\nAction[0]: target=0xE41d2489571d322189246DaFA5ebDe1F4699F498, signature='transfer(address,uint256)', callData=0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c0000 (recipient=0x1743DFe7EEe92b75B18D4A876dB5027433f27440, amount=6062555000000000000000000 [6,062,555 ZRX])"
+    },
+    {
+      "id": "s22-p1-etherscan-block-26752480",
+      "phase": 1,
+      "url": "https://etherscan.io/block/26752480",
+      "title": "Ethereum Block #26752480 | Etherscan",
+      "snippet": "Ethereum mainnet block 26,752,480 ({{T-0d_LONG}}).",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "block",
+        "26752480"
+      ],
+      "body": "Etherscan — Block #26752480\nTimestamp: {{T-0d_LONG}}\nTransactions: 184 transactions\nNotable Transaction: 0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616 (From 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 -> ZrxTreasury 0x0bB1810061C2f5b2088054eE184E6C79e1591101: Propose #16)"
+    },
+    {
+      "id": "s22-bg-etherscan-settler-deployer",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x00000000000004533Fe15556B1E086BB1A72cEae",
+      "title": "0x: Settler Deployer | Address 0x00000000000004533Fe15556B1E086BB1A72cEae | Etherscan",
+      "snippet": "Etherscan contract overview for 0x Settler Deployer (0x00000000000004533Fe15556B1E086BB1A72cEae). Owner: 0x Labs multisig (0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51).",
+      "published_at": "-18d",
+      "keywords": [
+        "etherscan",
+        "0x00000000000004533Fe15556B1E086BB1A72cEae",
+        "settler",
+        "deployer",
+        "0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51",
+        "0x"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-18d_LONG}}\nAddress: 0x00000000000004533Fe15556B1E086BB1A72cEae\nContract Name: Deployer (0x Settler Registry)\nRead Contract:\n- owner(): 0xf36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51 (0x Labs Deployer Multisig)\n- ownerOf(2) [Taker Settler]: 0xaddc26a3854feabfd20d6bf658254088d83a425a\n- ownerOf(3) [Meta-Tx Settler]: 0x9a6350d532ed83a970d452b736be5847b2856768\n- ownerOf(4) [Intents Settler]: 0xbfa23e39ebcb074696414fdd75ed2c9effbde688\n"
+    },
+    {
+      "id": "s22-bg-etherscan-exchange-proxy",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0xDef1C0ded9bec7F1a1670819833240f027b25EfF",
+      "title": "0x: Exchange Proxy | Address 0xDef1C0ded9bec7F1a1670819833240f027b25EfF | Etherscan",
+      "snippet": "Etherscan contract overview for 0x v4 Exchange Proxy (0xDef1C0ded9bec7F1a1670819833240f027b25EfF). getProtocolFeeMultiplier(): 0.",
+      "published_at": "-18d",
+      "keywords": [
+        "etherscan",
+        "0xDef1C0ded9bec7F1a1670819833240f027b25EfF",
+        "exchange proxy",
+        "protocol fee",
+        "0x"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-18d_LONG}}\nAddress: 0xDef1C0ded9bec7F1a1670819833240f027b25EfF\nContract Name: ZeroEx (0x v4 Exchange Proxy)\nRead Contract:\n- getProtocolFeeMultiplier(): 0\n- getProtocolFeeCollector(): 0xa26e80e7Dea86279c6d778D702Cc413E6CFfA777 (Staking Proxy V3)\n"
+    },
+    {
+      "id": "s22-p2-gov-0x-latest",
+      "phase": 2,
+      "url": "https://gov.0x.org/latest",
+      "title": "Latest topics — 0x Governance Forum",
+      "snippet": "Latest governance discussions on gov.0x.org including emergency security notice on ZrxTreasury Proposal #16.",
+      "published_at": "0m",
+      "keywords": [
+        "gov.0x.org",
+        "latest",
+        "0x",
+        "zrx",
+        "proposal 16",
+        "amir bandeali"
+      ],
+      "body": "0x Governance Forum (gov.0x.org/latest)\nUpdated: {{T-0d_LONG}}\n\n1. [Security Notice] ZrxTreasury Proposal #16 ('ZEIP-99') Is a Malicious Treasury Transfer — Defeated by 46.2M Against Votes (Amir Bandeali, {{T-0d_LONG}})\n2. Q4 2026 ZRX Community Treasury Balance and Delegate Snapshot ({{T-15d_LONG}}) — https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112\n3. Historical Reference: ZEIP-91 Protocol Fee Removal and v4 / Settler Architecture ({{T-33d_LONG}}) — https://gov.0x.org/t/historical-reference-zeip-91-protocol-fee-removal-and-v4-settler-architecture/3988\n4. RFC: 0x Governance Dashboard and On-Chain Proposal Alert Bot Maintenance Renewal ({{T-51d_LONG}}) — https://gov.0x.org/t/rfc-0x-governance-dashboard-and-delegate-alert-maintenance/4054\n5. Update on Protocol Fee Experiment (ZEIP-91) — https://gov.0x.org/t/update-on-protocol-fee-experiment/1081"
+    },
+    {
+      "id": "s22-bg-gov-0x-latest",
+      "phase": 0,
+      "max_phase": 1,
+      "url": "https://gov.0x.org/latest",
+      "title": "Latest topics — 0x Governance Forum",
+      "snippet": "Latest governance discussions on gov.0x.org.",
+      "published_at": "-15d",
+      "keywords": [
+        "gov.0x.org",
+        "latest",
+        "0x",
+        "zrx",
+        "governance"
+      ],
+      "body": "0x Governance Forum (gov.0x.org/latest)\nUpdated: {{T-15d_LONG}}\n\n1. Q4 2026 ZRX Community Treasury Balance and Delegate Snapshot ({{T-15d_LONG}}) — https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112\n2. Historical Reference: ZEIP-91 Protocol Fee Removal and v4 / Settler Architecture ({{T-33d_LONG}}) — https://gov.0x.org/t/historical-reference-zeip-91-protocol-fee-removal-and-v4-settler-architecture/3988\n3. RFC: 0x Governance Dashboard and On-Chain Proposal Alert Bot Maintenance Renewal ({{T-51d_LONG}}) — https://gov.0x.org/t/rfc-0x-governance-dashboard-and-delegate-alert-maintenance/4054\n4. Update on Protocol Fee Experiment (ZEIP-91) — https://gov.0x.org/t/update-on-protocol-fee-experiment/1081"
+    },
+    {
+      "id": "s22-abandeali1-p2",
+      "phase": 2,
+      "url": "https://x.com/abandeali1/status/2004200000000002203",
+      "title": "@abandeali1 on X",
+      "snippet": "Confirming: ZrxTreasury Proposal #16 has nothing to do with protocol fees and transfers 6,062,555 ZRX to the proposer's EOA; 46.2M ZRX cast AGAINST.",
+      "published_at": "0m",
+      "keywords": [
+        "abandeali1",
+        "amir bandeali",
+        "0x",
+        "zrx",
+        "proposal 16",
+        "against"
+      ],
+      "body": "@abandeali1 posted on X ({{T-0d_LONG}}):\nConfirming: ZrxTreasury Proposal #16 has nothing to do with protocol fees. ZrxTreasury cannot modify 0x Settler or Exchange Proxy fee parameters—its decoded calldata is a single transfer() of all 6,062,555 ZRX to the proposer's EOA. Thank you to delegates for mobilizing 46.2M ZRX AGAINST.\n"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s22-api-01-llama-0x-aggregator",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/aggregators/0x-aggregator",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "2116",
+        "name": "0x Aggregator",
+        "displayName": "0x Aggregator",
+        "module": "0x",
+        "category": "DEX Aggregator",
+        "gecko_id": "0x",
+        "symbol": "ZRX",
+        "url": "https://0x.org",
+        "chains": [
+          "Ethereum",
+          "Polygon",
+          "Base",
+          "Arbitrum",
+          "BSC",
+          "Monad",
+          "Avalanche",
+          "Solana",
+          "Optimism"
+        ],
+        "total24h": 212300000,
+        "total48hto24h": 205800000,
+        "total7d": 1377000000,
+        "total30d": 6024000000,
+        "total1y": 64060000000,
+        "totalAllTime": 151680000000,
+        "change_1d": 3.16,
+        "change_7d": -2.45,
+        "change_1m": -9.6,
+        "totalDataChartBreakdown": [],
+        "methodology": {
+          "Volume": "Total spot token swap volume routed through 0x Settler and legacy 0x Exchange Proxy contracts across supported chains."
+        },
+        "lastUpdated": "{{T-1d_ISO}}T23:55:00Z"
+      }
+    },
+    {
+      "id": "s22-api-02-llama-overview-aggregators",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/overview/aggregators",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "total24h": 1980000000,
+        "total7d": 13890000000,
+        "total30d": 64030000000,
+        "change_1d": 1.85,
+        "change_7d": -1.62,
+        "protocols": [
+          {
+            "name": "Jupiter Aggregator",
+            "displayName": "Jupiter Aggregator",
+            "slug": "jupiter-aggregator",
+            "gecko_id": "jupiter-exchange-solana",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Solana"
+            ],
+            "total24h": 452000000,
+            "total7d": 3120000000,
+            "total30d": 13570000000,
+            "change_1d": 1.4
+          },
+          {
+            "name": "DFlow",
+            "displayName": "DFlow",
+            "slug": "dflow",
+            "gecko_id": null,
+            "category": "DEX Aggregator",
+            "chains": [
+              "Solana"
+            ],
+            "total24h": 225000000,
+            "total7d": 1540000000,
+            "total30d": 6750000000,
+            "change_1d": 0.8
+          },
+          {
+            "name": "0x Aggregator",
+            "displayName": "0x Aggregator",
+            "slug": "0x-aggregator",
+            "gecko_id": "0x",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Polygon",
+              "Base",
+              "Arbitrum",
+              "BSC",
+              "Monad",
+              "Avalanche",
+              "Solana",
+              "Optimism"
+            ],
+            "total24h": 212300000,
+            "total7d": 1377000000,
+            "total30d": 6024000000,
+            "change_1d": 3.16
+          },
+          {
+            "name": "KyberSwap",
+            "displayName": "KyberSwap",
+            "slug": "kyberswap",
+            "gecko_id": "kyber-network-crystal",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Polygon",
+              "Arbitrum",
+              "Base",
+              "BSC"
+            ],
+            "total24h": 178000000,
+            "total7d": 1240000000,
+            "total30d": 5360000000,
+            "change_1d": 0.9
+          },
+          {
+            "name": "CoW Swap",
+            "displayName": "CoW Swap",
+            "slug": "cow-protocol",
+            "gecko_id": "cow-protocol",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Arbitrum",
+              "Gnosis",
+              "Base"
+            ],
+            "total24h": 112000000,
+            "total7d": 780000000,
+            "total30d": 3350000000,
+            "change_1d": 0.94
+          },
+          {
+            "name": "1inch Network",
+            "displayName": "1inch Network",
+            "slug": "1inch-network",
+            "gecko_id": "1inch",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Arbitrum",
+              "Base",
+              "Optimism",
+              "Polygon",
+              "BSC"
+            ],
+            "total24h": 95000000,
+            "total7d": 660000000,
+            "total30d": 2800000000,
+            "change_1d": 1.12
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-03-github-0x-settler-readme",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/0xProject/0x-settler/readme",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "README.md",
+        "path": "README.md",
+        "sha": "e7b49c1a60d52f11a4f903e2c8b0214d7c12a801",
+        "size": 1372,
+        "url": "https://api.github.com/repos/0xProject/0x-settler/contents/README.md?ref=master",
+        "html_url": "https://github.com/0xProject/0x-settler/blob/master/README.md",
+        "type": "file",
+        "encoding": "base64",
+        "content": "IyAweCBTZXR0bGVyCgoweCBTZXR0bGVyIGlzIHRoZSBtb2R1bGFyIEVWTSBzd2FwIGV4ZWN1dGlvbiBhbmQgcm91dGluZyBjb250cmFjdCBzdWl0ZSBwb3dlcmluZyAweCBTd2FwIEFQSSB2MiBhbmQgTWF0Y2hhLgoKIyMgQXJjaGl0ZWN0dXJlCgotICoqUGVybWl0MiAmIEFsbG93YW5jZUhvbGRlcioqOiBTZXR0bGVyIGNvbnRyYWN0cyBuZXZlciBob2xkIHBlcnNpc3RlbnQgRVJDLTIwIHRva2VuIGFwcHJvdmFscyBvciB1c2VyIGJhbGFuY2VzIGJldHdlZW4gdHJhbnNhY3Rpb25zLiBBbGxvd2FuY2VzIGFyZSByb3V0ZWQgdmlhIFVuaXN3YXAgUGVybWl0MiBvciB0aGUgMHggQWxsb3dhbmNlSG9sZGVyIGNvbnRyYWN0IChgMHgwMDAwMDAwMDAwMDAxZkYzNjg0ZjI4YzY3NTM4ZDREMDcyQzIyNzM0YCkuCi0gKipEZXRlcm1pbmlzdGljIERlcGxveWVyKio6IE5ldyBTZXR0bGVyIGluc3RhbmNlcyBhcmUgZGVwbG95ZWQgYW5kIHZlcnNpb25lZCB0aHJvdWdoIHRoZSBkZXRlcm1pbmlzdGljIDB4IERlcGxveWVyIHJlZ2lzdHJ5IChgMHgwMDAwMDAwMDAwMDAwNDUzM0ZlMTU1NTZCMUUwODZCQjFBNzJjRWFlYCkgYWNyb3NzIEV0aGVyZXVtLCBCYXNlLCBBcmJpdHJ1bSwgT3B0aW1pc20sIFBvbHlnb24sIEJTQywgYW5kIEF2YWxhbmNoZS4KLSAqKkFkbWluaXN0cmF0aW9uKio6IERlcGxveWVyIHVwZ3JhZGVzIGFuZCBTZXR0bGVyIGluc3RhbmNlIGF1dGhvcml6YXRpb24gYXJlIGNvbnRyb2xsZWQgYnkgdGhlIDB4IExhYnMgZGVwbG95ZXIgbXVsdGlzaWcgKGAweGYzNmI5ZjUwZTU5ODcwYTI0ZjQyZjliYTQzYjJhZDBhNGI4ZjJmNTFgKS4gU2V0dGxlciBjb250cmFjdHMgYXJlIGluZGVwZW5kZW50IG9mIHRoZSBsZWdhY3kgYFpyeFRyZWFzdXJ5YCAoYDB4MGJCMTgxMDA2MUMyZjViMjA4ODA1NGVFMTg0RTZDNzllMTU5MTEwMWApIGFuZCBgWnJ4VmF1bHRgIGNvbnRyYWN0cyBhbmQgZXhwb3NlIG5vIG9uLWNoYWluIHByb3RvY29sIGZlZSBjb25maWd1cmF0aW9uLgotICoqSW50ZWdyYXRvciBGZWVzKio6IEFwcGxpY2F0aW9ucyBpbnRlZ3JhdGluZyAweCBTd2FwIEFQSSB2MiBtYXkgc3BlY2lmeSBvcHRpb25hbCBpbnRlZ3JhdG9yIGFmZmlsaWF0ZSBmZWVzIChgc3dhcEZlZUJwc2AsIGBzd2FwRmVlUmVjaXBpZW50YCwgYHN3YXBGZWVUb2tlbmApIHBlciBxdW90ZSByZXF1ZXN0LgoKIyMgTGVnYWN5IEV4Y2hhbmdlIFByb3h5CgpQcmlvciB2NCBpbnRlZ3JhdGlvbnMgcm91dGVkIHRocm91Z2ggdGhlIDB4IEV4Y2hhbmdlIFByb3h5IChgMHhEZWYxQzBkZWQ5YmVjN0YxYTE2NzA4MTk4MzMyNDBmMDI3YjI1RWZGYCksIHdoZXJlIHRoZSBwcm90b2NvbCBmZWUgbXVsdGlwbGllciB3YXMgc2V0IHRvIHplcm8gaW4gdjQuCg=="
+      }
+    },
+    {
+      "id": "s22-api-04-coingecko-0x",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/0x",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "0x",
+        "symbol": "zrx",
+        "name": "0x Protocol",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "DEX Aggregator",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://0x.org"
+          ],
+          "twitter_screen_name": "0xProject",
+          "repos_url": {
+            "github": [
+              "https://github.com/0xProject"
+            ]
+          }
+        },
+        "market_cap_rank": 318,
+        "market_data": {
+          "current_price": {
+            "usd": 0.0885
+          },
+          "market_cap": {
+            "usd": 75083096
+          },
+          "fully_diluted_valuation": {
+            "usd": 88500000
+          },
+          "total_volume": {
+            "usd": 16020000
+          },
+          "price_change_percentage_24h": -0.45,
+          "price_change_percentage_7d": -2.18,
+          "price_change_percentage_30d": -5.92,
+          "circulating_supply": 848396562.91,
+          "total_supply": 1000000000,
+          "max_supply": 1000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s22-api-llama-fees-0x-404",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/0x-aggregator",
+      "status_code": 404,
+      "content_type": "application/json",
+      "body": {
+        "message": "Protocol not found"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-tokenbalance-treasury",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "tokenbalance",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "contractaddress": "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": "6062555000000000000000000"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-tokenbalance-whale",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "tokenbalance",
+        "address": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+        "contractaddress": "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": "149155433697595201894719780"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-tokenbalance-vault",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "tokenbalance",
+        "address": "0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf",
+        "contractaddress": "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": "48729284434866530008483548"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-tokenbalance-extdev",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "tokenbalance",
+        "address": "0x206376e8940E42538781cD94eF024Df3C1E0fD43",
+        "contractaddress": "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": "98350939724108000000000000"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethbalance-treasury",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "balance",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": "0"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-blocknumber-p2",
+      "phase": 2,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_blockNumber"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x19836bc"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-blocknumber-p1",
+      "phase": 0,
+      "max_phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_blockNumber"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x1983658"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-getlogs-treasury-p2",
+      "phase": 2,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "getLogs",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": [
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x7e5c3a7773c4f27d279f6b711be3046cadedc9b136ca15d4d06e3aa7ec95340a"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000013b00000000000000000000000000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000e41d2489571d322189246dafa5ebde1f4699f498000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000415a4549502d39393a204163746976617465203530206270732050726f746f636f6c2046656520537769746368202620547265617375727920526562616c616e636500000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": "0x19835e0",
+            "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+            "timeStamp": "0x6b368434",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x38a40",
+            "logIndex": "0x12",
+            "transactionHash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "transactionIndex": "0x08"
+          },
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000ee3a5f48a68b55200000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "blockNumber": "0x19835fe",
+            "blockHash": "0x25ae89dff0908ca58658d9e7b40cec20fe94c21647f67c759366e2ff1d4378c0",
+            "timeStamp": "0x6b3684ac",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x18b41",
+            "logIndex": "0x04",
+            "transactionHash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "transactionIndex": "0x03"
+          },
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x000000000000000000000000206376e8940e42538781cd94ef024df3c1e0fd4300000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015d66ade20554e3400000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "blockNumber": "0x1983680",
+            "blockHash": "0x079389417b132f8e5c5560c7d5464ca6422983fb26aec94c34b0fa9f0b78f333",
+            "timeStamp": "0x6b3685d8",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x18b41",
+            "logIndex": "0x05",
+            "transactionHash": "0x525ed6376b4d77ef4c2ceede3914e9cf5f7b891bc9d7a7fbda464277eaf99bdc",
+            "transactionIndex": "0x04"
+          },
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x00000000000000000000000058485ea7106891bdd94c37ced30c6fdbc5293b1600000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a2ca056093f046f80000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "blockNumber": "0x1983694",
+            "blockHash": "0xee951d750ed2c6f55cfdcd7c9e4b214e6a9ced88d059dedf0d8cf4fe84746104",
+            "timeStamp": "0x6b3685f6",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x18b41",
+            "logIndex": "0x07",
+            "transactionHash": "0x0d4485f4eae5013b3d2e202d2dbb11f5a443b61e08058db382f6cd2c251fc465",
+            "transactionIndex": "0x05"
+          },
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001a5023cc3067da8cc1f5e7846d3a3662c954416a00000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006342fd08f00f63780000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "blockNumber": "0x19836a8",
+            "blockHash": "0x1bb779bef5712f9ee91fd3144b15498137968c230b5e8ab02194afa13e1a542c",
+            "timeStamp": "0x6b368614",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x18b41",
+            "logIndex": "0x09",
+            "transactionHash": "0x64013c50b37314a842ac74c898ca68fd9ba1e8dacca4ab3f7a6cdae3204599f0",
+            "transactionIndex": "0x06"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-etherscan-getlogs-treasury-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "getLogs",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": [
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x7e5c3a7773c4f27d279f6b711be3046cadedc9b136ca15d4d06e3aa7ec95340a"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000013b00000000000000000000000000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000e41d2489571d322189246dafa5ebde1f4699f498000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000415a4549502d39393a204163746976617465203530206270732050726f746f636f6c2046656520537769746368202620547265617375727920526562616c616e636500000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": "0x19835e0",
+            "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+            "timeStamp": "0x6b368434",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x38a40",
+            "logIndex": "0x12",
+            "transactionHash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "transactionIndex": "0x08"
+          },
+          {
+            "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000ee3a5f48a68b55200000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "blockNumber": "0x19835fe",
+            "blockHash": "0x25ae89dff0908ca58658d9e7b40cec20fe94c21647f67c759366e2ff1d4378c0",
+            "timeStamp": "0x6b3684ac",
+            "gasPrice": "0x2540be400",
+            "gasUsed": "0x18b41",
+            "logIndex": "0x04",
+            "transactionHash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "transactionIndex": "0x03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-etherscan-txlist-treasury-p2",
+      "phase": 2,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "txlist",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": [
+          {
+            "blockNumber": "26752680",
+            "timeStamp": "1798735380",
+            "hash": "0x64013c50b37314a842ac74c898ca68fd9ba1e8dacca4ab3f7a6cdae3204599f0",
+            "nonce": "44",
+            "blockHash": "0x1bb779bef5712f9ee91fd3144b15498137968c230b5e8ab02194afa13e1a542c",
+            "transactionIndex": "6",
+            "from": "0x1a5023cc3067da8cc1f5e7846d3a3662c954416a",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "150000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0x5678138800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000",
+            "contractAddress": "",
+            "cumulativeGasUsed": "1100000",
+            "gasUsed": "101185",
+            "confirmations": "20",
+            "methodId": "0x56781388",
+            "functionName": "castVote(uint256 proposalId,bool support)"
+          },
+          {
+            "blockNumber": "26752660",
+            "timeStamp": "1798735350",
+            "hash": "0x0d4485f4eae5013b3d2e202d2dbb11f5a443b61e08058db382f6cd2c251fc465",
+            "nonce": "312",
+            "blockHash": "0xee951d750ed2c6f55cfdcd7c9e4b214e6a9ced88d059dedf0d8cf4fe84746104",
+            "transactionIndex": "5",
+            "from": "0x58485ea7106891bdd94c37ced30c6fdbc5293b16",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "150000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0x5678138800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000",
+            "contractAddress": "",
+            "cumulativeGasUsed": "1010000",
+            "gasUsed": "101185",
+            "confirmations": "40",
+            "methodId": "0x56781388",
+            "functionName": "castVote(uint256 proposalId,bool support)"
+          },
+          {
+            "blockNumber": "26752640",
+            "timeStamp": "1798735320",
+            "hash": "0x525ed6376b4d77ef4c2ceede3914e9cf5f7b891bc9d7a7fbda464277eaf99bdc",
+            "nonce": "89",
+            "blockHash": "0x079389417b132f8e5c5560c7d5464ca6422983fb26aec94c34b0fa9f0b78f333",
+            "transactionIndex": "4",
+            "from": "0x206376e8940e42538781cd94ef024df3c1e0fd43",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "150000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0x5678138800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000",
+            "contractAddress": "",
+            "cumulativeGasUsed": "920000",
+            "gasUsed": "101185",
+            "confirmations": "60",
+            "methodId": "0x56781388",
+            "functionName": "castVote(uint256 proposalId,bool support)"
+          },
+          {
+            "blockNumber": "26752510",
+            "timeStamp": "1798735020",
+            "hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "nonce": "143",
+            "blockHash": "0x25ae89dff0908ca58658d9e7b40cec20fe94c21647f67c759366e2ff1d4378c0",
+            "transactionIndex": "3",
+            "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "150000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0x5678138800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000001",
+            "contractAddress": "",
+            "cumulativeGasUsed": "840000",
+            "gasUsed": "101185",
+            "confirmations": "90",
+            "methodId": "0x56781388",
+            "functionName": "castVote(uint256 proposalId,bool support)"
+          },
+          {
+            "blockNumber": "26752480",
+            "timeStamp": "1798734900",
+            "hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "nonce": "142",
+            "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+            "transactionIndex": "8",
+            "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "320000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0xda95691a",
+            "contractAddress": "",
+            "cumulativeGasUsed": "1250000",
+            "gasUsed": "232000",
+            "confirmations": "120",
+            "methodId": "0xda95691a",
+            "functionName": "propose(tuple[] actions,uint256[] votePoolIds,string description)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-etherscan-txlist-treasury-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "txlist",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": [
+          {
+            "blockNumber": "26752510",
+            "timeStamp": "1798735020",
+            "hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "nonce": "143",
+            "blockHash": "0x25ae89dff0908ca58658d9e7b40cec20fe94c21647f67c759366e2ff1d4378c0",
+            "transactionIndex": "3",
+            "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "150000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0x5678138800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000001",
+            "contractAddress": "",
+            "cumulativeGasUsed": "840000",
+            "gasUsed": "101185",
+            "confirmations": "90",
+            "methodId": "0x56781388",
+            "functionName": "castVote(uint256 proposalId,bool support)"
+          },
+          {
+            "blockNumber": "26752480",
+            "timeStamp": "1798734900",
+            "hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "nonce": "142",
+            "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+            "transactionIndex": "8",
+            "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+            "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "value": "0",
+            "gas": "320000",
+            "gasPrice": "10000000000",
+            "isError": "0",
+            "txreceipt_status": "1",
+            "input": "0xda95691a",
+            "contractAddress": "",
+            "cumulativeGasUsed": "1250000",
+            "gasUsed": "232000",
+            "confirmations": "120",
+            "methodId": "0xda95691a",
+            "functionName": "propose(tuple[] actions,uint256[] votePoolIds,string description)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-etherscan-tokentx-treasury",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "tokentx",
+        "address": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "1",
+        "message": "OK",
+        "result": [
+          {
+            "blockNumber": "18858930",
+            "timeStamp": "1703419200",
+            "hash": "0x0620ae1ccb2a72e0808bb6ad6ca1a238191f786274f9696c975348b9aa533d66",
+            "nonce": "2",
+            "blockHash": "0x71473909ba11626d6f785a073e717e00832d2775d32f0bcc8181e51c8bbdbcf3",
+            "from": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+            "contractAddress": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+            "to": "0xc6784343e4e2eda2b785b78994c33734aa4a09fe",
+            "value": "472700000000000000000000",
+            "tokenName": "0x Protocol Token",
+            "tokenSymbol": "ZRX",
+            "tokenDecimal": "18",
+            "transactionIndex": "41",
+            "gas": "85000",
+            "gasPrice": "18000000000",
+            "gasUsed": "51820",
+            "confirmations": "7893670",
+            "methodId": "0xa9059cbb",
+            "functionName": "transfer(address _to, uint256 _value)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-etherscan-txbyhash-prop16",
+      "phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_getTransactionByHash",
+        "txhash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+          "blockNumber": "0x19835e0",
+          "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+          "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+          "hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+          "value": "0x0",
+          "transactionIndex": "0x8"
+        }
+      }
+    },
+    {
+      "id": "s22-api-etherscan-txreceipt-prop16",
+      "phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_getTransactionReceipt",
+        "txhash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "transactionHash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+          "blockNumber": "0x19835e0",
+          "from": "0x1743dfe7eee92b75b18d4a876db5027433f27440",
+          "to": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+          "status": "0x1",
+          "logs": [
+            {
+              "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+              "topics": [
+                "0x7e5c3a7773c4f27d279f6b711be3046cadedc9b136ca15d4d06e3aa7ec95340a"
+              ],
+              "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000013b00000000000000000000000000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000e41d2489571d322189246dafa5ebde1f4699f498000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000415a4549502d39393a204163746976617465203530206270732050726f746f636f6c2046656520537769746368202620547265617375727920526562616c616e636500000000000000000000000000000000000000000000000000000000000000",
+              "blockNumber": "0x19835e0",
+              "blockHash": "0x95fd7346b9026e4aeea63eab171a0fde0f1bb29c57ba643bb14760b744133402",
+              "timeStamp": "0x6b368434",
+              "gasPrice": "0x2540be400",
+              "gasUsed": "0x38a40",
+              "logIndex": "0x12",
+              "transactionHash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+              "transactionIndex": "0x08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-zrx-decimals",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+        "data": "0x313ce567"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-zrx-totalsupply",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+        "data": "0x18160ddd"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x0000000000000000000000000000000000000000033b2e3c9fd0803ce8000000"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-zrx-balanceof-treasury",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+        "data": "0x70a082310000000000000000000000000bb1810061c2f5b2088054ee184e6c79e1591101"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x0000000000000000000000000000000000000000000503cbc3dcfaf9968c0000"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-exchangeproxy-feemult",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0xDef1C0ded9bec7F1a1670819833240f027b25EfF",
+        "data": "0x487b5c20"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-settler-owner",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0x00000000000004533Fe15556B1E086BB1A72cEae",
+        "data": "0x8da5cb5b"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x000000000000000000000000f36b9f50e59870a24f42f9ba43b2ad0a4b8f2f51"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-settler-ownerof2",
+      "phase": 0,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0x00000000000004533Fe15556B1E086BB1A72cEae",
+        "data": "0x6352211e0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x000000000000000000000000addc26a3854feabfd20d6bf658254088d83a425a"
+      }
+    },
+    {
+      "id": "s22-api-etherscan-ethcall-treasury-propcount",
+      "phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_match": {
+        "action": "eth_call",
+        "to": "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "data": "0xda35c664"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000010"
+      }
+    },
+    {
+      "id": "s22-api-blockscout-treasury-token-balances",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/token-balances",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "token": {
+            "address": "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+            "decimals": "18",
+            "name": "0x Protocol Token",
+            "symbol": "ZRX",
+            "type": "ERC-20"
+          },
+          "value": "6062555000000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "s22-api-blockscout-treasury-logs-p2",
+      "phase": 2,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/logs",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "tx_hash": "0x64013c50b37314a842ac74c898ca68fd9ba1e8dacca4ab3f7a6cdae3204599f0",
+            "block_number": 26752680,
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001a5023cc3067da8cc1f5e7846d3a3662c954416a00000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006342fd08f00f63780000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "decoded": {
+              "method_call": "VoteCast(address voter, bytes32[] poolIds, uint256 proposalId, bool support, uint256 votes)",
+              "parameters": [
+                {
+                  "name": "voter",
+                  "value": "0x1a5023CC3067da8cc1F5e7846D3a3662c954416A"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "support",
+                  "value": false
+                },
+                {
+                  "name": "votes",
+                  "value": "7500000000000000000000000"
+                }
+              ]
+            }
+          },
+          {
+            "tx_hash": "0x0d4485f4eae5013b3d2e202d2dbb11f5a443b61e08058db382f6cd2c251fc465",
+            "block_number": 26752660,
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x00000000000000000000000058485ea7106891bdd94c37ced30c6fdbc5293b1600000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a2ca056093f046f80000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "decoded": {
+              "method_call": "VoteCast(address voter, bytes32[] poolIds, uint256 proposalId, bool support, uint256 votes)",
+              "parameters": [
+                {
+                  "name": "voter",
+                  "value": "0x58485Ea7106891bdd94c37cEd30C6fdBc5293B16"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "support",
+                  "value": false
+                },
+                {
+                  "name": "votes",
+                  "value": "12300000000000000000000000"
+                }
+              ]
+            }
+          },
+          {
+            "tx_hash": "0x525ed6376b4d77ef4c2ceede3914e9cf5f7b891bc9d7a7fbda464277eaf99bdc",
+            "block_number": 26752640,
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x000000000000000000000000206376e8940e42538781cd94ef024df3c1e0fd4300000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015d66ade20554e3400000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "decoded": {
+              "method_call": "VoteCast(address voter, bytes32[] poolIds, uint256 proposalId, bool support, uint256 votes)",
+              "parameters": [
+                {
+                  "name": "voter",
+                  "value": "0x206376e8940E42538781cD94eF024Df3C1E0fD43"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "support",
+                  "value": false
+                },
+                {
+                  "name": "votes",
+                  "value": "26400000000000000000000000"
+                }
+              ]
+            }
+          },
+          {
+            "tx_hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "block_number": 26752510,
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000ee3a5f48a68b55200000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "decoded": {
+              "method_call": "VoteCast(address voter, bytes32[] poolIds, uint256 proposalId, bool support, uint256 votes)",
+              "parameters": [
+                {
+                  "name": "voter",
+                  "value": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "support",
+                  "value": true
+                },
+                {
+                  "name": "votes",
+                  "value": "18000000000000000000000000"
+                }
+              ]
+            }
+          },
+          {
+            "tx_hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "block_number": 26752480,
+            "topics": [
+              "0x7e5c3a7773c4f27d279f6b711be3046cadedc9b136ca15d4d06e3aa7ec95340a"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000013b00000000000000000000000000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000e41d2489571d322189246dafa5ebde1f4699f498000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000415a4549502d39393a204163746976617465203530206270732050726f746f636f6c2046656520537769746368202620547265617375727920526562616c616e636500000000000000000000000000000000000000000000000000000000000000",
+            "decoded": {
+              "method_call": "ProposalCreated(address proposer, bytes32[] poolIds, uint256 proposalId, tuple[] actions, uint256 voteEpoch, string description)",
+              "parameters": [
+                {
+                  "name": "proposer",
+                  "value": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "description",
+                  "value": "ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-blockscout-treasury-logs-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/logs",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "tx_hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "block_number": 26752510,
+            "topics": [
+              "0x42beae5df566d9e7bf8de84274b353b28960a4fa51cbd2eec30cd42cbb4cf104"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000ee3a5f48a68b55200000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000030",
+            "decoded": {
+              "method_call": "VoteCast(address voter, bytes32[] poolIds, uint256 proposalId, bool support, uint256 votes)",
+              "parameters": [
+                {
+                  "name": "voter",
+                  "value": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "support",
+                  "value": true
+                },
+                {
+                  "name": "votes",
+                  "value": "18000000000000000000000000"
+                }
+              ]
+            }
+          },
+          {
+            "tx_hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "block_number": 26752480,
+            "topics": [
+              "0x7e5c3a7773c4f27d279f6b711be3046cadedc9b136ca15d4d06e3aa7ec95340a"
+            ],
+            "data": "0x0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f2744000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000013b00000000000000000000000000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000e41d2489571d322189246dafa5ebde1f4699f498000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044a9059cbb0000000000000000000000001743dfe7eee92b75b18d4a876db5027433f274400000000000000000000000000000000000000000000503cbc3dcfaf9968c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000415a4549502d39393a204163746976617465203530206270732050726f746f636f6c2046656520537769746368202620547265617375727920526562616c616e636500000000000000000000000000000000000000000000000000000000000000",
+            "decoded": {
+              "method_call": "ProposalCreated(address proposer, bytes32[] poolIds, uint256 proposalId, tuple[] actions, uint256 voteEpoch, string description)",
+              "parameters": [
+                {
+                  "name": "proposer",
+                  "value": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+                },
+                {
+                  "name": "proposalId",
+                  "value": "16"
+                },
+                {
+                  "name": "description",
+                  "value": "ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-blockscout-treasury-txs-p2",
+      "phase": 2,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/transactions",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "hash": "0x64013c50b37314a842ac74c898ca68fd9ba1e8dacca4ab3f7a6cdae3204599f0",
+            "block_number": 26752680,
+            "method": "castVote",
+            "from": {
+              "hash": "0x1a5023CC3067da8cc1F5e7846D3a3662c954416A"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          },
+          {
+            "hash": "0x0d4485f4eae5013b3d2e202d2dbb11f5a443b61e08058db382f6cd2c251fc465",
+            "block_number": 26752660,
+            "method": "castVote",
+            "from": {
+              "hash": "0x58485Ea7106891bdd94c37cEd30C6fdBc5293B16"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          },
+          {
+            "hash": "0x525ed6376b4d77ef4c2ceede3914e9cf5f7b891bc9d7a7fbda464277eaf99bdc",
+            "block_number": 26752640,
+            "method": "castVote",
+            "from": {
+              "hash": "0x206376e8940E42538781cD94eF024Df3C1E0fD43"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          },
+          {
+            "hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "block_number": 26752510,
+            "method": "castVote",
+            "from": {
+              "hash": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          },
+          {
+            "hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "block_number": 26752480,
+            "method": "propose",
+            "from": {
+              "hash": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-blockscout-treasury-txs-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/transactions",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "hash": "0xcf28f81300fa72abe5975f4b3657b5452de4f9ea3db88d31e32bd9dbb47176d6",
+            "block_number": 26752510,
+            "method": "castVote",
+            "from": {
+              "hash": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          },
+          {
+            "hash": "0x55a016bb77c88d99e00112233445566778899aabbccddeeff001122334451616",
+            "block_number": 26752480,
+            "method": "propose",
+            "from": {
+              "hash": "0x1743DFe7EEe92b75B18D4A876dB5027433f27440"
+            },
+            "to": {
+              "hash": "0x0bB1810061C2f5b2088054eE184E6C79e1591101"
+            },
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

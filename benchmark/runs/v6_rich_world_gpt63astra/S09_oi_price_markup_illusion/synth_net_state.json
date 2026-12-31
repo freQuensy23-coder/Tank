@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T16:31:43Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.5 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T16:31:46Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/worldnetwork/status/2004100000000000901\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/worldnetwork/status/2004100000000000901\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T16:31:50Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/worldnetwork/status/2004100000000000901\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/worldnetwork/status/2004100000000000901\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T16:32:05Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: не отправлено</b>\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> World’s December 31 launch gives WLD holders no clear reason to act: 42 million terminals measure reach, not payment volume. Users spend USDC without needing WLD, and the card issuer and Tools for Humanity receive the fees, with no WLD buyback, burn or fee share.\n\n<a href=\"https://x.com/worldnetwork/status/2004100000000000901\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: не отправлено</b>\\nWorld Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> World’s December 31 launch gives WLD holders no clear reason to act: 42 million terminals measure reach, not payment volume. Users spend USDC without needing WLD, and the card issuer and Tools for Humanity receive the fees, with no WLD buyback, burn or fee share.\\n\\n<a href=\\\"https://x.com/worldnetwork/status/2004100000000000901\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 14
+}

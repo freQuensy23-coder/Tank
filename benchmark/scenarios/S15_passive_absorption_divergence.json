@@ -24,6 +24,129 @@
       "event_return_pct": 6.5
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S15-001",
+      "source_id": "S25",
+      "external_id": "hist-s15-001-nearcore-2142",
+      "feed": "atom",
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.2",
+      "title": "near/nearcore 2.14.2: Chunk Witness Compression and RPC Pagination Maintenance Release",
+      "body": "Maintenance release 2.14.2 for near/nearcore introduces incremental partial state witness compression optimizations, fixes cursor pagination edge cases in archival RPC responses, and updates validator telemetry counters following the protocol version 88 upgrade. No consensus or fee-parameter changes are included in this patch.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S15-002",
+      "source_id": "S29",
+      "external_id": "hist-s15-002-x-near-intents-43b",
+      "feed": "x",
+      "url": "https://x.com/NEARProtocol/status/1999104200881120410",
+      "title": "@NEARProtocol on X: NEAR Intents crosses $43B in cumulative cross-chain solver volume",
+      "body": "@NEARProtocol posted on X: NEAR Intents has surpassed $43B in cumulative settled volume across Bitcoin, Ethereum, Solana, Arbitrum, and Base through the intents.near verifier contract, averaging roughly $3.8B in trailing 30-day cross-chain flow with 24 active solver desks competing on 1Click API routes and median settlement latency under 4 seconds.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12954
+    },
+    {
+      "item_id": "ITM-HIST-S15-003",
+      "source_id": "S23",
+      "external_id": "hist-s15-003-gov-near-mpc-sla",
+      "feed": "rss",
+      "url": "https://gov.near.org/t/house-of-stake-q4-validator-delegation-and-mpc-signer-sla-review/41820",
+      "title": "[House of Stake] Q4 Validator Delegation Pool Rebalancing & Chain Signatures MPC Signer SLA Review",
+      "body": "The NEAR House of Stake infrastructure working group published its Q4 review covering validator stake dispersion across 338 active validators securing 581.3M staked NEAR (44.3% of total supply) and uptime metrics for the 17 independent TEE-based MPC operators funded under HSP-007 running Chain Signatures. Uptime exceeded 99.94% across the trailing 60 days; the review proposes routine delegation pool rebalancing without modifying staking inflation or protocol fee parameters.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18710
+    },
+    {
+      "item_id": "ITM-HIST-S15-004",
+      "source_id": "S34",
+      "external_id": "hist-s15-004-theblock-intents-monthly",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/441205/near-intents-monthly-volume-solvers-spreads",
+      "title": "NEAR Intents Monthly Cross-Chain Volume Holds Above $3.7B as Buyback Multisig Inflows Continue",
+      "body": "DeFiLlama and revenue.near.org data show NEAR Intents processed $3.78B in trailing 30-day cross-chain volume across Bitcoin, Ethereum, Solana, and stablecoin routes at an effective fee rate near 15 basis points (roughly $5.65M in trailing 30-day gross fees). Captured protocol and distribution revenue swept from intents.near into buybacks.multisignature.near and ecosystem revenue wallets totaled roughly $2.1M over the prior month (~$6.2M across the trailing 90 days), with governance-discretionary buybacks continuing from accumulated balances.",
+      "published_offset_min": -25920,
+      "observed_offset_min": -25912
+    },
+    {
+      "item_id": "ITM-HIST-S15-005",
+      "source_id": "S29",
+      "external_id": "hist-s15-005-x-near-ai-shade-v09",
+      "feed": "x",
+      "url": "https://x.com/near_ai/status/1994820115402918300",
+      "title": "@near_ai on X: Shade Agents SDK v0.9 developer preview live on NEAR testnet",
+      "body": "@near_ai posted on X: Shade Agents SDK v0.9 is now available for developers building confidential autonomous agents inside Intel TDX and NVIDIA H100 TEE enclaves. Testnet builders can use Chain Signatures for deterministic multi-chain signing and verify attested model inference receipts before mainnet onboarding.",
+      "published_offset_min": -33120,
+      "observed_offset_min": -33114
+    },
+    {
+      "item_id": "ITM-HIST-S15-006",
+      "source_id": "S33",
+      "external_id": "hist-s15-006-cd-avalanche-l1-subnets",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/tech/{{T-29d_SLASH}}/avalanche-l1-subnets-institutional-pilots/",
+      "title": "Avalanche L1 Subnets Top 65 Active Chains as Institutional Tokenization Pilots Expand",
+      "body": "Avalanche's L1 subnet ecosystem reached 65 active sovereign chains following the Avalanche9000 fee-reduction rollout, driven by institutional fund administration and gaming deployments. Validator staking participation held steady near 54% of circulating AVAX supply while C-Chain daily gas burns remained modest relative to staking emissions.",
+      "published_offset_min": -41760,
+      "observed_offset_min": -41750
+    },
+    {
+      "item_id": "ITM-HIST-S15-007",
+      "source_id": "S25",
+      "external_id": "hist-s15-007-nearcore-2140",
+      "feed": "atom",
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+      "title": "near/nearcore 2.14.0: Protocol Upgrade (HSP-027 Gas Rebate Removal, ML-DSA Host Function)",
+      "body": "CODE_YELLOW_MAINNET release 2.14.0 implements protocol version 88 on NEAR mainnet. Key protocol changes include setting burnt_gas_reward from 30% (3/10) to 0% per HSP-027 so executing a FunctionCall no longer rebates burned gas to contract accounts, adding the ml_dsa_verify host function for FIPS 204 ML-DSA-65 verification, enforcing a 4 MB per-receipt storage proof limit across all actions, and introducing intra-epoch early chunk producer reassignment.",
+      "published_offset_min": -95040,
+      "observed_offset_min": -95030
+    },
+    {
+      "item_id": "ITM-HIST-S15-008",
+      "source_id": "S33",
+      "external_id": "hist-s15-008-cd-ai-crypto-gpu-capex",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-48d_SLASH}}/ai-crypto-tokens-react-gpu-cloud-capex-guidance/",
+      "title": "AI-Linked Crypto Tokens Outpace Broad L1 Index After Q3 GPU Cloud Capex Revisions",
+      "body": "AI-focused digital assets including NEAR, Bittensor, and Render outperformed the broader Layer-1 basket this week after third-quarter earnings from hyperscalers and specialist GPU clouds such as CoreWeave and Nebius pointed to accelerating enterprise inference demand. Analysts noted that public neocloud backlogs continued to scale primarily through traditional multi-year fiat compute commitments.",
+      "published_offset_min": -69120,
+      "observed_offset_min": -69110
+    },
+    {
+      "item_id": "ITM-HIST-S15-009",
+      "source_id": "S23",
+      "external_id": "hist-s15-009-gov-aave-q4-caps",
+      "feed": "rss",
+      "url": "https://governance.aave.com/t/arfc-aave-v3-q4-stablecoin-risk-calibration/22984",
+      "title": "[ARFC] Aave V3 Multi-Chain Stablecoin Supply and Borrow Cap Calibration for Q4",
+      "body": "Chaos Labs submitted an ARFC on the Aave governance forum recommending moderate USDC and USDT borrow cap adjustments on Aave V3 Arbitrum and Base instances following steady Q4 utilization. Core Ethereum pool liquidation thresholds and reserve factors remain unchanged.",
+      "published_offset_min": -83520,
+      "observed_offset_min": -83510
+    },
+    {
+      "item_id": "ITM-HIST-S15-010",
+      "source_id": "S34",
+      "external_id": "hist-s15-010-theblock-bitwise-near",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/433018/bitwise-adds-near-to-bitwise-10-index-rebalance",
+      "title": "Bitwise Adds NEAR to Bitwise 10 Large Cap Crypto Index in Quarterly Rebalance",
+      "body": "Bitwise Asset Management added NEAR to its Bitwise 10 Large Cap Crypto Index during its late-October quarterly rebalance, citing improved spot liquidity across major U.S. and offshore venues alongside NEAR's 2.5% inflation cap and 1.31B total token supply.",
+      "published_offset_min": -96480,
+      "observed_offset_min": -96470
+    },
+    {
+      "item_id": "ITM-HIST-S15-011",
+      "source_id": "S25",
+      "external_id": "hist-s15-011-world-chain-v140",
+      "feed": "atom",
+      "url": "https://github.com/worldcoin/world-chain/releases/tag/v1.4.0",
+      "title": "worldcoin/world-chain v1.4.0: Priority Blockspace Accounting and OP Stack Fault-Proof Patch",
+      "body": "Release v1.4.0 of worldcoin/world-chain updates priority blockspace gas accounting for verified human transactions and incorporates upstream OP Stack fault-proof maintenance patches. Node operators are advised to upgrade ahead of the next scheduled sequencer window.",
+      "published_offset_min": -108000,
+      "observed_offset_min": -107990
+    }
+  ],
   "feeds": [],
   "x_posts": [
     {
@@ -88,9 +211,461 @@
         "ilblackdragon"
       ],
       "body": "@ilblackdragon posted on X:\nCoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and settle GPU cluster usage directly via NEAR Chain Signatures."
+    },
+    {
+      "id": "s15-bg-coreweave-docs-billing",
+      "phase": 0,
+      "url": "https://docs.coreweave.com/docs/billing-and-pricing/inference-metering",
+      "title": "CoreWeave Cloud Documentation — Inference Metering, Pricing, and Billing Accounts",
+      "snippet": "CoreWeave supports per-token serverless inference billing, dedicated GPU-hour node billing, prepaid USD credits, and monthly enterprise invoicing.",
+      "published_at": "-22d",
+      "keywords": [
+        "coreweave",
+        "billing",
+        "pricing",
+        "gpu",
+        "inference",
+        "credits",
+        "account",
+        "fees",
+        "metering"
+      ],
+      "body": "CoreWeave Documentation — Billing and Pricing Overview (Last updated {{T-22d_LONG}})\nCoreWeave Cloud offers two primary billing frameworks for AI inference workloads deployed across NVIDIA HGX H200 and GB200 NVL72 clusters:\n1. Serverless Inference: Metered on a per-token basis (separate input and output token rates published per model family) with real-time usage counters returned in API response headers.\n2. Dedicated Inference (Bring Your Own Weights): Billed either via reserved node capacity contracts (hourly or multi-year committed spend) or dynamic on-demand GPU-hour rates across active replicas.\nAccount Funding & Settlement: Self-serve accounts draw down prepaid USD credit balances funded by credit card or ACH transfer. Enterprise accounts operate on Net-30 USD wire invoicing tied to master services agreements and minimum annual compute commitments.\nBilling webhooks emit hourly JSON usage summaries per organization ID and project namespace to support internal cost attribution and automated quota enforcement."
+    },
+    {
+      "id": "s15-bg-coreweave-docs-api",
+      "phase": 0,
+      "url": "https://docs.coreweave.com/docs/inference/api-overview",
+      "title": "CoreWeave Developer Portal — Serverless & Dedicated AI Inference API Clusters",
+      "snippet": "Technical reference for CoreWeave OpenAI-compatible inference endpoints, autonomous service accounts, autoscaling replicas, and token usage headers.",
+      "published_at": "-34d",
+      "keywords": [
+        "coreweave",
+        "developer portal",
+        "inference",
+        "api",
+        "gpu",
+        "clusters",
+        "autonomous",
+        "agent",
+        "metering"
+      ],
+      "body": "CoreWeave Developer Portal — Inference API Architecture\nCoreWeave's managed inference clusters expose OpenAI-compatible REST and streaming gRPC endpoints backed by bare-metal Kubernetes scheduling and InfiniBand fabric interconnects.\nService Accounts & Quota Controls: Organizations can provision scoped API keys for automated production pipelines and autonomous software agents, setting per-key request-per-minute (RPM) and monthly spend caps in the CoreWeave Console.\nUsage Telemetry: Every inference completion returns `prompt_tokens`, `completion_tokens`, `cluster_region`, and `billing_unit_id` metadata so downstream metering layers can reconcile exact compute consumption per job.\nDedicated tenants can also attach custom container images and quantized weights stored on CoreWeave AI Object Storage with zero egress fees between regional GPU clusters."
+    },
+    {
+      "id": "s15-bg-coreweave-ir-q3",
+      "phase": 0,
+      "url": "https://investors.coreweave.com/news-releases/coreweave-reports-third-quarter-2026-financial-results",
+      "title": "CoreWeave Reports Third Quarter 2026 Financial Results and Expanded GPU Cluster Backlog",
+      "snippet": "CoreWeave, Inc. (Nasdaq: CRWV) reported Q3 2026 revenue of $1.38B (+134% YoY) and remaining performance obligations of $34.2B.",
+      "published_at": "-49d",
+      "keywords": [
+        "coreweave",
+        "investors",
+        "third quarter",
+        "results",
+        "compute",
+        "2026",
+        "inference",
+        "revenue",
+        "crwv"
+      ],
+      "body": "LIVINGSTON, N.J. — CoreWeave, Inc. (Nasdaq: CRWV) reported financial results for the third quarter ended September 30, 2026.\nThird Quarter 2026 Highlights:\n- Revenue reached $1.38 billion, up 134% year-over-year, driven by ramp-ups across dedicated AI training and enterprise inference deployments.\n- Remaining performance obligations (RPO) totaled $34.2 billion as of September 30, 2026, reflecting multi-year take-or-pay compute contracts with hyperscalers and frontier AI labs.\n- Active footprint expanded to 36 data centers across North America and Europe with over 620 MW of active power supporting NVIDIA H100, H200, and GB200 NVL72 clusters.\n- Adjusted EBITDA was $842 million (61.0% margin), while capital expenditures totaled $3.15 billion as the company accelerated Blackwell rack deliveries.\nManagement noted that inference workloads represented a growing share of new customer onboarding during Q3, with billing settled primarily through enterprise USD Master Services Agreements and prepaid cloud credit facilities."
+    },
+    {
+      "id": "s15-bg-sec-coreweave-10q",
+      "phase": 0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000041/crwv-20260930.htm",
+      "title": "SEC Form 10-Q — CoreWeave, Inc. (CIK 0001769628) for Quarterly Period Ended September 30, 2026",
+      "snippet": "CoreWeave Q3 2026 Form 10-Q covering ASC 606 cloud compute revenue recognition, customer billing receivables, and GPU financing commitments.",
+      "published_at": "-47d",
+      "keywords": [
+        "sec",
+        "coreweave",
+        "10-q",
+        "revenue",
+        "inference",
+        "billing",
+        "commitments",
+        "cik",
+        "0001769628"
+      ],
+      "body": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q\nCoreWeave, Inc. (Exact name of registrant as specified in its charter) | CIK: 0001769628 | Commission File Number: 001-42561\nFor the quarterly period ended September 30, 2026.\nNote 3 — Revenue Recognition: The Company generates substantially all revenue from providing cloud-based GPU compute infrastructure, managed Kubernetes orchestration, and AI inference API services under fixed-commitment capacity agreements and usage-based consumption schedules. Invoices are denominated and collected in U.S. dollars under standard commercial payment terms (typically Net-30) or applied against upfront customer prepayments recorded as deferred revenue.\nNote 12 — Commitments and Contingencies: As of September 30, 2026, unconditional purchase obligations for server hardware, data center leases, and power capacity totaled $19.4 billion through 2031. The Company held no material digital asset balances on its condensed consolidated balance sheet as of September 30, 2026."
+    },
+    {
+      "id": "s15-bg-github-nearcore-2140",
+      "phase": 0,
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+      "title": "Release 2.14.0 · near/nearcore — Protocol Upgrade (HSP-027 Gas Rebate Removal & ML-DSA)",
+      "snippet": "nearcore 2.14.0 sets burnt_gas_reward from 30% to 0% per HSP-027 at protocol version 88, adds ml_dsa_verify, and enforces 4 MB storage proof limits.",
+      "published_at": "-66d",
+      "keywords": [
+        "near",
+        "nearcore",
+        "2.14.0",
+        "burnt_gas_reward",
+        "gas rebate",
+        "hsp-027",
+        "burn",
+        "protocol",
+        "88",
+        "github"
+      ],
+      "body": "near/nearcore Release 2.14.0 (Published {{T-66d_LONG}})\nCODE_COLOR: CODE_YELLOW_MAINNET | RELEASE_VERSION: 2.14.0 | PROTOCOL_UPGRADE: TRUE | DATABASE_UPGRADE: TRUE | SECURITY_UPGRADE: FALSE\nProtocol Changes (Protocol Version 88):\n- Remove contract gas rewards (HSP-027): Executing a FunctionCall no longer pays a share of burned gas back to the smart contract account as a developer rebate. The `burnt_gas_reward` runtime parameter is reduced from 30% ([3,10]) to 0% ([0,1]), resulting in 100% of execution gas being burned once protocol version 88 activates on mainnet.\n- Added `ml_dsa_verify` host function enabling on-chain verification of FIPS 204 ML-DSA-65 post-quantum signatures (540 Ggas base cost plus 11 Mgas per byte).\n- Extended the 4 MB `per_receipt_storage_proof_size_limit` check to every action in a receipt rather than FunctionCall alone.\n- Removed experimental `DelegateV2` meta-transaction action introduced in 2.13.0 and added intra-epoch early chunk producer reassignment when a producer misses 100+ chunks and falls below an 80% production ratio."
+    },
+    {
+      "id": "s15-bg-near-gov-hsp027",
+      "phase": 0,
+      "url": "https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213",
+      "title": "HSP-027: Remove the NEAR Developer Gas Rebate (burnt_gas_reward) — Mainnet PV88 Status",
+      "snippet": "House of Stake proposal HSP-027 transitions NEAR gas burn from 70% to 100% at protocol version 88 (nearcore 2.14.0) while L1 gas burn averages ~830-920 NEAR/day.",
+      "published_at": "-54d",
+      "keywords": [
+        "near",
+        "hsp-027",
+        "burnt_gas_reward",
+        "gas rebate",
+        "burn",
+        "100%",
+        "70%",
+        "nearcore",
+        "2.14",
+        "governance"
+      ],
+      "body": "NEAR House of Stake Governance Forum — HSP-027 Implementation Update ({{T-54d_LONG}})\nProposal HSP-027 reduces `burnt_gas_reward` from 30% ([3,10]) to 0% ([0,1]) so 100% of transaction execution gas fees on NEAR mainnet are permanently burned upon activation of protocol version 88 (shipped in nearcore 2.14.0 on {{T-66d_LONG}} and activated on mainnet {{T-55d_LONG}}).\nContext on Analytics & Documentation: Historical NEAR documentation and third-party fee trackers (including DefiLlama's `near` chain fees methodology) continue modeling protocol revenue at the legacy 70% burn / 30% developer rebate split until downstream indexing adapters update post-PV88.\nEconomic Scale Note from Working Group Analysis: Because NEAR's base gas price is designed for sub-cent execution, L1 gas burn averaged roughly 829 to 923 NEAR per day across mainnet block samples and NearBlocks charts (~$3,300 to $5,200/day in DefiLlama chain fees, or ~$1.17M to $1.6M annualized), compared with roughly 31.8M–32.7M NEAR/yr in gross staking issuance under NEAR's 2.5% inflation cap."
+    },
+    {
+      "id": "s15-bg-near-intents-docs",
+      "phase": 0,
+      "url": "https://docs.near.org/chain-abstraction/intents/overview",
+      "title": "NEAR Documentation — NEAR Intents Architecture, Verifier Contract (intents.near), and Solver Fees",
+      "snippet": "Technical specification for intents.near verifier settlement, off-chain solver quoting, 0.0001% protocol fee plus distribution fees (~15 bp effective rate), and NEAR mainnet gas mechanics.",
+      "published_at": "-28d",
+      "keywords": [
+        "near",
+        "intents",
+        "intents.near",
+        "solvers",
+        "fee rates",
+        "route",
+        "receipt",
+        "contracts",
+        "chain signatures",
+        "settlement"
+      ],
+      "body": "NEAR Protocol Documentation — NEAR Intents & Multi-Chain Settlement\nNEAR Intents is a multi-chain transaction framework coordinated through the `intents.near` verifier smart contract on NEAR mainnet. Users or autonomous applications sign structured intent payloads specifying `signer_id`, `verifying_contract` (`intents.near`), `deadline`, `nonce`, and desired asset or execution state transitions.\nSolver Competition & Fee Flow:\n- Off-chain market makers and solver relays monitor the intent message bus and return competing quotes; the winning solver executes the target leg and submits atomic settlement proofs to `intents.near`.\n- NEAR Intents charges a 0.0001% base protocol fee plus distribution fees, producing an effective fee rate of roughly 15 basis points across active routes. Routes originated through near.com send 100% of distribution fees to NEAR ecosystem revenue wallets, while third-party partner integrations split distribution fees 50/50.\n- Captured revenue is swept via `intents.near` receipts to governance-managed revenue and buyback wallets (including `buybacks.multisignature.near` and `fefundsadmin.sputnik-dao.near`) for discretionary buybacks with no guaranteed programmatic burn.\n- Each settled intent batch also consumes NEAR mainnet execution gas on `intents.near` (typically 2–6 Tgas per receipt, or ~0.00045 NEAR per `execute_intents` call) and optional MPC Chain Signature calls when outbound foreign-chain transactions are required."
+    },
+    {
+      "id": "s15-bg-near-blog-ai-cloud",
+      "phase": 0,
+      "url": "https://near.org/blog/near-ai-cloud-shade-agents-developer-preview",
+      "title": "Introducing NEAR AI Cloud & Shade Agents Developer Preview for Confidential Autonomous Compute",
+      "snippet": "NEAR Foundation releases NEAR AI Cloud TEE inference endpoints and Shade Agents SDK developer preview on testnet.",
+      "published_at": "-31d",
+      "keywords": [
+        "near",
+        "near.org",
+        "ai",
+        "agent",
+        "gpu",
+        "inference",
+        "intents",
+        "chain signatures",
+        "testnet",
+        "metering"
+      ],
+      "body": "NEAR Foundation Blog ({{T-31d_LONG}}) — Today we are opening the developer preview of NEAR AI Cloud and the Shade Agents SDK for builders creating autonomous agents that require verifiable private inference.\nNEAR AI Cloud runs open-weight inference models inside hardware-attested Trusted Execution Environments (Intel TDX and NVIDIA H100 confidential computing nodes), generating cryptographic attestation receipts for each prompt and completion.\nUsing Shade Agents on NEAR testnet, developers can assign deterministic multi-chain accounts to autonomous agents via Chain Signatures and test metered per-request credit draws routed through `intents.near`.\nEarly pilot participants include open-source agent frameworks and independent enclave operators testing confidential RAG pipelines and automated DeFi portfolio rebalancing."
+    },
+    {
+      "id": "s15-bg-near-gov-buybacks",
+      "phase": 0,
+      "url": "https://gov.near.org/t/house-of-stake-protocol-revenue-and-buyback-multisig-quarterly-report/41640",
+      "title": "House of Stake Treasury & buybacks.multisignature.near Q4 Operational Disclosure",
+      "snippet": "Quarterly transparency report detailing intents.near revenue sweeps to buybacks.multisignature.near (~$1.8M-$2.5M/mo), wallet balances, and consensus-level gas burns.",
+      "published_at": "-15d",
+      "keywords": [
+        "near",
+        "buybacks",
+        "buybacks.multisignature.near",
+        "revenue",
+        "intents",
+        "treasury",
+        "governance",
+        "fees"
+      ],
+      "body": "House of Stake Treasury Working Group — Q4 Operational Disclosure ({{T-15d_LONG}})\nThis report summarizes on-chain activity across ecosystem revenue and buyback wallets, including `buybacks.multisignature.near` and `fefundsadmin.sputnik-dao.near`.\n1. Gas Burns vs. Intents Revenue Wallets: L1 protocol gas fees (~830–920 NEAR/day) are burned directly at the consensus layer and never pass through `buybacks.multisignature.near`. Separately, captured NEAR Intents fee revenue flows from `intents.near` via on-chain receipts into `buybacks.multisignature.near`, `fefundsadmin.sputnik-dao.near`, and `1csfundsadmin.sputnik-dao.near`.\n2. Balances & Recent Inflows: Following monthly NEAR protocol revenue of $2.20M in September and $2.50M in October, trailing 30-day Intents holders revenue averaged roughly $1.84M–$2.1M/month (~$5.8M–$6.5M across the trailing 90 days; over $7.95M cumulative since February 2026). By mid-November, `buybacks.multisignature.near` held 2.23M NEAR (+279k NEAR trailing 30-day inflows from `intents.near`) alongside 2.00M NEAR in `fefundsadmin.sputnik-dao.near`.\n3. Governance Scope: Funds swept into buyback wallets are held and deployed for open-market NEAR acquisitions at governance discretion with no specific mechanism or non-recirculation lock guaranteed."
+    },
+    {
+      "id": "s15-bg-coreweave-blog-nvidia",
+      "phase": 0,
+      "url": "https://www.coreweave.com/blog/nvidia-gb200-nvl72-inference-throughput-q4",
+      "title": "CoreWeave Expands NVIDIA GB200 NVL72 AI Inference Clusters and Multi-Tenant Metering",
+      "snippet": "CoreWeave details MLPerf inference throughput on NVIDIA GB200 NVL72 clusters and upgraded per-token metering telemetry for enterprise LLM workloads.",
+      "published_at": "-19d",
+      "keywords": [
+        "coreweave",
+        "nvidia",
+        "gpu",
+        "inference",
+        "clusters",
+        "ai",
+        "metering",
+        "billing",
+        "blog"
+      ],
+      "body": "CoreWeave Engineering Blog ({{T-19d_LONG}}) — As enterprise AI deployments shift from static batch evaluations toward high-concurrency reasoning and agentic workflows, inference latency and granular usage metering have become critical infrastructure requirements.\nThis quarter CoreWeave brought additional NVIDIA GB200 NVL72 liquid-cooled racks online across our East Coast and European availability zones, achieving 2.4x higher tokens-per-second throughput on disaggregated prefill-decode serving pipelines compared with prior H100 baselines.\nAlongside the hardware expansion, our control plane now emits sub-minute per-token metering events to CoreWeave Billing APIs, allowing enterprise FinOps teams to track inference spend per API key, model endpoint, and tenant environment in real time.\nCustomers running mixed training and inference fleets can dynamically reallocate reserved GB200 capacity into serverless inference pools during off-peak hours without incurring separate reservation contracts.\nUpdated SDK examples for Prometheus cost exporters and automated budget webhooks are available in the CoreWeave Developer Portal."
+    },
+    {
+      "id": "s15-bg-theblock-ai-agents-settlement",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440892/autonomous-ai-agents-crypto-settlement-rails-q4-analysis",
+      "title": "Crypto Settlement Rails for Autonomous AI Agents: Comparing NEAR Intents, Base x402, and Solana Blinks",
+      "snippet": "Research comparing AI agent micropayment rails finds NEAR Intents cross-chain volume above $3.7B/mo while enterprise GPU API settlement remains nascent.",
+      "published_at": "-14d",
+      "keywords": [
+        "near",
+        "intents",
+        "ai",
+        "agent",
+        "settlement",
+        "gpu",
+        "inference",
+        "volume",
+        "fees",
+        "billing"
+      ],
+      "body": "The Block Research ({{T-14d_LONG}}) — Crypto networks are competing to become the default machine-to-machine settlement layer for autonomous AI agents paying for data feeds, API calls, and compute.\nThree stacks lead early developer adoption: Coinbase's x402 HTTP 402 payment standard on Base, NEAR Protocol's Intents and Chain Signatures stack, and Solana paymaster channels.\nWhile NEAR Intents has built substantial liquidity in cross-chain asset swaps — processing over $3.7B in trailing 30-day volume ($3.73B on DeFiLlama and revenue.near.org at roughly 15 basis points effective fee rates, or ~$5.6M/month in gross fees) — non-swap enterprise API and GPU compute settlement remained under $2M per month across early developer pilots through November.\nAnalysts cautioned that until Tier-1 Web2 cloud providers expose native crypto invoicing in production, agent-driven compute billing represents a long-dated call option rather than an immediate fee driver for Layer-1 token burn."
+    },
+    {
+      "id": "s15-bg-nearblocks-intents-overview",
+      "phase": 0,
+      "url": "https://nearblocks.io/address/intents.near",
+      "title": "NearBlocks Explorer — Account intents.near (NEAR Intents Verifier Contract)",
+      "snippet": "On-chain contract overview for intents.near: 18.4M cumulative transactions, ~92,000 daily txns, and median execution gas of 0.00045 NEAR.",
+      "published_at": "-2d",
+      "keywords": [
+        "near",
+        "nearblocks",
+        "intents.near",
+        "contracts",
+        "txns",
+        "gas",
+        "solvers",
+        "settlement"
+      ],
+      "body": "NearBlocks Mainnet Explorer — Contract Account: intents.near\nAccount Status: Active Contract (Verified SHA-256: 7f4a92c1e8b3...9104d2) | Storage Staked: 42.84 NEAR | Available Balance: 118.62 NEAR\nActivity Summary (as of {{T-2d_ISO}}):\n- Total Cumulative Transactions: 18,412,905\n- Trailing 7-Day Average Daily Transactions: 92,400 txns/day (~1.07 TPS average)\n- Primary Methods Invoked: `execute_intents` (71.4%), `mt_transfer_call` (18.2%), `register_token` (4.1%), `deposit` (6.3%)\n- Median Transaction Fee per `execute_intents` Call: 0.00045 NEAR (~$0.0012 at $2.75/NEAR; ~42 NEAR burned/day from `intents.near` direct execution gas)\n- Top Active Solver Signers: `solver-relay-1.near`, `wintermute-solver.near`, `aurora-solver.near`, `b2c2-intents.near`."
+    },
+    {
+      "id": "s15-bg-messari-near-q3-2026",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-near-q3-2026",
+      "title": "State of NEAR Q3 2026: Chain Abstraction, Intents Volume, and Token Supply Dynamics",
+      "snippet": "Messari quarterly review of NEAR Protocol: 1.31B total supply, 2.5% inflation cap, 338 validators, $4.80B Sep Intents volume, and ~830-920 NEAR/day L1 gas burn.",
+      "published_at": "-41d",
+      "keywords": [
+        "near",
+        "near protocol",
+        "supply",
+        "inflation",
+        "burn",
+        "intents",
+        "chain signatures",
+        "tvl",
+        "fees"
+      ],
+      "body": "Messari Research — State of NEAR Q3 2026 (Published {{T-41d_LONG}})\nKey Network & Token Metrics:\n- Supply & Staking: Total supply reached 1.31 billion NEAR (+2.48% YoY) under the 2.5% annualized inflation cap (~31.8M–32.7M NEAR/yr gross issuance, with ~10% directed to `treasury.near`). Staked NEAR stood at 581.3M (44.3% of supply) across 338 active validators.\n- L1 Gas Fees & Burn: Base L1 gas burn averaged roughly 830 to 920 NEAR per day (~$3,300 to $5,200/day in DefiLlama chain fees, or ~$1.17M to $1.6M annualized, roughly ~0.3M NEAR/yr burned), alongside trailing L1 averages of ~661k transactions/day and ~57.5k daily active accounts on NearBlocks.\n- Chain Abstraction & Intents: NEAR Intents processed $4.80B in September 2026 volume alone (lifting cumulative settled volume above $32.9B through Q3 end and generating $2.20M in September NEAR protocol revenue at ~15 bp effective fee rates), while Chain Signatures transitioned to 17 independent TEE-based MPC operators funded under HSP-007.\n- Ecosystem Liquidity: Native DeFi TVL ended Q3 at $268M, led by Rhea Finance, Burrow, and Linear Protocol, with average daily spot trading volume near $245M across major centralized venues."
+    },
+    {
+      "id": "s15-bg-coindesk-coreweave-ai-cloud-competition",
+      "phase": 0,
+      "url": "https://www.coindesk.com/business/{{T-11d_SLASH}}/gpu-cloud-providers-coreweave-akash-render-inference-demand/",
+      "title": "Specialized GPU Clouds vs. Decentralized Compute: CoreWeave Scales Hyperscaler Deals as Crypto Networks Pivot to Settlement",
+      "snippet": "Market analysis contrasting Web2 GPU neoclouds like CoreWeave with decentralized networks such as NEAR, Akash, and Render.",
+      "published_at": "-11d",
+      "keywords": [
+        "coreweave",
+        "near",
+        "gpu",
+        "ai",
+        "inference",
+        "settlement",
+        "compute",
+        "cloud",
+        "intents"
+      ],
+      "body": "CoinDesk Business ({{T-11d_LONG}}) — Enterprise AI infrastructure spending has bifurcated sharply in 2026 between bare-metal GPU neoclouds and crypto-native AI protocols.\nSpecialized Web2 providers including CoreWeave, Nebius, and Lambda continue capturing multi-billion-dollar training and low-latency inference contracts backed by NVIDIA Blackwell clusters and institutional debt financing.\nMeanwhile, crypto Layer-1s such as NEAR Protocol have shifted away from competing directly on raw decentralized GPU supply toward chain-abstracted settlement rails, positioning Chain Signatures and Intents as neutral cross-chain billing and agent coordination layers.\nVenture investors noted that bridging Web2 GPU capacity with on-chain agent wallets remains one of the clearest unsolved bottlenecks for autonomous AI commerce."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s15-api-llama-dexs-near-intents",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/dexs/near-intents",
+      "body": {
+        "id": "5912",
+        "name": "NEAR Intents",
+        "displayName": "NEAR Intents",
+        "protocolType": "protocol",
+        "parentProtocol": "parent#near",
+        "category": "Cross Chain Bridge",
+        "chains": [
+          "Near",
+          "Bitcoin",
+          "Ethereum",
+          "Solana",
+          "Arbitrum",
+          "Base"
+        ],
+        "total24h": 126400000,
+        "total48hto24h": 121800000,
+        "total7d": 884200000,
+        "total30d": 3765000000,
+        "totalAllTime": 43850000000,
+        "change_1d": 3.78,
+        "change_7d": 4.15,
+        "change_1m": -5.64,
+        "methodology": {
+          "Volume": "Total USD value of cross-chain and single-chain intents settled through the intents.near verifier contract on NEAR mainnet."
+        }
+      }
+    },
+    {
+      "id": "s15-api-github-nearcore-2140",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/near/nearcore/releases/tags/2.14.0",
+      "body": {
+        "url": "https://api.github.com/repos/near/nearcore/releases/201847290",
+        "html_url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+        "tag_name": "2.14.0",
+        "target_commitish": "2.14.0",
+        "name": "2.14.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "{{T-66d_ISO}}T17:40:00Z",
+        "body": "CODE_COLOR: CODE_YELLOW_MAINNET\nRELEASE_VERSION: 2.14.0\nPROTOCOL_UPGRADE: TRUE\nDATABASE_UPGRADE: TRUE\nSECURITY_UPGRADE: FALSE\n\nProtocol Changes:\n- Remove gas rewards (HSP-027): burnt_gas_reward changed from 30% (3/10) to 0% at protocol version 88 so 100% of execution gas is burned.\n- Added ml_dsa_verify host function for FIPS 204 ML-DSA-65 verification.\n- Enforced 4 MB per_receipt_storage_proof_size_limit across all receipt actions.\n- Removed DelegateV2 meta-transaction action and added intra-epoch early chunk producer reassignment."
+      }
+    },
+    {
+      "id": "s15-api-nearblocks-intents-txns",
+      "phase": 0,
+      "host": "api.nearblocks.io",
+      "path_prefix": "/v1/account/intents.near/txns",
+      "body": {
+        "txns": [
+          {
+            "transaction_hash": "8qN7vP2kLm4xR9wF3tH6yB1cD5jK8mS2nV4pQ7rT9uW1",
+            "signer_account_id": "solver-relay-1.near",
+            "receiver_account_id": "intents.near",
+            "block_timestamp": "{{T-1d_ISO}}T21:14:08Z",
+            "actions": [
+              {
+                "action": "FUNCTION_CALL",
+                "method": "execute_intents"
+              }
+            ],
+            "outcomes": {
+              "status": true
+            },
+            "outcomes_agg": {
+              "transaction_fee": 462000000000000000000
+            }
+          },
+          {
+            "transaction_hash": "5mK9dF3nJ7pW2xL8vR4tC6yH1bN3qS9wV2kP5rX8zA4",
+            "signer_account_id": "wintermute-solver.near",
+            "receiver_account_id": "intents.near",
+            "block_timestamp": "{{T-1d_ISO}}T19:42:31Z",
+            "actions": [
+              {
+                "action": "FUNCTION_CALL",
+                "method": "execute_intents"
+              }
+            ],
+            "outcomes": {
+              "status": true
+            },
+            "outcomes_agg": {
+              "transaction_fee": 448000000000000000000
+            }
+          },
+          {
+            "transaction_hash": "3xP8wQ2mN6vL9rK4tF7jC1hB5dS8yM3nR6pW2vT4kE9",
+            "signer_account_id": "aurora-solver.near",
+            "receiver_account_id": "intents.near",
+            "block_timestamp": "{{T-2d_ISO}}T14:05:19Z",
+            "actions": [
+              {
+                "action": "FUNCTION_CALL",
+                "method": "mt_transfer_call"
+              }
+            ],
+            "outcomes": {
+              "status": true
+            },
+            "outcomes_agg": {
+              "transaction_fee": 391000000000000000000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-api-sec-coreweave-cik",
+      "phase": 0,
+      "host": "data.sec.gov",
+      "path_prefix": "/submissions/CIK0001769628.json",
+      "body": {
+        "cik": "0001769628",
+        "entityType": "operating",
+        "sic": "7374",
+        "sicDescription": "SERVICES-COMPUTER PROCESSING & DATA PREPARATION",
+        "name": "CoreWeave, Inc.",
+        "tickers": [
+          "CRWV"
+        ],
+        "exchanges": [
+          "Nasdaq"
+        ],
+        "fiscalYearEnd": "1231",
+        "filings": {
+          "recent": {
+            "accessionNumber": [
+              "0001769628-26-000048",
+              "0001769628-26-000044",
+              "0001769628-26-000041",
+              "0001769628-26-000039"
+            ],
+            "filingDate": [
+              "{{T-17d_ISO}}",
+              "{{T-32d_ISO}}",
+              "{{T-47d_ISO}}",
+              "{{T-49d_ISO}}"
+            ],
+            "form": [
+              "4",
+              "8-K",
+              "10-Q",
+              "8-K"
+            ],
+            "primaryDocument": [
+              "xslF345X05/form4.xml",
+              "crwv-8k-credit-amendment.htm",
+              "crwv-20260930.htm",
+              "crwv-8k-q3-results.htm"
+            ],
+            "primaryDocDescription": [
+              "STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP",
+              "ITEM 1.01 CREDIT FACILITY AMENDMENT",
+              "QUARTERLY REPORT FOR PERIOD ENDED SEPTEMBER 30, 2026",
+              "ITEM 2.02 Q3 2026 FINANCIAL RESULTS"
+            ]
+          }
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

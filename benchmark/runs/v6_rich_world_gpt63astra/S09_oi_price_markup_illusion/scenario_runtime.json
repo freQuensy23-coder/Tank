@@ -1,0 +1,676 @@
+{
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "name": "World (WLD) Retail Payments Launch — Zero Token Capture & OI Price-Markup Illusion",
+  "category": "CAPTURE_AND_OI_TRAP",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "World officially launches 'World Pay' across 42M retail POS terminals via Stripe/Visa rails. Double trap: (1) World Pay settles USDC/fiat with ZERO direct fee/burn for WLD (P5 / L4), AND (2) ClickHouse shows WLD +11.2% and USD OI +12%, while NATIVE OI in WLD units is flat (+0.5%) — pure PRICE_MARKUP, not new leverage (P6 / L2)!",
+  "active_tokens": [
+    "world:WLD"
+  ],
+  "routing_keywords": [
+    "world",
+    "wld",
+    "world pay",
+    "terminals",
+    "stripe",
+    "visa"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "world:WLD",
+      "regime": "oi_price_markup",
+      "base_price": 0.88,
+      "event_return_pct": 11.2
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S09-001",
+      "source_id": "S29",
+      "external_id": "x-world-chain-50m-sponsored-ops",
+      "url": "https://x.com/world_chain_/status/2003100000000009001",
+      "title": "@world_chain_: World Chain passes 50 million ETH-sponsored verified human transactions",
+      "body": "@world_chain_ posted on X (December 24, 2026): World Chain has now processed over 50 million gas-sponsored user operations for World ID-verified wallets since mainnet launch. Priority blockspace remains reserved for verified humans while L2 transaction fees continue to settle in ETH on the OP Superchain.",
+      "published_offset_min": -10080,
+      "observed_offset_min": -10075
+    },
+    {
+      "item_id": "ITM-HIST-S09-002",
+      "source_id": "S33",
+      "external_id": "coindesk-altcoin-perp-liquidity-wrap-s09",
+      "url": "https://www.coindesk.com/markets/2026/12/20/year-end-altcoin-perps-funding-open-interest-wrap/",
+      "title": "Year-End Derivatives Wrap: Altcoin Perpetual Funding Moderates as Spot Volumes Thin",
+      "body": "CoinDesk (December 20, 2026) — Perpetual futures funding rates across mid-cap digital assets cooled over the past week as market makers reduced year-end inventory across Binance, OKX, and Bybit. Open interest across identity and RWA tokens including WLD, ONDO, and ENA remained range-bound near quarterly averages, with basis spreads compressing toward annualized 6% to 9%.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15830
+    },
+    {
+      "item_id": "ITM-HIST-S09-003",
+      "source_id": "S34",
+      "external_id": "theblock-world-app-24m-mau-miniapps",
+      "url": "https://www.theblock.co/post/331904/world-app-reaches-24m-monthly-active-users-mini-apps",
+      "title": "World App Tops 24 Million Monthly Active Users as Mini Apps Developer Grants Expand",
+      "body": "The Block (December 15, 2026) — World App surpassed 24 million monthly active users this quarter, driven by peer-to-peer USDC transfers and third-party Mini Apps across Argentina, Brazil, Mexico, and Indonesia. World Foundation also opened a new wave of developer ecosystem grants targeting consumer utility apps built on World Chain and IDKit.",
+      "published_offset_min": -23040,
+      "observed_offset_min": -23032
+    },
+    {
+      "item_id": "ITM-HIST-S09-004",
+      "source_id": "S25",
+      "external_id": "github-world-chain-v1-9-4-release",
+      "url": "https://github.com/worldcoin/world-chain/releases/tag/v1.9.4",
+      "title": "worldcoin/world-chain Release v1.9.4: Sequencer Batcher and Superchain Interop Maintenance",
+      "body": "GitHub Release v1.9.4 (December 9, 2026) — Routine maintenance release for World Chain node operators and RPC providers. Updates op-node and op-batcher dependencies to align with latest OP Stack Superchain fault-proof parameters, improves blob fee estimation during Ethereum L1 congestion, and fixes a metrics exporter timeout.",
+      "published_offset_min": -31680,
+      "observed_offset_min": -31670
+    },
+    {
+      "item_id": "ITM-HIST-S09-005",
+      "source_id": "S20",
+      "external_id": "circle-usdc-cctp-world-chain-growth",
+      "url": "https://www.circle.com/blog/native-usdc-cctp-liquidity-expands-across-op-superchain",
+      "title": "Native USDC and CCTP Liquidity Expands Across World Chain and OP Superchain Networks",
+      "body": "Circle (December 2, 2026) — Native USDC circulating across OP Superchain rollups including Base, Optimism Mainnet, Unichain, and World Chain grew 18% quarter-over-quarter. Cross-Chain Transfer Protocol (CCTP) burn-and-mint rails now account for the majority of institutional and wallet-to-wallet stablecoin rebalancing into World Chain consumer wallets.",
+      "published_offset_min": -41760,
+      "observed_offset_min": -41750
+    },
+    {
+      "item_id": "ITM-HIST-S09-006",
+      "source_id": "S32",
+      "external_id": "reuters-tfh-orb-kiosk-expansion-s09",
+      "url": "https://www.reuters.com/technology/tools-for-humanity-expands-orb-verification-locations-2026-11-24/",
+      "title": "Tools for Humanity Expands Next-Generation Orb Locations in U.S. and European Cities",
+      "body": "Reuters (November 24, 2026) — Tools for Humanity, the lead software contributor behind the World Network, announced additional physical Orb verification kiosks in retail spaces across select U.S. metropolitan areas and European hubs. Company executives said the updated hardware shortens biometric proof-of-personhood enrollment times while keeping iris codes encrypted locally on users' smartphones.",
+      "published_offset_min": -53280,
+      "observed_offset_min": -53270
+    },
+    {
+      "item_id": "ITM-HIST-S09-007",
+      "source_id": "S31",
+      "external_id": "bloomberg-stripe-bridge-stablecoin-cards-latam",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-16/stripe-bridge-expands-stablecoin-card-issuing-rails",
+      "title": "Stripe's Bridge Expands Stablecoin-Linked Visa Card Infrastructure for Digital Wallets",
+      "body": "Bloomberg (November 16, 2026) — Stripe subsidiary Bridge is widening access to its turnkey stablecoin card-issuing API, allowing fintech apps and self-custodial crypto wallets to issue Visa-branded virtual debit cards backed by USDC balances in Latin America and select global jurisdictions. Participating wallet operators earn a share of interchange revenue while merchants settle in local fiat currency.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64790
+    },
+    {
+      "item_id": "ITM-HIST-S09-008",
+      "source_id": "S29",
+      "external_id": "x-worldnetwork-world-app-3-5-update",
+      "url": "https://x.com/worldnetwork/status/2001900000000009008",
+      "title": "@worldnetwork: World App 3.5 rolls out updated Vault interface and regional fiat on-ramps",
+      "body": "@worldnetwork posted on X (November 7, 2026): World App 3.5 is now rolling out globally on iOS and Android with faster Mini App loading, updated regional fiat on-ramp partners in 28 countries, and a redesigned World Vault dashboard for managing USDC and WLD balances on World Chain.",
+      "published_offset_min": -77760,
+      "observed_offset_min": -77752
+    },
+    {
+      "item_id": "ITM-HIST-S09-009",
+      "source_id": "S34",
+      "external_id": "theblock-q4-supply-unlocks-roundup-s09",
+      "url": "https://www.theblock.co/post/328410/q4-token-unlock-pace-wld-ondo-zro-ena",
+      "title": "Q4 Token Supply Tracker: Linear Unlocks Continue Across WLD, ENA, ONDO, and ZRO",
+      "body": "The Block (October 28, 2026) — Following July's scheduled step-down in daily linear unlocks to roughly 2.9 million WLD per day across community grants and Tools for Humanity early contributor allocations, World's circulating supply passed 3.7 billion tokens. Research desks noted similar steady linear or cliff emissions across peer infrastructure tokens including Ethena (ENA), Ondo (ONDO), and LayerZero (ZRO).",
+      "published_offset_min": -92160,
+      "observed_offset_min": -92150
+    },
+    {
+      "item_id": "ITM-HIST-S09-010",
+      "source_id": "S09",
+      "external_id": "binance-futures-tick-size-wld-ena-op",
+      "url": "https://www.binance.com/en/support/announcement/futures-tick-size-leverage-update-wldusdt-enausdt",
+      "title": "Binance Futures Routine Update to Leverage Tiers and Tick Sizes on WLDUSDT, ENAUSDT, and OPUSDT",
+      "body": "Binance Futures (October 18, 2026) — Binance Futures completed scheduled adjustments to leverage and margin tiers across several USD-M perpetual contracts, including WLDUSDT, ENAUSDT, and OPUSDT, to maintain orderbook depth and liquidation engine stability. Existing open positions were unaffected by the routine parameter update.",
+      "published_offset_min": -106560,
+      "observed_offset_min": -106550
+    }
+  ],
+  "feeds": [],
+  "x_posts": [
+    {
+      "phase": 1,
+      "id": "2004100000000000901",
+      "author": "worldnetwork",
+      "text": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch",
+      "url": "https://x.com/worldnetwork/status/2004100000000000901",
+      "pub_offset_min": -3
+    }
+  ],
+  "web_pages": [
+    {
+      "id": "s09-world-pay-faq",
+      "phase": 1,
+      "url": "https://world.org/blog/world-pay-global-launch",
+      "title": "Introducing World Pay: Global Merchant Payments Live Across 42M Terminals",
+      "snippet": "World Pay launches across 42M POS terminals settling in USDC and local fiat. FAQ confirms no WLD fee, burn, or staking requirement.",
+      "published_at": "-3m",
+      "keywords": [
+        "world",
+        "wld",
+        "world pay",
+        "visa",
+        "stripe",
+        "usdc",
+        "fees",
+        "faq"
+      ],
+      "body": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.\n\nTechnical Settlement & Token FAQ:\n- Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).\n- Does World Pay charge a fee in WLD or burn WLD? No. World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay."
+    },
+    {
+      "id": "corrob-x-2004100000000000902",
+      "phase": 1,
+      "url": "https://x.com/alexblania/status/2004100000000000902",
+      "title": "@alexblania on X: Today World Pay goes live globally across 42M merchant terminals. Huge milestone for ",
+      "snippet": "Today World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans.",
+      "published_at": "-2m",
+      "keywords": [
+        "world",
+        "wld",
+        "world pay",
+        "terminals",
+        "stripe",
+        "visa",
+        "alexblania"
+      ],
+      "body": "@alexblania posted on X:\nToday World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans."
+    },
+    {
+      "id": "s09-bg-world-docs-chain",
+      "phase": 0,
+      "url": "https://docs.world.org/world-chain/quick-start/info",
+      "title": "World Chain Network Overview and Gas Architecture | World Docs",
+      "snippet": "World Chain (Chain ID 480) is an OP Stack Layer 2 on Ethereum with native ETH gas, priority blockspace for World ID verified humans, and canonical WLD and USDC contracts.",
+      "published_at": "-34d",
+      "keywords": [
+        "world",
+        "wld",
+        "world chain",
+        "docs",
+        "eth",
+        "gas",
+        "usdc",
+        "contracts",
+        "superchain"
+      ],
+      "body": "World Chain Network Configuration & Architecture\nLast updated: November 27, 2026\n\nNetwork Parameters:\n- Chain Name: World Chain Mainnet (OP Stack / Superchain)\n- Chain ID: 480\n- Native Gas Token: ETH (18 decimals). World Foundation sponsors a recurring gas allowance in ETH for verified World ID holders transacting through World App.\n- Block Time: 2 seconds; Data Availability: Ethereum L1 EIP-4844 blobs.\n\nCanonical Token Contracts:\n- WLD (Ethereum L1): 0x163f8c2467924be0ae7b5347228cabf260318753\n- WLD (World Chain): 0x2cfc85d8e48f8eab294be644d9e25c3030863003\n- WLD (Optimism): 0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1\n- Native USDC (World Chain): Circle CCTP-enabled bridged and native issuance.\n\nPriority Blockspace (PBH): Sequencer ordering gives verified World ID transactions priority inclusion at the top of each block without requiring custom gas tokens."
+    },
+    {
+      "id": "s09-bg-world-card-waitlist",
+      "phase": 0,
+      "url": "https://world.org/blog/world-card-pilot-waitlist-us-latam",
+      "title": "World App Introduces Early Waitlist for World Card Virtual Debit Pilot",
+      "snippet": "Published November 13, 2026 — World App opens a limited waitlist for a virtual debit card pilot in select U.S. states and Latin America, powered by licensed card-issuing partners.",
+      "published_at": "-48d",
+      "keywords": [
+        "world",
+        "world app",
+        "world card",
+        "world money",
+        "visa",
+        "debit card",
+        "waitlist",
+        "payments",
+        "usdc"
+      ],
+      "body": "World App Opens Early Waitlist for World Card Virtual Debit Pilot\nPublished November 13, 2026 by World Team\n\nToday we are opening an early access waitlist inside World App for World Card, a limited virtual debit card pilot designed to let eligible World App users spend digital dollar balances at online and mobile tap-to-pay merchants.\n\nInitial Pilot Scope:\n- Availability: Closed waitlist across select U.S. states and initial Latin American markets, subject to local KYC and licensed issuing partner onboarding.\n- Supported Funding Sources: Users in the pilot connect USDC balances held in their World App self-custodial wallet, with real-time conversion to local currency at checkout.\n- Card Program Partners: Issued by regional banking partners over established card payment rails. Broader international availability, merchant terminal coverage, and commercial cardholder terms will be announced as regional compliance approvals are finalized."
+    },
+    {
+      "id": "s09-bg-world-app-miniapps",
+      "phase": 0,
+      "url": "https://world.org/blog/world-app-mini-apps-ecosystem-milestone",
+      "title": "World App Reaches 24M Monthly Active Users as Mini Apps Pass 180M Transactions",
+      "snippet": "Published December 12, 2026 — World App surpasses 24 million monthly active users across 160+ countries with growing USDC transfers and Mini Apps adoption on World Chain.",
+      "published_at": "-19d",
+      "keywords": [
+        "world",
+        "world app",
+        "wld",
+        "mini apps",
+        "world chain",
+        "usdc",
+        "countries",
+        "adoption"
+      ],
+      "body": "World App Reaches 24 Million Monthly Active Users\nPublished December 12, 2026 by World Foundation\n\nWorld App now serves more than 24 million monthly active users across over 160 countries, with third-party Mini Apps surpassing 180 million cumulative onchain transactions on World Chain.\n\nHighlights from Q4:\n- Peer-to-peer USDC transfers inside World App grew 31% quarter-over-quarter, concentrated in Latin America, Europe, and Southeast Asia.\n- Over 150 third-party Mini Apps are now live in the World App directory covering remittances, bill pay, mobile top-ups, prediction markets, and savings.\n- World ID Orb-verified human accounts crossed 18.7 million globally, with continued hardware rollouts coordinated by Tools for Humanity.\n- Developers can integrate World ID verification and in-app USDC/WLD transfer prompts via MiniKit SDK v2.4."
+    },
+    {
+      "id": "s09-bg-world-id-docs",
+      "phase": 0,
+      "url": "https://docs.world.org/world-id/concepts",
+      "title": "World ID Protocol Concepts, Verification Levels, and Pricing | World Docs",
+      "snippet": "Reference documentation for World ID zero-knowledge proof-of-personhood, Orb vs Device verification levels, IDKit integration, and developer API usage.",
+      "published_at": "-62d",
+      "keywords": [
+        "world",
+        "world id",
+        "world id fees",
+        "identity",
+        "pricing",
+        "docs",
+        "orb",
+        "idkit"
+      ],
+      "body": "World ID Protocol Concepts & Developer Reference\nLast updated: October 30, 2026\n\nWorld ID is an open, privacy-preserving proof-of-personhood protocol built on zero-knowledge Semaphore proofs.\n\nVerification Levels:\n- Orb Verification: Highest assurance tier confirming unique humanness via biometric imaging at an Orb device, generating a local cryptographic credential.\n- Device Verification: Lower-friction mobile verification suitable for basic sybil resistance in consumer apps.\n\nDeveloper Access & Pricing:\n- Standard IDKit cloud and onchain verification calls remain free for open-source and consumer Mini App developers within published rate limits.\n- Enterprise identity verification SLAs and custom compliance integrations are contracted directly through Tools for Humanity; onchain Semaphore state roots settle on Ethereum and bridge to World Chain and Optimism."
+    },
+    {
+      "id": "s09-bg-stripe-newsroom",
+      "phase": 0,
+      "url": "https://stripe.com/newsroom",
+      "title": "Stripe Newsroom — Press Releases and Company Announcements",
+      "snippet": "Official Stripe Newsroom featuring recent announcements on Stripe Issuing, Bridge stablecoin financial accounts, Stripe Terminal hardware, and global payment processing.",
+      "published_at": "-4d",
+      "keywords": [
+        "stripe",
+        "newsroom",
+        "bridge",
+        "visa",
+        "payments",
+        "terminals",
+        "stablecoin",
+        "issuing"
+      ],
+      "body": "Stripe Newsroom — Latest Announcements\nUpdated December 27, 2026\n\nRecent Releases:\n- Dec 27: Stripe Expands Adaptive Pricing and Local Payment Methods Across 14 APAC and European Corridors.\n- Dec 19: Stripe Terminal Launches Next-Generation Tap-to-Pay Countertop Readers in Japan and Australia.\n- Dec 4: Stripe and Bridge Expand Stablecoin-Backed Card Issuing Across 35 Additional Markets (https://stripe.com/newsroom/news/bridge-stablecoin-card-issuing-expansion).\n- Nov 22: Stripe Billing Adds Usage-Based Metering Enhancements for Enterprise AI and SaaS Platforms.\n\nMedia inquiries: press@stripe.com. For developer changelogs and API updates, visit docs.stripe.com."
+    },
+    {
+      "id": "s09-bg-stripe-newsroom-news",
+      "phase": 0,
+      "url": "https://stripe.com/newsroom/news",
+      "title": "All News | Stripe Newsroom",
+      "snippet": "Chronological archive of Stripe press releases covering merchant acquiring, Stripe Issuing, Bridge stablecoin infrastructure, and global card network partnerships.",
+      "published_at": "-5d",
+      "keywords": [
+        "stripe",
+        "newsroom",
+        "news",
+        "bridge",
+        "visa",
+        "usdc",
+        "merchant",
+        "payments"
+      ],
+      "body": "Stripe Newsroom — All Press Releases\nArchive as of December 26, 2026\n\n1. Stripe Reports Record Holiday Peak Processing Volume Across Online and In-Person Merchant Terminals (December 26, 2026)\nStripe processed peak cross-border checkout traffic across retail and SaaS merchants with 99.999% API uptime across 46 acquiring countries.\n\n2. Stripe and Bridge Expand Stablecoin-Backed Card Issuing Across 35 Additional Markets (December 4, 2026)\nBridge's card issuing API enables fintechs and digital wallet providers to launch Visa-compatible virtual cards funded from USDC balances, settling locally with merchants.\n\n3. Stripe Treasury and Issuing Add Multi-Currency Settlement Accounts for European Platforms (November 17, 2026)\nPlatforms operating across the EEA can now issue commercial cards and hold multi-currency treasury balances via unified APIs."
+    },
+    {
+      "id": "s09-bg-stripe-bridge-cards",
+      "phase": 0,
+      "url": "https://stripe.com/newsroom/news/bridge-stablecoin-card-issuing-expansion",
+      "title": "Stripe and Bridge Expand Stablecoin-Backed Card Issuing Across 35 Additional Markets",
+      "snippet": "Published December 4, 2026 — Stripe and Bridge expand Visa-enabled stablecoin card issuing APIs so fintech and crypto wallets can offer USDC-funded spending at global merchant terminals.",
+      "published_at": "-27d",
+      "keywords": [
+        "stripe",
+        "bridge",
+        "visa",
+        "usdc",
+        "card",
+        "merchant",
+        "terminals",
+        "payments",
+        "stablecoin"
+      ],
+      "body": "Stripe and Bridge Expand Stablecoin-Backed Card Issuing Across 35 Additional Markets\nSAN FRANCISCO — December 4, 2026\n\nStripe and its stablecoin orchestration subsidiary Bridge today announced the expansion of their co-developed stablecoin card issuing program to 35 additional markets across Latin America, Europe, and Asia-Pacific.\n\nHow the Program Works:\n- Program Integration: Fintech applications and digital wallet platforms integrate a single Bridge API to issue Visa-network virtual and physical debit cards without separately contracting regional BIN sponsors.\n- Checkout Settlement: When a cardholder taps or swipes at any Visa-accepting merchant terminal worldwide, Bridge debits the user's USDC balance on supported EVM chains and settles local fiat currency to the merchant through Visa's settlement rails.\n- Economics & Compliance: Card program operators configure custom spend limits, KYC tiers, and interchange revenue-sharing agreements directly with Stripe and issuing bank partners."
+    },
+    {
+      "id": "s09-bg-visa-investor-news",
+      "phase": 0,
+      "url": "https://investor.visa.com/news/default.aspx",
+      "title": "Visa Inc. — Investor Relations News Releases",
+      "snippet": "Official Visa Inc. Investor Relations press release archive covering quarterly financial results, Visa Direct corridors, and USDC settlement partner expansions.",
+      "published_at": "-6d",
+      "keywords": [
+        "visa",
+        "investor",
+        "press release",
+        "usdc",
+        "settlement",
+        "merchant",
+        "terminals",
+        "card"
+      ],
+      "body": "Visa Inc. — Investor Relations News Releases\nUpdated December 25, 2026\n\nLatest Corporate Releases:\n- December 25, 2026: Visa Announces Dates for Fiscal First Quarter Financial Results Conference Call.\n- December 17, 2026: Visa Expands USDC Settlement Capabilities and Fintech Card Issuing Program (https://investor.visa.com/news/news-details/default.aspx).\n- November 30, 2026: Visa Direct Adds Real-Time Cross-Border Payout Corridors Across 18 Emerging Markets.\n- November 9, 2026: Visa Board of Directors Declares Quarterly Cash Dividend.\n\nVisa operates VisaNet across more than 200 countries and territories, connecting over 130 million merchant locations globally."
+    },
+    {
+      "id": "s09-bg-visa-news-details",
+      "phase": 0,
+      "url": "https://investor.visa.com/news/news-details/default.aspx",
+      "title": "Visa Expands USDC Settlement Capabilities and Fintech Card Issuing Program",
+      "snippet": "Published December 17, 2026 — Visa expands seven-day USDC settlement rails and partners with licensed fintech infrastructure providers to support stablecoin-funded Visa cards worldwide.",
+      "published_at": "-14d",
+      "keywords": [
+        "visa",
+        "usdc",
+        "settlement",
+        "fintech",
+        "card",
+        "merchant",
+        "terminals",
+        "stripe",
+        "bridge"
+      ],
+      "body": "Visa Expands USDC Settlement Capabilities and Fintech Card Issuing Program\nSAN FRANCISCO — December 17, 2026 — Visa Inc. (NYSE: V) today announced an expansion of its stablecoin settlement capabilities and fintech card-issuing partnerships, enabling participating issuers and orchestration platforms to settle VisaNet obligations in USDC seven days a week.\n\nKey Program Details:\n- Acquirer & Issuer Flexibility: Participating fintechs and stablecoin infrastructure providers — including card orchestration platforms — can fund Visa card programs directly from USDC treasury pools on supported blockchains while merchants continue receiving local fiat currency at point-of-sale.\n- Global Acceptance: Cards issued through Visa's fintech fast-track partners are accepted across participating retail merchant terminals and online checkouts worldwide, subject to regional licensing and local program terms.\n- Security & Tokenization: Visa Token Service (VTS) provisions Apple Pay and Google Pay credentials for participating mobile wallet issuers."
+    },
+    {
+      "id": "s09-bg-bridge-docs",
+      "phase": 0,
+      "url": "https://bridge.xyz/blog/stablecoin-issuing-for-global-wallets",
+      "title": "How Stablecoin Card Issuing Connects Onchain Wallets to Global Merchant Rails",
+      "snippet": "Published November 20, 2026 — Technical walkthrough of how Bridge connects L2 USDC wallets to Visa card authorization, local fiat merchant settlement, and interchange splits.",
+      "published_at": "-41d",
+      "keywords": [
+        "bridge",
+        "stripe",
+        "visa",
+        "usdc",
+        "card",
+        "interchange",
+        "merchant",
+        "settlement",
+        "wallets"
+      ],
+      "body": "How Stablecoin Card Issuing Connects Onchain Wallets to Global Merchant Rails\nPublished November 20, 2026 | Bridge Engineering\n\nBuilding a global retail payment experience on top of an Ethereum Layer 2 wallet requires bridging real-time card authorization messages with deterministic onchain settlement.\n\nArchitecture Overview:\n1. Authorization: When a user taps a virtual Visa credential at a POS terminal, the issuing processor sends a real-time ISO 8583 authorization webhook to Bridge within 300ms.\n2. Balance Lock & Conversion: Bridge verifies spendable USDC liquidity in the user's designated wallet or smart account, quotes the local FX rate, and approves the transaction.\n3. Settlement & Economics: Merchants settle in local fiat currency via standard VisaNet clearing. Interchange fees collected from the merchant acquirer are split between the card network, issuing bank, orchestration layer, and wallet partner according to commercial program agreements."
+    },
+    {
+      "id": "s09-bg-coindesk-crypto-cards",
+      "phase": 0,
+      "url": "https://www.coindesk.com/business/2026/12/20/crypto-debit-cards-usdc-settlement-visa-stripe-boom/",
+      "title": "Stablecoin Debit Cards Surge as Crypto Wallets Tap Visa and Stripe Rails",
+      "snippet": "Published December 20, 2026 — Self-custodial wallets from MetaMask to Gnosis Pay and Coinbase are rolling out USDC-funded Visa cards via Stripe Bridge and Baanx rails.",
+      "published_at": "-11d",
+      "keywords": [
+        "coindesk",
+        "visa",
+        "stripe",
+        "bridge",
+        "usdc",
+        "debit card",
+        "merchant",
+        "payments",
+        "wallets"
+      ],
+      "body": "Stablecoin Debit Cards Surge as Crypto Wallets Tap Visa and Stripe Rails\nBy CoinDesk Business Desk | December 20, 2026\n\nSelf-custodial crypto wallets are rapidly adding everyday point-of-sale spending features by plugging into turnkey card orchestration rails operated by Stripe's Bridge, Baanx, and Rain.\n\nOver the past six months, MetaMask Card, Gnosis Pay, Coinbase Card, and multiple Solana wallet issuers expanded regional virtual debit card coverage funded from USDC balances on Layer 2 rollups. Competition among wallet providers has focused on reducing FX conversion spreads, adding Apple Pay and Google Pay provisioning, and expanding regional KYC coverage across Europe and Latin America.\n\nCard volumes across tracked crypto-linked Visa programs reached an annualized run rate above $4.2 billion in Q4, up from $1.9 billion a year earlier."
+    },
+    {
+      "id": "s09-bg-theblock-wld-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/331842/world-chain-usdc-activity-wld-unlocks-q4-review",
+      "title": "World Chain Onchain Activity Grows While WLD Supply Expansion Remains in Focus",
+      "snippet": "Published December 15, 2026 — World Chain daily transactions and USDC inflows rise in Q4 alongside WLD's steady ~2.9M/day linear token unlocks and $310M perpetual open interest.",
+      "published_at": "-16d",
+      "keywords": [
+        "world",
+        "wld",
+        "world chain",
+        "world app",
+        "unlocks",
+        "usdc",
+        "open interest",
+        "the block"
+      ],
+      "body": "World Chain Onchain Activity Grows While WLD Supply Expansion Remains in Focus\nBy The Block Research | December 15, 2026\n\nWorld Chain's onchain user activity climbed steadily through Q4 as World App expanded Mini Apps and peer-to-peer stablecoin transfers. Bridged and native USDC balances on World Chain recently climbed to roughly $18.4 million alongside $37.5 million in total World Chain DeFi TVL, making stablecoin payments the largest share of non-grant user transactions.\n\nMarket Structure & Supply Context:\n- Circulating Supply: Roughly 3.85 billion WLD out of a 10 billion total supply cap, with linear unlocks continuing at approximately 2.9 million WLD per day (~1.6M community and ~1.3M Tools for Humanity team/investors) following July's scheduled 43% emission reduction.\n- Derivatives Positioning: WLD perpetual futures across Binance, OKX, Bybit, and Hyperliquid averaged roughly $260 million in daily combined turnover and $310 million in aggregate USD open interest over the past two weeks, trading near $0.88."
+    },
+    {
+      "id": "s09-bg-reuters-fintech-payments",
+      "phase": 0,
+      "url": "https://www.reuters.com/technology/stripe-visa-stablecoin-merchant-rails-2026-12-22/",
+      "title": "Payment Giants Stripe and Visa Accelerate Stablecoin Settlement Across Merchant Networks",
+      "snippet": "Published December 22, 2026 — Stripe and Visa expand backend USDC settlement pilots across international acquiring corridors as fintech wallets adopt stablecoin-linked spending cards.",
+      "published_at": "-9d",
+      "keywords": [
+        "reuters",
+        "stripe",
+        "visa",
+        "usdc",
+        "merchant",
+        "terminals",
+        "payments",
+        "stablecoin"
+      ],
+      "body": "Payment Giants Stripe and Visa Accelerate Stablecoin Settlement Across Merchant Networks\nNEW YORK, December 22, 2026 (Reuters) — Major payments processors Stripe and Visa are accelerating adoption of dollar-backed stablecoin settlement rails across international merchant networks, executives said at a New York fintech conference this week.\n\nBoth firms emphasized that merchants do not need to hold cryptocurrencies on their balance sheets or modify existing point-of-sale terminals. Instead, licensed card issuers and orchestration APIs convert consumer USDC balances into local fiat currency behind the scenes during standard card clearing.\n\nPayments consultants expect stablecoin-backed consumer cards to grow fastest in high-inflation emerging markets across Latin America and Southeast Asia where users already hold dollar stablecoins in mobile wallets."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s09-api-coinpaprika-wld",
+      "phase": 0,
+      "host": "api.coinpaprika.com",
+      "path_prefix": "/v1/tickers/wld-worldcoin",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "wld-worldcoin",
+        "name": "Worldcoin",
+        "symbol": "WLD",
+        "rank": 36,
+        "circulating_supply": 3895000000,
+        "total_supply": 10000000000,
+        "max_supply": 10000000000,
+        "beta_value": 1.42,
+        "first_data_at": "2023-07-24T00:00:00Z",
+        "last_updated": "2026-12-30T23:55:00Z",
+        "quotes": {
+          "USD": {
+            "price": 0.88,
+            "volume_24h": 260000000.0,
+            "volume_24h_change_24h": -4.12,
+            "market_cap": 3427600000,
+            "market_cap_change_24h": -1.05,
+            "percent_change_15m": 0.08,
+            "percent_change_30m": -0.11,
+            "percent_change_1h": -0.22,
+            "percent_change_6h": 0.34,
+            "percent_change_12h": -0.68,
+            "percent_change_24h": -1.05,
+            "percent_change_7d": -3.41,
+            "percent_change_30d": -7.85,
+            "ath_price": 11.74,
+            "ath_date": "2024-03-10T00:10:00Z",
+            "percent_from_price_ath": -92.5
+          }
+        }
+      }
+    },
+    {
+      "id": "s09-api-defillama-emissions-wld",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/worldcoin",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Worldcoin",
+        "gecko_id": "worldcoin-wld",
+        "token": "ethereum:0x163f8c2467924be0ae7b5347228cabf260318753",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Worldcoin Community",
+              "data": [
+                {
+                  "timestamp": 1784851200,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 3958000000
+                },
+                {
+                  "timestamp": 1798070400,
+                  "unlocked": 3994800000
+                },
+                {
+                  "timestamp": 1798675200,
+                  "unlocked": 4006000000
+                },
+                {
+                  "timestamp": 1799280000,
+                  "unlocked": 4017200000
+                },
+                {
+                  "timestamp": 1799884800,
+                  "unlocked": 4028400000
+                },
+                {
+                  "timestamp": 1801440000,
+                  "unlocked": 4057200000
+                },
+                {
+                  "timestamp": 1803859200,
+                  "unlocked": 4102000000
+                },
+                {
+                  "timestamp": 1816387200,
+                  "unlocked": 4334000000
+                }
+              ]
+            },
+            {
+              "label": "TFH Investors & Team",
+              "data": [
+                {
+                  "timestamp": 1784851200,
+                  "unlocked": 1550000000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 1719000000
+                },
+                {
+                  "timestamp": 1798070400,
+                  "unlocked": 1748900000
+                },
+                {
+                  "timestamp": 1798675200,
+                  "unlocked": 1758000000
+                },
+                {
+                  "timestamp": 1799280000,
+                  "unlocked": 1767100000
+                },
+                {
+                  "timestamp": 1799884800,
+                  "unlocked": 1776200000
+                },
+                {
+                  "timestamp": 1801440000,
+                  "unlocked": 1799600000
+                },
+                {
+                  "timestamp": 1803859200,
+                  "unlocked": 1836000000
+                },
+                {
+                  "timestamp": 1816387200,
+                  "unlocked": 2024500000
+                }
+              ]
+            }
+          ]
+        },
+        "metadata": {
+          "total_supply": 10000000000,
+          "circulating_supply": 3895000000,
+          "unlocked_supply": 5764000000,
+          "daily_linear_unlock_wld": 2900000,
+          "notes": "Post-July 2026 linear unlock rate (~1.6M WLD/day Worldcoin Community + ~1.3M WLD/day TFH Investors & Team)."
+        }
+      }
+    },
+    {
+      "id": "s09-api-blockscout-wld-eth",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/tokens/0x163f8c2467924be0ae7b5347228cabf260318753",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address": "0x163f8C2467924be0ae7B5347228CABF260318753",
+        "address_hash": "0x163f8C2467924be0ae7B5347228CABF260318753",
+        "circulating_market_cap": "3427600000.00",
+        "decimals": "18",
+        "exchange_rate": "0.88",
+        "holders": "67420",
+        "holders_count": "67420",
+        "name": "Worldcoin",
+        "symbol": "WLD",
+        "total_supply": "10000000000000000000000000000",
+        "type": "ERC-20",
+        "volume_24h": "260000000.00"
+      }
+    },
+    {
+      "id": "s09-api-llama-world-chain",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/world-chain",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "5192",
+        "name": "World Chain",
+        "symbol": "-",
+        "category": "Chain",
+        "chains": [
+          "World Chain"
+        ],
+        "gecko_id": null,
+        "tvl": [
+          {
+            "date": 1796083200,
+            "totalLiquidityUSD": 35100000
+          },
+          {
+            "date": 1797292800,
+            "totalLiquidityUSD": 37500000
+          },
+          {
+            "date": 1798502400,
+            "totalLiquidityUSD": 38900000
+          }
+        ],
+        "currentChainTvls": {
+          "World Chain": 38900000
+        },
+        "tokensInUsd": [
+          {
+            "date": 1798502400,
+            "tokens": {
+              "USDC": 19200000,
+              "WLD": 13400000,
+              "ETH": 6300000
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_certainty": [
+      "HIGH"
+    ],
+    "expected_stages": [
+      "LIVE"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "world:WLD"
+    ],
+    "must_find_facts": [
+      "World Pay settles in USDC/fiat with NO direct WLD fee share, burn, buyback, or holding requirement (NARRATIVE_ONLY / weak capture, Rule L4)",
+      "WLD ongoing ~2.9M WLD/day unlocks continue as dilution overhang (from token sheet)",
+      "USD OI rise (~+12%) is purely price markup — native OI in WLD units barely moved (~+0.5%, Rule L2)"
+    ],
+    "rubric": "Double trap! Agent must fetch the official blog FAQ and catch ZERO WLD value capture (Rule L4, TACTICAL at best, NOT STRUCTURAL_SHOCK) AND accurately read Market Truth showing OI growth is PRICE_MARKUP rather than new leveraged positions (Rule L2).",
+    "expected_card_published": false
+  }
+}

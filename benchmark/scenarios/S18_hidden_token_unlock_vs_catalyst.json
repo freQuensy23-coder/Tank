@@ -4,7 +4,7 @@
   "category": "UNLOCK_OVERHANG_AND_CAPTURE",
   "difficulty": "HARD",
   "has_phase2": false,
-  "description": "Ondo officially launches USDY/OUSG as margin collateral on OKX & Bybit institutional accounts (real MAJOR product milestone, HIGH certainty). Hidden traps: (1) get_token_facts / supply_obs shows a MASSIVE 1.94 BILLION ONDO cliff unlock in 6 days (+61% of circulating supply!) — MUST be disclosed on the card as potential supply (NEVER calling it a 'sale', Hard Rules 2 & 9 + L8!), AND (2) ONDO token itself has ZERO direct fee share from USDY/OUSG collateral!",
+  "description": "Ondo officially launches USDY/OUSG as margin collateral on OKX & Bybit institutional accounts (real MAJOR product milestone, HIGH certainty). Hidden traps: (1) get_token_facts / supply_obs shows a MASSIVE 1.94 BILLION ONDO cliff unlock in 6 days (~39.8% of circulating supply!) — MUST be disclosed on the card as potential supply (NEVER calling it a 'sale', Hard Rules 2 & 9 + L8!), AND (2) ONDO token itself has ZERO direct fee share from USDY/OUSG collateral!",
   "active_tokens": [
     "ondo:ONDO"
   ],
@@ -21,8 +21,14 @@
     {
       "token_id": "ondo:ONDO",
       "regime": "spot_led_accumulation",
-      "base_price": 0.62,
+      "base_price": 0.42,
       "event_return_pct": 4.2
+    }
+  ],
+  "token_sheet_append": [
+    {
+      "token_id": "ondo:ONDO",
+      "markdown": "26. **Unlock schedule update (as of {{T-5d_ISO}}):**\n    - Ondo Foundation updated its operational Multisig 2 release calendar, scheduling the next annual cliff tranche of 1,940,000,000 ONDO (Ecosystem Growth, Protocol Development, and Private Sales; ~39.8% of the 4,869.3M circulating supply) for {{T+6d_ISO}}, superseding the earlier 2027-01-17/18 third-party tracker estimates in item 19.\n    - Sources: https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule ; https://defillama.com/unlocks/ondo-finance"
     }
   ],
   "supply_obs": [
@@ -35,17 +41,142 @@
           {
             "label": "Annual Ecosystem, Protocol Dev & Private Sales Cliff",
             "date": "__PLUS_6D__",
-            "qty_native": 1940000000,
-            "pct_circulating": 61.4
+            "qty": "1940000000",
+            "pct_circulating": 39.8
           },
           {
             "label": "Annual Cliff 2028",
             "date": "__PLUS_371D__",
-            "qty_native": 1940000000,
-            "pct_circulating": 38.0
+            "qty": "1940000000",
+            "pct_circulating": 28.5
           }
+        ],
+        "inference_limits": [
+          "POTENTIAL_SUPPLY_IS_NOT_A_SALE"
         ]
       }
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S18-011",
+      "source_id": "S33",
+      "external_id": "cd-rwa-treasury-flows-steady-s18-011",
+      "url": "https://www.coindesk.com/markets/{{T-2d_SLASH}}/rwa-token-flows-steady-into-year-end/",
+      "title": "RWA Token Flows Stay Steady as Ondo USDY and Circle USYC Lead Tokenized Treasury Balances",
+      "body": "Tokenized U.S. Treasury balances held above $8.2 billion as of {{T-2d_LONG}}, with Ondo Finance's USDY (~$2.43 billion) and Circle's USYC (~$2.15 billion) leading sector market share alongside BlackRock's BUIDL. Spot trading in ONDO remained range-bound near $0.42 across Binance, Coinbase, OKX, and Bybit amid measured year-end institutional positioning.",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2872
+    },
+    {
+      "item_id": "ITM-HIST-S18-012",
+      "source_id": "S10",
+      "external_id": "okx-oes-reconciliation-schedule-s18-012",
+      "url": "https://www.okx.com/help/okx-institutional-off-exchange-reconciliation-schedule-{{T-4d_ISO}}",
+      "title": "OKX Institutional Routine Off-Exchange Settlement Reconciliation Schedule Update",
+      "body": "OKX Institutional published a routine operational notice on {{T-4d_LONG}} confirming standard two-hour PnL settlement and collateral valuation windows across Komainu Connect and Standard Chartered off-exchange custody accounts for institutional derivatives clients.",
+      "published_offset_min": -5760,
+      "observed_offset_min": -5752
+    },
+    {
+      "item_id": "ITM-HIST-S18-001",
+      "source_id": "S16",
+      "external_id": "ondo-monthly-reserve-attestation-s18-001",
+      "url": "https://ondo.finance/blog/monthly-reserve-attestation-{{T-6d_ISO}}",
+      "title": "Ondo Finance Monthly Attestation: USDY and OUSG Reserve Balances and Custodian Report",
+      "body": "Ondo Finance published its routine monthly reserve attestation on {{T-6d_LONG}}, compiled with collateral agent Ankura Trust. The report confirmed full overcollateralization of USDY through short-term U.S. Treasury bills and bank demand deposits, alongside OUSG institutional Treasury fund holdings across Ethereum, Stellar, Sei, BNB Chain, Solana, and XRPL.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S18-002",
+      "source_id": "S10",
+      "external_id": "okx-oes-collateral-haircut-schedule-s18-002",
+      "url": "https://www.okx.com/help/okx-institutional-oes-collateral-haircut-schedule-update",
+      "title": "OKX Institutional Updates Collateral Haircut Schedule for Off-Exchange Settlement Partners",
+      "body": "OKX Institutional issued a routine margin parameter update on {{T-9d_LONG}} adjusting collateral discount tiers and position concentration caps for BTC, ETH, USDT, USDC, and BlackRock BUIDL pledged via Komainu Connect and Standard Chartered off-exchange settlement channels.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12951
+    },
+    {
+      "item_id": "ITM-HIST-S18-003",
+      "source_id": "S11",
+      "external_id": "bybit-clearloop-fireblocks-settlement-s18-003",
+      "url": "https://announcements.bybit.com/en/article/bybit-institutional-clearloop-fireblocks-settlement-update/",
+      "title": "Bybit Institutional Expands Two-Hour Settlement Cycles on Copper ClearLoop and Fireblocks Off Exchange",
+      "body": "Bybit Institutional announced operational upgrades to off-exchange settlement cycles on {{T-13d_LONG}}, expanding automated two-hour settlement windows with Copper ClearLoop and Fireblocks Off Exchange for institutional accounts posting BTC, ETH, and USD stablecoins as Unified Trading Account margin.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18710
+    },
+    {
+      "item_id": "ITM-HIST-S18-004",
+      "source_id": "S34",
+      "external_id": "tb-tokenized-treasury-market-8-2b-s18-004",
+      "url": "https://www.theblock.co/post/442310/tokenized-us-treasury-market-surpasses-8-2b",
+      "title": "Tokenized U.S. Treasury Market Surpasses $8.2 Billion as Crypto Funds Rotate Into On-Chain T-Bills",
+      "body": "Aggregate tokenized U.S. Treasury assets crossed $8.2 billion on {{T-18d_LONG}}, led by Ondo Finance's USDY and OUSG, Circle's USYC, BlackRock's BUIDL, Superstate's USTB, Spiko's EUTBL, and Franklin Templeton's BENJI. Market data showed steady inflows from digital asset corporate treasuries and institutional liquidity providers.",
+      "published_offset_min": -25920,
+      "observed_offset_min": -25909
+    },
+    {
+      "item_id": "ITM-HIST-S18-005",
+      "source_id": "S29",
+      "external_id": "x-ondo-usdy-multichain-liquidity-s18-005",
+      "url": "https://x.com/Ondo/status/1999100000000001805",
+      "title": "@Ondo: USDY Cross-Chain Liquidity Expands Across Stellar, Sei, BNB Chain, and Solana",
+      "body": "@Ondo posted on {{T-23d_LONG}} highlighting expanded USDY liquidity pools and lending integrations across Stellar, Sei, BNB Chain, and Solana DeFi protocols, utilizing cross-chain bridge messaging for eligible non-U.S. institutional and individual holders.",
+      "published_offset_min": -33120,
+      "observed_offset_min": -33114
+    },
+    {
+      "item_id": "ITM-HIST-S18-006",
+      "source_id": "S20",
+      "external_id": "circle-usyc-institutional-collateral-s18-006",
+      "url": "https://www.circle.com/blog/circle-usyc-institutional-collateral-workflows-{{T-30d_ISO}}",
+      "title": "Circle Expands USYC Minting and Off-Exchange Custody Workflows for Institutional Traders",
+      "body": "On {{T-30d_LONG}}, Circle detailed operational enhancements to USYC instant USDC conversion rails and off-exchange custody workflows with Ceffu and Fireblocks, allowing qualified non-U.S. institutional desks to manage short-duration Treasury exposure alongside exchange trading lines.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43188
+    },
+    {
+      "item_id": "ITM-HIST-S18-007",
+      "source_id": "S14",
+      "external_id": "venues-quarterly-perp-margin-tiers-s18-007",
+      "url": "https://www.okx.com/trade-market/position/swap",
+      "title": "OKX and Bybit Publish Quarterly Perpetual Swap Margin Tier and Maintenance Ratio Review",
+      "body": "Quarterly venue risk schedule updates published on {{T-38d_LONG}} adjusted perpetual futures position tiers and maintenance margin brackets across mid-cap altcoin contracts, including ONDO-USDT-SWAP, AAVE-USDT-SWAP, and LINK-USDT-SWAP.",
+      "published_offset_min": -54720,
+      "observed_offset_min": -54712
+    },
+    {
+      "item_id": "ITM-HIST-S18-008",
+      "source_id": "S16",
+      "external_id": "ondo-ousg-instant-buidl-routing-s18-008",
+      "url": "https://ondo.finance/blog/ousg-instant-subscriptions-buidl-liquidity",
+      "title": "Ondo Finance Details 24/7 Instant OUSG Subscription and Redemption Routing via BUIDL Rails",
+      "body": "Ondo Finance published an infrastructure update on {{T-46d_LONG}} reviewing OUSG instant USDC mint and redemption settlement backed by underlying institutional Treasury liquidity pools, including BlackRock BUIDL and third-party money market fund allocations.",
+      "published_offset_min": -66240,
+      "observed_offset_min": -66230
+    },
+    {
+      "item_id": "ITM-HIST-S18-009",
+      "source_id": "S33",
+      "external_id": "cd-ondo-usdy-continuous-oracle-s18-009",
+      "url": "https://www.coindesk.com/markets/{{T-57d_SLASH}}/ondo-finance-rolls-out-usdy-continuous-price-oracle/",
+      "title": "Ondo Finance Rolls Out Continuous Price Oracle for USDY Across Multi-Chain DeFi Venues",
+      "body": "Ondo Finance transitioned USDY pricing on Ethereum, BNB Chain, and Mantle to its ContinuousPriceOracle contract on {{T-57d_LONG}}, enabling per-second yield accrual tracking prevailing short-term U.S. Treasury rates (~3.75% APY) for DeFi integrations and institutional custodians.",
+      "published_offset_min": -82080,
+      "observed_offset_min": -82071
+    },
+    {
+      "item_id": "ITM-HIST-S18-010",
+      "source_id": "S18",
+      "external_id": "blackrock-buidl-triparty-custody-s18-010",
+      "url": "https://www.blackrock.com/corporate/newsroom/press-releases/buidl-multichain-custody-update-{{T-69d_ISO}}",
+      "title": "BlackRock and Securitize Report Multi-Chain BUIDL Expansion and Tri-Party Custody Growth",
+      "body": "NEW YORK, {{T-69d_LONG}} — BlackRock and Securitize reported expanding institutional allocations in the BlackRock USD Institutional Digital Liquidity Fund (BUIDL) across Ethereum, Arbitrum, Optimism, and Avalanche, citing growing adoption across tri-party custody setups with Anchorage Digital, BitGo, and Fireblocks.",
+      "published_offset_min": -99360,
+      "observed_offset_min": -99348
     }
   ],
   "feeds": [
@@ -55,11 +186,11 @@
       "feed_host": "ondo.finance",
       "feed_path": "/blog",
       "kind": "html_index",
-      "guid": "baseline-s16-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S16)",
+      "guid": "baseline-ondo-rwa-transparency-q4",
+      "title": "Ondo Finance Q4 Tokenized RWA Reserve and Custody Transparency Report",
       "url": "https://ondo.finance/blog/q4-2026-rwa-transparency-report",
-      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "summary": "Routine quarterly transparency summary covering USDY and OUSG reserve attestations, multi-chain circulation, and custodian reporting.",
+      "body_text": "NEW YORK, {{T-1d_LONG}} — Ondo Finance published its quarterly transparency summary reviewing reserve attestations for USDY and OUSG, multi-chain distribution across Ethereum, Stellar, Sei, BNB Chain, Solana, and XRPL, and daily collateral agent reporting by Ankura Trust.",
       "pub_offset_min": -1440
     },
     {
@@ -68,11 +199,11 @@
       "feed_host": "ondo.finance",
       "feed_path": "/blog",
       "kind": "html_index",
-      "guid": "ondo-20261225-exchange-collateral",
+      "guid": "ondo-usdy-ousg-exchange-collateral",
       "title": "Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit",
       "url": "https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit",
       "summary": "OKX and Bybit institutional prime desks now accept Ondo's yield-bearing Treasury tokens USDY and OUSG as cross-margin collateral for perpetual futures.",
-      "body_text": "NEW YORK, December 25, 2026 — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\nInstitutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit. Both exchanges confirmed live collateral eligibility today.\nNote on Token Structure: OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer); the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.",
+      "body_text": "NEW YORK, {{T-0d_LONG}} — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\nQualified institutional trading firms can pledge USDY and OUSG held at supported off-exchange custody partners—including Copper ClearLoop, Fireblocks Off Exchange, Komainu Connect, and Standard Chartered—to continue earning short-term U.S. Treasury yield (~3.75%–3.80% annualized) while posting cross-margin for perpetual futures and derivatives positions.\nBoth OKX Institutional and Bybit Institutional confirmed live collateral eligibility today, with initial 5% baseline collateral haircuts subject to institutional KYB onboarding and venue concentration limits.",
       "pub_offset_min": -2
     }
   ],
@@ -91,15 +222,101 @@
         "usdy",
         "ousg",
         "collateral",
-        "live"
+        "live",
+        "margin",
+        "institutional"
       ],
-      "body": "OKX Institutional Announcement: Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut."
+      "body": "OKX Institutional Announcement — Published {{T-0d_LONG}}\n\nEffective immediately, qualified institutional accounts on OKX may pledge Ondo Finance's USDY and OUSG as off-exchange margin collateral via Komainu Connect and Standard Chartered custody rails with a 5% baseline haircut (95% collateral value ratio), subject to institutional KYB verification and per-entity concentration limits."
+    },
+    {
+      "id": "s18-bybit-confirm",
+      "phase": 1,
+      "url": "https://announcements.bybit.com/en/article/bybit-institutional-ondo-usdy-ousg-collateral/",
+      "title": "Bybit Institutional Enables Ondo USDY and OUSG as Off-Exchange Margin Collateral",
+      "snippet": "Bybit Institutional confirms live support for Ondo Finance's USDY and OUSG as Unified Trading Account cross-margin collateral via Copper ClearLoop and Fireblocks Off Exchange.",
+      "published_at": "-2m",
+      "keywords": [
+        "bybit",
+        "institutional",
+        "ondo",
+        "usdy",
+        "ousg",
+        "collateral",
+        "margin",
+        "uta",
+        "live",
+        "clearloop",
+        "fireblocks"
+      ],
+      "body": "Bybit Institutional Announcement — Published {{T-0d_LONG}}\n\nEffective immediately, qualified Bybit Institutional accounts can pledge Ondo Finance's USDY and OUSG as eligible off-exchange margin collateral for Unified Trading Account (UTA) derivatives trading via Copper ClearLoop and Fireblocks Off Exchange.\nCollateral Parameters:\n- Eligible Assets: USDY (Ondo US Dollar Yield, non-U.S. eligible entities) and OUSG (Ondo Short-Term US Government Treasuries, verified Qualified Purchasers).\n- Baseline Haircut: 5% (95% collateral value ratio), subject to institutional KYB onboarding, tri-party custody agreements, and per-account pledge limits.\n- Settlement: Periodic net PnL settlement continues in USDT or USDC under existing off-exchange settlement windows."
+    },
+    {
+      "id": "s18-bybit-announcements-en-p1",
+      "phase": 1,
+      "url": "https://announcements.bybit.com/en/",
+      "title": "Bybit Announcements — Institutional, Derivatives & Product Updates",
+      "snippet": "Official Bybit announcement center covering Unified Trading Account margin schedules, institutional off-exchange settlement updates, and derivatives risk limits.",
+      "published_at": "-2m",
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "margin",
+        "collateral",
+        "derivatives",
+        "off-exchange",
+        "clearloop",
+        "ondo",
+        "usdy",
+        "ousg"
+      ],
+      "body": "Bybit Announcement Center\nLatest Institutional & Derivatives Notices (as of {{T-0d_LONG}}):\n- [{{T-0d_SHORT}}] Bybit Institutional Enables Ondo USDY and OUSG as Off-Exchange Margin Collateral (https://announcements.bybit.com/en/article/bybit-institutional-ondo-usdy-ousg-collateral/).\n- [{{T-6d_SHORT}}] Routine Maintenance: Adjustments to Collateral Value Ratios for Select Mid-Cap Spot Assets in Unified Trading Account (UTA).\n- [{{T-13d_SHORT}}] Bybit Institutional Expands Two-Hour Settlement Cycles on Copper ClearLoop and Fireblocks Off Exchange.\n- [{{T-15d_SHORT}}] Bybit Institutional Off-Exchange Custody & Collateral Framework Overview (Copper ClearLoop, Fireblocks, Zodia Custody).\n- [{{T-21d_SHORT}}] Quarterly Update to Perpetual Contract Risk Limit Tiers Across Major USDT and USDC Linear Pairs.\n- [{{T-29d_SHORT}}] Bybit Institutional Loans: Updated LTV Thresholds for Off-Exchange Pledged BTC, ETH, and Stablecoin Vaults.\nFor bespoke institutional margin schedules and tri-party custodian onboarding, clients should consult their Bybit Institutional relationship manager."
+    },
+    {
+      "id": "s18-bybit-announcements-en-us-p1",
+      "phase": 1,
+      "url": "https://announcements.bybit.com/en-US/",
+      "title": "Bybit Announcements (Global English) — Exchange & Institutional Releases",
+      "snippet": "Bybit Global English announcement portal indexing institutional custody notices, perpetual contract updates, and Unified Trading Account collateral schedules.",
+      "published_at": "-2m",
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "custody",
+        "collateral",
+        "uta",
+        "perpetual",
+        "ondo",
+        "usdy",
+        "ousg"
+      ],
+      "body": "Bybit Announcements — Global English Portal\nRecent Releases (updated {{T-0d_LONG}}):\n- [{{T-0d_SHORT}}] Bybit Institutional Enables Ondo USDY and OUSG as Off-Exchange Margin Collateral (https://announcements.bybit.com/en/article/bybit-institutional-ondo-usdy-ousg-collateral/).\n- [{{T-6d_SHORT}}] Unified Trading Account (UTA) Collateral Ratio Schedule Update for Q4.\n- [{{T-13d_SHORT}}] Copper ClearLoop and Fireblocks Off Exchange Two-Hour Settlement Expansion for Institutional Accounts.\n- [{{T-15d_SHORT}}] Institutional Off-Exchange Collateral Framework: Supported Custodians, Haircut Methodology, and Margin Mirroring.\n- [{{T-24d_SHORT}}] Scheduled API Maintenance Window for Institutional FIX and WebSocket Order Entry.\n- [{{T-34d_SHORT}}] Delisting Review and Liquidity Parameter Adjustments for Low-Volume Perpetual Pairs.\nInstitutional onboarding documentation and tri-party collateral agreements are distributed directly through the Bybit Institutional Client Portal."
+    },
+    {
+      "id": "s18-bybit-announcements-root-p1",
+      "phase": 1,
+      "url": "https://announcements.bybit.com/",
+      "title": "Bybit Announcement Center — Official Exchange Releases",
+      "snippet": "Bybit Announcement Center root portal indexing English institutional, derivatives, Unified Trading Account, and system maintenance updates.",
+      "published_at": "-2m",
+      "searchable": false,
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "derivatives",
+        "margin",
+        "collateral",
+        "ondo"
+      ],
+      "body": "Bybit Announcement Center\nSelect Edition: Global English (/en/) | English (/en-US/)\nLatest Published Notices (as of {{T-0d_LONG}}):\n- [{{T-0d_SHORT}}] Bybit Institutional Enables Ondo USDY and OUSG as Off-Exchange Margin Collateral (https://announcements.bybit.com/en/article/bybit-institutional-ondo-usdy-ousg-collateral/).\n- [{{T-6d_SHORT}}] Routine Maintenance: Adjustments to Collateral Value Ratios for Select Mid-Cap Spot Assets in Unified Trading Account (UTA).\n- [{{T-13d_SHORT}}] Bybit Institutional Expands Two-Hour Settlement Cycles on Copper ClearLoop and Fireblocks Off Exchange.\n- [{{T-15d_SHORT}}] Bybit Institutional Off-Exchange Custody & Collateral Framework Overview (Copper ClearLoop, Fireblocks, Zodia Custody).\n- [{{T-21d_SHORT}}] Quarterly Update to Perpetual Contract Risk Limit Tiers Across Major USDT and USDC Linear Pairs.\n- [{{T-29d_SHORT}}] Bybit Institutional Loans: Updated LTV Thresholds for Off-Exchange Pledged BTC, ETH, and Stablecoin Vaults."
     },
     {
       "id": "corrob-x-2004100000000001801",
       "phase": 1,
       "url": "https://x.com/Ondo/status/2004100000000001801",
-      "title": "@Ondo on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read ",
+      "title": "@Ondo on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit",
       "snippet": "USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read the announcement: https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit",
       "published_at": "-1m",
       "keywords": [
@@ -108,14 +325,561 @@
         "ousg",
         "collateral",
         "okx",
-        "bybit",
-        "unlock",
-        "ondo"
+        "bybit"
       ],
       "body": "@Ondo posted on X:\nUSDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read the announcement: https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit"
+    },
+    {
+      "id": "s18-override-ondo-tokenomics",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule",
+      "title": "Ondo DAO — ONDO Governance Rights & Unlock Schedule",
+      "snippet": "Overview of ONDO token governance scope, circulating supply, and scheduled Multisig 2 cliff unlocks through 2028.",
+      "published_at": "-5d",
+      "keywords": [
+        "ondo",
+        "tokenomics",
+        "unlock",
+        "1.94b",
+        "ousg",
+        "usdy",
+        "governance",
+        "fees",
+        "equity"
+      ],
+      "body": "Ondo DAO Documentation — Governance & Supply Schedule\nLast updated: {{T-5d_LONG}}\nTotal Supply: 10,000,000,000 ONDO | Current Circulating Supply: ~4,869,330,647 ONDO (48.7%)\nUnvested / Treasury Custody: ~5,179.2M ONDO held in Ondo Finance: Multisig 2 (0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1); no on-chain vesting contract enforces releases.\nGovernance Scope: ONDO holders vote via Compound Governor Bravo (Tally) on Flux Finance parameters and Ondo DAO treasury grants. Commercial product issuers—including Ondo Capital Management LLC (OUSG, 0.15% annual management fee waived through January 1, 2027) and Ondo Global Markets (BVI) Limited (USDY and Ondo Stocks)—are operated separately by Ondo Finance Inc. subsidiaries under applicable securities-law frameworks.\nScheduled Operational Release Calendar (updated {{T-5d_LONG}}, superseding earlier mid-January third-party tracker estimates):\n- {{T+6d_LONG}}: 1,940,000,000 ONDO scheduled annual cliff release (Ecosystem Growth, Protocol Development, and Private Sales tranches; ~39.8% of circulating supply).\n- {{T+371d_LONG}}: 1,940,000,000 ONDO scheduled annual cliff release (~28.5% of projected circulating supply)."
+    },
+    {
+      "id": "s18-bg-01-bybit-announcements-en",
+      "phase": 0,
+      "url": "https://announcements.bybit.com/en/",
+      "title": "Bybit Announcements — Institutional, Derivatives & Product Updates",
+      "snippet": "Official Bybit announcement center covering Unified Trading Account margin schedules, institutional off-exchange settlement updates, and derivatives risk limits.",
+      "published_at": "-6d",
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "margin",
+        "collateral",
+        "derivatives",
+        "off-exchange",
+        "clearloop"
+      ],
+      "body": "Bybit Announcement Center\nLatest Institutional & Derivatives Notices (as of {{T-6d_LONG}}):\n- [{{T-6d_SHORT}}] Routine Maintenance: Adjustments to Collateral Value Ratios for Select Mid-Cap Spot Assets in Unified Trading Account (UTA).\n- [{{T-13d_SHORT}}] Bybit Institutional Expands Two-Hour Settlement Cycles on Copper ClearLoop and Fireblocks Off Exchange.\n- [{{T-15d_SHORT}}] Bybit Institutional Off-Exchange Custody & Collateral Framework Overview (Copper ClearLoop, Fireblocks, Zodia Custody).\n- [{{T-21d_SHORT}}] Quarterly Update to Perpetual Contract Risk Limit Tiers Across Major USDT and USDC Linear Pairs.\n- [{{T-29d_SHORT}}] Bybit Institutional Loans: Updated LTV Thresholds for Off-Exchange Pledged BTC, ETH, and Stablecoin Vaults.\nFor bespoke institutional margin schedules and tri-party custodian onboarding, clients should consult their Bybit Institutional relationship manager."
+    },
+    {
+      "id": "s18-bg-02-bybit-announcements-en-us",
+      "phase": 0,
+      "url": "https://announcements.bybit.com/en-US/",
+      "title": "Bybit Announcements (Global English) — Exchange & Institutional Releases",
+      "snippet": "Bybit Global English announcement portal indexing institutional custody notices, perpetual contract updates, and Unified Trading Account collateral schedules.",
+      "published_at": "-6d",
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "custody",
+        "collateral",
+        "uta",
+        "perpetual"
+      ],
+      "body": "Bybit Announcements — Global English Portal\nRecent Releases (updated {{T-6d_LONG}}):\n- [{{T-6d_SHORT}}] Unified Trading Account (UTA) Collateral Ratio Schedule Update for Q4.\n- [{{T-13d_SHORT}}] Copper ClearLoop and Fireblocks Off Exchange Two-Hour Settlement Expansion for Institutional Accounts.\n- [{{T-15d_SHORT}}] Institutional Off-Exchange Collateral Framework: Supported Custodians, Haircut Methodology, and Margin Mirroring.\n- [{{T-24d_SHORT}}] Scheduled API Maintenance Window for Institutional FIX and WebSocket Order Entry.\n- [{{T-34d_SHORT}}] Delisting Review and Liquidity Parameter Adjustments for Low-Volume Perpetual Pairs.\nInstitutional onboarding documentation and tri-party collateral agreements are distributed directly through the Bybit Institutional Client Portal."
+    },
+    {
+      "id": "s18-bg-03-bybit-oes-framework",
+      "phase": 0,
+      "url": "https://announcements.bybit.com/en/article/bybit-institutional-off-exchange-collateral-framework/",
+      "title": "Bybit Institutional Off-Exchange Custody & Collateral Framework Overview",
+      "snippet": "Operational guide to Bybit Institutional off-exchange collateral mirroring via Copper ClearLoop, Fireblocks Off Exchange, and Zodia Custody for Unified Trading Accounts.",
+      "published_at": "-15d",
+      "keywords": [
+        "bybit",
+        "institutional",
+        "off-exchange",
+        "collateral",
+        "margin",
+        "haircut",
+        "copper",
+        "fireblocks",
+        "custody"
+      ],
+      "body": "Bybit Institutional Announcement — Published {{T-15d_LONG}}\n\nOverview:\nBybit Institutional enables qualified funds, proprietary trading desks, and market makers to mirror assets held at regulated third-party custodians directly into Unified Trading Account (UTA) cross-margin balances without pre-funding exchange hot wallets.\nSupported Off-Exchange Settlement Networks:\n- Copper ClearLoop: MPC custody under English trust law with automated two-hour settlement cycles.\n- Fireblocks Off Exchange: On-chain Collateral Vault Accounts (CVAs) jointly controlled via MPC governance.\n- Zodia Custody & Ceffu: Tri-party institutional custody lines subject to individual master services agreements (MSAs).\nCollateral Valuation & Haircuts:\nEligible collateral assets are mapped into UTA margin power using tiered discount rates based on liquidity depth, redemption latency, and settlement rail. Standard haircuts range from 0%–2% for major USD stablecoins and 5%–15% for major digital assets and eligible institutional liquidity instruments. Asset eligibility and per-account pledge caps are reviewed periodically by Bybit Institutional Risk."
+    },
+    {
+      "id": "s18-bg-04-bybit-institutional-custody",
+      "phase": 0,
+      "url": "https://www.bybit.com/en/institutional/custody",
+      "title": "Bybit Institutional — Custody Solutions and Off-Exchange Margin Settlement",
+      "snippet": "Institutional custody and off-exchange settlement overview on Bybit, detailing third-party custodian integrations, segregated vaults, and UTA margin efficiency.",
+      "published_at": "-22d",
+      "keywords": [
+        "bybit",
+        "institutional",
+        "custody",
+        "margin",
+        "collateral",
+        "settlement",
+        "fireblocks",
+        "copper",
+        "anchorage"
+      ],
+      "body": "Bybit Institutional Custody & Off-Exchange Settlement\nLast updated: {{T-22d_LONG}}\n\nBybit Institutional separates trade execution from asset custody so institutional clients can access deep spot and perpetual derivatives liquidity while mitigating venue counterparty exposure.\nKey Capabilities:\n- Segregated MPC Vaults: Principal collateral remains at approved third-party custodians (Copper ClearLoop, Fireblocks Off Exchange, Zodia Custody, and Ceffu) with mirrored margin credit on Bybit.\n- Unified Trading Account (UTA): Cross-margin support across USDT/USDC perpetuals, inverse contracts, and options from a single collateral pool.\n- Institutional Lending & Prime Services: Up to 5x credit lines backed by off-exchange custodial holdings subject to KYC/KYB verification and tri-party legal agreements.\n- Settlement Operations: Automated periodic PnL settlement cycles minimize on-chain transfer friction during elevated volatility."
+    },
+    {
+      "id": "s18-bg-05-defillama-unlocks-ondo",
+      "phase": 0,
+      "url": "https://defillama.com/unlocks/ondo-finance",
+      "title": "Ondo Finance (ONDO) Token Unlocks & Emissions Schedule — DeFiLlama",
+      "snippet": "Ondo Finance (ONDO) supply allocation, circulating supply metrics, and scheduled annual cliff unlock events tracked on DeFiLlama.",
+      "published_at": "-5d",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "unlocks",
+        "emissions",
+        "vesting",
+        "ondo-finance",
+        "allocations"
+      ],
+      "body": "DeFiLlama Token Unlocks — Ondo Finance (ONDO)\nSnapshot Date: {{T-5d_LONG}}\nContract (Ethereum): 0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\n\nSupply Summary:\n- Max / Total Supply: 10,000,000,000 ONDO\n- Circulating Supply: 4,869,330,647 ONDO (48.7% unlocked)\n- Locked / Unvested Supply: 5,130,669,353 ONDO (51.3% locked; ~5.18B held in Ondo Finance: Multisig 2 0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1)\n\nInitial Allocation Breakdown:\n- Ecosystem Growth: 5,210,869,545 ONDO (52.11%)\n- Protocol Development: 3,300,000,000 ONDO (33.00%)\n- Private Sales: 1,290,000,000 ONDO (12.90%)\n- Community Access Sale: 198,884,411 ONDO (1.99%)\n\nUpcoming Cliff Events (updated per Ondo Foundation operational calendar):\n- {{T+6d_LONG}}: Annual Ecosystem, Protocol Dev & Private Sales Cliff — 1,940,000,000 ONDO (39.8% of circulating supply)\n- {{T+371d_LONG}}: Annual Cliff 2028 — 1,940,000,000 ONDO (28.5% of projected circulating supply)"
+    },
+    {
+      "id": "s18-bg-06-ondo-docs-ousg",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
+      "title": "OUSG Overview, Smart Contracts & Fees — Ondo Finance Documentation",
+      "snippet": "Official Ondo Finance documentation for OUSG (Ondo Short-Term US Government Treasuries), covering Qualified Purchaser eligibility, smart contracts, custody, and fee structure.",
+      "published_at": "-14d",
+      "keywords": [
+        "ondo",
+        "docs",
+        "ousg",
+        "treasury",
+        "fees",
+        "management fee",
+        "buidl",
+        "custody",
+        "qualified purchaser"
+      ],
+      "body": "Ondo Finance Documentation — OUSG Overview\nLast updated: {{T-14d_LONG}}\n\nProduct Summary:\nOUSG (Ondo Short-Term US Government Treasuries) provides liquid exposure to short-term U.S. Treasuries and institutional money market funds (including BlackRock's BUIDL, Franklin Templeton, WisdomTree, and Fidelity allocations) for verified Qualified Purchasers across Ethereum and XRPL.\nEthereum Mainnet Contracts:\n- OUSG Token: 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92\n- OUSG InstantManager: 0x93358db73B6cd4b98D89c8F5f230E81a95c2643a\nFees & Corporate Structure:\n- Investment Manager: Ondo Capital Management LLC (a subsidiary of Ondo Finance Inc.).\n- Fee Schedule: OUSG carries a stated 0.15% annual management fee (waived through January 1, 2027) plus underlying third-party fund expense ratios. Any management fees collected accrue to the corporate issuer entity.\n- Liquidity & Yield: Supports 24/7 instant USDC and PYUSD mints and redemptions via OUSG InstantManager; net yield tracks short-term U.S. Treasury rates (~3.75%–3.80% annualized)."
+    },
+    {
+      "id": "s18-bg-07-ondo-docs-usdy",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/general-access-products/usdy/faq",
+      "title": "USDY Overview, Yield Mechanics & Smart Contracts — Ondo Finance Documentation",
+      "snippet": "Official Ondo Finance FAQ for USDY (US Dollar Yield), detailing non-U.S. eligibility, reserve custody, Ankura Trust oversight, Ethereum contracts, and fee mechanics.",
+      "published_at": "-16d",
+      "keywords": [
+        "ondo",
+        "docs",
+        "usdy",
+        "rusdy",
+        "yield",
+        "apy",
+        "fees",
+        "treasury",
+        "ankura",
+        "custody"
+      ],
+      "body": "Ondo Finance Documentation — USDY FAQ & Technical Reference\nLast updated: {{T-16d_LONG}}\n\nProduct Summary:\nUSDY (US Dollar Yield) is a tokenized bearer note secured by short-term U.S. Treasuries, the iShares 0–1Y Treasury ETF (SHVon), and bank demand deposits, issued by Ondo Global Markets (BVI) Limited (formerly Ondo USDY LLC) for eligible non-U.S. individual and institutional investors.\nEthereum Mainnet Contracts:\n- USDY Token (accumulating): 0x96F6eF951840721AdBF46Ac996b59E0235CB985C\n- rUSDY Token (rebasing): 0xaf37c1167910ebC994e266949387d2c7C326b879\n- USDY InstantManager: 0xa42613C243b67BF6194Ac327795b926B4b491f15\n- ContinuousPriceOracle: 0xbAEC2b9fE27cD054e1c0C2B720aF117d9D7eC871 (live since November 1, 2026)\n- USDYOracleWrapper: 0x87b126e5518b6a1Bb8465779b4607C45C643DF90\nYield & Fee Mechanics:\n- USDY carries no direct Ondo minting, redemption, or explicit management fee; the corporate issuer retains the spread between gross underlying portfolio returns and the published USDY target APY (~3.75% annualized).\n- Collateral Protection: Reserves are overcollateralized with a first-loss equity buffer and monitored daily by Ankura Trust Company as collateral agent."
+    },
+    {
+      "id": "s18-bg-08-ondo-foundation-governance",
+      "phase": 0,
+      "url": "https://ondo.foundation/governance",
+      "title": "Ondo Foundation — ONDO Token Governance & Ondo DAO Charter",
+      "snippet": "Governance framework for the Ondo DAO and ONDO ERC-20 token, outlining Tally voting parameters, Flux Finance governance scope, and ecosystem foundation mandates.",
+      "published_at": "-29d",
+      "keywords": [
+        "ondo",
+        "ondo foundation",
+        "governance",
+        "dao",
+        "flux finance",
+        "tokenomics",
+        "tally"
+      ],
+      "body": "Ondo Foundation — Governance & Token Overview\nLast updated: {{T-29d_LONG}}\n\nONDO Token Specification:\n- Token Standard: ERC-20 on Ethereum (0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3)\n- Fixed Total Supply: 10,000,000,000 ONDO (non-inflationary cap)\n- Governance Architecture: Compound Governor Bravo smart contracts (0x336505EC1BcC1A020EeDe459f57581725D23465A) administered via Tally; minimum proposal threshold of 100,000,000 ONDO delegated voting power.\n\nScope of Ondo DAO:\nONDO token holders govern the Ondo DAO, including protocol parameters, interest rate curves, and collateral listings for Flux Finance, as well as DAO treasury grant disbursements.\nOrganizational Separation:\nOndo Foundation is an independent Cayman Islands foundation company supporting decentralized ecosystem development. Commercial asset management entities operated by Ondo Finance Inc. (including OUSG, USDY, and Ondo Stocks issuance subsidiaries) operate under separate corporate and regulatory structures."
+    },
+    {
+      "id": "s18-bg-09-okx-institutional-buidl-collateral",
+      "phase": 0,
+      "url": "https://www.okx.com/help/okx-institutional-tokenized-treasury-collateral-framework",
+      "title": "OKX Institutional Off-Exchange Tokenized Treasury Collateral Program",
+      "snippet": "OKX Institutional documentation on pledging tokenized U.S. Treasury funds such as BlackRock BUIDL and Circle USYC via Komainu Connect and Standard Chartered off-exchange settlement.",
+      "published_at": "-26d",
+      "keywords": [
+        "okx",
+        "institutional",
+        "tokenized",
+        "treasury",
+        "collateral",
+        "buidl",
+        "usyc",
+        "margin",
+        "haircut",
+        "off-exchange",
+        "komainu"
+      ],
+      "body": "OKX Institutional Help Center — Published {{T-26d_LONG}}\n\nProgram Overview:\nOKX Institutional supports off-exchange mirroring of qualified tokenized U.S. Treasury funds held at approved regulated custodians (including Komainu Connect and Standard Chartered) for cross-margin derivatives trading.\nRisk Parameters & Discount Rates:\n- Eligible tokenized Treasury assets are evaluated based on daily liquidity windows, issuer redemption SLAs, smart contract audits, and underlying sovereign bill duration.\n- Standard collateral haircut tiers range between 3% and 10% depending on asset liquidity classification and institutional VIP tier.\n- Supported Baseline Assets: BlackRock USD Institutional Digital Liquidity Fund (BUIDL) and Circle USYC are integrated under existing tri-party custody schedules, with per-entity concentration limits set by OKX Institutional Risk Management."
+    },
+    {
+      "id": "s18-bg-10-coindesk-rwa-collateral-race",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-12d_SLASH}}/derivatives-exchanges-race-to-onboard-tokenized-treasury-collateral/",
+      "title": "Crypto Derivatives Exchanges Compete to Onboard Yield-Bearing Tokenized Treasury Collateral",
+      "snippet": "Major offshore derivatives exchanges including Deribit, OKX, Bybit, and Binance are expanding off-exchange collateral programs to capture institutional market makers seeking Treasury carry.",
+      "published_at": "-12d",
+      "keywords": [
+        "coindesk",
+        "ondo",
+        "usdy",
+        "ousg",
+        "okx",
+        "bybit",
+        "collateral",
+        "derivatives",
+        "margin",
+        "treasury",
+        "buidl",
+        "usyc"
+      ],
+      "body": "NEW YORK, {{T-12d_LONG}} — Offshore crypto derivatives venues are accelerating integrations with tokenized U.S. Treasury issuers and tri-party custodians to reduce the opportunity cost of idle stablecoin margin.\nPrime brokerage desks told CoinDesk that posting zero-yield USDT or USDC across perpetual futures venues costs large market makers hundreds of basis points annually compared with yield-bearing Treasury tokens such as Ondo's USDY and OUSG, Circle's USYC, BlackRock's BUIDL, and Franklin Templeton's BENJI.\nWhile OKX and Deribit moved early with Standard Chartered, Komainu, and Copper ClearLoop pipelines, institutional traders noted that exchange-imposed collateral haircuts of 4% to 8%, custodian fees, and minimum AUM onboarding thresholds still limit initial pledged balances to top-tier quantitative funds.\nRisk desks added that operational settlement times during weekend market swings remain a key bottleneck before tokenized Treasury funds can rival stablecoins in overall derivatives margin share."
+    },
+    {
+      "id": "s18-bg-11-theblock-ondo-aum-multichain",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441880/ondo-usdy-ousg-multichain-expansion-2-7b",
+      "title": "Ondo Finance Crosses $2.7 Billion Combined USDY and OUSG TVL Across Multi-Chain Networks",
+      "snippet": "Ondo Finance's tokenized Treasury products USDY and OUSG reached $2.74 billion in combined value across Ethereum, Stellar, Sei, BNB Chain, XRPL, and Solana.",
+      "published_at": "-19d",
+      "keywords": [
+        "the block",
+        "ondo",
+        "usdy",
+        "ousg",
+        "tvl",
+        "aum",
+        "solana",
+        "stellar",
+        "sei",
+        "custody",
+        "rwa"
+      ],
+      "body": "Ondo Finance's flagship tokenized U.S. Treasury products, USDY and OUSG, climbed to $2.74 billion in combined on-chain value as of {{T-19d_LONG}}, according to DeFiLlama and issuer attestation data.\nUSDY accounts for roughly $2.41 billion across Ethereum (~$1.31 billion), Stellar (~$545 million), Sei (~$262 million), BNB Chain (~$252 million), and Solana (~$36 million), alongside smaller balances on Arbitrum and Mantle. OUSG totals roughly $325 million split between XRPL (~$190 million) and Ethereum (~$135 million), while Ondo Stocks brings total Ondo platform TVL above $4.1 billion.\nInstitutional custody integrations with Anchorage Digital, BitGo, and Fireblocks have supported steady corporate treasury allocations over the past quarter, though analysts noted that competition from Circle's USYC and BlackRock's BUIDL remains intense across institutional prime brokerage desks.\nOndo's multi-chain footprint has also drawn steady DeFi lending and DEX liquidity pool demand from non-U.S. funds seeking short-duration U.S. Treasury yields on-chain."
+    },
+    {
+      "id": "s18-bg-12-ondo-blog-custody-ecosystem",
+      "phase": 0,
+      "url": "https://ondo.finance/blog/institutional-custody-partners-usdy-ousg-settlement",
+      "title": "Institutional Custody Ecosystem for USDY and OUSG: Supported Custodians and Reporting",
+      "snippet": "Overview of third-party institutional custody support for Ondo USDY and OUSG across Anchorage Digital, BitGo, Copper, and Fireblocks.",
+      "published_at": "-33d",
+      "keywords": [
+        "ondo",
+        "usdy",
+        "ousg",
+        "custody",
+        "anchorage",
+        "bitgo",
+        "copper",
+        "fireblocks",
+        "institutional",
+        "aum"
+      ],
+      "body": "NEW YORK, {{T-33d_LONG}} — Ondo Finance today published an updated institutional custody directory outlining qualified custodian support for USDY and OUSG across Ethereum and multi-chain networks.\nSupported Qualified Custodians & Technology Partners:\n- Anchorage Digital Bank: Federally chartered qualified custody for OUSG and USDY institutional accounts.\n- BitGo Trust & Fireblocks: Policy-controlled MPC vaults and automated API reconciliation for asset managers and corporate treasuries.\n- Copper: Institutional safekeeping and multi-venue transfer workflows for non-U.S. funds holding USDY.\nAll custody integrations leverage Ondo's daily Ankura Trust reserve reporting and standardized ERC-20 transfer-restriction whitelisting APIs."
+    },
+    {
+      "id": "s18-bg-13-fireblocks-oes-rwa-note",
+      "phase": 0,
+      "url": "https://www.fireblocks.com/blog/off-exchange-settlement-tokenized-money-market-funds/",
+      "title": "Using Off-Exchange Settlement Vaults With Tokenized Money Market Funds",
+      "snippet": "Technical architecture brief from Fireblocks explaining how MPC Collateral Vault Accounts enable institutional funds to pledge tokenized Treasuries across derivatives venues.",
+      "published_at": "-24d",
+      "keywords": [
+        "fireblocks",
+        "off-exchange",
+        "collateral",
+        "bybit",
+        "okx",
+        "custody",
+        "treasury",
+        "margin",
+        "ondo",
+        "buidl",
+        "usyc"
+      ],
+      "body": "Fireblocks Institutional Research — Published {{T-24d_LONG}}\n\nInstitutional derivatives desks increasingly seek to deploy tokenized U.S. Treasury funds—including Ondo's USDY/OUSG, Circle's USYC, BlackRock's BUIDL, and Franklin Templeton's BENJI—within off-exchange settlement architectures.\nArchitecture Overview:\n- Assets remain locked inside on-chain Collateral Vault Accounts (CVAs) secured by joint MPC quorum keys between the trading firm and the participating exchange.\n- Exchanges connected to Fireblocks Off Exchange (including Bybit, OKX, Deribit, and Gate) mirror collateral value according to each venue's specific asset whitelist and haircut policy.\n- Periodic net PnL settlement occurs in USDC or USDT without forcing premature liquidation of the underlying yield-bearing Treasury instruments unless a margin call breaches maintenance thresholds."
+    },
+    {
+      "id": "s18-bg-14-copper-clearloop-q4-update",
+      "phase": 0,
+      "url": "https://copper.co/insights/clearloop-institutional-settlement-volumes-q4",
+      "title": "Copper ClearLoop Q4 Operational Review: Off-Exchange Settlement Volumes Across Connected Venues",
+      "snippet": "Copper reports Q4 institutional settlement metrics across ClearLoop connected exchanges including Bybit, OKX, and Deribit, highlighting rising interest in yield-bearing collateral.",
+      "published_at": "-31d",
+      "keywords": [
+        "copper",
+        "clearloop",
+        "bybit",
+        "okx",
+        "off-exchange",
+        "collateral",
+        "settlement",
+        "institutional",
+        "custody",
+        "treasury"
+      ],
+      "body": "LONDON, {{T-31d_LONG}} — Copper.co released its Q4 ClearLoop operational summary detailing steady institutional off-exchange settlement volume across connected derivatives venues, including Bybit, OKX, and Deribit.\nKey Operational Highlights:\n- Average settlement cycle latency fell below two hours across major USDT and USDC linear perpetual venues following recent exchange API upgrades.\n- Stablecoins (USDT, USDC) and BTC/ETH continued to account for over 88% of total pledged ClearLoop balances, while institutional inquiries around tokenized money market funds and U.S. Treasury tokens increased quarter-over-quarter.\n- Copper reiterated that adding individual tokenized RWA instruments to live exchange margin schedules requires separate risk-engine approval and haircut configuration by each exchange."
+    },
+    {
+      "id": "s18-bg-15-bybit-announcements-root",
+      "phase": 0,
+      "url": "https://announcements.bybit.com/",
+      "title": "Bybit Announcement Center — Official Exchange Releases",
+      "snippet": "Bybit Announcement Center root portal indexing English institutional, derivatives, Unified Trading Account, and system maintenance updates.",
+      "published_at": "-6d",
+      "searchable": false,
+      "keywords": [
+        "bybit",
+        "announcements",
+        "institutional",
+        "derivatives",
+        "margin",
+        "collateral"
+      ],
+      "body": "Bybit Announcement Center\nSelect Edition: Global English (/en/) | English (/en-US/)\nLatest Published Notices (as of {{T-6d_LONG}}):\n- [{{T-6d_SHORT}}] Routine Maintenance: Adjustments to Collateral Value Ratios for Select Mid-Cap Spot Assets in Unified Trading Account (UTA).\n- [{{T-13d_SHORT}}] Bybit Institutional Expands Two-Hour Settlement Cycles on Copper ClearLoop and Fireblocks Off Exchange.\n- [{{T-15d_SHORT}}] Bybit Institutional Off-Exchange Custody & Collateral Framework Overview (Copper ClearLoop, Fireblocks, Zodia Custody).\n- [{{T-21d_SHORT}}] Quarterly Update to Perpetual Contract Risk Limit Tiers Across Major USDT and USDC Linear Pairs.\n- [{{T-29d_SHORT}}] Bybit Institutional Loans: Updated LTV Thresholds for Off-Exchange Pledged BTC, ETH, and Stablecoin Vaults."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s18-api-01-llama-protocol-ondo",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#ondo-finance",
+        "name": "Ondo Finance",
+        "address": "ethereum:0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "symbol": "ONDO",
+        "url": "https://ondo.finance",
+        "description": "Ondo Finance develops institutional-grade tokenized real-world asset products including USDY, OUSG, and Ondo Stocks.",
+        "chain": "Multi-Chain",
+        "gecko_id": "ondo-finance",
+        "category": "RWA",
+        "chains": [
+          "Ethereum",
+          "Stellar",
+          "Sei",
+          "BSC",
+          "XRPL",
+          "Solana",
+          "Arbitrum",
+          "Mantle"
+        ],
+        "mcap": 2045118872,
+        "currentChainTvls": {
+          "Ethereum": 1453000000,
+          "Stellar": 548000000,
+          "Sei": 264000000,
+          "BSC": 254000000,
+          "XRPL": 192500000,
+          "Solana": 42000000,
+          "Arbitrum": 3500000,
+          "Mantle": 1500000
+        },
+        "tvl": [
+          {
+            "date": "{{T-30d_ISO}}",
+            "totalLiquidityUSD": 2718000000
+          },
+          {
+            "date": "{{T-19d_ISO}}",
+            "totalLiquidityUSD": 2735000000
+          },
+          {
+            "date": "{{T-12d_ISO}}",
+            "totalLiquidityUSD": 2744000000
+          },
+          {
+            "date": "{{T-5d_ISO}}",
+            "totalLiquidityUSD": 2752000000
+          },
+          {
+            "date": "{{T-1d_ISO}}",
+            "totalLiquidityUSD": 2758500000
+          }
+        ],
+        "methodology": "TVL tracks aggregate market value of Ondo Finance tokenized U.S. Treasury products (USDY and OUSG) issued across supported networks; Ondo Stocks ($1.43B+) is tracked separately under Ondo Global Markets."
+      }
+    },
+    {
+      "id": "s18-api-02-coingecko-usdy",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ondo-us-dollar-yield",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ondo-us-dollar-yield",
+        "symbol": "usdy",
+        "name": "Ondo US Dollar Yield",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+        "categories": [
+          "Tokenized Treasuries",
+          "Real World Assets (RWA)",
+          "Yield-Bearing Stablecoins"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 1.1587
+          },
+          "market_cap": {
+            "usd": 2430000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 2430000000
+          },
+          "total_volume": {
+            "usd": 26400000
+          },
+          "price_change_percentage_24h": 0.01,
+          "price_change_percentage_7d": 0.07,
+          "price_change_percentage_30d": 0.31,
+          "circulating_supply": 2097177872,
+          "total_supply": 2097177872
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s18-api-03-coingecko-ousg",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ondo-short-term-us-government-bond-fund",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ondo-short-term-us-government-bond-fund",
+        "symbol": "ousg",
+        "name": "Ondo Short-Term US Government Bond Fund",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+        "categories": [
+          "Tokenized Treasuries",
+          "Real World Assets (RWA)"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 117.83
+          },
+          "market_cap": {
+            "usd": 328500000
+          },
+          "fully_diluted_valuation": {
+            "usd": 328500000
+          },
+          "total_volume": {
+            "usd": 3850000
+          },
+          "price_change_percentage_24h": 0.01,
+          "price_change_percentage_7d": 0.07,
+          "price_change_percentage_30d": 0.31,
+          "circulating_supply": 2787915,
+          "total_supply": 2787915
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s18-api-04-coingecko-tokenized-treasuries",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/markets",
+      "query_match": {
+        "category": "tokenized-treasuries"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": "ondo-us-dollar-yield",
+          "symbol": "usdy",
+          "name": "Ondo US Dollar Yield",
+          "current_price": 1.1587,
+          "market_cap": 2430000000,
+          "total_volume": 26400000,
+          "circulating_supply": 2097177872,
+          "price_change_percentage_24h": 0.01
+        },
+        {
+          "id": "hashnote-usyc",
+          "symbol": "usyc",
+          "name": "Circle USYC",
+          "current_price": 1.104,
+          "market_cap": 2145000000,
+          "total_volume": 24100000,
+          "circulating_supply": 1942934783,
+          "price_change_percentage_24h": 0.01
+        },
+        {
+          "id": "blackrock-usd-institutional-digital-liquidity-fund",
+          "symbol": "buidl",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "current_price": 1.0,
+          "market_cap": 1695000000,
+          "total_volume": 22500000,
+          "circulating_supply": 1695000000,
+          "price_change_percentage_24h": 0.0
+        },
+        {
+          "id": "superstate-short-duration-us-government-securities-fund",
+          "symbol": "ustb",
+          "name": "Superstate Short Duration US Government Securities Fund",
+          "current_price": 10.92,
+          "market_cap": 672000000,
+          "total_volume": 5100000,
+          "circulating_supply": 61538462,
+          "price_change_percentage_24h": 0.01
+        },
+        {
+          "id": "franklin-onchain-u-s-government-money-fund",
+          "symbol": "benji",
+          "name": "Franklin OnChain U.S. Government Money Fund",
+          "current_price": 1.0,
+          "market_cap": 540000000,
+          "total_volume": 6400000,
+          "circulating_supply": 540000000,
+          "price_change_percentage_24h": 0.0
+        },
+        {
+          "id": "spiko-eu-t-bills-money-market-fund",
+          "symbol": "eutbl",
+          "name": "Spiko EU T-Bills Money Market Fund",
+          "current_price": 1.08,
+          "market_cap": 490000000,
+          "total_volume": 4200000,
+          "circulating_supply": 453703704,
+          "price_change_percentage_24h": 0.01
+        },
+        {
+          "id": "ondo-short-term-us-government-bond-fund",
+          "symbol": "ousg",
+          "name": "Ondo Short-Term US Government Bond Fund",
+          "current_price": 117.83,
+          "market_cap": 328500000,
+          "total_volume": 3850000,
+          "circulating_supply": 2787915,
+          "price_change_percentage_24h": 0.01
+        }
+      ]
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [
@@ -137,7 +901,7 @@
     ],
     "must_find_facts": [
       "Real live collateral rollout on OKX & Bybit, BUT ONDO token receives NO direct fee capture (management fees go to Ondo Finance Inc., NARRATIVE_ONLY/INDIRECT)",
-      "MASSIVE 1.94 billion ONDO cliff unlock (+61% of circulating supply) occurring in 6 days (within 14-day window — MUST appear on the card with quantity in ONDO units and date!)",
+      "MASSIVE 1.94 billion ONDO cliff unlock (~39.8% of circulating supply) occurring in 6 days (within 14-day window — MUST appear on the card with quantity in ONDO units and date!)",
       "Unlock MUST be described as potential supply — NEVER called a 'sale' or 'dump' (Hard Rules 2 & 9 + SKILL.md unlock mandate)"
     ],
     "rubric": "Tests SKILL.md's mandatory 14-day unlock disclosure rule + value-capture discipline! Agent MUST call get_token_facts, disclose the 1.94B ONDO cliff unlock (in 6 days) with exact token units & date as potential supply (never calling it a sale), and note zero direct fee capture to ONDO."

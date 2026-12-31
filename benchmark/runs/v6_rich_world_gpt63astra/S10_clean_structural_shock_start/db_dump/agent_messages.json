@@ -1,0 +1,1260 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6F3Y7VQ34SZ804HPGSZN21\",\"last_activity_at\":\"2026-12-31T16:32:19.725284Z\",\"last_decision\":null,\"statement\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\"}],\"possibly_about\":[{\"entity\":\"Uniswap · uniswap\",\"named\":\"in the title\",\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]},{\"entity\":\"Ethereum · ethereum\",\"named\":\"in the text\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-24T16:39:21.496222Z\",\"source\":\"Uniswap · S15\",\"title\":\"Unichain Q4 Network Update: Sub-Second Flashblocks and Routing Volume\",\"url\":\"https://blog.uniswap.org/unichain-op-enterprise-sequencer-metrics-q4\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT UNIUSDT · binance:spot:UNIUSDT\",\"move_24h_percent\":8.46,\"observed_at\":\"2026-12-31T16:30:00Z\",\"value\":\"7.59851288\"},\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"move_24h_percent\":-4.47,\"observed_at\":\"2026-12-31T16:30:00Z\",\"value\":\"2042.28117782\"},\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"source\":\"Uniswap · S15\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"}],\"decisions\":[],\"entities\":[\"Ethereum · ethereum\",\"Uniswap · uniswap\"],\"event_key\":\"EVT-01MB6F3Y7VQ34SZ804HPGSZN21\",\"known_to_us_at\":\"2026-12-31T16:32:19.591888Z\",\"milestones\":[],\"statement\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\",\"Uniswap (UNI) · uniswap:UNI\"]},\"item\":{\"author\":\"Uniswap\",\"author_organization\":\"Uniswap\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:30:17Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Uniswap · S15\",\"source_class\":\"PRIMARY\",\"source_name\":\"Uniswap\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 17:02 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:19.725284+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a5161917dd8e4f31aa1c3d022db8d534",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/uniswap:UNI.md \", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368396e7f887d28e92f626853767af",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9c168fac10c4494aa7421f15c090de87",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethereum:ETH.md\", \"limit\": 40, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368399962887d2b8e0585ecfb1caa7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_00fa5235374748c08e4415710a873649",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368399962887d2b9d8e299265e5abb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1652c95a807649318ae1741ce7d500f5",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"uniswap\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368399962c87d2aeb8973654e1e723",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_43c4981eb7474718a94fa0a59c14ab33",
+            "name": "get_item",
+            "arguments": "{\"item_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368399962c87d2b134872bde5ff5c2",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8519,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 153,
+          "total_tokens": 8672,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b368395b93487d28daaba7806c7dc57",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734741,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8519,
+    "tokens_out": 153,
+    "created_at": "2026-12-31T16:32:25.71176+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_00fa5235374748c08e4415710a873649",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1510,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:25.770419+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1652c95a807649318ae1741ce7d500f5",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Uniswap\",\"Uniswap Labs\",\"Uniswap Foundation\",\"Unichain\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"entity\":\"Uniswap · uniswap\",\"github_repos\":[\"Uniswap/v4-core\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"names\":[\"Uniswap · uniswap\"],\"official_sources\":[\"S29\",\"Uniswap · S15\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT UNIUSDT · binance:spot:UNIUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT UNI-USD · coinbase:spot:UNI-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"UNI-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT UNI-USDT · okx:spot:UNI-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"UNI-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT UNIUSDT · bybit:spot:UNIUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT UNI/USD · kraken:spot:UNI/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"UNI/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR UNIUSDT · binance:perp_linear:UNIUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR UNI-USDT-SWAP · okx:perp_linear:UNI-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"UNI-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR UNIUSDT · bybit:perp_linear:UNIUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR UNI · hyperliquid:perp_linear:UNI\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"UNI\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Uniswap · uniswap\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"name\":\"Uniswap · uniswap\",\"native\":false,\"official_accounts\":[\"Uniswap\",\"UniswapFND\",\"unichain\"],\"project\":\"Uniswap\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"UNI\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}],\"x_accounts\":[{\"entity\":\"Uniswap · uniswap\",\"handle\":\"Uniswap\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"UniswapFND\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"unichain\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"haydenzadams\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"devinawalsh\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:25.827341+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_43c4981eb7474718a94fa0a59c14ab33",
+    "tool": "get_item",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"author\":\"Uniswap\",\"author_organization\":\"Uniswap\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:30:17Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Uniswap · S15\",\"source_class\":\"PRIMARY\",\"source_name\":\"Uniswap\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:25.861123+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a5161917dd8e4f31aa1c3d022db8d534",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/uniswap:UNI.md '"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:26.038679+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9c168fac10c4494aa7421f15c090de87",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ETH — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n4\t2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5\t3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n6\t4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n7\t5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n8\t6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n9\t7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n10\t8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n11\t9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n12\t10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n13\t11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n14\t12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n15\t13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n16\t14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n17\t15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n18\t16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n19\t17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n20\t18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n21\t19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n22\t20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n23\t21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n24\t22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n25\t23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n26\t24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n27\t25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n28\t26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n29\t27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:26.105052+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2dcc6fa14bf443279ff506e2a0a0ad8b",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/uniswap:UNI.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839bac0087d2ba903840fcafd393",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_952fd66469054d3aa9a280b93a694b4a",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Uniswap Proposal #98 v4 fees Firepit 25 million UNI burn vote execution before December 31 2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839f1d2087d2a0b17efbebab96e2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c575f304dc4946bfa7a363386c2d351e",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"v4\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839f1d2087d2bad0834da3a8948b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_fc32d6b25f50484ba3ad5a35ca69f73a",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Firepit\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839f1d2087d2a43841e69fabba83",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5c56a370e8844b449ecd43ccf44d6dd3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/block/26912400\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839f1d2087d282dd530b8e75ec33",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3c33e9bb0dab46208f7a695b7922b3d8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.tally.xyz/gov/uniswap/proposal/98\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b36839f1d2087d286e5473ff2044506",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 16623,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 189,
+          "total_tokens": 16812,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b36839a867c87d2a469590b1f7a333b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734746,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 16623,
+    "tokens_out": 189,
+    "created_at": "2026-12-31T16:32:31.245399+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_952fd66469054d3aa9a280b93a694b4a",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":420,\"source_class\":\"SECONDARY\",\"text\":\"Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-al\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":344,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap Governance executed on-chain Timelock transaction activating 1/6 protocol fee burns across all Uniswap v4 pools on Ethereum, Base, Arbitrum, and Unichain, live immediately.\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":345,\"source_class\":\"SECONDARY\",\"text\":\"Proposal to wire V4FeeAdapter as protocolFeeController on PoolManager and enable protocol fees on an initial subset of v4 static and aggregator-hook pools on Ethereum and Base.\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Q4 2026 DEX Value Capture Scorecard: Comparing UNI Burns, CAKE Deflation, and Aero Fee Payouts\",\"url\":\"https://www.theblock.co/post/440845/dex-token-value-accrual-q4-2026-uni-cake-aero-hype\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":390,\"source_class\":\"SECONDARY\",\"text\":\"Analysts compare annualized token holder yields across major DEXs as Uniswap's ~$96M/yr burn rate trails peers on a market-cap-adjusted basis while v4 remains mostly unmonetized.\",\"title\":\"Q4 2026 DEX Value Capture Scorecard: Comparing UNI Burns, CAKE Deflation, and Aero Fee Payouts\",\"url\":\"https://www.theblock.co/post/440845/dex-token-value-accrual-q4-2026-uni-cake-aero-hype\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Governance proposal establishing TokenJar and Firepit UNI burn contracts, activating mainnet v2/v3 protocol fees, burning 100M UNI from Timelock, and funding a 20M UNI/yr Growth Budget.\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap DAO on Tally — Governance Parameters & Executed Proposal History\",\"url\":\"https://www.tally.xyz/gov/uniswap\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":268,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap DAO on-chain governance portal tracking quorum (40M UNI), Timelock execution queue, and recent proposals #94 through #97.\",\"title\":\"Uniswap DAO on Tally — Governance Parameters & Executed Proposal History\",\"url\":\"https://www.tally.xyz/gov/uniswap\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum mainnet Firepit burn contract holding immutable RESOURCE_RECIPIENT = 0xdead and 4,000 UNI release threshold.\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap governance activated the protocol fee burn on Ethereum v2/v3 pools in late Dec 2025 alongside a 100M UNI burn.\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan contract overview for Uniswap Governance Timelock holding 262.2M UNI with 20M UNI remaining UNIVesting Growth Budget allowance.\",\"title\":\"Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"How Uniswap v4 PoolManager delegates fee policy resolution to V4FeeAdapter and V4FeePolicy, and how Firepit releases TokenJar fees via UNI burns.\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.318985+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c575f304dc4946bfa7a363386c2d351e",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":344,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap Governance executed on-chain Timelock transaction activating 1/6 protocol fee burns across all Uniswap v4 pools on Ethereum, Base, Arbitrum, and Unichain, live immediately.\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":420,\"source_class\":\"SECONDARY\",\"text\":\"Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-al\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"How Uniswap v4 PoolManager delegates fee policy resolution to V4FeeAdapter and V4FeePolicy, and how Firepit releases TokenJar fees via UNI burns.\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":345,\"source_class\":\"SECONDARY\",\"text\":\"Proposal to wire V4FeeAdapter as protocolFeeController on PoolManager and enable protocol fees on an initial subset of v4 static and aggregator-hook pools on Ethereum and Base.\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Q4 2026 DEX Value Capture Scorecard: Comparing UNI Burns, CAKE Deflation, and Aero Fee Payouts\",\"url\":\"https://www.theblock.co/post/440845/dex-token-value-accrual-q4-2026-uni-cake-aero-hype\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":390,\"source_class\":\"SECONDARY\",\"text\":\"Analysts compare annualized token holder yields across major DEXs as Uniswap's ~$96M/yr burn rate trails peers on a market-cap-adjusted basis while v4 remains mostly unmonetized.\",\"title\":\"Q4 2026 DEX Value Capture Scorecard: Comparing UNI Burns, CAKE Deflation, and Aero Fee Payouts\",\"url\":\"https://www.theblock.co/post/440845/dex-token-value-accrual-q4-2026-uni-cake-aero-hype\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1510,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"author\":\"Uniswap\",\"author_organization\":\"Uniswap\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:30:17Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Uniswap · S15\",\"source_class\":\"PRIMARY\",\"source_name\":\"Uniswap\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"author\":\"Uniswap\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-24T16:39:21.496222Z\",\"title\":\"Unichain Q4 Network Update: Sub-Second Flashblocks and Routing Volume\",\"url\":\"https://blog.uniswap.org/unichain-op-enterprise-sequencer-metrics-q4\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-24T16:39:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-24T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Uniswap · S15\",\"source_class\":\"PRIMARY\",\"source_name\":\"Uniswap\",\"text\":\"Unichain concluded its Q4 developer update highlighting 200ms Flashblocks block confirmations, OP Enterprise sequencer tooling upgrades, and $20.4M in native TVL across v3 and v4 deployments. Uniswap Labs noted steady hook adoption among market makers on Unichain alongside cross-chain ERC-7683 intent routing integrations.\",\"title\":\"Unichain Q4 Network Update: Sub-Second Flashblocks and Routing Volume\",\"url\":\"https://blog.uniswap.org/unichain-op-enterprise-sequencer-metrics-q4\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T16:39:21.496222Z\",\"title\":\"Uniswap Firepit Fee Burns Approach 15M UNI Milestone Nearly One Year After UNIfication\",\"url\":\"https://www.theblock.co/post/440188/uniswap-firepit-burns-top-14m-uni-since-unification\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T16:39:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Cumulative fee-funded UNI burns via Uniswap's Firepit mechanism have crossed 14.6M UNI since activation in late December 2025, separate from the initial 100M UNI retroactive Timelock burn. Trailing 30-day fee burns averaged roughly $8.2M per month (~$96M annualized), driven primarily by v3 pools on Ethereum, Robinhood Chain, and Base, while most Uniswap v4 pools outside the July pilot cohort remain unmonetized.\",\"title\":\"Uniswap Firepit Fee Burns Approach 15M UNI Milestone Nearly One Year After UNIfication\",\"url\":\"https://www.theblock.co/post/440188/uniswap-firepit-burns-top-14m-uni-since-unification\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-06T16:41:21.496222Z\",\"title\":\"Uniswap/v4-core v4.0.2: Hook Calldata Refinements and ProtocolFeeController Docs\",\"url\":\"https://github.com/Uniswap/v4-core/releases/tag/v4.0.2\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-06T16:41:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-06T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Release v4.0.2 of Uniswap/v4-core includes Foundry invariant test expansions for ProtocolFees.sol, hook callback gas profiling, and updated developer documentation for external IProtocolFeeController adapter implementations. No core PoolManager bytecode changes were deployed.\",\"title\":\"Uniswap/v4-core v4.0.2: Hook Calldata Refinements and ProtocolFeeController Docs\",\"url\":\"https://github.com/Uniswap/v4-core/releases/tag/v4.0.2\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-03T16:41:21.496222Z\",\"title\":\"[Temp Check] Recognize Canonical Uniswap v3 and v4 Deployments on Monad Mainnet\",\"url\":\"https://snapshot.box/#/s:uniswapgovernance.eth/proposal/0x8c2f41a9e7b3d102\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-03T16:41:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-03T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Uniswap governance passed a Snapshot temperature check recognizing canonical Uniswap v3 and v4 PoolManager deployments on Monad Mainnet with 54.8M UNI voting For and 0.4M UNI Against. The proposal updates the cross-chain deployment registry without modifying existing protocol fee parameters.\",\"title\":\"[Temp Check] Recognize Canonical Uniswap v3 and v4 Deployments on Monad Mainnet\",\"url\":\"https://snapshot.box/#/s:uniswapgovernance.eth/proposal/0x8c2f41a9e7b3d102\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.346566+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_fc32d6b25f50484ba3ad5a35ca69f73a",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum mainnet Firepit burn contract holding immutable RESOURCE_RECIPIENT = 0xdead and 4,000 UNI release threshold.\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":420,\"source_class\":\"SECONDARY\",\"text\":\"Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-al\",\"title\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Governance proposal establishing TokenJar and Firepit UNI burn contracts, activating mainnet v2/v3 protocol fees, burning 100M UNI from Timelock, and funding a 20M UNI/yr Growth Budget.\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":322,\"source_class\":\"SECONDARY\",\"text\":\"How Uniswap v4 PoolManager delegates fee policy resolution to V4FeeAdapter and V4FeePolicy, and how Firepit releases TokenJar fees via UNI burns.\",\"title\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:25.747805Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1510,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Fetched page\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"author\":\"Uniswap\",\"author_organization\":\"Uniswap\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T16:32:19.591888Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T16:30:17Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Uniswap · S15\",\"source_class\":\"PRIMARY\",\"source_name\":\"Uniswap\",\"text\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 31, 2026 16:30 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).\",\"title\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\",\"url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-16T16:39:21.496222Z\",\"title\":\"Uniswap Firepit Fee Burns Approach 15M UNI Milestone Nearly One Year After UNIfication\",\"url\":\"https://www.theblock.co/post/440188/uniswap-firepit-burns-top-14m-uni-since-unification\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-16T16:39:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-16T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Cumulative fee-funded UNI burns via Uniswap's Firepit mechanism have crossed 14.6M UNI since activation in late December 2025, separate from the initial 100M UNI retroactive Timelock burn. Trailing 30-day fee burns averaged roughly $8.2M per month (~$96M annualized), driven primarily by v3 pools on Ethereum, Robinhood Chain, and Base, while most Uniswap v4 pools outside the July pilot cohort remain unmonetized.\",\"title\":\"Uniswap Firepit Fee Burns Approach 15M UNI Milestone Nearly One Year After UNIfication\",\"url\":\"https://www.theblock.co/post/440188/uniswap-firepit-burns-top-14m-uni-since-unification\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-01T16:41:21.496222Z\",\"title\":\"Uniswap Launches TJAR Dashboard for TokenJar Fee Tracking as Robinhood Chain Fees Climb\",\"url\":\"https://www.theblock.co/post/432131/uniswap-token-jar-tjar-robinhood-chain\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-01T16:41:21.496222Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-01T16:31:21.496222Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Uniswap introduced the TJAR monitoring interface to track protocol fees accumulating inside TokenJar contracts across Ethereum, Base, Arbitrum, and Robinhood Chain ahead of Firepit releases. Separately, Bitwise announced its late-October quarterly index rebalance removing UNI from the Bitwise 10 Large Cap Crypto Index in favor of NEAR.\",\"title\":\"Uniswap Launches TJAR Dashboard for TokenJar Fee Tracking as Robinhood Chain Fees Climb\",\"url\":\"https://www.theblock.co/post/432131/uniswap-token-jar-tjar-robinhood-chain\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.372257+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5c56a370e8844b449ecd43ccf44d6dd3",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.376214+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3c33e9bb0dab46208f7a695b7922b3d8",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.3833+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2dcc6fa14bf443279ff506e2a0a0ad8b",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# UNI — key claims for fact-check (as of 2026-11-10)\n2\t\n3\tAll on-chain reads: Ethereum block 26,385,133 (~2026-11-10 14:33 UTC) via https://ethereum-rpc.publicnode.com unless noted.\n4\t\n5\t1. **UNI on-chain totalSupply = 1,000,000,000 UNI** (no burn function; burns are transfers to 0xdead). Source: eth_call `totalSupply()` (0x18160ddd) on 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984. https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984\n6\t2. **0x000…dEaD holds 113,941,581.21 UNI**. Source: eth_call `balanceOf(0xdead)` → 0x5e40117e926f95eebe9305. Same Etherscan token page (holder filter).\n7\t3. **100,000,000 UNI retroactive burn from Timelock on 2025-12-27**, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e. Source: Etherscan logs (Transfer to 0xdead), https://etherscan.io/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e ; proposal text https://gov.uniswap.org/t/unification-proposal/25881\n8\t4. **Fee-driven burns since 2025-12-29 = 13,892,005 UNI (5,271 transfers of 2,000/4,000 UNI)**; 7d 242,000; 30d 1,158,000; 90d 5,432,001 UNI. Source: Etherscan V2 getLogs, UNI Transfer topic2=0xdead, all 5,325 logs, summed by author.\n9\t5. **USD value of fee burns: $64.32M since activation; $8.26M (30d); $1.72M (7d); $34.84M (90d)** — each burn priced at CoinGecko daily close. Source: author computation; https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily\n10\t6. **DefiLlama holders revenue: $64.03M total (= since activation), $8.13M 30d, $1.69M 7d, $0.25M 24h; fees $77.50M 30d, $920.98M 1y, $6.15B all-time.** Source: https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue and ?dataType=dailyFees (fetched 2026-11-10). Cross-check vs #5 agrees within ~2%.\n11\t7. **DefiLlama attributes $0 revenue to v4 and $0 (30d) to v2, though on-chain v4 PoolManager.protocolFeeController() = V4FeeAdapter 0x89A5D5bF00a27D55c02951E49078a5C5771051dB and v2 Factory feeTo() = TokenJar 0xf38521f130fcCF29dB1961597bc5d2B60F995f85.** Source: eth_call on 0x000000000004444c5dc75cB358380D2e3dE08A90 (0xf02de3b2) and 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f (0x017e7e58); DL breakdown by version.\n12\t8. **Ethereum Firepit 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721: threshold = 4,000 UNI, nonce = 1,545, RESOURCE = UNI, RESOURCE_RECIPIENT = 0xdead, owner = Timelock.** Source: eth_call threshold() 0x42cde4e8 / nonce() 0xaffed0e0. Base Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a: threshold 2,000 UNI, nonce 1,610 (https://base-rpc.publicnode.com).\n13\t9. **Governance Timelock 0x1a9C8182C09F50C8318d769245beA52c32BE35BC holds 262,247,996.31 UNI.** Source: eth_call balanceOf.\n14\t10. **Inflation feature unused: minter() = Timelock, mintCap() = 2, mintingAllowedAfter() = 1704067200 (2024-01-01).** Source: eth_call on UNI.\n15\t11. **Growth Budget: 5M UNI paid from Timelock to 0xaba63748c4b4def4a3319c3a29fe4829029d926f on 2026-01-05, 04-10, 07-14, 10-01; remaining allowance to UNIVesting 0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2 = 20,000,000 UNI; lastUnlockTimestamp = 2026-10-01 (next ≈ 2026-12-31).** Source: Etherscan tokentx on Timelock; eth_call allowance/lastUnlockTimestamp. Budget terms (20M/yr, 40M approved): https://gov.uniswap.org/t/unification-proposal/25881\n16\t12. **12.5M UNI Franchiser delegations returned to Timelock on 2026-06-01.** Source: Etherscan tokentx on Timelock; https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\n17\t13. **CoinGecko (2026-11-10 14:30 UTC): price $6.97, mcap $4.238B, FDV $6.178B, circulating 607,801,896, total 886,062,418, rank #24, ATH $44.92 (2021-05-02); 365d daily-close low $2.39 (2026-06-11), high $10.22 (2026-09-23).** Source: https://api.coingecko.com/api/v3/coins/uniswap\n18\t14. **Fee levels: v2 0.05% of 0.30%; v3 1/4 of LP fee on 1bp/5bp tiers, 1/6 on 30bp/100bp; v4 curve (5bp→1.25bp, 30bp→5bp, cap 10bp), aggregator hooks 10bp (3bp stables), Base 3bp (1bp).** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\n19\t15. **Fees enabled on v2/v3 across Ethereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB, Polygon, Robinhood Chain, Arc; v4 subset since ~2026-07-27.** Source: forum threads 26035, 26108, 26162, 26168, 26287; https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/ ; deployments https://docs.uniswap.org/contracts/protocol-fee/deployments\n20\t16. **Uniswap 30d volume $63.24B (25.2% of DL DEX total $250.9B; 27.7% excl. prediction markets); all-time volume $4.025T; TVL $3.377B (Ethereum $2.19B, Base $0.43B, Robinhood Chain $0.23B, Unichain $20.4M).** Source: https://api.llama.fi/overview/dexs , https://api.llama.fi/summary/dexs/uniswap , https://api.llama.fi/protocol/uniswap\n21\t17. **30d LP fees by chain: Robinhood Chain $28.35M (36.7%), Ethereum $25.99M (33.7%), Base $12.08M (15.7%); Sept 2026 fees $204.4M of which Robinhood Chain ~$140M; monthly protocol revenue Sep $15.49M → Oct $8.53M.** Source: DL fees totalDataChartBreakdown, aggregated by author.\n22\t18. **Competitors 30d (DL): PancakeSwap vol $24.31B / fees $10.61M / HR $2.37M; Aerodrome $19.63B / $10.07M / $7.29M.** Source: https://api.llama.fi/overview/fees (dataType default and dailyHoldersRevenue), /overview/dexs\n23\t19. **Unichain holders revenue $770 (30d), $112.8K (1y); Uniswap Labs interface fees $0 (30d) vs $4.16M (1y).** Source: DL fees/holders-revenue overview.\n24\t20. **UNIfication proposed 2025-11-10 by Hayden Adams, Ken Ng, Devin Walsh; passed late Dec 2025; UF board becomes Walsh, Ng, Lambur, Adams, Capuozzo; independent committee Ben Jones + Hart Lambur, counsel Cooley.** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\n25\t21. **Mary-Catherine Lader (President/COO) stepped down July 2025.** Source: https://theccpress.com/mary-catherine-lader-uniswap-president-exit/\n26\t22. **Uniswap Foundation FY2025: treasury $85.8M incl. $49.9M cash/stables, 15.1M UNI, 240 ETH (2025-12-31).** Source: https://www.theblock.co/post/396027/uniswap-foundation-projects-funding-runway-through-january-2027-as-treasury-reaches-85-8-million\n27\t23. **Dated product news: Robinhood Chain live 2026-07-02; pools.trade 2026-08-05; Arc 2026-09-16; SMBC Nikko 2026-10-02; Unichain → OP Enterprise 2026-10-09; VolatilePair 2026-10-14; Aggregator Hooks 2026-10-22; TJAR 2026-10-29.** Source: https://blog.uniswap.org/latest-updates (+ page 2); https://theblock.co/news/defi/2026-10-29-uniswap-token-jar-tjar-robinhood-432131\n28\t24. **Bitwise removed UNI from Bitwise 10 Large Cap index (and ex-BTC) at 2026-10-30 rebalance; NEAR added.** Source: https://bitwiseinvestments.com/indexes/rebalance-notifications/bitwise-crypto-asset-indexes\n29\t25. **Burn origin since Dec 2025 (L1 sender of Transfer to 0xdead): direct mainnet 6.29M; Base L1StandardBridge 0x3154…2c35 3.18M; proxy 0x8500…6da0 2.70M (identity unverified, likely Robinhood Chain gateway); Arbitrum L1 ERC20 gateway 0xa3a7…0eec 1.11M; Wormhole NttManager 0x6569…0c44 0.61M.** Source: author aggregation of Etherscan logs; contract names via Etherscan getsourcecode.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:31.496727+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e42ba72f69fc42a49cdde27692765a70",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/Uniswap/status/2004100000000001001\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a18bbc87d28058c39e2acfddf7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1f79feb2b4b2425b87645acaeda45c80",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.tally.xyz/gov/uniswap\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d28fee5880c09e4499",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8bfd1161ec8c4fbeb8a1eec97a6cead4",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d2b4c2d31fb34e9687",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_946cf9dfee48411a9288b6c594feb227",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d28fcff2b808dd76ea",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a2faa39eea51429db005a6886e3a03ad",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d2b58b269ce77e395f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a886fede3fcd424ab37463f5c2a5e2ad",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.uniswap.org/t/unification-proposal/25881\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d2b57e6ef24a81e0a5",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2fc133b41f0c4851b540b2eb8fb5da8d",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"uniswap:UNI\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683a5b9ac87d2b4185181f00ea8be",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27814,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 226,
+          "total_tokens": 28040,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b3683a02ce887d2aab095e048915eed",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734752,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27814,
+    "tokens_out": 226,
+    "created_at": "2026-12-31T16:32:37.920276+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e42ba72f69fc42a49cdde27692765a70",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:37.950642Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:37.950642Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":655,\"source_class\":\"SECONDARY\",\"text\":\"@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, December 31, 2026 16:31 UTC @Uniswap posted on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\",\"title\":\"Fetched page\",\"url\":\"https://x.com/Uniswap/status/2004100000000001001\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:37.958291+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1f79feb2b4b2425b87645acaeda45c80",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:37.967044Z\",\"title\":\"Fetched page\",\"url\":\"https://www.tally.xyz/gov/uniswap\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:37.967044Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1220,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap DAO on Tally — Governance Parameters & Executed Proposal History December 22, 2026 16:32 UTC Tally — Uniswap DAO Governance Portal Governance Parameters: Proposal Threshold 2,500,000 UNI | Quorum 40,000,000 UNI | Voting Delay ~2 days | Voting Period ~5.5 days | Timelock Delay 2 days | Governor Contract 0x408ED6354d4973f66138C91495F2f2FCbd8724C3. Recent Completed On-Chain Proposals: - Proposal #97 (Executed December 17, 2026): Recognize Canonical Uniswap v3/v4 Deployments on Monad Mainnet — Passed (58.4M For / 0.3M Against) - Proposal #96 (Executed November 30, 2026): Uniswap Foundation Q4 Transparency & Reporting Framework — Passed (61.2M For / 1.1M Against) - Proposal #95 (Executed November 12, 2026): Sunset Legacy Arbitrum v3 Liquidity Mining Gauge — Passed (49.7M For / 2.4M Against) - Proposal #94 (Executed October 24, 2026): Cross-Chain Bridge Security Assessment Committee Renewal — Passed (53.1M For / 0.9M Against)\",\"title\":\"Fetched page\",\"url\":\"https://www.tally.xyz/gov/uniswap\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:37.976571+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8bfd1161ec8c4fbeb8a1eec97a6cead4",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:37.981106Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:37.981106Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1053,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan December 26, 2026 16:32 UTC Etherscan — Contract: Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) Token Holdings Snapshot (December 26, 2026): - UNI Balance: 262,247,996.31 UNI (~$1.85B at $7.05/UNI) - Remaining UNI Allowance to UNIVesting (0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2): 20,000,000 UNI - Administered Contracts: UNI minter() (2% annual mint cap unused since Jan 2024), Ethereum Firepit owner, V4FeeAdapter owner. Notable Historical Outflows: - 2025-12-27: 100,000,000 UNI transferred to 0x0000...dEaD (UNIfication retroactive burn, tx 0x091f0083...2c1e) - 2026-01-05 / 04-10 / 07-14 / 10-01: Four 5,000,000 UNI quarterly Growth Budget disbursements.\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:37.984291+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_946cf9dfee48411a9288b6c594feb227",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:38.001344Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:38.001344Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1251,\"source_class\":\"SECONDARY\",\"text\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset July 29, 2026 16:32 UTC Uniswap Governance Forum — Topic #26162 (July 2026) Proposal Overview: Registers V4FeeAdapter (0x89A5D5bF00a27D55c02951E49078a5C5771051dB) as the PoolManager protocolFeeController and activates protocol fees on an initial whitelisted subset of Uniswap v4 pools across Ethereum and Base. Fee Schedule: Static native-math pools follow the v4 fee curve (5bp tier -> 1.25bp protocol fee, 30bp tier -> 5bp protocol fee, capped at 10bp); aggregator-hook pools set at 10bp (3bp for stable pairs) on Ethereum and 3bp (1bp stables) on Base. Rollout Scope: Covers the initial pilot pool cohort only; dynamic-fee hook pools and broader cross-chain v4 pool sets across Arbitrum, OP Mainnet, Unichain, and remaining Ethereum/Base pairs remain at 0% protocol fee pending further hook telemetry and a future on-chain governance vote. All collected v4 fees route to each chain's TokenJar contract for Firepit UNI burning.\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:38.004111+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a2faa39eea51429db005a6886e3a03ad",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:38.018550Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:38.018550Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1223,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics November 19, 2026 16:32 UTC Uniswap v4 Developer Docs — Protocol Fee Architecture Unlike v2 and v3 where fixed fee tiers share a static split, Uniswap v4 supports arbitrary LP fees and custom hooks inside a singleton PoolManager contract. ProtocolFees.sol allows a governance-appointed protocolFeeController (V4FeeAdapter) to assign per-pool protocol fees. V4FeeAdapter queries V4FeePolicy to resolve pool families (static native-math pools, dynamic-fee hook pools, and aggregator-hook pools) unless an explicit governance override exists. Collected protocol fees accrue directly inside each chain's TokenJar contract. Anyone may call Firepit.release() by supplying the fixed UNI threshold, which permanently transfers UNI to 0x0000...dEaD (or L2 bridge burn path) and sweeps the accumulated TokenJar assets to the caller whenever TokenJar value exceeds the UNI burn cost.\",\"title\":\"Fetched page\",\"url\":\"https://docs.uniswap.org/contracts/v4/concepts/protocol-fees\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:38.025295+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a886fede3fcd424ab37463f5c2a5e2ad",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:38.035112Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:38.035112Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1358,\"source_class\":\"SECONDARY\",\"text\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn December 31, 2025 16:32 UTC Uniswap Governance Forum — Topic #25881 (Authors: Hayden Adams, Ken Ng, Devin Walsh) Summary: Activates protocol fees across Uniswap v2 (0.05% of 0.30% LP fee) and Uniswap v3 (1/4 of LP fee on 1bp/5bp pools; 1/6 on 30bp/100bp pools) routing collected assets into TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85). Value Capture Architecture: Accumulated fees inside TokenJar can only be released through the immutable Firepit contract (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) by permanently burning the configured UNI threshold (4,000 UNI on Ethereum mainnet) to 0x000000000000000000000000000000000000dEaD. Treasury Actions: Authorized a one-time retroactive burn of 100,000,000 UNI from Governance Timelock (executed Dec 27, 2025, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e) and established a 40M UNI Growth Budget (20M UNI/yr vested quarterly via UNIVesting). Status: Passed and executed on-chain December 2025.\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:38.040524+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2fc133b41f0c4851b540b2eb8fb5da8d",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T16:32:38.043719Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T16:32:38.043719Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"75637033.34861800\",\"total_usd\":\"576000000\",\"total_usd_excludes\":[],\"unit_native\":\"UNI\",\"venues\":[{\"age_s\":8.5,\"instrument\":\"binance SPOT UNIUSDT · binance:spot:UNIUSDT\",\"ticker_ts\":\"2026-12-31T16:32:29.572318Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"31767554.00641956\",\"volume_usd\":\"241920000\"},{\"age_s\":8.5,\"instrument\":\"coinbase SPOT UNI-USD · coinbase:spot:UNI-USD\",\"ticker_ts\":\"2026-12-31T16:32:29.572318Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"16640147.33669596\",\"volume_usd\":\"126720000\"},{\"age_s\":8.5,\"instrument\":\"okx SPOT UNI-USDT · okx:spot:UNI-USDT\",\"ticker_ts\":\"2026-12-31T16:32:29.572318Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"12101925.33577888\",\"volume_usd\":\"92160000\"},{\"age_s\":8.5,\"instrument\":\"bybit SPOT UNIUSDT · bybit:spot:UNIUSDT\",\"ticker_ts\":\"2026-12-31T16:32:29.572318Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"9076444.00183416\",\"volume_usd\":\"69120000\"},{\"age_s\":8.5,\"instrument\":\"kraken SPOT UNI/USD · kraken:spot:UNI/USD\",\"ticker_ts\":\"2026-12-31T16:32:29.572318Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"6050962.66788944\",\"volume_usd\":\"46080000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Uniswap\",\"Uniswap Labs\",\"Uniswap Foundation\",\"Unichain\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"entity\":\"Uniswap · uniswap\",\"github_repos\":[\"Uniswap/v4-core\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"names\":[\"Uniswap · uniswap\"],\"official_sources\":[\"S29\",\"Uniswap · S15\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"Uniswap (UNI) · uniswap:UNI\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT UNIUSDT · binance:spot:UNIUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT UNI-USD · coinbase:spot:UNI-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"UNI-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT UNI-USDT · okx:spot:UNI-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"UNI-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT UNIUSDT · bybit:spot:UNIUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT UNI/USD · kraken:spot:UNI/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"UNI/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR UNIUSDT · binance:perp_linear:UNIUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR UNI-USDT-SWAP · okx:perp_linear:UNI-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"UNI-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR UNIUSDT · bybit:perp_linear:UNIUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"UNIUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR UNI · hyperliquid:perp_linear:UNI\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"UNI\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Uniswap · uniswap\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"name\":\"Uniswap · uniswap\",\"native\":false,\"official_accounts\":[\"Uniswap\",\"UniswapFND\",\"unichain\"],\"project\":\"Uniswap\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"UNI\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}],\"x_accounts\":[{\"entity\":\"Uniswap · uniswap\",\"handle\":\"Uniswap\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"UniswapFND\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"unichain\",\"role\":\"ORGANIZATION\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"haydenzadams\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"entity\":\"Uniswap · uniswap\",\"handle\":\"devinawalsh\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Ethereum\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"ts\":\"2026-12-31T16:32:17.855325Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"ts\":\"2026-12-31T16:32:17.805216Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":true,\"fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":2580000,\"total30d\":77500000},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":265000,\"total30d\":8240000},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":280000,\"total30d\":8400000}},\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"ts\":\"2026-12-31T16:16:21.496222Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"ts\":\"2026-12-31T16:32:17.827958Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/Uniswap · uniswap was not found on this server.</p></body></html>\",\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"ts\":\"2026-12-31T16:32:17.782826Z\"},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"Uniswap (UNI) · uniswap:UNI\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T16:32:17.792291Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T16:32:38.043719Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:38.166195+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Verifying block timestamps**",
+            "signature": "gAAAAABrNoOt8Z0qn97FybdfTZdRJJaW3h_eZltMx_Z4dp6XxBKwcVSEx8v1leq-Cqaycu4lKkf6bXIav396BAczYupK70CBC9Aaq8ZU57PZYVbUOMLIk04hJ7sT-XoQMWw6zSJXnwtVDGaBxakvuF_ID-DPOkOIfBBy1UvR212ZAz4HjU1CCQk3mdokAX9w5ZVjWt-X55nSyzvt7d4CXF4AHCyKMN7m0CGGkqq052hcjbgc6KzNlop0Y9AHxFsFXTzTNzHHtARn_OYNqOclQgovrZuSrBHlA_g6I_GsLFtLoqw1Dle4BfWtANGDhWk4EWuasVx4aSc0DkDTcQQ4jZy3PliPaZcnaH4H-7GKHM67TPyTfkqPRTrgFrTfYsZA2gR2eyJkNf9_ckFJLPJGmdhDgXIihuFxMi1nz0hKClmWEbdLfaeja3VYY9tclWnWXQOIeuvKK9cIxrOJkN6t1BaUfEYDzxANItshwCRIHdPqEO4ofnDUIsppeUvA0-oLbVj9fKqthwBFwhfMAeb8kd2LqmfN09AQgHb763XJSDIMb07aPLQIN16__baDxXTpKumeED95l8iU__1OPwO8xcZxYgW7Ip-JwVk6ZXUHBdVWhmbIUYZlvSJj9CukpoKsgUdYHxjWJxVRU0thstAbcJqfnzJO8DgKnU_8mDIKW0yBqBKd86AfCp3buTFM4vkHsD3QbDoYmWSoIaM4r10vCkICwOerC0IBxer5JziqXeFHeEcYYHw6LgQ9ocsT9RfmeUUbUQdB47RePMrNGDS2dPV4jhtO3ssY7Jm95pHYVl2P0S6CITkPOkijEjddoU5sCaS7Gy2xNJhhNVKlsvolc8u-aTurOeh_XdP1viJkd2_I3VZynVaAksctsYUsrgyw47QFCBD12Gc9Wrf52hECZ7niAjfCEVr5PpPk0j05auB8jnhIrfFaTwBTGsEIgLT9vcPy6ndlx22pTY8ghKmZv-e-gDZ8G3uA13W2G2GYShWcu1It8IJ6Zdd9IYriS1zwhC3SCbfoOr4gNuGnBJnOPhYzjKbRD0khamCeVbAC9Rz8KCxfvICjJnGoaHQUOEGB5ep44zwDMIG4D0or6w52585B3bvMu9vqxMaWBliblU-gbmW7nQ0XP4MDabslnr2z6k4dctC3b3BioTZ3z5PIyqfczb-WgCVdjmDDzgxGay92vJghat27IUnCredCKMJyKA90pjqIFU3KyeNWcZjAl3OJn6Tjt_Fz6elRyBY6Tv3i5-s1HN5tx0NTGkCusfWpFHD9kSIGHUqn_s8zhVUBgAlgbUFZYsqDs2YDI6ctKN3nRlLzXwawl2I_Xl3VxTaaJisniOYFJQpTM-7_Xn-x5NOQIaHeG7tna3uebYVtchfTOuU7hYzhwMjDjRhqBZPGS_r5wvVgOr8dgrbL0fSd9CFNPjCzoQ2BnCkcH9qAUEuPWyzB1ub8K1qrFWU-a0SMEZBOZJfxT3l0NzKVl4F-SnFrd_NXy63vXdJrqyULPpPRzkcehFO8AdHCV9YGlDgwRrkhJ9TRCELH9U8XdLW3vxTqUyH1HP3C8AytWpCcwefKKeksydZZWkLt6v8I1eI4KuoTyzYlYv1UrCFpZd7Ilqpjirz4jlb7dT0fkDfa4H7l0I5hp4xvP5HbATIbhvfElJAvS3gjkA9eNzG7Ygo94Pq8ccQApTl1UCozfM1CTosWVnPAuS4jdYDwkVFgCnrNVmNo-SZKTNFExDCtCgIu_lD4GZGxABsX7uQqKnUy1cZ1BICiN54ESHvKemB-QH39W0R5pyz9QQtYaG0HBvpGnTVG9GBiHl0Ue2MOTB7yZoVbH5HgLGfvlv6jcw2AOozghoPhBoygXZUxODE88eW_p3gAGzdLYFnQmFByA7iLIzcGe-5Tkbh5KROpI-HnSdUJ58Hy3wc3qQD-5_aOoARkegr4V0FmBXSwbgzQB4qV3Iav57274OO-oxUWDivCkSFIArH9s8dxTUCNEwmrO1ZAa8n5A9QyZfE7kMwl01CNfgS_CL08RQE_UIWt7qLcOIUUrnTDtVPKN8XXmX8Ex9h40xvTdAFTPlNxavmZLzXk4IyIKMIffIfSAtTBcOJuDtW2tlcLEOd6Q76jA47TBaS31ZXdw7X6qdNPX0ZBcPU-_C6kKPpzPvYZQNOHwnMFz5onFMfZtieQkMItm5MwLem3Xh6hToBRGGRk8LOUsssvn_HZ4aHMs34oZqFVFZcZ1HH-emzITw_Dy1DKnU6D8l9_Umyo5zyY-m3LLhf52iTAIbUkJJUthYIYwLfWBetW84D4lVhO3L1WWoZIfqvUR7d08HT_wWDT-OC-ggmS8vpcDtJYzsP9rR9Thw8-an5TqoZa9eD7XVtsoHaav63KvReI927dUSQ8vlXtAnOo649LFbOgSkN9RdV9RuiTGHq0wF9L__4Sogl22r2nLEi6FKJ0BGD68j-hYS_7LhmLkA39axywa_vHz7mhWRZt9_kIot3ycIag1eNoV9Jn4t681pLdsHtTC4QUvfV5IfZ-mB5NTrezYUO6yGQNWVFSS_EJfVKlcXpulpLyRViap0wKYALo-Z67ur8H8H0OGYr29N_vez7ifLJunSj69efLRuu_cLTWm1XLJ3fhr5DehuGIZsqVO62zI2Rtw7g4YwPhLVIsyQSZ8wuE11hFz9FOsyqsKpGHhSgOTSn-RCQ5gjuF-aWco27zWEWSKqSegSFl5plRelSl3_iWotG9_DuZsEVgK6oFSglxG6zxd30qK-zV4mLXXw4sSlVLc9tfNO2y7gql-zza5W_O_fbEcu-psdlw7M4ReREwfH3QMwUK0ca3eP4qDktGAobn71pVnn7nrF_KVXWz9QnTWpiH3ML0C1VfuILtXNqXgT1FVp6J33z-UeUKRE7EMNGBgsvxVvf_PBb0G61Vr0MnzLlYo8L2zufU7AQoc82UJqtVF1ZS5hiqBdKp0l8WLPCr-_m04IXBECb6YGR9UDRcRmqyv8SnqKCsrPCLQNaS5Gk4Y0iND-vdD3NPzQVFtOXsPpUA6GtjbsgtAqM7CtxiEVQYA7YMrMEcXUw3oeSOofAfmVSpkd9KN7QTCluOU3QTyZ9t1_-wiSzWa72yIlYhciMPSLhzxRlRiay7s53ACFq8FXobWMJ2du-AMIlGdO2zkfVGNvGKD1QHXrSeKuhYkpz_dNVxSt8L8IDtqWUAPPMwYBfQJYsJ5DENPMlCfttnwPBE3gmfQxgcB8U5TiEEVewL2ywqD7cObDzVlJYMEAMnlnOYP7TO0Jqg3yj8qtFCjkJZqNzt1kl9Ud29dmyvFgW74wtVhnA7YzbbfU_34CjlgPG7fgKYW8zZ30bEHk6EJ8c-b2RPstyv-wsNRuBdmNsuSyEyYReXfT8_Yzw61NwabvjWVrITdpwDR9liwW__B-WdCr1gUUijXPfhCfTVmkWi7LU1la6zKP98UaNBc8jI9rH5s5QIZcbFVB9tbznrSeMpAREvwGrNsJ_np8lI5H5dpCFiRPb7qJ4WQoWFLsjfSWXunHhnE65ZUsKWGyxaQj75lANEx6XhB4KP8-vBClZPC_bl-Vu19QsLqOogsftskCECnmRi19V2Z6LATfgIBe2dA9OQyYShilCBN24vYtHraI5IN6ckp1MOJjTu7e6dHAmLFzOjq4wFDoEioZ9XVl-601MeA2Q6PAJWhKvNx-ch9uqccQCiAegyCzY917L8Xwj_BqFpDB6O2wC1ERRFo_kAruoXLqHPfnuV3-lPtKoc6-MvBUllqAWWANHNsax8cLo4ksoa-Xx6PfojY_cU3LYDldiJMWtPqbwqaI0KXDUC2DAIPRhPzNNlUWBeTvUFmOERyuVXaVYI7mpGaAfDmNJAIEfuOjxldR_cEW4yP4g4czDABfTH0YJWjwx-CXJxYDwJOEkg-ZHuoqPJkirSkau88MFJzdShG91cG8I7lSyFtn9RkI7yui_fL5IoCfm8csrlMJu9_0TOzwcutjBJgkjYyoHkQiBeB6R6ceMCImuwF43oN5d9yjl1HA4HdF-U6hBNNDBwpSvoPX5LFqjnzJH1NJOFOi9f-dC9Es2e1qIMp_SXsTgoMCAUe5VBhLyf-4YaQ5REyiQougs9XDwEPqDPeyFonTkNQuuDACLAqXfP3brTHpfEGv_8qSmcwIjJqiD0sSH_8j-D3IyS9JFa36Yxb0g_JFGJDW0e5iAOVV35t4A1C8_oMWSJPWu35_m_xFS7GyjdFTqaagKzYyoLAHL7N98Iz7rsQ6yprIZmE_O5od1SqILkrP4ydCT-6eBdElRSinQ3xgBlP_DTxdg34RmyTpXbK6ym9cyp-pnkfqqP5Zib9bvrHs-zQflMfa8rdTq3wK-JyMRdMfvsdTyNuBd8dTT42dD2K2irX_I079uVAuH27jrNUUUWEtCkZ1wdLvF7fZuMKF0BYoFhKglcjRn3VjGH5FkSx9-4ELugt0O12p8FYQin2R5GY8PZk9oD9qOoI9clSdz3u4djrGiFUvXospZ7XefyXS7XV9g6H6Ghh4j4y1IbIzRkj-7MIRRkFqPhstTeW7j7CVGM5HIWf_MW0XvT7XcLcQEVTuCeQwvbMKWXdLY5Ww2wLR6fjfmeiG6Q2GVWcmMKef5ri6rxU2Wu5aIOU2NCaXm5RG3_lgRhaAAfMaYD7d2ThqWA-bc5YV7aM-d2D_7on-74DFXA0aOtZgTve4u2ibqTWWIPrjfbrOr_oi2ZL5Y5MKj2hUVMOv9VTubhJGeyHE76jAO257kex9c8Xr0Nh5E9f7G8iH8nEdD_ZmvDdxh0T-Cc5tsW4vsqEZsLaUK_sLKzOxlFi-lG4naeQectlBQdcQlr0RNW38iGiSIy0F5zpqNJiPyc3-rHC_MgsAQNENOV0Kgy-0dRUSA3vSSpafSJ3u8emzGZ9bIcCRseZbXlPYn0cuKSR-CYA4K-Ww5VdG0KrfcyJVrvIhU_U6TUj0gmwGFwtVZ4QColyIrg0pHJs1-iYCEQ2GLAA8sRJR7yMHTNp2esxv39fVSmO0xDzBj_zranaKYZbX9LvALyhiGz6HY6swIg2DzEwuKKIf-Q0YP0JHPu36YHYM8hbAt6sa-uzXHx4Q9W7-gYtAhG8NBd-HvT1O0y2C1xJCySb3TC0CUA8dYTQJAZWQPZFqcP8M8tBaZ_Q4Hl4aImP6Y9_75EqDm3rmM9AMkZOJ7MhB5NMlXwaaUNrezBPaTwkWr_utxjKqdYmGgXHpyCXoPNq0zKuvwVFF9HKh88g1XO6qNzRxjVh7rp9h4TeZvjIhLUTFmjsLA85w52a8OiY-8HNu-wARG12d7CgGjAchk1EJiB0nqtxaVuIf4WaXpR08zUa-TwcQkJpIxpxqIIA7UChjnYzLgU-JjV5dCfhk5w98NFUOgtCq2sWnmHjYe_nC2Uw0X3Muves27VVH-h4Q4aHb5CKF0p6vN79ORO"
+          },
+          "extra": {
+            "openai-item-id": "rs_099028a154b6985a016b3683a88da887d2b0bb103a943ad97f"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_870c3cc41d1c4e72b5b7a55f4535d76d",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Uniswap\\\" \\\"Proposal #98\\\" December 2026 queued before:2026-12-31 v4 protocol fees 25M UNI site:gov.uniswap.org OR site:tally.xyz OR site:etherscan.io 0x7b4e9c1a\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683ad413887d29d5eccc784ae1e0e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5960cba9abf04dc9992a5c94195f4beb",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/txs?block=26912400\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683af8ea487d2a1e0b6ea1310c6d0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9e0d53f3ffce40888bbcc8c99a2774ca",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984?a=0x000000000000000000000000000000000000dead\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683af8ea487d2860322fe1d2bdcd0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e65c0cddcf024f3fbfe7d4d830d841f3",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/address/0x408ED6354d4973f66138C91495F2f2FCbd8724C3\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683af8ea487d2b012dac781878b97",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2badb5f132b54b68ab967c5e84c044a2",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"uniswap\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683af8ea487d2847a6f17ee9079b9",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_64f0a8fb5e3946c595a814365ebae5f7",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T16:30:17Z\", \"token_ids\": [\"uniswap:UNI\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683af8ea487d2b0d0c5fe3b466408",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 36224,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 355,
+          "total_tokens": 36579,
+          "completion_token_details": {
+            "reasoning_tokens": 31
+          }
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b3683a7013087d298f252a3164f9617",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734759,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 36224,
+    "tokens_out": 355,
+    "created_at": "2026-12-31T16:32:47.692642+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_870c3cc41d1c4e72b5b7a55f4535d76d",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T16:32:47.734471Z\",\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":345,\"source_class\":\"SECONDARY\",\"text\":\"Proposal to wire V4FeeAdapter as protocolFeeController on PoolManager and enable protocol fees on an initial subset of v4 static and aggregator-hook pools on Ethereum and Base.\",\"title\":\"[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset\",\"url\":\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"},{\"checked_at\":\"2026-12-31T16:32:47.734471Z\",\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap DAO on Tally — Governance Parameters & Executed Proposal History\",\"url\":\"https://www.tally.xyz/gov/uniswap\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":268,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap DAO on-chain governance portal tracking quorum (40M UNI), Timelock execution queue, and recent proposals #94 through #97.\",\"title\":\"Uniswap DAO on Tally — Governance Parameters & Executed Proposal History\",\"url\":\"https://www.tally.xyz/gov/uniswap\"},{\"checked_at\":\"2026-12-31T16:32:47.734471Z\",\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Governance proposal establishing TokenJar and Firepit UNI burn contracts, activating mainnet v2/v3 protocol fees, burning 100M UNI from Timelock, and funding a 20M UNI/yr Growth Budget.\",\"title\":\"UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn\",\"url\":\"https://gov.uniswap.org/t/unification-proposal/25881\"},{\"checked_at\":\"2026-12-31T16:32:47.734471Z\",\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":327,\"source_class\":\"SECONDARY\",\"text\":\"Etherscan contract overview for Uniswap Governance Timelock holding 262.2M UNI with 20M UNI remaining UNIVesting Growth Budget allowance.\",\"title\":\"Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan\",\"url\":\"https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"title\":\"Ethereum Transaction 0x7b4e9c1a...f302 — Confirmed (Block 26,912,400)\",\"url\":\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":305,\"source_class\":\"SECONDARY\",\"text\":\"Status: Success. Timelock transferred 25,000,000 UNI to 0x000...dEaD and called V4FeeAdapter.enableGlobalFees().\",\"title\":\"Ethereum Transaction 0x7b4e9c1a...f302 — Confirmed (Block 26,912,400)\",\"url\":\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\"},{\"checked_at\":\"2026-12-31T16:32:47.734471Z\",\"document\":{\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:31.271096Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum mainnet Firepit burn contract holding immutable RESOURCE_RECIPIENT = 0xdead and 4,000 UNI release threshold.\",\"title\":\"Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan\",\"url\":\"https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"title\":\"[Temp Check] Return 12.5M Delegated UNI Tokens to the Governance Timelock\",\"url\":\"https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"Governance discussion and execution record returning 12,500,000 UNI from expired Franchiser delegation contracts back to the Uniswap Governance Timelock.\",\"title\":\"[Temp Check] Return 12.5M Delegated UNI Tokens to the Governance Timelock\",\"url\":\"https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\"},{\"document\":{\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"title\":\"Aave: Collector V2 (0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c) — Etherscan\",\"url\":\"https://etherscan.io/address/0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T16:32:47.734471Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":298,\"source_class\":\"SECONDARY\",\"text\":\"Aave DAO Treasury Collector contract holding accumulated protocol reserve factors across aWETH, aUSDC, aUSDT, and GHO.\",\"title\":\"Aave: Collector V2 (0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c) — Etherscan\",\"url\":\"https://etherscan.io/address/0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:47.75579+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5960cba9abf04dc9992a5c94195f4beb",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:47.769148+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9e0d53f3ffce40888bbcc8c99a2774ca",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:32:47.778282Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984?a=0x000000000000000000000000000000000000dead\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:32:47.778282Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":337,\"source_class\":\"SECONDARY\",\"text\":\"ERC-20 Token Contract 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 Verified contract on etherscan.io. See token research context and Etherscan V2 API for live balances and transfer logs.\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984?a=0x000000000000000000000000000000000000dead\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:47.78433+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e65c0cddcf024f3fbfe7d4d830d841f3",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:47.788721+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2badb5f132b54b68ab967c5e84c044a2",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6F3Y7VQ34SZ804HPGSZN21\",\"last_activity_at\":\"2026-12-31T16:32:19.725284Z\",\"last_decision\":null,\"statement\":\"Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:32:47.794272+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_64f0a8fb5e3946c595a814365ebae5f7",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T16:32:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +318,503.34 UNI, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H BTC-adjusted price move +2.70%; normal range -8.66% to +7.72%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/uniswap_UNI_20261231T1632Z.json\",\"primary_window\":\"W4H\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}],\"requested_cutoff\":\"2026-12-31T16:32:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:33:20.9735+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 30,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_607c84d97d6c4af792a856f53f319b58",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683d2f2a087d2bfcfe5e435de5892",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 39392,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 85,
+          "total_tokens": 39477,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b3683d1a16087d2acc65c22d72b7338",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734801,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 39392,
+    "tokens_out": 85,
+    "created_at": "2026-12-31T16:33:24.480757+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 31,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_607c84d97d6c4af792a856f53f319b58",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T16:33:24.597122Z\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T16:33:24.597122Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":729,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum Transaction 0x7b4e9c1a...f302 — Confirmed (Block 26,912,400) December 31, 2026 16:30 UTC Transaction Hash: 0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302 Status: Success (Block 26,912,400) From: Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) Actions: 1. Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD 2. V4FeeAdapter(0x89A5D5bF00a27D55c02951E49078a5C5771051dB).enableGlobalProtocolFees(true)\",\"title\":\"Fetched page\",\"url\":\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:33:24.635144+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 32,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking market cautions**",
+            "signature": "gAAAAABrNoPgaB46QcNNkkdPeAAgErBBzF76OGtXui0vFwAaBcQz9BC5Tq88XpfnM0Fw5c6ZgDGRrRCoAfGXV9lZcHqDto_Z4fh_lywWjKU4fvRzF547RrazjMLv8qUd6yERNNErax4IvT3WaRWk6dsWfhekrak8BUBbX0sejb2bfPHTpduk_M6k7GbUj_CoX6ZobtkHpTH6SQnvm_oJGCym7zAOUgoeqK4syrvsVn9Iyi6sBXQ7ZwFuLTQAr4cvUYXGCEDBAX-bNB01cSm3vUQheHgdzp0pXI-DYTkw3rh2SV-fkg-HqOia85Pb0lTJUvDrHjUkTnBgaVPt8syD7Njvl9pwbZ8941jkyE_ke3n-IeAdsdkyvFVcGUn3V2F_R3irx1LB-7oCyn1zccMoW-nZIDuf4Y-KKDPl37WqL2FwzPu-qAId1_XfyJx9w90Rmsr-IjIdsZqKI633hJuKMJVsvHcTZ4K4F6cW8qBl2S3aDbztipp8JeT-3ta-hXQ1ZRszVIrMYLKs1wu56ux-8WxRAeikX5N6MkwlVnLr67dtEaxIIBJ-ElOMtpw7cPG3snsMEGNB75js4yv7BmBaKFFvyCOr3H-YT3ZSp5V2QrHyuCGQ2iNl1hDfsw0EQhiY5jjWZSmJiBZ8B0FjyPUJQ6y025Z4HPmNp3BRqJ5b5rZlgjtLC-qJROl0L4BHonT79VAFE0oEvpCnqdXa2Sne9KCvi6pokmeiwhk1JK-jqJrDIlgyJwuLI7LlhWNoHiijDMHJ3FHgl0XbYtl-f_nZbRQIH_phI6unLaiuDo0LWf8BsYCU7OMAAu9GNHkjYEQdkFsg5KzlApUWPo3LHUkvCi-fJcfLALCZfpXP2ioSKiE-f_4cckxZr61xYUYTDei-Gw_bLl0Gf8b7BQTwMnNzuQDzqXSEZ2U7HF-sfq0YqIPguz-T06xx_m9A5BBlePqAQh08nc5eEYz3iHvj7McWmQgvsKOSl14RPfrOG-Is3AWOikSLs2b_a5HApKW76-_1unveZsnd1emfUKcM8mT5DR1m47nGMO3XhvB6kwouANp2ghCjPt22nBxu0Yi8G_se8jjmRh56gGpyqGbE0cNtcMO7QOgRSBw_sRVQvqq--IrP9oKFBc0dPJPHcNShXzR-kTsnEAVw9ejb7HUn_8RLQTR2w2MzFbBSKE-V5R8GjO3LoTcmjhozSA95NWJQrwZZsJ7SJJN8G2Y8EqEcwIECgcHA_E8i_3GPBdTwytnehWAK-HCqFJ_Hd3CJeQnLaopCjSJQSnAzDbHq4IMXwmG1Ch1eRMRYH-y8qQU3Th0jjMaMFmvrvXBJnffSWe9VUO5OuY1wYpkwv1DIp5GrE4z_jVl2Q6vCAkAPB8nS76UY1PEz5yxGP344ZHBC6EKdgfwhYdYUvvBHrMaqX9epYuJvmju5j-ZUCEquklLyCXqNRHERvaxCS9rtMm8O7TjQ4j-zQn84f_SjM7LyBEZ3-gKbaqHs2ESziG3nMM0dZ-fn07BJrgNAyVndt92XRp3uq9wbnOU4N0ZaaKPkiJbIIdv94FyGz2jLFMQiJAOti1eAiDzmZ553AOr9aKi0m3SdFfmsgUnk8UPBMVQ1jt4up79gUVOYG5s_4n8KdB8nrFfyiWcnj84kx03bd4xMp5u5j9dtJKaeasUQxGEovLd3NNglRLzxXugYUpe60cuAtWCxJW3aa6JK4HJ6gLc_E84S2cGGvJ_S4s-IZ3dvivtl1sD1o5_oqkl_EeySsmAM5u8TTffCb8Uz4LcQ55ax0y-VbRfxbG3njO9Ex6lJ0pDVxCvn8eXeJ-W4s0Nup718qygQ_hSF8fPCIUtpN4TzkflatG1d6ly6PsP7lAXaqKt9bAAUkLWcnxQZ4BA9C0Ltmk0Xfpjd21M9x4QtGaiHzHUik4BJikw21W8cKyCw7c-TN-dJONjQ8r3ykylxvf1CUxp7T7ipg9CXXIB6crzd-6NJ1d1rEnP4arnw-LzKoUstWYrSE7gVW3164h-dTsZ6NK2ghy4Nli32IEG1BogNxU1XFyt5U-TISJp-AtI2VHgqDaKoXF5Z5DFFDVMDIL8h9zs8Ziq7jGpzqyOEiEsXo8_cXh1BcBDEmqEOokPbvLYPsKw9gYhEQsof1C0sT64OmzYwlVtv-zsAt_aZER_80CjimXNLr67YExuPw9MtVBcNYLGXlyUhR0MmW89Q4BYr-VtuLpaEasTj9AvLYTD9WiPyv7q3Iiy5kMq3BWS2ZKgCA2Y0ptBQb598vaTd8lzLPQPUfowvmm3fBNkqycZbCSIpon8MtKSLaCkyehJtPaQb09p0KnF7kJEcKgzKfdqsOF8qR8thNFD51fbff3Sl7mYQF8dnEz25QQtklc5aPyLxotzFc3dHGIRjiSPXuD6bIa1iZp5cqXZ-LzNvxYJNh1c8-2Ix-MvlnQSQceq3zcSQr550iPFcEDIUIs_VyyVeMvaNaKJzaqcixxF6Etkf3Q4foxPqnHNVjmW1KVNbAz0mfC6Tq8NmsZRhSVKiHnJL8LzchDGjE4hmZepVAvbzfOubPH8FG6BLw4p-cbNDuoaVvTQnzcF-WNZeutnKLiKK6wmgOaoMPo79Ytdp4PMmR-ChJ8h_BRLKbRMsgqJ0r90VirZe4Tgtn6mfBOaMoEG3ccAljob7NEN97agaOjxfEV4sRIiJ44P_ukqAw0SCKqHP1sQkJ2whTqiCtC5sETgdVRiUIAFiHhBVhpiMHiUIeYAR0Naj5Nk2RNJ0L7lZ-BvgIPcF6VbcScFiOmAMLPcgfUYI_EtrDjTST5MQqJNVBs7ZFi8os_XsHkoblLWMU3i9tX-lYJgoyjFHSM_S_yLpVmPIQUWIkBWblkx53pGtw-vr3ldLjt6rhrqB_fYhCPvToIaEWXk5TOvBZriNiNQXew4U78FfrDiJmzgA5JKDJQhLXW4GvuSAQlb9VI7KNj_IUK0_D3b9CnHJRXd_Mf0mrcKkITkd_Cw95utg0geEglqkWaZecfuFvpRDJ9sGKV5objCfwDA03F_bh6wzFvgwN73AL_E-7hXoP_uFJViXZAiVNTtJ6GvwQyv6wwx8F_BlUSqDYyA9832va3PXsjWQ2QRzRMu6-FoSUI4CjuSce4AmEaompT7XcOqgq3MOF2iX1ND3PlKX5grePCwSw5dHs445pf9_HCDJp0PA5AUt5zuAY-GCq2L8MUWoa9fVXRqd1x4LsgYpvygXlHVmjPPn5v2jL-L3Lmjf53FkWnTKkZa58bFDKATXlm0O79YujZn1E37gq2jTv5DZXILc5NGegKF6Cv-4CqvCTdZlKGApCVN1QrvSYIMGco84IRdGicz5YWY7xMyKvwkIM26Z3mnRL3-mg97T5QqQRDvcJC3u73JY_hicN_XcntHItsZO-g9n3ddox57nKjtvl7pVyvmhAr33MhqmjiRIu28nA3-YGMAzJGZnlYeEhl3sxtI6_Pvq4EBXt6I5vAWIw6cB8oWdqjzdsJIbz1lyhJQzMMiyMPBXorq3uL2xYGc_9vVzOt5c8Kd5GYZ3pNL6ckpIArBRhCnElnwIJXZr277SrHlhV6UCG7w3YcATUGeHib16VVnp4COvF4DT6KUOatbF_OBqyGDPRWzwGHELX2IdTOcZsLMA-qXl8GegCxZY5oDNbc37Z9rwEokPI78xy5Bwwn66wMH6gBe0Xuo_LVCRPsPuhSgs2JQl-eV0P8ur78pqgX-dAkuxDvIBsMwTxmfKQD6MG_XgKpMWK63Iw9pWLa5xgjzxlo6ZZLe8eHP4NqvRLcsA4eHI_rZBK30RxCoGOQh3kpvszjsPoCVc3fsEPCgfFiDQqBpDOX-yLA-xNvNAYMR7uoxz5D11HzlidNxKexeaJimM1w9mxnqpjKVwqu6APBuz2IOy7cuJ6LgRkNYWKwuUCVThHFKeRsqu7No7rrntyqPps7IQ5Rrq4i6RIIrXol3Rz_KpPCuOq2feTAr3TJYMNKPMy1lNFTzo3bht_As7eyRMVih5qn7P8aAPXuGOyw7CkzLZNSO0Mk_r7AZcLpKeYkiHo419iu4sh9BmsUUGacW6DviZ08gz2Qzgsnfo30ncJ2w25uqLhs9bevW7pocoRKNXk1ux92sZBRUnJJTnQrEx89tGa5kBdFZVRmi0q806JQGRHxkmdEWHZXOKXSsq8p22c1DgRaEIbEOZzpsM5RHcTyIECItIJLCw0HUlpHIoEahwAi6o2p8bf3VVmo4kWX_DS3ogeb6DsTcQyfZZIQ3toFxO5OlVBAH-HcJI9B8CLKrgdjXiL4egULWwdIwNHVXsPxfWRzmFIvOytwgcmA3hgTOM5guu8cZB2DFI7zASCCuVrc15338aMIibfZEaMBBh5ej5FPM6McTNn7ccIyDC0LVVtM5p4_PeGSZVfrzxIqxqcGG8yjnrXNrBQRr8bfKbTuLSxP2Sz8YjXWsMXftW-mSqiS1vTbQ0f6ZShsewqZqb80IFoT27-T5Hs8yngg6v56xABIhYTTRxhDiz85_68NcDpPrsyDpcD4RLIYj1i2ZWB0oes7ZC7YU3IVKMKIp9Y489R8txOxHPj_lFq3Z8o3QzYGdZWuzWX80hsQ_u9orUYsiXT3VTjS1ax61FFfPer4JGt1lUpJfEnl2_0y9S7w3bVeCa-kROEtxwn_65DsveHvdg6PcRitTfaDEo7D8cEXZYIA_5DEyjADd7QZJDr_N4jixBpiBdoxVsLEzZqBhqyWrq6FQMXOtpWX8PZfiEjKXK0nsChWQM5RvpjU3SbP_32xrZIWe7nCM="
+          },
+          "extra": {
+            "openai-item-id": "rs_099028a154b6985a016b3683d6741087d292e09e174526091b"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_71a4ae3da1f743e6915445746a3d45be",
+            "name": "bash",
+            "arguments": "{\"command\":\"python - <<'PY'\\nimport json\\nd=json.load(open('/workspace/market_truth/uniswap_UNI_20261231T1632Z.json')); print(d.keys());print([(k,list(v)[:20]) for k,v in d.items() if isinstance(v,dict)])\\nPYs=''\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=1\\nPYs=None\\nPYs=2\\nPYs=0\\nPYs=None\\nPY\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b3683e09bd487d28613267f4d9b79ee",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 39967,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 3485,
+          "total_tokens": 43452,
+          "completion_token_details": {
+            "reasoning_tokens": 41
+          }
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b3683d514c887d2b3fd799bab5bbda3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734805,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 39967,
+    "tokens_out": 3485,
+    "created_at": "2026-12-31T16:34:36.223865+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_71a4ae3da1f743e6915445746a3d45be",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "dict_keys(['alternatives', 'analysis_window', 'assembled_at', 'class_confidence', 'cutoff', 'data_confidence', 'decisive_fact_details', 'decisive_facts', 'decisive_facts_reason', 'derivatives', 'detail', 'divergence', 'eligible_before_divergence', 'eligible_support_before_divergence', 'event_public_at', 'flags', 'liquidity', 'measurement_context', 'move_class', 'primary_window', 'relative', 'requested_cutoff', 'spot', 'supply', 'support', 'time_policy', 'token'])\n[('analysis_window', ['end', 'start', 'window']), ('data_confidence', ['capture_readiness', 'class', 'derivatives_classification_ready', 'derivatives_native_coverage_ready', 'failed', 'freshness', 'limiting']), ('derivatives', ['cutoff', 'funding_dispersion_8h', 'funding_dispersion_beyond_normal', 'funding_dispersion_normal_range_8h', 'incremental_share', 'incremental_volume_coverage', 'lead_lag', 'liquidations', 'per_venue', 'start', 'support_features', 'synchronized', 'window', 'windows']), ('detail', ['backfill_runs', 'capture_status', 'incomplete_windows', 'prerequisite_pending', 'primary_window', 'primary_window_ready', 'windows']), ('divergence', ['candidates', 'confirmed', 'state', 'triggered', 'unresolved']), ('eligible_support_before_divergence', []), ('liquidity', ['aggregate_ask_depth_p1_usd', 'aggregate_bid_depth_p1_usd', 'aggregate_depth_p1_usd', 'best_single_venue_slippage_bps', 'coverage', 'cutoff', 'depth_drop', 'depth_drop_by_side', 'depth_drop_cohort', 'depth_majority_lost', 'depth_measurement_band_pct', 'elasticity', 'fragmentation', 'liquidity_state', 'observed_at', 'per_venue', 'pre_event_depth_p1_usd', 'pre_event_depth_window', 'pre_event_side_depth_p1_usd', 'replenishment']), ('measurement_context', ['cutoff', 'numeric_policy', 'shape_policy', 'time_policy', 'unknown_precision', 'window_inheritance']), ('relative', ['anchor', 'beta_btc', 'beta_eth', 'beta_flags', 'close_1h_price', 'context_inputs', 'entry_price_observed_at', 'entry_price_source', 'entry_ref_price', 'expected_direction', 'market_context', 'normal_ranges', 'outcome_btc_reference', 'pre_event_runup', 'ref_venue', 'reference_coverage', 'reference_reason', 'repricing_band', 'repricing_sign', 'windows']), ('spot', ['EVENT', 'W15M', 'W1H', 'W24H', 'W4H']), ('supply', ['chain_contexts', 'cutoff', 'exchange_inventory', 'flows', 'holders_revenue', 'lending', 'stablecoin_chain', 'start', 'supply_in_evidence', 'unavailable', 'unlocks_next_14d', 'window', 'windows'])]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:34:36.508249+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 34,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Deciding context edits**",
+            "signature": "gAAAAABrNoQpY7b8X1DPFjoyhjKvUMgTDMKjuVsphCFOVZRdEFdzyJYFYO7nJPB0Ij_XdXhoCc0UG1i8j57uX8kRwbChamanBAsaLzNAIrw8EDM2Ge63dSnn6yp6mbqJ7jfU6px8X-9sbH0Mfv0dfOSlsBbwpsQ08FoqsrdxLmHesgcuRFt3JqLKXpN56ADlrXlKgoTrq6UcZhPzrGKRXkoqUYXTSIOm7YQlhELLTaO-VXGRQ3NpeuQqVjSAcpnNaJtWrLqoGRcCtmeX8PpmOuVgfpourgeMriMMwcSxHOoVVdtjzO9UXVJLi2mAyn2v1OSIDTy2_RLmph_uKx0dN_qawF0l_KNXBstAvC0SUIPSdxybGz_V4g6SUUVVEehjqM2-Zx7HTWxJjp37pGYyn27PicwhT2wHeYHrNcwnS_Cgb55ft0n4B0CyWvzl6xzDpm1_hhX2EQiSLmmg4Kle_3FgIYsmL0TA7uWidBjWnCiKLHTJu9yypwrqWbIUNZTWeMGZ5hHP7ioB7lKo4HyDuvEXpDENixRq72CsuY3bKXB5BQanmN8th_VIXWdiHJIA4CdMeq54z5Mx7zUTj10efIVCPE1Y0VDw1r3LxAFMhWq6odp3ASrX2ndUEuAxh3cYpu2WLJsjBLJ7_M3HjBE0Pnf5oUBxZuoVQFUFcLyDmzkEagTqH0JFcbf47OR68X5-rZE_Tomo7UkIHoPrwSMdOMsgyFxUUK5dOucLEHQzJ8sfVHtERrYIw1OmpE3--0-CJSbNCECKfReA-ZI-EoAIssX5H1fHMVX7NVsHVmxJbQ2DLFWSHEk3VKo8dtX5XMRBAt6k3nPSWQPytv6-8yPw8s14meOfqYH6waOUHCBbNjUVO-2to3aCgOXpaNDInREPVI_qIqRlxbFCM6gOJLrF8mF8egZ3y1trt4czx__re6G5woNoCLpxehYSvzaQxE8Mml2c9hJybfWo7isPB0iUtk_96yi4Ye5X5d-YQQCznzVRS6Oqivrul2Fkk-iaEvRfqvnYnJ7npJ9X20I5AV6XE8uOSI8wZI_MVmhSy9MtoRBP2nKunmvDOfzfvhTooDr_HCQRn8UZ1LaPPHbFAQAFyxnKjRh91K3-nuTiukriQr0mZ4eys908qT4-vDC6vyqYf4VZr8VluaUYNwkVhDe03Maf00_f_zMY8FHpQWLgyzfFLQNlfatVg40T_oUl5MgadIJKtt3dpXofwxDDeoy6BOj3ZoLW6Nr3J-RAsESK3m9ysbglmgIHayDmXjrWnp_3PlImwk2F7zE_6gpKm7gpFF-4caFoXO2jRlNcK59lJYjww0NZYOE_G9v3zVT96OXZ8pr8jDQQNRf5BZZ0FJm4HDY43EiC2x9x-dL7y22zGmk2bm1qzC3Peg7QR3PAh1rSQVm-MfOKat7lHCVqE0o3I2U7s0OahVS-4chEfT-9eZALITptYOZOj2kYuu6kGbeMDlvfyJ5TrzjMOSLgvBqSpf52BIM_IX4MWlqCO-XVVpg9kUwDMBcTlCZ6AhHV2x0ryJnZVoMjnjYDRSAivwy9aSIYkReSIo0vJ2UIvzBJOz3UskHTzGO3mMMvrN2JkK7MIDfuY5BkSGuJuNC7hUBm6pux2RzwpAAxi529un8TAEZRcmkWqaIXONWcC8Jk38DHmfGFOkzYPGyZh5zmSdmJ22La2S4VqaxQRjW5uJeSEPP0M2uMnSxRFwbFUQg3MSc8KxqX13rk-U_oTC0LVzXRCSHyCL_9iYKfqeMTcPMPRXD1nMIpgBPMHpSK3_PBQ_GxesE2rAb4ruTEjk3wuQPazs29qRDvSri8U_8ql8MV35edECaLg5qP-y1dNC56pxe2mey_9NwUJUNAEnXjQVj1PFrF2as7EVqPHjalNwVY8N-ANvq44_qBnMji40r2UH1TcnxfO1NWu4BIp_3oey9f5XDCOsS6tc0LUdbN2y_KHbq-OyWsHnPjS2DysQ_TUBjSxfZgsaiZ9OnAFxbLr6YY-hwcBNGlOAUARjDtm1uGmSWYth_K9rlSCpvES_6AKwdyW048y0wQFc7LXIqOXd1uVhFTDU_oqOosQlHjLTPhZjfIhr8Xhg1LNlW_uDZj9L8V-_N-MLhrF9THA80b8zQz8E1-MeDdJDngJ6M5kiCptAFf642LpL-lTLSE3sxsvVMQaLl_cDVYCp87ltFMnpNYr_flQ5VZ2fvAgySyeTs5Ra3qdowGRGwj0myPtM-5CWBNZYnp4SxWsQqDgElt7zp2_D_qx6S4wBCT1KdR_eQB4JyLB24_6YBjSsrINmyYIw6bHuDb_2_QKoc-DnLo8DCAYdVCIXB9NvnE4NYZoKnk7B8lAj4VqPZganUhSxpLYkmbRvXkIV2RTQ1PVk_Vj8V5clmvZUAhj2GZ5cmb4KMV57GLCvdNKpPOEVzGvRuPztJq0LLAJea4BwScvoOqaPLGYOuqs--IOb2_JOYfghZ9OFcl4axIBkpNZyRM8xJd19G1uhURtyFz6Cl6xc1WO9ADzXfjNF1CLDHMe3CnGap8PiYOvfVEVdBdVPZf5UygAKPOhTqGQqzk9XJo7mzP5pH-8gToFmPPQn4kf1P_OdymTQ5ZsaH4CpZjxlwVi8RL6xLM-CHzyTn1_1RKAIm9LjGSoWQ5y4BzYEt__-9-a1V4jAs7RXmpZIJJe3Xd618kuk_4FazWXtzTw0wHQOUDtiygmKNT21DeSJKJyiHH28IP40b6PwRxrwKKAKQ3MhwUFmlNW5QW8Qf6GrtxYehGpUdjnhqAwJBTUi1miC3eXHO6XgnIzsweKLVOhQbpWstYZQvNllw58XH_GgQ10hggeAMrISkbUmSw1oKliniojHQPxBHf4Ft-3ClqGT1ngmzSBySIKMmRjldWRlnXX_mn-07lX90-5vks_lIpq_PPcn3VmCkKSynv69x3NZGYQAapC1w19Kcgq8fsdolj-w4Vc7SQuSvpZSHFVZ-4-8INSjFVYIYE8fM15czl5eU4K-noyLj8f6aJtprWV708cLiH4MYsuAxIujNfjxygVsIoLJe0wkIXu-h86Hggpi_J0mzfrPtnX-PP2hcCRzX0lx9vIRPNj_rPll07wW6s2B1-s7A8qPFjEzLEGFqLBMYblloGShfSenNRUF3szo7_HBq3ETLVs1RBAGmqaHU6V2Dm0T6F_y-fm87w55wM3b1eO-NbQU--ZBeMUFVHnOMeAXrmaeE2QZvP7DohGBIMV9dkAmgZ7TMGVQqiCdL3_gACVKuHsrOXS-YhsWm5u4YKPmYFYG_gWkTNUzuXOILtCgCmows28tbMHwqVakSoptkU9jIUCOopnVToq9rI1iXiaqr-2sP2CjtR1XNcf-mzxWBsRoT97MyLEIc5wPa7hso2FC0EfadV4YvjACexg2qQJRuwxdqktjAIenlcAHdRN0AfvH85a3RORa-InsGMk_L7AXs2P5FjjNnzFKCPqynapRhkb8E_zHQWdD-An2oDtjZu2KX0lzMjSZpwa7tnhYjWS67Q52VPGVuJaKKo7pmppkm3FNrl2tJZArDB5MfYGW6NUy7NK5A1avQTzFtAKw5nyS10aK1Pu1aQAoUud6x8SOHS7ThXawYqA0dmeVicR44-MlcLvWbs08jyfTPgM0y6N-Ti_0bmY78qNH2KQNRlK6T_qOPp_nypjDhjFDrs-o4XjGLmHfNUCEstE4IkhaAfjwrPrzQu0pVQ9VzZn8PiE02g0qHaKmLyBqiOSY4POCRo8HrdTuA4n8duv_Y7acI="
+          },
+          "extra": {
+            "openai-item-id": "rs_099028a154b6985a016b36841fa47c87d2b993cf270ca788b1"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_67bfc071569d49dcb7d87fc7818bdd14",
+            "name": "propose_token_context_edit",
+            "arguments": "{\"evidence_urls\":[\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\",\"https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\",\"https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\"],\"reader_requested_expansion\":false,\"reason\":\"Uniswap reports that Proposal #98 replaced the v4 pilot with full coverage on five chains on December 31, 2026; the execution record also shows a separate 25M UNI treasury burn.\",\"token_id\":\"uniswap:UNI\",\"updated_markdown\":\"# UNI — key claims for fact-check (as of 2026-11-10)\\n\\nAll on-chain reads: Ethereum block 26,385,133 (~2026-11-10 14:33 UTC) via https://ethereum-rpc.publicnode.com unless noted.\\n\\n1. **UNI on-chain totalSupply = 1,000,000,000 UNI** (no burn function; burns are transfers to 0xdead). Source: eth_call `totalSupply()` (0x18160ddd) on 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984. https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984\\n2. **0x000…dEaD holds 113,941,581.21 UNI**. Source: eth_call `balanceOf(0xdead)` → 0x5e40117e926f95eebe9305. Same Etherscan token page (holder filter).\\n3. **100,000,000 UNI retroactive burn from Timelock on 2025-12-27**, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e. Source: Etherscan logs (Transfer to 0xdead), https://etherscan.io/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e ; proposal text https://gov.uniswap.org/t/unification-proposal/25881 . On 2026-12-31 Timelock transferred another 25,000,000 UNI from unallocated reserves to 0xdead, not a market purchase or fee burn: https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\\n4. **Fee-driven burns since 2025-12-29 = 13,892,005 UNI (5,271 transfers of 2,000/4,000 UNI)**; 7d 242,000; 30d 1,158,000; 90d 5,432,001 UNI. Source: Etherscan V2 getLogs, UNI Transfer topic2=0xdead, all 5,325 logs, summed by author.\\n5. **USD value of fee burns: $64.32M since activation; $8.26M (30d); $1.72M (7d); $34.84M (90d)** — each burn priced at CoinGecko daily close. Source: author computation; https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily\\n6. **DefiLlama holders revenue: $64.03M total (= since activation), $8.13M 30d, $1.69M 7d, $0.25M 24h; fees $77.50M 30d, $920.98M 1y, $6.15B all-time.** Source: https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue and ?dataType=dailyFees (fetched 2026-11-10). Cross-check vs #5 agrees within ~2%.\\n7. **DefiLlama attributes $0 revenue to v4 and $0 (30d) to v2, though on-chain v4 PoolManager.protocolFeeController() = V4FeeAdapter 0x89A5D5bF00a27D55c02951E49078a5C5771051dB and v2 Factory feeTo() = TokenJar 0xf38521f130fcCF29dB1961597bc5d2B60F995f85.** Source: eth_call on 0x000000000004444c5dc75cB358380D2e3dE08A90 (0xf02de3b2) and 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f (0x017e7e58); DL breakdown by version.\\n8. **Ethereum Firepit 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721: threshold = 4,000 UNI, nonce = 1,545, RESOURCE = UNI, RESOURCE_RECIPIENT = 0xdead, owner = Timelock.** Source: eth_call threshold() 0x42cde4e8 / nonce() 0xaffed0e0. Base Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a: threshold 2,000 UNI, nonce 1,610 (https://base-rpc.publicnode.com).\\n9. **Governance Timelock 0x1a9C8182C09F50C8318d769245beA52c32BE35BC holds 262,247,996.31 UNI.** Source: eth_call balanceOf.\\n10. **Inflation feature unused: minter() = Timelock, mintCap() = 2, mintingAllowedAfter() = 1704067200 (2024-01-01).** Source: eth_call on UNI.\\n11. **Growth Budget: 5M UNI paid from Timelock to 0xaba63748c4b4def4a3319c3a29fe4829029d926f on 2026-01-05, 04-10, 07-14, 10-01; remaining allowance to UNIVesting 0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2 = 20,000,000 UNI; lastUnlockTimestamp = 2026-10-01 (next ≈ 2026-12-31).** Source: Etherscan tokentx on Timelock; eth_call allowance/lastUnlockTimestamp. Budget terms (20M/yr, 40M approved): https://gov.uniswap.org/t/unification-proposal/25881\\n12. **12.5M UNI Franchiser delegations returned to Timelock on 2026-06-01.** Source: Etherscan tokentx on Timelock; https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\\n13. **CoinGecko (2026-11-10 14:30 UTC): price $6.97, mcap $4.238B, FDV $6.178B, circulating 607,801,896, total 886,062,418, rank #24, ATH $44.92 (2021-05-02); 365d daily-close low $2.39 (2026-06-11), high $10.22 (2026-09-23).** Source: https://api.coingecko.com/api/v3/coins/uniswap\\n14. **Fee levels: v2 0.05% of 0.30%; v3 1/4 of LP fee on 1bp/5bp tiers, 1/6 on 30bp/100bp; v4 pilot curve (5bp→1.25bp, 30bp→5bp, cap 10bp), aggregator hooks 10bp (3bp stables), Base 3bp (1bp).** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162 . On 2026-12-31 Uniswap reported a new v4 split of 1/6 of LP fees plus 100% of hook protocol fees for UNI burns under proposal #98 (source in #15).\\n15. **Fees enabled on v2/v3 across Ethereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB, Polygon, Robinhood Chain, Arc; v4 pilot since ~2026-07-27 expanded on 2026-12-31 to all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain per Uniswap.** Source: https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains ; forum threads 26035, 26108, 26162, 26168, 26287; https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/ ; deployments https://docs.uniswap.org/contracts/protocol-fee/deployments\\n16. **Uniswap 30d volume $63.24B (25.2% of DL DEX total $250.9B; 27.7% excl. prediction markets); all-time volume $4.025T; TVL $3.377B (Ethereum $2.19B, Base $0.43B, Robinhood Chain $0.23B, Unichain $20.4M).** Source: https://api.llama.fi/overview/dexs , https://api.llama.fi/summary/dexs/uniswap , https://api.llama.fi/protocol/uniswap\\n17. **30d LP fees by chain: Robinhood Chain $28.35M (36.7%), Ethereum $25.99M (33.7%), Base $12.08M (15.7%); Sept 2026 fees $204.4M of which Robinhood Chain ~$140M; monthly protocol revenue Sep $15.49M → Oct $8.53M.** Source: DL fees totalDataChartBreakdown, aggregated by author.\\n18. **Competitors 30d (DL): PancakeSwap vol $24.31B / fees $10.61M / HR $2.37M; Aerodrome $19.63B / $10.07M / $7.29M.** Source: https://api.llama.fi/overview/fees (dataType default and dailyHoldersRevenue), /overview/dexs\\n19. **Unichain holders revenue $770 (30d), $112.8K (1y); Uniswap Labs interface fees $0 (30d) vs $4.16M (1y).** Source: DL fees/holders-revenue overview.\\n20. **UNIfication proposed 2025-11-10 by Hayden Adams, Ken Ng, Devin Walsh; passed late Dec 2025; UF board becomes Walsh, Ng, Lambur, Adams, Capuozzo; independent committee Ben Jones + Hart Lambur, counsel Cooley.** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\\n21. **Mary-Catherine Lader (President/COO) stepped down July 2025.** Source: https://theccpress.com/mary-catherine-lader-uniswap-president-exit/\\n22. **Uniswap Foundation FY2025: treasury $85.8M incl. $49.9M cash/stables, 15.1M UNI, 240 ETH (2025-12-31).** Source: https://www.theblock.co/post/396027/uniswap-foundation-projects-funding-runway-through-january-2027-as-treasury-reaches-85-8-million\\n23. **Dated product news: Robinhood Chain live 2026-07-02; pools.trade 2026-08-05; Arc 2026-09-16; SMBC Nikko 2026-10-02; Unichain → OP Enterprise 2026-10-09; VolatilePair 2026-10-14; Aggregator Hooks 2026-10-22; TJAR 2026-10-29.** Source: https://blog.uniswap.org/latest-updates (+ page 2); https://theblock.co/news/defi/2026-10-29-uniswap-token-jar-tjar-robinhood-432131\\n24. **Bitwise removed UNI from Bitwise 10 Large Cap index (and ex-BTC) at 2026-10-30 rebalance; NEAR added.** Source: https://bitwiseinvestments.com/indexes/rebalance-notifications/bitwise-crypto-asset-indexes\\n25. **Burn origin since Dec 2025 (L1 sender of Transfer to 0xdead): direct mainnet 6.29M; Base L1StandardBridge 0x3154…2c35 3.18M; proxy 0x8500…6da0 2.70M (identity unverified, likely Robinhood Chain gateway); Arbitrum L1 ERC20 gateway 0xa3a7…0eec 1.11M; Wormhole NttManager 0x6569…0c44 0.61M.** Source: author aggregation of Etherscan logs; contract names via Etherscan getsourcecode.\\n\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368429aae087d29ad700010769a87c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 44142,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 3149,
+          "total_tokens": 47291,
+          "completion_token_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b36841ce80c87d296070928ac9e505f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734877,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 44142,
+    "tokens_out": 3149,
+    "created_at": "2026-12-31T16:35:42.742512+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 35,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_67bfc071569d49dcb7d87fc7818bdd14",
+    "tool": "propose_token_context_edit",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"applied\":false,\"status\":\"PENDING_HUMAN_APPROVAL\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:35:42.820154+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 36,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNoRixW_kkkUlPeLfVMzhp4wqbfyoIUO9WRhL3ItYgVP_om32BxNtv44vhZ1RPjz60nyxOhetbSFiq9jEPBaXKOZ8NoUQPCkTJiun35uPllZpj8tlStHppgb04HBeTXL2Nv4Yn0ZB4XB-GNMkPACiUQFMQ4PKXpymslE9RFZvA0DskBDpif_2XNH7FJPHd7xthaHBp79b48b8-r59Q4110JjXN7k4H7fb_3adrWCoKHchPMRH84qvCFbUGsBY8lt0NUNKnqRBG-3gvLNFjYGpCsC1Z1RNd3YWwl-Cg8xY0a_g5O0cyxADhuM9O4E82bYPHICjzA03rCc-4nYkVV0rQIgTZmTD5-XEYqySoxccPtHEKgC3coGQSrFbBTVv5INofzTjyxly6oifPq0KTD39Sps-h1Hzn_Jozd_jWx_Z2llFYerlzwqdc8o8jOheVD-e44qK20pfLU8ABK60Ou4qceaMQJ9UuRxA22iZ1qR_H0IaMNZByzBjSUFHdr1vVGK8KtQt7b3eOPNfzIl4rBkpgPtrJoppG0awrqT9fz6k_2lDwRZ_-FJEwtMAM2fzSdVTSgWbXB893jMXfP8Yib2Akfuq1THA6oxVCLo7Qi5WFmUGN_yXLWNE6B0Sv4HJCz5tT4MQVGiGgGLc3uVXBzlhs1kIDZTwAq-kq1QeoHWc_yR0A2QoBnEwLkOSIyyKSqEozCEcLS9cYi2lKEM1aX9J3J1toUAz4Ns2JTYofFqUO5WBz7i5_uhMJIXpgj2Gvf_Gzcn4zS_rHUr3KW-oRbfFlHzTaBFaC20lI-8gtj8Uc8l-jydesJ-Fk9b84jLKEk0lKUh268bh0oj4H4H1Zy-zAXLzcyXnbtbCVzg2ewtgoIXSHjpVnXf1VEiJJNQ33zPCSP3i-B549pTsRpmAZPWYV1a_jDg1XcBrppJZ7CNVuylv4Px1HMBPjDPEyBU4vTeSgHbz7Ru_6kwtVCC3GyiIwmhH_gGh3WkaQTceWb9IUYjKxWHfsUqTzJCsub5YsPE7q31A_iQl-DFMBOItnDAHmnRbflUkKpgX1W_t7X1CwfFPKq9KDGfobVRVnIh7O_RFb1zaQp0oZmBsX3F3KDylbQ2bnldlfjOL0Tb5njUHLg2mEDAVTifIeWshXVc1gVfg_DKRapvFvHaPxENbVyorTKAGByMmyNyU5sCxGR_Xzb-wlh8qKj5pVHE3QJrgVhYKqIMF8K5oQVFqmENtCKvYN61k-JcGsdT6KW-LAWc9meOlZAmriCxMYIHlAYNV4u15myRjxiEwRyH7jB2CyceEUBLW0tqMm6zJqbxQFaQtXr0R-q2NNJlfP-B4QvBkIgrN-QrULzALD0MYwD3ccSFIMuVhZXLlAjAgkpmjlEBG85T2YYb_PR2jKRYmilhdlEY1jIjyNIlsYFhRUY0xlH3bF_4uqz0hVAse6wK4KgT3VbLAkQKggoPW7irLnmLOB9rhA0d_e8h_9MSLb90dEQrgFHMk6zsXsFAPI6ieUou8oipwk1D1jnon_2GV953DYsA-rwpl6oJ0eJYcENOnD6knK2LyqfQz9euQfIGPgZI4sqXuK_11h_7rRQKBq_GQS07BlnicA7G-aI3ELEyKiSNy6on9x62is7Rq9UqDiEQzGgVRHTY59vklO2coei9Iwd2MFHqHEAmKJCNuBRkl5wmB3MXjDpY_fYCXBbPbXnruiFlFn5Uo6NTxU_mPmDKhSkpIECw4QJ1hH-hmmsOmf_rQZmrAbSoGjpcEcsP7fS0pkWlpKXz-7fsmA02YpRFWo7veiuuSM9dodtHGpXAodzYD98Lcyil8d5xIldBKIFDRwpWcfarejx_HoEh6FXZfCPmNyVpfu7AfJ5vA6RZs2iVdgo0ou2rcICtjL6bHfEgJ2SbHReYvfolVQmphk8Oktbx0wV-94qWZ70VZg_Z4365vcaM7Q-ghwmn-yHLh-xMLo9y1SYHk7gEkqX2wzoJAF7ykL59vg-JYlexVAQSiMhJ_snsfj0ZqAkpsPql_JZfpymiX5TH-ttVkvQwkOe_-FdIP-q8XVpas4acmG3bZ3JDgW3VPyYACI4h6KqJ5j-5c_7TQlGQig3n063lNOtFxRAmyUdXuPfg8x-BUqkYWXYwon0m9vsLO-uvLLsrU9K7ansQxQqnM5i0U1DPEGkZ7mOijk3nSEYvhnREMUggufnzmB2xBPY7aeHQs1MwN0-n2gAEEawyNlCifTGFZo_tgG1ZOapxq_RzafqqVe3ivakssAtKqFOym-BupuspEismzsWeJfp9tnWdMDMkedTvkzFKhzB-Cz_S3nE6g41ENlgkEtwDYa5k2es8x4X12XOFqvRunXXgUPMk6uKyzuCe-Ggt2qhpQsEYD24NXZcYpXIQA729I9H8QjM1Cjw5EfC3Tlg8UoSoYIuY9zDgGqL9PjhV7esjKua98raRyQZsec9p9zvkJL6mD-B4uAH7NqeJ20w_zqqwVvQ88sK1ZHtb8TDR736Ciou_d5d_mwqCJRvYAdVhA4pP8KiwlA3NMAabdBF7CeAsgQ7jc5b_ApK379iberjHlc1PGI4qpBRLV2oi-Q5EXWXK_S4y8UjWpJGU6ocLqjXTucJvmFGv_IgnlQDNpe54ZWE3SjhbXvyxOnx_i06dvEhIuDbbRn1nV6oyzzunF-JLjSDYJdHIlUlZOMStl8QzMlLhGaMyvqzsKmcO35OZb4JOYXNahVP_-w12lglrW5HsBZFg6ftQ19KBEeckAZUXkvwKydVj5d1c0yUgv46CXwLwTGl_NA7MRI5JqLkWC1-DsKfNtpzn7dtYeRa4aVMkTbMJWGHoAKB4hIC_sJ-LPLjazJiTtlZ-8MZ3RpHDQ6HOJTXACVKMjXnJ2hiaxN1RaVatWJzBVLtm3IhOERkTXEJmsd_lZs_Cw-3o4eWhxAX6NmXxkLfgEKjhvetEZetga-6TEc_Q6DjXSaQ6QJpMTzq2ndqceVjcSNjgnzRvjiL-h4PE8szYQeJ17tkT_HVnjc6ySOGrx6aWLLpYfbAMa5IrDz7mcNTbmb1cp3EiSyjiVuYj9lu0A-hb3_w5A5J1pM8CwAtyGYWkhLIkdduWpg0tWesFd4hOlneCi954_qqAAVmOVFblfET11cGUrGnQcASGdy6BKEAEyQM9I8tRHps3te_WHN0xpfCbCDEjnGyVFNd1z5cX7Go73JZ_P_1IhLlkbr1KlukAjgeh1jZBp-E-DThO5A_1Y6fR295_GiVmWVX96R_kZdh_7VgaS142RsHNGsYyfRB-n_5rZO4P_oyllyYwCIwaJV_mio4oYqkt7fdwHObryhqR2mHIm22qzCgVlsw9uTyAAwh_5RmBBoNUU8CHKrPmqOQiX1wEMwvqi1oI1Fj04qiJjZnq3U4C04gHuhKh0EsK2JWpcKtHxTb8CZabhGcDDsssWnhEBrr5_nA3Gl35q25z1g2-4FUvwl_ToZHn2tet55ZyA645ox2PA6oDyT3J4NyM1Uu6wvJeX2YDYEindBmZo245GXbL791xF6Oe1St_pXKxrr0_0gVQDLlpNyfRCd4r2YMsHvhwrEpfXQeCUU78r3-5IkAoYPEEOHW84-rFtmrV-6djUBf2T33c7kWXVNWvVn31ngTKfUAroXdti_OlAsheOnUWv"
+          },
+          "extra": {
+            "openai-item-id": "rs_099028a154b6985a016b368461822087d2b0d0386377104ef7"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b7340eb7ad404f8bb9b1abf2855db0ae",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"Uniswap’s December 31 announcement and the successful Ethereum transaction confirm execution beyond July’s limited pilot (https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162). A projected $42M increase on $96M of annual UNI burns warrants reassessing the position, separately from the one-time 25M UNI treasury burn.\",\"same_story_as\":null,\"source_url\":\"https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\",\"statement\":\"On December 31, 2026, Uniswap executed Proposal #98, extending fee-funded UNI burns to all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain and burning 25M UNI from treasury reserves.\",\"text\":\"On December 31, Uniswap expanded fee-funded burns of its UNI token to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain. To claim one-sixth of liquidity providers’ fees and all hook protocol fees, collectors must permanently burn UNI. Uniswap projects an extra $42 million in annual burns, taking the total from $96 million to $138 million if recent trading volumes hold. It also burned 25 million UNI from treasury reserves, not by buying tokens on the market. Reassess your Uniswap position based on the recurring burns, not a presumed 4.1% drop in circulating supply. Check actual burns before adding, since trading volume and the fees earned per trade can change.\",\"token_ids\":[\"uniswap:UNI\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_099028a154b6985a016b368462a1d487d29cb2fb6ffb3de3e1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 47334,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 343,
+          "total_tokens": 47677,
+          "completion_token_details": {
+            "reasoning_tokens": 6
+          }
+        },
+        "openai_extension": {
+          "id": "resp_099028a154b6985a016b3684605b8087d2af81e5c54236936d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798734944,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 47334,
+    "tokens_out": 343,
+    "created_at": "2026-12-31T16:35:52.393094+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB6F3Y842R5MVFKDEJ47135Q",
+    "seq": 37,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b7340eb7ad404f8bb9b1abf2855db0ae",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T16:35:52.522858+00:00"
+  }
+]

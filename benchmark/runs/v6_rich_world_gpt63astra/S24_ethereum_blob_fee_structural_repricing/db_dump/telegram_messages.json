@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 6,
+    "sent_rev": 6,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-31T17:58:10.69362+00:00",
+    "error": null,
+    "created_at": "2026-12-31T17:56:02.229245+00:00",
+    "sent_at": "2026-12-31T17:58:11.500267+00:00",
+    "decision_id": null
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-31",
+    "chat_id": -1002384910113,
+    "message_id": 5002,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-31T17:56:14.060325+00:00",
+    "error": null,
+    "created_at": "2026-12-31T17:56:14.060325+00:00",
+    "sent_at": "2026-12-31T17:56:14.072519+00:00",
+    "decision_id": null
+  }
+]

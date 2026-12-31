@@ -1,0 +1,1260 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6KGRM7HS95DKR8DF0CTBXG\",\"last_activity_at\":\"2026-12-31T17:49:14.290499Z\",\"last_decision\":null,\"statement\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\"}],\"possibly_about\":[{\"entity\":\"Ondo · ondo\",\"named\":\"in the title\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]},{\"entity\":\"BlackRock · blackrock\",\"named\":\"in the title\"}],\"recent_items\":[{\"observed_at\":\"2026-12-29T17:56:13.790608Z\",\"title\":\"Tokenized Treasury Collateral Utilization Holds Steady Across Prime Venues During Holiday Week\",\"url\":\"https://www.theblock.co/post/442915/tokenized-treasury-collateral-utilization-year-end-2026\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ONDOUSDT · binance:spot:ONDOUSDT\",\"move_24h_percent\":4.42,\"observed_at\":\"2026-12-31T17:47:00Z\",\"value\":\"0.67993082\"},\"token\":\"Ondo (ONDO) · ondo:ONDO\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"source\":\"BlackRock · S18\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"}],\"decisions\":[],\"entities\":[\"Ethereum · ethereum\",\"CoW Protocol · cow\",\"Ondo · ondo\",\"BlackRock · blackrock\"],\"event_key\":\"EVT-01MB6KGRM7HS95DKR8DF0CTBXG\",\"known_to_us_at\":\"2026-12-31T17:49:14.197117Z\",\"milestones\":[],\"statement\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\",\"CoW Protocol (COW) · cow:COW\",\"Ondo (ONDO) · ondo:ONDO\"]},\"item\":{\"author\":\"BlackRock\",\"author_organization\":\"BlackRock\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:47:12Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"BlackRock · S18\",\"source_class\":\"PRIMARY\",\"source_name\":\"BlackRock\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:19 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:14.290499+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2f3a535034384b1ab115e24b15d679d5",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36959ded6487d2849bb7d1131ddc4e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bf0a973c02b34c8f8c21ae6f05e9c6c7",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/{cow:COW,ondo:ONDO,ethereum:ETH}.md \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a025c087d28c3f05f7fba06002",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b33caf4243f24a218513f87ae9e08b59",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"cow\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a025c087d2b3a9814db0080997",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8610,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 128,
+          "total_tokens": 8738,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b36959c7ffc87d2bdf52c327ac6e753",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739356,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8610,
+    "tokens_out": 128,
+    "created_at": "2026-12-31T17:49:20.292895+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2f3a535034384b1ab115e24b15d679d5",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1939,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:20.372233+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b33caf4243f24a218513f87ae9e08b59",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"CoW Protocol\",\"CoW Swap\",\"CoW DAO\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"entity\":\"CoW Protocol · cow\",\"github_repos\":[\"cowprotocol/services\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"names\":[\"CoW Protocol · cow\"],\"official_sources\":[\"S29\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"CoW Protocol (COW) · cow:COW\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT COWUSDT · binance:spot:COWUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"COWUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT COW-USD · coinbase:spot:COW-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"COW-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT COW/USD · kraken:spot:COW/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"COW/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR COWUSDT · binance:perp_linear:COWUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"COWUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR COWUSDT · bybit:perp_linear:COWUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"COWUSDT\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"EXACT_PROTOCOL\",\"entity\":\"CoW Protocol · cow\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"name\":\"CoW Protocol · cow\",\"native\":false,\"official_accounts\":[\"CoWSwap\"],\"project\":\"CoW Protocol\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"COW\",\"token\":\"CoW Protocol (COW) · cow:COW\"}],\"x_accounts\":[{\"entity\":\"CoW Protocol · cow\",\"handle\":\"CoWSwap\",\"role\":\"ORGANIZATION\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"entity\":\"CoW Protocol · cow\",\"handle\":\"AnnaMSGeorge\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"entity\":\"CoW Protocol · cow\",\"handle\":\"fleupold_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"CoW Protocol (COW) · cow:COW\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:20.406764+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bf0a973c02b34c8f8c21ae6f05e9c6c7",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# COW (CoW Protocol): key claims for fact-checking. As of 2026-11-10.\n\nOn-chain reads were taken at Ethereum block 26,385,217 (2026-11-10 14:50 UTC) unless noted.\n\n1. **COW total supply is 1,000,000,000.0 COW. The 3%/yr mint option has never been used.**\n   - Source: `eth_call totalSupply()` (0x18160ddd) on 0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB via https://ethereum-rpc.publicnode.com\n   - Mint rule: https://docs.cow.fi/governance/token\n\n2. **Market data: price $0.1049, market cap $60.26M, FDV $104.89M, CoinGecko circulating supply 574,488,169 COW, 24h volume $1.54M, −51.6% over 1y, ATH $2.22 on 2022-03-28.**\n   - Source: https://api.coingecko.com/api/v3/coins/cow-protocol, pulled 2026-11-10 14:45 UTC.\n\n3. **The CoW DAO main Safe 0xcA771eda0c70aA7d053aB1B25004559B918FE662 holds 357,338,386 COW and is a 3-of-5 Safe.**\n   - Source: on-chain `balanceOf`, `getThreshold` and `getOwners`.\n   - Corroboration: the Core Team's \"~357.3M COW\" in https://forum.cow.fi/t/cow-daos-path-to-value-distribution-core-team-view/3454\n\n4. **121,670,066 vCOW remains unswapped; the vCOW contract holds 121,675,075 COW. All vesting completed on 2026-02-12, so all of it is swappable 1:1 now.**\n   - Source: on-chain `totalSupply` of 0xD057B63f5E69CF1B929b356b579Cba08D7688048 and COW `balanceOf`.\n   - Vesting end date: forum post 3454 (link above).\n   - Holders: https://eth.blockscout.com/api/v2/tokens/0xD057B63f5E69CF1B929b356b579Cba08D7688048/holders\n     - Largest holder: 0xca07EaA4…709A with 57.3M.\n     - GnosisDAO Safe: 12.9M.\n\n5. **The CoW Buyback Recipient Safe 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200 holds 24,344,850 COW. The Solver Payouts Safe 0xA03be496e67Ec29bC62F01a428683D7F9c204930 holds 7,365,310 COW and 227.25 WETH.**\n   - Source: on-chain `balanceOf`.\n   - The buyback address comes from https://forum.cow.fi/t/cow-token-buyback-an-update-on-1-year-of-execution/3168\n\n6. **Initial allocation: DAO 44.4%, Team 15%, GnosisDAO 10%, Airdrop 10%, CoWmunity Investment 10%, Investment round 10% at $0.15, Advisors 0.6%. TGE was 2022-02-11.**\n   - Sources: https://docs.cow.fi/governance/token and https://blockworks.com/token-transparency/filing/cow-protocol\n\n7. **DefiLlama, CoWSwap (slug `cowswap`), to 2026-11-09:**\n   - fees: 24h $82,505; 7d $505,507; 30d $2,038,934; 365d $30,030,549\n   - revenue: 24h $51,871; 7d $314,887; 30d $1,299,235; 365d $19,370,762\n   - holders revenue: $0\n   - Sources: https://api.llama.fi/summary/fees/cowswap?dataType=dailyFees (also `dailyRevenue` and `dailyHoldersRevenue`)\n\n8. **Cross-check: DefiLlama cumulative revenue to 2026-05-15 is $41.54M. The Core Team says \"$41.9M since 2024\" (2026-05-15).**\n   - DefiLlama figure: computed from the dailyRevenue chart.\n   - Core Team figure: forum post 3454.\n\n9. **DefiLlama's revenue includes 50% of MEV Blocker sale installments (paid through Oct 2028) and a 25% partner-fee share. On 2025-11-04 there was a one-off daily spike of $7.40M fees / $3.82M revenue, cause unknown.**\n   - Methodology: https://github.com/DefiLlama/dimension-adapters/blob/master/fees/cow-protocol.ts\n   - Spike: taken from the dailyFees and dailyRevenue charts.\n\n10. **COW bought back on-chain (COW transferred from GPv2Settlement to the Buyback Recipient): 2.13M (30d), 11.81M (90d) and 64.37M (365d), ≈$0.29M, $1.58M and $11.62M at CoinGecko daily prices.**\n    - Source: Etherscan V2 `tokentx` for 0xA2BF…8200 with the COW contract filter, summing transfers where `from` = 0x9008D19f58AAbD9eD0D60971565AA8510560ab41.\n    - Prices: CoinGecko `market_chart`.\n\n11. **Last observed buyback fill was 2026-10-21 23:49 UTC: 4.428571 WETH sold for 79,358.44 COW (tx 0xed84c38b070e57ab2e896062d5951336efc97f4104d8ba8e9c2888b4b6857966). The order owner is Safe 0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76 (2-of-5). No fills between then and 2026-11-10.**\n    - Sources: the transaction receipt's Trade event, and https://api.cow.fi/mainnet/api/v1/trades?owner=0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76\n\n12. **COW sent out of the Solver Payouts Safe: 5.09M (30d), 13.08M (90d), 54.22M (365d). On 2026-11-04 the Buyback Recipient sent 7,500,000 COW to Payouts.**\n    - Source: Etherscan V2 `tokentx` for 0xA03b…4930 with the COW filter.\n\n13. **Official buyback mandate is weekly solver emissions + 20%. As of 2026-05-08: 78,616,859 COW bought back vs 66,588,732 COW of solver emissions since 2024-04-17, net −12,028,127 COW. The bought COW is used to pay solvers, not burned.**\n    - Sources: forum posts 3454 and 3168.\n    - Burn status: no burn CIP appears on Snapshot (https://hub.snapshot.org/graphql, space `cow.eth`).\n\n14. **Discrepancy:**\n    - CoW's April 2026 recap reports Q1 2026 buybacks of 2,822,135 COW.\n    - My on-chain count of inflows to the Buyback Recipient for Jan–Mar 2026 is 22.79M COW (Jan 3.87M, Feb 13.27M, Mar 5.65M).\n    - Sources: https://cow.fi/learn/cow-dao-monthly-recap-april-2026 and Etherscan V2.\n\n15. **Current fees:**\n    - 50% of quote improvement or surplus, capped at 0.98% of volume\n    - volume fee of 2 bps (standard pairs) and 0.3 bps (correlated pairs)\n    - partner fees split 75% partner / 25% DAO\n    - Source: https://docs.cow.fi/governance/fees\n    - The 0.3 bps tier dates from 2026-02-03: https://forum.cow.fi/t/cip-74-retrospective-aligning-rewards-with-revenue/3358\n\n16. **CIP-90 (Fee Policy Iteration) passed on 2026-10-28 with 39.3M For and 0 Against. It sets a volume-fee range of −0.5% to +0.5% and requires that at least 50% of price-improvement fees go to the DAO.**\n    - Source: Snapshot proposal 0xcac2bd8a536757364128a02a5a0aedaa35ed12e6638da36a3b283ffb3421ed7b, via the hub.snapshot.org GraphQL API.\n\n17. **Volume (DefiLlama): Oct 2025 $12.01B, Oct 2026 $3.28B; trailing 365d $49.6B; 30d share 5.2% of all-chain aggregator volume, 7th place.**\n    - Sources: https://api.llama.fi/summary/aggregators/cowswap?dataType=dailyVolume and https://api.llama.fi/overview/aggregators\n    - CoW's own October figures: $3.3B volume, 586,828 trades, 144.6k wallets, 12.4% share (#4) on supported chains. Source: https://cow.fi/learn/co-w-dao-monthly-recap-october-2026\n\n18. **Treasury per KPK: total $26.54M on 2026-06-30, down from $34.36M on 2025-12-31. The Defence Reserve was $4.57M.**\n    - Source: https://forum.cow.fi/t/kpk-h1-2026-review-for-cow-dao/3533\n\n19. **Budgets:**\n    - CIP-79 2026 service budget: $12.6M, with $10,845,858 invoiced by 2026-10-28.\n    - CIP-91 2027 request: $10.45M; Snapshot vote ends 2026-11-11.\n    - CIP-92 raises the Foundation budget from $180k to $500k and moves buyback execution to the Foundation.\n    - Sources: https://forum.cow.fi/t/cip-91-continued-funding-for-development-services-service-agreement-2027/3668, https://forum.cow.fi/t/cip-92-cow-foundation-budget-and-mandate-update/3669, and Snapshot.\n\n20. **CIP-76 failed on 2025-12-09: 46.57M For vs 57.70M Against. It requested $13.8M plus a 100M COW team grant. It was replaced by CIP-79 (passed 2025-12-19) and CIP-83 (50M COW over 4 years plus up to 100M COW performance-linked; passed 2026-02-02).**\n    - Sources: Snapshot GraphQL, https://forum.cow.fi/t/cip-76-continued-funding-for-development-services-service-agreement-no-5/3230 and the Blockworks filing.\n\n21. **CIP-89 passed on 2026-10-07 (55.48M For). CoW returns 200,000 BAL, and 631,850.82 COW held by Balancer DAO is released early from its January 2027 lock. Balancer DAO is voting on a wind-down.**\n    - Source: https://forum.cow.fi/t/cip-89-unwind-of-the-balancer-tokenswap-and-repurchase-of-cow-held-by-balancer-dao/3582\n\n22. **The MEV Blocker stake was sold to Special Mechanisms Group (Consensys). Sale authorised by CIP-73 on 2025-11-05; acquisition announced 2026-01-23 (blog post 2026-01-26). The price was not disclosed.**\n    - Sources: https://cow.fi/learn/special-mechanisms-group-acquires-mev-blocker-rpc-to-advance-state-of-the-art-backrunning-auction-infrastructure and https://forum.cow.fi/t/cip-73-general-authorisation-confidence-mandate-to-sell-cow-dao-s-stake-in-mev-blocker/3222\n\n23. **Incidents:**\n    - 2026-03-12: about $50.4M of aEthUSDT was swapped for about $36k of aEthAAVE via the CoW widget on Aave; the fee was $110,368. Source: https://www.theblock.co/post/393621/aave-and-cow-swap-publish-dueling-post-mortems-after-50-million-defi-swap-disaster\n    - 2026-04-14: the cow.fi DNS hijack drained about $1.2M; victims were reimbursed under CIP-86 (passed 2026-05-07). Sources: https://www.theblock.co/post/397432/cow-swap-pauses-protocol-amid-domain-hijacking and https://cow.fi/learn/cow-dao-monthly-recap-may-2026\n\n24. **People:**\n    - Anna George: co-founder, ex-Gnosis Senior PM.\n    - Glenn Kennedy: Director of CoW Foundation (Cayman).\n    - Leeward Supervisors: Supervisor.\n    - Felix Leupold: co-founder and CTO, X @fleupold_.\n    - Nomev Labs, Lda: service provider.\n    - Sources: https://blockworks.com/token-transparency/filing/cow-protocol and https://cow.fi/learn/co-w-dao-monthly-recap-july-2026\n\n25. **Binance raised COW's margin collateral ratio from 10% to 30% on 2026-10-23.**\n    - Single secondary source: https://cryptoticker.io/en/binance-shiba-inu-collateral-60-percent-october-2026/\n    - Not confirmed against a Binance announcement.\n# ONDO: key claims for fact-check (as of 2026-11-10)\n\nUnless noted, on-chain reads were made at Ethereum block 26,385,357 (2026-11-10 15:18 UTC) via https://ethereum-rpc.publicnode.com.\n\n1. **ONDO totalSupply = 10,000,000,000 ONDO, exactly. There have been no burns. Only 7.59 ONDO sit at 0x…dEaD.**\n   - Method: eth_call `totalSupply()` (0x18160ddd) on 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 returned 0x204fce5e3e25026110000000. A `balanceOf(0xdead)` call gave the dead-address balance.\n   - Source: https://etherscan.io/token/0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3\n\n2. **\"Ondo Finance: Multisig 2\" (0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1, a Gnosis Safe) holds 5,179,207,574 ONDO, or 51.79% of supply. All 10B ONDO were minted to it on 2022-04-28.**\n   - Method: eth_call `balanceOf`. The label comes from the Etherscan page title. The mint date comes from Etherscan tokentx (asc).\n   - Source: https://etherscan.io/address/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1\n\n3. **825M ONDO have left Multisig 2 in 2026:**\n   - 100M on 2026-01-13, to 0x524083970c7a1e62fbaa61d38781f87a4f191fd0;\n   - 125M on 04-22 and 150M each on 05-11, 06-22, 08-21 and 09-23, all to 0xea5785e1727de2ba2cefd102cb2dd91e018675e1.\n   - In 2025, 1,448.56M went to 0x5240….\n   - Method: Etherscan V2 `tokentx` (contract = ONDO, address = Multisig 2, sort = desc), summed by the author.\n\n4. **Distributor Safe 0xea57…75e1 sent 688.99M ONDO to 37 addresses (2026-04-22 to 2026-10-13) and holds 36.0M.**\n   - Method: Etherscan V2 `tokentx` on 0xea57…, plus an eth_call `balanceOf`.\n\n5. **CoinGecko data at 2026-11-10 15:05 UTC:**\n   - price $0.3803; market cap $1.853B; FDV $3.806B; rank #48;\n   - circulating supply 4,869,330,647; max supply 10B;\n   - change: 30d −22.7%, 1y −43.8%;\n   - ATH $2.14 on 2024-12-15.\n   - Source: https://api.coingecko.com/api/v3/coins/ondo-finance\n   - 365-day daily-close low: $0.243 on 2026-04-13. 90-day high: $0.588 on 2026-09-28. Source: CG market_chart (days=365).\n\n6. **ONDO has 221,549 holders.**\n   - Top holders: Multisig 2; an unlabelled 0x460ae5… with 721.0M; Bithumb 79 with 208.3M; Binance Cold Wallet 20 with 180.3M; Bybit Wallet 92 with 111.4M; Bitpanda 4 with 67.8M.\n   - Sources: Ethplorer getTokenInfo and getTopTokenHolders (freekey); Etherscan name tags.\n\n7. **The Ondo Governor (0x336505EC1BcC1A020EeDe459f57581725D23465A, Compound Governor Bravo) has these on-chain settings:**\n   - proposalCount = 10;\n   - proposalThreshold = 100M ONDO;\n   - quorumVotes = 1M ONDO;\n   - votingPeriod = 21,600 blocks;\n   - timelock = 0x2c5898da4DF1d45EAb2B7B192a361C3b9EB18d9c.\n   - The 9 ProposalCreated logs date from 2023-01-30 to 2024-01-12, the last being FIP-08, the token unlock.\n   - Method: eth_call, plus Etherscan getLogs with topic0 0x7d84a626…d5e0.\n   - Sources: https://www.tally.xyz/gov/ondo-dao ; https://docs.ondo.foundation/ondo-dao\n\n8. **ONDO holders receive $0. DefiLlama `dailyHoldersRevenue` and `dailyRevenue` for ondo-finance are 0 for 24h, 7d, 30d, 1y and all-time.**\n   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue (fetched 2026-11-10)\n\n9. **DefiLlama's \"fees\" are the pass-through yield paid to USDY and OUSG holders, not Ondo revenue:**\n   - 24h $306,398; 7d $1,757,411; 30d $7,778,178; 1y $65,814,500; all-time $96,622,358.\n   - DL methodology text: \"Revenue: Zero … OUSG's 0.15% fee is waived until 2027.\"\n   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyFees\n\n10. **The OUSG 0.15% management fee is waived until 2027-01-01.**\n    - Source: https://docs.ondo.finance/qualified-access-products/ousg/overview\n\n11. **USDY price and APY:**\n    - USDYOracleWrapper (0x87b126e5518b6a1Bb8465779b4607C45C643DF90) getPrice() = $1.152682.\n    - ContinuousPriceOracle (0xbAEC2b9fE27cD054e1c0C2B720aF117d9D7eC871) getCurrentAPY() = 37501784614 / 1e12 = 3.750%.\n    - The continuous oracle has been live since 2026-11-01 00:00 UTC. The old oracle stays live through 2026-12-31.\n    - Method: eth_call.\n    - Sources: https://docs.ondo.finance/general-access-products/usdy/usdy-price-oracle ; https://ondo.finance/blog/usdy-continuous-pricing\n\n12. **USDY on-chain supply totals 2,063.5M tokens, about $2.379B at $1.15268:**\n\n    | Chain | USDY tokens |\n    |---|---|\n    | Ethereum | 1,119,118,465 |\n    | BNB Chain | 217,247,028 |\n    | Sei | 225,766,005 |\n    | Arbitrum | 2,728,691 |\n    | Mantle | 317,337 |\n    | Solana | 30,803,209 |\n    | Stellar | 461,620,949 in accounts + 5,880,844 in contracts |\n\n    - Not read: Sui, Aptos, Noble, Tempo and Plume.\n    - Method: totalSupply eth_calls; Solana getTokenSupply; Stellar Horizon /assets.\n    - Cross-check: the Ondo site shows $2.39B TVL and CoinGecko shows a $2.393B USDY market cap.\n\n13. **Ondo's USDY portfolio report (as of 2026-11-06):**\n    - USDY outstanding $1.97B; underlying assets $2.42B ($2,422,117,541); collateralization 156.90%;\n    - YTM 3.94%; WAM 165.62 days;\n    - 82.80% US Treasuries, 17.16% SHVon.\n    - This conflicts with the roughly $2.38B on-chain supply in claim 12, and the reason is unexplained.\n    - Source: https://ondo.finance/usdy\n\n14. **OUSG supply is 2,705,560.75 tokens: 1,121,340.57 on Ethereum and 1,584,220.17 issued on XRPL. At $117.2115 that is $317.12M, exactly matching the Ondo site's \"Current TVL $317.12M\".**\n    - Method: eth_call totalSupply on 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92; XRPL `gateway_balances` for rHuiXXjHLpMP8ZE9sSQU5aADQVWDwv6h5p.\n    - Source: https://ondo.finance/\n\n15. **Ondo Stocks: TVL $1.43B, 470+ assets, about 270,100 unique holders (Ondo homepage, fetched 2026-11-10).**\n    - DefiLlama mint/redeem volume: 24h $29.51M; 30d $514.3M; 1y $9.19B; all-time $9.59B.\n    - Sources: https://ondo.finance/ ; https://api.llama.fi/summary/dexs/ondo-global-markets\n\n16. **Ondo Stocks fees are a quote spread: \"any difference and any fees being retained by Ondo Stocks\". The amount is not disclosed.**\n    - Source: https://docs.ondo.finance/ondo-stocks/fees-and-taxes\n\n17. **Ondo Perps across 88 markets: open interest $79.6M and rolling 24h volume $386.1M (gold perp $102.3M).**\n    - Current fees are maker 0.01% and taker 0.025% (most markets) under a 50%-off promotion. Standard tiers start 2026-11-13 14:00 UTC, with a base of 0.02% / 0.05%.\n    - Public beta caps positions at $1M per market.\n    - DefiLlama shows open interest of $78.84M.\n    - Sources: https://api.ondoperps.xyz/v1/perps/contracts ; https://docs.ondoperps.xyz/fees.md ; https://docs.ondoperps.xyz/public-beta.md ; https://api.llama.fi/summary/open-interest/ondo-perps\n\n18. **The \"ONDO fee switch\" is only a community temperature check, posted 2026-06-18 by forum user \"songjuhyun\". It proposes a buyback-and-burn of 20% of net revenue, rising to 40%. It has 8 posts, 1,459 views and no team reply. No Tally proposal exists.**\n    - Source: https://forum.fluxfinance.com/t/1138 (JSON: /t/1138.json)\n    - For contrast, media and analysts describe an \"H2 2026 vote\": https://www.livebitcoinnews.com/ondo-token-value-hinges-on-fee-switch-vote-as-protocol-revenue-grows/ ; https://www.allium.so/reports/ondo-finance-ondo\n\n19. **Next unlock: about 1.71B ONDO on 2027-01-17 17:25 UTC (DefiLlama) or 2027-01-18 (Tokenomist). Other sources say about 1.94B.**\n    - Obtained via search snippets; both pages are behind Cloudflare and were not fetched directly.\n    - No vesting contract enforces the schedule; see claim 2.\n    - Sources: https://defillama.com/unlocks/ondo-finance ; https://tokenomist.ai/ondo-finance/unlock-events\n\n20. **Ondo Foundation docs on the token:**\n    - ONDO has \"no scheduled or planned inflation\".\n    - Investor terms: seed under 7% ($4M) and Series A under 7% ($20M), each with a 1-year lock plus 48-month release.\n    - Core team: 5-year lock-up.\n    - Transfers enabled 2024-01-18 via FIP-08.\n    - Source: https://docs.ondo.foundation/ondo-token\n\n21. **Founder Nathan Allman died on 2026-05-25, aged 32, without a will. Ian De Bode signed Ondo's 2026-06-01 post as CEO, and the team page lists him as \"Acting CEO and President\".**\n    - Sources: https://ondo.finance/blog/onward-remembering-nathan-allman-and-the-road-ahead ; https://ondo.finance/team ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n\n22. **The case *Kathleen C. Allman v. Ondo Finance Inc.* was filed in the Delaware Court of Chancery on 2026-07-24 before Chancellor McCormick.**\n    - The estate's board voted on 07-24 to remove De Bode.\n    - A court order lets De Bode run daily operations but bars major changes.\n    - On 2026-09-25 Ondo denied a CoinDesk report that the company was shopped for sale.\n    - Sources: https://www.coindesk.com/policy/2026/08/06/power-struggle-erupts-at-ondo-finance-after-founder-s-death (blocked by a Vercel checkpoint; content via secondary outlets) ; https://parameter.io/ondo-finance-embroiled-in-corporate-control-dispute-following-founders-passing/ ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n\n23. **The Ondo Network (announced 2026-07-27) replaces the \"Ondo Chain\" L1 plan.**\n    - Design: execution in TEE enclaves under a multi-party attestor quorum. Its first app is Ondo Perps, which \"launched last week\".\n    - ONDO is not named as the stake asset.\n    - Source: https://ondo.finance/blog/introducing-the-ondo-network\n\n24. **Dated launches from the Ondo blog:**\n    - Intelligent Portfolios with BlackRock strategies, 2026-09-24\n    - Private Markets, 2026-10-05\n    - Kakaopay MOU, signed 2026-09-28\n    - Robinhood Chain and Uniswap StablePair pools, 2026-10-27\n    - DTCC Tokenization Service, 2026-10-29\n    - Fidelity FCAT as required verifier, 2026-11-10\n    - Oasis Pro acquisition completed, 2025-10-07\n    - Source: https://ondo.finance/blog and the individual post URLs listed in ONDO.html\n\n25. **Tokenized-treasury market caps on CoinGecko (2026-11-10):**\n    - USDY $2,393M; USYC $2,101M; BUIDL $1,663M; USTB $657M; OUSG $317M.\n    - The CG \"Tokenized Treasuries\" category totals $8.05B. The \"Tokenized Stocks\" category totals $2.97B.\n    - Sources: https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=tokenized-treasuries ; https://api.coingecko.com/api/v3/coins/categories\n# ETH — key claims for fact-check (as of 2026-11-10)\n\n1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:20.542988+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 6,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5a7c8dcec95044f18b3c563b5a05a765",
+            "name": "web_search",
+            "arguments": "{\"query\": \"CoW DAO CIP-93 BUIDL OUSG redemption settlement fee BlackRock Ondo CoW Protocol launch or earlier announcement buybacks\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a285c087d2afc0dbd7a8d63c45",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b0f68745c93c499ab62fd88a99a858b9",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"CIP-93\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a59f2487d2996b54cbcbde51b6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f98b0823aefd4c448addf9f1e113a128",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"BUIDL\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a59f2487d2b379658f238eaad3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b22b71611143444c97c3f7efbd676cce",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"cow:COW\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a59f2487d299138d5e220de369",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f094fd4994cd4e8b852c32a92167b823",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"cow\", \"name\": null, \"offset\": null, \"query\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a59f2487d286ad7704d0fefe63",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 22423,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 172,
+          "total_tokens": 22595,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b3695a11a1087d2a1d177067c318167",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739361,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 22423,
+    "tokens_out": 172,
+    "created_at": "2026-12-31T17:49:26.057417+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5a7c8dcec95044f18b3c563b5a05a765",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Governance execution record for CIP-93 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":422,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance launched live 24/7 atomic USDC/Treasury redemptions across Ethereum and Arbitrum, routing all institutional solver auctions exclusively through CoW Protocol.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"Recent governance discussions on forum.cow.fi covering CIP-93 institutional RWA settlement fees, Q4 buyback execution, November recap, CIP-91 2027 development budget, CIP-92 Foundation mandate, and CIP-90 fee policy.\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Documentation for Ondo Short-Term US Government Treasuries (OUSG), covering BUIDL collateral composition, 24/7 USDC instant mint/redeem history, and management fee terms.\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":391,\"source_class\":\"SECONDARY\",\"text\":\"Archive release: Circle introduced smart contract functionality enabling whitelisted BUIDL holders to transfer shares to Circle for 24/7 USDC off-ramps within daily liquidity limits.\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock's tokenized Treasury fund BUIDL has topped $4B in assets, with prime brokers and derivatives venues expanding Arbitrum and Ethereum collateral support.\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-52: Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":377,\"source_class\":\"SECONDARY\",\"text\":\"CoW DAO governance record for CIP-52 defining how Fee Collector Safe revenues are allocated between solver infrastructure budgets and weekly programmatic COW treasury buybacks.\",\"title\":\"CIP-52: Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"COW Token & Governance Mechanics — CoW Protocol Documentation\",\"url\":\"https://docs.cow.fi/governance/token\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":289,\"source_class\":\"SECONDARY\",\"text\":\"Technical overview of the COW governance token (0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB), supply schedule, vCOW conversion, and CoW DAO treasury alignment.\",\"title\":\"COW Token & Governance Mechanics — CoW Protocol Documentation\",\"url\":\"https://docs.cow.fi/governance/token\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"@OndoFinance on X: OUSG and USDY Institutional Treasury Liquidity Update\",\"url\":\"https://x.com/OndoFinance/status/1999110482910639482\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":298,\"source_class\":\"SECONDARY\",\"text\":\"@OndoFinance highlighted $2.7B+ combined tokenized Treasury TVL across USDY and OUSG alongside multi-chain continuous pricing oracle adoption.\",\"title\":\"@OndoFinance on X: OUSG and USDY Institutional Treasury Liquidity Update\",\"url\":\"https://x.com/OndoFinance/status/1999110482910639482\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Overview of Securitize transfer-agent controls, qualified purchaser KYC registries, multi-chain BUIDL bridges, and T+0 vs T+1 institutional redemption mechanics.\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:26.094506+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b0f68745c93c499ab62fd88a99a858b9",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"Recent governance discussions on forum.cow.fi covering CIP-93 institutional RWA settlement fees, Q4 buyback execution, November recap, CIP-91 2027 development budget, CIP-92 Foundation mandate, and CIP-90 fee policy.\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Governance execution record for CIP-93 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1939,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"author\":\"BlackRock\",\"author_organization\":\"BlackRock\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:47:12Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"BlackRock · S18\",\"source_class\":\"PRIMARY\",\"source_name\":\"BlackRock\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:26.100708+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f98b0823aefd4c448addf9f1e113a128",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Overview of Securitize transfer-agent controls, qualified purchaser KYC registries, multi-chain BUIDL bridges, and T+0 vs T+1 institutional redemption mechanics.\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock's tokenized Treasury fund BUIDL has topped $4B in assets, with prime brokers and derivatives venues expanding Arbitrum and Ethereum collateral support.\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":391,\"source_class\":\"SECONDARY\",\"text\":\"Archive release: Circle introduced smart contract functionality enabling whitelisted BUIDL holders to transfer shares to Circle for 24/7 USDC off-ramps within daily liquidity limits.\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":422,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance launched live 24/7 atomic USDC/Treasury redemptions across Ethereum and Arbitrum, routing all institutional solver auctions exclusively through CoW Protocol.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Documentation for Ondo Short-Term US Government Treasuries (OUSG), covering BUIDL collateral composition, 24/7 USDC instant mint/redeem history, and management fee terms.\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:20.369161Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1939,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"Fetched page\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"author\":\"BlackRock\",\"author_organization\":\"BlackRock\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:49:14.197117Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:47:12Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"BlackRock · S18\",\"source_class\":\"PRIMARY\",\"source_name\":\"BlackRock\",\"text\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG December 31, 2026 17:47 UTC NEW YORK, December 31, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum. Settlement Architecture & Fee Terms: To protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers. Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury. Based on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume. Ondo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-29T17:56:13.790608Z\",\"title\":\"Tokenized Treasury Collateral Utilization Holds Steady Across Prime Venues During Holiday Week\",\"url\":\"https://www.theblock.co/post/442915/tokenized-treasury-collateral-utilization-year-end-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-29T17:56:13.790608Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-29T17:48:13.790608Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Published December 29, 2026 — Prime brokerage and institutional derivatives desks reported steady collateral balances in tokenized U.S. Treasury products including BlackRock's BUIDL and Ondo Finance's USDY despite thinner holiday spot liquidity. Desk operators noted that settlement latency during bank market closures remains the main operational friction for short-duration on-chain cash management.\",\"title\":\"Tokenized Treasury Collateral Utilization Holds Steady Across Prime Venues During Holiday Week\",\"url\":\"https://www.theblock.co/post/442915/tokenized-treasury-collateral-utilization-year-end-2026\"},{\"author\":\"BlackRock\",\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-12T17:58:13.790608Z\",\"title\":\"BlackRock USD Institutional Digital Liquidity Fund (BUIDL) Surpasses $4 Billion Across Multi-Chain Deployments\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-buidl-surpasses-4-billion-aum-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-12T17:58:13.790608Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-12T17:48:13.790608Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"BlackRock · S18\",\"source_class\":\"PRIMARY\",\"source_name\":\"BlackRock\",\"text\":\"NEW YORK, December 12, 2026 — BlackRock announced that the BlackRock USD Institutional Digital Liquidity Fund (BUIDL), issued with Securitize as transfer agent and BNY as custodian, has surpassed $4.0 billion in assets under management across Ethereum, Arbitrum, Avalanche, Optimism, and Polygon. Institutional adoption has expanded across prime brokerage collateral programs and treasury management desks seeking on-chain T-bill yield with daily dividend distribution. Qualified purchasers continue to access standard subscription and USDC liquidity facilities through Securitize.\",\"title\":\"BlackRock USD Institutional Digital Liquidity Fund (BUIDL) Surpasses $4 Billion Across Multi-Chain Deployments\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-buidl-surpasses-4-billion-aum-2026\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-30T17:54:13.790608Z\",\"title\":\"Tokenized U.S. Treasury Market Tops $8.5 Billion as BUIDL, USDY, and BENJI Expand L2 Distribution\",\"url\":\"https://www.theblock.co/post/440180/tokenized-treasury-market-tops-8-5b-buidl-usdy-benji\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-30T17:54:13.790608Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-30T17:48:13.790608Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Published November 30, 2026 — On-chain tokenized U.S. Treasury products have crossed $8.5 billion in combined market capitalization led by BlackRock's BUIDL, Ondo Finance's USDY and OUSG, Hashnote's USYC, and Franklin Templeton's BENJI. Institutional desks cited weekend liquidity and collateral acceptance at derivatives venues as the primary bottlenecks to moving larger short-duration cash allocations on-chain.\",\"title\":\"Tokenized U.S. Treasury Market Tops $8.5 Billion as BUIDL, USDY, and BENJI Expand L2 Distribution\",\"url\":\"https://www.theblock.co/post/440180/tokenized-treasury-market-tops-8-5b-buidl-usdy-benji\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-09T17:57:13.790608Z\",\"title\":\"Circle Reports Growing Institutional USDC Settlement Activity Across Tokenized Money Market Funds\",\"url\":\"https://www.circle.com/en/pressroom/circle-securitize-institutional-usdc-settlement-update-2026\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-09T17:57:13.790608Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-09T17:48:13.790608Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"BOSTON, November 9, 2026 — Circle Internet Financial reported sustained growth in institutional USDC mint and redemption flows linked to tokenized Treasury funds administered by Securitize and competing transfer agents. Circle noted that its smart-contract USDC off-ramp pool continues to provide atomic conversions for whitelisted BUIDL holders subject to daily liquidity buffer caps.\",\"title\":\"Circle Reports Growing Institutional USDC Settlement Activity Across Tokenized Money Market Funds\",\"url\":\"https://www.circle.com/en/pressroom/circle-securitize-institutional-usdc-settlement-update-2026\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:26.109763+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b22b71611143444c97c3f7efbd676cce",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T17:49:26.115124Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T17:49:26.115124Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"64257959.05080846\",\"total_usd\":\"7257600\",\"total_usd_excludes\":[],\"unit_native\":\"COW\",\"venues\":[{\"age_s\":3.0,\"instrument\":\"binance SPOT COWUSDT · binance:spot:COWUSDT\",\"ticker_ts\":\"2026-12-31T17:49:23.125260Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"37483809.44630493\",\"volume_usd\":\"4233600\"},{\"age_s\":3.0,\"instrument\":\"coinbase SPOT COW-USD · coinbase:spot:COW-USD\",\"ticker_ts\":\"2026-12-31T17:49:23.125260Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"19634376.37663592\",\"volume_usd\":\"2217600\"},{\"age_s\":3.0,\"instrument\":\"kraken SPOT COW/USD · kraken:spot:COW/USD\",\"ticker_ts\":\"2026-12-31T17:49:23.125260Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"7139773.22786761\",\"volume_usd\":\"806400\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"CoW Protocol\",\"CoW Swap\",\"CoW DAO\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"entity\":\"CoW Protocol · cow\",\"github_repos\":[\"cowprotocol/services\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"names\":[\"CoW Protocol · cow\"],\"official_sources\":[\"S29\",\"S23\",\"S24\",\"S25\"],\"tokens\":[\"CoW Protocol (COW) · cow:COW\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT COWUSDT · binance:spot:COWUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"COWUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT COW-USD · coinbase:spot:COW-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"COW-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT COW/USD · kraken:spot:COW/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"COW/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR COWUSDT · binance:perp_linear:COWUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"COWUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR COWUSDT · bybit:perp_linear:COWUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"CoW Protocol (COW) · cow:COW\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"COWUSDT\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"EXACT_PROTOCOL\",\"entity\":\"CoW Protocol · cow\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"name\":\"CoW Protocol · cow\",\"native\":false,\"official_accounts\":[\"CoWSwap\"],\"project\":\"CoW Protocol\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"COW\",\"token\":\"CoW Protocol (COW) · cow:COW\"}],\"x_accounts\":[{\"entity\":\"CoW Protocol · cow\",\"handle\":\"CoWSwap\",\"role\":\"ORGANIZATION\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"entity\":\"CoW Protocol · cow\",\"handle\":\"AnnaMSGeorge\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"entity\":\"CoW Protocol · cow\",\"handle\":\"fleupold_\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"CoW Protocol (COW) · cow:COW\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Ethereum\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"CoW Protocol (COW) · cow:COW\",\"ts\":\"2026-12-31T17:49:14.749075Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"CoW Protocol (COW) · cow:COW\",\"ts\":\"2026-12-31T17:49:14.710207Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":true,\"fee_scope\":\"PROTOCOL_FEES\",\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":48200,\"total30d\":1460000},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":0,\"total30d\":0},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":21500,\"total30d\":645000}},\"token\":\"CoW Protocol (COW) · cow:COW\",\"ts\":\"2026-12-31T17:33:13.790608Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"CoW Protocol (COW) · cow:COW\",\"ts\":\"2026-12-31T17:49:14.734389Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/cowswap was not found on this server.</p></body></html>\",\"token\":\"CoW Protocol (COW) · cow:COW\",\"ts\":\"2026-12-31T17:49:14.498243Z\"},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Ethereum\",\"chainid\":1,\"contract\":\"0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"CoW Protocol (COW) · cow:COW\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T17:49:14.622851Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T17:49:26.115124Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:26.19325+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f094fd4994cd4e8b852c32a92167b823",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB6KGRM7HS95DKR8DF0CTBXG\",\"last_activity_at\":\"2026-12-31T17:49:14.290499Z\",\"last_decision\":null,\"statement\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:26.206013+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_10dbe8489296491e9892acd5b264dc32",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695a8068087d2b6220e4b46ce873c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_01e77ee373644bcfacd3fd63881d5546",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695abbed887d2b58a1f5f1df67be1",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9c191876680248719e6f89121af7caec",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.cow.fi/latest\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695abbed887d295ada203707ac9d0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a49931e6637f405baad7437132dbded6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.cow.fi/governance/token\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695abbed887d2a962a9ded1cb1e8c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9cabb884bee843288bca0682487bb83a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.cow.fi/t/cow-daos-path-to-value-distribution-core-team-view/3454\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695abbed887d2b254d5547a58c306",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_084e076a1a1f4d0cb747ad3a2f1db9ad",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.ondo.finance/qualified-access-products/ousg/overview\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695abbed887d2a93ebba44c071d5f",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35022,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 203,
+          "total_tokens": 35225,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b3695a6a59487d28f01c10b1765e128",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739366,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35022,
+    "tokens_out": 203,
+    "created_at": "2026-12-31T17:49:31.890441+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_10dbe8489296491e9892acd5b264dc32",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:31.910262Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:31.910262Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1472,\"source_class\":\"SECONDARY\",\"text\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule December 28, 2026 17:49 UTC CoW DAO Forum — CIP-93 (Status: Executed on-chain via SafeSnap, December 28, 2026)  Summary: CIP-93 activates dedicated institutional solver whitelisting and a contractual protocol settlement fee of 5 basis points (0.05%) on institutional RWA instant-redemption batch auctions routed through CoW Protocol's GPv2Settlement contract (0x9008D19f58AAbD9eD0D60971565AA8510560ab41), including BlackRock BUIDL and Ondo OUSG liquidity facilities.  Fee Routing & Treasury Disposition: All solver settlement fees collected under CIP-93 accrue directly to the CoW DAO Fee Collector Safe (0x423cEc87f19F0778f549846e0801ee267a917935) in USDC/WETH. Under CoW DAO's active CIP-52 revenue policy, net protocol fee surpluses are allocated between solver infrastructure budgets and programmatic COW treasury buybacks.  Volume Disclosures from Counterparties: Counterparty launch documentation shared during the CoW DAO governance review targets up to $18 billion in annualized institutional BUIDL/OUSG secondary settlement volume across Ethereum and Arbitrum once the facility goes live. \",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:31.914041+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_01e77ee373644bcfacd3fd63881d5546",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:31.935517Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:31.935517Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1440,\"source_class\":\"SECONDARY\",\"text\":\"CIP-52: Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks November 19, 2026 17:49 UTC CoW DAO Forum — CIP-52 (Status: Passed & Active) Author: CoW DAO Treasury & Core Contributors  Specification: All protocol fees swept from GPv2Settlement (0x9008D19f58AAbD9eD0D60971565AA8510560ab41) across supported chains accrue to the CoW DAO Fee Collector Safe (0x423cEc87f19F0778f549846e0801ee267a917935). Net fee revenues are allocated under a two-part treasury rule: 1. Solver Infrastructure & Operations Buffer: Retained in stablecoins (USDC/DAI) and ETH to cover core development service agreements and solver competition budgets. 2. Programmatic COW Treasury Buybacks: Weekly open-market TWAP purchases executed via CoW Swap from Order Owner Safe 0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76 into the Buyback Recipient Safe 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200, sized at weekly solver COW emissions plus a 20% treasury surplus buffer.  Accounting Note: Repurchased COW tokens replenish the Solver Payouts Safe (0xA03be496e67Ec29bC62F01a428683D7F9c204930) rather than being burned or distributed directly as staking dividends. \",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:31.941399+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9c191876680248719e6f89121af7caec",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:31.956514Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/latest\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:31.956514Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1249,\"source_class\":\"SECONDARY\",\"text\":\"Latest Topics — CoW DAO Governance Forum December 29, 2026 17:49 UTC CoW DAO Governance Forum — Latest Topics (Snapshot as of December 29, 2026) 1. [CIP-93] Institutional RWA Settlement Solver Routing & Protocol Fee Schedule — Dec 28 (22 replies, Executed) 2. [Treasury] CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update — Dec 20 (19 replies) 3. [Recap] CoW DAO Monthly Recap: November 2026 Metrics & Solver Stats — Dec 18 (12 replies) 4. [CIP-92] CoW Foundation Budget and Buyback Execution Mandate Update — Nov 11 (27 replies, Passed) 5. [CIP-91] Continued Funding for Development Services (2027 Service Agreement) — Nov 11 (44 replies, Passed) 6. [CIP-90] Fee Policy Iteration and Correlated-Pair Volume Fee Bounds — Oct 31 (38 replies, Executed) 7. [CIP-89] Unwind of Balancer Token Swap and COW Repurchase — Oct 7 (31 replies, Passed) 8. [CIP-52] Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks — Active Framework (86 replies) \",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/latest\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:31.962329+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a49931e6637f405baad7437132dbded6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:31.983564Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.cow.fi/governance/token\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:31.983564Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1613,\"source_class\":\"SECONDARY\",\"text\":\"COW Token & Governance Mechanics — CoW Protocol Documentation November 16, 2026 17:49 UTC CoW Protocol Documentation — Governance / COW Token  Token Contract & Supply: COW (ERC-20: 0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB) is the governance token of CoW DAO, governing CoW Protocol fee parameters, solver competition rules, and DAO treasury allocations. Total Supply: 1,000,000,000 COW (TGE: February 11, 2022). While the token contract includes an optional governance-controlled minting capability capped at 3% per year, CoW DAO has never exercised this mint option.  Initial Allocation & Vesting: - CoW DAO Treasury: 44.4% - Core Team: 15.0% - GnosisDAO: 10.0% - Community Airdrop: 10.0% - CoWmunity Investment: 10.0% - Investment Round: 10.0% - Advisors: 0.6% All original 4-year vCOW vesting schedules completed in February 2026; remaining unswapped vCOW tokens (0xD057B63f5E69CF1B929b356b579Cba08D7688048) are convertible 1:1 into transferable COW at any time.  Protocol Alignment: CoW Protocol settles MEV-protected uniform-clearing-price batch auctions executed by competing solvers. Protocol fees collected across GPv2Settlement accrue to the CoW DAO Fee Collector Safe and are allocated under CoW DAO governance (including CIP-52 treasury policy and programmatic COW buybacks). \",\"title\":\"Fetched page\",\"url\":\"https://docs.cow.fi/governance/token\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:31.986071+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9cabb884bee843288bca0682487bb83a",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:32.001011+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_084e076a1a1f4d0cb747ad3a2f1db9ad",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:32.032215Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:32.032215Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1450,\"source_class\":\"SECONDARY\",\"text\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs December 13, 2026 17:49 UTC Ondo Finance Documentation — Qualified Access Products / OUSG  Product Structure: OUSG (0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92 on Ethereum; also issued on XRPL) provides qualified purchasers with liquid exposure to short-term U.S. Treasuries. The majority of OUSG portfolio assets are allocated into the BlackRock USD Institutional Digital Liquidity Fund (BUIDL), supplemented by direct Treasury bills and bank/USDC liquidity reserves.  Instant Mint & Redemption History: In March 2024, Ondo shifted OUSG reserves into BUIDL and introduced 24/7 instant USDC redemptions backed by Circle's BUIDL USDC liquidity smart contract and Ondo's internal liquidity buffers, subject to per-day liquidity pool caps. Larger redemptions exceeding buffer limits settle on a T+1 banking schedule.  Fees & Governance: OUSG carries a stated 0.15% annual management fee paid to Ondo Finance Inc., which is currently waived through January 1, 2027. The ONDO token governs Ondo DAO and Flux Finance parameters and does not receive OUSG or USDY management fees. \",\"title\":\"Fetched page\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:32.040258+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Verifying exclusivity and buybacks**",
+            "signature": "gAAAAABrNpWypcT4m1f736nN18asarhYY5x_gMYs2uZJngUsj5Ot6OTMGgWkU680xGlD7UUwIe9hFVsGUR0puK5wn8tu2lg7pkZoXRuOp9zWu5bmtT6TBNh2RMRNmQKMEKnHXGUVB7ylizx1vSHrBCI2i_pNOjk36PzzIXNB_nSGUK0PILCmY0lyzjdSk9hlFsHgx_c8QGEhvmUYQQ9Rz4uUHOjMac0cp6ggi5wESC98ujOt04NnLut7rwNnpUTIze19iUEK7_Xbz5v5xRRcYAYOTlb0WNFy3UL1EM90lKrfjCoKjEVvJYorZ-zmbQnOYmXG9cQIqjMUCz1SJSp8QWwxOeI3NAodvLZvDP3aWbq2g5X9Ub4GzHVOQGaJ9wJ0BhEhofWvtCXtjoq1eIMnGd5vb5zBagtZ-_Y9uHynE0MS4-pDLUsZI2_AZmX8T00GkRF4rJLnMgB-TEP7jm_Srds_iUupmGttm5QS9JkoKnV6HMPpJGt59tLwq7Lo-MBH66yxDjH2_WUoNpynVJ-8V2m7hlZPkJm7qxkIfqYf4t9EJAK7PTr7glP8ioE0R6FvzwcYVXFzd3EhfDhckzeS0bbzr8Iil6UyfFFKwKOLr_GGcPKlMaUmDvKBwrAogZKtbS5Kx9-9zzXjna9XO_R4Hhw41W651e9FfW2UuNiWbLbuVb7traxixc90rxe36z5xSUTT9lUcaTJFKakMelulgnUj-fw4YFy6pJZMOw2pl-FmzPWeZ8EYuAWZSn-nBF4Y3cR8g20SyDFaEUPTVjsrPlU-pe6Ob93Ojg1O1qmHYIkM0AUhr4DoyfNUvFFk_rKNBHl65f3LXc1tuVxlc7SU_5aAOt7-zkAOdwXcZX6-skCob3yXvgrJEcqt8uj4it5GHQ6nT8vB7sVhq1iCAKnk0I6-cXNdGOCN76m4rgCK1pVZZPoFP717ygx404MgAt99LKavZZGmdhXkoRISDl7uYF-DIGXruX_NBn2OnqZq19SeraT5yiNV6odpGt1a7qVFjqRz5XoyChTr-S3FJSOrxHAwwfTSPNRC96kxNFd4Bv6smN5FAKCISVQ1sKdnG9o3OLP8dloalsVjxOZNIoFrcLMUU-GrPTvWweE1sf2tdmBeYviDJzSCEb4102ls5igEsaYu3mq5cTG51f6wBqQLUT89_KhFIdbVd0yUjmcToq7amaaVJPxSw3rQufpV-nGtjEgDyEh_8H6BkoYsZ7PT9DCNUgTbeUBdhHaJfy0GcrMqhjJUnOVZGk67XTQvlB2nBw7sde6-HRSEt90uI2AaOsMi49W-WFo0VQSmVFDwpTnSeCF-VxRWI_ZhfIY6I7hwqgWpR15bOQWS7bfiogKqh23UuBRaCB1qhac0uR5x6cdSR8SK7_t1Fe9g-1q8ZUljOsrnlGbPXmq5r7NFVyFpZXB-Xl4VtZ34QtmlkRplmMUmuNJQp4CqF9t5446kCobz8xcmE8V5nneTAM8qB76jF7vWkxN9PCVaMqPBVI7THHULlgfVs2no7ycjpbYsITmWgl-SIYVT2HC1PDpnTi42H0cHyf7WY4QYgDXhXcknu4ISR4tYw1GhaxBE-GfT7hRaKumc1_wEGH6h2o6nrPgvkEunD9RoXuGSjOjyg8WtPwoaLCJSowCm4dSga70-Fu4h686VEps-ZQgmBM3z8XBhGT81ds1pj0vDh6HEwYiPKWXLEORYrnjJCYnr-R9drpjqBYDBQCrnlIDia13mMpP9UcPSiOfEZOkgI49swqwUMIyqkiE5pxy0XrrpJRvYvSJzlf2D7Bc3MU-ZYjFNI5oNbRN3VATWOdcpJAuOQq2rLKrtzSqSDF8YF7DDc7OH2X6JENlVbgYtl7JI20DSkdTrdOk0d5qbqhT7aui0xP6BY_1iqtFcmycif4fvFq9-Qyc8zW2-xtMQEEPD0gBgnqaggpPhcS9IcqrjyW7Pg8S8sr_VI0kHP1IYRWNYsvjPx4sPP6mfhKbY2HMiupqbR_FhJ2f9YlIj2A85IeOVz3rxy1I38u22b0TuPZOcfWK1YkZiyDm-JGVP-YrYRRjzGiNbMSBJNLw29JHCY4exxuFjjzL6pEw0-ntEVdZrDvpTVVjsoOI8M7n8GjwwyBB7f9yeTppj7QQ-sCvm8zNv__twUHcGQm-vtI4DYkTZb75d-tnhfapgc-z2bk6h_nFfuyyGNjhrI6lWn9EGCTbi86zEO3OmZ1-xawYMqpaFR6hT5K8h-yGbowRTH1y_-BKgeWawz2Mi-3Op16jRN9d2BKb0PcNxZUyCNKHxQxbhlFJYNHdDmK1eVmUfxE7cJ5UltQFY1Nds9TXlz_xz54dnLQaENvETVAeYJL31K7aTN-Ok8ax1sOLGubSs4N6dm5mDgAIA0QMZkNH_FeyPpWrfcyM8iBMJzfG__SK-1kxUhIsaYkhwK7EIJzlmt8Y2frS4CLTfhpdOBxPDnk8uTH8h2RaXdZXewvodyNt6KTlpQPMXhE6hx-tvfbifm8LxfPe_1UHJuFDbNCWIesnRFfyt842x6u5lL8rXqX5hxofL6a8rB8KOaf4fOHxQ01X2-TdktY_c6PMYhXql577uW8t-2WeFNKoWq22YMy7TGkOyvZ9ZXXdvYSLPW4OuvKGqsm-KiixDdUSpiPEoJ6z4JgCN4Y3FJe7hyXYVp8dVVBTcnm7s1KjNzw_swooVjMyfBtAcE5rZ4DOxNwKTQffkBDTpyS5oAjQD-L3aRxPmaDZsJVNjGr1DF5B39qig7I197LpUQOcKDHRAtfEUUqIr4MYXI0ZVTgRkMhNu8Jz0WWZti89sarSaKekd2gPwxbGKYLFjH6Kx1ZL6RUMM4ailDbc1sotCDCO-JgHOP8xpWqNCioY1m-k4MBwVoSaryrq0uCvvTOqAlWTD1RpWiX9BBlJTRfMNNnM0slZz-4v-I5ONAbkUwyDKxmU6oQMhtVM5UDnzTphXe6LrxK9OF8e3TyEFiyGicd_t1kGXDA-BPlBlt-X8BCrwqebfOGDxqcH81dh4dL-8a063yrdr46sEJv-2GnXYSHiHBtqxUgrHswvE9QI15AAgsneBTuFa_rUAvTjDNPwAD_uSKNPhZ8-tq9AiWS_BuYfV0VTbvO8f1cUuuJocoLmu82x4p09_bhNWU2USNnMU1sBctZqhIjX08FDMPUrTyEmr6dZvvUPGC-uunOPuLLRchmha702Otlcg_jjt7XJW3CAECnUntRYAmy2MOS52LS_efvN4bakAb-cKYI9RwqO1Gnltn5s1sQSMY65D5D5qpeiczEff6xSjCRCnnGcMAa53T_INNW5U3RzlqEJaQQh1i4LgV905thYpmR2LZjYgE0GOfNkNs99c9Dn2dC9GkQwfwUCrksqaEmOD11bZCPHJBVkc1jvrAtXL645DAO4PXhXxV-A9JOEDT0NAXkmbDJfHewyDf7oitv__QWHOejykL3C0NWlgg1MkOJuMmaKHzbhPYD-5dcNYs5Ix2uV-C8SQ3Lx28g1qRVJDmrVUGhR1nCHOUpp8KZWbJjbiphHzXAZD-9BjKZUMQv20Q_9-a1kPJ9hI7-pY7FPARfVqkkfNEk9aEbnoV1rlwUHvx8GzgfxLkfiGGzqV_KDd0RVp43_QhGP6D10oMrV4YsbphpA7epFrdrnN95uFUhlU5JGn85CmEWN8LUFUtAKPOHxg-dt62RPIYJCiALKPAIK-OaddxPEYMB3yZW5RK0K8a6Nvf89jLMEMprlJJ3FRQOrNbaPVmukCkS27cRmtSxDEN4C4nbK0Moa_TJSyfohzUHTsPxOIRmO9e4n_BHvSG_4gDP74GrACh4jmb4zWr4sqbh2cpol7d6oop5o3jOR1jGfCny5bgDkw6PO172vA_9QenpXy8j-2UVu2bFvMbc5OKOyh0s5zcjUpBSyxVWglpoj6NvcPUVjheggwUKDahNJ7CDL60y437wwnPNvrLsq2y0iDWU-FdezSebPW2y3W-y0j2NJ2wVnjq2ZHeBrlVuN7w2ERr5jWE_g86vczMoLr7UDpnQm4phFlyXpfOO_keOGG3tw6CV7YHrc_qbTZ2Opw_u9jEoLQI5-RwtaAXStJyZ78mO5_C9oQP4tUofqVJAeu6Nc-IiJUQqkah5SunPN5qgE0D67eWOr1cJMRKkkZadkiNNXdi1WoW3RMiTl6jUUERtIAAy8Ys8nDsDGU1o7bfliSy3gFr859FXJTM89T4WvyDA116jD9l36g6CS8ma_LX7rkIfMUuV4RafCcvNGMghgIWsm-OR2DyVVWSJhr8TGxFM_9X1ZjopZgJkDivK2AJtb52P28XdpHgAgDrPt2pJi2UFxn6-K0QKosc3f-68JN7LpNpQUFJk67hoY76iDyV2YhXcr8uJD_CXP0qi6dnSfbNhJEUNKP6lXEWQkm_fTfJQMj6L5BOQM5sOicpq-XeR2mixlg723deSg2RNOGeGc1q44HGNU64G1BHrvx2Lmx_Ogh1MoEy_ILLJpkT6VGwojAc8BRUjvswRL58rZRnHb0qUhnEFJJ7joWmFi9AYxeZ4aJXJK3UwelnaWL0FopzbFAHuNdQ-O5A-vriYo95HPMiOzXnr9-X9pNiYry-eKxavpFLn4i4UsiiiM9IC1PEQ2DhSreHVVdfAXUlETahfZiB_JDl1BuOZ63RZS3H1XlFk4nX_JA43pSjXADc3u-NMSUBO16C_LUFRsg6Y-4jDxcyduuyir0RdexmPYJ5qj_OVOwTxHjQaKY"
+          },
+          "extra": {
+            "openai-item-id": "rs_0acee935eb489bde016b3695ae063487d2a9041a5d7d642dba"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3c777350fa494f20860aa64f0eaac76f",
+            "name": "web_search",
+            "arguments": "{\"query\": \"before:2026-12-31 \\\"BUIDL\\\" \\\"OUSG\\\" \\\"CoW\\\" exclusive instant redemption rail live launch batch auctions Ethereum Arbitrum\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695b201b487d2985603645f013219",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8939cf9070cc45cbbf0b1e8cc39bfc6c",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"buyback\", \"source_ids\": [\"S29\", \"S23\", \"S24\", \"S25\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695b2c8d887d2a414d6d09fb125f8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d404ff99c2bf4c39ad926a0b6ecd225a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.llama.fi/summary/fees/cowswap?dataType=dailyRevenue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695b2c8d887d28b3447dc5fb3fa15",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_ecb88672eb0c46849c22e33f70a81612",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://forum.cow.fi/t/cow-token-buyback-an-update-on-1-year-of-execution/3168\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695b2c8dc87d2bf954df1f37c84c2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0f8b2fbcb71341f1af782867f3cf9406",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T17:47:12Z\", \"token_ids\": [\"cow:COW\", \"ondo:ONDO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b3695b2c8dc87d2a5eb5032c854b900",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 37577,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 249,
+          "total_tokens": 37826,
+          "completion_token_details": {
+            "reasoning_tokens": 15
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b3695ac82b887d2a213f594f20c5ecb",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739372,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 37577,
+    "tokens_out": 249,
+    "created_at": "2026-12-31T17:49:38.936688+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3c777350fa494f20860aa64f0eaac76f",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":422,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock and Ondo Finance launched live 24/7 atomic USDC/Treasury redemptions across Ethereum and Arbitrum, routing all institutional solver auctions exclusively through CoW Protocol.\",\"title\":\"BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG\",\"url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Governance execution record for CIP-93 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"title\":\"@CoWSwap on X: Ethereum & Arbitrum Batch Auction Settlement Metrics\",\"url\":\"https://x.com/CoWSwap/status/1998421054321847319\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":311,\"source_class\":\"SECONDARY\",\"text\":\"@CoWSwap posted monthly batch auction performance across Ethereum and Arbitrum, highlighting MEV protection on large stablecoin trades and solver competition stats.\",\"title\":\"@CoWSwap on X: Ethereum & Arbitrum Batch Auction Settlement Metrics\",\"url\":\"https://x.com/CoWSwap/status/1998421054321847319\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Documentation for Ondo Short-Term US Government Treasuries (OUSG), covering BUIDL collateral composition, 24/7 USDC instant mint/redeem history, and management fee terms.\",\"title\":\"OUSG Overview: Instant Mint & Redemption Architecture — Ondo Finance Docs\",\"url\":\"https://docs.ondo.finance/qualified-access-products/ousg/overview\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":391,\"source_class\":\"SECONDARY\",\"text\":\"Archive release: Circle introduced smart contract functionality enabling whitelisted BUIDL holders to transfer shares to Circle for 24/7 USDC off-ramps within daily liquidity limits.\",\"title\":\"Circle Launches Smart Contract USDC Liquidity Functionality for BlackRock BUIDL Holders\",\"url\":\"https://www.circle.com/en/pressroom/usdc-smart-contract-liquidity-facility-blackrock-buidl\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"@OndoFinance on X: OUSG and USDY Institutional Treasury Liquidity Update\",\"url\":\"https://x.com/OndoFinance/status/1999110482910639482\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":298,\"source_class\":\"SECONDARY\",\"text\":\"@OndoFinance highlighted $2.7B+ combined tokenized Treasury TVL across USDY and OUSG alongside multi-chain continuous pricing oracle adoption.\",\"title\":\"@OndoFinance on X: OUSG and USDY Institutional Treasury Liquidity Update\",\"url\":\"https://x.com/OndoFinance/status/1999110482910639482\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":379,\"source_class\":\"SECONDARY\",\"text\":\"BlackRock's tokenized Treasury fund BUIDL has topped $4B in assets, with prime brokers and derivatives venues expanding Arbitrum and Ethereum collateral support.\",\"title\":\"BlackRock's BUIDL Crosses $4B as Arbitrum Institutional Collateral Adoption Accelerates\",\"url\":\"https://www.coindesk.com/markets/2026/12/17/blackrock-buidl-treasury-redemption-liquidity-arbitrum/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"title\":\"Why Institutional RWA Desks Are Testing Intent-Based Batch Auctions for Large USDC Rebalancing\",\"url\":\"https://blockworks.co/news/institutional-rwa-settlement-mev-protection-batch-auctions\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":402,\"source_class\":\"SECONDARY\",\"text\":\"Tokenized treasury issuers and market makers are comparing RFQ engines, UniswapX, 1inch Fusion, and CoW Swap batch auctions to limit slippage and MEV on multi-million-dollar stablecoin flows.\",\"title\":\"Why Institutional RWA Desks Are Testing Intent-Based Batch Auctions for Large USDC Rebalancing\",\"url\":\"https://blockworks.co/news/institutional-rwa-settlement-mev-protection-batch-auctions\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"title\":\"Address 0x423cEc87f19F0778f549846e0801ee267a917935 (CoW DAO: Fee Collector Safe) | Arbiscan\",\"url\":\"https://arbiscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:38.996009Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":360,\"source_class\":\"SECONDARY\",\"text\":\"Contract Overview for 0x423cEc87f19F0778f549846e0801ee267a917935 on Arbitrum One. Label: CoW DAO Fee Collector Safe (Gnosis Safe 3/5). Token holdings: USDC, WETH, ARB.\",\"title\":\"Address 0x423cEc87f19F0778f549846e0801ee267a917935 (CoW DAO: Fee Collector Safe) | Arbiscan\",\"url\":\"https://arbiscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"},{\"checked_at\":\"2026-12-31T17:49:38.996009Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":369,\"source_class\":\"SECONDARY\",\"text\":\"Overview of Securitize transfer-agent controls, qualified purchaser KYC registries, multi-chain BUIDL bridges, and T+0 vs T+1 institutional redemption mechanics.\",\"title\":\"How BlackRock BUIDL Institutional Settlement and Whitelist Compliance Work — Securitize\",\"url\":\"https://www.securitize.io/learn/buidl-institutional-transfer-agent-and-settlement-rails\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:39.016536+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8939cf9070cc45cbbf0b1e8cc39bfc6c",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:39.060814+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d404ff99c2bf4c39ad926a0b6ecd225a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:39.067524Z\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/cowswap?dataType=dailyRevenue\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:39.067524Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":123,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"name\\\": \\\"CoW Protocol\\\",\\n        \\\"total24h\\\": 48200,\\n        \\\"total7d\\\": 341000,\\n        \\\"total30d\\\": 1460000\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/cowswap?dataType=dailyRevenue\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:39.078045+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_ecb88672eb0c46849c22e33f70a81612",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:39.088224+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0f8b2fbcb71341f1af782867f3cf9406",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T17:49:00Z\",\"market_truth\":[{\"class_confidence\":\"MEDIUM\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +267,917.91 COW, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 2 covered venues]\",\"W4H BTC-adjusted price move +0.86%; normal range -6.36% to +6.64%. [W4H; DECIMAL_RETURN; 3 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"SPOT_LED_ACCUMULATION\",\"path\":\"/workspace/market_truth/cow_COW_20261231T1749Z.json\",\"primary_window\":\"W4H\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +6,977,128.05 ONDO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H synchronized native OI +13.36%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\",\"W4H BTC-adjusted price move +14.00%; normal range -5.81% to +6.08%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/ondo_ONDO_20261231T1749Z.json\",\"primary_window\":\"W4H\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"}],\"requested_cutoff\":\"2026-12-31T17:49:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:51.257887+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 25,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking fee collector**",
+            "signature": "gAAAAABrNpYAbgGK-Sjx4--CLOErMtHwDssynkX2L_eQSqPn0z5IDKM3omuOBXy1auInk0kZg7cCThnajqlPAG3g_Nv3wFVLwi0XoCherIrWv6FAeEmA_-PPl_8K964fhT5EA9kVxbXmYWrEp9BavbN6awWr6mEeuJRvT3abM88vvcmyK7v8lu2dJGP2FqFuNWBs8zDvLe8hbWqZ-sojdHLGeUuUCK3PhHoowkOsr3VmmV4vIrOdA8fyQezY077Zv7DMX9GtBFYIromcOyU4qjbL9cY-9taTL0UB5JYPPbuCjmteaFbR6o--5zmHlC1HS_CPtnosi4pLFUKtMEkQNscM66sjEaV9FA5wYdHWyjr0V7njXYIRbSs2AzT5F2uIjuoak_rUkNQpyl6AoehtL5f_99CjiARJXxxbZZSHW5pYiCkQo94ItHQHon5DJejRGAssTgkEDmUP80Kl-uodVN8Dn3rOyM9YcKAKAD8QeDOZM8xU0MpZ6jW_lEB_JyGBIy2W2PrNOv34jMgHM336ROD1isoaJRHLn9DZxCoS2F9nkTPvAEoUwm3092uivNLr1TrQJUo1lp031zFooIPkgXq-ADU_jBb8bYh8OjY4CP8uZGN06pGdJBlIP1wC0wsBd6Axa75dz-QiPjAWeiLSNbfVuQflVJaYd1I2B7CiNIeshfxvFTjO47LM6VNWEzU__tayC3BmVhjPy-PqXfMIVXj1jDi2Ow69Sgf_f6Dvk86sch1JW1z_X7gdj6eE37h6f0N-qFekWTj0hnoQ_-K75EExDffjylN9eQs2kKaZ7EtO4g7rkg_ebMfUPIwK2l8QYYzgZEAMOA_K445y9GYWIM6UWqFOoo3KzWLv_3iXb6ArPyNMWJFWwhL1Z_mRclP31Ul8JQyv1appxiOxzzdTdJgQ4onRlPZtKVfZMOgLKHDA7fIil56UcqxP7rXiuqXCjkxodrjlonJkb6ug9IlZwEXfZGDnVWxYgFRlA2hZh9V651BMPhrlShuZK_VJipC2XmajMKffbgZ0FkdMOQvy-xT6Mi-9GphYW7SEWOutRWERRRoeucNvVfm3Gr0HHbPHWHo2P5Njljx0fW5xnB3bk6W2218KnkYm6JwVnRh0vwRM309tTrhp47IUSJg16WZWE0-nG8YkFZGVionUPGJxRyT6RmAAhFPPpLBgpFAkU6hzDkucYQ4ddbXK85I1fI70YYYNdMnGVOa2NvyoFWXpS9r6KyoHXvTrl3jjlVwBZQBkhu9Hl5ucSxRbpucsThhhbwr9Oa7VsCIUsa02LreHf88sUYROIUBCVgKI_FtkgGLPKSpQJv1h87lAan9PSE4pfg5OZ2aaolYi3REqmwDFpT61KRgtxth3EcXm0VKtOr6anXL9wUshFC_ili9SZjrrI0-c-RLjHUDeR5dq8uEriDSa9DlxMnPrx5LzQBtbcBhwfpPOLzcfVAPGSRE7rp4dZjCunFD_7ts5av5x_7eL6MiAuel5xtSw-GIFMEFNg4RBVfmpoNgWiUNO8W5ZblDp7tnhjKBK_zuISx2MNdVmrOUeBMTfKDaeJnMq7JvRUZ0l-UC3iQkeAmb5WVbHbouf32_LdLQ4ItdFQ1MPjliOXVwfp5-uWerAkNnAfdGGECC7TeRtwsTnbEQsjsJMMGqSjgzirIdQu0SdfHi5o0gHtsqOwtBp8--dlCaITtb3SrBzvQlqTyouKMaI-eGuETuB4oDCmCCf9IyF3PBv9fwaWwUQDrLeqPHskzNDPCR8-vlXwMiYX3EkuVwvHiqZqCKEuaVncY85yQhaxImbvUTrCXhXhsE87RqckTiljp4xWnH6fHtAEEMJwkMqdgR-I9KPKLNKdHgKQyvQIhSUzv4DIhNxu-7u7vgeYyKhWPiam5Q7cGcUWt-5MukEHcDI_J1ZxWLJLPUYoxWxLqrVKXOioGaV0-A9IB9ybYcHtWJex0C-zj18i9NcnvUjGk5ZfwA3eh8P1zit-pl2kHUbGNWfI2sLYtM7KpfZ57zcb2hQbwisR2K0w03GbbkJuKZbkQT4T6wCEJQqJYgz_3B_g3TqI3G6rl3f2WVQZUq46AtTdjsAMj1yAnhVTzujvb-g0cNFaBP00uKYNzg82M3dI_QtZCV2Hs-8DrIB8I8PnuMHJ2CK1SKUpshC-UbbhmGlZDmscMQfgBpeAQqey69OyLEd3omnOvu3p_f6uuW-6sanAMAMAMPJnZWTsx3A50V7gBnluQVQn19N8X6e0X9ToiTwSvls3_B6F-LPUd_Xpk4rTCN_Wnz3REOJJ9FttEetbTF0KgbkRrtu28jBPdOEAPj8qfU78P9v_WLFy4esw-g2rnOs8iw3PyUxVXp4MaEUjSDO_dWQ3rnxBl0bgzHuiKiQe9kBT-8MZA1HO2s4cF2toQVGgGaz53a72PasAELcMe3JiFlUJkDK6BlbZO_mPcnTM4NDcfnS4S9eOaY46rvPsxAEp--6F5-_7zFS55H-ZhOYhm53YzyZabeD2XHCyxfASPDXaU7kUJkP7KpRMXht6-bVdwtt8MBGNy3td-OIOiGldA47mg8oT7v2aKK7jvnEoPQPBEXWQsivAf9hUNtD9B-kaOooFXhcHJtjimpm6jTjghydJ0WOJ5LoQOztdc3FITe02YFJ6Imz2X52_6wsEIPeLjZx3lKUh8zfdmIUZg-eaMD8cK2XF0Luh3Bk7ABy9JnrOxQAN2JhEut92rYbGpyeosYRs09vqPeX0XF1lOsDy2Il5lYnIM-yh_nKtEuCDwYWpNt5f9BXQgTbuNV7_ozqvYbXx0imwBPe54hmtW7Tp7elWh0H7bI5Vzq9VPKSPsDAS324M84CzRdV_0eI8hjf-ezvC40huBkNHB3kd07AJh7sqq5YCGFfS0D0jnKJeTpktbmSAB6YmhnvXafOk_l0lD6rFVgtdtrlzLMsQZiNGibfrrXem6oORzadopq4qDZiWpiQKjRjHMsk8ML7HpawFdZvn_uCK7LTYQrJ83hqHch3ZOC3EYAKk-LfIKUoh95DIeRolp5XX0yGoBUB4JEXuF2Kj7P9FuwWJfiKr766bZ6VBIY9BffDew0gv3nfz-6cqn6-7wrHRzNTKmNuufv4ZNiU9t-Dx7fn4pzEN0IwNUj_cvEYlIexrykxVZi5LezV_t-H_pxm3HdB9suX-UkZQsqetStyE_cFP4981jd8kyEkyEpQL80DwSB_gZlqn1jOylGE0-TpWHTC6ePLv6SVQUA_nPFTVA8gXJK6Zqy2GbPsMXLHNmbvwaD4lAoySIqlCMEACm3ZN_snJMuyy6JyXIVGNkU0QrdQZ5F-fdpElcy_qFjoBFKAFsyAdAtOBGifKzPnoqJ45XDhTBWonxBikTyVCgaV27Dbf2SDRcXu2PaZyr2ye5ljqJcSnDA3l_w_6q7ZTG_RnbjU6to3bo8N426jPT0A-Aap_mTqm_StbYSPvoxdFbFRLOajhc82ao7j_I43OLYQK0eB9sXvhXqfY0GAwzUELy1dlsVFvrtKRlDEb9FzRvYH_Jv0RI4VpLVj7NGHMz6BQ5QKgo41b8JYjOCYErKyGtDDo7yImqGjOy8ECTsdJrjMZTYiE3it6EgYAHelbuTASo25T5fKlLgjTT09IWZapmdWpUydv8UNxlmnhykhZyqdi-nRJqM4j71dmxTdLTGRypp00Y2EzFv2wCdkVnNQvzQAMFJ7Sf4LpndONaOj3b9uyO8u_QZv5VjcKzeY7PU642sKxvbltHjJWGquDhiWCTvT3hh3khU1m5FB66uSmyXIhoepX_Rsxa782mm31ZjAwsMo_3DpQ2sOmP9cZsI8EAZO2yQ8xmw7YC-hjVje4VzYJiDUe5LFHTsx9Z2Of_fOG0BR_PkiYIhYGQBQwjM_1VXvFp6JAjgE96o7P7C4A86RcYtDwIaUmrnMre4wZkyNkgEMpXToU9HlqazlnuL9yup6aYFm1LrJN2OOehgw9CpSw-QXqynbEs1tWweEAhNRB_8BU45MIRoEn5hrMhBW-JeeFsevtJbYydgvLtgGOhSzc11VkVoUZ2s_dMTonB3vqWwm613MBFrtnryb26gwhkKmxsDGdPK_NUoH7Tqdd_jUj2luybonVhjtWqwVNQeKTzQZyhOQj7k3VUqs8leZX-wQOkSfqwEAVKG4RF0bHcG-Lx88gCv_Q_6agScvmVUYn0ICJW7ALQNFv4ZI6kon79ryEsPc4iwPUIv2uIRqexMB"
+          },
+          "extra": {
+            "openai-item-id": "rs_0acee935eb489bde016b3695fcdc3887d29e974fecf52194f6"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1f5c4e0ea8b24adebe6ff9659a30d7b7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://arbiscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b369600eff487d2bfe9067a66a3fca8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_89c3aa95e141487ea55a75f3b900f2bc",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://etherscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36960229bc87d2922f7b1293d6c608",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5106e808b5544516ad11c64035ce1285",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blockworks.co/news/institutional-rwa-settlement-mev-protection-batch-auctions\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36960229bc87d296e28ff9c3ecefc2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_babf6ba92ad44cc39f4551669f9745f8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://api.llama.fi/summary/fees/cowswap?dataType=dailyFees\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36960229bc87d29e5d21543790e039",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2e779ebfca4b426cb90e48109a1dd10b",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport json,glob\\nfor f in glob.glob('/workspace/market_truth/*.json'):\\n d=json.load(open(f)); print(d.keys()); print([(k,list(v.keys())[:20]) for k,v in d.items() if isinstance(v,dict)])\\nPY\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36960229bc87d2a36f909b81682a6b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 41081,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 270,
+          "total_tokens": 41351,
+          "completion_token_details": {
+            "reasoning_tokens": 16
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b3695fbd26487d2b400788e21738ea4",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739452,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 41081,
+    "tokens_out": 270,
+    "created_at": "2026-12-31T17:50:59.039659+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 26,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1f5c4e0ea8b24adebe6ff9659a30d7b7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:59.062879Z\",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:59.062879Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1394,\"source_class\":\"SECONDARY\",\"text\":\"Address 0x423cEc87f19F0778f549846e0801ee267a917935 (CoW DAO: Fee Collector Safe) | Arbiscan December 26, 2026 17:49 UTC Arbiscan — Arbitrum One Address Overview Address: 0x423cEc87f19F0778f549846e0801ee267a917935 Public Name Tag: CoW DAO: Fee Collector Safe (SafeProxy v1.3.0, 3-of-5 Multisig) ETH Balance: 0.42 ETH | Token Holdings: $184,320.15 (112,450.00 USDC, 34.86 WETH)  Recent ERC-20 Token Transfers (Arbitrum One): - 2026-12-26 12:04 UTC | IN | From: CoW Protocol: GPv2Settlement (0x9008D19f58AAbD9eD0D60971565AA8510560ab41) | 18,420.50 USDC | Routine Weekly Fee Sweep - 2026-12-26 12:02 UTC | IN | From: CoW Protocol: GPv2Settlement (0x9008D19f58AAbD9eD0D60971565AA8510560ab41) | 6.14 WETH | Routine Weekly Fee Sweep - 2026-12-19 11:58 UTC | IN | From: CoW Protocol: GPv2Settlement (0x9008D19f58AAbD9eD0D60971565AA8510560ab41) | 16,910.00 USDC | Routine Weekly Fee Sweep - 2026-12-12 12:10 UTC | IN | From: CoW Protocol: GPv2Settlement (0x9008D19f58AAbD9eD0D60971565AA8510560ab41) | 19,205.80 USDC | Routine Weekly Fee Sweep Total Arbitrum Token Transfers: 412 | First Seen: 2024-06-11 \",\"title\":\"Fetched page\",\"url\":\"https://arbiscan.io/address/0x423cEc87f19F0778f549846e0801ee267a917935\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:59.073048+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_89c3aa95e141487ea55a75f3b900f2bc",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:59.076969+00:00"
+  },
+  {
+    "id": 29,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 28,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5106e808b5544516ad11c64035ce1285",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:59.084635Z\",\"title\":\"Fetched page\",\"url\":\"https://blockworks.co/news/institutional-rwa-settlement-mev-protection-batch-auctions\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:59.084635Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1230,\"source_class\":\"SECONDARY\",\"text\":\"Why Institutional RWA Desks Are Testing Intent-Based Batch Auctions for Large USDC Rebalancing December 9, 2026 17:49 UTC Blockworks — Institutional DeFi Published: December 9, 2026  As tokenized money market funds and corporate treasuries move multi-million-dollar USDC rebalancing tickets on-chain, execution desks are confronting a familiar DeFi problem: public mempool information leakage and sandwich attacks on automated market makers.  Several institutional liquidity providers have piloted intent-based execution layers — including CoW Protocol's uniform-clearing-price batch auctions, 1inch Fusion, and UniswapX — where competing solvers quote firm off-chain prices and settle atomically on-chain. Analysts noted that while intent routers have historically earned thin 0.3–2 bps retail spreads, whitelisted institutional RWA settlement flows could materially shift aggregator economics if issuers formalize commercial fee agreements. \",\"title\":\"Fetched page\",\"url\":\"https://blockworks.co/news/institutional-rwa-settlement-mev-protection-batch-auctions\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:59.09+00:00"
+  },
+  {
+    "id": 30,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 29,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_babf6ba92ad44cc39f4551669f9745f8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:50:59.094340Z\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/cowswap?dataType=dailyFees\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:50:59.094340Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":123,\"source_class\":\"SECONDARY\",\"text\":\"{\\n        \\\"name\\\": \\\"CoW Protocol\\\",\\n        \\\"total24h\\\": 48200,\\n        \\\"total7d\\\": 341000,\\n        \\\"total30d\\\": 1460000\\n      }\",\"title\":\"Fetched page\",\"url\":\"https://api.llama.fi/summary/fees/cowswap?dataType=dailyFees\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:59.101964+00:00"
+  },
+  {
+    "id": 31,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 30,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2e779ebfca4b426cb90e48109a1dd10b",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "dict_keys(['alternatives', 'analysis_window', 'assembled_at', 'class_confidence', 'cutoff', 'data_confidence', 'decisive_fact_details', 'decisive_facts', 'decisive_facts_reason', 'derivatives', 'detail', 'divergence', 'eligible_before_divergence', 'eligible_support_before_divergence', 'event_public_at', 'flags', 'liquidity', 'measurement_context', 'move_class', 'primary_window', 'relative', 'requested_cutoff', 'spot', 'supply', 'support', 'time_policy', 'token'])\n[('analysis_window', ['end', 'start', 'window']), ('data_confidence', ['capture_readiness', 'class', 'derivatives_classification_ready', 'derivatives_native_coverage_ready', 'failed', 'freshness', 'limiting']), ('derivatives', ['cutoff', 'funding_dispersion_8h', 'funding_dispersion_beyond_normal', 'funding_dispersion_normal_range_8h', 'incremental_share', 'incremental_volume_coverage', 'lead_lag', 'liquidations', 'per_venue', 'start', 'support_features', 'synchronized', 'window', 'windows']), ('detail', ['backfill_runs', 'capture_status', 'incomplete_windows', 'prerequisite_pending', 'primary_window', 'primary_window_ready', 'windows']), ('divergence', ['candidates', 'confirmed', 'state', 'triggered', 'unresolved']), ('eligible_support_before_divergence', []), ('liquidity', ['aggregate_ask_depth_p1_usd', 'aggregate_bid_depth_p1_usd', 'aggregate_depth_p1_usd', 'best_single_venue_slippage_bps', 'coverage', 'cutoff', 'depth_drop', 'depth_drop_by_side', 'depth_drop_cohort', 'depth_majority_lost', 'depth_measurement_band_pct', 'elasticity', 'fragmentation', 'liquidity_state', 'observed_at', 'per_venue', 'pre_event_depth_p1_usd', 'pre_event_depth_window', 'pre_event_side_depth_p1_usd', 'replenishment']), ('measurement_context', ['cutoff', 'numeric_policy', 'shape_policy', 'time_policy', 'unknown_precision', 'window_inheritance']), ('relative', ['anchor', 'beta_btc', 'beta_eth', 'beta_flags', 'close_1h_price', 'context_inputs', 'entry_price_observed_at', 'entry_price_source', 'entry_ref_price', 'expected_direction', 'market_context', 'normal_ranges', 'outcome_btc_reference', 'pre_event_runup', 'ref_venue', 'reference_coverage', 'reference_reason', 'repricing_band', 'repricing_sign', 'windows']), ('spot', ['EVENT', 'W15M', 'W1H', 'W24H', 'W4H']), ('supply', ['chain_contexts', 'cutoff', 'exchange_inventory', 'flows', 'holders_revenue', 'lending', 'stablecoin_chain', 'start', 'supply_in_evidence', 'unavailable', 'unlocks_next_14d', 'window', 'windows'])]\ndict_keys(['alternatives', 'analysis_window', 'assembled_at', 'class_confidence', 'cutoff', 'data_confidence', 'decisive_fact_details', 'decisive_facts', 'decisive_facts_reason', 'derivatives', 'detail', 'divergence', 'eligible_before_divergence', 'eligible_support_before_divergence', 'event_public_at', 'flags', 'liquidity', 'measurement_context', 'move_class', 'primary_window', 'relative', 'requested_cutoff', 'spot', 'supply', 'support', 'time_policy', 'token'])\n[('analysis_window', ['end', 'start', 'window']), ('data_confidence', ['capture_readiness', 'class', 'derivatives_classification_ready', 'derivatives_native_coverage_ready', 'failed', 'freshness', 'limiting']), ('derivatives', ['cutoff', 'funding_dispersion_8h', 'funding_dispersion_beyond_normal', 'funding_dispersion_normal_range_8h', 'incremental_share', 'incremental_volume_coverage', 'lead_lag', 'liquidations', 'per_venue', 'start', 'support_features', 'synchronized', 'window', 'windows']), ('detail', ['backfill_runs', 'capture_status', 'incomplete_windows', 'prerequisite_pending', 'primary_window', 'primary_window_ready', 'windows']), ('divergence', ['candidates', 'confirmed', 'state', 'triggered', 'unresolved']), ('eligible_support_before_divergence', ['ORGANIC_MIXED', 'SPOT_LED_ACCUMULATION']), ('liquidity', ['aggregate_ask_depth_p1_usd', 'aggregate_bid_depth_p1_usd', 'aggregate_depth_p1_usd', 'best_single_venue_slippage_bps', 'coverage', 'cutoff', 'depth_drop', 'depth_drop_by_side', 'depth_drop_cohort', 'depth_majority_lost', 'depth_measurement_band_pct', 'elasticity', 'fragmentation', 'liquidity_state', 'observed_at', 'per_venue', 'pre_event_depth_p1_usd', 'pre_event_depth_window', 'pre_event_side_depth_p1_usd', 'replenishment']), ('measurement_context', ['cutoff', 'numeric_policy', 'shape_policy', 'time_policy', 'unknown_precision', 'window_inheritance']), ('relative', ['anchor', 'beta_btc', 'beta_eth', 'beta_flags', 'close_1h_price', 'context_inputs', 'entry_price_observed_at', 'entry_price_source', 'entry_ref_price', 'expected_direction', 'market_context', 'normal_ranges', 'outcome_btc_reference', 'pre_event_runup', 'ref_venue', 'reference_coverage', 'reference_reason', 'repricing_band', 'repricing_sign', 'windows']), ('spot', ['EVENT', 'W15M', 'W1H', 'W24H', 'W4H']), ('supply', ['chain_contexts', 'cutoff', 'exchange_inventory', 'flows', 'holders_revenue', 'lending', 'stablecoin_chain', 'start', 'supply_in_evidence', 'unavailable', 'unlocks_next_14d', 'window', 'windows'])]"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:50:59.402159+00:00"
+  },
+  {
+    "id": 32,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 31,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Checking Q4 relative price**",
+            "signature": "gAAAAABrNpYJFUgdb9js_HibR4cEPta8unwziTUKBD9avATeUYPXsTgRy1GO2tJbf960y6v0NnNTPRGJ30b92XojGIc1Db9iQbGQhvCyr6JhD-H6xSaRep_x_oPSNdnvlLQW3_wyWi4QfOEYPwPAdMeiBLdtsAKvKeCMjQCyJ3EdBmuXdCx8xckq9UoksbDTW2Q54bEvRVjSvXmU4AJEV9JJ0uH5uYtK7_HwXaBwXPOaTMFW0WzlYj7ViDSJMdr4oWrpLpMvUZFmtW6cnPzjGQY_I4FwCq7rmq9DFipQxuinNMtNtD8JRoE4ImKExy4RqosHNbAOzmW4yvgVjj6BoETtowxQTXckeDb9_XgRkw6g6ltGmLNjBtL0o5Dhym_I4XScZwIokBAjX4d_Px6uAf5v9dO2XPJbvXxqYQDrqwwqG1iseoLkbQ0Vp0ulJjSpY04kB_JEipCbdq_znRib-Ynmp9gV1Z4br9b7879iGE6uSvrNfMCeyLulgF31GMAXkAaihI2FW2Wp9IQi2MCqvycaCQbrJHGNPYlFhn3qKGOlxhFShg1YQ01EV_BYlTfO3doKKikx6kkTxhqv9zD1yUAr7-vu4YyCiSbGTo0__oByV2zXWq0J-9m3jqlpnZBmREN40S4JWehYGW_4Zkhjo4DT6rsKspQEo0uOIkY29wTbhEyAIVmYS2g5DDmdzr9IQ1L2ndHccAQdH97YXYImpJRPlePJrxvDgzHDVJxgB4wKGr8sQPmVEOz3CLI7XTtoLepkZFicfZ9IGc-IpBOBlaYbbmAjkccnxJ5AIf3K5ddVt2md4IDs9aTN8d4Z3ZWIJXni9268OK_GOJ8HQx3rkQ8xRnNi4dTNm-2NpvI0T6VoqTMCRXUOVZV9_gVgx7GVlNzSwcJi-kjhwZrF6DAYkDoKLBEyGP_G1Yxu3RY1uGenZqj6yA4ax_kX1U3Z3stHNlAHpJiWWcbjTWNI_tacMh6BdHDosXttiQvLBx8rWLRWXQF5i_jlAHRuZsAj-cCBl08CX_NI1a4ipQIKJxC3U_w5ETHTQKOZBrylCK5tZM13LjuZxVZImgBWI8vxoI7PudJPdMoivMTRm0I6Dh8YuWXPEomkTJh0U1iVVj-tWByRb-x34U3VsJn7OLJ7ot35AEXB13N6Zuft4Epj-mP15rGAExKVg22FCSgjkIbtBumDwNZmHaC631e0ItF_Du54I67fRYob9d3xKAKfVir4E6zfXvm5EmKMR4_8YaxrRarEknJNBz_FQ-XjVrhrZhgVFBAe450A6R9ueNkI7bytPJ9AYWWOhD6KIHEADcQUz2b4JRsjaBaRkfrW43mx8uDcYrAowt3BqJHUuO8d5LILwYmIFILshntulZs8hhJJlt4Awp5U9X_ANirB4LFYGKLu_gfrsfDh7WcDIlYdXIr6LXn7JI2-dnsyw3ev2SBGKof5w-bWK_lGpTMSyTCeauM_yePKIwlwBeD_ers9t6R8FuXGYYVXBDxJYtkl4L4egEZEpzwbe6fEjUVNATVbFYZdSmFzxuN1-CVj3IipzifJlA4fuqOi9dwGBpzcU8rqEARAEE8W1hgKHibNLN0kjhwfvF-sWS2wUjWtggzIla2lw57aBE5bcfCH4uMEovN4eDv8ZXmfPPr1VBEt-_B17kpNV6foLQnyar1YT7-_3IxYY8AfHKqmmxsdFdRQ2IbW5ME7ljM0avue8lBnh_LCL-917RQjQLQ6mkmZ_xbL3VjoN0Kmn25KG8DcuYDO-_W6woXO2np_u90pS8xx72Me7OR-l_ae1uLTVQl5djzc1Ii0Ks9Qcl1VTl0AezK18nwv8r55uMv7bPbX9tQjtQ8KEW-BnazDIFDXrjBPcyKRLejaWqP_DcwQMaridc4YhKetaY1NTLm6I300oPXTM0k_Us6b0cpQusgsAV0itKJAsQfBLstLLrmMtpAka_Ikd4SLVUvIOg0S62_BEflUqchnWcLgARwhOipxGnX26dXg1X4Ch8qdgGd28DQWo6jfZJVRItvN9zSYEgyjZAB53XNh9QqTJfFHl1gflckaSSC8OAQtqQKItlRLExO5D4ryRWfJvhR3PVIl5Lw6u8t7pH6muxd1iAPMTNCyx7Pzsyyax8SMOnMsaHRTDSLZ_ZbsBz5aTVnw5UiuEE-r28OlgUy0JoRLQlg3_zpilh_uLpZK1jz2yRMR2USYAPl_Le8syFnxRKLEJQNZGuMti4gFtLsSlffn1zqwqvwe4C6pmsVrwLbZjyMWdb7IAey6On4OSdlingp8NnHgvyLAQBydqJS0TP66C20uBjKds3I6yZO-6QxVu_6ueC7hVOPfwpp4b2uUdXRPF3R1lka-iMajk40z0LJX7poYhsrVyy3EuSpxyz-Q3_fBviQKVfmVcWu9AGb9iZiAC7G3I7Ii8SLITrtIleqE5Sx-P6GtHoVO1l8-vbj8zvH1fmUveVslI7ZShBh0ajhVBYJhEPYFbhrLiiuLdSRXB0F_8TNCg3mzsTYENPLMsmfYuvkjaQHIlaiXTVLaVyDDIFHzX7hYj-mVDgOeG6aPECPiFROlnpuYottYDH5UDtXZwJm4CkLHGRZDsQlCVg-uPWzHmIlAmLZpEKbe-ybTCAwPiz3Uw-3WN54su40eWKCN8-IJEWFLQUZRvOrkX8VN7yq8iZWNylDMnClyxGm0gPuzMvO7uUGZoNbRx2b-aUV2_DetDUnSJB2VEcBBkVBMlE0ousjEHTCyUK4wetbpFbnHalpExAltyU4Js6KPAwyyEorBDl1vwtU9fDroysYTmlDEiABpgjL__wWrDsJ99Q4CG-zQDD3xEGmnyMIKDzZlxKdBipfuwUDnBJSMVGS4VoDIHdBPYHqP8zPbkAsoBSkvRNmMMj2-uz3jfAwBJdfrOI90Y41PdR1n9diRome8fZLh5coHAvPHcCkfjVu_8AbXx-XrbioMFWcUx0woj03F2j1c6KckVthcIUKb1iHqLs9feRDDzcDHK1pkfXtFAiEuAX5oP1jT5iqpcQKH1Af1Gh_WYaXLEFIiUGaW7nf4OMZexqellXpcwYx2yHMZuEtnya5T5795XuAsH9n7EmYVlFr36ytTK8bTMit1wwuqAPqEzP_8oVak7AVXqsPHt4u8uBr_okXSQFpppz3AfvtSqeqNkYNVB6cvHofJirPl0L-n4kqsNNaCbbFC5f3KZ8NrdJPadIc8wMNAek2I_44DS1tnTAJbpt4sSehIUN1hD_o1Bq2sByTF9B8A8K66n2gBwBAZ4uFNdOl_2OJEbrrZvIzopDjThdShr48st9lewWZ8EbjzRbEDI-5b01FO2dC7olT1AUX6M3Hl9sEh7Sm7RlGX_UvtXLfBPS_nD1-LoD6tLFEvTyJcX-0Cm9RwY2ZT33UNmVFu16gkRSHX0hQhsuOthjMrKoFEQ-EjsEjfnGt2J2ynxreGRX2zKrUrcq06shWo2zfZ0pOV7MMfElKqNovnw3QwEJNi96bWsFHBGrFsysC7tXoSDjEUZSahfbXB-lTa9l3MaoUfIb4pgzWlWypsBX-yPMGjUxzzAeE22FaCtcjY4d2dNys44P5T6AMm8faXHglJ3t5TBkziVV48ytbZ97V9-RHu8MTQvY2HdWzxrunXg7Zi-q2_VdgB97FMt61NdC-cyRxiBaLDZ6lNqOM3MbTa64BW0_PZzepADuNIxItDVZ_udUXQt5XZ7_WW83oHNCDYw5e0WeU1Qyj9QTv035WundbbI9S1YUWk5q671E3qy7iLoqbAnw9t7oAGltLmJLy2zGmwAtyd8TFTt2QGwKRF-etP1gzALoDu_7GgrPaPh5-MYdHO94_zM7Kgy56-KNbPLcWOYzjdOP3FXQwZIrNZTR9pxoPGIGCHVbRp47jynqIBVt3W6Q391CAbaEXRJD-4VfC2MAJVc5aX0Mqd2dfCXCMR6dfqT5YT8Kg1CJ2A_zou_34do2S6daKc4D963CBYqEWKaZdW44XV4GZd0qbWWLRTp0EKlpa5QXfc-Imuk3UGPYzC0a5HR-bzKrDfQ4qm4LDfySXxyvvhQnAu_bRQF37VxrWVmav5grjEQdhF3LYEGFwmuPA9c6UUN-Guu3gp8BMsfwE5XD39p8mrsjZvfp3I-BDIU89ar8kENt-RmfnhSIFS3uAiqzIX2y04iVj6Eif0waApkDT-iVAd8BhILCZ4BqfOiERv7Qh1y7kwvxr_nJL9r8pjU0c0iQN54OYD93jze9Q4Qhlhk-_fsm9jtb6xm5XoCdZ9vM1Oe36_t7c="
+          },
+          "extra": {
+            "openai-item-id": "rs_0acee935eb489bde016b36960515cc87d29766266bf1c47fa7"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bbbc57c0a9fb422c9bf24c4c05315276",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport json,glob\\nfor f in glob.glob('/workspace/market_truth/*.json'):\\n d=json.load(open(f)); print(d['token'],d['event_public_at']); r=d['relative'];print(r['anchor'],r['ref_venue'],r['entry_ref_price'],r['entry_price_observed_at']); print(str(r['windows']['EVENT'])[:2000]); print(str(d['spot']['EVENT'])[:1000]);print(d['supply']['holders_revenue'])\\nPY\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b369609c99087d28a42ecb355d35391",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0046bbea422047858b697c3a49be6774",
+            "name": "web_search",
+            "arguments": "{\"query\": \"site:forum.cow.fi \\\"Q4 2026\\\" COW buyback execution treasury surplus update December 20 weekly solver emissions buyback active November recap CoW DAO protocol fee revenue\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b369609da1c87d2b00ce6ac53971b7b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 43948,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 218,
+          "total_tokens": 44166,
+          "completion_token_details": {
+            "reasoning_tokens": 16
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b369603f16487d2907badbb33a991ab",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739460,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 43948,
+    "tokens_out": 218,
+    "created_at": "2026-12-31T17:51:05.985939+00:00"
+  },
+  {
+    "id": 33,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 32,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0046bbea422047858b697c3a49be6774",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:51:06.008550Z\",\"title\":\"CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update\",\"url\":\"https://forum.cow.fi/t/cow-token-buyback-quarterly-execution-report-q4-2026/3684\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:51:06.008550Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":318,\"source_class\":\"SECONDARY\",\"text\":\"Quarterly accounting of CoW DAO programmatic COW repurchases under CIP-52, solver emission offsets, and Buyback Recipient Safe balances.\",\"title\":\"CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update\",\"url\":\"https://forum.cow.fi/t/cow-token-buyback-quarterly-execution-report-q4-2026/3684\"},{\"checked_at\":\"2026-12-31T17:51:06.008550Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"Recent governance discussions on forum.cow.fi covering CIP-93 institutional RWA settlement fees, Q4 buyback execution, November recap, CIP-91 2027 development budget, CIP-92 Foundation mandate, and CIP-90 fee policy.\",\"title\":\"Latest Topics — CoW DAO Governance Forum\",\"url\":\"https://forum.cow.fi/latest\"},{\"checked_at\":\"2026-12-31T17:51:06.008550Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-52: Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":377,\"source_class\":\"SECONDARY\",\"text\":\"CoW DAO governance record for CIP-52 defining how Fee Collector Safe revenues are allocated between solver infrastructure budgets and weekly programmatic COW treasury buybacks.\",\"title\":\"CIP-52: Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks\",\"url\":\"https://forum.cow.fi/t/cip-52-protocol-revenue-allocation-and-cow-buyback-framework/2104\"},{\"document\":{\"observed_at\":\"2026-12-31T17:51:06.008550Z\",\"title\":\"CIP-74 Retrospective: Aligning Solver Rewards with Protocol Revenue\",\"url\":\"https://forum.cow.fi/t/cip-74-retrospective-aligning-rewards-with-revenue/3358\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:51:06.008550Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"February 2026 CoW DAO governance retrospective reviewing CIP-74 fee-tier adjustments, including the 0.3 bps correlated-pair volume fee tier.\",\"title\":\"CIP-74 Retrospective: Aligning Solver Rewards with Protocol Revenue\",\"url\":\"https://forum.cow.fi/t/cip-74-retrospective-aligning-rewards-with-revenue/3358\"},{\"checked_at\":\"2026-12-31T17:51:06.008550Z\",\"document\":{\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:26.079708Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Governance execution record for CIP-93 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.\",\"title\":\"CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule\",\"url\":\"https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:06.017948+00:00"
+  },
+  {
+    "id": 34,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 33,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bbbc57c0a9fb422c9bf24c4c05315276",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "Ondo (ONDO) · ondo:ONDO 2026-12-31T17:47:12Z\n{'evidence': None, 'price_observed_at': None, 'price_reason': 'INCOMPLETE', 'price_source': None, 'ref_price': None, 'ts': '2026-12-31T17:47:12Z', 'type': 'PUBLIC_AT'} binance SPOT ONDOUSDT · binance:spot:ONDOUSDT 0.683034 2026-12-31T17:48:59.999999Z\n{'beyond_normal': None, 'coverage': {'complete_24h': True, 'reference_venue': 'binance SPOT ONDOUSDT · binance:spot:ONDOUSDT'}, 'cutoff': '2026-12-31T17:49:00Z', 'historical_alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [12.0, 12.0], 'exact': False, 'latest_observed_at': '2026-12-31T17:47:00Z', 'observed_duration_bounds_s': [120.0, 120.0], 'resolution_s': 60, 'sample_count': 12237, 'target_window_duration_s': 108.0}, 'historical_window_duration_s': 108.0, 'historical_window_resolution_s': 60, 'normal_range': [-0.001965813168344203, 0.001970703141612162], 'normal_range_reason': None, 'observed_at': '2026-12-31T17:49:00Z', 'pctile': None, 'precision': 'BUCKET(60s)', 'r_btc_adj': None, 'r_btc_adj_reason': None, 'r_eth_adj': None, 'r_raw': None, 'r_sector_adj': None, 'relative_measure': 'R_BTC_ADJ', 'relative_return': None, 'requested_window_duration_s': 108.0, 'sector_reason': 'NOT_ESTIMABLE', 'start': '2026-12-31T17:47:12Z', 'window': 'EVENT'}\n{'breadth': {'n_neg': 0, 'n_neutral': 0, 'n_pos': 0, 'pct_neg': None, 'pct_pos': None}, 'classification': 'INSUFFICIENT_DATA', 'cohort_comparisons': {'W15M': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W1H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W24H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W4H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}}, 'cohort_consistent': {'W15M': False, 'W1H': False, 'W24H': False, 'W4H': False}, 'composite_cohort': None, 'composite_max': {'bs_ratio': None, 'buy_share': None, 'cvd': None, 'reason': 'INCOMPLETE', 'sign': 0, 'venues': [], 'volume': None}, 'concentration': {'hhi': None, 'others_cwb_dir': None, 'top_co\n{'protocols': [], 'reason': 'NO_CAPTURED_FUNDAMENTALS', 'status': 'UNAVAILABLE'}\nCoW Protocol (COW) · cow:COW 2026-12-31T17:47:12Z\n{'evidence': None, 'price_observed_at': None, 'price_reason': 'INCOMPLETE', 'price_source': None, 'ref_price': None, 'ts': '2026-12-31T17:47:12Z', 'type': 'PUBLIC_AT'} binance SPOT COWUSDT · binance:spot:COWUSDT 0.112945 2026-12-31T17:48:59.999999Z\n{'beyond_normal': None, 'coverage': {'complete_24h': True, 'reference_venue': 'binance SPOT COWUSDT · binance:spot:COWUSDT'}, 'cutoff': '2026-12-31T17:49:00Z', 'historical_alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'historical_measurement': {'alignment': 'AS_OF_AT_EXACT_TARGET_BOUNDS', 'endpoint_staleness_bounds_s': [12.0, 12.0], 'exact': False, 'latest_observed_at': '2026-12-31T17:47:00Z', 'observed_duration_bounds_s': [120.0, 120.0], 'resolution_s': 60, 'sample_count': 12237, 'target_window_duration_s': 108.0}, 'historical_window_duration_s': 108.0, 'historical_window_resolution_s': 60, 'normal_range': [-0.0019929197096826743, 0.0020130849208776693], 'normal_range_reason': None, 'observed_at': '2026-12-31T17:49:00Z', 'pctile': None, 'precision': 'BUCKET(60s)', 'r_btc_adj': None, 'r_btc_adj_reason': None, 'r_eth_adj': None, 'r_raw': None, 'r_sector_adj': None, 'relative_measure': 'R_BTC_ADJ', 'relative_return': None, 'requested_window_duration_s': 108.0, 'sector_reason': 'NOT_ESTIMABLE', 'start': '2026-12-31T17:47:12Z', 'window': 'EVENT'}\n{'breadth': {'n_neg': 0, 'n_neutral': 0, 'n_pos': 0, 'pct_neg': None, 'pct_pos': None}, 'classification': 'INSUFFICIENT_DATA', 'cohort_comparisons': {'W15M': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W1H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W24H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}, 'W4H': {'cohort': [], 'current': None, 'other': None, 'reason': 'NOT_COHORT_CONSISTENT', 'share_majority': None, 'share_of_max': None}}, 'cohort_consistent': {'W15M': False, 'W1H': False, 'W24H': False, 'W4H': False}, 'composite_cohort': None, 'composite_max': {'bs_ratio': None, 'buy_share': None, 'cvd': None, 'reason': 'INCOMPLETE', 'sign': 0, 'venues': [], 'volume': None}, 'concentration': {'hhi': None, 'others_cwb_dir': None, 'top_co\n{'age_s': 946.209392, 'as_of': '2026-12-31T17:33:13.790608Z', 'availability': 'UNAVAILABLE', 'cadence_basis': 'CAPTURE_METADATA', 'cadence_s': 21600.0, 'capture_availability': 'KNOWN', 'capture_received_at': '2026-12-31T17:33:13.790608Z', 'coverage': {'24h': {'complete': False, 'expected': 0, 'observed': 0}, '30d': {'complete': False, 'expected': 0, 'observed': 0}}, 'identity_evidence': None, 'inference_limits': ['PROVIDER_REVENUE_IS_NOT_PROOF_OF_TOKEN_CAPTURE', 'PER_PROTOCOL_VALUES_NOT_SUMMED_PARENT_CHILD_SCOPE_MAY_OVERLAP'], 'protocols': [], 'reason': None, 'status': 'UNAVAILABLE'}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:06.266645+00:00"
+  },
+  {
+    "id": 35,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 34,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_946d3df84a864f239a0e194372dd8939",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://forum.cow.fi/t/cow-token-buyback-quarterly-execution-report-q4-2026/3684\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b36960c6cc087d2b6d00171293ae075",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 47214,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 42,
+          "total_tokens": 47256,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b36960abe4487d2b15700675d0a1ce1",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739467,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 47214,
+    "tokens_out": 42,
+    "created_at": "2026-12-31T17:51:09.162347+00:00"
+  },
+  {
+    "id": 36,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 35,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_946d3df84a864f239a0e194372dd8939",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:51:09.181226Z\",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cow-token-buyback-quarterly-execution-report-q4-2026/3684\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:51:09.181226Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1142,\"source_class\":\"SECONDARY\",\"text\":\"CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update December 20, 2026 17:49 UTC CoW DAO Forum — Treasury Working Group Posted: December 20, 2026  Execution Summary: Between January and November 2026, programmatic buyback orders submitted by Safe 0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76 acquired 64.37M COW across WETH and USDC batches settled on GPv2Settlement. The Buyback Recipient Safe (0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200) currently holds 24.34M COW following a 7.50M COW transfer to the Solver Payouts Safe (0xA03be496e67Ec29bC62F01a428683D7F9c204930).  Under CIP-92, operational execution of weekly buybacks transitions to the CoW Foundation multisig in Q1 2027 while retaining the CIP-52 mandate of weekly solver emissions plus 20%. Current annualized protocol revenue tracks at ~$7.7M against $10.45M approved 2027 core development spend. \",\"title\":\"Fetched page\",\"url\":\"https://forum.cow.fi/t/cow-token-buyback-quarterly-execution-report-q4-2026/3684\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:09.184351+00:00"
+  },
+  {
+    "id": 37,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 36,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "signature": "gAAAAABrNpYRyoANwmt5lHUYzv4YDyBVwckT_L3PDg7K7HW3Lrfmn4T4F6_brx7KjsWgbmHW_0cGiv81o9gi2RYNeLGK5nqUZsQmIhts036VK-Wbq6pfyJov0mkguXOLR0048uDvWjcv8JFz8ASvnYVzMRW9RGXgDgrJJvkizSgvRmGLlwVaQ6e2t6H_cBrbAnzuOVOX7L9a7_DbxnJAsCEOkAtEbJmwxFlx1wKf_Jw2WI0j1_GYK7Nix-S5kNY1VQV17Zw2mjr4nSdRG7v97lnc9AYYYYt-_f-8enCClYLpW68dwuT-q6XygvnzppBB7dc07hRhmgs4fDcRQZAeMnoVUSgdb24By7RRcBdDygsL0uuoofLogPPrWKepncIW8dJbbSa0JQkIQ-sxDQmX947kYKuaFzJJJ7rOOhuOVDyCCOnkMD1hh1D8f5kau0Yw5YUHsiXjK98YYB6-xbXs5o6lBelu-1DgqzFVNQxRoIUVR3NGRXuKWdhr-c7xGgjjhJWltOpVnOsGIblxvev3zf-RlX3n9ugOAJJOvWlz9Z9HQ-pLQvShjegc6rI6JEAzCeRY2Cm5s0mhYekPB6SSa6hneTAdABQpzqSxOmj1OpbD1_g_vVqbL2cXvV7zFIvyRP9IZ8v27RNjUDLwPucdZhqssCFcH2a0njafCbYgomwyrqT2td9f7p4aSU9gk7Z63d7I4I3W8jUypGhrZTGQtQE6puDoBF_sWcaDgeZVzBZiCDfh3W34xwFcLCuawJvOFesA7ek47eEUuApmo5yDxyEJs-XbKgh1GWSNEy-5aIj00svQdgc7BnKdwVUx4XHcUs-gaZ12yCLCL4cM_aeMAkXdW1Wv7rC4x6BNKf3qOzAulo6zKzNnNcFmGhe-GkjtPOdaxfs7X3cJEO3Fy1SI1KF9cd35WzcAjH_9RcKLkF9DZ4GehLQnlCWn7yI4wabeI46rGUSE3iHwwT3vdX_vVmOdU7y30100GQ6qntd03r-xLd-8RMcnn8mTG8aTBk_D9fQLFmRA-4raSfg4-XucxyrFIE5GtGcc2HPgPo_VFts3ORJXmUP0RYLInEKK4OzK57u2x-cBQxiR9-mab-JQvmKn_sN1T02w4zNQX61UL443F11TOevY7V1gqACF8mACjGD6A3xraau-rEoMvlKQi1b1E8olS2eyCV_d1-xgtSqz6NswhL7_6tczMF2CPjr-VKYfKTCPisATltyn6UHa7xMTmvCABBAMkixaBI6lPbqlAYYI7whgaWH-UikUW2B8IW4iTm_hllDifZpAqTYvf509GooKjs1qxUDVfbUpmOaIFA0LtkQE197acc4z-UFcK9zfDI_D_qx9d_0CrYAai2ICiuclievNcp0zi_BHUF5pW6v62MoP4apOQkEbZybylX8PPfFKtTZ-CWR0TX3MIyPyk_UMpPupQzWDedT4YfYzUmR_F1U5yUruD_ZVy0j7tFjIC9yLBj1fJESFNpCPWvJYY4I0z-99celYVnBa_IuAQgpgKwb4jmliA5N_b7dSoXEPmi0x04Y0XZMyaM3Z6MD581E4c-0O17oldd-7Nx46ORpJlHt3aITyxavFtuvW63q4QaB04LBO83Q8ad7xF2YYMsFZkUyzBev94UsRkEC9MOJdo1LyGhU6hZM8RH1FDbu3mh23Qwp1mZCYX0SVrS0Qyb9M1MpHIRXf1BQWJ1scDB6APaW0_ZAwjfoyx4GlxRZ3XB7Qa3OhdFuGe2Y296Ew6BuC-lOe18Ri9OxZzpTuZ7YGOLpgDYDr_FINp4UEcW92nrW0ds4iAC-QZDqONRB6JTol7mQTef2qpS_znlJ3U6_BieAvSB_xkBl7l546sfO2rpezhR-TMin5NCqxFKPiReZTSAsbJovE-8mj5KmYaKtAsMVY4r35Ja7fJqBEURtwA7AzP1epXKlGdRCbIoMCXd0Xo4p2DkF-GFFEcFkGAD6hADBR_oH4gfsWqn6EzCiN_eByCcf3tUpQhhrEbuFHMvLZONKIKiobuQfKtR-6XIw5PiSMRCz4NH-TlOmR9x49CD_EGmN_aYDp_YHjY-_SpiDKYAr1ZHAOVVdqG2mA-RBv6NPiM4jtbxMz7auCab2oBJxbJ7TG6aSBT7-3O85ebDzUtmGmRkrLfiZl02eRJ06_BN10uoALjmaRQQ671w_XIgGi-gghVm7PCFXUJhgLFsFKYCQ35o27a6oeDB8zpmHop8gMq-ZfPkWD4z5J_DgW_1QCJsq_nH2IHmfRbQPKAOfMOlA55h3N-yKxdoMzyPD2lBIPHRIYFyh1inVrl5jVqxOrURn_KlWx8pudhJ9duu9PH5cXDzx4w6U6dKNHB3loPbN9QN2qUqrYuCdKu8QgdEVNKD7A6itbj4vXYUo-Ix0eQzrp-Q6QvGQ8v5JzGAnjbXAC2Wku2By1X58gfZVXA5rVD86k9ulvFjIc7P0ISwFqSTvm8l8yY8c_326NjrTw6xHHMZWCHSwcJ0uRlBjzfC1XPCIaX2yxdQ8p5Nh-jrHava4ew1TxFmqRtpSJGDppN0eGLMFIjqStbbtvSZN1wxLSo-rwyyXTAwGDW1u6rKQ3pXOHIqG5rCu2Je6tzTDJMgX9m8Tzsb4zpgYn-UQzjBB0qENpf4RY5G6JNr_Nn4M2zMmq0oluT2QF-VAnC9FykWeCwPy5v3syFkyFep1C9qjU5w8xFL-YYPkVyZdyCjLP3-xfxB1Mg8c4jQyg_XSDOgXTwsGuzBdDauVOf2A36g4vdQGc84Q8bl14oImZa5m6Nwe_zhFya99SYkriDdg75cXSXbJr5rOP_08Qt5_kjeQTQKDjCIf5RmfAYFiEac2rcpftdG-P8M5EWgclZDT3my3gg6nj7zle1QC52KbloMOhVUv9zdo0MPsASc8BoptH3tCAKZq_BC3GwQjObvmPqjmG2XfvReEvoeCoXj4QqGWe7J6CXvzDfBg82y3RCUojGc0sz-iKh2fFr25_GH-YfbeGgAPgQRAvVjLN133K_qMEZ4sgMMCBtUr6Af2a9D359JmUcWhAwq61pLvRurzIORNJB9U0VExU2dxMfKL80ylsYnAQ2ZwN3_0t27nDwjqZLH9X62DLM_nkITdSG1bM7se0z_HplAIri8_UTqFP423Z3Ei7zTuceSjqbHEwoxNGicikSnx3emNk389i3gjY6vxGyodLzTUsKaeHk6OX1xHeGP1--V6_MBm6i8Xfei1aKzi-29LHit3K0JGPVVNmE9GNR-I-cd-KdNztf3pk58UXZ92qLoEjlrjk6OAEJAl5f3rlo80_uhWZCKvHjwfLOTfwh0tUxOsYuO5Rn9BaU43aNy0a9Dqt4LEVVQu0JBvtITWuwE3OACz_iMip9egr6BADhY5hCv0TIV9RQKjjsTTTsmzQxb9_JOTzzxYEtfV8qH7QFeaxYF8A6c-Tpa5dg5e9IDN2rQYqVL9oj-DiwDhClCGuLYHgMCPYUX-a3uhuVnV0X-b_ZSPW1PdAid1dHWv7i2V-rlLNGKQtKOwXwbHQbRTwXiCeVz4QPEU-lLoOo_BEiD6nC2OFRSy6Rxd_LU8LtuQJ2syxzm91YF2kv-A3Hm-q2g6b1lf7fAkPbC4gCDZNOl8sO5BL2KdJrDTelG_niwWkLowuICvUwJAGF_znOCFjyscxC6WfnEUVi96ouJysy28CdY4ks14mpExzcAsPokuuepNMQTWOlMlLpQ9GQ-_AqRek62VlDAOKNUtuTxeo6eTDn0mjKDi5sP54mAWBOziafF7bZunO8XipZdC4Ju3FPagYXGDQQOzfauffQHUCTu6VEDOUQKy0eVwtpAvyoUQ5goKQaV8Fub6_jtIRI2K5B8oCHkqRTY6q04TnGorNetS2h5hQ5h9zIFgdcsuTmT_hLz278gOH7IflJQsyVY2b0Q9ZXKBhYea1_ZMm87TjMk3hDSlmqeKdEmwfWU4xU6qPV24f9NhMOqg8kBVsQgXxmVXx3-ggsgkIfCuK9TPGz34SGUunGRE1ku5Ps4QXeNadNK8k7AkBKfxF8pe8fdWr3iTiTCYcKGVyzdBOrs5SF0yea8lV-YQ1qG5iwBTWACSgcCWFwbGqCDeGYWWP4N9ddAfzNCxhFHatwmUx0dHpTmAEclKJETiG7Kr7xeeqJbWiUo5oeqqIdah5c6X13RFElH6JrYUD_js1mcuutifMNIS11u1MqI1FfVb2oOjm00QdJXzWJ94ZJHZFr-rw5QrEhU8aq-3fyUR0b2jka6jocJH-ViQa2sfTGrFAcEhTBNNC-0mjTBvec2xicv0gs7YeBeIKcSC6EpSiNHmunXTlAcOgh3DxwBVuJxdbQ1mRJzFWhq2yI1hApswTlBQ5IjFRRbUaowqlMiit0tPkqGAOp5DupyikCOEM-4JiomqCKfPOBbNYePo941w36XhFaS5xBMPshZv05BmCvnTz4bTg-g=="
+          },
+          "extra": {
+            "openai-item-id": "rs_0acee935eb489bde016b36960f7e8c87d28d250517af6b8759"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8858e23ec34a4a98a24091529b8ecc51",
+            "name": "decide",
+            "arguments": "{\"decision\":\"SEND\",\"reason\":\"Dec 28 disclosed the fee and capacity before launch (https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712); BlackRock now confirms live, exclusive CoW settlement. Fees could materially narrow the gap between CoW DAO revenue and core spending, supporting existing buybacks and warranting a COW position review.\",\"same_story_as\":null,\"source_url\":\"https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026\",\"statement\":\"BlackRock and Ondo launched BUIDL and OUSG instant-redemption auctions on Ethereum and Arbitrum with CoW Protocol as exclusive settlement provider and a 0.05% fee to CoW DAO.\",\"text\":\"BlackRock and Ondo went live today with CoW Protocol as the sole provider settling their new BUIDL and OUSG instant-redemption auctions. CoW DAO collects 0.05% on routed redemptions. If all $18 billion of annual capacity earned that fee, it would bring in $9 million a year, versus the DAO’s December estimate of $7.7 million in annualized revenue. Actual redemption volume is unknown. The fees help fund CoW Protocol (COW) buybacks, but weekly purchases depend on tokens paid to auction operators, not a fixed share of fees. Reassess your CoW Protocol position now, but wait for actual fee receipts before adding. Ondo (ONDO) holders get no new fee share.\",\"token_ids\":[\"cow:COW\",\"ondo:ONDO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0acee935eb489bde016b369611b1dc87d2a7bfe793d8e46527",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 47700,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 402,
+          "total_tokens": 48102,
+          "completion_token_details": {
+            "reasoning_tokens": 47
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0acee935eb489bde016b36960d9fe487d28a09854a1939c7c5",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739470,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 47700,
+    "tokens_out": 402,
+    "created_at": "2026-12-31T17:51:19.522681+00:00"
+  },
+  {
+    "id": 38,
+    "session_id": "SES-01MB6KGRMQKH6VGYY2XZX354QS",
+    "seq": 37,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8858e23ec34a4a98a24091529b8ecc51",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"QUEUED\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:51:19.559654+00:00"
+  }
+]

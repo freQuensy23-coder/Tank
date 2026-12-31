@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:50:57Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:51:00Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:51:04Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:52:25Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Curve’s Dec 31 Appendix B newly confirms an authorized reserve sale, not a proposal; earlier transfers alone did not reveal its purpose or ceiling. Up to 2.65% of circulating CRV could be sold, and Ethereum records show the first 14M reached exchanges, giving holders reason to reassess leverage now.\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Curve’s Dec 31 Appendix B newly confirms an authorized reserve sale, not a proposal; earlier transfers alone did not reveal its purpose or ceiling. Up to 2.65% of circulating CRV could be sold, and Ethereum records show the first 14M reached exchanges, giving holders reason to reassess leverage now.\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:52:25Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5004,
+      "text": "Curve says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027, starting this week. That’s 2.65% of the 1.586 billion CRV circulating on Dec 25, with daily sales capped at 1.5% of total spot trading volume. On Dec 31, Wintermute sent the first 14 million CRV to exchanges: 8.5 million to Binance and 5.5 million to OKX. Those deposits don’t show how much has sold or whether the full amount will be sold. If you hold Curve with borrowed money, reduce leverage now rather than risk liquidation as sales continue through the quarter.\n\n<a href=\"https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Curve says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027, starting this week. That’s 2.65% of the 1.586 billion CRV circulating on Dec 25, with daily sales capped at 1.5% of total spot trading volume. On Dec 31, Wintermute sent the first 14 million CRV to exchanges: 8.5 million to Binance and 5.5 million to OKX. Those deposits don’t show how much has sold or whether the full amount will be sold. If you hold Curve with borrowed money, reduce leverage now rather than risk liquidation as sales continue through the quarter.\\n\\n<a href=\\\"https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T17:52:29Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> Curve’s Dec 31 Appendix B newly confirms an authorized reserve sale, not a proposal; earlier transfers alone did not reveal its purpose or ceiling. Up to 2.65% of circulating CRV could be sold, and Ethereum records show the first 14M reached exchanges, giving holders reason to reassess leverage now.\n\n<a href=\"https://x.com/CurveFinance/status/2004100000000001401\">X · источник</a>\n<a href=\"https://t.me/c/2384910112/5004\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\nWe have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> Curve’s Dec 31 Appendix B newly confirms an authorized reserve sale, not a proposal; earlier transfers alone did not reveal its purpose or ceiling. Up to 2.65% of circulating CRV could be sold, and Ethereum records show the first 14M reached exchanges, giving holders reason to reassess leverage now.\\n\\n<a href=\\\"https://x.com/CurveFinance/status/2004100000000001401\\\">X · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5004\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 50
+}

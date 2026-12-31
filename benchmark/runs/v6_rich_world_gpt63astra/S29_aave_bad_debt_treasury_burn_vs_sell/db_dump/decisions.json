@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "On Dec 31, Aave cleared the remaining shortfall in its Ethereum lending pool from April’s rsETH exploit. It used 39,639 of the treasury’s 48,210 wrapped Ether deposit tokens (82%), leaving 8,571 plus $67.55 million in stablecoin deposits. Aave didn’t issue or sell AAVE or take funds from stakers. Don’t sell on dilution fears from this transaction. If you hold Aave (AAVE) for a near-term buyback restart, reassess that position now: buybacks remain paused, and the treasury has less to spend. Partners still need to sign off on returning 8,400 wrapped Ether in the first quarter of 2027.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "The deficit was public on May 10 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the transaction receipt confirm it was cleared on Dec 31. Using 39,639 of 48,210 aEthWETH materially reduces reserves, so holders should reassess buyback expectations without assuming dilution or forced sales.",
+    "item_id": "ITM-3YWBR8XDB24PJFZD6DWCAWZMF4",
+    "event_id": "EVT-01MB6M4YQBZ52YKEVKDF5XWEPE",
+    "news_key": "item:ITM-3YWBR8XDB24PJFZD6DWCAWZMF4",
+    "created_at": "2026-12-31T18:01:37.330641+00:00",
+    "session_id": "SES-01MB6M4YQHFESGKQA2BQXXW55F",
+    "source_url": "https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440",
+    "decision_id": "DEC-01MB6M7E9JAJ6HEFBA3A6M3XQ3",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

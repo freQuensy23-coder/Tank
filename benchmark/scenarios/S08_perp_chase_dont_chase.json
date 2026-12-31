@@ -53,6 +53,108 @@
       }
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S08-001",
+      "source_id": "S34",
+      "external_id": "theblock-hl-perp-fee-share-recap-001",
+      "url": "https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4",
+      "title": "Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second",
+      "body": "Published {{T-8d_LONG}} — Hyperliquid generated approximately $98.5M in trailing 30-day protocol fees across its core perpetual and spot orderbooks, maintaining over 70% of decentralized perpetual fee volume. Roughly $95.5M in net fees flowed to the Assistance Fund over the same window, while Jupiter Perps ($8.2M), Aster ($4.1M), and Lighter ($4.0M) trailed in secondary market share.",
+      "published_offset_min": -11520,
+      "observed_offset_min": -11514
+    },
+    {
+      "item_id": "ITM-HIST-S08-002",
+      "source_id": "S25",
+      "external_id": "gh-hyperliquid-python-sdk-v0-18-4",
+      "url": "https://github.com/hyperliquid-dex/hyperliquid-python-sdk/releases/tag/v0.18.4",
+      "title": "hyperliquid-python-sdk v0.18.4: Aligned Quote Metadata & HIP-3 Query Helpers",
+      "body": "Released {{T-11d_LONG}} — Routine SDK maintenance release adding helper methods for querying HIP-3 builder-deployed perpetual DEX contexts (`perpDexs`), aligned quote asset fee metadata, and improved WebSocket reconnect jitter for high-frequency market makers.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15835
+    },
+    {
+      "item_id": "ITM-HIST-S08-003",
+      "source_id": "S33",
+      "external_id": "coindesk-hl-aqav2-usdc-tranche-003",
+      "url": "https://www.coindesk.com/markets/{{T-15d_SLASH}}/hyperliquid-aqav2-usdc-yield-tranche-assistance-fund/",
+      "title": "Hyperliquid Assistance Fund Receives $15.9M Monthly AQAv2 USDC Reserve-Yield Tranche",
+      "body": "{{T-15d_LONG}} — Hyperliquid's Assistance Fund (`0xfefe...fefe`) received 15.92M USDC from the AQAv2 system interest address (`0x5000...0000`) covering the latest 30-day reserve-yield accrual window. Under AQAv2, Coinbase acts as treasury deployer and Circle serves as technical deployer, routing roughly 90% of cost-adjusted reserve yield to spot HYPE buybacks.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S08-004",
+      "source_id": "S34",
+      "external_id": "theblock-hype-contributor-distribution-004",
+      "url": "https://www.theblock.co/post/436415/hyperliquid-core-contributor-monthly-unlock-below-ceiling",
+      "title": "Hyperliquid Core Contributor Distribution Moves 179,706 HYPE in Monthly Vesting Window",
+      "body": "{{T-22d_LONG}} — On-chain ledger updates show 179,706 HYPE distributed out of the core-contributor vesting address (`0x43e9...251`) during the monthly window, substantially below the theoretical schedule ceiling. Over 238.1M HYPE held by core contributors remains fully delegated to validators.",
+      "published_offset_min": -31680,
+      "observed_offset_min": -31672
+    },
+    {
+      "item_id": "ITM-HIST-S08-005",
+      "source_id": "S33",
+      "external_id": "coindesk-upbit-lists-hype-hyperevm-005",
+      "url": "https://www.coindesk.com/markets/{{T-30d_SLASH}}/upbit-lists-hyperliquid-hype-krw-btc-usdt/",
+      "title": "South Korean Exchange Upbit Lists Hyperliquid (HYPE) Across KRW, BTC, and USDT Pairs",
+      "body": "{{T-30d_LONG}} — Upbit opened spot trading for Hyperliquid's HYPE token across KRW, BTC, and USDT markets with deposits and withdrawals enabled exclusively over the HyperEVM network. Spot turnover surged across Korean retail pairs during the opening session before normalizing.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43190
+    },
+    {
+      "item_id": "ITM-HIST-S08-006",
+      "source_id": "S31",
+      "external_id": "bloomberg-ice-tradexyz-regulated-perps-006",
+      "url": "https://www.bloomberg.com/news/articles/{{T-40d_ISO}}/ice-agrees-to-operate-regulated-us-perps-for-tradexyz",
+      "title": "NYSE Owner ICE Strikes Strategic Agreement to Operate Regulated US Perps for trade[XYZ]",
+      "body": "{{T-40d_LONG}} — Intercontinental Exchange signed a definitive agreement to take a strategic stake in and serve as exclusive operator for regulated U.S. perpetual futures markets built by `trade[XYZ]`, the largest HIP-3 builder-deployed DEX on Hyperliquid. The regulated U.S. venue remains subject to CFTC approval.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57590
+    },
+    {
+      "item_id": "ITM-HIST-S08-007",
+      "source_id": "S34",
+      "external_id": "theblock-lighter-zk-perp-volume-007",
+      "url": "https://www.theblock.co/post/431880/lighter-zk-perp-dex-monthly-fees-cross-4m",
+      "title": "Lighter Zero-Knowledge Perp DEX Crosses $4M in Monthly Protocol Fees",
+      "body": "{{T-50d_LONG}} — Lighter (LIT) posted $4.0M in trailing 30-day trading fees as API market makers expanded liquidity across its zero-knowledge orderbook pairs. Analysts noted growing fee competition among high-throughput on-chain perpetual venues.",
+      "published_offset_min": -72000,
+      "observed_offset_min": -71992
+    },
+    {
+      "item_id": "ITM-HIST-S08-008",
+      "source_id": "S20",
+      "external_id": "circle-native-usdc-cctp-v2-hyperevm-008",
+      "url": "https://www.circle.com/blog/native-usdc-and-cctp-v2-on-hyperliquid-hyperevm",
+      "title": "Native USDC and CCTP v2 Expand Institutional Settlement on Hyperliquid",
+      "body": "{{T-60d_LONG}} — Circle reported that native USDC issued on HyperEVM (`0xb88339CB7199b77E23DB6E890353E22632Ba630f`) surpassed $6.2B in total supply alongside active CCTP v2 cross-chain burn-and-mint rails and Circle Mint institutional onboarding for HyperCore collateral transfers.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86390
+    },
+    {
+      "item_id": "ITM-HIST-S08-009",
+      "source_id": "S23",
+      "external_id": "aave-gov-risk-stewards-cap-update-009",
+      "url": "https://governance.aave.com/t/arfc-q4-supply-borrow-cap-adjustments-arbitrum-mainnet/19482",
+      "title": "[ARFC] Routine Supply and Borrow Cap Adjustments for wstETH and sUSDe on Aave V3",
+      "body": "{{T-68d_LONG}} — Aave DAO risk service providers submitted a routine parameter update adjusting supply and borrow caps for wstETH and Ethena sUSDe pools on Ethereum and Arbitrum V3 following steady quarterly utilization.",
+      "published_offset_min": -97920,
+      "observed_offset_min": -97912
+    },
+    {
+      "item_id": "ITM-HIST-S08-010",
+      "source_id": "S32",
+      "external_id": "reuters-cme-eurex-equity-index-fx-futures-010",
+      "url": "https://www.reuters.com/markets/us/global-equity-index-g10-fx-futures-volumes-rise-q4-{{T-76d_ISO}}/",
+      "title": "CME and Eurex Post Quarterly Highs in Equity Index and G10 FX Futures Turnover",
+      "body": "{{T-76d_LONG}} — Traditional derivatives exchanges CME Group and Eurex recorded higher average daily volume in S&P 500, Nasdaq-100, and G10 currency futures as institutional macro funds repositioned hedges around diverging central bank rate paths.",
+      "published_offset_min": -109440,
+      "observed_offset_min": -109430
+    }
+  ],
   "feeds": [],
   "x_posts": [
     {
@@ -99,9 +201,381 @@
         "chameleon_jeff"
       ],
       "body": "@chameleon_jeff posted on X:\nHIP-7 equity & FX perps are live on L1 right now. Every basis point of protocol fee routes straight into the Assistance Fund HYPE buyback engine."
+    },
+    {
+      "id": "s08-bg-af-explorer",
+      "phase": 0,
+      "url": "https://app.hyperliquid.xyz/explorer/address/0xfefefefefefefefefefefefefefefefefefefefe",
+      "title": "Hyperliquid Explorer — Address 0xfefefefefefefefefefefefefefefefefefefefe (Assistance Fund)",
+      "snippet": "On-chain spot balances, cumulative HYPE buyback ledger, and burn-recognition status for the Hyperliquid Assistance Fund.",
+      "published_at": "-1d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "assistance fund",
+        "0xfefefefefefefefefefefefefefefefefefefefe",
+        "explorer",
+        "buybacks",
+        "burn",
+        "wallet",
+        "spot"
+      ],
+      "body": "Hyperliquid L1 Explorer — System Address Profile\nAddress: 0xfefefefefefefefefefefefefefefefefefefefe (Label: Assistance Fund)\nStatus: Burn-Recognized Supply Sink (validator consensus recognized Assistance Fund HYPE holdings as permanently removed from circulating supply).\nSpot Clearinghouse Balances (as of {{T-1d_ISO}}): 48,800,351.12 HYPE | 6,627.40 USDC | 43,220.15 USDH.\nCumulative Spot Buyback Entry Notional: $1,430,469,298 across continuous programmatic TWAP fills on @107 (HYPE/USDC).\nTrailing 30-Day Assistance Fund Inflows: $95,500,000 from core protocol trading fees (30d daily average $3.18M; latest 24h $3.32M) plus periodic monthly AQAv2 USDC reserve-yield transfers from system interest address 0x5000000000000000000000000000000000000000."
+    },
+    {
+      "id": "s08-bg-decrypt-ice-xyz",
+      "phase": 0,
+      "url": "https://decrypt.co/382149/hyperliquid-hype-jumps-nyse-owner-ice-perpetual-futures-us",
+      "title": "Hyperliquid's HYPE Jumps as NYSE Owner ICE Strikes Deal for Regulated US Perpetual Futures",
+      "snippet": "Intercontinental Exchange signs a definitive agreement to take a strategic stake in and operate regulated U.S. perpetual markets for HIP-3 builder trade[XYZ].",
+      "published_at": "-40d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "ice",
+        "nyse",
+        "trade xyz",
+        "hip-3",
+        "perpetual",
+        "equities",
+        "regulated",
+        "cftc"
+      ],
+      "body": "Decrypt ({{T-40d_LONG}}) — Intercontinental Exchange (ICE), parent company of the New York Stock Exchange, has signed a definitive agreement to serve as the exclusive operator of regulated U.S. perpetual futures markets developed by trade[XYZ] and acquire a strategic equity stake in the project.\ntrade[XYZ] currently runs the largest builder-deployed perpetual DEX (`xyz`) under Hyperliquid's HIP-3 standard, listing cash-settled equity and macro perpetual contracts with over $4.2B in open interest.\nUnder the HIP-3 framework, independent deployers stake 500,000 HYPE and retain a configurable share of trading fees (up to 50% of base fees), whereas Hyperliquid's native L1 markets route protocol fees directly to HLP and the Assistance Fund.\nBoth parties noted that launching regulated U.S. perpetual contracts through ICE infrastructure remains contingent on Commodity Futures Trading Commission review and clearance."
+    },
+    {
+      "id": "s08-bg-hl-docs-fees",
+      "phase": 0,
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+      "title": "Trading Fees & Fee Routing — Hyperliquid Documentation",
+      "snippet": "Official Hyperliquid perpetual and spot fee tiers, staking discounts, HLP and Assistance Fund fee routing, and HIP-3 deployer fee splits.",
+      "published_at": "-35d",
+      "keywords": [
+        "hyperliquid",
+        "gitbook",
+        "trading fees",
+        "net fee rate",
+        "taker",
+        "maker",
+        "assistance fund",
+        "hlp",
+        "hip-3",
+        "oracle"
+      ],
+      "body": "Hyperliquid Documentation — Trading Fees\nCore Perpetual Fee Schedule (Tier 0 base): 0.045% taker / 0.015% maker. Volume tiers scale down to 0.024% taker and up to -0.003% maker rebate for top market makers. Staking HYPE provides additional tiered fee discounts ranging from 5% (10 HYPE) up to 40% (500,000 HYPE).\nSpot Fee Schedule (Tier 0 base): 0.070% taker / 0.040% maker.\nFee Destination: Hyperliquid Labs and the team retain zero protocol trading fees. On native HyperCore markets, 100% of net protocol fees accrue to the community — routed to the Assistance Fund (0xfefe...fefe) for programmatic spot HYPE buybacks and to HLP vault liquidity providers.\nBuilder-Deployed Markets (HIP-3): Independent HIP-3 deployers may configure an additional deployer fee share (0% to 300% of base scale, or capped at 100% in Growth Mode where protocol fees are reduced 90%).\nOracle Pricing: Mark prices combine medianized external index feeds with local orderbook impact prices, clamped within configurable bands to prevent thin-book manipulation."
+    },
+    {
+      "id": "s08-bg-hl-docs-hip3",
+      "phase": 0,
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
+      "title": "HIP-3: Builder-Deployed Perpetuals — Hyperliquid Documentation",
+      "snippet": "Technical specification for HIP-3 permissionless builder-deployed perpetual DEXs on HyperCore, including 500k HYPE stake, oracle configuration, and fee splits.",
+      "published_at": "-55d",
+      "keywords": [
+        "hyperliquid",
+        "gitbook",
+        "hip-3",
+        "builder",
+        "perpetuals",
+        "oracle",
+        "collateral",
+        "fees",
+        "hype"
+      ],
+      "body": "Hyperliquid Documentation — HIP-3: Builder-Deployed Perpetuals\nHIP-3 enables third-party builders to permissionlessly deploy independent perpetual DEX clearinghouses on HyperCore infrastructure by staking 500,000 HYPE per DEX deployment.\nEach HIP-3 DEX manages its own asset listings, isolated collateral quotes, margin tiers, and oracle price feeds. Deployers can specify custom external oracle signers subject to validator slashing if erroneous prices cause unfair liquidations.\nFee Allocation: Unlike Hyperliquid's core native perp DEX, HIP-3 markets split protocol fees between the Hyperliquid Assistance Fund and the third-party deployer (who can retain up to 50% of base fees plus optional deployer surcharges).\nMarkets collateralized in an Aligned Quote Asset (AQAv1) qualify for 20% lower taker fees, 50% improved maker rebates, and 20% higher volume tier weight."
+    },
+    {
+      "id": "s08-bg-hl-docs-aqa",
+      "phase": 0,
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/aligned-quote-assets",
+      "title": "Aligned Quote Assets (AQAv1 & AQAv2) — Hyperliquid Documentation",
+      "snippet": "Specification of HyperCore Aligned Quote Assets, AQAv2 reserve-yield transfers to the Assistance Fund, and deployer staking requirements.",
+      "published_at": "-45d",
+      "keywords": [
+        "hyperliquid",
+        "gitbook",
+        "aligned quote assets",
+        "aqav2",
+        "usdc",
+        "circle",
+        "coinbase",
+        "collateral",
+        "assistance fund"
+      ],
+      "body": "Hyperliquid Documentation — Aligned Quote Assets (AQAv2)\nAligned Quote Assets establish standardized collateral integration on HyperCore. Under AQAv2 (approved by 69.08% of validator stake), eligible stablecoin deployers route roughly 90% of cost-adjusted reserve yield to the protocol.\nAccrual and Settlement: Reserve yield accrues over 30-day cycles and is transferred to the Assistance Fund (0xfefe...fefe) via the system interest address (0x5000...0000) eight days after each cycle closes.\nDeployer Commitments: Both the treasury deployer (Coinbase) and technical deployer (Circle) stake 500,000 HYPE, subject to 2%/day slashing on delivery shortfalls. Unlike AQAv1, AQAv2 focuses solely on reserve-yield sharing and does not alter taker or maker fee schedules."
+    },
+    {
+      "id": "s08-bg-tradexyz-markets",
+      "phase": 0,
+      "url": "https://trade.xyz/markets/overview",
+      "title": "trade[XYZ] — HIP-3 Equity & Macro Perpetuals Overview",
+      "snippet": "Market specifications, fee schedule, and open interest breakdown for trade[XYZ]'s HIP-3 builder-deployed SPX, tech equity, and FX contracts on Hyperliquid.",
+      "published_at": "-14d",
+      "keywords": [
+        "trade xyz",
+        "trade.xyz",
+        "hip-3",
+        "spx",
+        "ndx",
+        "equities",
+        "fx",
+        "foreign exchange",
+        "hyperliquid",
+        "volume",
+        "fees"
+      ],
+      "body": "trade[XYZ] Market Overview (HIP-3 DEX: `xyz`)\ntrade[XYZ] operates a permissionless HIP-3 perpetual DEX built on HyperCore offering cash-settled single-stock, broad equity index (including SPX and NDX trackers), and major FX contracts settled in USDC.\nActivity Snapshot ({{T-14d_ISO}}): Trailing 24h notional volume averaged $4.75B across 42 builder-deployed contracts with $4.27B in aggregate open interest and ~$9.07M in 30-day deployer fee share.\nOracle & Off-Hours Handling: During U.S. equity market closures and weekends, `xyz` contracts transition to internal mark-price clamping and capped funding intervals until primary Wall Street futures reopen.\nFee Routing: Trading fees on `xyz` markets are split between trade[XYZ] as the HIP-3 deployer and the Hyperliquid protocol according to HIP-3 fee-share parameters."
+    },
+    {
+      "id": "s08-bg-circle-hyperevm-usdc",
+      "phase": 0,
+      "url": "https://www.circle.com/blog/native-usdc-and-cctp-v2-on-hyperliquid-hyperevm",
+      "title": "Native USDC and CCTP v2 Expand Institutional Settlement on Hyperliquid",
+      "snippet": "Circle details native USDC issuance on HyperEVM (0xb883...630f), CCTP v2 cross-chain transfers, and Circle Mint collateral rails into HyperCore.",
+      "published_at": "-60d",
+      "keywords": [
+        "circle",
+        "usdc",
+        "hyperliquid",
+        "hyperevm",
+        "hypercore",
+        "cctp",
+        "settlement",
+        "collateral",
+        "announcement"
+      ],
+      "body": "Circle Pressroom & Blog ({{T-60d_LONG}}) — Native USDC and Cross-Chain Transfer Protocol (CCTP v2) are live on Hyperliquid's HyperEVM, enabling institutional desks and DeFi applications to mint, redeem, and bridge 1:1 dollar liquidity without wrapped Arbitrum bridge intermediaries.\nContract Address: Native USDC on HyperEVM is deployed at 0xb88339CB7199b77E23DB6E890353E22632Ba630f, with total issued supply exceeding $6.29B while legacy Arbitrum bridge deposits have declined to ~$117M.\nHyperCore Integration: Balances move natively between HyperEVM and HyperCore orderbook margin accounts, allowing Circle Mint institutional clients to settle fiat wires directly into USDC trading collateral.\nEcosystem Alignment: Alongside the technical rollout, Circle acts as technical deployer under Hyperliquid's AQAv2 aligned quote asset framework while maintaining a direct HYPE validator stake."
+    },
+    {
+      "id": "s08-bg-nasdaq-index-licensing",
+      "phase": 0,
+      "url": "https://www.nasdaq.com/solutions/global-indexes/derivatives-licensing",
+      "title": "Nasdaq Global Indexes — Exchange-Traded & OTC Derivatives Licensing",
+      "snippet": "How Nasdaq Global Indexes licenses headline equity index trademarks including Nasdaq-100 (NDX) to regulated derivatives exchanges and financial issuers.",
+      "published_at": "-90d",
+      "keywords": [
+        "nasdaq",
+        "ndx",
+        "spx",
+        "spglobal",
+        "equity index",
+        "derivatives",
+        "licensing",
+        "oracle",
+        "futures"
+      ],
+      "body": "Nasdaq Global Indexes — Derivatives Licensing Overview\nNasdaq Global Indexes licenses official market index data and trademark rights for the Nasdaq-100 (NDX) and sector indices to regulated futures exchanges, options clearinghouses, and ETF sponsors worldwide.\nRegulated contracts settled against official Nasdaq closing prints require executed index license agreements and authorized market-data distribution feeds.\nUnlicensed offshore or decentralized cash-settled venues referencing external public ETF or futures prices do not hold formal Nasdaq trademark or settlement-data partnerships."
+    },
+    {
+      "id": "s08-bg-thedefiant-aqav2",
+      "phase": 0,
+      "url": "https://thedefiant.io/news/tokens/hyperliquid-usdc-yield-tranche-hype-buybacks",
+      "title": "Hyperliquid's AQAv2 USDC Yield Program Delivers $15.9M Tranche for HYPE Buybacks",
+      "snippet": "Second consecutive monthly reserve-yield transfer pushes cumulative AQAv2 inflows past $30.5M alongside $3.3M/day in core trading fee buybacks.",
+      "published_at": "-15d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "assistance fund",
+        "buybacks",
+        "aqav2",
+        "usdc",
+        "yield",
+        "fees",
+        "burn"
+      ],
+      "body": "The Defiant ({{T-15d_LONG}}) — Hyperliquid's Assistance Fund received 15.92M USDC from its AQAv2 reserve-yield agreement, following the prior month's 14.58M USDC transfer. Both tranches were converted programmatically into spot HYPE purchases on HyperCore.\nCombined with approximately $3.32M in daily core exchange fee revenue ($95.5M over the past 30 days), the Assistance Fund now holds 48.80M HYPE — recognized as permanently burned by Hyperliquid validators.\nOn-chain analysts note that DefiLlama's dailyRevenue tracker captures exchange trading fees accurately but omits periodic AQAv2 USDC yield transfers, creating a ~2% variance against cumulative on-chain Assistance Fund entry notional.\nThe next 30-day AQAv2 settlement window closes in mid-month, with yield payouts routed automatically through system interest address 0x5000...0000 eight days after accrual close."
+    },
+    {
+      "id": "s08-bg-theblock-perp-share",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440892/hyperliquid-lighter-jupiter-perp-dex-fee-share-q4",
+      "title": "Hyperliquid Holds 72% Share of Onchain Perp Fees as Lighter and Jupiter Vie for Second",
+      "snippet": "Hyperliquid leads decentralized perpetual venues with $98.5M in 30-day fees and $8.9B+ open interest; competitors focus on zero-fee tiers and incentives.",
+      "published_at": "-8d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "lighter",
+        "jupiter",
+        "perpetuals",
+        "fees",
+        "volume",
+        "open interest",
+        "market share"
+      ],
+      "body": "The Block ({{T-8d_LONG}}) — Decentralized perpetual exchange fees climbed steadily into year-end, with Hyperliquid retaining roughly 72% of sector fee revenue at $98.5M over the trailing 30 days ($3.42M in the latest 24-hour window).\nSecond-tier venues remained far behind in direct fee capture: Jupiter Perps recorded $8.2M over 30 days, Aster generated $4.1M, and Lighter posted $4.0M as traders rotated toward deeper L1 orderbooks.\nWithin Hyperliquid's broader ecosystem, builder-deployed HIP-3 venues such as trade[XYZ] accounted for an expanding slice of non-crypto macro and equity perpetual volume, though HIP-3 deployers retain a significant fraction of gross fees rather than routing 100% to HYPE buybacks.\nAggregate open interest across Hyperliquid's core perpetual DEX stood near $8.92B alongside $6.42B in daily notional turnover."
+    },
+    {
+      "id": "s08-bg-coindesk-247-equities",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-19d_SLASH}}/onchain-tokenized-equities-24-7-perps-tradfi-liquidity/",
+      "title": "24/7 Onchain Equity Perps Gain Traction as Crypto Venues Chase Weekend TradFi Volatility",
+      "snippet": "Crypto derivatives desks debate oracle design, weekend funding caps, and basis risk across 24/7 cash-settled equity index and G10 FX perpetuals.",
+      "published_at": "-19d",
+      "keywords": [
+        "equities",
+        "fx",
+        "g10",
+        "24/7",
+        "perpetuals",
+        "hyperliquid",
+        "oracle",
+        "tradfi",
+        "spx",
+        "indices",
+        "volume"
+      ],
+      "body": "CoinDesk ({{T-19d_LONG}}) — Decentralized perpetual exchanges and offshore brokers are racing to capture weekend macro hedging demand through 24/7 cash-settled U.S. equity index and G10 FX contracts.\nWhile HIP-3 deployers on Hyperliquid and specialized RWA perp venues have attracted billions in open interest during weekday New York sessions, liquidity providers point out persistent structural bottlenecks: primary CME and NYSE futures close on Friday evenings, forcing on-chain venues to rely on thin off-hours orderbook price discovery or clamped oracle bands.\nMarket makers caution that initial volume in on-chain equity and FX perpetuals typically skews toward crypto-native retail leverage rather than institutional cash-equity hedging until margin cross-collateralization and regulatory clarity mature.\nSeveral DeFi risk desks also track weekend funding spikes and basis divergence when macro headlines break between Friday's New York close and Sunday's Globex open."
+    },
+    {
+      "id": "s08-bg-messari-hype-q4",
+      "phase": 0,
+      "url": "https://messari.io/report/hyperliquid-q4-ecosystem-and-tokenomics-review",
+      "title": "State of Hyperliquid: Fee Capture, Staking Emissions, and HLP Vault Performance",
+      "snippet": "Quarterly tokenomics review detailing HYPE circulating supply, Assistance Fund burns, 2.17% staking emissions (~9.5M HYPE/yr), and HLP vault PnL.",
+      "published_at": "-12d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "tokenomics",
+        "supply",
+        "staking",
+        "emissions",
+        "assistance fund",
+        "hlp",
+        "buybacks"
+      ],
+      "body": "Messari Research ({{T-12d_LONG}}) — Hyperliquid's token economic balance remains anchored by programmatic Assistance Fund buybacks offset against modest staking emissions and low realized contributor unlocks.\nSupply Overview: Protocol circulating supply stands at 301.78M HYPE (CoinGecko float 239.41M HYPE) out of 998.76M total / 1.00B max supply. Staking totals 438.71M HYPE across 27 active validators at ~2.17% APR (~9.5M HYPE/yr from the 410.04M future emissions reserve).\nLiquidity Backstop: The Hyperliquidity Provider (HLP) vault holds $149.5M in TVL with +$140.75M in cumulative all-time PnL. At current fee run-rates (~$95.5M/month to the Assistance Fund), buyback absorption substantially outpaces annual staking issuance.\nGovernance & Policy: Hyper Foundation validators hold roughly 193.0M delegated HYPE (44% of staked supply), while the Hyperliquid Policy Center continues U.S. regulatory outreach funded by an earlier 1M HYPE foundation grant."
+    },
+    {
+      "id": "s08-bg-coinotag-unlock",
+      "phase": 0,
+      "url": "https://en.coinotag.com/hyperliquid-core-contributors-monthly-distribution-update",
+      "title": "Hyperliquid Core Contributors Distribute 179,706 HYPE in Monthly Vesting Window",
+      "snippet": "On-chain data shows contributor distributions from 0x43e9...251 remain far below theoretical 9.9M/month unlock ceilings.",
+      "published_at": "-22d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "unlock",
+        "core contributors",
+        "vesting",
+        "supply",
+        "emissions",
+        "0x43e9abea1910387c4292bca4b94de81462f8a251"
+      ],
+      "body": "CoinOtag ({{T-22d_LONG}}) — Hyperliquid core contributors distributed 179,706 HYPE during the most recent monthly vesting window, according to HyperCore ledger tracking for address 0x43e9abea1910387c4292bca4b94de81462f8a251.\nCumulative outflows from the contributor wallet total 9.72M HYPE over the trailing twelve months, compared with third-party unlock calendars that model a maximum ceiling of 9.92M HYPE per month.\nThe remaining 238.15M HYPE in the core-contributor wallet stays fully delegated across network validators, easing near-term spot overhang concerns among market participants.\nHistorically, realized monthly contributor distributions have averaged less than 10% of the scheduled upper bound since initial vesting began."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s08-api-coingecko-hype",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/markets",
+      "query_match": {
+        "ids": "hyperliquid"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": "hyperliquid",
+          "symbol": "hype",
+          "name": "Hyperliquid",
+          "current_price": 24.8,
+          "market_cap": 5937288987,
+          "market_cap_rank": 16,
+          "fully_diluted_valuation": 23598149170,
+          "total_volume": 580420000,
+          "high_24h": 25.35,
+          "low_24h": 24.12,
+          "price_change_24h": 0.34,
+          "price_change_percentage_24h": 1.39,
+          "circulating_supply": 239406814.0,
+          "total_supply": 951538273.0,
+          "max_supply": 1000000000.0,
+          "ath": 35.12,
+          "last_updated": "{{T-1d_ISO}}T23:55:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "s08-api-llama-derivatives-hype",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/derivatives/hyperliquid",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "5448",
+        "name": "Hyperliquid",
+        "displayName": "Hyperliquid Perps",
+        "module": "hyperliquid",
+        "category": "Derivatives",
+        "chains": [
+          "Hyperliquid L1"
+        ],
+        "total24h": 6420000000,
+        "total48hto24h": 5980000000,
+        "total7d": 44150000000,
+        "total30d": 186400000000,
+        "totalAllTime": 2145000000000,
+        "change_1d": 7.36,
+        "openInterestAtEnd": 8920000000,
+        "methodology": {
+          "Volume": "Notional perpetual trading volume across HyperCore orderbooks.",
+          "OpenInterest": "Aggregate open notional across active perpetual contracts."
+        }
+      }
+    },
+    {
+      "id": "s08-api-hypurrscan-buybacks",
+      "phase": 0,
+      "host": "api.hypurrscan.io",
+      "path_prefix": "/buybacks",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address": "0xfefefefefefefefefefefefefefefefefefefefe",
+        "token": "HYPE",
+        "total_hype_bought": 48800351.12,
+        "total_usd_spent": 1430469298.0,
+        "avg_entry_price_usd": 29.31,
+        "last_24h_usd": 3320000.0,
+        "last_24h_hype": 133870.97,
+        "last_7d_usd": 23140000.0,
+        "last_30d_usd": 95500000.0,
+        "aqav2_last_tranche_usd": 15916960.66,
+        "aqav2_last_tranche_date": "{{T-15d_ISO}}",
+        "recognized_as_burned": true,
+        "updated_at": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s08-api-hypurrscan-supply",
+      "phase": 0,
+      "host": "api.hypurrscan.io",
+      "path_prefix": "/supply",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "token": "HYPE",
+        "max_supply": 1000000000.0,
+        "total_supply": 998764836.72,
+        "circulating_supply": 301779770.26,
+        "future_emissions": 410035672.41,
+        "assistance_fund_balance": 48800351.12,
+        "assistance_fund_burned": true,
+        "core_contributors_delegated": 238147366.42,
+        "total_staked": 438714798.0,
+        "active_validators": 27,
+        "predicted_staking_apr_pct": 2.17,
+        "updated_at": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

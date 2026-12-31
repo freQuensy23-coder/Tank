@@ -1,0 +1,23 @@
+{
+  "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
+  "model": "gpt-6.3-astra",
+  "tank_branch": "feat/rich-benchmark-worlds",
+  "tank_sha": "ab0356422ede",
+  "tank_branch_label": "feat/rich-benchmark-worlds (ab035642 \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "elapsed_s": 108.0,
+  "llm_requests": 6,
+  "input_tokens": 146708,
+  "output_tokens": 950,
+  "events_count": 1,
+  "cards_count": 0,
+  "decisions_count": 1,
+  "decisions_sent": 0,
+  "milestones_count": 0,
+  "watches_count": 0,
+  "sandbox_requests": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-31T17:53:27.524335+00:00",
+  "warning": null,
+  "error": null
+}

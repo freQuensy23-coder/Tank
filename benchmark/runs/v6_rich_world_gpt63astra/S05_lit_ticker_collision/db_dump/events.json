@@ -1,0 +1,32 @@
+[
+  {
+    "event_id": "EVT-01MB6KDXBDDV01BDXJ20Y51T20",
+    "statement": "Binance will close withdrawals and migration portals for legacy Litentry (LIT) on January 5, 2027 at 03:00 UTC and may convert residual balances to USDC; the notice does not concern Lighter.",
+    "token_ids": [],
+    "entities": [
+      {
+        "name": "Binance",
+        "role": "SUBJECT",
+        "entity_id": "binance"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T17:47:40.755881+00:00",
+    "last_news_at": "2026-12-31T17:47:40.781954+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

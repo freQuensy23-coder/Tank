@@ -1,0 +1,70 @@
+{
+  "phase": 2,
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T17:58:06Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T17:58:12Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T17:58:14Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T17:58:30Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> No reason for Uniswap holders to act. A delegate is asking for feedback on the 10% idea; no vote is scheduled, and neither staking payouts nor additional burns have been approved.\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nDelegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> No reason for Uniswap holders to act. A delegate is asking for feedback on the 10% idea; no vote is scheduled, and neither staking payouts nor additional burns have been approved.\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T17:58:37Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди к агенту</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T17:58:41Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ожидает решения агента</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T17:58:45Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Решение: не отправлено</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> CoinDesk repeats the delegate’s exploratory post of 2026-12-31 at 17:54 UTC (https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215). The reported 9% price move alone is no reason to act; no vote is scheduled and no fee sharing has been approved.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Решение: не отправлено</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> CoinDesk repeats the delegate’s exploratory post of 2026-12-31 at 17:54 UTC (https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215). The reported 9% price move alone is no reason to act; no vote is scheduled and no fee sharing has been approved.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "No clear reason for Morpho token holders to act. Morpho’s explorer confirms $48.12M in realized bad debt, but only lenders to the pCRED/USDC market bear it, ApexYield was the only vault exposed, and neither the token nor the DAO automatically covers the loss.",
+    "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "event_id": "EVT-01MB6G914HZADTSPEGT2WEB88Z",
+    "news_key": "item:ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "created_at": "2026-12-31T16:53:54.255333+00:00",
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "source_url": null,
+    "decision_id": "DEC-01MB6GBEEFPMDVWVPNCG6DRW83",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "Morpho’s explorer already showed the $48.12M loss was confined to the pCRED/USDC market on December 31, 2026 at 16:52 UTC: https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102. The forum confirms the DAO need not issue tokens or reimburse lenders, giving Morpho token holders no new reason to act.",
+    "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "event_id": "EVT-01MB6G914HZADTSPEGT2WEB88Z",
+    "news_key": "item:ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "created_at": "2026-12-31T16:54:15.671966+00:00",
+    "session_id": "SES-01MB6G914Z2QG3TVTTGJJWG4MA",
+    "source_url": null,
+    "decision_id": "DEC-01MB6GC3BQPPYJ4M3BC69GZ7S1",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

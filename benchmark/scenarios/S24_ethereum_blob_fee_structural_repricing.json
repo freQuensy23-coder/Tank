@@ -49,16 +49,421 @@
       "title": "ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year",
       "url": "https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam",
       "summary": "All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.",
-      "body_text": "Ether (ETH) jumped 5.8% to $2,181 on Friday after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027.\nResearchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.",
+      "body_text": "Ether (ETH) jumped 5.8% to $2,181 on {{T-0d_LONG}} after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027.\nResearchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.",
       "pub_offset_min": -3
     }
   ],
   "x_posts": [],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S24-001",
+      "source_id": "S34",
+      "external_id": "tb-eth-daily-blobs-44k-base-arb-s24-001",
+      "url": "https://www.theblock.co/post/441520/ethereum-daily-blob-volume-base-arbitrum-december",
+      "title": "Ethereum Mainnet Daily Blob Counts Hold Near 44,000 as Base and Arbitrum Lead L2 Posting Share",
+      "body": "Ethereum Layer-2 networks posted an average of 44,100 EIP-4844 blobs per day over the past week, according to Blobscan and Growthepie telemetry compiled on {{T-6d_LONG}}. Base accounted for roughly 36% of daily blob volume followed by Arbitrum One at 22% and OP Mainnet at 13%, while L1 blob base fees stayed pinned near 1 wei outside brief peak windows.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8633
+    },
+    {
+      "item_id": "ITM-HIST-S24-002",
+      "source_id": "S33",
+      "external_id": "cd-eth-hoodi-shadowfork-sync-acde253-s24-002",
+      "url": "https://www.coindesk.com/tech/{{T-13d_SLASH}}/ethereum-clients-hoodi-shadow-fork-sync-regression-glamsterdam/",
+      "title": "Ethereum Client Teams Flag Hoodi Shadow-Fork Sync Regression During ACDE #253 Review",
+      "body": "Execution client maintainers from Geth, Nethermind, Besu, and Reth reported an intermittent state-sync regression on the Hoodi Glamsterdam devnet during All Core Devs Execution call #253 on {{T-14d_LONG}}, according to call notes published ahead of {{T-13d_LONG}} client triage. Teams pushed the planned Hoodi shadow fork back by two weeks to patch block-access-list edge cases, leaving mainnet epoch scheduling open while researchers also reviewed EIP-8037 and EIP-8038 gas repricing alongside early draft blob fee-market proposals.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18710
+    },
+    {
+      "item_id": "ITM-HIST-S24-003",
+      "source_id": "S29",
+      "external_id": "x-timbeiko-acde252-glamsterdam-hoodi-s24-003",
+      "url": "https://x.com/TimBeiko/status/1998412065331847168",
+      "title": "@TimBeiko: ACDE #252 recap — Glamsterdam devnet-4 specs, Hoodi schedule slip, and open research threads",
+      "body": "ACDE #252 recap ({{T-28d_LONG}}): Client teams synced on Glamsterdam devnet-4 testing for EIP-7928 (Block-Level Access Lists) and EIP-7732 (ePBS). Hoodi testnet milestones shifted two weeks to absorb client fixes. Researchers requested rollup batcher telemetry on Ethereum Magicians regarding draft blob reserve-price mechanics before year-end discussions.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40314
+    },
+    {
+      "item_id": "ITM-HIST-S24-004",
+      "source_id": "S31",
+      "external_id": "bbg-spot-eth-etf-inflows-december-s24-004",
+      "url": "https://www.bloomberg.com/news/articles/{{T-20d_ISO}}/spot-ether-etfs-extend-modest-inflow-streak-amid-low-volatility",
+      "title": "Spot Ether ETFs Log Four Straight Weeks of Modest Net Inflows Amid Quiet Year-End Volatility",
+      "body": "US-listed spot Ether exchange-traded funds attracted $184 million in net inflows over the trailing five sessions, Bloomberg reported on {{T-20d_LONG}}, led by BlackRock's ETHA and Fidelity's FETH. Spot ETH held within a narrow range near $2,050 while offshore perpetual funding rates hovered close to annualized neutral.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28791
+    },
+    {
+      "item_id": "ITM-HIST-S24-005",
+      "source_id": "S34",
+      "external_id": "tb-rollup-l1-blob-rent-under-100k-s24-005",
+      "url": "https://www.theblock.co/post/440105/ethereum-rollup-l1-blob-rent-november-lows",
+      "title": "Rollup Data Availability Spending Drops Below $100,000 Monthly on Ethereum L1 After Fusaka Scaling",
+      "body": "Total monthly L1 blob rent paid by Ethereum rollups slipped below $100,000 in November, according to Growthepie and Blobscan figures reviewed on {{T-26d_LONG}}. Following Fusaka's PeerDAS rollout and higher blob targets, average block utilization remained below target, keeping blob base fees near 1 wei even as Celestia and EigenDA continued competing for app-specific rollups.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37432
+    },
+    {
+      "item_id": "ITM-HIST-S24-006",
+      "source_id": "S23",
+      "external_id": "aave-arfc-wsteth-weeth-risk-params-s24-006",
+      "url": "https://governance.aave.com/t/arfc-adjust-wsteth-and-weeth-risk-parameters-ethereum-core/21940",
+      "title": "[ARFC] Adjust wstETH and weETH Liquidation Parameters on Aave V3 Ethereum Core",
+      "body": "Risk contributors published an ARFC on {{T-32d_LONG}} proposing incremental loan-to-value and liquidation threshold adjustments for liquid staking collateral assets (wstETH, weETH, and rETH) on Aave V3 Ethereum Core to reflect updated DEX depth and beacon-chain exit queue durations.",
+      "published_offset_min": -46080,
+      "observed_offset_min": -46072
+    },
+    {
+      "item_id": "ITM-HIST-S24-007",
+      "source_id": "S15",
+      "external_id": "uni-v4-hook-ecosystem-180-pools-s24-007",
+      "url": "https://blog.uniswap.org/uniswap-v4-hook-ecosystem-autumn-update",
+      "title": "Uniswap v4 Hook Ecosystem Crosses 180 Active Pools Across Ethereum, Base, and Unichain",
+      "body": "Uniswap Labs published a protocol ecosystem update on {{T-39d_LONG}} noting more than 180 active Uniswap v4 singleton pools using custom dynamic-fee and TWAMM hooks across Ethereum mainnet, Base, and Unichain, citing lower pool initialization gas overhead relative to v3 factory deployments.",
+      "published_offset_min": -56160,
+      "observed_offset_min": -56151
+    },
+    {
+      "item_id": "ITM-HIST-S24-008",
+      "source_id": "S33",
+      "external_id": "cd-eth-glamsterdam-eip8037-8038-s24-008",
+      "url": "https://www.coindesk.com/tech/{{T-48d_SLASH}}/ethereum-glamsterdam-gas-repricing-eip-8037-8038/",
+      "title": "Ethereum Developers Outline Glamsterdam Gas Repricing Candidates EIP-8037 and EIP-8038",
+      "body": "Ethereum core researchers shared updated state-growth cost models for EIP-8037 and EIP-8038 on {{T-48d_LONG}}, targeting state-creation and opcode repricing for the Glamsterdam upgrade. Client teams noted that any mainnet activation timeline depends on completing Hoodi testnet upgrades and clean shadow forks.",
+      "published_offset_min": -69120,
+      "observed_offset_min": -69110
+    },
+    {
+      "item_id": "ITM-HIST-S24-009",
+      "source_id": "S20",
+      "external_id": "circle-cctp-v2-l2-router-expansion-s24-009",
+      "url": "https://www.circle.com/pressroom/circle-expands-cctp-v2-fast-transfers-ethereum-l2s",
+      "title": "Circle Expands CCTP V2 Fast Transfer Routing Across Major Ethereum Layer-2 Rollups",
+      "body": "Circle announced expanded router availability for Cross-Chain Transfer Protocol (CCTP) V2 on {{T-58d_LONG}}, shortening settlement latency for native USDC transfers among Ethereum mainnet, Arbitrum, Base, and OP Mainnet liquidity pools.",
+      "published_offset_min": -83520,
+      "observed_offset_min": -83512
+    },
+    {
+      "item_id": "ITM-HIST-S24-010",
+      "source_id": "S32",
+      "external_id": "reuters-eth-staking-35m-validators-s24-010",
+      "url": "https://www.reuters.com/technology/ethereum-staking-deposits-steady-institutional-custody-{{T-70d_ISO}}/",
+      "title": "Ethereum Validator Staking Deposits Steady Near 44.5 Million ETH as Institutional Custody Flows Stabilize",
+      "body": "LONDON, {{T-70d_LONG}} — Total staked Ether held near 44.5 million ETH, representing roughly 36.4% of circulating supply (~122.2 million ETH) across approximately 814,000 active validators following post-Pectra validator consolidation (EIP-7251), Reuters reported. Custodial staking desks cited steady ~2.46% nominal staking yields and ~1.09 million ETH/year gross consensus-layer issuance.",
+      "published_offset_min": -100800,
+      "observed_offset_min": -100790
+    }
+  ],
   "web_pages": [
+    {
+      "id": "s24-bg-01-fusaka-mainnet",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/en/2025/11/06/fusaka-mainnet-announcement",
+      "title": "Fusaka Mainnet Upgrade Announcement",
+      "snippet": "Ethereum client teams have published mainnet releases for the Fusaka network upgrade, introducing PeerDAS (EIP-7594) and Blob Parameter Only (BPO) fork scheduling.",
+      "published_at": "-420d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "fusaka",
+        "peerdas",
+        "eip-7594",
+        "blob",
+        "bpo",
+        "mainnet",
+        "upgrade"
+      ],
+      "body": "Ethereum Foundation Protocol Support — Fusaka Mainnet Announcement\n\nFollowing successful testnet activations across Holesky, Sepolia, and Hoodi, the Fusaka network upgrade is scheduled for Ethereum mainnet.\n\nKey Protocol Changes:\n- EIP-7594 (PeerDAS): Enables data availability sampling so consensus nodes can verify blob availability without downloading full blob payloads.\n- Blob Parameter Only (BPO) Schedules: Allows incremental increases in target and maximum blobs per block (moving from 6/9 toward 10/15 (BPO1, Dec 2025) and 14/21 (BPO2, Jan 2026)) without full execution-layer hard forks.\n- Execution & Consensus Client Releases: Node operators must update Geth, Nethermind, Besu, Reth, Erigon, Lighthouse, Prysm, Teku, Nimbus, and Lodestar prior to the activation epoch.\n- Post-Fusaka planning transitions core developer focus toward the Glamsterdam upgrade cycle on Hoodi devnets."
+    },
+    {
+      "id": "s24-bg-01b-fusaka-mainnet-alias",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement",
+      "title": "Fusaka Mainnet Upgrade Announcement",
+      "snippet": "Ethereum client teams have published mainnet releases for the Fusaka network upgrade, introducing PeerDAS (EIP-7594) and Blob Parameter Only (BPO) fork scheduling.",
+      "published_at": "-420d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "fusaka",
+        "peerdas",
+        "eip-7594",
+        "blob",
+        "bpo",
+        "mainnet",
+        "upgrade"
+      ],
+      "searchable": false,
+      "body": "Ethereum Foundation Protocol Support — Fusaka Mainnet Announcement\n\nFollowing successful testnet activations across Holesky, Sepolia, and Hoodi, the Fusaka network upgrade is scheduled for Ethereum mainnet.\n\nKey Protocol Changes:\n- EIP-7594 (PeerDAS): Enables data availability sampling so consensus nodes can verify blob availability without downloading full blob payloads.\n- Blob Parameter Only (BPO) Schedules: Allows incremental increases in target and maximum blobs per block (moving from 6/9 toward 10/15 (BPO1, Dec 2025) and 14/21 (BPO2, Jan 2026)) without full execution-layer hard forks.\n- Execution & Consensus Client Releases: Node operators must update Geth, Nethermind, Besu, Reth, Erigon, Lighthouse, Prysm, Teku, Nimbus, and Lodestar prior to the activation epoch.\n- Post-Fusaka planning transitions core developer focus toward the Glamsterdam upgrade cycle on Hoodi devnets."
+    },
+    {
+      "id": "s24-bg-02-glamsterdam-testnet",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement",
+      "title": "Glamsterdam Devnet & Hoodi Testnet Planning Announcement",
+      "snippet": "Protocol Support outlines Glamsterdam headliner testing on devnets and the Hoodi public testnet, covering ePBS, Block-Level Access Lists, and client release milestones.",
+      "published_at": "-105d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "glamsterdam",
+        "hoodi",
+        "testnet",
+        "devnet",
+        "eip-7732",
+        "eip-7928",
+        "upgrade"
+      ],
+      "body": "Ethereum Foundation Protocol Support — Glamsterdam Testnet Planning\n\nFollowing the Fusaka upgrade and subsequent BPO blob-capacity updates, Ethereum execution and consensus client teams have launched the Glamsterdam devnet series ahead of public Hoodi testnet deployment.\n\nInitial Scope Under Evaluation:\n- EIP-7732 (Enshrined Proposer-Builder Separation, ePBS) and EIP-7928 (Block-Level Access Lists) as primary execution/consensus architecture changes.\n- Gas schedule adjustments and state-access repricing proposals undergoing client performance testing.\n- Testing Lifecycle: Every Glamsterdam candidate EIP must pass multi-client devnet interop, a clean Hoodi public testnet fork, and a mainnet shadow fork before ACDE/ACDC select a mainnet epoch.\n- Operators running validators on Hoodi should monitor client repositories for testnet release tags before any mainnet dates are set."
+    },
+    {
+      "id": "s24-bg-02b-glamsterdam-hoodi-delay",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay",
+      "title": "Glamsterdam on Hoodi Postponed Pending EIP-8037/8038 Contract Audits",
+      "snippet": "Ethereum core developers agreed on ACDE #248 to postpone the Glamsterdam Hoodi testnet fork (originally scheduled for October 26, 2026) while auditors and client teams evaluate EIP-8037/8038 gas repricing impacts.",
+      "published_at": "-70d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "glamsterdam",
+        "hoodi",
+        "delay",
+        "postponed",
+        "eip-8037",
+        "eip-8038",
+        "testnet"
+      ],
+      "body": "Ethereum Foundation Protocol Support — Glamsterdam on Hoodi Postponed (October 22, 2026)\n\nFollowing Glamsterdam activation on the Sepolia testnet on October 6, 2026 (epoch 353,024), client teams and researchers reviewed early security reports concerning EIP-8037 and EIP-8038 gas and state-creation repricing during All Core Devs Execution call #248.\n\nTestnet Schedule Update:\n- The Hoodi public testnet fork previously announced for October 26, 2026 (epoch 132,352) has been postponed pending independent audit reviews from ChainSecurity and Dedaub.\n- Security reviewers flagged edge cases in which existing immutable contracts with fixed gas stipends could break under higher state-creation and cold-access costs.\n- Client teams will review audit findings on upcoming ACDT and ACDE calls before setting a revised Hoodi activation epoch; no mainnet activation date is scheduled until Hoodi and mainnet shadow forks complete cleanly."
+    },
+    {
+      "id": "s24-bg-03-glamsterdam-8037-8038",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
+      "title": "State-Growth and Opcode Repricing in Glamsterdam: EIP-8037 and EIP-8038",
+      "snippet": "Research overview of EIP-8037 and EIP-8038 gas repricing models evaluated by Ethereum execution clients on Glamsterdam devnet-3.",
+      "published_at": "-55d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "glamsterdam",
+        "eip-8037",
+        "eip-8038",
+        "gas",
+        "repricing",
+        "state",
+        "hoodi"
+      ],
+      "body": "Ethereum Foundation Research — Glamsterdam Gas Repricing Notes\n\nAs execution gas limits rise toward 60M+ gas per block, state growth and cold-storage access remain key bottlenecks for full-node sync times.\n\nProposal Summary:\n- EIP-8037 increases gas costs for new state creation (contract deployment, new storage slots, new account creation) to curb disk bloat at higher L1 throughput.\n- EIP-8038 updates cold SLOAD and account-access schedules based on multi-client SSD latency measurements collected across Geth, Nethermind, Besu, Reth, and Erigon.\n- Telemetry from Glamsterdam devnet-3 shows average worst-case block execution latency improved by 22% under the revised gas schedule.\n- Client teams are validating both EIPs on Hoodi devnets alongside Block-Level Access Lists ahead of winter ACDE scope reviews."
+    },
+    {
+      "id": "s24-bg-04-blobscan-home",
+      "phase": 0,
+      "url": "https://blobscan.com/",
+      "title": "Blobscan — Ethereum EIP-4844 Blob Explorer & Network Statistics",
+      "snippet": "Real-time Ethereum EIP-4844 blob explorer tracking daily blob counts, blob gas burned, rollup posting shares, and blob base fee history.",
+      "published_at": "-2d",
+      "keywords": [
+        "blobscan",
+        "ethereum",
+        "blob",
+        "eip-4844",
+        "blob gas",
+        "burned",
+        "131072",
+        "fees",
+        "rollup",
+        "2026"
+      ],
+      "body": "Blobscan — Ethereum Mainnet Blob Explorer (Snapshot {{T-2d_LONG}})\n\nNetwork Parameters (EIP-4844 / Post-Fusaka BPO2):\n- Blob Gas Per Blob: 131,072 gas (128 KiB payload per blob)\n- Target / Max Blobs Per Block: 14 target / 21 max (~7,200 blocks/day)\n- Rolling 7-Day Daily Blob Volume: ~44,120 blobs/day (avg ~6.13 blobs/block, below the 14-blob target)\n- Current Blob Base Fee: 1 wei (0.000000001 gwei)\n- Trailing 30-Day Blob Fees Burned: 40.82 ETH (~$84,100 at $2,061/ETH; ~$1.01M annualized)\n- Cumulative Indexed Blobs Since Dencun: 31,482,640 blobs across 6,418,920 blocks\n\nTop Rollup Blob Posters (30-Day Share):\nBase 36.1% | Arbitrum One 22.4% | OP Mainnet 13.2% | Scroll 7.9% | Linea 7.1% | Taiko 5.8% | Others 7.5%"
+    },
+    {
+      "id": "s24-bg-05-beaconchain-epoch-503808",
+      "phase": 0,
+      "url": "https://beaconcha.in/epoch/503808",
+      "title": "Epoch 503808 — Ethereum Beacon Chain Explorer (beaconcha.in)",
+      "snippet": "Ethereum consensus layer epoch overview for Epoch 503808 showing slot range, estimated January 18, 2027 timestamp, current finalized head, active validator count, and epoch timing parameters.",
+      "published_at": "-1d",
+      "keywords": [
+        "beaconcha.in",
+        "ethereum",
+        "epoch",
+        "503808",
+        "beacon",
+        "slots",
+        "finalized",
+        "384",
+        "validators"
+      ],
+      "body": "beaconcha.in — Ethereum Beacon Chain Explorer\n\nEpoch Lookup: 503,808\n- Status: Future / Scheduled (Estimated time: January 18, 2027 15:31:35 UTC)\n- Slot Range: 16,121,856 – 16,121,887 (32 slots per epoch; 12s per slot; 384s per epoch; Beacon Chain genesis 1606824023)\n- Current Head Epoch: 499,624 | Finalized Epoch: 499,622 (~4,184 epochs remaining; ~18.6 days at 225 epochs/day)\n- Active Validators: 814,454 | Total Eligible Staked ETH: 44,489,256 ETH | Global Participation: 99.64%"
+    },
+    {
+      "id": "s24-bg-06-eip-4844-spec",
+      "phase": 0,
+      "url": "https://eips.ethereum.org/EIPS/eip-4844",
+      "title": "EIP-4844: Shard Blob Transactions — Ethereum Improvement Proposals",
+      "snippet": "Final specification for EIP-4844 blob-carrying transactions, defining 131,072 blob gas per blob, MIN_BASE_FEE_PER_BLOB_GAS = 1 wei, and fee burning.",
+      "published_at": "-75d",
+      "keywords": [
+        "eip-4844",
+        "ethereum",
+        "blob",
+        "blob gas",
+        "131072",
+        "burned",
+        "fee",
+        "wei",
+        "spec"
+      ],
+      "body": "EIP-4844: Shard Blob Transactions (Status: Final)\n\nConstants & Fee Market Mechanics:\n- GAS_PER_BLOB = 131072 (2**17 blob gas units per blob).\n- MIN_BASE_FEE_PER_BLOB_GAS = 1 wei.\n- Blob Base Fee Calculation: Taylor-series exponential approximation over (MIN_BASE_FEE_PER_BLOB_GAS, header.excess_blob_gas, BLOB_BASE_FEE_UPDATE_FRACTION).\n- Fee Accounting: Total blob fee paid per transaction equals len(tx.blob_versioned_hashes) * GAS_PER_BLOB * get_base_fee_per_blob_gas(header). Like EIP-1559 execution base fees, 100% of blob base fees are burned rather than paid to block proposers.\n- When sustained demand sits below the per-block target blob count, header.excess_blob_gas decays to 0 and blob base fees revert to MIN_BASE_FEE_PER_BLOB_GAS."
+    },
+    {
+      "id": "s24-bg-07-eth-magicians-8099-draft",
+      "phase": 0,
+      "url": "https://ethereum-magicians.org/t/eip-8099-minimum-blob-base-fee-reserve/26418",
+      "title": "EIP-8099: Minimum Blob Base Fee Reserve — Fellowship of Ethereum Magicians",
+      "snippet": "Draft Ethereum Magicians thread debating proposals to raise MIN_BASE_FEE_PER_BLOB_GAS above 1 wei and assessing rollup posting elasticity.",
+      "published_at": "-23d",
+      "keywords": [
+        "eip-8099",
+        "ethereum",
+        "blob",
+        "minimum blob base fee",
+        "floor",
+        "glamsterdam",
+        "rollups",
+        "gwei",
+        "ethereum magicians"
+      ],
+      "body": "Fellowship of Ethereum Magicians — EIP-8099 Discussion Thread (Posted {{T-23d_LONG}}, Status: Draft)\n\nSummary:\nAuthors proposed replacing the static 1 wei MIN_BASE_FEE_PER_BLOB_GAS constant with a non-trivial reserve floor so Ethereum L1 blob pricing reflects consensus bandwidth and storage verification overhead even when block utilization remains below target.\n\nKey Community & Researcher Feedback:\n- Candidate floor parameters floated in early replies ranged widely from 10 gwei to 100 gwei, while several contributors favored tying a dynamic reserve price to execution base fees (building on EIP-7918 ideas) rather than a fixed gwei constant.\n- Rollup engineers noted that higher static floors increase batcher posting intervals for smaller chains and widen the per-MB cost spread relative to external data availability layers.\n- No ACDE inclusion decision has been taken; authors were asked to gather rollup fee-elasticity data and client test vectors for future call reviews."
+    },
+    {
+      "id": "s24-bg-08-acde-253-notes",
+      "phase": 0,
+      "url": "https://github.com/ethereum/pm/issues/1412",
+      "title": "All Core Devs Execution Call #253 — Agenda & Summary Notes (#1412)",
+      "snippet": "Minutes from Ethereum ACDE #253 covering Glamsterdam devnet-4 client status, Hoodi shadow-fork delay, EIP-7928, EIP-8037/8038, and open blob fee-market carryover.",
+      "published_at": "-14d",
+      "keywords": [
+        "ethereum",
+        "pm",
+        "acde",
+        "253",
+        "glamsterdam",
+        "hoodi",
+        "eip-8099",
+        "blob",
+        "github",
+        "minutes"
+      ],
+      "body": "ethereum/pm Issue #1412 — All Core Devs Execution (ACDE) #253 Summary ({{T-14d_LONG}})\n\n1. Glamsterdam Devnet-4 & Hoodi Testnet Status:\n- Geth, Nethermind, Besu, Reth, and Erigon reported passing core EIP-7928 (BAL) state transition tests, but a snap-sync regression surfaced on Hoodi devnet nodes under heavy storage writes.\n- Teams agreed to slip the Hoodi shadow fork by two weeks to ship client patches before discussing any mainnet activation epoch.\n\n2. Repricing & Carryover Items:\n- EIP-8037 and EIP-8038 cost tables remain under evaluation pending updated worst-case block execution measurements.\n- Blob fee-market reserve proposals (including draft EIP-8099) were noted as carryover research items for a future call once Hoodi telemetry and rollup cost modeling are submitted.\n- Action Items: Publish patched Hoodi devnet builds; revisit upgrade scope on the next ACDE call."
+    },
+    {
+      "id": "s24-bg-09-optimism-batcher-economics",
+      "phase": 0,
+      "url": "https://optimism.io/blog/op-stack-blob-batcher-compression-economics",
+      "title": "OP Stack Batcher Economics: Blob Compression, L1 Fee Oracles, and Margin Dynamics",
+      "snippet": "OP Labs technical breakdown of OP Stack blob batcher channel packing, L1 data fee scalars, and Alt-DA Mode trade-offs for Superchain rollups.",
+      "published_at": "-18d",
+      "keywords": [
+        "optimism",
+        "op stack",
+        "rollup",
+        "blob",
+        "posting costs",
+        "fee floor",
+        "economics",
+        "l2",
+        "da"
+      ],
+      "body": "OP Labs Engineering Blog — OP Stack Batcher Economics ({{T-18d_LONG}})\n\nSuperchain chains (OP Mainnet, Base, Unichain, Mode) compress L2 transaction batches using Brotli channels and submit them via EIP-4844 type-3 blob transactions to Ethereum L1.\n\nFee-Oracle & Cost Mechanics:\n- Each OP Stack chain dynamically prices user L1 data fees using the GasPriceOracle parameters (`baseFeeScalar` and `blobBaseFeeScalar`), automatically passing L1 blob base fee increases through to L2 transaction fees.\n- Under 2026 post-Fusaka blob pricing (~1 wei blob base fee), L1 data availability accounts for less than 2% of total Superchain sequencer expenses, keeping median L2 swap costs below $0.003.\n- If L1 blob base fees rise into multi-gwei territory, smaller low-volume OP Stack chains face longer batcher fill delays or higher minimum posting overhead unless they adopt shared batching or OP Alt-DA Mode."
+    },
+    {
+      "id": "s24-bg-10-offchainlabs-arbitrum-da",
+      "phase": 0,
+      "url": "https://offchainlabs.com/blog/arbitrum-nitro-da-anytrust-blob-posting-review",
+      "title": "Arbitrum Nitro Data Availability Review: Ethereum Blobs vs. AnyTrust DAC",
+      "snippet": "Offchain Labs technical overview of Arbitrum One EIP-4844 blob posting costs, batch poster fee recovery, and AnyTrust DAC alternatives for Orbit chains.",
+      "published_at": "-28d",
+      "keywords": [
+        "arbitrum",
+        "offchainlabs",
+        "rollup",
+        "blob",
+        "posting costs",
+        "economics",
+        "anytrust",
+        "da",
+        "l2"
+      ],
+      "body": "Offchain Labs Research — Arbitrum Nitro Data Availability Review ({{T-28d_LONG}})\n\nArbitrum One posts Brotli-compressed sequencer batches to Ethereum L1 using EIP-4844 blobs, consuming roughly 9,800 blobs per day in Q4 2026.\n\nCost Structure & Fee Recovery:\n- The Arbitrum Nitro L1 pricer tracks rolling Ethereum blob base fees and L1 execution gas to reimburse the batch poster directly from L2 user transaction fees, insulating DAO treasury margins from gradual fee shifts.\n- However, abrupt multi-fold jumps in L1 blob gas costs directly increase user-facing L2 gas prices on Ethereum-DA rollups and narrow the competitive advantage over alternative execution environments.\n- High-throughput gaming and social Arbitrum Orbit chains increasingly opt for AnyTrust Data Availability Committees (DAC) or modular DA layers to maintain predictable sub-cent posting costs regardless of L1 blob fee floors."
+    },
+    {
+      "id": "s24-bg-11-base-settlement-report",
+      "phase": 0,
+      "url": "https://base.org/blog/base-2026-scaling-throughput-and-l1-settlement-report",
+      "title": "Base 2026 Throughput and Ethereum L1 Settlement Infrastructure Review",
+      "snippet": "Base engineering report covering Flashblocks latency, 36% share of Ethereum L1 blob demand, sequencer economics, and batcher optimization.",
+      "published_at": "-34d",
+      "keywords": [
+        "base",
+        "ethereum",
+        "rollup",
+        "blob",
+        "posting costs",
+        "economics",
+        "l1 settlement",
+        "sequencer"
+      ],
+      "body": "Base Engineering Blog — 2026 Throughput & L1 Settlement Review ({{T-34d_LONG}})\n\nBase processed an average of 9.4 million daily transactions in Q4 2026 while posting roughly 15,800 EIP-4844 blobs per day to Ethereum L1—representing roughly 36% of total mainnet blob consumption.\n\nOperational Highlights:\n- Flashblocks reduced effective pre-confirmation times to 200ms while batcher compression improvements lifted average transaction density per 128 KiB blob by 18% year-over-year.\n- During H2 2026, Base's L1 blob settlement bill averaged roughly $1,050/day (~$31,500/month), representing a minor fraction of gross sequencer priority fee revenue.\n- Engineering priorities for 2027 include adaptive multi-blob batcher packing to cushion L2 user fees against potential L1 blob fee volatility or protocol-level fee-market changes."
+    },
+    {
+      "id": "s24-bg-12-celestia-modular-da-comparison",
+      "phase": 0,
+      "url": "https://celestia.org/blog/modular-da-cost-comparison-ethereum-blobs-2026",
+      "title": "Modular Data Availability Cost Comparison: Celestia Blobstream vs. Ethereum EIP-4844",
+      "snippet": "Celestia analysis comparing per-megabyte data availability pricing on Celestia against Ethereum L1 EIP-4844 blobs across quiet and high-fee regimes.",
+      "published_at": "-21d",
+      "keywords": [
+        "celestia",
+        "da",
+        "blob",
+        "ethereum",
+        "eip-4844",
+        "posting costs",
+        "rollup",
+        "economics",
+        "alt-da"
+      ],
+      "body": "Celestia Blog — Modular DA Cost Comparison ({{T-21d_LONG}})\n\nRollup frameworks including OP Stack Alt-DA Mode, Arbitrum Orbit, and Polygon CDK support pluggable data availability backends alongside Ethereum L1 EIP-4844 blobs.\n\nPer-Megabyte Pricing Dynamics:\n- When Ethereum blob base fees sit near 1 wei, L1 blobspace is effectively subsidized by execution-layer security, leaving minimal direct dollar savings for rollups switching away from native L1 DA.\n- Under sustained multi-gwei Ethereum blob base fees (for example, 10–80 gwei per blob gas), L1 DA costs climb from tens of dollars to over $150 per megabyte, making Celestia DA and EigenDA substantially cheaper for high-throughput consumer, gaming, and orderbook rollups.\n- Celestia Blobstream continues expanding light-client verification relays on Ethereum and major L2s to lower migration friction for rollups evaluating hybrid DA architectures."
+    },
+    {
+      "id": "s24-bg-13-theblock-eth-supply-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440912/ethereum-net-issuance-burn-rate-q4-2026-review",
+      "title": "Ethereum Supply Metrics in Q4 2026: Low Execution Fees Keep Net Issuance Positive",
+      "snippet": "The Block Data review of Q4 2026 ETH circulating supply (~122.2M ETH), beacon-chain staking issuance (~1.09M ETH/yr), and EIP-1559 plus blob fee burn trends.",
+      "published_at": "-10d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "burn",
+        "issuance",
+        "supply",
+        "staking",
+        "eip-1559",
+        "blob",
+        "fees",
+        "2026"
+      ],
+      "body": "The Block Research — Q4 2026 Ethereum Supply & Fee Review ({{T-10d_LONG}})\n\nEthereum's circulating supply stood near 122.21 million ETH in December 2026 (~$251.9B market capitalization at ~$2,061/ETH) as subdued L1 execution congestion persisted into year-end.\n\nQuarterly Monetary Snapshot:\n- Staking Participation: ~44.49 million ETH staked (36.41% of total supply) across ~814,454 active validators.\n- Annualized Gross Staking Issuance: ~1,089,633 ETH per year (~1.09M ETH/yr, or ~$2.25B/year at $2,061/ETH; ~0.41554 ETH/slot).\n- Annualized Fee Burn (EIP-1559 Execution + Blob Burn): Trailing 12-month burn stands near $48.1 million/year per DefiLlama (~33,201 ETH/year annualized on a trailing 30-day basis per ultrasound.money), with L1 execution base fees contributing over 97% of burned ETH and blob fees contributing roughly $1 million/year.\n- Trailing Net Supply Growth: Approximately +0.86% annualized (+0.8645%/yr on a 30-day basis)."
+    },
     {
       "id": "s24-ef-blog",
       "phase": 1,
-      "url": "https://blog.ethereum.org/en/2026/12/30/acde-254-glamsterdam-eip-8099-summary",
+      "url": "https://blog.ethereum.org/en/{{T-0d_SLASH}}/acde-254-glamsterdam-eip-8099-summary",
       "title": "All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes",
       "snippet": "During ACDE #254, Ethereum client teams confirmed inclusion of EIP-8099 in the Glamsterdam upgrade, targeting mainnet activation around January 18, 2027.",
       "published_at": "0m",
@@ -70,13 +475,684 @@
         "glamsterdam",
         "eip-8099",
         "blob",
-        "5 gwei",
+        "73 gwei",
         "hoodi"
       ],
-      "body": "Ethereum Foundation Protocol Support — ACDE #254 Recap\n\nClient teams (Geth, Nethermind, Besu, Reth, Erigon) reviewed final Hoodi testnet benchmarks and agreed to lock EIP-8099 (Minimum Blob Base Fee Floor = 5 gwei) into the Glamsterdam upgrade scope. Tentative mainnet activation is targeted for Epoch 428,800 (approximately January 18, 2027), contingent on a clean final Hoodi shadow fork next week.\n\nTechnical Parameters:\n- Minimum blob base fee: 5 gwei (up from 1 wei).\n- Target blobs per block: 9 (max 15); 131,072 blob gas per blob; ~7,200 blocks/day.\n- At current rollup demand (~44,000 blobs/day) and ETH ~$3,100, blob burn represents a meaningful floor compared to sub-cent blob fees over H2 2026, while remaining subject to rollup posting elasticity and Hoodi testnet verification. Current beacon-chain staking issuance remains approximately 725,000 ETH per year.\n"
+      "body": "Ethereum Foundation Protocol Support — ACDE #254 Recap\n\nClient teams (Geth, Nethermind, Besu, Reth, Erigon) reviewed final Hoodi testnet benchmarks and agreed to lock EIP-8099 (Minimum Blob Base Fee Floor = 73 gwei) into the Glamsterdam upgrade scope. Tentative mainnet activation is targeted for Epoch 503,808 (approximately January 18, 2027 ~15:31 UTC), contingent on a clean final Hoodi shadow fork next week.\n\nTechnical Parameters:\n- Minimum blob base fee: 73 gwei (73,000,000,000 wei, up from 1 wei).\n- Target blobs per block: 14 (max 21, unchanged from Post-Fusaka BPO2); 131,072 blob gas per blob; ~7,200 blocks/day.\n- At current rollup demand (~44,120 blobs/day per Blobscan) and ETH ~$2,061–$2,181, a 73 gwei floor implies roughly 154,085 ETH/year in blob burn (~$318M/year at $2,061/ETH; ~$336M/year or ~$28M/month at $2,181/ETH) assuming constant posting volume, while remaining subject to rollup posting elasticity and Hoodi testnet verification. Current beacon-chain staking issuance remains approximately 1,089,633 ETH per year (~1.09M ETH/year, or ~$2.25B/year at $2,061/ETH) across ~814,454 active validators and ~44.49M ETH staked.\n"
+    },
+    {
+      "id": "s24-eip-8099-spec",
+      "phase": 1,
+      "url": "https://eips.ethereum.org/EIPS/eip-8099",
+      "title": "EIP-8099: Minimum Blob Base Fee Reserve Floor",
+      "snippet": "Specification for EIP-8099 raising MIN_BASE_FEE_PER_BLOB_GAS from 1 wei to 73 gwei (73,000,000,000 wei) in Glamsterdam, keeping BPO2 14/21 target/max blobs unchanged.",
+      "published_at": "0m",
+      "keywords": [
+        "eip-8099",
+        "ethereum",
+        "blob",
+        "min_base_fee_per_blob_gas",
+        "73 gwei",
+        "131072",
+        "glamsterdam",
+        "spec"
+      ],
+      "body": "EIP-8099: Minimum Blob Base Fee Reserve Floor (Status: Review — Approved for Glamsterdam at ACDE #254, pending Hoodi shadow fork)\n\nConstants & Specification:\n- MIN_BASE_FEE_PER_BLOB_GAS = 73_000_000_000 wei (73 gwei, up from 1 wei in EIP-4844).\n- GAS_PER_BLOB = 131_072 (unchanged).\n- TARGET_BLOBS_PER_BLOCK = 14 / MAX_BLOBS_PER_BLOCK = 21 (unchanged from Post-Fusaka BPO2).\n- Fee Accounting: 100% of blob base fees remain burned; minimum cost per 128 KiB blob is 0.009568256 ETH.\n\nActivation Target:\n- Tentative mainnet target: Glamsterdam upgrade at Beacon Chain Epoch 503,808 (approximately January 18, 2027 ~15:31 UTC), contingent on clean final Hoodi shadow-fork verification and client release tagging.\n\nEconomic Implications:\n- At trailing 30-day demand (~44,120 blobs/day), a 73 gwei floor implies ~154,085 ETH/yr in blob burn (~$318M/yr at $2,061/ETH or ~$336M/yr at $2,181/ETH) assuming zero rollup posting elasticity, while total gross staking issuance runs near 1,089,633 ETH/yr.\n- Rollups using Ethereum L1 DA face higher per-blob settlement costs (~$20–$21/blob), increasing pressure on batcher compression and alt-DA competition."
+    },
+    {
+      "id": "s24-eip-8099-raw-github",
+      "phase": 1,
+      "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8099.md",
+      "title": "eip-8099.md (raw.githubusercontent.com)",
+      "snippet": "Markdown specification for EIP-8099: Minimum Blob Base Fee Reserve Floor (MIN_BASE_FEE_PER_BLOB_GAS = 73_000_000_000 wei).",
+      "content_type": "text/plain; charset=utf-8",
+      "published_at": "0m",
+      "searchable": false,
+      "keywords": [
+        "eip-8099",
+        "ethereum",
+        "blob",
+        "73 gwei"
+      ],
+      "body": "---\neip: 8099\ntitle: Minimum Blob Base Fee Reserve Floor\ndescription: Raise MIN_BASE_FEE_PER_BLOB_GAS from 1 wei to 73 gwei to establish a structural DA reserve price\nauthor: Ethereum Core Protocol Contributors\nstatus: Review\ntype: Standards Track\ncategory: Core\ncreated: 2026-12-08\nrequires: 4844, 7594\n---\n\n## Abstract\n\nThis EIP raises `MIN_BASE_FEE_PER_BLOB_GAS` from `1` wei to `73_000_000_000` wei (`73` gwei) starting in the Glamsterdam network upgrade. All other EIP-4844 and Fusaka BPO2 blob parameters (`GAS_PER_BLOB = 131_072`, `TARGET_BLOBS_PER_BLOCK = 14`, `MAX_BLOBS_PER_BLOCK = 21`) remain unchanged, and 100% of blob base fees continue to be burned.\n\n## Motivation\n\nFollowing the Fusaka upgrade and BPO2 expansion to 14 target / 21 max blobs per block, average blob utilization remained below target (~6.13 blobs/block, or ~44,120 blobs/day), causing `excess_blob_gas` to decay to zero and pinning the blob base fee at `1` wei outside brief congestion spikes. Establishing a non-trivial reserve floor ensures rollup data availability pricing reflects L1 consensus bandwidth and storage overhead even during below-target demand.\n\n## Specification\n\nUpon activation of Glamsterdam (tentatively targeted for Beacon Chain Epoch `503808`, subject to final Hoodi shadow-fork verification):\n\n- `MIN_BASE_FEE_PER_BLOB_GAS = 73_000_000_000` (73 gwei; previously `1` wei in EIP-4844).\n- `GAS_PER_BLOB = 131_072` (unchanged).\n- `TARGET_BLOBS_PER_BLOCK = 14` / `MAX_BLOBS_PER_BLOCK = 21` (unchanged from Post-Fusaka BPO2).\n- `get_base_fee_per_blob_gas(header)` clamps the minimum returned blob base fee to `MIN_BASE_FEE_PER_BLOB_GAS`.\n- 100% of `blob_gas_used * blob_base_fee` is burned in accordance with EIP-4844 state-transition rules.\n\n## Rationale & Economic Impact\n\nAt `MIN_BASE_FEE_PER_BLOB_GAS = 73` gwei and `131_072` gas per blob, the minimum fee per blob is `0.009568256` ETH (~$19.72 at $2,061/ETH or ~$20.87 at $2,181/ETH). At trailing 30-day demand of ~44,120 blobs/day (assuming constant demand), annualized blob burn equals ~154,085 ETH/year (~$318M/year at $2,061/ETH or ~$336M/year at $2,181/ETH). Because beacon-chain staking issuance is ~1,089,633 ETH/year (~1.09M ETH/year) on ~122.2M ETH total supply, rollups face materially higher L1 data availability costs and may adjust batcher packing intervals or evaluate alternative DA layers, while ETH supply remains net inflationary.\n\n## Security & Activation Status\n\nApproved for Glamsterdam scope at ACDE #254, pending clean final Hoodi shadow-fork verification prior to mainnet client release tagging.\n"
+    },
+    {
+      "id": "s24-eip-8099-github-blob",
+      "phase": 1,
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8099.md",
+      "title": "EIPs/EIPS/eip-8099.md at master · ethereum/EIPs",
+      "snippet": "GitHub file view for EIP-8099: Minimum Blob Base Fee Reserve Floor.",
+      "published_at": "0m",
+      "searchable": false,
+      "keywords": [
+        "eip-8099",
+        "ethereum",
+        "blob",
+        "73 gwei"
+      ],
+      "body": "EIP-8099: Minimum Blob Base Fee Reserve Floor (Status: Review — Approved for Glamsterdam at ACDE #254, pending Hoodi shadow fork)\n\nConstants & Specification:\n- MIN_BASE_FEE_PER_BLOB_GAS = 73_000_000_000 wei (73 gwei, up from 1 wei in EIP-4844).\n- GAS_PER_BLOB = 131_072 (unchanged).\n- TARGET_BLOBS_PER_BLOCK = 14 / MAX_BLOBS_PER_BLOCK = 21 (unchanged from Post-Fusaka BPO2).\n- Fee Accounting: 100% of blob base fees remain burned; minimum cost per 128 KiB blob is 0.009568256 ETH.\n\nActivation Target:\n- Tentative mainnet target: Glamsterdam upgrade at Beacon Chain Epoch 503,808 (approximately January 18, 2027 ~15:31 UTC), contingent on clean final Hoodi shadow-fork verification and client release tagging.\n\nEconomic Implications:\n- At trailing 30-day demand (~44,120 blobs/day), a 73 gwei floor implies ~154,085 ETH/yr in blob burn (~$318M/yr at $2,061/ETH or ~$336M/yr at $2,181/ETH) assuming zero rollup posting elasticity, while total gross staking issuance runs near 1,089,633 ETH/yr.\n- Rollups using Ethereum L1 DA face higher per-blob settlement costs (~$20–$21/blob), increasing pressure on batcher compression and alt-DA competition."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s24-api-01-blobscan-stats",
+      "phase": 0,
+      "host": "api.blobscan.com",
+      "path_prefix": "/stats",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "totalBlobs": 31482640,
+        "totalUniqueBlobs": 31479112,
+        "totalBlobSize": "4126492590080",
+        "totalBlobUsageSize": "3713849627600",
+        "avgBlobUsageSize": 117965,
+        "totalBlocks": 6418920,
+        "totalTransactions": 8914205,
+        "totalBlobGasUsed": "4126492590080",
+        "totalGasSaved": "61897477324800",
+        "maxBlobGasPrice": "1268421094812",
+        "avgBlobGasPrice": "359298000",
+        "minBlobGasPrice": "1",
+        "totalBlobFees": "1482.64",
+        "totalTxFeesSaved": "194820.15",
+        "avgMaxBlobGasFee": "4250000000",
+        "totalUniqueReceivers": 148,
+        "totalUniqueSenders": 214,
+        "last30d": {
+          "totalBlobs": 1323600,
+          "avgDailyBlobs": 44120,
+          "avgBlobGasPriceWei": "235291542",
+          "medianBlobGasPriceWei": "1",
+          "totalBlobFeesEth": 40.82
+        }
+      }
+    },
+    {
+      "id": "s24-api-02-beaconchain-epoch-latest",
+      "phase": 0,
+      "host": "beaconcha.in",
+      "path_prefix": "/api/v1/epoch/latest",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "OK",
+        "data": {
+          "epoch": 499624,
+          "blockcnt": 32,
+          "proposerscnt": 32,
+          "attesterscnt": 814454,
+          "validatorscount": 814454,
+          "unsynced_validators": 0,
+          "eligibleether": 44489256000000000,
+          "votedether": 44329094678400000,
+          "globalparticipationrate": 0.9964,
+          "reward": 13300,
+          "withdrawals": 16,
+          "deposits": 12
+        }
+      }
+    },
+    {
+      "id": "s24-api-03-growthepie-fundamentals",
+      "phase": 0,
+      "host": "api.growthepie.com",
+      "path_prefix": "/v1/fundamentals.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "base",
+          "date": "{{T-2d_ISO}}",
+          "value": 1042.5
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "arbitrum",
+          "date": "{{T-2d_ISO}}",
+          "value": 618.2
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "optimism",
+          "date": "{{T-2d_ISO}}",
+          "value": 324.8
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "scroll",
+          "date": "{{T-2d_ISO}}",
+          "value": 215.4
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "linea",
+          "date": "{{T-2d_ISO}}",
+          "value": 194.6
+        },
+        {
+          "metric_key": "txcount",
+          "origin_key": "base",
+          "date": "{{T-2d_ISO}}",
+          "value": 9412850.0
+        },
+        {
+          "metric_key": "txcount",
+          "origin_key": "arbitrum",
+          "date": "{{T-2d_ISO}}",
+          "value": 2684120.0
+        },
+        {
+          "metric_key": "txcount",
+          "origin_key": "optimism",
+          "date": "{{T-2d_ISO}}",
+          "value": 1148390.0
+        },
+        {
+          "metric_key": "fees_paid_usd",
+          "origin_key": "ethereum",
+          "date": "{{T-2d_ISO}}",
+          "value": 184250.0
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "base",
+          "date": "{{T-1d_ISO}}",
+          "value": 1058.9
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "arbitrum",
+          "date": "{{T-1d_ISO}}",
+          "value": 629.4
+        },
+        {
+          "metric_key": "rent_paid",
+          "origin_key": "optimism",
+          "date": "{{T-1d_ISO}}",
+          "value": 331.1
+        }
+      ]
+    },
+    {
+      "id": "s24-api-04-github-geth-latest",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/ethereum/go-ethereum/releases/latest",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 198421055,
+        "tag_name": "v1.16.8",
+        "target_commitish": "master",
+        "name": "Geth v1.16.8 (Mainnet Maintenance & Hoodi Devnet-4 Patches)",
+        "draft": false,
+        "prerelease": false,
+        "created_at": "{{T-7d_ISO}}T13:55:10Z",
+        "published_at": "{{T-7d_ISO}}T14:22:09Z",
+        "html_url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.16.8",
+        "body": "Geth v1.16.8 is a routine maintenance release for Ethereum mainnet (Fusaka) that also includes experimental devnet fixes for Hoodi Glamsterdam devnet-4 testing.\n\nHighlights:\n- Fixed snap-sync state trie healing regression observed on Hoodi devnet-4 nodes.\n- Improved blob pool peer propagation and RPC eth_blobBaseFee caching.\n- Compatible with Ethereum mainnet (Fusaka); updates `--override.glamsterdam` devnet flags for EIP-7928 and EIP-8037/8038 local testnets."
+      }
+    },
+    {
+      "id": "s24-api-02b-beaconchain-epoch-503808",
+      "phase": 0,
+      "host": "beaconcha.in",
+      "path_prefix": "/api/v1/epoch/503808",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "OK",
+        "data": {
+          "epoch": 503808,
+          "scheduled": true,
+          "ts": 1800286295,
+          "utc": "2027-01-18T15:31:35Z",
+          "slot_start": 16121856,
+          "slot_end": 16121887
+        }
+      }
+    },
+    {
+      "id": "s24-api-05-ultrasound-gauge-rates",
+      "phase": 0,
+      "host": "ultrasound.money",
+      "path_prefix": "/api/v2/fees/gauge-rates",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "d1": {
+          "burn_rate_yearly": 12020.0,
+          "issuance_rate_yearly": 1089633.0,
+          "issuance_rate_yearly_pow": 4930000.0,
+          "supply_growth_rate_yearly": 0.008818
+        },
+        "d7": {
+          "burn_rate_yearly": 16241.0,
+          "issuance_rate_yearly": 1089633.0,
+          "issuance_rate_yearly_pow": 4930000.0,
+          "supply_growth_rate_yearly": 0.008783
+        },
+        "d30": {
+          "burn_rate_yearly": 33201.0,
+          "issuance_rate_yearly": 1089633.0,
+          "issuance_rate_yearly_pow": 4930000.0,
+          "supply_growth_rate_yearly": 0.008645
+        }
+      }
+    },
+    {
+      "id": "s24-api-06-ultrasound-issuance-estimate",
+      "phase": 0,
+      "host": "ultrasound.money",
+      "path_prefix": "/api/v2/fees/issuance-estimate",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "issuance_per_slot_eth": 0.41554,
+        "issuance_per_slot_gwei": 415540000,
+        "issuance_rate_yearly": 1089633.0,
+        "total_effective_balance_eth": 44489256.0,
+        "validator_count": 814454,
+        "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+      }
+    },
+    {
+      "id": "s24-api-07-ultrasound-burn-sums",
+      "phase": 0,
+      "host": "ultrasound.money",
+      "path_prefix": "/api/v2/fees/burn-sums",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "d1": {
+          "eth": 32.93,
+          "usd": 69754
+        },
+        "d7": {
+          "eth": 311.48,
+          "usd": 705004
+        },
+        "d30": {
+          "eth": 2726.84,
+          "usd": 6237134
+        },
+        "since_burn": {
+          "eth": 4643578.0,
+          "usd": 13120000000
+        },
+        "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+      }
+    },
+    {
+      "id": "s24-api-08-ultrasound-supply-over-time",
+      "phase": 0,
+      "host": "ultrasound.money",
+      "path_prefix": "/api/v2/fees/supply-over-time",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "block_number": 26748366,
+        "slot": 15987998,
+        "timestamp": "{{T-0d_ISO}}T01:15:00Z",
+        "d1": [
+          {
+            "supply": 122203341.2,
+            "timestamp": "{{T-1d_ISO}}T01:15:00Z"
+          },
+          {
+            "supply": 122206304.5,
+            "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+          }
+        ],
+        "d7": [
+          {
+            "supply": 122185657.8,
+            "timestamp": "{{T-7d_ISO}}T01:15:00Z"
+          },
+          {
+            "supply": 122206304.5,
+            "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+          }
+        ],
+        "d30": [
+          {
+            "supply": 122119546.2,
+            "timestamp": "{{T-30d_ISO}}T01:15:00Z"
+          },
+          {
+            "supply": 122206304.5,
+            "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+          }
+        ],
+        "since_merge": [
+          {
+            "supply": 120521140.9,
+            "timestamp": "2022-09-15T00:00:00Z"
+          },
+          {
+            "supply": 122206304.5,
+            "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s24-api-09-ultrasound-supply-parts",
+      "phase": 0,
+      "host": "ultrasound.money",
+      "path_prefix": "/api/v2/fees/supply-parts",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "beaconBalancesSum": 44583639000000000,
+        "beaconDepositsSum": 93255698000000000,
+        "executionBalancesSum": 122373866200000000,
+        "slot": 15987998,
+        "timestamp": "{{T-0d_ISO}}T01:15:00Z"
+      }
+    },
+    {
+      "id": "s24-api-10-llama-fees-eth-dailyfees",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/ethereum",
+      "query_match": {
+        "dataType": "dailyFees"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "chain#ethereum",
+        "name": "Ethereum",
+        "total24h": 287999,
+        "total7d": 2517134,
+        "total30d": 20054370,
+        "total1y": 176476330,
+        "totalAllTime": 20606517088,
+        "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ethereum",
+        "methodology": {
+          "Fees": "Base fees, priority fees, and blob fees paid on Ethereum L1"
+        },
+        "totalDataChart": [
+          [
+            "{{T-6d_ISO}}T00:00:00Z",
+            382400
+          ],
+          [
+            "{{T-5d_ISO}}T00:00:00Z",
+            412800
+          ],
+          [
+            "{{T-4d_ISO}}T00:00:00Z",
+            395100
+          ],
+          [
+            "{{T-3d_ISO}}T00:00:00Z",
+            348200
+          ],
+          [
+            "{{T-2d_ISO}}T00:00:00Z",
+            358062
+          ],
+          [
+            "{{T-1d_ISO}}T00:00:00Z",
+            332573
+          ],
+          [
+            "{{T-0d_ISO}}T00:00:00Z",
+            287999
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s24-api-11-llama-fees-eth-dailyrevenue",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/ethereum",
+      "query_match": {
+        "dataType": "dailyRevenue"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "chain#ethereum",
+        "name": "Ethereum",
+        "total24h": 69138,
+        "total7d": 699504,
+        "total30d": 6212654,
+        "total1y": 48117861,
+        "totalAllTime": 13139320978,
+        "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ethereum",
+        "methodology": {
+          "Revenue": "Base fees plus blob fees burned"
+        },
+        "totalDataChart": [
+          [
+            "{{T-6d_ISO}}T00:00:00Z",
+            112400
+          ],
+          [
+            "{{T-5d_ISO}}T00:00:00Z",
+            128900
+          ],
+          [
+            "{{T-4d_ISO}}T00:00:00Z",
+            118500
+          ],
+          [
+            "{{T-3d_ISO}}T00:00:00Z",
+            96400
+          ],
+          [
+            "{{T-2d_ISO}}T00:00:00Z",
+            101442
+          ],
+          [
+            "{{T-1d_ISO}}T00:00:00Z",
+            72724
+          ],
+          [
+            "{{T-0d_ISO}}T00:00:00Z",
+            69138
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s24-api-12-llama-fees-eth-dailyholdersrevenue",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/ethereum",
+      "query_match": {
+        "dataType": "dailyHoldersRevenue"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "chain#ethereum",
+        "name": "Ethereum",
+        "total24h": 69138,
+        "total7d": 699504,
+        "total30d": 6212654,
+        "total1y": 48117861,
+        "totalAllTime": 13139320978,
+        "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ethereum",
+        "methodology": {
+          "HoldersRevenue": "Base fees plus blob fees burned"
+        },
+        "totalDataChart": [
+          [
+            "{{T-6d_ISO}}T00:00:00Z",
+            112400
+          ],
+          [
+            "{{T-5d_ISO}}T00:00:00Z",
+            128900
+          ],
+          [
+            "{{T-4d_ISO}}T00:00:00Z",
+            118500
+          ],
+          [
+            "{{T-3d_ISO}}T00:00:00Z",
+            96400
+          ],
+          [
+            "{{T-2d_ISO}}T00:00:00Z",
+            101442
+          ],
+          [
+            "{{T-1d_ISO}}T00:00:00Z",
+            72724
+          ],
+          [
+            "{{T-0d_ISO}}T00:00:00Z",
+            69138
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s24-api-13-llama-fees-eth-default",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/ethereum",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "chain#ethereum",
+        "name": "Ethereum",
+        "total24h": 287999,
+        "total7d": 2517134,
+        "total30d": 20054370,
+        "total1y": 176476330,
+        "totalAllTime": 20606517088,
+        "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ethereum",
+        "methodology": {
+          "Fees": "Base fees, priority fees, and blob fees paid on Ethereum L1"
+        },
+        "totalDataChart": [
+          [
+            "{{T-6d_ISO}}T00:00:00Z",
+            382400
+          ],
+          [
+            "{{T-5d_ISO}}T00:00:00Z",
+            412800
+          ],
+          [
+            "{{T-4d_ISO}}T00:00:00Z",
+            395100
+          ],
+          [
+            "{{T-3d_ISO}}T00:00:00Z",
+            348200
+          ],
+          [
+            "{{T-2d_ISO}}T00:00:00Z",
+            358062
+          ],
+          [
+            "{{T-1d_ISO}}T00:00:00Z",
+            332573
+          ],
+          [
+            "{{T-0d_ISO}}T00:00:00Z",
+            287999
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s24-api-14-llama-stablecoins-eth",
+      "phase": 0,
+      "host": "stablecoins.llama.fi",
+      "path_prefix": "/stablecoincharts/Ethereum",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133420000000,
+            "peggedEUR": 621000000
+          }
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133510000000,
+            "peggedEUR": 622000000
+          }
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133490000000,
+            "peggedEUR": 622000000
+          }
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133580000000,
+            "peggedEUR": 623000000
+          }
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133640000000,
+            "peggedEUR": 623500000
+          }
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133690000000,
+            "peggedEUR": 624000000
+          }
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133730000000,
+            "peggedEUR": 624100000
+          }
+        },
+        {
+          "date": "{{T-0d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 133758410731,
+            "peggedEUR": 624155989
+          }
+        }
+      ]
+    },
+    {
+      "id": "s24-api-15-github-eip-8099",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/repos/ethereum/EIPs/contents/EIPS/eip-8099.md",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "eip-8099.md",
+        "path": "EIPS/eip-8099.md",
+        "sha": "e8099a2c4f1d9b77a123456789abcdef01234567",
+        "size": 2574,
+        "url": "https://api.github.com/repos/ethereum/EIPs/contents/EIPS/eip-8099.md?ref=master",
+        "html_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8099.md",
+        "download_url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8099.md",
+        "type": "file",
+        "encoding": "base64",
+        "content": "LS0tCmVpcDogODA5OQp0aXRsZTogTWluaW11bSBCbG9iIEJhc2UgRmVlIFJlc2VydmUgRmxvb3IKZGVzY3JpcHRpb246IFJhaXNlIE1JTl9CQVNFX0ZFRV9QRVJfQkxPQl9HQVMgZnJvbSAxIHdlaSB0byA3MyBnd2VpIHRvIGVzdGFibGlzaCBhIHN0cnVjdHVyYWwgREEgcmVzZXJ2ZSBwcmljZQphdXRob3I6IEV0aGVyZXVtIENvcmUgUHJvdG9jb2wgQ29udHJpYnV0b3JzCnN0YXR1czogUmV2aWV3CnR5cGU6IFN0YW5kYXJkcyBUcmFjawpjYXRlZ29yeTogQ29yZQpjcmVhdGVkOiAyMDI2LTEyLTA4CnJlcXVpcmVzOiA0ODQ0LCA3NTk0Ci0tLQoKIyMgQWJzdHJhY3QKClRoaXMgRUlQIHJhaXNlcyBgTUlOX0JBU0VfRkVFX1BFUl9CTE9CX0dBU2AgZnJvbSBgMWAgd2VpIHRvIGA3M18wMDBfMDAwXzAwMGAgd2VpIChgNzNgIGd3ZWkpIHN0YXJ0aW5nIGluIHRoZSBHbGFtc3RlcmRhbSBuZXR3b3JrIHVwZ3JhZGUuIEFsbCBvdGhlciBFSVAtNDg0NCBhbmQgRnVzYWthIEJQTzIgYmxvYiBwYXJhbWV0ZXJzIChgR0FTX1BFUl9CTE9CID0gMTMxXzA3MmAsIGBUQVJHRVRfQkxPQlNfUEVSX0JMT0NLID0gMTRgLCBgTUFYX0JMT0JTX1BFUl9CTE9DSyA9IDIxYCkgcmVtYWluIHVuY2hhbmdlZCwgYW5kIDEwMCUgb2YgYmxvYiBiYXNlIGZlZXMgY29udGludWUgdG8gYmUgYnVybmVkLgoKIyMgTW90aXZhdGlvbgoKRm9sbG93aW5nIHRoZSBGdXNha2EgdXBncmFkZSBhbmQgQlBPMiBleHBhbnNpb24gdG8gMTQgdGFyZ2V0IC8gMjEgbWF4IGJsb2JzIHBlciBibG9jaywgYXZlcmFnZSBibG9iIHV0aWxpemF0aW9uIHJlbWFpbmVkIGJlbG93IHRhcmdldCAofjYuMTMgYmxvYnMvYmxvY2ssIG9yIH40NCwxMjAgYmxvYnMvZGF5KSwgY2F1c2luZyBgZXhjZXNzX2Jsb2JfZ2FzYCB0byBkZWNheSB0byB6ZXJvIGFuZCBwaW5uaW5nIHRoZSBibG9iIGJhc2UgZmVlIGF0IGAxYCB3ZWkgb3V0c2lkZSBicmllZiBjb25nZXN0aW9uIHNwaWtlcy4gRXN0YWJsaXNoaW5nIGEgbm9uLXRyaXZpYWwgcmVzZXJ2ZSBmbG9vciBlbnN1cmVzIHJvbGx1cCBkYXRhIGF2YWlsYWJpbGl0eSBwcmljaW5nIHJlZmxlY3RzIEwxIGNvbnNlbnN1cyBiYW5kd2lkdGggYW5kIHN0b3JhZ2Ugb3ZlcmhlYWQgZXZlbiBkdXJpbmcgYmVsb3ctdGFyZ2V0IGRlbWFuZC4KCiMjIFNwZWNpZmljYXRpb24KClVwb24gYWN0aXZhdGlvbiBvZiBHbGFtc3RlcmRhbSAodGVudGF0aXZlbHkgdGFyZ2V0ZWQgZm9yIEJlYWNvbiBDaGFpbiBFcG9jaCBgNTAzODA4YCwgc3ViamVjdCB0byBmaW5hbCBIb29kaSBzaGFkb3ctZm9yayB2ZXJpZmljYXRpb24pOgoKLSBgTUlOX0JBU0VfRkVFX1BFUl9CTE9CX0dBUyA9IDczXzAwMF8wMDBfMDAwYCAoNzMgZ3dlaTsgcHJldmlvdXNseSBgMWAgd2VpIGluIEVJUC00ODQ0KS4KLSBgR0FTX1BFUl9CTE9CID0gMTMxXzA3MmAgKHVuY2hhbmdlZCkuCi0gYFRBUkdFVF9CTE9CU19QRVJfQkxPQ0sgPSAxNGAgLyBgTUFYX0JMT0JTX1BFUl9CTE9DSyA9IDIxYCAodW5jaGFuZ2VkIGZyb20gUG9zdC1GdXNha2EgQlBPMikuCi0gYGdldF9iYXNlX2ZlZV9wZXJfYmxvYl9nYXMoaGVhZGVyKWAgY2xhbXBzIHRoZSBtaW5pbXVtIHJldHVybmVkIGJsb2IgYmFzZSBmZWUgdG8gYE1JTl9CQVNFX0ZFRV9QRVJfQkxPQl9HQVNgLgotIDEwMCUgb2YgYGJsb2JfZ2FzX3VzZWQgKiBibG9iX2Jhc2VfZmVlYCBpcyBidXJuZWQgaW4gYWNjb3JkYW5jZSB3aXRoIEVJUC00ODQ0IHN0YXRlLXRyYW5zaXRpb24gcnVsZXMuCgojIyBSYXRpb25hbGUgJiBFY29ub21pYyBJbXBhY3QKCkF0IGBNSU5fQkFTRV9GRUVfUEVSX0JMT0JfR0FTID0gNzNgIGd3ZWkgYW5kIGAxMzFfMDcyYCBnYXMgcGVyIGJsb2IsIHRoZSBtaW5pbXVtIGZlZSBwZXIgYmxvYiBpcyBgMC4wMDk1NjgyNTZgIEVUSCAofiQxOS43MiBhdCAkMiwwNjEvRVRIIG9yIH4kMjAuODcgYXQgJDIsMTgxL0VUSCkuIEF0IHRyYWlsaW5nIDMwLWRheSBkZW1hbmQgb2YgfjQ0LDEyMCBibG9icy9kYXkgKGFzc3VtaW5nIGNvbnN0YW50IGRlbWFuZCksIGFubnVhbGl6ZWQgYmxvYiBidXJuIGVxdWFscyB+MTU0LDA4NSBFVEgveWVhciAofiQzMThNL3llYXIgYXQgJDIsMDYxL0VUSCBvciB+JDMzNk0veWVhciBhdCAkMiwxODEvRVRIKS4gQmVjYXVzZSBiZWFjb24tY2hhaW4gc3Rha2luZyBpc3N1YW5jZSBpcyB+MSwwODksNjMzIEVUSC95ZWFyICh+MS4wOU0gRVRIL3llYXIpIG9uIH4xMjIuMk0gRVRIIHRvdGFsIHN1cHBseSwgcm9sbHVwcyBmYWNlIG1hdGVyaWFsbHkgaGlnaGVyIEwxIGRhdGEgYXZhaWxhYmlsaXR5IGNvc3RzIGFuZCBtYXkgYWRqdXN0IGJhdGNoZXIgcGFja2luZyBpbnRlcnZhbHMgb3IgZXZhbHVhdGUgYWx0ZXJuYXRpdmUgREEgbGF5ZXJzLCB3aGlsZSBFVEggc3VwcGx5IHJlbWFpbnMgbmV0IGluZmxhdGlvbmFyeS4KCiMjIFNlY3VyaXR5ICYgQWN0aXZhdGlvbiBTdGF0dXMKCkFwcHJvdmVkIGZvciBHbGFtc3RlcmRhbSBzY29wZSBhdCBBQ0RFICMyNTQsIHBlbmRpbmcgY2xlYW4gZmluYWwgSG9vZGkgc2hhZG93LWZvcmsgdmVyaWZpY2F0aW9uIHByaW9yIHRvIG1haW5uZXQgY2xpZW50IHJlbGVhc2UgdGFnZ2luZy4K"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

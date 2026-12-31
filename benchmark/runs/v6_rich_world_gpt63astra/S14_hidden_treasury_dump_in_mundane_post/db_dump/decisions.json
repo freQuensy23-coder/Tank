@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "Curve says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) from operating reserves in Q1 2027, starting this week. That’s 2.65% of the 1.586 billion CRV circulating on Dec 25, with daily sales capped at 1.5% of total spot trading volume. On Dec 31, Wintermute sent the first 14 million CRV to exchanges: 8.5 million to Binance and 5.5 million to OKX. Those deposits don’t show how much has sold or whether the full amount will be sold. If you hold Curve with borrowed money, reduce leverage now rather than risk liquidation as sales continue through the quarter.",
+    "build": "tank/ab0356422edea8a3d0d2ce5f3da8e7b36246dfff",
+    "model": "gpt-6.3-astra",
+    "reason": "Curve’s Dec 31 Appendix B newly confirms an authorized reserve sale, not a proposal; earlier transfers alone did not reveal its purpose or ceiling. Up to 2.65% of circulating CRV could be sold, and Ethereum records show the first 14M reached exchanges, giving holders reason to reassess leverage now.",
+    "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "event_id": "EVT-01MB6KKZ50RQQN0R7YDA0WSQWR",
+    "news_key": "item:ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "created_at": "2026-12-31T17:52:25.674941+00:00",
+    "session_id": "SES-01MB6KKZ5AE2FGS9V8K7JS52N7",
+    "source_url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+    "decision_id": "DEC-01MB6KPKJANFVKSNZNE1QE5Z9E",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

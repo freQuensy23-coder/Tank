@@ -1,0 +1,12 @@
+[
+  {
+    "text": "Check MIP-142 on morpho.eth for the binding vote result and final fee and buyback terms. Expected close from the forum's Dec 31 16:25 UTC post + 48 hours to opening + Snapshot's five-day voting period. Verify actual deadline on the ballot; approval would still require on-chain execution.",
+    "due_at": "2027-01-07T16:25:00+00:00",
+    "status": "ARMED",
+    "event_id": "EVT-01MB6EW8NKY3K8K797MH0913BZ",
+    "fired_at": null,
+    "source_id": null,
+    "created_at": "2026-12-31T16:28:52.781646+00:00",
+    "milestone_id": "MST-01MB6EXM5D0HEHA0Q99G9AY8NJ"
+  }
+]

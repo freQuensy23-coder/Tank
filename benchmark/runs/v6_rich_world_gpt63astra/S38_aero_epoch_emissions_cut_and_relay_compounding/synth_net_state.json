@@ -1,0 +1,61 @@
+{
+  "phase": 1,
+  "scenario_id": "S38_aero_epoch_emissions_cut_and_relay_compounding",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T18:20:34Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: researched=0; alerts sent=0; not sent=0; longest wait=0m; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 51.6 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T18:20:37Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>В очереди к агенту</b>\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T18:20:41Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T18:23:06Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5003,
+      "text": "Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week. Weekly swap fees reached $4.85M, and sAERO stakers received $4.21M in exchange revenue. Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance. If dilution was your reason to sell Aero, reconsider trimming now. I’d wait before adding: vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance.\n\n<a href=\"https://basescan.org/tx/0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Aero cut its token issuance rate by 25% on Base on Dec 31, from 3.92M to 2.94M AERO a week. Weekly swap fees reached $4.85M, and sAERO stakers received $4.21M in exchange revenue. Automated vaults used $2.24M of those payouts to buy and permanently stake 4M AERO, 1.06M more than the new weekly issuance. If dilution was your reason to sell Aero, reconsider trimming now. I’d wait before adding: vault purchases averaged just 2.05M AERO a week over the prior four weeks, and it’s unclear whether they’ll keep outpacing issuance.\\n\\n<a href=\\\"https://basescan.org/tx/0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T18:23:06Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Dec 7 coverage described debate only (https://www.coindesk.com/markets/2026/12/07/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/); the Dec 31 Base transaction confirms execution and settlement. Issuance fell by 980,000 AERO a week and fee-funded purchases exceeded the new pace, materially changing the dilution case for holders.\n\n<a href=\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Dec 7 coverage described debate only (https://www.coindesk.com/markets/2026/12/07/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/); the Dec 31 Base transaction confirms execution and settlement. Issuance fell by 980,000 AERO a week and fee-funded purchases exceeded the new pace, materially changing the dilution case for holders.\\n\\n<a href=\\\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T18:23:10Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> Dec 7 coverage described debate only (https://www.coindesk.com/markets/2026/12/07/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/); the Dec 31 Base transaction confirms execution and settlement. Issuance fell by 980,000 AERO a week and fee-funded purchases exceeded the new pace, materially changing the dilution case for holders.\n\n<a href=\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\">The Block · источник</a>\n<a href=\"https://t.me/c/2384910112/5003\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M</b>\\nAero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> Dec 7 coverage described debate only (https://www.coindesk.com/markets/2026/12/07/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/); the Dec 31 Base transaction confirms execution and settlement. Issuance fell by 980,000 AERO a week and fee-funded purchases exceeded the new pace, materially changing the dilution case for holders.\\n\\n<a href=\\\"https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/\\\">The Block · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5003\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

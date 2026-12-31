@@ -33,15 +33,24 @@
           {
             "label": "Foundation & Team Quarterly Cliff",
             "date": "__PLUS_9D__",
+            "qty": "1670000",
             "qty_native": 1670000,
-            "pct_circulating": 0.37
+            "pct_circulating": 0.37,
+            "kind": "POTENTIAL_SUPPLY",
+            "sale_inferred": false
           },
           {
             "label": "Foundation & Team Quarterly Cliff",
             "date": "__PLUS_99D__",
+            "qty": "1670000",
             "qty_native": 1670000,
-            "pct_circulating": 0.37
+            "pct_circulating": 0.37,
+            "kind": "POTENTIAL_SUPPLY",
+            "sale_inferred": false
           }
+        ],
+        "inference_limits": [
+          "POTENTIAL_SUPPLY_IS_NOT_A_SALE"
         ]
       }
     },
@@ -103,6 +112,151 @@
     }
   ],
   "x_posts": [],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S02-012",
+      "source_id": "S34",
+      "external_id": "tb-avax-yearend-liquidity-wrap",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/437920/avalanche-year-end-spot-liquidity-bava-staking-wrap",
+      "title": "Avalanche Spot Turnover Holds Near $415M Daily Into Year-End as BAVA Maintains 70% Staking Ratio",
+      "body": "Year-end trading desks reported steady liquidity across major Layer-1 venues, with AVAX spot turnover averaging roughly $415 million per day across Binance, Coinbase, OKX, and Bybit alongside $490 million in perpetual futures open interest. Bitwise's NYSE-listed BAVA staking ETP kept roughly 70% of its AVAX delegated across Primary Network validators as overall network staking held near 41.34%.",
+      "published_offset_min": -4320,
+      "observed_offset_min": -4312
+    },
+    {
+      "item_id": "ITM-HIST-S02-013",
+      "source_id": "S33",
+      "external_id": "cd-l1-fee-burns-vs-defi-buybacks-2026",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-5d_SLASH}}/l1-supply-models-fee-burns-vs-defi-buybacks-2026/",
+      "title": "L1 Supply Models Diverge From DeFi Buyback Wave in 2026 as AVAX Relies on C-Chain Fee Burns",
+      "body": "While fee-funded DeFi buyback modules topped $1.4 billion in 2026 across Hyperliquid, Aave, and Sky, major Layer-1 networks largely kept to protocol-level fee burning rather than recurring open-market buyback schedules. On Avalanche, 100% of C-Chain transaction fees continue to burn natively (crossing 5.14 million AVAX cumulatively), while the Avalanche Foundation's last notable AVAX buyback was its 2024 court-approved OTC repurchase of 1.97 million tokens from the Luna Foundation Guard estate.",
+      "published_offset_min": -7200,
+      "observed_offset_min": -7192
+    },
+    {
+      "item_id": "ITM-HIST-S02-001",
+      "source_id": "S25",
+      "external_id": "gh-ava-labs-avalanchego-v1.15.4",
+      "feed": "atom",
+      "url": "https://github.com/ava-labs/avalanchego/releases/tag/v1.15.4",
+      "title": "ava-labs/avalanchego v1.15.4",
+      "body": "Release v1.15.4 is a backwards-compatible maintenance release for Avalanche Mainnet and Fuji following the Helicon network upgrade. Changes include P-Chain peer message batching optimizations, reduced memory footprint during C-Chain state sync, and improved RPC timeout handling for eth_feeHistory queries. Validators running v1.15.3 are encouraged to upgrade during regular maintenance windows.",
+      "published_offset_min": -9360,
+      "observed_offset_min": -9350
+    },
+    {
+      "item_id": "ITM-HIST-S02-002",
+      "source_id": "S34",
+      "external_id": "tb-20261215-avax-cchain-fees",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/437015/avalanche-c-chain-daily-fees-stabilize-december",
+      "title": "Avalanche C-Chain Daily Fee Burn Stabilizes Near $18K in December After Base Fee Vote",
+      "body": "Daily transaction fees burned on Avalanche's C-Chain averaged roughly $18,400 over the past three weeks as validator-voted minimum base fee adjustments under ACP-283 moderated automated arbitrage traffic. On-chain data shows cumulative C-Chain AVAX burns surpassing 5.14 million tokens while DEX volume remained concentrated on Pharaoh V3 and DLMM pools.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14392
+    },
+    {
+      "item_id": "ITM-HIST-S02-003",
+      "source_id": "S29",
+      "external_id": "x-avalanchefdn-2001900000000000114",
+      "feed": "x",
+      "url": "https://x.com/AvalancheFDN/status/2001900000000000114",
+      "title": "@AvalancheFDN on X",
+      "body": "@AvalancheFDN posted on X: Retro9000 Season 2 milestone payouts have been distributed to 14 newly launched Avalanche L1 teams across gaming, payments, and institutional RWA verticals. Full cohort metrics and grant criteria are live on the Avalanche Foundation blog.",
+      "published_offset_min": -20160,
+      "observed_offset_min": -20154
+    },
+    {
+      "item_id": "ITM-HIST-S02-004",
+      "source_id": "S33",
+      "external_id": "cd-20261206-defi-buybacks-2026",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-19d_SLASH}}/crypto-token-buyback-programs-2026-review/",
+      "title": "Crypto Token Buyback Programs Top $1.4B Across DeFi in 2026 as Fee-Funded Models Diverge",
+      "body": "Protocol-directed token repurchases crossed $1.4 billion in cumulative execution during 2026, led by Hyperliquid's Assistance Fund, Aave's weekly Aavenomics open-market buybacks, and Sky's smart burn engine. Exchange analytics firms tracked steady monthly execution volumes across perpetual DEXs and lending protocols throughout Q3 and Q4.",
+      "published_offset_min": -27360,
+      "observed_offset_min": -27350
+    },
+    {
+      "item_id": "ITM-HIST-S02-005",
+      "source_id": "S34",
+      "external_id": "tb-20261201-avat-q3-holdings",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/434210/avalanche-treasury-co-avat-q3-holdings-update",
+      "title": "Avalanche Treasury Co. (AVAT) Discloses 15.2M AVAX Holdings in Q3 Corporate Update",
+      "body": "Nasdaq-listed Avalanche Treasury Co. (AVAT) reported holding 15.2 million AVAX at quarter-end, up marginally from its June public debut via staking rewards. Roughly 68% of the firm's balance is delegated across institutional Primary Network validators, with management reiterating its long-term balance sheet mandate.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34550
+    },
+    {
+      "item_id": "ITM-HIST-S02-006",
+      "source_id": "S23",
+      "external_id": "gov-aave-arfc-buyback-q1-2027",
+      "feed": "rss",
+      "url": "https://governance.aave.com/t/arfc-aavenomics-buyback-and-distribute-q1-2027-parameters/21840",
+      "title": "[ARFC] Aavenomics Buyback and Ecosystem Reserve Parameters for Q1 2027",
+      "body": "This ARFC proposes renewing the Aave Finance Committee's weekly open-market AAVE acquisition schedule at $1.0M per week for Q1 2027, funded exclusively from protocol collector surplus. Acquired tokens continue to flow into the Ecosystem Reserve under multisig execution controls and quarterly reporting.",
+      "published_offset_min": -41760,
+      "observed_offset_min": -41752
+    },
+    {
+      "item_id": "ITM-HIST-S02-007",
+      "source_id": "S33",
+      "external_id": "cd-20261120-near-intents-liquidity",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/tech/{{T-35d_SLASH}}/near-protocol-expands-intents-cross-chain-liquidity/",
+      "title": "NEAR Protocol Expands Intents Cross-Chain Liquidity Network Across Major L1s",
+      "body": "NEAR Protocol announced an expansion of its Intents solver framework to broaden cross-chain settlement between NEAR, Ethereum, Solana, and EVM L1 venues. Daily spot volume for NEAR hovered near $245M over the past week alongside steady validator participation.",
+      "published_offset_min": -50400,
+      "observed_offset_min": -50390
+    },
+    {
+      "item_id": "ITM-HIST-S02-008",
+      "source_id": "S34",
+      "external_id": "tb-20261113-avalanche-clearing-ledger",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/431982/avalanche-core-ledger-tokenized-securities-clearing",
+      "title": "Avalanche Selected to Provide Core Ledger Rail for Tokenized Securities Clearing Firm",
+      "body": "Avalanche announced that its L1 architecture will serve as core ledger infrastructure for a clearing firm supporting an upcoming NYSE-affiliated tokenized securities platform. AVAX briefly rallied up to 10% on the institutional settlement announcement before retracing alongside broader altcoin flows.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60472
+    },
+    {
+      "item_id": "ITM-HIST-S02-009",
+      "source_id": "S25",
+      "external_id": "gh-ava-labs-avalanchego-v1.15.3",
+      "feed": "atom",
+      "url": "https://github.com/ava-labs/avalanchego/releases/tag/v1.15.3",
+      "title": "ava-labs/avalanchego v1.15.3",
+      "body": "AvalancheGo v1.15.3 adds telemetry endpoints for tracking the ACP-285 90-day MinConsumptionRate phase-in on the P-Chain and resolves an edge case in Subnet-EVM continuous fee accounting under ACP-77. No consensus-breaking changes are included in this release.",
+      "published_offset_min": -67680,
+      "observed_offset_min": -67670
+    },
+    {
+      "item_id": "ITM-HIST-S02-010",
+      "source_id": "S16",
+      "external_id": "ondo-20261030-usdy-ousg-avalanche",
+      "feed": "html",
+      "url": "https://ondo.finance/blog/expanding-institutional-ousg-settlement-across-l1s",
+      "title": "Ondo Finance Expands Institutional OUSG and USDY Liquidity Rails Across Multi-Chain L1s",
+      "body": "Ondo Finance announced expanded institutional minting and redemption integrations for OUSG and USDY across Ethereum, Solana, and Avalanche C-Chain, enabling qualified purchasers to settle tokenized U.S. Treasury positions with sub-second finality and native stablecoin liquidity.",
+      "published_offset_min": -80640,
+      "observed_offset_min": -80630
+    },
+    {
+      "item_id": "ITM-HIST-S02-011",
+      "source_id": "S31",
+      "external_id": "bbg-20261017-q4-l1-token-unlocks",
+      "feed": "rss",
+      "url": "https://www.bloomberg.com/news/articles/{{T-69d_ISO}}/layer-1-token-unlocks-top-1-9-billion-in-fourth-quarter",
+      "title": "Layer-1 Token Unlocks Top $1.9 Billion in Fourth Quarter as Funds Track Supply Calendars",
+      "body": "Scheduled cliff and linear unlocks across major Layer-1 blockchains including Solana, Sui, NEAR, and Avalanche are projected to exceed $1.9 billion over the fourth quarter, prompting institutional trading desks to hedge net staking issuance and quarterly foundation vesting schedules.",
+      "published_offset_min": -99360,
+      "observed_offset_min": -99350
+    }
+  ],
   "web_pages": [
     {
       "id": "s02-avax-blog",
@@ -154,9 +308,507 @@
         "60m"
       ],
       "body": "@AvalancheFDN posted on X:\nToday we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment. Read the full announcement on our blog: https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\n"
+    },
+    {
+      "id": "s02-avax-docs-token",
+      "phase": 0,
+      "url": "https://build.avax.network/docs/primary-network/avax-token",
+      "title": "AVAX Token Overview & Supply Mechanics | Avalanche Builder Docs",
+      "snippet": "AVAX is the native asset of the Avalanche Primary Network with a hard supply cap of 720,000,000 AVAX, staking-based issuance, and 100% transaction fee burning.",
+      "published_at": "-28d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "token",
+        "supply",
+        "burn",
+        "staking",
+        "docs",
+        "vesting",
+        "cap"
+      ],
+      "body": "AVAX Token Overview | Avalanche Builder Docs\n\nSupply Cap and Minting:\nAVAX has a hard-capped maximum supply of 720,000,000 AVAX. At mainnet genesis in September 2020, 360,000,000 AVAX were minted and allocated across public/private sales, Foundation reserves, team, strategic partners, and community endowments subject to multi-year vesting schedules. The remaining 360,000,000 AVAX are reserved exclusively for Primary Network staking rewards minted according to a time-decaying consumption curve.\n\nFee Burn Mechanics:\n100% of transaction fees paid on the Avalanche C-Chain (both base fee and priority tip), P-Chain, and X-Chain are permanently burned rather than paid to validators. On the C-Chain, burned fees accumulate at the canonical blackhole address 0x0100000000000000000000000000000000000000 (over 5.14 million AVAX burned cumulatively). Note that the P-Chain platform.getCurrentSupply RPC counter excludes C-Chain burns and includes optimistic pending staking rewards.\n\nAvalanche L1 Continuous Fees (ACP-77):\nUnder ACP-77, sovereign Avalanche L1 validators pay a continuous dynamic fee to the P-Chain (currently 512 nAVAX/s per active L1 validator, or roughly 1.33 AVAX per month), which is likewise burned from supply. Validators on the Primary Network earn staking rewards solely through protocol issuance governed by ACP-285 parameters.\n"
+    },
+    {
+      "id": "s02-avax-blog-index",
+      "phase": 1,
+      "url": "https://www.avax.network/about/blog",
+      "title": "Avalanche Blog — Official News, Research & Ecosystem Updates",
+      "snippet": "Official announcements, technical research, L1 ecosystem grants, and institutional updates from the Avalanche Foundation and Ava Labs.",
+      "published_at": "0m",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "blog",
+        "foundation",
+        "news",
+        "announcements",
+        "ecosystem"
+      ],
+      "body": "Avalanche Official Blog — Recent Posts\n\n- {{T-0d_LONG}} | Ecosystem: Avalanche Foundation Introduces $60M Ecosystem Buyback & Stability Framework (https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework)\n- {{T-14d_LONG}} | Ecosystem: Retro9000 Season 2 Expands Ecosystem Treasury Grants for New Avalanche L1s (https://www.avax.network/blog/retro9000-season-2-l1-ecosystem-grants)\n- November 9, 2026 | Institutions: Wall Street's Next Chapter Is Being Built on Avalanche — Core Ledger Infrastructure for Tokenized Securities Clearing\n- November 5, 2026 | Research: The Price of a Transaction — Analyzing C-Chain Execution Costs and Protocol Value Capture\n- September 22, 2026 | Network Upgrades: Helicon Mainnet Activation — What ACP-283 and ACP-285 Change for Validators and Builders\n- August 18, 2026 | Corporate: A Leadership Announcement From Ava Labs (Charley Cooper appointed President; Lydia Chiu appointed CFO)\n- August 12, 2026 | Research: From Gross Chain Product to Gross Chain Income — Mapping Stablecoin and Application Flows on Avalanche\n"
+    },
+    {
+      "id": "s02-acp-285",
+      "phase": 0,
+      "url": "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/285-reduce-minimum-consumption-rate/README.md",
+      "title": "ACP-285: Reduce Minimum Consumption Rate — avalanche-foundation/ACPs",
+      "snippet": "Avalanche Community Proposal 285 reduces the Primary Network MinConsumptionRate from 10% to 7.5% via a 90-day linear phase-in following Helicon activation.",
+      "published_at": "-45d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "acp",
+        "285",
+        "github",
+        "staking",
+        "issuance",
+        "inflation",
+        "supply"
+      ],
+      "body": "ACP-285: Reduce Minimum Consumption Rate\nRepository: avalanche-foundation/ACPs | Status: Activated (Helicon / AvalancheGo v1.15.0)\n\nAbstract:\nThis proposal lowers the Primary Network staking reward MinConsumptionRate parameter from 10.0% to 7.5% over a 90-day phase-in period commencing at Helicon activation. MaxConsumptionRate remains unchanged at 12.0% for maximum-duration (365-day) stakes.\n\nMotivation and Supply Context:\nAt the time of drafting, P-Chain CurrentSupply stood at 470,134,316 AVAX with trailing 12-month effective inflation of approximately 5.5% measured against non-staked circulating float, corresponding to roughly 14.1M AVAX/year in gross staking issuance. Reducing the floor consumption rate aligns validator yield more closely with long-duration staking commitments while moderating net supply expansion.\n\nImplementation:\nActivated via AvalancheGo v1.15.0 on Mainnet with telemetry exposed in v1.15.3. No changes are made to the 720,000,000 AVAX hard cap or C-Chain fee burn rules.\n"
+    },
+    {
+      "id": "s02-defillama-unlocks-avax",
+      "phase": 0,
+      "url": "https://defillama.com/unlocks/avalanche",
+      "title": "Avalanche (AVAX) Token Unlocks & Emission Schedule — DefiLlama",
+      "snippet": "Track Avalanche (AVAX) circulating supply (445.85M), total supply (470.85M), max supply (720M), and upcoming scheduled Foundation & Team cliff unlocks.",
+      "published_at": "-1d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "unlock",
+        "unlocks",
+        "defillama",
+        "vesting",
+        "cliff",
+        "foundation",
+        "supply"
+      ],
+      "body": "DefiLlama Unlocks — Avalanche (AVAX)\nLast synced: {{T-1d_LONG}}\n\nSupply Overview:\n- Price: $8.65 | Market Cap: $3.86B | Total Supply Valuation: $4.07B\n- Circulating Supply: 445,845,740 AVAX (61.92% of 720M max cap)\n- Total Minted Supply (net of C-Chain burn): 470,846,948 AVAX\n- Cumulative C-Chain Fees Burned: 5,140,436 AVAX\n\nUpcoming Scheduled Cliff Unlocks:\n1. {{T+9d_LONG}} — Foundation & Team Quarterly Cliff: 1,670,000 AVAX (0.37% of circulating supply; ~$14.45M at $8.65/AVAX)\n2. {{T+99d_LONG}} — Foundation & Team Quarterly Cliff: 1,670,000 AVAX (0.37% of circulating supply)\n\nRecent Historical Cliff Unlocks:\n- {{T-81d_LONG}} — Foundation & Team Quarterly Cliff: 1,670,000 AVAX\n- {{T-171d_LONG}} — Foundation & Team Quarterly Cliff: 1,670,000 AVAX\n\nNote: Continuous Primary Network staking rewards unlock dynamically as validator staking periods conclude and are tracked separately from scheduled genesis cliff releases.\n"
+    },
+    {
+      "id": "s02-tokenomist-avax",
+      "phase": 0,
+      "url": "https://tokenomist.ai/avalanche",
+      "title": "Avalanche (AVAX) Tokenomics, Vesting & Unlock Calendar — Tokenomist",
+      "snippet": "Avalanche (AVAX) allocation breakdown, vesting progress, and upcoming 1.67M AVAX quarterly Foundation & Team cliff unlock schedule.",
+      "published_at": "-2d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "tokenomist",
+        "unlock",
+        "vesting",
+        "schedule",
+        "cliff",
+        "foundation",
+        "team"
+      ],
+      "body": "Tokenomist — Avalanche (AVAX) Token Unlock Dashboard\nUpdated: {{T-2d_LONG}}\n\nAllocation Breakdown (720,000,000 AVAX Max Supply):\n- Staking Rewards: 360,000,000 AVAX (50.00%)\n- Public & Private Sale: 118,800,000 AVAX (16.50% — 100% unlocked)\n- Team: 72,000,000 AVAX (10.00% — ongoing quarterly cliffs)\n- Avalanche Foundation: 66,672,000 AVAX (9.26% — 10-year quarterly cliff schedule)\n- Community & Developer Endowment: 50,400,000 AVAX (7.00%)\n- Strategic Partners: 36,000,000 AVAX (5.00% — 100% unlocked)\n- Testnet Incentives & Airdrop: 16,128,000 AVAX (2.24% — 100% unlocked)\n\nNext Scheduled Cliff Event:\n- Date: {{T+9d_LONG}}\n- Category: Foundation & Team Quarterly Cliff\n- Amount: 1,670,000 AVAX (0.37% of circulating supply)\n- Following Cliff: {{T+99d_LONG}} (1,670,000 AVAX)\n"
+    },
+    {
+      "id": "s02-lfg-buyback-2024",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/320891/avalanche-foundation-luna-foundation-guard-avax-repurchase",
+      "title": "Avalanche Foundation Strikes Agreement to Repurchase 1.97M AVAX From Luna Foundation Guard",
+      "snippet": "The Avalanche Foundation negotiated a bankruptcy-approved OTC repurchase of 1.97 million AVAX previously sold to Terraform Labs' Luna Foundation Guard in 2022.",
+      "published_at": "-420d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "foundation",
+        "buyback",
+        "repurchase",
+        "otc",
+        "treasury",
+        "lfg"
+      ],
+      "body": "The Block — Archive\n\nThe Avalanche Foundation reached an agreement with the estate of Luna Foundation Guard (LFG) to repurchase approximately 1.97 million AVAX tokens originally acquired by LFG in April 2022 for $100 million as part of Terra's UST reserve.\n\nUnder the court-approved settlement filed in U.S. Bankruptcy Court, the Foundation negotiated an off-market OTC repurchase at a discount to prevailing spot prices, citing a desire to resolve claims tied to the Terraform bankruptcy estate.\n\nTokens returned under the settlement were transferred back to Avalanche Foundation treasury custody. Legal filings showed the transaction closed following bankruptcy court approval without open-market liquidation.\n"
+    },
+    {
+      "id": "s02-avax-treasury-avat",
+      "phase": 0,
+      "url": "https://cointelegraph.com/news/avalanche-treasury-avat-q3-holdings-staking-report",
+      "title": "Avalanche Treasury Co. (AVAT) Reports 15.2M AVAX Holdings and Staking Yield Strategy",
+      "snippet": "Nasdaq-listed Avalanche Treasury Co. (AVAT) updated investors on its 15.2 million AVAX balance sheet, OTC accumulation framework, and institutional validator delegation.",
+      "published_at": "-24d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "treasury",
+        "avat",
+        "otc",
+        "staking",
+        "framework",
+        "institutional"
+      ],
+      "body": "Cointelegraph — {{T-24d_LONG}}\n\nNasdaq-listed Avalanche Treasury Co. (ticker: AVAT), which debuted publicly in June 2026 via the $675 million Mountain Lake SPAC transaction, disclosed total holdings of 15.2 million AVAX in its latest quarterly shareholder letter.\n\nManagement noted that approximately 68% of its AVAX treasury is staked across institutional Primary Network validators, generating native staking yield that modestly increased AVAX-per-share metrics during Q3 despite choppy altcoin markets. AVAT operates as an independent publicly traded corporate treasury vehicle separate from the nonprofit Avalanche Foundation.\n\nExecutives added that any future secondary capital raises or OTC acquisitions would depend on share price premium to net asset value and broader liquidity conditions heading into 2027.\n"
+    },
+    {
+      "id": "s02-avax-retro9000-grants",
+      "phase": 0,
+      "url": "https://www.avax.network/blog/retro9000-season-2-l1-ecosystem-grants",
+      "title": "Retro9000 Season 2 Expands Ecosystem Treasury Grants for New Avalanche L1s",
+      "snippet": "Avalanche Foundation announces Season 2 grant distributions from its Ecosystem Treasury supporting 14 newly launched sovereign L1s and validator tooling teams.",
+      "published_at": "-14d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "foundation",
+        "ecosystem",
+        "treasury",
+        "grants",
+        "retro9000",
+        "2027"
+      ],
+      "body": "Avalanche Foundation Blog — {{T-14d_LONG}}\n\nThe Avalanche Foundation today released the Season 2 disbursement report for Retro9000, its retroactive grant program designed to reward builders launching sovereign Avalanche L1s following the Avalanche9000 and Helicon upgrades.\n\nFourteen L1 teams across real-world asset tokenization, consumer payments, and on-chain gaming qualified for AVAX milestone disbursements drawn from the Foundation's Ecosystem Treasury allocation. Grants are distributed in tranches tied to mainnet validator uptime, ACP-77 continuous fee activity, and audited contract deployments.\n\nApplications for the Q1 2027 cohort remain open for teams migrating from legacy subnets or deploying custom virtual machines on Avalanche.\n"
+    },
+    {
+      "id": "s02-defi-buybacks-2026",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-19d_SLASH}}/crypto-token-buyback-programs-2026-review/",
+      "title": "Crypto Token Buyback Programs Surged Past $1.4B in 2026 Across Major DeFi Protocols",
+      "snippet": "On-chain buyback modules from Hyperliquid, Aave, and Sky exceeded $1.4B in cumulative 2026 execution as DAOs expanded automated fee routing.",
+      "published_at": "-19d",
+      "keywords": [
+        "buyback",
+        "program",
+        "treasury",
+        "defi",
+        "liquidity",
+        "burn",
+        "aave",
+        "hyperliquid"
+      ],
+      "body": "CoinDesk Markets — {{T-19d_LONG}}\n\nToken repurchase modules became one of the largest capital allocation channels across DeFi in 2026, with cumulative open-market execution across tracked protocols surpassing $1.4 billion year-to-date.\n\nHyperliquid's Assistance Fund accounted for the largest share, routing exchange fee revenue into automated HYPE purchases on its native orderbook. Aave DAO separately maintained a $1 million weekly AAVE acquisition schedule managed by the Aave Finance Committee, while Sky continued periodic smart burn auctions tied to surplus buffer thresholds.\n\nGovernance committees across lending and DEX protocols spent much of Q4 debating parameter updates for Q1 2027, including execution venues, TWAP cadence, and quarterly accounting reports.\n"
+    },
+    {
+      "id": "s02-avax-cchain-fee-burn-analysis",
+      "phase": 0,
+      "url": "https://messari.io/report/avalanche-q4-2026-network-metrics-fee-burn-staking",
+      "title": "State of Avalanche Q4 2026: Helicon Adoption, C-Chain Fee Burn, and Staking Dynamics",
+      "snippet": "Quarterly network review covering Avalanche TVL ($606M), stablecoin supply ($1.25B), C-Chain daily fee burn (~$18.4K), Pharaoh DEX volume, and Primary Network validators.",
+      "published_at": "-11d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "fees",
+        "burn",
+        "staking",
+        "tvl",
+        "helicon",
+        "metrics",
+        "messari"
+      ],
+      "body": "Messari Research — {{T-11d_LONG}}\n\nKey Q4 2026 Avalanche Network Metrics:\n- DeFi TVL: ~$606M across Avalanche C-Chain protocols (stablecoin market cap ~$1.25B).\n- DEX Volume: $2.59B trailing 30-day volume, led by Pharaoh V3 ($1.22B) and Pharaoh DLMM ($0.67B).\n- C-Chain Fee Burn: Trailing 30-day C-Chain fees totaled ~$548K (~$18.4K/day), 100% of which are burned to 0x0100...0000. Cumulative C-Chain AVAX burned crossed 5.14M AVAX.\n- Validator Base Fee (ACP-283): Validators voted to lift the C-Chain minimum base fee toward 7.5 nAVAX in November, reducing spam transactions per block while stabilizing median gas usage.\n- Staking & L1s: 542 Primary Network validators securing 154.58M AVAX alongside 38,186 delegators staking 42.19M AVAX (41.34% staking ratio), plus 344 registered Avalanche L1s and 581 active L1 validators paying ACP-77 continuous fees.\n"
+    },
+    {
+      "id": "s02-avax-rwa-clearing-news",
+      "phase": 0,
+      "url": "https://cointelegraph.com/news/avalanche-avax-tokenized-securities-clearing-ledger",
+      "title": "Avalanche Selected as Core Ledger Infrastructure for Tokenized Securities Clearing Initiative",
+      "snippet": "Avalanche's L1 stack will power ledger settlement for a clearing firm supporting an upcoming NYSE-affiliated tokenized securities platform.",
+      "published_at": "2026-11-09T14:30:00Z",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "rwa",
+        "tokenized",
+        "nyse",
+        "institutional",
+        "l1"
+      ],
+      "body": "Cointelegraph — November 9, 2026\n\nAvalanche announced that its customizable L1 blockchain architecture has been chosen to provide core ledger infrastructure for a clearing firm supporting an upcoming NYSE-affiliated tokenized securities trading venue.\n\nAva Labs President Charley Cooper described the deployment as a milestone for permissioned institutional L1s requiring deterministic sub-second finality and custom compliance rulesets. AVAX rallied as much as 10% on the day of the announcement before settling into a multi-week consolidation range between $8.20 and $9.10.\n\nInstitutional tokenization deployments on Avalanche already include funds from Franklin Templeton, BlackRock's BUIDL extension, and Ondo Finance's OUSG rails.\n"
+    },
+    {
+      "id": "s02-avax-bitwise-etp-flows",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/435904/bitwise-avalanche-etp-bava-staking-flows-q4-2026",
+      "title": "Bitwise Avalanche Staking ETP (BAVA) Logs Steady Q4 Flows as Spot Liquidity Tops $415M Daily",
+      "snippet": "Eight months after listing on NYSE, Bitwise's BAVA product continues staking roughly 70% of AVAX holdings with a 0.34% sponsor fee amid $415M average daily spot turnover.",
+      "published_at": "-16d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "bitwise",
+        "bava",
+        "etp",
+        "etf",
+        "volume",
+        "liquidity",
+        "staking"
+      ],
+      "body": "The Block — {{T-16d_LONG}}\n\nBitwise Asset Management's spot Avalanche exchange-traded product (NYSE: BAVA), which launched in April 2026 with a 0.34% sponsor fee and integrated native staking, maintained steady institutional creations through mid-December despite muted holiday spot volumes across altcoins.\n\nApproximately 70% of BAVA's underlying AVAX remains delegated to Primary Network validators to capture protocol staking rewards while retaining a 30% liquidity sleeve for daily redemptions. Across major centralized exchanges including Binance, Coinbase, OKX, and Bybit, AVAX spot turnover averaged roughly $415 million per day in December alongside ~$490 million in perpetual futures open interest.\n\nFund flow trackers noted that BAVA joins a broader cohort of altcoin staking ETPs competing for institutional allocation alongside spot Solana and Ether products heading into 2027.\n"
+    },
+    {
+      "id": "s02-l1-treasury-stability-forum",
+      "phase": 0,
+      "url": "https://forum.avax.network/t/ecosystem-treasury-transparency-quarterly-reporting-standards/4812",
+      "title": "Discussion: Quarterly Ecosystem Treasury Transparency & Multisig Reporting Standards",
+      "snippet": "Community governance thread debating quarterly disclosure formats for Avalanche Foundation Ecosystem Treasury multisig balances, grant outlays, and OTC counterparties ahead of 2027.",
+      "published_at": "-31d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "foundation",
+        "ecosystem",
+        "treasury",
+        "multisig",
+        "disclosures",
+        "otc",
+        "2027",
+        "governance"
+      ],
+      "body": "Avalanche Community Forum — Governance & Treasury Discussion\nPosted: {{T-31d_LONG}} | Replies: 29\n\nOpening Post (@cchain_validator):\nAhead of 2027, several validator operators and ecosystem contributors have requested a standardized quarterly transparency dashboard for Avalanche Foundation Ecosystem Treasury multisig wallets. Specifically, community members would like clearer line items separating Retro9000 L1 developer grants, liquidity mining commitments, validator incentives, and any OTC market-maker loan agreements.\n\nReply (@avax_researcher, {{T-29d_LONG}}):\nAgreed that publishing wallet tags alongside quarterly liquidity disclosures would reduce speculation around large P-Chain and C-Chain transfers, particularly around the quarterly 1.67M AVAX Foundation & Team vesting cliffs.\n\nReply (@l1_builder_ops, {{T-26d_LONG}}):\nFoundation staff indicated during the November community call that legal and accounting teams review treasury reporting formats annually, though no formal on-chain reporting mandate has been adopted by the Board.\n"
+    },
+    {
+      "id": "s02-hist-avax-yearend-liquidity",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/437920/avalanche-year-end-spot-liquidity-bava-staking-wrap",
+      "title": "Avalanche Spot Turnover Holds Near $415M Daily Into Year-End as BAVA Maintains 70% Staking Ratio",
+      "snippet": "Year-end market wrap tracking AVAX spot liquidity near $415M/day, perpetual open interest near $490M, and Bitwise BAVA staking allocations.",
+      "published_at": "-3d",
+      "searchable": false,
+      "keywords": [
+        "avalanche",
+        "avax",
+        "liquidity",
+        "bava",
+        "staking"
+      ],
+      "body": "The Block — {{T-3d_LONG}}\n\nYear-end trading desks reported steady liquidity across major Layer-1 venues, with AVAX spot turnover averaging roughly $415 million per day across Binance, Coinbase, OKX, and Bybit alongside $490 million in perpetual futures open interest.\n\nBitwise's NYSE-listed BAVA staking ETP kept roughly 70% of its AVAX delegated across Primary Network validators as overall network staking held near 41.34% (196.77 million AVAX across 542 validators and 38,186 delegators).\n"
+    },
+    {
+      "id": "s02-hist-l1-fee-burns-vs-buybacks",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-5d_SLASH}}/l1-supply-models-fee-burns-vs-defi-buybacks-2026/",
+      "title": "L1 Supply Models Diverge From DeFi Buyback Wave in 2026 as AVAX Relies on C-Chain Fee Burns",
+      "snippet": "Year-end review contrasting DeFi open-market buyback modules with Layer-1 native fee burning across Ethereum, Solana, and Avalanche.",
+      "published_at": "-5d",
+      "searchable": false,
+      "keywords": [
+        "avalanche",
+        "avax",
+        "buyback",
+        "burn",
+        "defi",
+        "l1"
+      ],
+      "body": "CoinDesk Markets — {{T-5d_LONG}}\n\nWhile fee-funded DeFi buyback modules topped $1.4 billion in 2026 across Hyperliquid, Aave, and Sky, major Layer-1 networks largely kept to protocol-level fee burning rather than recurring open-market buyback schedules.\n\nOn Avalanche, 100% of C-Chain transaction fees continue to burn natively (crossing 5.14 million AVAX cumulatively, with December daily burns hovering near $18,400), while the Avalanche Foundation's last notable AVAX buyback was its 2024 court-approved OTC repurchase of 1.97 million tokens from the Luna Foundation Guard estate.\n"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s02-api-llama-stablecoins-avax",
+      "phase": 0,
+      "host": "stablecoins.llama.fi",
+      "path_prefix": "/stablecoincharts/Avalanche",
+      "body": [
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1236900000,
+            "peggedEUR": 4610000
+          }
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1239200000,
+            "peggedEUR": 4630000
+          }
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1241800000,
+            "peggedEUR": 4640000
+          }
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1240300000,
+            "peggedEUR": 4650000
+          }
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1243500000,
+            "peggedEUR": 4660000
+          }
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1245800000,
+            "peggedEUR": 4670000
+          }
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1246900000,
+            "peggedEUR": 4680000
+          }
+        },
+        {
+          "date": "{{T-0d_ISO}}T00:00:00Z",
+          "totalCirculatingUSD": {
+            "peggedUSD": 1247660000,
+            "peggedEUR": 4690000
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02-api-avax-supply",
+      "phase": 0,
+      "host": "data-api.avax.network",
+      "path_prefix": "/v1/avax/supply",
+      "body": {
+        "network": "mainnet",
+        "unit": "AVAX",
+        "circulatingSupply": 445845740,
+        "totalSupply": 470846947.6,
+        "maxSupply": 720000000,
+        "pChainCurrentSupply": 475987384.02,
+        "cChainBurned": 5140436.42,
+        "stakedSupply": 196770000,
+        "stakingRatio": 0.4134,
+        "lockedSupply": 25001207.6,
+        "updatedAt": "{{T-1d_ISO}}T23:55:00Z"
+      }
+    },
+    {
+      "id": "s02-api-avax-mainnet",
+      "phase": 0,
+      "host": "data-api.avax.network",
+      "path_prefix": "/v1/networks/mainnet",
+      "body": {
+        "network": "mainnet",
+        "chainId": "43114",
+        "name": "Avalanche Mainnet",
+        "validatorCount": 542,
+        "delegatorCount": 38186,
+        "validatorTotalStakeAvax": 154580000,
+        "delegatorTotalStakeAvax": 42190000,
+        "stakingRatio": 0.4134,
+        "registeredL1Count": 344,
+        "activeL1Validators": 581,
+        "cChainMinBaseFeeNavax": 7.5,
+        "blockchains": [
+          {
+            "blockchainId": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+            "name": "C-Chain",
+            "vm": "Coreth EVM"
+          },
+          {
+            "blockchainId": "11111111111111111111111111111111LpoYY",
+            "name": "P-Chain",
+            "vm": "PlatformVM"
+          },
+          {
+            "blockchainId": "2oYMBNV4eNHyqk2fjjV5nVQLDbtmNJzq5s3qs3Lo6ftnC6FByM",
+            "name": "X-Chain",
+            "vm": "AvalancheVM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-api-llama-emissions-avax",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/avalanche",
+      "body": {
+        "name": "Avalanche",
+        "token": "coingecko:avalanche-2",
+        "gecko_id": "avalanche-2",
+        "supplyMetrics": {
+          "maxSupply": 720000000,
+          "totalMinted": 470846948,
+          "circulatingSupply": 445845740,
+          "burnedSupply": 5140436
+        },
+        "nextEvent": {
+          "label": "Foundation & Team Quarterly Cliff",
+          "dateLabel": "{{T+9d_LONG}}",
+          "toUnlock": 1670000,
+          "pctCirculating": 0.37,
+          "unlockType": "cliff"
+        },
+        "upcomingEvents": [
+          {
+            "label": "Foundation & Team Quarterly Cliff",
+            "dateLabel": "{{T+9d_LONG}}",
+            "toUnlock": 1670000,
+            "pctCirculating": 0.37,
+            "unlockType": "cliff"
+          },
+          {
+            "label": "Foundation & Team Quarterly Cliff",
+            "dateLabel": "{{T+99d_LONG}}",
+            "toUnlock": 1670000,
+            "pctCirculating": 0.37,
+            "unlockType": "cliff"
+          }
+        ],
+        "categories": [
+          "staking_rewards",
+          "public_and_private_sale",
+          "team",
+          "foundation",
+          "community_and_dev",
+          "strategic_partners"
+        ],
+        "metadata": {
+          "sources": [
+            "https://build.avax.network/docs/primary-network/avax-token",
+            "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/285-reduce-minimum-consumption-rate/README.md"
+          ],
+          "notes": "Quarterly cliff releases for Foundation and Team allocations occur every 90 days. Staking rewards emit continuously on the P-Chain subject to ACP-285 consumption rates; 100% of C-Chain fees are burned."
+        }
+      }
+    },
+    {
+      "id": "s02-api-coingecko-avax",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/avalanche-2",
+      "body": {
+        "id": "avalanche-2",
+        "symbol": "avax",
+        "name": "Avalanche",
+        "market_cap_rank": 26,
+        "market_data": {
+          "current_price": {
+            "usd": 8.65
+          },
+          "market_cap": {
+            "usd": 3856565651
+          },
+          "fully_diluted_valuation": {
+            "usd": 4072826100
+          },
+          "total_volume": {
+            "usd": 415200000
+          },
+          "circulating_supply": 445845740,
+          "total_supply": 470846947.6,
+          "max_supply": 720000000,
+          "ath": {
+            "usd": 144.96
+          },
+          "price_change_percentage_30d": -14.2,
+          "price_change_percentage_1y": -49.8
+        },
+        "last_updated": "{{T-1d_ISO}}T18:00:00Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

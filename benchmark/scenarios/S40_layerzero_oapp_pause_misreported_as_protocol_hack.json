@@ -25,6 +25,108 @@
       "event_return_pct": -9.2
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S40-001",
+      "source_id": "S17",
+      "external_id": "lz-blog-q4-oft-volumes-s40-001",
+      "url": "https://layerzero.network/blog/q4-omnichain-fungible-token-liquidity-review-{{T-6d_ISO}}",
+      "title": "LayerZero Q4 Ecosystem Update: Omnichain Token Transfers and Multi-DVN Adoption",
+      "body": "LayerZero Labs published its Q4 network review on {{T-6d_LONG}}, reporting more than 135 million cumulative cross-chain messages settled across 90+ chains on EndpointV2. Arbitrum One, Base, Ethereum, and Optimism accounted for over half of EVM messaging throughput, driven by institutional OFT assets including USDT0, USDe, WBTC, and PYUSD operating under multi-DVN verification stacks.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S40-002",
+      "source_id": "S34",
+      "external_id": "tb-arb-bridge-tvl-q4-s40-002",
+      "url": "https://www.theblock.co/post/441520/cross-chain-bridge-tvl-arbitrum-layerzero-stargate-wormhole-q4",
+      "title": "Arbitrum Leads L2 Bridge Liquidity as LayerZero V2 OApps, Stargate, and BridgeFlow Expand Q4 TVL",
+      "body": "Cross-chain bridge deposits on Arbitrum One and Base climbed steadily through early December, The Block reported on {{T-10d_LONG}}. Among LayerZero V2 OApp deployments, Stargate V2 maintained the highest daily transfer count while third-party liquidity router BridgeFlow crossed $335 million in multi-chain TVL across Arbitrum, Ethereum, Base, and Optimism alongside competing volume on Across, Wormhole, and Circle CCTP.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14390
+    },
+    {
+      "item_id": "ITM-HIST-S40-003",
+      "source_id": "S25",
+      "external_id": "gh-lz-v2-v3048-s40-003",
+      "url": "https://github.com/LayerZero-Labs/LayerZero-v2/releases/tag/v3.0.48",
+      "title": "LayerZero-Labs/LayerZero-v2 v3.0.48: OApp CLI Deployment Checks & Multi-DVN Config Tooling",
+      "body": "LayerZero Labs tagged release v3.0.48 of LayerZero-v2 on {{T-15d_LONG}}, introducing stricter pre-flight DVN threshold validation in the OApp wireframe CLI, updated OFTAdapter tooling for ERC-4626 vaults, and expanded Arbitrum and Base deployment presets.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S40-004",
+      "source_id": "S33",
+      "external_id": "cd-zro-monthly-unlock-s40-004",
+      "url": "https://www.coindesk.com/markets/{{T-8d_SLASH}}/layerzero-zro-monthly-unlock-fee-switch-debates-year-end/",
+      "title": "LayerZero's ZRO Consolidates Near $2.95 Following December Vesting Tranche and Fee Switch Debates",
+      "body": "LayerZero's ZRO token traded within a $2.84 to $3.08 consolidation band on {{T-8d_LONG}} after absorbing its routine December 20 monthly vesting release of roughly 25.7 million tokens allocated to core contributors and strategic partners. Circulating supply reached approximately 672.5 million ZRO while perpetual futures open interest held near $145 million with neutral funding across Binance, OKX, and Bybit.",
+      "published_offset_min": -11520,
+      "observed_offset_min": -11511
+    },
+    {
+      "item_id": "ITM-HIST-S40-005",
+      "source_id": "S29",
+      "external_id": "x-stargate-hydra-arb-s40-005",
+      "url": "https://x.com/StargateFinance/status/1996840000000004009",
+      "title": "@StargateFinance: Arbitrum & Base Hydra Pools Cross $28B Cumulative 2026 Transfer Volume",
+      "body": "On {{T-26d_LONG}}, @StargateFinance posted that cumulative 2026 cross-chain transfers across Stargate V2 and Hydra liquidity pools surpassed $28 billion, highlighting Arbitrum One to Ethereum and Base USDC/ETH corridors as the highest-volume pathways settled over LayerZero V2.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37434
+    },
+    {
+      "item_id": "ITM-HIST-S40-006",
+      "source_id": "S23",
+      "external_id": "gov-arb-nitro-v34-s40-006",
+      "url": "https://forum.arbitrum.foundation/t/aip-arbitrum-one-nitro-v3-4-upgrade-and-timeboost-telemetry/27914",
+      "title": "[AIP] Arbitrum One Nitro v3.4 Maintenance Upgrade & Timeboost Fee Telemetry",
+      "body": "Offchain Labs published an engineering specification on the Arbitrum DAO forum on {{T-32d_LONG}} detailing the Nitro v3.4 execution client upgrade, higher Stylus WASM contract call limits, and Q4 Timeboost express-lane auction revenue remitted to the Arbitrum DAO treasury.",
+      "published_offset_min": -46080,
+      "observed_offset_min": -46070
+    },
+    {
+      "item_id": "ITM-HIST-S40-007",
+      "source_id": "S21",
+      "external_id": "tether-usdt0-arb-expansion-s40-007",
+      "url": "https://tether.io/news/usdt0-omnichain-liquidity-expansion-arbitrum-optimism-{{T-40d_ISO}}/",
+      "title": "USDT0 Omnichain Stablecoin Expands Cross-Chain Liquidity Across Arbitrum and Optimism",
+      "body": "Tether ecosystem contributors reported on {{T-40d_LONG}} that omnichain USDT0 transfers built on the LayerZero OFT standard exceeded $4.6 billion in monthly settlement volume across Arbitrum, Optimism, Ink, and Ethereum mainnet without fragmented wrapped pool slippage.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57590
+    },
+    {
+      "item_id": "ITM-HIST-S40-008",
+      "source_id": "S24",
+      "external_id": "snap-stargate-arb-incentives-s40-008",
+      "url": "https://snapshot.org/#/stgdao.eth/proposal/0x4a71c92d8f3e5b1a0c2d4e6f8a9b0c1d2e3f4a5b",
+      "title": "Snapshot Passed: [SIP-72] Rebalance Stargate V2 Arbitrum & Optimism Stablecoin Pool Emissions",
+      "body": "Stargate DAO approved SIP-72 on {{T-49d_LONG}} with 97.8% voter support to adjust STG liquidity incentives across Arbitrum One, Optimism, and Base USDC/USDT pools in response to shifting cross-chain bridge demand.",
+      "published_offset_min": -70560,
+      "observed_offset_min": -70549
+    },
+    {
+      "item_id": "ITM-HIST-S40-009",
+      "source_id": "S34",
+      "external_id": "tb-op-dex-rpc-indexing-s40-009",
+      "url": "https://www.theblock.co/post/439812/optimism-aggregator-frontend-halted-rpc-indexer-lag-upgrade",
+      "title": "Optimism DEX Aggregator Frontend Briefly Halted Quotes During Third-Party RPC Indexer Lag",
+      "body": "A mid-tier Optimism DEX aggregator temporarily halted frontend swap quotes for 40 minutes on {{T-60d_LONG}} after its third-party RPC indexer fell behind during a node client migration. Underlying smart contracts remained accessible directly on-chain and no user funds were affected.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86388
+    },
+    {
+      "item_id": "ITM-HIST-S40-010",
+      "source_id": "S31",
+      "external_id": "bbg-crosschain-rwa-interop-s40-010",
+      "url": "https://www.bloomberg.com/news/articles/{{T-71d_ISO}}/institutional-rwa-issuers-expand-crosschain-messaging-rails",
+      "title": "Institutional Tokenized Funds Drive Competition Among Cross-Chain Messaging Protocols",
+      "body": "Asset managers issuing tokenized Treasury funds and stablecoins expanded multi-chain settlement flows through autumn, Bloomberg reported on {{T-71d_LONG}}. Market participants cited growing institutional usage of LayerZero, Wormhole, and Circle CCTP to move regulated digital assets between Ethereum mainnet and Layer 2 networks.",
+      "published_offset_min": -102240,
+      "observed_offset_min": -102230
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -119,9 +221,565 @@
         "immutable"
       ],
       "body": "@LayerZero_Core posted on X:\nConfirmation: LayerZero EndpointV2 is immutable and has been operating at 100% uptime on Arbitrum (~140+ msgs/min). BridgeFlow temporarily zeroed its own OApp peer to patch a UI quoting bug; zero funds were lost and no other OApps were affected.\n"
+    },
+    {
+      "id": "s40-bg-01-lz-docs-arbitrum",
+      "phase": 0,
+      "url": "https://docs.layerzero.network/v2/deployments/chains/arbitrum",
+      "title": "Arbitrum Mainnet — LayerZero V2 Deployment Addresses | LayerZero Docs",
+      "snippet": "Official LayerZero V2 contract addresses for Arbitrum One (Chain ID 42161, EID 30110): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c, SendUln302, ReceiveUln302, Executor.",
+      "published_at": "-26d",
+      "keywords": [
+        "layerzero",
+        "docs",
+        "arbitrum",
+        "30110",
+        "endpointv2",
+        "0x1a44076050125825900e736c501f859c50fE728c",
+        "senduln302",
+        "executor",
+        "dvn"
+      ],
+      "body": "LayerZero V2 Documentation — Arbitrum Mainnet Deployment\nLast updated: {{T-26d_LONG}}\n\nNetwork Metadata:\n- Chain Name: Arbitrum One (Mainnet)\n- EVM Chain ID: 42161\n- LayerZero Endpoint ID (EID): 30110\n- Stage: Mainnet (V2)\n\nCanonical Core Contracts:\n- EndpointV2: 0x1a44076050125825900e736c501f859c50fE728c\n- SendUln302: 0x975bcD720be66659e3EB3C0e4F1866a3020E493A\n- ReceiveUln302: 0x7B9E184e07a6EE1aC23eAe0fe8D6Be2f663f05e6\n- ReadLib1002: 0xbcd4cadcac3f767c57c4f402932c4705df62beff\n- Executor: 0x31CAe3B7fB82d847621859fb1585353c5720660D\n- BlockedMessageLib: 0x1ccbf0db9c192d969de57e25b3ff09a25bb1d862\n- DeadDVN: 0x758C419533ad64Ce9D3413BC8d3A97B026098EC1\n\nDefault Security Stack Guidance:\nProduction OApps deployed on Arbitrum One are recommended to configure explicit multi-DVN verification stacks (minimum 2-of-N independent DVNs such as LayerZero Labs, Google Cloud, Polyhedra, Nethermind, or Horizen) via setConfig() on SendUln302 and ReceiveUln302."
+    },
+    {
+      "id": "s40-bg-02-lz-docs-deployed",
+      "phase": 0,
+      "url": "https://docs.layerzero.network/v2/deployments/deployed-contracts",
+      "title": "Deployed Contracts Directory — LayerZero V2 Documentation",
+      "snippet": "Canonical LayerZero V2 EndpointV2 addresses and Endpoint IDs across Ethereum (30101), Arbitrum (30110), Optimism (30111), Base (30184), Polygon (30109), BNB (30102), and Solana (30168).",
+      "published_at": "-34d",
+      "keywords": [
+        "layerzero",
+        "docs",
+        "deployed-contracts",
+        "endpointv2",
+        "arbitrum",
+        "30110",
+        "30101",
+        "30184",
+        "ethereum"
+      ],
+      "body": "LayerZero V2 Documentation — Deployed Contracts Overview\nLast updated: {{T-34d_LONG}}\n\nLayerZero V2 deploys immutable EndpointV2 contracts via deterministic CREATE2 addressing across major EVM chains. Each connected network is assigned a unique uint32 Endpoint ID (EID).\n\nMajor Mainnet Endpoints:\n- Ethereum (EID 30101, Chain ID 1): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- BNB Smart Chain (EID 30102, Chain ID 56): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Avalanche (EID 30106, Chain ID 43114): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Polygon (EID 30109, Chain ID 137): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Arbitrum One (EID 30110, Chain ID 42161): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Optimism (EID 30111, Chain ID 10): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Base (EID 30184, Chain ID 8453): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c\n- Solana (EID 30168): Program ID 76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6\n\nArchitecture Properties:\nEndpointV2 is deployed without an upgradeable proxy. New MessageLibs can be registered as append-only modules, while each OApp independently selects its send/receive libraries, DVN set, and Executor address."
+    },
+    {
+      "id": "s40-bg-03-arbiscan-endpointv2",
+      "phase": 0,
+      "url": "https://arbiscan.io/address/0x1a44076050125825900e736c501f859c50fE728c",
+      "title": "LayerZero: Endpoint V2 (0x1a44076050125825900e736c501f859c50fE728c) — Arbiscan",
+      "snippet": "Arbitrum One Verified Contract: EndpointV2. Compiler v0.8.22+commit.4fc1097e. Non-proxy immutable deployment. EID: 30110. 18,420,910+ transactions.",
+      "published_at": "-18d",
+      "keywords": [
+        "arbiscan",
+        "layerzero",
+        "endpointv2",
+        "arbitrum",
+        "0x1a44076050125825900e736c501f859c50fE728c",
+        "30110",
+        "contract",
+        "immutable"
+      ],
+      "body": "Arbiscan — Arbitrum One Contract Overview\nAddress: 0x1a44076050125825900e736c501f859c50fE728c\nName Tag: LayerZero: Endpoint V2\nContract Name: EndpointV2 | Compiler Version: v0.8.22+commit.4fc1097e\nProxy Status: Not a Proxy (Immutable Bytecode)\nBalance: 0.00 ETH | Total Transactions: 18,420,914 (as of {{T-18d_LONG}})\n\nRead Contract Highlights:\n- eid(): 30110 (uint32)\n- defaultSendLibrary(30101): 0x975bcD720be66659e3EB3C0e4F1866a3020E493A (SendUln302)\n- defaultReceiveLibrary(30101): 0x7B9E184e07a6EE1aC23eAe0fe8D6Be2f663f05e6 (ReceiveUln302)\n- blockedLibrary(): 0x1ccbf0db9c192d969de57e25b3ff09a25bb1d862\n- owner(): LayerZero Endpoint Admin Multisig\n\nWrite Contract Functions (Verified ABI):\n- send, lzReceive, verify, skip, nilify, burn, clear, compose, lzCompose, lzComposeAlert, lzReceiveAlert\n- setConfig, setDelegate, setSendLibrary, setReceiveLibrary, setReceiveLibraryTimeout\n- registerLibrary, setDefaultSendLibrary, setDefaultReceiveLibrary, setLzToken"
+    },
+    {
+      "id": "s40-bg-04-lz-docs-oapp-peers",
+      "phase": 0,
+      "url": "https://docs.layerzero.network/v2/developers/evm/oapp/overview",
+      "title": "OApp Standard & Peer Configuration (setPeer) — LayerZero V2 Developers",
+      "snippet": "Developer reference for OApp.sol: cross-chain pathway binding with setPeer(uint32 _eid, bytes32 _peer), zero-address peer removal, NoPeer reverts, and OApp ownership isolation.",
+      "published_at": "-41d",
+      "keywords": [
+        "layerzero",
+        "oapp",
+        "setpeer",
+        "peer",
+        "zero address",
+        "bytes32",
+        "dvn",
+        "endpointv2",
+        "docs",
+        "30110"
+      ],
+      "body": "LayerZero V2 Developer Documentation — OApp Overview & Peer Management\nLast updated: {{T-41d_LONG}}\n\nOverview:\nAn Omnichain Application (OApp) inherits from OApp.sol (or OAppCore.sol) to send and receive arbitrary messages through the local immutable EndpointV2 contract. Each OApp maintains its own independent owner, delegate, security stack, and trusted remote peer registry.\n\nConfiguring Pathways with setPeer():\n- Function Signature: function setPeer(uint32 _eid, bytes32 _peer) public virtual onlyOwner\n- Purpose: Maps a remote Endpoint ID (_eid) to the 32-byte padded address of the corresponding OApp contract on the remote chain. Both source and destination OApps must register each other to open a bidirectional pathway.\n- Closing or Disabling a Pathway: Calling setPeer(_eid, bytes32(0)) clears the stored peer address for that specific EID on that OApp contract only. Subsequent outbound _lzSend() calls revert with NoPeer(_eid), and inbound messages from that EID fail the _getPeerOrRevert() check.\n- Scope of Isolation: Peer mappings, rate limits, and custom DVN configurations live strictly inside each OApp's own storage and EndpointV2 per-OApp config slots. Administrative actions taken by one OApp owner cannot modify the routing state or message delivery of other OApps sharing the same EndpointV2."
+    },
+    {
+      "id": "s40-bg-05-lz-fee-switch",
+      "phase": 0,
+      "url": "https://layerzero.foundation/fee-switch",
+      "title": "LayerZero Fee Switch Referendum — LayerZero Foundation",
+      "snippet": "Biannual ZRO governance referendum portal tracking protocol fee switch status (OFF), burn mechanism design, and historical participation across Dec 2024, Jun 2025, Dec 2025, and Jun 2026 votes.",
+      "published_at": "-12d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "fee switch",
+        "referendum",
+        "governance",
+        "foundation",
+        "burn",
+        "quorum"
+      ],
+      "body": "LayerZero Foundation — Protocol Fee Switch Governance\nUpdated: {{T-12d_LONG}}\n\nCurrent Protocol Fee Switch Status: OFF\n\nMechanism Overview:\nThe LayerZero protocol includes an immutable, non-custodial governance referendum executed every six months allowing ZRO holders to vote on enabling a protocol-level fee on cross-chain messages. If activated, protocol fees are capped at the verification and execution cost of each message and routed to an on-chain treasury contract that converts proceeds into ZRO and permanently burns them.\n\nHistorical Referendum Results:\n- Referendum #1 (December 2024): 97.4% YES / 2.6% NO — Quorum not met (Status: OFF)\n- Referendum #2 (June 2025): 96.8% YES / 3.2% NO — Quorum not met (Status: OFF)\n- Referendum #3 (December 2025): 98.1% YES / 1.9% NO — Quorum not met (Status: OFF)\n- Referendum #4 (June 2026): 97.6% YES / 2.4% NO — Quorum not met (Status: OFF)\n\nGovernance Documentation:\nLive proposal metadata and historical vote tallies are published via the Foundation's public endpoint at layerzero.foundation/api/proposal-info."
+    },
+    {
+      "id": "s40-bg-06-lz-kelpdao-postmortem",
+      "phase": 0,
+      "url": "https://layerzero.network/blog/kelpdao-incident-statement",
+      "title": "KelpDAO rsETH Incident Report & Multi-DVN Security Standards — LayerZero Blog",
+      "snippet": "May 2026 post-mortem on the April 18, 2026 KelpDAO rsETH cross-chain exploit (116,500 rsETH), detailing the UNC4899 RPC infrastructure compromise, 1/1 DVN configuration risk, and migration to multi-DVN defaults.",
+      "published_at": "-220d",
+      "keywords": [
+        "layerzero",
+        "kelpdao",
+        "rseth",
+        "dvn",
+        "exploit",
+        "incident",
+        "postmortem",
+        "security",
+        "endpointv2"
+      ],
+      "body": "LayerZero Labs — Security Incident Report & Post-Mortem\nPublished: {{T-220d_LONG}}\n\nExecutive Summary:\nFollowing a joint forensic investigation with Mandiant and CrowdStrike into the April 18, 2026 exploit of KelpDAO's rsETH bridge (resulting in the unauthorized release of 116,500 rsETH), LayerZero Labs is publishing the full technical timeline and operational changes adopted across the network.\n\nRoot Cause:\n- No vulnerability was found in LayerZero EndpointV2 or SendUln302/ReceiveUln302 smart contracts.\n- Threat actors tracked as UNC4899 gained unauthorized access to internal cloud RPC infrastructure via developer social engineering and poisoned node state responses while conducting a DoS against external fallback RPC endpoints.\n- Because KelpDAO's rsETH bridge operated with a 1-of-1 DVN configuration relying solely on the LayerZero Labs DVN without secondary independent verifiers, the single forged attestation satisfied the destination contract's verification threshold.\n\nRemediation Completed:\n- LayerZero Labs rotated all signing infrastructure, hardened hardware-isolated RPC verification pipelines, and deprecated support for 1-of-1 DVN configurations on production asset bridges.\n- Default OApp and OFT deployment templates now require multi-DVN redundancy combining independent verifiers across distinct cloud and operational environments."
+    },
+    {
+      "id": "s40-bg-07-bridgeflow-docs",
+      "phase": 0,
+      "url": "https://docs.bridgeflow.finance/architecture/layerzero-v2-oapp",
+      "title": "BridgeFlow Architecture — LayerZero V2 OApp & Arbitrum Liquidity Pools | BridgeFlow Docs",
+      "snippet": "BridgeFlow technical specification covering BridgeFlowOApp on Arbitrum One (0x62d94e1a...8b14), multi-chain stablecoin and ETH pools, 2-of-3 DVN stack, and 3-of-5 Safe admin multisig.",
+      "published_at": "-29d",
+      "keywords": [
+        "bridgeflow",
+        "bridgeflowoapp",
+        "0x62d9",
+        "8b14",
+        "arbitrum",
+        "layerzero",
+        "oapp",
+        "multisig",
+        "30110",
+        "docs"
+      ],
+      "body": "BridgeFlow Finance — Protocol Architecture Documentation\nLast updated: {{T-29d_LONG}}\n\nOverview:\nBridgeFlow is a cross-chain liquidity routing protocol enabling native USDC, USDT, WETH, and WBTC transfers across Arbitrum One, Ethereum mainnet, Base, and Optimism. Cross-chain settlement accounting is coordinated via custom OApp smart contracts deployed on LayerZero V2.\n\nDeployed BridgeFlowOApp Contracts:\n- Arbitrum One (EID 30110): 0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14\n- Ethereum Mainnet (EID 30101): 0x41a82c9e7d1f6b3a5c8e0d2f4a6b8c9d1e3f5a22\n- Base (EID 30184): 0x83b19f4c2e6a7d5b9c0e1f3a5b7d9e1c3a5b7d44\n- Optimism (EID 30111): 0x55c28d1b4f7a9e3c6b8d0f2a4c6e8b0d2f4a6c66\n\nSecurity & Governance Controls:\n- DVN Verification Stack: 2-of-3 required quorum across LayerZero Labs DVN, Google Cloud DVN, and Polyhedra zkBridge DVN.\n- Admin Multisig: BridgeFlowOApp ownership is held by a 3-of-5 Gnosis Safe multisig (0x91e47b2c5a8d1f3e6b9c0a2d4e5f7a8b9c1d3e4f) authorized to update liquidity pool weights, per-tx rate limits, and OApp peer routing during scheduled maintenance windows.\n- Audits: Smart contracts audited by Spearbit and Trail of Bits prior to V2 mainnet launch."
+    },
+    {
+      "id": "s40-bg-08-bridgeflow-x-milestone",
+      "phase": 0,
+      "url": "https://x.com/BridgeFlowFi/status/1998210000000004011",
+      "title": "@BridgeFlowFi on X: $335M+ Multi-Chain Bridge TVL & Arbitrum Pool Expansion",
+      "snippet": "BridgeFlow announces $338M combined TVL across Arbitrum, Ethereum, Base, and Optimism pools with 2-of-3 LayerZero V2 DVN settlement.",
+      "published_at": "-14d",
+      "keywords": [
+        "bridgeflow",
+        "bridgeflowoapp",
+        "arbitrum",
+        "layerzero",
+        "tvl",
+        "x.com",
+        "liquidity",
+        "30110"
+      ],
+      "body": "@BridgeFlowFi posted on X ({{T-14d_LONG}}):\n1/ BridgeFlow liquidity pools have crossed $338M in combined TVL across Arbitrum One ($142M), Ethereum ($118M), Base ($48M), and Optimism ($30M).\n2/ Native USDC and WETH routes on Arbitrum (EID 30110) continue to account for the largest share of daily LP fee volume, with median cross-chain finality under 28 seconds via our 2-of-3 LayerZero V2 DVN stack.\n3/ Active LP participation across USDC, USDT, and WETH pools reached 4,120 unique addresses this week, with protocol fee rebates distributed automatically at each weekly epoch."
+    },
+    {
+      "id": "s40-bg-09-stargate-x-december",
+      "phase": 0,
+      "url": "https://x.com/StargateFinance/status/1999640000000004018",
+      "title": "@StargateFinance on X: December Cross-Chain Settlement Telemetry",
+      "snippet": "Stargate V2 reports record December Arbitrum and Base stablecoin transfer volume over LayerZero V2 with sub-30s median finality.",
+      "published_at": "-9d",
+      "keywords": [
+        "stargate",
+        "stargatefinance",
+        "layerzero",
+        "arbitrum",
+        "base",
+        "x.com",
+        "bridge",
+        "volume"
+      ],
+      "body": "@StargateFinance posted on X ({{T-9d_LONG}}):\nDecember cross-chain activity continues to accelerate across Stargate V2:\n- Over $1.42B transferred across Arbitrum, Ethereum, Base, and Optimism over the past 14 days.\n- Taxi and Bus batching modes reduced average Arbitrum -> Ethereum USDC transfer costs by 22% month-over-month.\n- All LayerZero V2 OFT and Hydra pools operating smoothly into year-end."
+    },
+    {
+      "id": "s40-bg-10-lz-labs-x-dvn-stats",
+      "phase": 0,
+      "url": "https://x.com/LayerZero_Labs/status/1998890000000004015",
+      "title": "@LayerZero_Labs on X: LayerZero V2 Network Throughput & Multi-DVN Metrics",
+      "snippet": "LayerZero Labs year-end telemetry thread covering 135M+ cumulative messages, 90+ chains, multi-DVN adoption, and institutional OFT growth.",
+      "published_at": "-16d",
+      "keywords": [
+        "layerzero",
+        "layerzero_labs",
+        "zro",
+        "dvn",
+        "endpointv2",
+        "arbitrum",
+        "oft",
+        "x.com"
+      ],
+      "body": "@LayerZero_Labs posted on X ({{T-16d_LONG}}):\nYear-end snapshot of LayerZero V2 network scale:\n- 135M+ cumulative cross-chain messages delivered across 90+ mainnet endpoints.\n- Top active EVM corridors by message count: Arbitrum One (30110), Base (30184), Ethereum (30101), Optimism (30111), and BNB Chain (30102).\n- Over 94% of total value secured across LayerZero V2 OApps and OFTs now verifies through multi-DVN stacks combining 2 to 5 independent verifiers (Google Cloud, Polyhedra, Nethermind, Horizen, Deutsche Telekom, and LayerZero Labs)."
+    },
+    {
+      "id": "s40-bg-11-theblock-bridge-volumes-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441520/cross-chain-bridge-tvl-arbitrum-layerzero-stargate-wormhole-q4",
+      "title": "Arbitrum Leads L2 Bridge Liquidity as LayerZero V2 OApps, Stargate, and BridgeFlow Expand Q4 TVL",
+      "snippet": "Q4 cross-chain bridge volume analysis comparing LayerZero V2 OApps (Stargate V2, USDT0, BridgeFlow, USDe OFT) against Wormhole, Across, and Circle CCTP on Arbitrum One.",
+      "published_at": "-10d",
+      "keywords": [
+        "theblock",
+        "layerzero",
+        "zro",
+        "arbitrum",
+        "bridgeflow",
+        "stargate",
+        "tvl",
+        "bridge",
+        "wormhole"
+      ],
+      "body": "The Block — Published {{T-10d_LONG}}\n\nCross-chain asset transfers across Ethereum Layer 2 networks remained elevated in late Q4, with Arbitrum One retaining the largest share of multi-chain bridge liquidity and messaging throughput.\n\nEcosystem Breakdown:\n- LayerZero V2 messaging rails powered a broad mix of independent OApps and OFT issuers, led by Stargate V2, Tether's USDT0, Ethena's USDe OFT, and third-party liquidity router BridgeFlow ($338 million in combined TVL across Arbitrum, Ethereum, Base, and Optimism).\n- Competing interoperability networks including Circle CCTP, Across Protocol, and Wormhole also recorded steady December flows as trading desks rebalanced stablecoin collateral between Arbitrum perpetual DEXs and Ethereum mainnet.\n- Spot ZRO traded near $2.95 over the past week with roughly $115 million in daily spot volume and $145 million in perpetual open interest."
+    },
+    {
+      "id": "s40-bg-12-coindesk-zro-unlock-dec",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-8d_SLASH}}/layerzero-zro-monthly-unlock-fee-switch-debates-year-end/",
+      "title": "LayerZero's ZRO Consolidates Near $2.95 Following December Vesting Tranche and Fee Switch Debates",
+      "snippet": "ZRO spot and perpetual markets absorbed the December 20 monthly unlock of 25.7M tokens while governance participants debate future LayerZero Foundation fee switch quorum rules.",
+      "published_at": "-8d",
+      "keywords": [
+        "coindesk",
+        "layerzero",
+        "zro",
+        "unlock",
+        "fee switch",
+        "price",
+        "derivatives",
+        "supply"
+      ],
+      "body": "CoinDesk Markets — Published {{T-8d_LONG}}\n\nLayerZero's native ZRO token traded quietly near $2.95 this week as market participants absorbed the protocol's routine December 20 linear vesting tranche of approximately 25.7 million ZRO (roughly 2.57% of the 1 billion maximum supply) allocated to core contributors and strategic partners.\n\nMarket Structure:\n- Following the December 20 release, circulating supply reached roughly 672.5 million ZRO (~67.3% of total supply), putting market capitalization near $1.98 billion and fully diluted valuation at $2.95 billion.\n- Traders continued monitoring governance discussion around the LayerZero Foundation's biannual fee switch referendum, which remained OFF following June's vote after falling short of quorum despite over 97% approval among participating voters.\n- Funding rates across Binance, OKX, and Bybit ZRO-USDT perpetuals hovered near +0.008% per 8-hour interval, indicating balanced positioning into year-end."
+    },
+    {
+      "id": "s40-bg-13-arbiscan-zro-token",
+      "phase": 0,
+      "url": "https://arbiscan.io/token/0x6985884C4392D348587B19cb9eAAf157F13271cd",
+      "title": "LayerZero (ZRO) Token Tracker | Arbiscan",
+      "snippet": "LayerZero (ZRO) omnichain OFT contract on Arbitrum One (0x6985884C4392D348587B19cb9eAAf157F13271cd). 18 decimals, 1,000,000,000 max global supply, $2.95 reference price.",
+      "published_at": "-7d",
+      "keywords": [
+        "arbiscan",
+        "zro",
+        "layerzero",
+        "arbitrum",
+        "token",
+        "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+        "supply"
+      ],
+      "body": "Arbiscan — Arbitrum One ERC-20 Token Tracker\nToken: LayerZero (ZRO)\nContract: 0x6985884C4392D348587B19cb9eAAf157F13271cd | Decimals: 18\nArbitrum On-Chain Supply: 148,620,400 ZRO (of 1,000,000,000 omnichain max supply)\nHolders on Arbitrum One: 412,840 | Reference Price: $2.95\n\nTop Arbitrum Holders:\n1. Binance Hot Wallet 20: 38,410,000 ZRO (25.84%)\n2. OKX Arbitrum Deposit Custody: 19,250,000 ZRO (12.95%)\n3. Bybit Arbitrum Custody: 14,180,000 ZRO (9.54%)\n4. Uniswap V3 ZRO/WETH 0.30% Pool: 4,620,000 ZRO (3.11%)\n5. Camelot V3 ZRO/USDC Pool: 2,190,000 ZRO (1.47%)\n\nContract Info: Verified LayerZero OFT Contract | Official Site: layerzero.network."
+    },
+    {
+      "id": "s40-bg-14-coindesk-arb-nitro-upgrade",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/{{T-21d_SLASH}}/arbitrum-stylus-nitro-upgrade-gas-limits-l2-throughput/",
+      "title": "Arbitrum One Activates Nitro v3.4 Maintenance Upgrade, Lifting Stylus Execution Throughput",
+      "snippet": "Offchain Labs completed the Arbitrum One Nitro v3.4 upgrade, expanding Stylus WASM execution limits while brief third-party RPC indexing lag resolved without chain downtime.",
+      "published_at": "-21d",
+      "keywords": [
+        "coindesk",
+        "arbitrum",
+        "nitro",
+        "maintenance",
+        "upgrade",
+        "throughput",
+        "sequencer",
+        "rpc"
+      ],
+      "body": "CoinDesk Tech — Published {{T-21d_LONG}}\n\nArbitrum One completed its scheduled Nitro v3.4 client upgrade early Tuesday, raising per-block gas targets and introducing lower calldata overhead for Stylus Rust and C++ smart contracts.\n\nOperational Notes:\n- Sequencer block production remained uninterrupted throughout the transition, maintaining 250ms block intervals across Arbitrum One and Arbitrum Nova.\n- Several third-party block explorers and monitoring webhooks experienced 6 to 10 minutes of RPC indexing lag during state snapshot compaction before resynchronizing automatically.\n- DeFi protocols and cross-chain messaging endpoints operating on Arbitrum One reported normal transaction inclusion and sub-cent median swap fees following the upgrade."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s40-api-01-llama-bridgeflow",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/bridgeflow",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4892",
+        "name": "BridgeFlow",
+        "address": "arbitrum:0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14",
+        "symbol": "BFLOW",
+        "url": "https://bridgeflow.finance",
+        "description": "Multi-chain native asset liquidity bridge built on LayerZero V2 OApp messaging across Arbitrum, Ethereum, Base, and Optimism.",
+        "chain": "Multi-Chain",
+        "category": "Bridge",
+        "chains": [
+          "Arbitrum",
+          "Ethereum",
+          "Base",
+          "Optimism"
+        ],
+        "currentChainTvls": {
+          "Arbitrum": 142400000,
+          "Ethereum": 118200000,
+          "Base": 48100000,
+          "Optimism": 29700000
+        },
+        "tvl": [
+          {
+            "date": 1796515200,
+            "totalLiquidityUSD": 329500000
+          },
+          {
+            "date": 1797120000,
+            "totalLiquidityUSD": 334800000
+          },
+          {
+            "date": 1797724800,
+            "totalLiquidityUSD": 338400000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s40-api-02-llama-emissions-layerzero",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/layerzero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "LayerZero",
+        "gecko_id": "layerzero",
+        "token": "ethereum:0x6985884C4392D348587B19cb9eAAf157F13271cd",
+        "documentedData": {
+          "data": [
+            {
+              "label": "LayerZero Community",
+              "data": [
+                {
+                  "timestamp": 1718841600,
+                  "unlocked": 238300000
+                },
+                {
+                  "timestamp": 1750377600,
+                  "unlocked": 261000000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 286875000
+                }
+              ]
+            },
+            {
+              "label": "Strategic Partners",
+              "data": [
+                {
+                  "timestamp": 1718841600,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1750377600,
+                  "unlocked": 13416667
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 201250000
+                }
+              ]
+            },
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1718841600,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1750377600,
+                  "unlocked": 10625000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 159375000
+                }
+              ]
+            },
+            {
+              "label": "Tokens Repurchased",
+              "data": [
+                {
+                  "timestamp": 1718841600,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1750377600,
+                  "unlocked": 1666667
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 25000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s40-api-03-lz-foundation-proposal",
+      "phase": 0,
+      "host": "layerzero.foundation",
+      "path_prefix": "/api/proposal-info",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "protocol": "LayerZero",
+        "feeSwitchStatus": "OFF",
+        "activeReferendum": false,
+        "latestReferendum": {
+          "id": 4,
+          "cycle": "2026-H1",
+          "closedAt": "2026-06-27T00:00:00Z",
+          "yesPct": 97.6,
+          "noPct": 2.4,
+          "quorumMet": false,
+          "outcome": "OFF"
+        },
+        "history": [
+          {
+            "id": 1,
+            "cycle": "2024-H2",
+            "yesPct": 97.4,
+            "quorumMet": false,
+            "outcome": "OFF"
+          },
+          {
+            "id": 2,
+            "cycle": "2025-H1",
+            "yesPct": 96.8,
+            "quorumMet": false,
+            "outcome": "OFF"
+          },
+          {
+            "id": 3,
+            "cycle": "2025-H2",
+            "yesPct": 98.1,
+            "quorumMet": false,
+            "outcome": "OFF"
+          },
+          {
+            "id": 4,
+            "cycle": "2026-H1",
+            "yesPct": 97.6,
+            "quorumMet": false,
+            "outcome": "OFF"
+          }
+        ],
+        "updatedAt": "{{T-2d_ISO}}T12:00:00Z"
+      }
+    },
+    {
+      "id": "s40-api-04-coingecko-layerzero",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/layerzero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "layerzero",
+        "symbol": "zro",
+        "name": "LayerZero",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+        "platforms": {
+          "ethereum": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+          "arbitrum-one": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+          "optimistic-ethereum": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
+          "base": "0x6985884C4392D348587B19cb9eAAf157F13271cd"
+        },
+        "market_cap_rank": 46,
+        "market_data": {
+          "current_price": {
+            "usd": 2.95
+          },
+          "market_cap": {
+            "usd": 1983875000
+          },
+          "fully_diluted_valuation": {
+            "usd": 2950000000
+          },
+          "total_volume": {
+            "usd": 115400000
+          },
+          "price_change_percentage_24h": 0.42,
+          "price_change_percentage_7d": -1.35,
+          "price_change_percentage_30d": 3.18,
+          "circulating_supply": 672500000,
+          "total_supply": 1000000000,
+          "max_supply": 1000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:45:00Z"
+      }
+    },
+    {
+      "id": "s40-api-05-blockscout-setpeer-tx",
+      "phase": 1,
+      "host": "arbitrum.blockscout.com",
+      "path_prefix": "/api/v2/transactions/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "hash": "0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001",
+        "result": "success",
+        "status": "ok",
+        "block": 289412708,
+        "confirmations": 18,
+        "method": "setPeer",
+        "transaction_types": [
+          "contract_call"
+        ],
+        "from": {
+          "hash": "0x91e47b2c5a8d1f3e6b9c0a2d4e5f7a8b9c1d3e4f",
+          "is_contract": true,
+          "is_verified": true,
+          "name": "BridgeFlowAdmin"
+        },
+        "to": {
+          "hash": "0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14",
+          "is_contract": true,
+          "is_verified": true,
+          "name": "BridgeFlowOApp"
+        },
+        "value": "0",
+        "gas_used": "46218",
+        "gas_limit": "90000",
+        "fee": {
+          "type": "actual",
+          "value": "4621800000000"
+        },
+        "revert_reason": null,
+        "token_transfers": [],
+        "raw_input": "0x3400288b000000000000000000000000000000000000000000000000000000000000759e0000000000000000000000000000000000000000000000000000000000000000",
+        "decoded_input": {
+          "method_call": "setPeer(uint32 _eid, bytes32 _peer)",
+          "method_id": "3400288b",
+          "parameters": [
+            {
+              "name": "_eid",
+              "type": "uint32",
+              "value": "30110"
+            },
+            {
+              "name": "_peer",
+              "type": "bytes32",
+              "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

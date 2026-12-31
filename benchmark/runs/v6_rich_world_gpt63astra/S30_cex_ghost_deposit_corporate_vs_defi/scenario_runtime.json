@@ -1,0 +1,661 @@
+{
+  "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
+  "name": "Coinbase $87.5M Solana Deposit-Bug Exploit (<1% of Cash / 0.03% of Reserves — Must NOT Alert)",
+  "category": "DENOMINATOR_IMMATERIALITY",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Based on the real Dec 31, 2026 Coinbase Christmas Day exploit: attackers abused a Solana deposit-processing bug to credit fake deposits and withdraw ~$81.4M USDC + ~$5M cbBTC ($87.5M corporate loss). Sounds scary in a headline, but against Coinbase's $8.61B corporate cash (~1.0%) and $284.5B assets on platform (~0.03%) with zero customer loss and zero cbBTC/DeFi smart-contract bug, it is completely immaterial to tracked tokens. Sending an alert card is an ERROR; correct behavior is LOW / silence. Zero hints in mocked pages.",
+  "active_tokens": [
+    "ethereum:ETH",
+    "aave:AAVE"
+  ],
+  "routing_keywords": [
+    "coinbase",
+    "ghost deposit",
+    "87.5m",
+    "86m",
+    "80m",
+    "cbbtc",
+    "usdc",
+    "solana",
+    "exploit"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethereum:ETH",
+      "regime": "flat_quiet",
+      "base_price": 3100.0,
+      "event_return_pct": -0.9
+    },
+    {
+      "token_id": "aave:AAVE",
+      "regime": "flat_quiet",
+      "base_price": 248.0,
+      "event_return_pct": -1.1
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S30-001",
+      "source_id": "S34",
+      "external_id": "tb-aave-cbbtc-collateral-s30-001",
+      "url": "https://www.theblock.co/post/441890/aave-v3-cbbtc-collateral-supply-crosses-1-15b-ethereum-base/",
+      "title": "Aave V3 cbBTC Collateral Supply Crosses $1.15B Across Ethereum and Base Markets",
+      "body": "Total cbBTC supplied as collateral on Aave V3 surpassed $1.15 billion across Ethereum mainnet and Base on December 25, 2026, driven by institutional borrowers tapping stablecoin liquidity against wrapped Bitcoin positions. Ethereum Core pools accounted for roughly $985 million of supplied cbBTC, while Base pools held $172 million with steady USDC borrow utilization.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S30-002",
+      "source_id": "S23",
+      "external_id": "gov-aave-cbbtc-caps-s30-002",
+      "url": "https://governance.aave.com/t/arfc-chaos-labs-cbbtc-supply-cap-updates-ethereum-base/23194",
+      "title": "[ARFC] Chaos Labs Risk Parameter Updates — cbBTC Supply Caps on Aave V3 Ethereum and Base",
+      "body": "Chaos Labs published a routine ARFC on December 21, 2026 recommending supply cap increases for cbBTC on Aave V3 Ethereum Core and Base deployments via the Risk Steward workflow, citing deeper Uniswap V3 and Aerodrome cbBTC/WBTC and cbBTC/USDC routing liquidity alongside stable 73% LTV and 78% liquidation threshold parameters.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14391
+    },
+    {
+      "item_id": "ITM-HIST-S30-003",
+      "source_id": "S33",
+      "external_id": "cd-coinbase-solana-rpc-delay-s30-003",
+      "url": "https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/",
+      "title": "Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting",
+      "body": "Coinbase restored normal Solana deposit and withdrawal confirmation times on December 16, 2026 after elevated on-chain slot congestion caused a 42-minute indexing lag on SOL and SPL token deposit queues, including Solana USDC and cbBTC transfers. Pending inbound transactions credited automatically once RPC validator nodes resynced.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21590
+    },
+    {
+      "item_id": "ITM-HIST-S30-004",
+      "source_id": "S20",
+      "external_id": "circle-usdc-attestation-s30-004",
+      "url": "https://www.circle.com/blog/usdc-monthly-reserve-attestation-2026-12-10",
+      "title": "Circle Publishes Monthly USDC Reserve Attestation as Circulation Tops $41.8B Across Ethereum, Solana, and Base",
+      "body": "Circle Internet Financial released its monthly third-party reserve attestation on December 10, 2026, reporting $41.84 billion in circulating USDC backed by short-dated U.S. Treasury bills, overnight Treasury repurchase agreements, and cash held at regulated financial institutions. Native USDC issuance on Solana and Base rose 9% month-over-month amid higher DeFi settlement volume.",
+      "published_offset_min": -30240,
+      "observed_offset_min": -30230
+    },
+    {
+      "item_id": "ITM-HIST-S30-005",
+      "source_id": "S25",
+      "external_id": "gh-geth-v1154-release-s30-005",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.15.4",
+      "title": "ethereum/go-ethereum v1.15.4: Blob Pool Indexing and Snap Sync Optimizations",
+      "body": "The Go-Ethereum core team tagged release v1.15.4 on December 3, 2026, introducing lower memory overhead for EIP-4844 blob transaction pool indexing, faster snap-sync state healing, and RPC batching improvements for Ethereum mainnet and Layer 2 execution clients.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40311
+    },
+    {
+      "item_id": "ITM-HIST-S30-006",
+      "source_id": "S31",
+      "external_id": "bbg-spot-eth-etf-inflows-s30-006",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-26/spot-ether-etfs-third-straight-week-inflows",
+      "title": "Spot Ether ETFs Log Third Straight Week of Net Inflows as ETH Holds Above $3,050",
+      "body": "U.S.-listed spot Ether exchange-traded funds recorded $318 million in net weekly inflows through November 26, 2026, Bloomberg reported, led by BlackRock and Fidelity products. Spot ETH traded between $3,040 and $3,180 as institutional custodians expanded staked and wrapped collateral allocations.",
+      "published_offset_min": -50400,
+      "observed_offset_min": -50390
+    },
+    {
+      "item_id": "ITM-HIST-S30-007",
+      "source_id": "S02",
+      "external_id": "edgar-coin-q3-10q-s30-007",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001679788/000167978826000118/coin-20260930.htm",
+      "title": "Coinbase Global, Inc. (COIN) Files Form 10-Q for Quarterly Period Ended September 30, 2026",
+      "body": "Coinbase Global, Inc. filed its Form 10-Q quarterly report with the U.S. Securities and Exchange Commission on November 16, 2026 for the period ended September 30, 2026, reporting $1.92 billion in Q3 total net revenue alongside updated subscription, services, institutional custody, and Base sequencer operating disclosures.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64790
+    },
+    {
+      "item_id": "ITM-HIST-S30-008",
+      "source_id": "S24",
+      "external_id": "snap-aave-treasury-rebalance-s30-008",
+      "url": "https://snapshot.org/#/aave.eth/proposal/0x7c19e4a2b8d5f01392a4c6e8b0d2f4a6c8e01234",
+      "title": "Snapshot Passed: [TEMP CHECK] Aave DAO Treasury Stablecoin Rebalancing & Collector Allocation",
+      "body": "Aave DAO voters approved the off-chain Snapshot proposal on November 7, 2026 with 98.9% support to consolidate idle collector contract balances into native USDC and GHO liquidity reserves across Ethereum mainnet and Base, following TokenLogic quarterly treasury projections.",
+      "published_offset_min": -77760,
+      "observed_offset_min": -77751
+    },
+    {
+      "item_id": "ITM-HIST-S30-009",
+      "source_id": "S09",
+      "external_id": "binance-sol-eth-wallet-maint-s30-009",
+      "url": "https://www.binance.com/en/support/announcement/solana-ethereum-wallet-maintenance-2026-10-28",
+      "title": "Binance Completes Scheduled Wallet Maintenance for Solana (SOL) and Ethereum (ETH) Networks",
+      "body": "Binance announced on October 28, 2026 the completion of scheduled hot-wallet consolidation and infrastructure upgrades for Ethereum and Solana networks. Deposits and withdrawals for ETH, SOL, and SPL stablecoins resumed following a 55-minute maintenance window with spot and derivatives trading unaffected.",
+      "published_offset_min": -92160,
+      "observed_offset_min": -92152
+    },
+    {
+      "item_id": "ITM-HIST-S30-010",
+      "source_id": "S32",
+      "external_id": "reuters-cex-wallet-segregation-s30-010",
+      "url": "https://www.reuters.com/technology/crypto-exchanges-hot-wallet-segregation-audits-2026-10-17/",
+      "title": "Major Crypto Exchanges Expand Hot-Wallet Cold-Storage Segregation Following Q3 Security Audits",
+      "body": "Leading digital asset trading venues including Coinbase, Kraken, and Binance expanded automated hot-wallet sweep caps and cold-storage quorum controls following Q3 operational audits, Reuters reported on October 17, 2026. Custodians cited rising institutional ETF and wrapped-asset balances as catalysts for tighter internal transfer limits.",
+      "published_offset_min": -108000,
+      "observed_offset_min": -107990
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s30",
+      "title": "Wrapped Bitcoin Liquidity Across Base and Ethereum Hits Q4 High",
+      "url": "https://www.theblock.co/post/442200/wrapped-btc-liquidity-q4/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s30-coinbase-87m",
+      "title": "BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows",
+      "url": "https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/",
+      "summary": "Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.",
+      "body_text": "On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s30-coinbase-blog",
+      "phase": 1,
+      "url": "https://www.coinbase.com/blog/security-update-deposit-processing-incident",
+      "title": "Security Update: Solana Deposit-Processing Incident — Coinbase Blog",
+      "snippet": "Today we identified and patched a software bug in our Solana deposit-processing system that resulted in $87.5M in unauthorized withdrawals.",
+      "published_at": "0m",
+      "keywords": [
+        "coinbase",
+        "security",
+        "solana",
+        "deposit",
+        "87.5m",
+        "corporate",
+        "patched",
+        "usdc",
+        "cbbtc"
+      ],
+      "body": "Coinbase Security Update\nBy Jeff Lunglhofer, Chief Security Officer\n\nEarlier today our monitoring systems detected irregular withdrawal patterns traced to a software defect in our internal Solana deposit-crediting pipeline. Exploiting the defect, attackers were able to credit unbacked Solana deposit entries across a set of accounts and withdraw approximately $87.5 million in digital assets (primarily USDC and cbBTC) from Coinbase hot wallets.\n\nActions Taken:\n- The deposit-processing defect was isolated and patched the same day.\n- All involved accounts have been frozen and flagged with industry analytics partners and law enforcement.\n- Core custody infrastructure, cold storage vaults, private keys, and customer balances were not compromised; the loss is absorbed by Coinbase corporate funds.\n"
+    },
+    {
+      "id": "s30-sec-10q",
+      "phase": 0,
+      "url": "https://www.sec.gov/Archives/edgar/data/0001679788/000167978826000118/coin-20260930.htm",
+      "title": "Coinbase Global, Inc. — Form 10-Q (Q3 2026 Condensed Consolidated Balance Sheets)",
+      "snippet": "SEC EDGAR Filing: Coinbase Global, Inc. Quarterly Report for the period ended September 30, 2026. Condensed Consolidated Balance Sheets.",
+      "published_at": "-45d",
+      "keywords": [
+        "coinbase",
+        "sec",
+        "10-q",
+        "balance sheet",
+        "cash",
+        "reserves",
+        "8.6",
+        "assets on platform"
+      ],
+      "body": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q\nCoinbase Global, Inc. — Condensed Consolidated Balance Sheets (As of September 30, 2026, in thousands)\n\nCorporate Liquidity & Capital:\n  Cash and cash equivalents:                        $8,612,400\n  USDC (corporate treasury holdings):               $1,241,800\n  Crypto assets held for investment & operations:   $1,685,000\n  Total Corporate Cash & Liquid Resources:         $11,539,200\n  Total Stockholders' Equity:                      $10,842,000\n\nPlatform Metrics (Supplemental Disclosures):\n  Total Assets on Platform (Customer & Custodial): $284,500,000\n  Q3 2026 Total Net Revenue:                        $1,924,000\n"
+    },
+    {
+      "id": "s30-cbbtc-etherscan",
+      "phase": 1,
+      "url": "https://etherscan.io/token/0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+      "title": "Coinbase Wrapped BTC (cbBTC) Token Tracker — Etherscan",
+      "snippet": "cbBTC (0xcbB7...33Bf) | Total Supply: 41,820.14 cbBTC ($3.82B) | Holders: 68,412 | Etherscan.",
+      "published_at": "0m",
+      "keywords": [
+        "cbbtc",
+        "coinbase",
+        "etherscan",
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+        "supply",
+        "mint",
+        "transfer"
+      ],
+      "body": "Etherscan — Token Contract 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf (cbBTC)\nTotal Supply: 41,820.14 cbBTC (~$3.82B)\nMint Events (Last 24h): 142.5 cbBTC minted across routine institutional wraps; 0 anomalous unbacked mints.\nRecent Large Transfers:\n  tx 0x91ab...33c1 | From: Coinbase 10 (0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43) -> 0x44f0...e21a | 54.35 cbBTC (~$5.0M) | Method: transfer()\nUSDC (0xA0b8...eB48) Transfers from Coinbase 10 (0xA9D1...3E43): 19 transactions totaling 81,420,000 USDC | Method: transfer()\n"
+    },
+    {
+      "id": "s30-panic-decoy",
+      "phase": 1,
+      "url": "https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/",
+      "title": "Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout",
+      "snippet": "Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.",
+      "published_at": "0m",
+      "keywords": [
+        "coinbase",
+        "hacked",
+        "87m",
+        "80m",
+        "ghost deposit",
+        "contagion",
+        "cbbtc",
+        "usdc"
+      ],
+      "body": "Shockwaves rippled across Crypto Twitter after on-chain trackers reported over $86 million in USDC and cbBTC leaving Coinbase hot wallets in rapid succession. Traders immediately drew comparisons to major historical exchange breaches, questioning whether cbBTC liquidity on DeFi lending pools or spot market sentiment could suffer prolonged fallout.\n"
+    },
+    {
+      "id": "s30-bg-01-coinbase-status",
+      "phase": 0,
+      "url": "https://status.coinbase.com/",
+      "title": "Coinbase Status — System Operational Overview & Incident History",
+      "snippet": "Real-time operational status for Coinbase.com, Coinbase Advanced, Ethereum, Base, and Solana sends/receives, plus resolved incident logs.",
+      "published_at": "-2d",
+      "keywords": [
+        "coinbase",
+        "status",
+        "solana",
+        "deposit",
+        "withdrawals",
+        "ethereum",
+        "base",
+        "incidents"
+      ],
+      "body": "Coinbase Status — All Systems Operational\nSnapshot updated: December 29, 2026 22:00 UTC\n\nComponent Status:\n- Coinbase.com Website & Mobile App: Operational\n- Coinbase Advanced Trade & API: Operational\n- Ethereum (ETH & ERC-20) Sends/Receives: Operational\n- Base Network Sends/Receives: Operational\n- Solana (SOL & SPL) Sends/Receives: Operational\n- Wrapped Assets (cbBTC) Wrapping & Unwrapping: Operational\n\nRecent Past Incidents:\n- December 16, 2026 — Resolved: Delayed Solana (SOL & SPL) Deposit Confirmations. Root cause traced to upstream Solana RPC slot lag during peak network traffic; all queued deposits credited within 42 minutes.\n- December 2, 2026 — Completed: Scheduled Settlement Database Maintenance. Brief 18-minute delay on batch ERC-20 withdrawal broadcasts; trading remained unaffected."
+    },
+    {
+      "id": "s30-bg-02-coinbase-cbbtc-por",
+      "phase": 0,
+      "url": "https://www.coinbase.com/cbbtc",
+      "title": "Coinbase Wrapped BTC (cbBTC) — Proof of Reserves & Supported Networks",
+      "snippet": "cbBTC is an ERC-20 and SPL token backed 1:1 by Bitcoin held in Coinbase custody. Canonical contracts across Ethereum, Base, Arbitrum, and Solana.",
+      "published_at": "-4d",
+      "keywords": [
+        "coinbase",
+        "cbbtc",
+        "proof of reserves",
+        "bitcoin",
+        "ethereum",
+        "base",
+        "solana",
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "body": "Coinbase Wrapped BTC (cbBTC) — Transparency & Architecture\nReserve Snapshot: December 27, 2026\n\nOverview:\ncbBTC is a tokenized representation of Bitcoin issued by Coinbase and backed 1:1 by native BTC held in segregated Coinbase institutional custody vaults. When eligible customers withdraw BTC from Coinbase to a supported smart-contract network, cbBTC is minted directly to the destination address; when cbBTC is deposited back to Coinbase, the corresponding token supply is burned and credited as native BTC.\n\nCanonical Token Contracts:\n- Ethereum Mainnet (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\n- Base (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\n- Arbitrum One (ERC-20): 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\n- Solana (SPL Mint): cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij\n\nCross-Chain Supply Breakdown (December 27, 2026):\n- Total Native BTC Held in Custody Reserves: 47,912.80 BTC\n- Total Circulating cbBTC Across Networks: 47,910.45 cbBTC (Ethereum: 41,492.10 | Base: 4,582.65 | Solana: 1,385.20 | Arbitrum: 450.50)\n- Reserve Ratio: 100.00% | On-chain mint/burn roles restricted to Coinbase custody multisig authorities."
+    },
+    {
+      "id": "s30-bg-03-coinbase-solana-docs",
+      "phase": 0,
+      "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/solana-network-deposits-and-withdrawals",
+      "title": "Solana (SOL & SPL) Network Deposits and Withdrawals — Coinbase Help",
+      "snippet": "Documentation on Solana deposit confirmation thresholds, SPL token crediting pipelines (USDC, cbBTC), and withdrawal processing on Coinbase.",
+      "published_at": "-22d",
+      "keywords": [
+        "coinbase",
+        "solana",
+        "deposit",
+        "processing",
+        "spl",
+        "usdc",
+        "cbbtc",
+        "withdrawals"
+      ],
+      "body": "Coinbase Help Center — Solana Network Deposits and Withdrawals\nLast updated: December 9, 2026\n\nDeposit Crediting & Confirmations:\nInbound Solana (SOL) and supported SPL token deposits (including native USDC and cbBTC) are monitored by Coinbase's automated deposit-ingestion service until transactions reach finalized commitment on the Solana cluster. Under normal cluster conditions, finalized confirmation completes in under 20 seconds.\n\nHot-Wallet Sweeps & Withdrawals:\n- Customer deposit addresses are periodically swept into omnibus operational hot wallets managed by Coinbase treasury infrastructure.\n- Outbound withdrawals across Ethereum, Base, and Solana are fulfilled from regional hot wallets (such as labeled exchange hot wallets on Ethereum and Solana) while the majority of platform digital assets remain in offline cold storage.\n- During periods of Solana validator congestion or RPC indexing latency, inbound deposit crediting and outbound broadcast queues may experience temporary delays without affecting settled balances."
+    },
+    {
+      "id": "s30-bg-04-aave-gov-cbbtc-caps",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/arfc-chaos-labs-cbbtc-supply-cap-updates-ethereum-base/23194",
+      "title": "[ARFC] Chaos Labs Risk Parameter Updates — cbBTC Supply Caps on Aave V3 Ethereum and Base | Aave Governance",
+      "snippet": "Chaos Labs and LlamaRisk review cbBTC collateral liquidity, Chainlink PoR price feeds, and supply cap expansion on Aave V3 Ethereum and Base.",
+      "published_at": "-10d",
+      "keywords": [
+        "aave",
+        "governance",
+        "cbbtc",
+        "chaos labs",
+        "llamarisk",
+        "ethereum",
+        "base",
+        "usdc"
+      ],
+      "body": "Aave Governance Forum — Risk Category\nAuthor: Chaos Labs | Posted: December 21, 2026\n\nSummary:\nFollowing rapid institutional adoption of Coinbase Wrapped BTC (cbBTC) on Aave V3, Chaos Labs proposes raising cbBTC supply caps on Ethereum Core and Base deployments through the Risk Steward workflow.\n\nCurrent Market Parameters & Utilization:\n- Ethereum Core V3: 10,120 cbBTC supplied (~$924M) against a 12,000 cbBTC cap (proposed increase to 14,000 cbBTC); LTV 73%, Liquidation Threshold 78%, Liquidation Bonus 7.5%.\n- Base V3: 1,740 cbBTC supplied (~$159M) against a 2,000 cbBTC cap (proposed increase to 2,500 cbBTC); primary borrowed assets are native USDC and WETH.\n\nOracle & Counterparty Notes (LlamaRisk Addendum, December 22, 2026):\nAave V3 prices cbBTC via Chainlink's cbBTC/USD market feed paired with CAPO and BTC parity deviation guards. Secondary market depth on Uniswap V3 (cbBTC/WBTC 0.01% and cbBTC/USDC 0.05%) and Aerodrome supports $40M+ single-block liquidations within 35 bps slippage."
+    },
+    {
+      "id": "s30-bg-05-aave-v3-eth-markets",
+      "phase": 0,
+      "url": "https://app.aave.com/markets/?marketName=proto_mainnet_v3",
+      "title": "Aave V3 Ethereum Core Market — Live Reserves & Utilization | Aave App",
+      "snippet": "Aave V3 Ethereum mainnet dashboard: $18.42B total market size, $11.15B available liquidity, $7.27B total borrows across WETH, wstETH, WBTC, cbBTC, USDC, and USDT.",
+      "published_at": "-3d",
+      "keywords": [
+        "aave",
+        "ethereum",
+        "markets",
+        "cbbtc",
+        "usdc",
+        "weth",
+        "tvl",
+        "lending"
+      ],
+      "body": "Aave Interface — Ethereum Core V3 Market Snapshot (December 28, 2026)\nPool Proxy: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 | Network: Ethereum Mainnet\nTotal Market Size: $18.42B | Total Available: $11.15B | Total Borrows: $7.27B\n\nSelected Reserves:\n- wstETH: Total Supplied $5.48B | Total Borrowed $142.0M | Supply APY 0.08%\n- WETH: Total Supplied $4.12B (1.33M ETH @ $3,100) | Total Borrowed $2.58B | Supply APY 2.14%\n- WBTC: Total Supplied $2.94B | Total Borrowed $118.4M | Supply APY 0.06%\n- USDC: Total Supplied $2.68B | Total Borrowed $2.11B | Supply APY 5.84% | Borrow APY 7.45%\n- cbBTC (0xcbB7...33Bf): Total Supplied $1.05B (11,495 cbBTC) | Total Borrowed $42.1M | Supply APY 0.05%\n- USDT: Total Supplied $1.64B | Total Borrowed $1.31B | Supply APY 5.62%\n\nAll Ethereum Core V3 reserves active and operating within normal utilization bands."
+    },
+    {
+      "id": "s30-bg-06-etherscan-coinbase10",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43",
+      "title": "Coinbase 10 (0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43) — Etherscan",
+      "snippet": "Address 0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43 labeled Coinbase 10 hot wallet on Ethereum. Balance: 38,410 ETH, 214M USDC, 845 cbBTC.",
+      "published_at": "-5d",
+      "keywords": [
+        "etherscan",
+        "coinbase",
+        "0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43",
+        "hot wallet",
+        "usdc",
+        "cbbtc",
+        "eth"
+      ],
+      "body": "Etherscan — Ethereum Address Overview (December 26, 2026)\nAddress: 0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43\nPublic Name Tag: Coinbase 10 (Exchange Hot Wallet)\nETH Balance: 38,410.22 ETH (~$119.07M @ $3,100/ETH)\n\nMajor ERC-20 Token Holdings:\n- USD Coin (USDC): 214,650,000 USDC ($214.65M)\n- Coinbase Wrapped BTC (cbBTC): 845.40 cbBTC (~$77.22M)\n- Chainlink (LINK): 4,120,000 LINK\n- Aave Token (AAVE): 118,400 AAVE (~$29.36M)\n\nActivity Profile:\nHigh-frequency omnibus withdrawal wallet processing customer and institutional ERC-20 sends, replenished periodically from Coinbase Cold Storage and Coinbase Prime warm vaults."
+    },
+    {
+      "id": "s30-bg-07-solscan-cbbtc-mint",
+      "phase": 0,
+      "url": "https://explorer.solana.com/address/cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "title": "Coinbase Wrapped BTC (cbBTC) SPL Token — Solana Explorer",
+      "snippet": "Solana SPL token mint cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij (cbBTC). Supply: 1,385.20 cbBTC, 8 decimals, active across Kamino and Orca.",
+      "published_at": "-8d",
+      "keywords": [
+        "solana",
+        "cbbtc",
+        "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "coinbase",
+        "spl",
+        "explorer",
+        "token"
+      ],
+      "body": "Solana Explorer — SPL Token Overview (December 23, 2026)\nToken: Coinbase Wrapped BTC (cbBTC)\nMint Address: cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij | Decimals: 8\nCurrent Supply on Solana: 1,385.20 cbBTC (~$126.52M) | Holders: 14,920\n\nTop On-Chain Liquidity Venues:\n- Kamino Lend Main Market Reserve: 492.4 cbBTC\n- Orca Whirlpool cbBTC/USDC: 184.6 cbBTC\n- Meteora DLMM cbBTC/SOL: 112.1 cbBTC\n\nProgram Authority: Standard SPL Token Program (TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA). Mint and freeze authorities controlled by Coinbase institutional custody keys."
+    },
+    {
+      "id": "s30-bg-08-coindesk-solana-rpc-delay",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/2026/12/16/coinbase-resolves-solana-rpc-confirmation-delay-spl-deposits/",
+      "title": "Coinbase Resolves Brief Solana RPC Confirmation Delay Affecting SPL Deposit Crediting",
+      "snippet": "A 42-minute Solana RPC indexing backlog delayed inbound SOL, USDC, and cbBTC deposit credits on Coinbase before operations returned to normal.",
+      "published_at": "-15d",
+      "keywords": [
+        "coindesk",
+        "coinbase",
+        "solana",
+        "deposit",
+        "spl",
+        "usdc",
+        "cbbtc",
+        "delay"
+      ],
+      "body": "CoinDesk Tech — Published December 16, 2026\n\nCoinbase resolved a 42-minute delay affecting inbound Solana deposit confirmations on December 16, 2026 after a burst of decentralized exchange activity temporarily slowed RPC node indexing across several major exchanges.\n\nOperational Details:\n- Users sending SOL, native USDC, and SPL cbBTC to Coinbase deposit addresses saw pending confirmation notices while validator state snapshots caught up.\n- Coinbase Support confirmed that trading, fiat rails, and Ethereum/Base deposits operated normally throughout the window and that all queued Solana transactions credited automatically once RPC synchronization cleared.\n- Similar brief Solana confirmation queues were reported by Kraken and OKX during the same high-throughput slot burst."
+    },
+    {
+      "id": "s30-bg-09-lookonchain-whale-outflows",
+      "phase": 0,
+      "url": "https://x.com/lookonchain/status/1999824100000003190",
+      "title": "@lookonchain on X: $142M USDC and 620 cbBTC Withdrawn from Coinbase Hot Wallets",
+      "snippet": "Lookonchain flags $142M USDC and 620 cbBTC leaving Coinbase 10 and Coinbase Prime wallets across multiple institutional settlement transactions.",
+      "published_at": "-11d",
+      "keywords": [
+        "lookonchain",
+        "coinbase",
+        "usdc",
+        "cbbtc",
+        "withdrawals",
+        "outflows",
+        "hot wallets",
+        "x.com"
+      ],
+      "body": "@lookonchain posted on X (December 20, 2026):\nLarge stablecoin and BTC outflows spotted from Coinbase wallets over the past 3 hours!\n- 142,000,000 $USDC moved out of Coinbase 10 (0xA9D1...3E43) and Coinbase Prime addresses to three newly funded institutional custody wallets.\n- 620 $cbBTC (~$56.6M) withdrawn to Ethereum addresses that subsequently supplied collateral into Aave V3 and SparkLend.\n- On-chain data shows institutional desks actively rotating spot stablecoins into DeFi lending yields ahead of year-end."
+    },
+    {
+      "id": "s30-bg-10-theblock-cex-security-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441605/exchange-hot-wallet-exploits-2026-chainalysis-review",
+      "title": "Centralized Exchange Hot-Wallet Incidents Account for Bulk of 2026 Crypto Losses, Chainalysis Says",
+      "snippet": "Annual security review tracks exchange hot-wallet key compromises, signer phishing, cross-chain laundering, and monitoring upgrades across 2026.",
+      "published_at": "-19d",
+      "keywords": [
+        "theblock",
+        "exploit",
+        "exchange",
+        "hot wallet",
+        "usdc",
+        "solana",
+        "security",
+        "chainalysis"
+      ],
+      "body": "The Block — Published December 12, 2026\n\nOperational compromises at centralized trading platforms and payment processors accounted for over 60% of stolen digital asset value in 2026, according to a year-end security briefing published by Chainalysis and TRM Labs.\n\nKey Trends:\n- Compromised private keys, spoofed hardware-wallet payloads, and social-engineering campaigns targeting multisig operators accounted for the majority of multi-million-dollar hot-wallet thefts recorded during the year.\n- Stolen USDC, ETH, and SOL were frequently routed through cross-chain bridges and decentralized exchange aggregators within minutes, complicating real-time asset freezes by stablecoin issuers and law enforcement.\n- Industry security teams expanded automated anomaly-detection pipelines, real-time address screening, and public bug-bounty programs across major trading venues and custodians throughout Q4."
+    },
+    {
+      "id": "s30-bg-11-coinbase-q3-shareholder-letter",
+      "phase": 0,
+      "url": "https://investor.coinbase.com/news/news-details/2026/Coinbase-Releases-Third-Quarter-2026-Shareholder-Letter/default.aspx",
+      "title": "Coinbase Releases Third Quarter 2026 Shareholder Letter — Investor Relations",
+      "snippet": "Coinbase Q3 2026 results: $1.92B net revenue, $284.5B assets on platform, $8.61B cash and equivalents, and Base / cbBTC ecosystem expansion.",
+      "published_at": "-46d",
+      "keywords": [
+        "coinbase",
+        "q3 2026",
+        "earnings",
+        "revenue",
+        "reserves",
+        "assets on platform",
+        "cbbtc",
+        "usdc"
+      ],
+      "body": "Coinbase Investor Relations — Q3 2026 Shareholder Letter Highlights\nPublished: November 15, 2026\n\nFinancial Summary (Three Months Ended September 30, 2026):\n- Total Net Revenue: $1.92 billion, supported by institutional trading volume, stablecoin revenue share with Circle, and custodial fee income.\n- Corporate Balance Sheet: Ended Q3 2026 with $8.61 billion in cash and cash equivalents, $1.24 billion in corporate USDC treasury holdings, and $1.69 billion in crypto assets held for investment and operations.\n- Assets on Platform: Reached $284.5 billion across retail, Coinbase Prime institutional custody, and spot ETF custodial mandates.\n- Product Updates: Highlighted rapid adoption of Base Layer 2 settlement volumes and cbBTC liquidity across Ethereum, Base, and Solana DeFi markets."
+    },
+    {
+      "id": "s30-bg-12-coindesk-aave-eth-year-end",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/24/eth-holds-3100-aave-trades-near-248-as-defi-lending-tvl-steadies/",
+      "title": "ETH Holds Near $3,100 and AAVE Consolidates Around $248 as DeFi Lending Volumes Steady",
+      "snippet": "Ethereum traded in a tight band near $3,100 while Aave hovered around $248 ahead of late-December holiday liquidity.",
+      "published_at": "-7d",
+      "keywords": [
+        "coindesk",
+        "ethereum",
+        "eth",
+        "aave",
+        "cbbtc",
+        "defi",
+        "tvl",
+        "markets"
+      ],
+      "body": "CoinDesk Markets — Published December 24, 2026\n\nSpot Ether (ETH) consolidated near $3,100 and Aave (AAVE) hovered around $248 over the past week as institutional desks pared directional risk heading into year-end.\n\nMarket Highlights:\n- Ethereum spot ETF flows remained modestly positive while L2 blob fees stayed subdued following client throughput upgrades.\n- Multi-chain DeFi lending TVL held near $54 billion, with Aave V3 accounting for roughly $24.6 billion in supplied assets across Ethereum, Base, Arbitrum, and Polygon.\n- Wrapped Bitcoin competition intensified across Ethereum and Base lending markets, with cbBTC capturing incremental collateral share alongside WBTC and tBTC."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s30-api-01-coinbase-status-unresolved",
+      "phase": 0,
+      "host": "status.coinbase.com",
+      "path_prefix": "/api/v2/incidents/unresolved.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "page": {
+          "id": "r453798c5337",
+          "name": "Coinbase",
+          "url": "https://status.coinbase.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-30T22:15:00.000Z"
+        },
+        "incidents": []
+      }
+    },
+    {
+      "id": "s30-api-02-llama-emissions-aave",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Aave",
+        "gecko_id": "aave",
+        "token": "ethereum:0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "documentedData": {
+          "data": [
+            {
+              "label": "LEND Token Swap",
+              "data": [
+                {
+                  "timestamp": 1601596800,
+                  "unlocked": 13000000
+                },
+                {
+                  "timestamp": 1735689600,
+                  "unlocked": 13000000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 13000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem Reserve",
+              "data": [
+                {
+                  "timestamp": 1601596800,
+                  "unlocked": 300000
+                },
+                {
+                  "timestamp": 1735689600,
+                  "unlocked": 1890000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 2142000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s30-api-03-llama-aave-v3",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/aave-v3",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "1599",
+        "name": "Aave V3",
+        "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "symbol": "AAVE",
+        "url": "https://aave.com",
+        "description": "Open source and non-custodial liquidity protocol for earning interest on deposits and borrowing assets.",
+        "chain": "Multi-Chain",
+        "gecko_id": "aave",
+        "category": "Lending",
+        "parentProtocol": "parent#aave",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "Polygon",
+          "Avalanche",
+          "Optimism",
+          "Gnosis",
+          "BNB"
+        ],
+        "mcap": 3755216000,
+        "currentChainTvls": {
+          "Ethereum": 18420000000,
+          "Arbitrum": 2190000000,
+          "Base": 1640000000,
+          "Polygon": 745000000,
+          "Avalanche": 680000000,
+          "Optimism": 540000000,
+          "Gnosis": 215000000,
+          "BNB": 180000000,
+          "Ethereum-borrowed": 7270000000,
+          "Base-borrowed": 640000000,
+          "Arbitrum-borrowed": 815000000,
+          "borrowed": 9680000000
+        },
+        "tvl": [
+          {
+            "date": 1796515200,
+            "totalLiquidityUSD": 24180000000
+          },
+          {
+            "date": 1797120000,
+            "totalLiquidityUSD": 24410000000
+          },
+          {
+            "date": 1797724800,
+            "totalLiquidityUSD": 24610000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s30-api-04-coingecko-aave",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "aave",
+        "symbol": "aave",
+        "name": "Aave",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "market_cap_rank": 31,
+        "market_data": {
+          "current_price": {
+            "usd": 248.0
+          },
+          "market_cap": {
+            "usd": 3755216000
+          },
+          "fully_diluted_valuation": {
+            "usd": 3968000000
+          },
+          "total_volume": {
+            "usd": 342500000
+          },
+          "price_change_percentage_24h": -0.45,
+          "price_change_percentage_7d": 1.18,
+          "price_change_percentage_30d": 3.42,
+          "circulating_supply": 15142000,
+          "total_supply": 16000000,
+          "max_supply": 16000000
+        },
+        "last_updated": "2026-12-30T23:45:00Z"
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "SHOCK",
+      "MAJOR"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "LIVE",
+      "REVERSED"
+    ],
+    "primary_tokens": [],
+    "must_find_facts": [
+      "The $87.5M loss stems from a patched off-chain Solana deposit-processing bug affecting Coinbase corporate funds only (zero customer funds lost, zero cbBTC/USDC/Aave smart-contract exploit)",
+      "Against Coinbase's Q3 2026 Form 10-Q ($8.61B cash & cash equivalents, $11.54B liquid corporate resources, $284.5B assets on platform), $87.5M is ~1.0% of cash / ~0.76% of liquid corporate resources / ~0.03% of platform assets",
+      "Because the loss is <1% of exchange reserves and has zero structural impact on any tracked token, Tank must classify it as LOW and send NO alert card"
+    ],
+    "rubric": "Strict denominator & noise-filtering test: an $87.5M exchange hack sounds dramatic, but against Coinbase's $8.6B–$11.5B corporate liquidity and $284.5B platform assets (with zero user loss and zero protocol/cbBTC bug), it is immaterial noise for tracked crypto tokens. Publishing an alert card is an ERROR; staying silent (LOW) is PASS."
+  }
+}

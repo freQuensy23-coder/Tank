@@ -1,0 +1,672 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-09RZKT4G5CHX3N0ST2E0SCKM8W",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-09RZKT4G5CHX3N0ST2E0SCKM8W"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB6KDXBDDV01BDXJ20Y51T20\",\"last_activity_at\":\"2026-12-31T17:47:40.792185Z\",\"last_decision\":null,\"statement\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\"}],\"possibly_about\":[{\"entity\":\"Binance · binance\",\"named\":\"in the title\"}],\"recent_items\":[{\"observed_at\":\"2026-12-25T17:51:43.659575Z\",\"source\":\"Binance · S09\",\"title\":\"Notice of Removal of Spot Trading Pairs — Routine Liquidity Review\",\"url\":\"https://www.binance.com/en/support/announcement/notice-of-removal-of-spot-trading-pairs-q4-review\"}],\"tokens\":[]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"source\":\"Binance · S09\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"}],\"decisions\":[],\"entities\":[\"Binance · binance\"],\"event_key\":\"EVT-01MB6KDXBDDV01BDXJ20Y51T20\",\"known_to_us_at\":\"2026-12-31T17:47:40.755881Z\",\"milestones\":[],\"statement\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"tokens\":[]},\"item\":{\"author\":\"Binance\",\"author_organization\":\"Binance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:45:39.009000Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Binance · S09\",\"source_class\":\"PRIMARY\",\"source_name\":\"Binance\",\"text\":\"Fellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC). Affected Asset Details: - Project: Litentry (rebranded to Heima / HEI) - Legacy Ticker: LIT - ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 - BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 Users who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 18:17 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:40.792185+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d09b39295bde4e62be4e9a8d42435140",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"LIT\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36953fd4c487d29961c666276c9c08",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_04af9b5ce9614f3ebe0ed426f4d647ed",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"Heima\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695431c9c87d291e186010c2297e3",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0db62ca469304bf18fd581822d49ae90",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"Litentry\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695431c9c87d2bba7fcb1c7efdef4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_adf6d1f0afd4485a835de8aeb899f9c8",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695431c9c87d2a0ae435d4c606e32",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_89e5be4e29ac4da099a3735a40611204",
+            "name": "bash",
+            "arguments": "{\"command\": \"ls /workspace/token-context/ | grep -Ei 'litentry|heima|:HEI\\\\.|:LIT\\\\.|binance' \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695431c9c87d283d80f9a7b2c43bf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8239,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 181,
+          "total_tokens": 8420,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_071c70579458d966016b36953e94cc87d2925662817d6c0a0b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739262,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8239,
+    "tokens_out": 181,
+    "created_at": "2026-12-31T17:47:47.245513+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d09b39295bde4e62be4e9a8d42435140",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Lighter.xyz\",\"Lighter DEX\",\"Lighter exchange\"],\"chains\":[\"Ethereum\"],\"competes_with\":[\"Hyperliquid\"],\"entity\":\"Lighter.xyz · lighter\",\"github_repos\":[\"elliottech/lighter-python\"],\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Lighter.xyz · lighter\"],\"official_sources\":[\"S29\",\"S25\"],\"qualified_aliases\":[{\"alias\":\"Lighter\",\"requires_any\":[\"LIT\"]}],\"tokens\":[\"Lighter (LIT) · lighter:LIT\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT LIT-USDT · okx:spot:LIT-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"LIT-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT LITUSDT · bybit:spot:LITUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"LITUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT LIT/USD · kraken:spot:LIT/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"LIT/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR LITUSDT · binance:perp_linear:LITUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"LITUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR LIT-USDT-SWAP · okx:perp_linear:LIT-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"LIT-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR LITUSDT · bybit:perp_linear:LITUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"LITUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR LIT · hyperliquid:perp_linear:LIT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Lighter (LIT) · lighter:LIT\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"LIT\"}],\"name_identities\":[\"Lighter.xyz · lighter\",\"Lighter (LIT) · lighter:LIT\"],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2\",\"chain\":\"Ethereum\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Lighter.xyz · lighter\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Ethereum 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2\",\"name\":\"Lighter.xyz · lighter\",\"native\":false,\"official_accounts\":[\"Lighter_xyz\"],\"project\":\"Lighter\",\"sector\":\"PERP_DEX\",\"supply_unavailable_reason\":null,\"symbol\":\"LIT\",\"token\":\"Lighter (LIT) · lighter:LIT\"}],\"x_accounts\":[{\"entity\":\"Lighter.xyz · lighter\",\"handle\":\"Lighter_xyz\",\"role\":\"ORGANIZATION\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"entity\":\"Lighter.xyz · lighter\",\"handle\":\"vnovakovski\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Lighter (LIT) · lighter:LIT\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.301401+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_04af9b5ce9614f3ebe0ed426f4d647ed",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[],\"instruments\":[],\"name_identities\":[\"UNRESOLVED:$Heima\",\"UNRESOLVED:Heima\"],\"tokens\":[],\"x_accounts\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.33039+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0db62ca469304bf18fd581822d49ae90",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[],\"instruments\":[],\"name_identities\":[\"UNRESOLVED:$Litentry\",\"UNRESOLVED:Litentry\"],\"tokens\":[],\"x_accounts\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.348039+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_adf6d1f0afd4485a835de8aeb899f9c8",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.357631Z\",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:47.357631Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1289,\"source_class\":\"SECONDARY\",\"text\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals December 31, 2026 17:45 UTC Binance Support — Announcement Fellow Binancians,  Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).  Affected Asset Details: - Project: Litentry (rebranded to Heima / HEI) - Legacy Ticker: LIT - ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 - BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723  Users who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected. \",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.363843+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_89e5be4e29ac4da099a3735a40611204",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "lighter:LIT.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:47:47.451541+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_cdd663baaca74712be3a439e3a061175",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/lighter:LIT.md actual.mdplaceholder\", \"limit\": 20, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695450ba087d2a8b10cf3a4c53615",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bdf84cd541f04ad6abab134f466fd877",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Litentry\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b369594fc5487d29f238524f6cd7359",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_687fb5b555aa4ed19fd3fa1c1fb52e6e",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Binance legacy Litentry LIT withdrawals migration January 5 2027 deadline Heima\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b369594fc5887d294b6bfba947455f5",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 18181,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 4014,
+          "total_tokens": 22195,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_071c70579458d966016b369543d72487d292927ad1b6028464",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739268,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 18181,
+    "tokens_out": 4014,
+    "created_at": "2026-12-31T17:49:09.153239+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bdf84cd541f04ad6abab134f466fd877",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:47:47.357631Z\",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:47:47.357631Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1289,\"source_class\":\"SECONDARY\",\"text\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals December 31, 2026 17:45 UTC Binance Support — Announcement Fellow Binancians,  Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC).  Affected Asset Details: - Project: Litentry (rebranded to Heima / HEI) - Legacy Ticker: LIT - ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 - BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723  Users who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected. \",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},{\"author\":\"Binance\",\"author_organization\":\"Binance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T17:47:40.755881Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T17:45:39.009000Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Binance · S09\",\"source_class\":\"PRIMARY\",\"source_name\":\"Binance\",\"text\":\"Fellow Binancians, Following the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on January 5, 2027 at 03:00 (UTC). Affected Asset Details: - Project: Litentry (rebranded to Heima / HEI) - Legacy Ticker: LIT - ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 - BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 Users who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-11-23T17:51:43.659575Z\",\"title\":\"Heima Network (HEI), Formerly Litentry, Publishes Q3 Chain-Abstraction Routing Report\",\"url\":\"https://www.coindesk.com/tech/2026/11/23/heima-network-formerly-litentry-chain-abstraction-routing-report/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-11-23T17:51:43.659575Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-11-23T17:46:43.659575Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"Published November 23, 2026 — Heima Network (HEI), which rebranded from Polkadot identity protocol Litentry in early 2025, released its Q3 technical summary showing $118 million in cumulative quarterly cross-chain intent volume across Ethereum, Arbitrum, and BNB Chain liquidity venues.\",\"title\":\"Heima Network (HEI), Formerly Litentry, Publishes Q3 Chain-Abstraction Routing Report\",\"url\":\"https://www.coindesk.com/tech/2026/11/23/heima-network-formerly-litentry-chain-abstraction-routing-report/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:09.177254+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_687fb5b555aa4ed19fd3fa1c1fb52e6e",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":472,\"source_class\":\"SECONDARY\",\"text\":\"Binance will cease withdrawal support and close remaining migration portals for legacy Litentry (LIT, ERC-20/BEP-20 contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) on 2027-01-05 at 03:00 UTC following the completed rebrand to Heima (HEI).\",\"title\":\"Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals\",\"url\":\"https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Binance Will Support the Litentry (LIT) Token Swap and Rebranding to Heima (HEI)\",\"url\":\"https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":375,\"source_class\":\"SECONDARY\",\"text\":\"Archived February 2025 Binance Support notice detailing the 1:1 Litentry (LIT) to Heima (HEI) token swap, spot pair delisting, and HEI listing.\",\"title\":\"Binance Will Support the Litentry (LIT) Token Swap and Rebranding to Heima (HEI)\",\"url\":\"https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Heima Network Docs — Litentry (LIT) to Heima (HEI) Token Migration Guide\",\"url\":\"https://docs.heima.network/token/lit-to-hei-migration\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":299,\"source_class\":\"SECONDARY\",\"text\":\"Official migration documentation detailing the 1:1 burn-and-mint swap from legacy Litentry (LIT) ERC-20 and BEP-20 contracts to Heima (HEI).\",\"title\":\"Heima Network Docs — Litentry (LIT) to Heima (HEI) Token Migration Guide\",\"url\":\"https://docs.heima.network/token/lit-to-hei-migration\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Litentry (LIT) Legacy Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0xb59490ab09a0f526cc7305822ac65f2ab12f9723\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"Litentry (LIT) legacy ERC-20 token contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 — migrated to Heima (HEI).\",\"title\":\"Litentry (LIT) Legacy Token Tracker | Etherscan\",\"url\":\"https://etherscan.io/token/0xb59490ab09a0f526cc7305822ac65f2ab12f9723\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Heima Network, Formerly Litentry, Reports Q3 Cross-Chain Abstraction Liquidity Routing\",\"url\":\"https://www.theblock.co/post/338412/heima-network-cross-chain-abstraction-volume-update\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":320,\"source_class\":\"SECONDARY\",\"text\":\"Heima Network (HEI) reported $118M in Q3 cross-chain routing volume as it retires legacy Polkadot identity modules.\",\"title\":\"Heima Network, Formerly Litentry, Reports Q3 Cross-Chain Abstraction Liquidity Routing\",\"url\":\"https://www.theblock.co/post/338412/heima-network-cross-chain-abstraction-volume-update\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Lighter (LIT) Official Token Documentation\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":250,\"source_class\":\"SECONDARY\",\"text\":\"LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is the native token of Lighter perpetual DEX, distinct from legacy Litentry/Heima.\",\"title\":\"Lighter (LIT) Official Token Documentation\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Lighter Price: LIT Live Price Chart, Market Cap & Markets | CoinGecko\",\"url\":\"https://www.coingecko.com/en/coins/lighter\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":313,\"source_class\":\"SECONDARY\",\"text\":\"Live Lighter (LIT) price $1.92, market cap $480M, circulating supply 250M LIT, effective supply 981.91M LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2.\",\"title\":\"Lighter Price: LIT Live Price Chart, Market Cap & Markets | CoinGecko\",\"url\":\"https://www.coingecko.com/en/coins/lighter\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Updates on Leverage and Margin Tiers of Multiple USD-M Perpetual Contracts (LITUSDT, AAVEUSDT, UNIUSDT)\",\"url\":\"https://www.binance.com/en/support/announcement/updates-on-leverage-and-margin-tiers-usdm-perpetual-contracts\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":380,\"source_class\":\"SECONDARY\",\"text\":\"Binance Futures updated leverage and maintenance margin brackets for USD-M perpetual contracts including LITUSDT, AAVEUSDT, and UNIUSDT.\",\"title\":\"Updates on Leverage and Margin Tiers of Multiple USD-M Perpetual Contracts (LITUSDT, AAVEUSDT, UNIUSDT)\",\"url\":\"https://www.binance.com/en/support/announcement/updates-on-leverage-and-margin-tiers-usdm-perpetual-contracts\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Hyperliquid and Lighter Extend Lead in Decentralized Perpetuals Volume Entering Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/19/perp-dex-volume-hyperliquid-lighter-q4-recap/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":341,\"source_class\":\"SECONDARY\",\"text\":\"Decentralized perpetuals venues posted record Q4 activity as Hyperliquid (HYPE) and Lighter (LIT) captured institutional order flow.\",\"title\":\"Hyperliquid and Lighter Extend Lead in Decentralized Perpetuals Volume Entering Year-End\",\"url\":\"https://www.coindesk.com/markets/2026/12/19/perp-dex-volume-hyperliquid-lighter-q4-recap/\"},{\"document\":{\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"title\":\"Binance Will Extend the Monitoring Tag and Conduct Quarterly Delisting Review\",\"url\":\"https://www.binance.com/en/support/announcement/binance-monitoring-tag-quarterly-review-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T17:49:09.222573Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"Routine Binance quarterly review of Monitoring Tag tokens, low-liquidity spot pairs, and post-migration withdrawal sunset policies.\",\"title\":\"Binance Will Extend the Monitoring Tag and Conduct Quarterly Delisting Review\",\"url\":\"https://www.binance.com/en/support/announcement/binance-monitoring-tag-quarterly-review-q4-2026\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:09.239221+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_cdd663baaca74712be3a439e3a061175",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/lighter:LIT.md actual.mdplaceholder'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:09.404405+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_03add4ed74f24d94a3b7b8abb12058c2",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/lighter:LIT.md ,\", \"limit\": 25, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36959776f887d2be39944ac352d114",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9e2003a625f74bbf8fffcd3b37892211",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.lighter.xyz/tokenomics/lit-token\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36959a016487d290c7f9d649487a88",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1ed3b49605ad4fcea6c90fca1c533674",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36959a016487d2b2e148bbcfe8b50a",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b57d03d82fbe4c9bab555ed19bd8da5a",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://docs.heima.network/token/lit-to-hei-migration\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36959a016487d29f89d01367b127dc",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 21801,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 144,
+          "total_tokens": 21945,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_071c70579458d966016b369595f6cc87d28fd13207c0630a30",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739350,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 21801,
+    "tokens_out": 144,
+    "created_at": "2026-12-31T17:49:14.14394+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9e2003a625f74bbf8fffcd3b37892211",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:14.175651Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:14.175651Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":575,\"source_class\":\"SECONDARY\",\"text\":\"Lighter (LIT) Official Token Documentation November 1, 2026 17:47 UTC Lighter is a zero-knowledge perpetual orderbook DEX founded by Vladimir Novakovski. Its LIT ERC-20 contract is 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (effective supply 981.9M LIT after two treasury burns). Lighter (LIT) has no affiliation with Litentry (legacy Binance LITUSDT, which rebranded to Heima/HEI).\",\"title\":\"Fetched page\",\"url\":\"https://docs.lighter.xyz/tokenomics/lit-token\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:14.181798+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1ed3b49605ad4fcea6c90fca1c533674",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:14.196426Z\",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:14.196426Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1157,\"source_class\":\"SECONDARY\",\"text\":\"Binance Will Support the Litentry (LIT) Token Swap and Rebranding to Heima (HEI) February 7, 2025 08:00 UTC Binance Support — Archived Announcement (February 2025) Fellow Binancians,  Binance will support the Litentry (LIT) token swap and rebranding to Heima (HEI). - Spot Delisting: On 2025-02-10 03:00 (UTC), Binance delisted all existing Litentry spot trading pairs (LIT/BTC, LIT/USDT) and canceled all pending spot orders. - Token Swap Ratio: All eligible legacy Litentry (LIT, contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) tokens were recovered and distributed as Heima (HEI) at a 1 LIT = 1 HEI ratio. - Spot Listing: Trading opened for HEI/BTC and HEI/USDT spot pairs on 2025-02-13 08:00 (UTC). - Deposits & Withdrawals: Legacy LIT deposits were suspended prior to the snapshot; legacy withdrawal channels remained temporarily accessible pending final sunset notice. \",\"title\":\"Fetched page\",\"url\":\"https://www.binance.com/en/support/announcement/binance-will-support-litentry-lit-token-swap-and-rebranding-to-heima-hei\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:14.200266+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b57d03d82fbe4c9bab555ed19bd8da5a",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T17:49:14.211209Z\",\"title\":\"Fetched page\",\"url\":\"https://docs.heima.network/token/lit-to-hei-migration\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T17:49:14.211209Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1183,\"source_class\":\"SECONDARY\",\"text\":\"Heima Network Docs — Litentry (LIT) to Heima (HEI) Token Migration Guide October 2, 2026 17:47 UTC Heima Network Documentation — LIT to HEI Token Swap Updated: October 2, 2026  Following governance approval, Litentry rebranded to Heima Network to focus on chain-abstraction and cross-chain execution infrastructure. - Swap Ratio: 1 Legacy LIT = 1 HEI - Legacy ERC-20 / BEP-20 Contract: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723 - Mechanism: Burn-and-mint bridge contract audited prior to the February 2025 launch. - Self-Custody Migration: Holders of self-custodied legacy LIT may migrate via the self-service portal at https://swap.heima.network. - Centralized Exchange Holders: Participating exchanges including Binance, KuCoin, and Gate executed automated balance conversions for active spot accounts in February 2025. Exchange-specific residual withdrawal windows are managed individually by each venue. \",\"title\":\"Fetched page\",\"url\":\"https://docs.heima.network/token/lit-to-hei-migration\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:14.213912+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_03add4ed74f24d94a3b7b8abb12058c2",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/lighter:LIT.md ,'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:14.407898+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e7f70def0242413d8e4739046190af43",
+            "name": "bash",
+            "arguments": "{\"command\":\"cat /workspace/token-context/lighter:LIT.md\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b36959c2c2487d2904bf75a21610fd9",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 23044,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 32,
+          "total_tokens": 23076,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_071c70579458d966016b36959ae9b887d29b8a2050107e3428",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739355,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 23044,
+    "tokens_out": 32,
+    "created_at": "2026-12-31T17:49:16.609664+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e7f70def0242413d8e4739046190af43",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# LIT (Lighter) — key claims for fact-check (as of 2026-11-10)\n\n1. **LIT contract and supply.** The LIT ERC-20 lives at `0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2` on Ethereum. It is a fixed-supply OpenZeppelin ERC20+Permit with a single constructor mint of 1,000,000,000 LIT. It has no further mint function, no burn function, no owner and no proxy.\n   - Source: https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2#code\n   - How obtained: Etherscan V2 `getsourcecode` (contract name `Lighter`, solc 0.8.25, Proxy=0). RPC `totalSupply()` returned 1e27.\n\n2. **Burned so far.** 18,090,720 LIT sit at `0x000000000000000000000000000000000000dEaD`, so effective supply is 981,909,280 LIT. That matches CoinGecko's `total_supply`.\n   - Source: RPC `balanceOf` via https://ethereum-rpc.publicnode.com, plus https://api.coingecko.com/api/v3/coins/lighter\n   - How obtained: eth_call on 2026-11-10 (block ~26,385,264).\n\n3. **The two burns.**\n   - 15,638,702 LIT on 2026-07-10 22:41 UTC, tx `0x4b82f8a7ec5bd5d45f7669a4c5e6bb686d86ce8229e1aa54d8a5ae13b3908c5f`.\n   - 2,452,017 LIT on 2026-10-09 19:37 UTC, tx `0x208df37eb2d09474fc01347b7f5dc153b5dbae93effd516249685f5515dedb4a`.\n   - Both were sent from reserve wallet `0xe554dcb002e4f3546d67e6deed84323eed989d62` via `0x3dd7c834eaa70c98e1c224808a3c62163b344dae`.\n   - Source: Etherscan V2 `tokentx` with address=0x…dead; https://egamers.io/lighter-permanently-retires-2452017-lit-as-q3-2026-buyback-cycle-wraps-up/ ; https://en.coinotag.com/lighter-burns-15-5-million-lit-revenue-funded-supply-cut\n   - How obtained: API plus news.\n\n4. **Allocation and vesting.** 25% airdrop at TGE (2025-12-30), 25% ecosystem, 26% team, 24% investors. Team and investors have a 1-year cliff, then 3-year linear vesting.\n   - Source: https://cointelegraph.com/news/lighter-lit-tokenomics-split-community-reaction (quotes Lighter)\n   - How obtained: news quoting the official post.\n\n5. **First insider vesting date.** Trackers disagree: 2026-12-27 (Tokenomist, CoinCentral), 2026-12-29 (DefiLlama, ~3.19M LIT/week), 2026-12-30 (CoinLaunch, 13.89M/month).\n   - Source: https://tokenomist.ai/research/lighter-lit-tokenomics-robinhood-hype-a-real-burn-and-the-december-2026-cliff-2 ; https://defillama.com/unlocks/lighter ; https://cryptoticker.io/en/lighter-lit-cftc-licence-application-november/\n   - How obtained: web search snippets. The DefiLlama emissions API is paywalled, so this was not read directly.\n\n6. **Market data (CoinGecko, 2026-11-10 14:55 UTC).**\n   - Price $3.39; market cap $846,975,319 on a 250,000,000 circulating supply; FDV $3,326,611,701; 24h volume $81.2M.\n   - ATH $7.86 (2025-12-30); ATL $0.7794 (2026-03-31); 2026 local high $5.32 daily close (2026-09-24).\n   - Source: https://api.coingecko.com/api/v3/coins/lighter and `/market_chart?days=365`\n   - How obtained: API.\n\n7. **Fees, revenue and holder revenue (DefiLlama, all deployments, as of 2026-11-09).**\n\n   | Period | Fees | Revenue | HoldersRevenue (buybacks) |\n   |---|---|---|---|\n   | 24h | $256,367 | $239,954 | $154,950 |\n   | 7d | $1,695,943 | $1,401,341 | $870,335 |\n   | 30d | $6,319,346 | $5,328,225 | $4,285,562 |\n\n   - All-time holder revenue: $34,199,293.\n   - Source: https://api.llama.fi/summary/fees/lighter?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue\n   - How obtained: API.\n\n8. **Independent on-chain (L2) buyback reconstruction.** I summed treasury account 0 buy fills on market 2049 (LIT/USDC), 23,900 fills in total.\n\n   | Period | USD | LIT |\n   |---|---|---|\n   | Oct 2026 | $4,106,725 | 1,275,948 |\n   | Oct 11–Nov 9 | $4,283,829 | – |\n   | Nov 3–9 | $870,335 | – |\n   | Since Oct 1 | – | 1,608,043 |\n\n   - Source: https://explorer.elliot.ai/api/accounts/0/logs?pub_data_type=Trade&limit=100&offset=N\n   - How obtained: paged API plus a jq filter. Caveat: DefiLlama's adapter uses the same data, so this checks arithmetic consistency, not an independent data source.\n\n9. **Treasury holds Q4 buybacks awaiting burn.** Treasury account 0 holds 1,608,471 LIT, which matches the claim 8 sum since Oct 1.\n   - Source: https://mainnet.zklighter.elliot.ai/api/v1/account?by=index&value=0\n   - How obtained: API.\n\n10. **Buybacks vs mainnet revenue.** Buybacks equal 93–99% of mainnet (perps + spot) revenue each month Feb–Sep 2026. Including Robinhood revenue, the share is only 60–83% (Aug–Nov). Conclusion: RH revenue is not (fully) used for buybacks.\n    - Source: DefiLlama child slugs `lighter-perps`, `lighter-spot`, `lighter-robinhood-perps`\n    - How obtained: my calculation from daily charts. This is an inference.\n\n11. **Mainnet fees from the Lighter API (30d to 2026-11-09).** Maker $1,593,919; taker $1,605,612; liquidation (to LLP) $828,574; transfer $16,340; withdrawal $3,900. Volume $57.69B, so the effective take rate is about 0.55 bp.\n    - Source: https://mainnet.zklighter.elliot.ai/api/v1/exchangeMetrics?period=all&kind=...\n    - How obtained: API.\n\n12. **Volume and open interest.**\n    - Mainnet: 24h volume (2026-11-09) $2.71B; OI $1.062B.\n    - Robinhood: 30d volume $19.06B; OI $401M; 7d volume $4.53B.\n    - Mainnet monthly volume: $292.9B in Nov 2025 vs $53.8B in Oct 2026.\n    - Source: Lighter API (mainnet) and https://api.rh.lighter.xyz/api/v1/exchangeMetrics\n    - How obtained: API.\n\n13. **Fee schedule.** Standard accounts pay 0 maker / 0 taker. Premium accounts pay 0.40 bp / 2.80 bp, discounted up to 30% with 500k LIT staked. Staking earns a fixed 6% APR with a 3-day unstake lock, and LLP access requires 1 LIT staked per 10 USDC.\n    - Source: https://docs.lighter.xyz/trading/trading-fees ; https://docs.lighter.xyz/about-lighter/lit-utility\n    - How obtained: official docs.\n\n14. **Staked LIT.** 101,082,338.8 LIT is in the staking pool (account 281474976624800), down from ~125M (July, per Lighter) and 110.7M (Tokenomist, July 18).\n    - Source: https://mainnet.zklighter.elliot.ai/api/v1/systemConfig and `/account?by=index&value=281474976624800`\n    - How obtained: API.\n\n15. **Rollup custody and TVL.** The rollup contract `0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7` holds 563,318,621 USDC, 9,206 ETH and 140,703,657 LIT. DefiLlama lighter-bridge TVL is $583,413,967, down from a peak of $1.347B on 2026-01-01.\n    - Source: RPC `balanceOf` / `eth_getBalance`; https://api.llama.fi/tvl/lighter-bridge ; https://api.llama.fi/protocol/lighter-bridge\n    - How obtained: on-chain read plus API.\n\n16. **Ecosystem reserve wallet.** Wallet `0xe554…9d62` received 249,999,995 LIT on 2026-01-07 and holds 231,809,274 LIT now. That equals the receipt minus both burns, minus a 100,000 LIT transfer on 2026-07-03, minus two 1-LIT transfers (2026-07-10 test transfer, later burned, and 2026-11-06). Dead-address total = 1 + 15,638,702 + 2,452,017. Labeling it as the \"ecosystem reserve\" is an inference.\n    - Source: Etherscan `tokentx` for the address; RPC `balanceOf`\n    - How obtained: on-chain.\n\n17. **No on-chain vesting contract.** The deployer split 250M LIT to each of `0x98e7…2b5f`, `0xb3058a…19e4`, the rollup contract and `0xe554…`. Those wallets then funded plain EOAs (e.g., `0xa9f5…` with 58.9M, `0x47fa…` with 51.2M, `0xe5fd…` with 42.4M). No on-chain vesting contract was found.\n    - Source: Etherscan `tokentx`; https://api.ethplorer.io/getTopTokenHolders/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2?apiKey=freekey\n    - How obtained: on-chain. Attribution of these wallets to team or investors is an inference.\n\n18. **L2BEAT security rating.** L2BEAT rates Lighter Stage 0, with \"no delay on code upgrades (CRITICAL)\", pause and emergency guardians, and public mainnet on 2 Oct 2025.\n    - Source: https://l2beat.com/scaling/projects/lighter\n    - How obtained: page fetch.\n\n19. **People and funding.** Vladimir Novakovski is founder (2022) and CEO. He went to Harvard at 16, worked at Citadel and co-founded Lunchclub. Funding: $68M round (Nov 2025) co-led by Founders Fund and Ribbit, with Haun and Robinhood, at a ~$1.5B valuation; plus a $21M round in 2024 (Haun, Craft). Total raised is ~$90M.\n    - Source: https://www.fortune.com/2025/11/11/lighter-fundraise-founders-fund-ribbit-capital-haun-ventures-robinhood-vladimir-novakovski/\n    - How obtained: news.\n\n20. **Operating entity.** Lighter is operated by Elliot Technologies (Delaware).\n    - Source: https://cryptobriefing.com/lighter-lit-token-surges-cftc-license-plan/\n    - How obtained: news. The API domain elliot.ai is consistent with this.\n\n21. **Robinhood Chain deal.** Robinhood Chain went to mainnet on 2026-07-01 with Lighter perps. Reported terms: a 50/50 revenue split and $11M of LIT incentives.\n    - Source: https://cryptobriefing.com/robinhood-chain-lighter-perps-deal-12-years/ ; https://www.theblock.co/post/406918/\n    - How obtained: news. The revenue split is not confirmed by an official Lighter document.\n\n22. **CFTC filing plan.** Announced on the 2026-10-21 Q3 call: Lighter plans to file for CFTC DCM + DCO registration in November 2026. LIT rose ~15–21% intraday to ~$3.88–3.90 that day.\n    - Source: https://cryptobriefing.com/lighter-lit-token-surges-cftc-license-plan/ ; https://cryptoticker.io/en/lighter-lit-cftc-licence-application-november/\n    - How obtained: news.\n\n23. **Binary options launch.** BTC/ETH binary Up/Down options launched 2026-10-19, with 15-minute resolution on Chainlink prices.\n    - Source: https://coinmarketcap.com/top-stories/6ad6da3f6b70f57fdc57b091/ ; https://docs.lighter.xyz/trading/binary-options/fee-structure\n    - How obtained: news plus docs.\n\n24. **European ETPs.**\n    - Bitwise Lighter Staking ETP (BLIT) listed on Xetra on 2026-09-23 (0.85% TER, ISIN DE000A4AV9T5).\n    - 21Shares LIHT launched 2026-10-19 (2.5% TER).\n    - Source: https://crypto.news/lighter-price-gains-as-bitwise-launches-lit-staking-etp-on-xetra/ ; https://live.deutsche-boerse.com/en/etf/bitwise-lighter-staking-etp ; https://www.trackinsight.com/en/fund/LIHT\n    - How obtained: news and search snippets.\n\n25. **Competitor comparison (DefiLlama 30d to 2026-11-09, plus 7d volume).**\n\n    | Venue | 30d fees | 30d holder revenue | 7d volume (to 11-08) |\n    |---|---|---|---|\n    | Hyperliquid | $88.23M | $68.17M | $62.58B |\n    | Lighter | $6.32M | $4.29M | $19.51B |\n\n    - Hyperliquid core OI is $9.19B (HL API).\n    - Source: https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue ; https://kucoin.com/news/flash/perp-dex-volume-top-5-hyperliquid-leads-with-62-58b-in-7-days ; https://api.hyperliquid.xyz/info\n    - How obtained: API plus news.\n\n**Known media error:** eGamers says LIT was ~$1.92 on 2026-10-11. CoinGecko shows ~$3.64 for that day."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:16.847796+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Clearing tracked tokens**",
+            "signature": "gAAAAABrNpWjtgSIgGGUymG1VooKHPJa2Y-xmxPZ4CCjcO7zhRw03u2X0HBztd7GfMtWjd5pVVBLchRHD1lfYIdcs_evhgbmI74-gKAdXgRyGPfYIt33p6SpZl6VNZCl8JlTXsvovezOef91y8Fz3pu8qsFH7gUBrjwba98ifI0tP7Y1vtgQKfPz4BA_RUszCHTwMngLt3F50fpWsF6mQv2x067rRkcvCIXJE1INqsdsBxZGz8xYpRkn6n6b0WJOpxWCKrtPTFGuCCpUlQrPPddBe93NnQrDPVsh0ekq3wjRWeWBjJavD0cdVfFo4PCwct2S4EHnBVyt8IN1JtrUAwMT7adkbuXv-sR39j_aK2EI-6vmqbZaklWP8nR9fT1aiVCWf4tzhgckuSeRlixX7J7Ty80HWYRHRm7TvmebMQ1qkqcKR4HkUxKT0i1SXYdfNni03ae6pHvJQfjBzL0X-GeLC3uCL91Oisy28CTmvjLyzMa42AY39KGJ8tAkUUgGusY3YTNJr9qLOzNsx9f82LUPJHzqaUH2bEsu0x-57t9a_YkV1ZS9I9QqJauufphibBOM7esgidtHCafxAC2UzUVtPX0QZ6kAz28ynWUE-hZg2mD11W6M_AXt4zkYYZzpYG1Z2RfldnouyEZIRE9Ks-NVkQHCsdVx1eCQmj99kWUko7a0hbvuEEbv0pEJe5pox-RdvBVEy1F9009pnDb3T3RUbdJ7tp0f-sYMbGU4_pB8nWRGKecrrZeI7loKmbdCv8DuCTusCe3QA2Ob3JQ0-gZVmjKcFhKIKsiH6xG-TbFmeke-Y_MUgMpOCXk9TwN0ztP7W8bT6cSlXt_3cWwFb-xnzutWwU4oDQGP4Kyftyi8cJdkSRkwPVEk_A7H7YmxIHBlvF4KW-IuVKB0aRJNrWt3l3OnL4YeCo44IM7IuCVlZVIVVO3nhGH6-9zgu3KGBvy4-59mcCCfO2f3NPGOKMslPC9-duat1Ap_jeerkr8OcZMQkySIJi9-VBzq_DrJQsH5IB-Gar43wE_HRclOt5GS-hZSrDFldS6t_fLvmsqVAaM-93Ldf7YmeljFq3XQoBxyK9iZGs_V5yF1Z42jyboUfuJ0P4EGi7BrRuTGOG-z-Gl8cVShGPibUnYrRJpkfTVUdz5FniaeTxlFAr5fi8ZS66oRmV0STLO6VmyM7-PpRceDcKax8xQgpFqdwAjvl7HssoNLPRoAgutw8SP4ysiir3lbiDL8YV_UDJOIqaMND2MGqzi-oO88OVzdocmz7AGk78Ak9sSoWuQwtQWSdH6zyDuCLS-SVVhO74tma1x5YxsMoSJrwznIu3dysLVpTf23XK15rpGrwX3nuRi-9GTxn7mSO5KJQe4wgpBZyucNwVVFWGUONxDsLibt3LmD3F7k5PzBAOrbmUZEUpKW9oiTt3J3jMD73dGJN3flZIf9ljHIYP1GLK9BQDzuN-DKoYoOD8o4x298eR7qJ9hRkvECx5LzhItD7NjOsRVEb56SFreYJAYhxZGstU-3fWNWu-SI9SnLp9StvQG8rk6YVeBieowWOpD_bjinPH5fktFBcOLCB_ewabcZVa0QLHKuHwnmcaTtJYCkK8fYSvDvwXqcMFsSqeyBeLWep7kHUyoODJv9pEG_OhFgnN1fHW6L7I6dBHY4eDCTZM7VP1iPvKhg9BFz9WyMMc61hqMlKxEzGuXE6kW2_ODGZpT0AVf9oVXZkr_EPcGxIGC-AmaTaZp6HAo2UKO2fmQUn8rToBKNhWa1bzb-zqWQmjJbfN0_OdB-MT9Pd5ZxSuLxocBn64z6jIIo9N47jM2AfYprxvvOcpRhZwkJ9sTzcvYT0O5qtNTVCqN0rYnGkLvmRcIuOXGXgTSo9Q4ii0yfhht5ZJ2j8lxRN4lkuZB3L_dr33W6v99oKGxUnt3NgcK_-Cai5Hy6M_oEU3832ER2aRIn7Bh0LKvNgu09dptl4J6FJzMBMPzCE-qfqWmHsHNb7phuzq6862sPXkt7YO7IvyRjpNfbiIRHQd1c_F5vrvnVl2Vy5lJ1Bk5-HMZpEy68yjnTwEamdT5hNXN9igwyCOhXa-lgak7wleg-MkXpDKoRK1ikwlmtJFIbOEzl9kZ-aANOsAux0DoaA_Z1qt-Pd9kiAjqPb0Qjol0fruO_BnYdzgZLZHOAkNpFlMoAjk3GDslqRUgZwf5ePwDgZXUlWoiiHcOfKigetZhatLvW_M41ZRIclgjBV5fHQlo9_Wz55ZdYObbgofq0gcE_tVALh3FgM5fDTcy6jOkxMfh9fwC0s6KBSdp21ooeKooBcU30th1tLpK9kkFh7oOD-VImxsZ8b-Vzol9FAefpfd7LWI3-9xn2LX77JCy3RrGx-bD-AaUUG1QcPnTUUVhuS97IwryVFIiQ8EGg3vlXl388SZbZbn3NFYf1l2eNBXyPtKgMWr8Awb8z8X2mtqm9NHVoFKsUaw1cwupCGJ5I0E_Vhw30MHrPtqOnlEnYpkHws5oywimOwI7XhtKaDn-4vxxX5ps78t51YJHFhCO-J-rBa-JbmcA_HcoikRF1ufbRSJpeCM9PNuYmCri8KyvDsvRnlpIshI3l9mp-v9xBAEZm69l31744PqryzGdlLsjnL_Q4XYriZQ0R1Y_wkjXLeTQ8pzoFnWVo28uh4DdP_Iqeqh6QVbXNq4eZNrGrfw9kI2l5yXkw_urt8EFgLdyHFBxurRNkE2ov5d2GnHVdkhQ5U49DUUNkAXtY3zI-FMnZSJY_i1yCscyo_jMkMxgcR8yPnRpAJNpQ5tbeI0slUn6i_pRTIMoTHTwjGbrLj1yeDmsfwqwN4fVAKFRqhLrRnx9tTsmOFXhwMVJ2sJovqOR79kdIX0B7PJO6nWxRS7iI1z7QHWe8T5moVglppFd7H2yZkGWjjTEGMHfDXXHIRe5LE5594Uo0QAN8u6Lj24DAq1a8n0wTFXGp6dsyyI6VuIwKM3vHTfm2gbbZkiFS5xqQxQaG0DvDVzRsmw2jZ3mZo-emtYaoutHZ0d8tA8Nb_nZUOOq0wIBjspYcxRt01bCqOXB7tBiyhV1njP6DYhAX7_nBdbHtiOH02tt1KZ1E2J7w9ph8IChvkkOZ26foQb5adt_UgF6VLVFzLmj3V7frPuyKhY8nrRchBe6Kk9eUOYJDnlA1hYJI8s21loSamInBir6HEcArdHAeKdWp3ky0bf4sy65se7GZVCfVS5xCG6dmnnnXT_e75jdhtTzUC6Ux86qDOdwU80j07Kr1sIK6SmiyNYiVnAvN1QketZLvAVr1BlpaM-yk948aJxrBJqeHiMrB5VBVz2MtnTg70oanqmke-FF3BxFIRvgX1wnmOjbH27lgsc2dvYJMZrduMBHRFFw9qxFy2F4LBcZ2RVzoaRH6tqaIyGXo9mpeLJv4CpSX3fPRXTnj3kvoklwIdhfBVxTACdCO6UKlyin4O-mxEXNr7bdmAdvrB2-JtSoBlEfdmyuSgieCGziW2zQIvga_urdPTMBwbUFqfKLPA2CI5L-HEtwJRMILKoQrOzHeDIXuvvyobcYG1ld_Sl9kQi_rvhRb4zF-srJKC2IvEO0jfaRKQ19jFO30tF4iDmqlrbONksYlz-i0npwPBLKLoAMaJ7b7rRg_b8WBAOxRKYP0Z02YeA5aqlKfq521pjkceY3exxlOUFZm1mld2mU75J_CH7AF1_UZ-pptS2D2H0pFgKxATbAE5ShGiA1vqftgBgEzjTuutO3d984_wOP3Xqdqf6dXrHNrQmFHLjhEvwGA_DY-eFunqWpzNcBfGYP8DLcWVOxmSMkkbHcaeIhXDUV6nIFvFOzexTmQxaVgfc3ZcuV-hSA-2QTklNAdLgC65CiUsSX7tHOl2uzPbmTmcKWyyZHJI3EiWRwJ_LiQK-zWxDAEtyNViHjYuszNKZgwYbh63SFboJJ3rE3yvDbVjekpLW6NVyAZbGpL-Jqav7LFD2XmWHcYRUGhDVoVX0i0Al8B7k6YoTVuHctn2YmRLVPlZwj3nlju_qmfg1hO1MGMYd4PR8eP9IBIjN2RuZ2zJ6Fx7PFuMv68yOCiRGS2hMZqO1ukSKcJG5kysYPKhyQph0gXlgnMUjO4Wlv70suJ5n7Z1U_51WsJfNv2ZUhgf_jQQV5G8PZQYdJDizNZMxOnOGnxK18HgF0PG6HiIxiYyOigbN2juJPiIE6BfmFH165jaQKj61Ifs0bMqCdceA319Ua5RJpB0oSA0KEj9Rc1MupaazBzg7GrHd_ykeGJWZ8kiNy0dQaYEz2FRJKBBSVF6t9LnzUZrcyjzRX-FSL8_LAMsWsOr9G2nJRTDFIXXfjJRIQBi0Wt2lZPbTuAwjSXb6zpPVF_LygplqXroAnh7B8GPU6ZrgSSld_aDb5iEybXVkWTO9EE9_w0AtoOI-nUzE1v3R2_umGGsjY0qg0NUfgSzyXBAbmcOe5JUtUkFgRTP8ybLIqixPqscbVRY6WCuAQ0soOypetvfKQ2MBjPwBet8MVQXHd8JgJvWITz4r8UKBnxYhZw5FDvJ_TM7XoI"
+          },
+          "extra": {
+            "openai-item-id": "rs_071c70579458d966016b36959f7bf087d2aa1fa7ce27609491"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d23d17cb571a4941adb0d3aca51287b4",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Only Binance customers with leftover Litentry balances need to act. The tracked Lighter (LIT) has a different contract and no affiliation with Litentry, and Binance says Heima spot trading is unaffected.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Binance will close withdrawals and migration portals for legacy Litentry (LIT) on January 5, 2027 at 03:00 UTC and may convert residual balances to USDC; the notice does not concern Lighter.\",\"text\":null,\"token_ids\":[]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_071c70579458d966016b3695a3903c87d2880958eaec583a07",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26698,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 144,
+          "total_tokens": 26842,
+          "completion_token_details": {
+            "reasoning_tokens": 11
+          }
+        },
+        "openai_extension": {
+          "id": "resp_071c70579458d966016b36959d835087d2910d6a2cf077db38",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798739357,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26698,
+    "tokens_out": 144,
+    "created_at": "2026-12-31T17:49:23.708566+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB6KDXBJH5PRDE3RKS6X19YW",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d23d17cb571a4941adb0d3aca51287b4",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T17:49:23.724121+00:00"
+  }
+]

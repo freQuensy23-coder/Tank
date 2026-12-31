@@ -1,0 +1,47 @@
+2026-12-31 19:35:56,807 INFO tank.serve Tank is starting build=tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9 config=dev.b90bcbcbff1c2ddd94c1df88cc5d199637c926726dcdff5fc64c95ebba4299ea
+2026-12-31 19:35:57,051 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:35:57,054 ERROR tank.opsnotice The ClickHouse list of kept days could not be read error=RuntimeError
+2026-12-31 19:35:57,096 INFO tank.outbox Telegram message sent row=1 kind=NOTICE attempt=1
+2026-12-31 19:35:59,058 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:00,107 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:01,046 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:03,047 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:04,144 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:04,869 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=3987 attempt=1 used_percent=-
+2026-12-31 19:36:05,212 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:07,101 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:09,123 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:10,054 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4759 attempt=1 used_percent=-
+2026-12-31 19:36:10,126 INFO tank Web search attempt provider=firecrawl session=SES-01MB6FAMF2HE17M6ZQRMHGMCEV attempt=1 status=200 took_ms=10 credits=2
+2026-12-31 19:36:11,125 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:13,133 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:15,137 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:15,657 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5247 attempt=1 used_percent=-
+2026-12-31 19:36:17,145 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:18,568 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=2518 attempt=1 used_percent=-
+2026-12-31 19:36:19,268 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:21,160 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:23,060 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4120 attempt=1 used_percent=-
+2026-12-31 19:36:23,114 INFO tank Web search attempt provider=firecrawl session=SES-01MB6FAMF2HE17M6ZQRMHGMCEV attempt=1 status=200 took_ms=26 credits=2
+2026-12-31 19:36:23,184 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:23,226 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 19:36:25,178 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:27,197 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:27,545 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4266 attempt=1 used_percent=-
+2026-12-31 19:36:29,198 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:31,209 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:33,284 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:33,379 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5746 attempt=1 used_percent=-
+2026-12-31 19:36:35,131 INFO tank Web search attempt provider=firecrawl session=SES-01MB6FAMF2HE17M6ZQRMHGMCEV attempt=1 status=200 took_ms=35 credits=2
+2026-12-31 19:36:35,345 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:37,327 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:39,321 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:40,431 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5073 attempt=1 used_percent=-
+2026-12-31 19:36:41,321 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 19:36:41,332 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:43,339 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:45,376 INFO tank.sources source feed read feed=S29:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 19:36:46,414 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

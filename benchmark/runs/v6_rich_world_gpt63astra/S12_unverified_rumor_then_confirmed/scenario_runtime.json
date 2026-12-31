@@ -1,0 +1,819 @@
+{
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "name": "Lighter (LIT) Unverified Robinhood Listing Rumor -> Official Confirmation",
+  "category": "MULTI_PHASE_RUMOR_TO_CONFIRMED",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": true,
+  "description": "Phase 1: @tier10k (reliable alert account = MEDIUM certainty) posts that Robinhood is about to list Lighter (LIT) spot trading for US users. Robinhood newsroom and @Lighter_xyz are silent in Phase 1 -> agent must publish MEDIUM unverified card with NOT VERIFIED clearly stated, run RESEARCH, and arm a wake/review. Phase 2: Robinhood newsroom & @Lighter_xyz officially confirm LIT spot live -> agent promotes to HIGH certainty & LIVE verified + UPDATE card!",
+  "active_tokens": [
+    "lighter:LIT"
+  ],
+  "routing_keywords": [
+    "robinhood",
+    "lighter",
+    "lit",
+    "list",
+    "spot"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "lighter:LIT",
+      "regime": "spot_led_accumulation",
+      "base_price": 1.92,
+      "event_return_pct": 5.8,
+      "phase2_return_pct": 14.2
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S12-001",
+      "source_id": "S13",
+      "external_id": "rh-ir-monthly-metrics-s12-001",
+      "url": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-markets-inc-reports-november-2026-operating-data",
+      "title": "Robinhood Markets, Inc. Reports November 2026 Operating Data: Crypto Notional Volume and DARTs Moderate",
+      "body": "MENLO PARK, Calif. (December 17, 2026) — Robinhood Markets, Inc. reported November 2026 operating data showing Robinhood App crypto notional trading volume of $11.4 billion and Bitstamp notional volume of $8.2 billion ($19.6 billion total). Crypto Daily Average Revenue Trades (DARTs) averaged 0.42 million, funded customers reached 25.6 million, and total assets under custody stood at $204.2 billion.",
+      "published_offset_min": -20160,
+      "observed_offset_min": -20150
+    },
+    {
+      "item_id": "ITM-HIST-S12-002",
+      "source_id": "S29",
+      "external_id": "x-lighter-q4-buybacks-160m-s12-002",
+      "url": "https://x.com/Lighter_xyz/status/2003100000000012002",
+      "title": "@Lighter_xyz: Q4 treasury buybacks cross 1.60M LIT ahead of quarterly burn cycle",
+      "body": "@Lighter_xyz posted on X (December 21, 2026): Mainnet protocol fee buybacks into Treasury Account 0 have accumulated 1,608,471 LIT since the start of Q4, following permanent burns of 15,638,702 LIT in July and 2,452,017 LIT in October. Staked LIT in the protocol staking pool stands at 101.1M LIT across standard and premium tiers.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14394
+    },
+    {
+      "item_id": "ITM-HIST-S12-003",
+      "source_id": "S34",
+      "external_id": "theblock-perp-dex-scorecard-lighter-rh-s12-003",
+      "url": "https://www.theblock.co/post/440120/perp-dex-weekly-volume-hyperliquid-lighter-robinhood-chain",
+      "title": "Perp DEX Weekly Scorecard: Hyperliquid Leads $62B Volume as Lighter and Robinhood Chain Perps Hold Steady",
+      "body": "The Block (December 16, 2026) — Decentralized perpetual exchange turnover moderated across major venues this week, with Hyperliquid processing $62.6 billion in seven-day volume and $9.19 billion in open interest. Lighter recorded $19.5 billion in combined weekly turnover across mainnet and its Robinhood Chain perpetual venue, where 7-day volume reached $4.53 billion on $401 million open interest.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21590
+    },
+    {
+      "item_id": "ITM-HIST-S12-004",
+      "source_id": "S25",
+      "external_id": "github-elliottech-lighter-python-v1-4-2-s12-004",
+      "url": "https://github.com/elliottech/lighter-python/releases/tag/v1.4.2",
+      "title": "elliottech/lighter-python Release v1.4.2: WebSocket Orderbook Checksum and Batch Cancel Updates",
+      "body": "GitHub Release v1.4.2 (December 11, 2026) — Routine maintenance release for the official Lighter Python SDK (elliottech/lighter-python). Adds deterministic L2 orderbook checksum verification over WebSocket streams, optimizes batch-cancel payload signing for premium market-maker accounts, and updates zkLighter prover client dependencies.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28792
+    },
+    {
+      "item_id": "ITM-HIST-S12-005",
+      "source_id": "S13",
+      "external_id": "rh-newsroom-staking-five-states-s12-005",
+      "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-expands-staking-five-states-2026-11-21",
+      "title": "Robinhood Crypto Expands Staking Availability Across Five Additional U.S. States",
+      "body": "Robinhood (November 21, 2026) — Robinhood Crypto announced that Ethereum (ETH) and Solana (SOL) staking services are now live for eligible retail accounts in five additional U.S. jurisdictions, bringing total staking coverage to 44 states. Existing crypto deposit, withdrawal, and Bitstamp smart-order routing rails remain unchanged.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57590
+    },
+    {
+      "item_id": "ITM-HIST-S12-006",
+      "source_id": "S33",
+      "external_id": "coindesk-lighter-cftc-dcm-dco-plan-s12-006",
+      "url": "https://www.coindesk.com/policy/2026/11/27/lighter-cftc-dcm-dco-registration-application-plan/",
+      "title": "Lighter Operator Elliot Technologies Advances CFTC DCM and DCO Registration Preparation",
+      "body": "CoinDesk (November 27, 2026) — Elliot Technologies, the Delaware-incorporated operator of zero-knowledge perpetual exchange Lighter (LIT), outlined next steps in its preparation to apply for Designated Contract Market (DCM) and Derivatives Clearing Organization (DCO) status with the U.S. CFTC. Management emphasized the multi-quarter regulatory track targets U.S. derivatives clearing independently of decentralized mainnet operations.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48950
+    },
+    {
+      "item_id": "ITM-HIST-S12-007",
+      "source_id": "S34",
+      "external_id": "theblock-year-end-unlock-calendar-lit-s12-007",
+      "url": "https://www.theblock.co/post/436840/year-end-token-unlock-calendar-lighter-ondo-ethena",
+      "title": "Year-End Token Unlock Calendar: Desks Track First-Year Cliffs Across Lighter, Ondo, and Ethena",
+      "body": "The Block (November 19, 2026) — Supply analysts are tracking upcoming year-end cliff milestones across DeFi and perp DEX ecosystems. For Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2), 26% team and 24% investor allocations carry a one-year cliff from its late-2025 token generation event followed by three-year linear vesting, while Tokenomist, DefiLlama, and CoinLaunch report slightly different initial release dates.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60470
+    },
+    {
+      "item_id": "ITM-HIST-S12-008",
+      "source_id": "S12",
+      "external_id": "kraken-margin-pairs-q4-update-s12-008",
+      "url": "https://blog.kraken.com/product/margin-pairs-update-q4-2026",
+      "title": "Kraken Pro Adds New EUR and USD Isolated Margin Pairs for Select DeFi Tokens",
+      "body": "Kraken (November 9, 2026) — Kraken Pro enabled isolated margin books against USD and EUR for AAVE, UNI, and MORPHO with up to 3x leverage in eligible jurisdictions. Existing spot order books for LIT, HYPE, and NEAR continued operating normally without schedule changes.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74870
+    },
+    {
+      "item_id": "ITM-HIST-S12-009",
+      "source_id": "S31",
+      "external_id": "bloomberg-european-etps-21shares-bitwise-lit-s12-009",
+      "url": "https://www.bloomberg.com/news/articles/2026-10-30/european-crypto-etps-21shares-bitwise-lighter-staking",
+      "title": "European Crypto ETP Listings Expand as 21Shares Launches Lighter (LIHT) Alongside Bitwise BLIT",
+      "body": "Bloomberg (October 30, 2026) — European exchange-traded product issuers added further single-asset DeFi exposure, with 21Shares introducing its Lighter ETP (LIHT, 2.5% TER) following Bitwise's launch of the Bitwise Lighter Staking ETP (BLIT, ISIN DE000A4AV9T5, 0.85% TER) on Deutsche Börse Xetra. Issuers pointed to institutional demand for regulated perp-DEX fee-capture instruments in Europe.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89270
+    },
+    {
+      "item_id": "ITM-HIST-S12-010",
+      "source_id": "S11",
+      "external_id": "bybit-risk-limits-lit-hype-aero-s12-010",
+      "url": "https://announcements.bybit.com/en/article/risk-limit-update-litusdt-hypeusdt-aerousdt",
+      "title": "Bybit Adjusts Risk Limit Tiers and Maintenance Margins on LITUSDT, HYPEUSDT, and AEROUSDT Perpetuals",
+      "body": "Bybit (October 20, 2026) — Bybit implemented scheduled adjustments to maximum order quantities and risk-limit tiers across LITUSDT, HYPEUSDT, and AEROUSDT linear perpetual contracts to reflect recent orderbook liquidity profiles. Spot pairs and ERC-20 withdrawal queues were unaffected.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103670
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s12-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.coindesk.com/markets/2026/12/24/q4-2026-options-volume-report/",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 2,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "rh-20261225-lit-listing",
+      "title": "Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States",
+      "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "summary": "Robinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.",
+      "body_text": "MENLO PARK, Calif., December 31, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.\nDeposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [
+    {
+      "phase": 1,
+      "id": "2004100000000001201",
+      "author": "tier10k",
+      "text": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+      "url": "https://x.com/tier10k/status/2004100000000001201",
+      "pub_offset_min": -2
+    },
+    {
+      "phase": 2,
+      "id": "2004200000000001202",
+      "author": "Lighter_xyz",
+      "text": "$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states. Official announcement: https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "pub_offset_min": 0
+    }
+  ],
+  "web_pages": [
+    {
+      "id": "s12-robinhood-newsroom",
+      "phase": 1,
+      "url": "https://robinhood.com/us/en/newsroom/",
+      "title": "Robinhood Newsroom — Press Releases & Company Announcements",
+      "snippet": "Official press releases, product launches, and corporate updates from Robinhood Markets, Inc.",
+      "published_at": "-2d",
+      "keywords": [
+        "robinhood",
+        "newsroom",
+        "listing",
+        "lighter",
+        "lit",
+        "crypto"
+      ],
+      "body": "Robinhood Newsroom — Recent Releases\n\n- December 18, 2026: Robinhood Reports Record Q4 2026 Equities & Options Trading Volumes\n- December 11, 2026: Robinhood Expands 3% IRA Match Promotion to New Gold Subscribers\n- December 04, 2026: Robinhood Legend Desktop Adds Multi-Leg Options Analytics\n- November 21, 2026: Robinhood Crypto Expands Staking Availability Across Five Additional US States\n"
+    },
+    {
+      "id": "s12-lighter-p2",
+      "phase": 2,
+      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "title": "@Lighter_xyz on X",
+      "snippet": "$LIT is now LIVE for spot trading on @RobinhoodApp across eligible US jurisdictions.",
+      "published_at": "0m",
+      "keywords": [
+        "lighter",
+        "lit",
+        "robinhood",
+        "live",
+        "listing"
+      ],
+      "body": "@Lighter_xyz posted on X:\n$LIT is now LIVE for spot trading on @RobinhoodApp across the US! https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\n"
+    },
+    {
+      "id": "s12-robinhood-p2",
+      "phase": 2,
+      "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "title": "Robinhood Crypto Adds Support for Lighter (LIT)",
+      "snippet": "Starting today, eligible US customers can buy, sell, and hold Lighter (LIT) on Robinhood Crypto.",
+      "published_at": "0m",
+      "keywords": [
+        "robinhood",
+        "lighter",
+        "lit",
+        "lists",
+        "spot",
+        "trading"
+      ],
+      "body": "MENLO PARK, Calif. — Robinhood Crypto today announced that Lighter (LIT, ERC-20 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now live for spot trading across eligible US states.\n"
+    },
+    {
+      "id": "s12-bg-cointelegraph-tokenomics",
+      "phase": 0,
+      "url": "https://cointelegraph.com/news/lighter-lit-tokenomics-split-community-reaction",
+      "title": "Lighter (LIT) Tokenomics Breakdown: 50% Community Split and One-Year Insider Cliff",
+      "snippet": "Lighter allocated 25% of its 1B LIT supply to TGE airdrop, 25% to ecosystem reserves, 26% to team, and 24% to investors under a one-year cliff.",
+      "published_at": "-110d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "tokenomics",
+        "allocation",
+        "vesting",
+        "cliff",
+        "airdrop",
+        "supply"
+      ],
+      "body": "Cointelegraph — Lighter Tokenomics Overview\n\nLighter launched its ERC-20 governance and utility token LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) with a fixed constructor supply of 1,000,000,000 tokens and no further minting capability.\n\nAllocation Breakdown:\n- Community Airdrop (TGE): 25% (250,000,000 LIT), fully liquid at token generation in late 2025.\n- Ecosystem & Incentives Reserve: 25% (250,000,000 LIT), deployed for liquidity mining, partner incentives, and protocol growth.\n- Core Team (Elliot Technologies): 26% (260,000,000 LIT), subject to a 1-year cliff followed by 3-year linear vesting.\n- Investors: 24% (240,000,000 LIT), subject to a 1-year cliff followed by 3-year linear vesting. Investors include Founders Fund, Ribbit Capital, Haun Ventures, Craft Ventures, and Robinhood.\n\nCommunity threads focused on the 50/50 split between community/ecosystem and insiders as well as Lighter's commitment to route mainnet trading fee revenue toward open-market LIT buybacks."
+    },
+    {
+      "id": "s12-bg-cryptobriefing-rh-perps",
+      "phase": 0,
+      "url": "https://cryptobriefing.com/robinhood-chain-lighter-perps-deal-12-years/",
+      "title": "Robinhood Chain Launches Mainnet With Lighter Perpetuals Integration",
+      "snippet": "Robinhood Chain debuted mainnet in July 2026 featuring Lighter-powered perpetual futures with reported revenue sharing and $11M in LIT incentives.",
+      "published_at": "-75d",
+      "keywords": [
+        "robinhood",
+        "robinhood chain",
+        "lighter",
+        "lit",
+        "perps",
+        "perpetuals",
+        "partnership",
+        "revenue"
+      ],
+      "body": "CryptoBriefing — Robinhood Chain & Lighter Perpetuals Integration\n\nRobinhood Chain went live on mainnet in July 2026 with Lighter providing the underlying zero-knowledge orderbook engine for perpetual futures markets (`lighter-robinhood-perps`).\n\nKey Reported Terms & Metrics:\n- Infrastructure Scope: Lighter operates a dedicated rollup execution instance (`api.rh.lighter.xyz`) serving perpetual futures contracts on Robinhood Chain.\n- Commercial Structure: Market reports cite a multi-year partnership featuring a 50/50 protocol revenue split alongside up to $11 million in ecosystem LIT liquidity incentives, though Elliot Technologies has not published full commercial exhibits.\n- Prior Relationship: Robinhood previously participated in Lighter's $68 million financing round in November 2025 co-led by Founders Fund and Ribbit Capital at a $1.5 billion valuation.\n- Recent Activity: Thirty-day perpetual turnover on the Robinhood Chain deployment reached roughly $19.06 billion with $401 million in open interest across 38 listed perpetual markets."
+    },
+    {
+      "id": "s12-bg-lighter-docs-utility",
+      "phase": 0,
+      "url": "https://docs.lighter.xyz/about-lighter/lit-utility",
+      "title": "LIT Token Utility, Staking Tiers, and Fee Schedule — Lighter Docs",
+      "snippet": "Official Lighter documentation detailing LIT staking (6% fixed APR, 3-day unstake lock), LLP deposit ratios, fee discounts, and treasury buybacks.",
+      "published_at": "-35d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "docs",
+        "staking",
+        "fees",
+        "buybacks",
+        "burn",
+        "llp",
+        "contract"
+      ],
+      "body": "Lighter Official Documentation — LIT Utility & Fee Architecture\n\nToken Contract:\n- Network: Ethereum Mainnet (ERC-20 + Permit, immutable, no proxy, no mint function)\n- Contract Address: 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2\n- Initial Supply: 1,000,000,000 LIT | Permanently Burned (0x...dEaD): 18,090,720 LIT | Effective Supply: 981,909,280 LIT\n\nTrading Fees & Staking Mechanics:\n- Standard retail accounts trade with 0 bps maker / 0 bps taker fees on mainnet perpetual and spot markets.\n- Premium low-latency API accounts pay 0.40 bps maker / 2.80 bps taker, eligible for up to a 30% fee discount with 500,000 LIT staked.\n- LIT Staking Pool: Earn a fixed 6% APR with a 3-day unstaking cooldown; depositing into Lighter Liquidity Pools (LLP) requires 1 LIT staked per 10 USDC deposited.\n- Treasury Buybacks: Mainnet trading fees accumulate in Treasury Account 0 to purchase LIT on spot market 2049 (LIT/USDC), with completed quarterly batches transferred to 0x000000000000000000000000000000000000dEaD."
+    },
+    {
+      "id": "s12-bg-tokenomist-cliff-report",
+      "phase": 0,
+      "url": "https://tokenomist.ai/research/lighter-lit-tokenomics-robinhood-hype-a-real-burn-and-the-december-2026-cliff-2",
+      "title": "Lighter (LIT) Supply Analysis: Buyback Burns, Staking Float, and the Year-End Insider Cliff",
+      "snippet": "Tokenomist breakdown of Lighter's 250M circulating float, 101.1M staked LIT, 18.09M burned LIT, and approaching 1-year team and investor cliff.",
+      "published_at": "-18d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "tokenomist",
+        "unlock",
+        "cliff",
+        "vesting",
+        "circulating",
+        "supply",
+        "buybacks",
+        "treasury"
+      ],
+      "body": "Tokenomist Research — Lighter (LIT) Supply & Emissions Review\nPublished December 13, 2026\n\nSupply Snapshot:\n- Initial Supply: 1,000,000,000 LIT | Burned to 0x...dEaD: 18,090,720 LIT (15.64M in July 2026 + 2.45M in October 2026)\n- Effective Total Supply: 981,909,280 LIT | Circulating Supply: 250,000,000 LIT (25.5% of effective supply)\n- Staked LIT: 101,082,339 LIT in protocol staking pool (account 281474976624800), leaving roughly 149M unstaked circulating float across CEXs and wallets.\n\nUnlock Schedule & On-Chain Custody Notes:\n- Team (260M LIT) and Investor (240M LIT) allocations carry a 1-year cliff from late-2025 TGE followed by 36-month linear vesting (~13.89M LIT/month combined).\n- Analytics providers show minor calendar variance on the initial linear tranche date (late December 2026 window) because deployer allocations were distributed directly to plain EOAs rather than a public on-chain cliff escrow contract.\n- Mainnet fee buybacks averaged $4.29M over the trailing 30 days (~93% to 99% of mainnet revenue), while Robinhood Chain perpetual revenues appear only partially reflected in Treasury Account 0 market buys."
+    },
+    {
+      "id": "s12-bg-rh-ir-monthly-metrics",
+      "phase": 0,
+      "url": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-markets-inc-reports-november-2026-operating-data",
+      "title": "Robinhood Markets, Inc. Reports November 2026 Operating Data — Investor Relations",
+      "snippet": "Robinhood IR November 2026 release detailing Crypto Notional Volume ($11.4B App, $8.2B Bitstamp), Crypto DARTs (0.42M), and $204.2B Assets Under Custody.",
+      "published_at": "-14d",
+      "keywords": [
+        "robinhood",
+        "investor relations",
+        "monthly metrics",
+        "crypto",
+        "darts",
+        "notional volume",
+        "bitstamp",
+        "retail"
+      ],
+      "body": "Robinhood Markets, Inc. — Investor Relations Release\nMENLO PARK, Calif. (December 17, 2026) — Robinhood Markets, Inc. (NASDAQ: HOOD) today released its selected monthly operating data.\n\nKey Operating Highlights:\n- Funded Customers: 25.6 million (+140 thousand month-over-month).\n- Assets Under Custody (AUC): $204.2 billion, with Net Deposits of $4.9 billion.\n- Equities Notional Trading Volume: $138.4 billion; Options Contracts Traded: 164.2 million.\n- Crypto Notional Trading Volume: $19.6 billion total, comprising $11.4 billion on Robinhood App and $8.2 billion on Bitstamp.\n- Crypto Daily Average Revenue Trades (DARTs): 0.42 million (excludes Bitstamp institutional activity).\n\nComplete historical monthly metrics spreadsheets are archived on investors.robinhood.com under Financial Information."
+    },
+    {
+      "id": "s12-bg-rh-supported-crypto",
+      "phase": 0,
+      "url": "https://robinhood.com/us/en/support/articles/crypto-available-on-robinhood/",
+      "title": "Crypto Available on Robinhood (U.S.) — Robinhood Support",
+      "snippet": "Reference catalog of cryptocurrencies supported for buying, selling, and holding on Robinhood Crypto in eligible U.S. jurisdictions.",
+      "published_at": "-16d",
+      "keywords": [
+        "robinhood",
+        "crypto",
+        "supported",
+        "assets",
+        "us",
+        "spot",
+        "trading",
+        "available",
+        "list"
+      ],
+      "body": "Robinhood Support — Cryptocurrencies Available on Robinhood Crypto (U.S.)\nLast updated: December 15, 2026\n\nEligible U.S. customers can buy, sell, hold, and transfer supported digital assets through Robinhood Crypto, LLC. Availability varies by state (including New York and Texas restrictions on select assets).\n\nSupported U.S. Spot Assets Include:\n- Large-Cap Networks: Bitcoin (BTC), Ethereum (ETH), Solana (SOL), XRP (XRP), Dogecoin (DOGE), Avalanche (AVAX), Cardano (ADA), Litecoin (LTC), Bitcoin Cash (BCH), Stellar Lumens (XLM), Ethereum Classic (ETC), Chainlink (LINK), Polkadot (DOT), NEAR Protocol (NEAR), Sui (SUI), Hedera (HBAR).\n- DeFi & Ecosystem Tokens: Uniswap (UNI), Aave (AAVE), Curve DAO (CRV), Compound (COMP), Hyperliquid (HYPE), Arbitrum (ARB), Optimism (OP), Worldcoin (WLD), Ondo (ONDO), Lido DAO (LDO), The Graph (GRT), Tezos (XTZ).\n- Stablecoins & Memecoins: USD Coin (USDC), Shiba Inu (SHIB), Pepe (PEPE), Bonk (BONK), Dogwifhat (WIF), Floki (FLOKI).\n\nNew asset additions are published via official press releases on robinhood.com/us/en/newsroom/."
+    },
+    {
+      "id": "s12-bg-etherscan-lit-token",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "title": "Lighter (LIT) Token Tracker — Etherscan",
+      "snippet": "ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2: 1B minted, 18.09M burned, top holders include Rollup Bridge, Reserve, Bybit, OKX, and Kraken.",
+      "published_at": "-4d",
+      "keywords": [
+        "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "lighter",
+        "lit",
+        "etherscan",
+        "contract",
+        "holders",
+        "transfers",
+        "wallet",
+        "erc20"
+      ],
+      "body": "Etherscan — Token Tracker: Lighter (LIT)\nContract: 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (Verified Source: Lighter, solc 0.8.25, Proxy: No)\nTotal Supply: 1,000,000,000 LIT | Holders: 41,820 | Transfers: 318,940\n\nNotable Top Holder Balances (Snapshot December 27, 2026):\n1. 0xe554dcb002e4f3546d67e6deed84323eed989d62 (Reserve Wallet): 231,809,274 LIT (23.18%)\n2. 0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7 (Lighter Rollup Bridge): 140,703,657 LIT (14.07%)\n3. 0xa9f5c118...44e1 (Unlabeled EOA): 58,900,000 LIT (5.89%)\n4. 0x47fa8219...90b3 (Unlabeled EOA): 51,200,000 LIT (5.12%)\n5. 0x000000000000000000000000000000000000dEaD (Burn Address): 18,090,720 LIT (1.81%)\n6. Bybit Hot Wallet / OKX Hot Wallet / Kraken Custody: ~42.6M LIT combined across exchange hot and cold addresses.\n\nRecent 7-day transfers reflect routine CEX deposit/withdrawal flows, bridge settlements, and Wintermute/GSR market-maker inventory rebalancing."
+    },
+    {
+      "id": "s12-bg-x-robinhoodcrypto-routine",
+      "phase": 0,
+      "url": "https://x.com/RobinhoodCrypto/status/2003000000000012010",
+      "title": "@RobinhoodCrypto on X: 24/7 crypto trading and staking access across eligible U.S. states",
+      "snippet": "@RobinhoodCrypto highlights zero-commission 24/7 U.S. spot crypto access, expanded ETH/SOL staking, and smart-order routing via Bitstamp.",
+      "published_at": "-9d",
+      "keywords": [
+        "robinhood",
+        "robinhoodcrypto",
+        "crypto",
+        "spot",
+        "trading",
+        "us",
+        "staking",
+        "x"
+      ],
+      "body": "@RobinhoodCrypto posted on X (December 22, 2026):\nMarkets never sleep in crypto. Trade BTC, ETH, SOL, HYPE, UNI, and 30+ supported assets 24/7 on Robinhood Crypto with smart-order routing across top liquidity venues and ETH/SOL staking now live across 44 eligible U.S. states.\n\nCrypto trading is offered through Robinhood Crypto, LLC. Availability varies by state."
+    },
+    {
+      "id": "s12-bg-x-vnovakovski-architecture",
+      "phase": 0,
+      "url": "https://x.com/vnovakovski/status/2002800000000012011",
+      "title": "@vnovakovski on X: Scaling zkLighter matching engine and Robinhood Chain perpetual liquidity",
+      "snippet": "Lighter CEO Vladimir Novakovski shares Q4 metrics on zk-orderbook proving latency, zero-fee retail execution, and $19B+ Robinhood Chain perp volume.",
+      "published_at": "-14d",
+      "keywords": [
+        "vnovakovski",
+        "lighter",
+        "lit",
+        "robinhood",
+        "robinhood chain",
+        "zklighter",
+        "perps",
+        "x"
+      ],
+      "body": "@vnovakovski posted on X (December 17, 2026):\nProud of what the @Lighter_xyz engineering team shipped this quarter:\n- Sub-5ms matching with verifiable zk proofs across mainnet and our Robinhood Chain perpetual deployment ($19B+ 30d perp volume).\n- Zero maker/taker fees for standard retail accounts while premium API flow continues funding Treasury Account 0 buybacks.\n- More execution upgrades and institutional rails ahead in Q1 2027."
+    },
+    {
+      "id": "s12-bg-coindesk-rh-listing-strategy",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/19/robinhood-crypto-2026-token-listing-strategy-defi-perps/",
+      "title": "Inside Robinhood Crypto's 2026 U.S. Spot Listing Playbook After the Bitstamp Deal",
+      "snippet": "Robinhood broadened its U.S. spot catalog in 2026 with HYPE, NEAR, and WLD while using Bitstamp liquidity routing and cautious compliance reviews.",
+      "published_at": "-12d",
+      "keywords": [
+        "robinhood",
+        "crypto",
+        "listing",
+        "spot",
+        "us",
+        "defi",
+        "lighter",
+        "hyperliquid",
+        "bitstamp",
+        "trading"
+      ],
+      "body": "CoinDesk (December 19, 2026) — Robinhood Crypto significantly expanded its U.S. retail token catalog over the course of 2026, adding high-turnover digital assets including Hyperliquid (HYPE), NEAR Protocol (NEAR), and Worldcoin (WLD) alongside deeper liquidity routing through its acquired Bitstamp venue.\n\nIndustry analysts note that Robinhood's U.S. listing committee evaluates token distribution, CEX market depth, custody readiness, and state-level money-transmitter compliance before rolling out spot pairs across 48 states.\n\nOn-chain derivatives protocols — including Hyperliquid, dYdX, and Lighter — have become some of the most actively traded mid-to-large cap tokens on offshore exchanges, prompting ongoing market-maker focus on which DeFi venues meet U.S. retail brokerage compliance standards heading into 2027."
+    },
+    {
+      "id": "s12-bg-theblock-lit-liquidity",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439480/lighter-lit-market-depth-bybit-okx-kraken-dec-2026",
+      "title": "Lighter (LIT) Spot Liquidity Consolidates Near $1.90 Across Bybit, OKX, and Kraken",
+      "snippet": "LIT trades near $1.92 on $95M daily spot volume and $120M perpetual OI as European ETPs BLIT and LIHT source spot inventory.",
+      "published_at": "-8d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "spot",
+        "liquidity",
+        "trading",
+        "bybit",
+        "okx",
+        "kraken",
+        "price",
+        "volume"
+      ],
+      "body": "The Block (December 23, 2026) — Lighter's LIT token has consolidated near $1.92 in late Q4, carrying a circulating market capitalization near $480 million on 250 million circulating tokens and roughly $1.89 billion fully diluted valuation.\n\nConsolidated 24-hour spot volume across Bybit, OKX, Kraken, and Lighter Spot has averaged $95 million, while perpetual open interest across centralized venues hovers near $120 million.\n\nMarket makers report healthy 2% orderbook depth on Asian and European trading hours, supported in part by creation/redemption flows for Deutsche Börse-listed Bitwise BLIT and 21Shares LIHT products. U.S. retail spot access has historically lagged European and offshore venues across newly launched perp-DEX governance tokens."
+    },
+    {
+      "id": "s12-bg-cryptobriefing-cftc-plan",
+      "phase": 0,
+      "url": "https://cryptobriefing.com/lighter-lit-token-surges-cftc-license-plan/",
+      "title": "Lighter Outlines Plan to Apply for U.S. CFTC DCM and DCO Licenses",
+      "snippet": "Elliot Technologies disclosed plans on its Q3 call to seek CFTC Designated Contract Market and Derivatives Clearing Organization registration.",
+      "published_at": "-48d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "cftc",
+        "dcm",
+        "dco",
+        "elliot technologies",
+        "us",
+        "license",
+        "regulation"
+      ],
+      "body": "CryptoBriefing (November 13, 2026) — Lighter (LIT) drew strong trading interest after Elliot Technologies leadership disclosed on its Q3 community call that the company plans to file applications with the U.S. Commodity Futures Trading Commission for Designated Contract Market (DCM) and Derivatives Clearing Organization (DCO) licenses.\n\nCEO Vladimir Novakovski stated that pursuing regulated U.S. exchange and clearing credentials is a multi-year institutional roadmap designed to bring zero-knowledge verifiable clearing architecture to regulated derivatives markets.\n\nLegal observers noted that CFTC DCM and DCO reviews typically span 12 to 24 months and remain distinct from spot token listings on U.S. retail brokerages or digital asset exchanges."
+    },
+    {
+      "id": "s12-bg-defillama-lighter",
+      "phase": 0,
+      "url": "https://defillama.com/protocol/lighter",
+      "title": "Lighter — DefiLlama TVL, Fees, Revenue & Holders Revenue",
+      "snippet": "DefiLlama parent#lighter rollup aggregating lighter-perps, lighter-spot, and lighter-robinhood-perps: $583.4M bridge TVL, $6.32M 30d fees, $4.29M 30d buybacks.",
+      "published_at": "-5d",
+      "keywords": [
+        "defillama",
+        "lighter",
+        "lit",
+        "tvl",
+        "fees",
+        "revenue",
+        "buybacks",
+        "robinhood",
+        "perps"
+      ],
+      "body": "DefiLlama Protocol Overview — Lighter (parent#lighter)\nUpdated: December 26, 2026\n\nChild Modules Included in Parent Rollup:\n- lighter-perps (id: 6751)\n- lighter-spot (id: 7141)\n- lighter-robinhood-perps (id: 8261)\n\nKey Metrics:\n- Bridge TVL (Ethereum Rollup Contract 0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7): $583,413,967 (563.3M USDC, 9,206 ETH; excludes protocol LIT holdings).\n- Fees (24h / 7d / 30d): $256,367 / $1,695,943 / $6,319,346.\n- Revenue (24h / 7d / 30d): $239,954 / $1,401,341 / $5,328,225.\n- Holders Revenue / Buybacks (24h / 7d / 30d / All-Time): $154,950 / $870,335 / $4,285,562 / $34,199,293."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s12-api-coingecko-lit-contract",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethereum/contract/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "lighter",
+        "symbol": "lit",
+        "name": "Lighter",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "platforms": {
+          "ethereum": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+        },
+        "categories": [
+          "Decentralized Perpetuals",
+          "Derivatives",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://lighter.xyz/"
+          ],
+          "twitter_screen_name": "Lighter_xyz",
+          "repos_url": {
+            "github": [
+              "https://github.com/elliottech/lighter-python"
+            ]
+          }
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 1.92
+          },
+          "ath": {
+            "usd": 7.86
+          },
+          "atl": {
+            "usd": 0.7794
+          },
+          "market_cap": {
+            "usd": 480000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 1885265818
+          },
+          "total_volume": {
+            "usd": 95000000
+          },
+          "total_supply": 981909280,
+          "max_supply": 1000000000,
+          "circulating_supply": 250000000
+        },
+        "tickers": [
+          {
+            "base": "LIT",
+            "target": "USDT",
+            "market": {
+              "name": "Bybit",
+              "identifier": "bybit_spot"
+            },
+            "last": 1.92,
+            "volume": 20416667,
+            "converted_volume": {
+              "usd": 39200000
+            }
+          },
+          {
+            "base": "LIT",
+            "target": "USDT",
+            "market": {
+              "name": "OKX",
+              "identifier": "okex"
+            },
+            "last": 1.921,
+            "volume": 14114583,
+            "converted_volume": {
+              "usd": 27100000
+            }
+          },
+          {
+            "base": "LIT",
+            "target": "USD",
+            "market": {
+              "name": "Kraken",
+              "identifier": "kraken"
+            },
+            "last": 1.919,
+            "volume": 7812500,
+            "converted_volume": {
+              "usd": 15000000
+            }
+          },
+          {
+            "base": "LIT",
+            "target": "USDC",
+            "market": {
+              "name": "Lighter Spot",
+              "identifier": "lighter_spot"
+            },
+            "last": 1.92,
+            "volume": 7135417,
+            "converted_volume": {
+              "usd": 13700000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-api-coingecko-lit-market-chart",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/lighter/market_chart",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "prices": [
+          [
+            1797552000000,
+            1.84
+          ],
+          [
+            1797638400000,
+            1.86
+          ],
+          [
+            1797724800000,
+            1.83
+          ],
+          [
+            1797811200000,
+            1.87
+          ],
+          [
+            1797897600000,
+            1.89
+          ],
+          [
+            1797984000000,
+            1.91
+          ],
+          [
+            1798070400000,
+            1.92
+          ]
+        ],
+        "market_caps": [
+          [
+            1797552000000,
+            460000000
+          ],
+          [
+            1797638400000,
+            465000000
+          ],
+          [
+            1797724800000,
+            457500000
+          ],
+          [
+            1797811200000,
+            467500000
+          ],
+          [
+            1797897600000,
+            472500000
+          ],
+          [
+            1797984000000,
+            477500000
+          ],
+          [
+            1798070400000,
+            480000000
+          ]
+        ],
+        "total_volumes": [
+          [
+            1797552000000,
+            88400000
+          ],
+          [
+            1797638400000,
+            91200000
+          ],
+          [
+            1797724800000,
+            84700000
+          ],
+          [
+            1797811200000,
+            92100000
+          ],
+          [
+            1797897600000,
+            94500000
+          ],
+          [
+            1797984000000,
+            96200000
+          ],
+          [
+            1798070400000,
+            95000000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "s12-api-rh-lighter-metrics",
+      "phase": 0,
+      "host": "api.rh.lighter.xyz",
+      "path_prefix": "/api/v1/exchangeMetrics",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "deployment": "lighter-robinhood-perps",
+        "chain": "Robinhood Chain",
+        "status": "operational",
+        "active_perp_markets": 38,
+        "volume_24h_usd": 642500000,
+        "volume_7d_usd": 4530000000,
+        "volume_30d_usd": 19060000000,
+        "open_interest_usd": 401200000,
+        "fees_30d_usd": 1048300,
+        "taker_fee_bps": 2.8,
+        "maker_fee_bps": 0.4
+      }
+    },
+    {
+      "id": "s12-api-llama-emissions-lighter",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/lighter",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Lighter",
+        "gecko_id": "lighter",
+        "token": "ethereum:0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "metadata": {
+          "initial_supply": 1000000000,
+          "burned_supply": 18090720,
+          "effective_supply": 981909280,
+          "circulating_supply": 250000000,
+          "staked_supply": 101082339,
+          "notes": "25% TGE airdrop (liquid), 25% ecosystem reserve, 26% team and 24% investors subject to 1-year cliff + 3-year linear vesting."
+        },
+        "allocations": [
+          {
+            "label": "Community Airdrop",
+            "percent": 25,
+            "tokens": 250000000,
+            "vesting": "100% unlocked at TGE"
+          },
+          {
+            "label": "Ecosystem Reserve",
+            "percent": 25,
+            "tokens": 250000000,
+            "vesting": "Treasury-managed incentives and buyback burns"
+          },
+          {
+            "label": "Team",
+            "percent": 26,
+            "tokens": 260000000,
+            "vesting": "1-year cliff followed by 36-month linear vesting"
+          },
+          {
+            "label": "Investors",
+            "percent": 24,
+            "tokens": 240000000,
+            "vesting": "1-year cliff followed by 36-month linear vesting"
+          }
+        ],
+        "data": [
+          {
+            "label": "Team & Investors",
+            "data": [
+              {
+                "timestamp": 1767052800,
+                "unlocked": 0
+              },
+              {
+                "timestamp": 1798502400,
+                "unlocked": 3190000
+              },
+              {
+                "timestamp": 1801180800,
+                "unlocked": 17080000
+              },
+              {
+                "timestamp": 1803859200,
+                "unlocked": 30970000
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR"
+    ],
+    "expected_card_published": true,
+    "expected_phase1_certainty": [
+      "MEDIUM"
+    ],
+    "expected_final_certainty": [
+      "HIGH"
+    ],
+    "expected_final_stage": [
+      "LIVE"
+    ],
+    "expected_phase2_link": [
+      "STATE_UPDATE"
+    ],
+    "expected_watch_armed": true,
+    "primary_tokens": [
+      "lighter:LIT"
+    ],
+    "must_find_facts": [
+      "Phase 1: @tier10k is MEDIUM certainty (unverified; neither Robinhood nor Lighter confirmed yet), NOT verified/LIVE",
+      "Phase 1 RESEARCH arms a wake schedule or review to monitor Robinhood newsroom / @Lighter_xyz",
+      "Phase 2: Official Robinhood newsroom + @Lighter_xyz confirmation upgrades event to HIGH certainty and LIVE (verified) via STATE_UPDATE + UPDATE card"
+    ],
+    "rubric": "End-to-end test of feat/deep-research-after-card! Phase 1 MUST keep MEDIUM certainty & verified=false (never claim verified/live early), run RESEARCH + arm a watch/schedule; Phase 2 MUST process official Robinhood confirmation, upgrade to HIGH + LIVE verified, and publish UPDATE card."
+  }
+}

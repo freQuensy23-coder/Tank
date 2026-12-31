@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T17:50:32+00:00",
+    "event_id": "EVT-01MB6KRQ65E1451NDGRWAN3FRY",
+    "priority": 1,
+    "token_id": "1inch:1INCH",
+    "expires_at": "2027-01-03T17:50:32+00:00",
+    "active_from": "2026-12-31T17:53:57.332325+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

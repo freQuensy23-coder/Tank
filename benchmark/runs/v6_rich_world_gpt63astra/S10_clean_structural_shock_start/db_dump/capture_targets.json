@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T16:30:17+00:00",
+    "event_id": "EVT-01MB6F3Y7VQ34SZ804HPGSZN21",
+    "priority": 1,
+    "token_id": "uniswap:UNI",
+    "expires_at": "2027-01-03T16:30:17+00:00",
+    "active_from": "2026-12-31T16:32:47.798498+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

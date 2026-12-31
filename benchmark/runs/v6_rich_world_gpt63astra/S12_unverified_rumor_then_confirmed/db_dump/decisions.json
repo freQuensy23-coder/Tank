@@ -1,0 +1,50 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "The U.S. spot listing is unverified. Tier10k cites unnamed sources, Robinhood’s newsroom and U.S. asset list show no Lighter listing, and Lighter’s CEO described perpetual futures on Robinhood Chain, not U.S. spot trading.",
+    "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+    "event_id": "EVT-01MB6F5RRAR4G8A6ZR69QBB7H0",
+    "news_key": "item:ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+    "created_at": "2026-12-31T16:33:52.651781+00:00",
+    "session_id": "SES-01MB6F5RRG5610BNCQ8MN3CB16",
+    "source_url": null,
+    "decision_id": "DEC-01MB6F6S0B2WAFTHCWR5THPS46",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": true,
+    "text": "Robinhood Crypto now lets eligible U.S. customers buy and sell Lighter (LIT) directly. The app handled $11.4 billion in crypto trades in November, but how much new buying it will bring to Lighter is unknown. On OKX, Lighter rose 12.1% to 2.19 USDT in the 15 minutes ending at 16:34 UTC, with the rally already underway before the first listing report. Buyers initiated 72% of Lighter’s spot volume across OKX, Bybit and Kraken in that window. If you bought for the listing, consider taking partial profits now rather than adding on the announcement.",
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "Robinhood and Lighter now confirm live spot trading for the exact LIT contract, beyond the Dec 31 rumor (https://x.com/tier10k/status/2004100000000001201) and the existing perps deal. A major U.S. retail venue has opened access, and a 12.1% move in 15 minutes with broad spot buying gives holders reason to reassess listing trades now.",
+    "item_id": "ITM-WYAW2NHQH3MBSS1ZZ5713M5WEM",
+    "event_id": "EVT-01MB6F5RRAR4G8A6ZR69QBB7H0",
+    "news_key": "item:ITM-WYAW2NHQH3MBSS1ZZ5713M5WEM",
+    "created_at": "2026-12-31T16:35:11.778271+00:00",
+    "session_id": "SES-01MB6F5RRG5610BNCQ8MN3CB16",
+    "source_url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+    "decision_id": "DEC-01MB6F9692H8ZS8E5NNF3W6J4W",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/2c2dc2fc340704b0f606b08740e1b1c6461557d9",
+    "model": "gpt-6.3-astra",
+    "reason": "Not new. CoinDesk repeats Robinhood’s December 31, 2026 announcement (https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026), which the reader received at 16:35 UTC, and adds nothing that changes what holders should do.",
+    "item_id": "ITM-E76MKSMDRNYBYD8JHBFWK0EA6G",
+    "event_id": "EVT-01MB6F5RRAR4G8A6ZR69QBB7H0",
+    "news_key": "item:ITM-E76MKSMDRNYBYD8JHBFWK0EA6G",
+    "created_at": "2026-12-31T16:35:19.173196+00:00",
+    "session_id": "SES-01MB6F5RRG5610BNCQ8MN3CB16",
+    "source_url": null,
+    "decision_id": "DEC-01MB6F9DG5CENQ38DKJY3F42WN",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

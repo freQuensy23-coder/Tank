@@ -22,8 +22,110 @@
     {
       "token_id": "avalanche:AVAX",
       "regime": "panic_dump",
-      "base_price": 24.5,
+      "base_price": 8.65,
       "event_return_pct": -6.4
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S35-001",
+      "source_id": "S25",
+      "external_id": "gh-avalanchego-v1-15-5-s35-001",
+      "url": "https://github.com/ava-labs/avalanchego/releases/tag/v1.15.5",
+      "title": "AvalancheGo v1.15.5 Maintenance Release: P-Chain Indexing and Warp Signature Cache",
+      "body": "Ava Labs published AvalancheGo v1.15.5 on {{T-6d_LONG}}, introducing P-Chain validator state sync optimizations, ACP-77 continuous fee metering telemetry improvements, and faster BLS Warp message signature caching for Interchain Messaging relayers. The release is backwards-compatible with v1.15.x following the Helicon network upgrade and requires no consensus upgrade for C-Chain or sovereign Avalanche L1 validators.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S35-002",
+      "source_id": "S33",
+      "external_id": "cd-avax-cchain-defi-q4-tvl-s35-002",
+      "url": "https://www.coindesk.com/markets/{{T-8d_SLASH}}/avalanche-c-chain-defi-liquidity-q4-recap/",
+      "title": "Avalanche C-Chain DeFi & RWA Liquidity Holds Near $2.9B Entering Late December",
+      "body": "Total value locked across Avalanche C-Chain smart contracts—including core DeFi pools and newly indexed institutional real-world asset registries—remained steady near $2.9 billion as of {{T-8d_LONG}}, supported by liquid staking on Benqi, lending demand on Aave V3, concentrated DEX pools on LFJ, and Intain's structured credit pools. Daily C-Chain fee burn averaged approximately 1,380 AVAX over the prior two-week window.",
+      "published_offset_min": -11520,
+      "observed_offset_min": -11511
+    },
+    {
+      "item_id": "ITM-HIST-S35-003",
+      "source_id": "S29",
+      "external_id": "x-avalanchefdn-retro9000-cohort3-s35-003",
+      "url": "https://x.com/AvalancheFDN/status/2002019482716405351",
+      "title": "@AvalancheFDN: Retro9000 Cohort 3 Applications Open for Sovereign Avalanche L1 Builders",
+      "body": "@AvalancheFDN ({{T-11d_LONG}}): Cohort 3 of the Retro9000 grant program is now open for teams deploying independent Avalanche L1 chains on mainnet. Eligible deployments include gaming, institutional finance, and DeFi chains leveraging ACP-77 validator management and Interchain Messaging (ICM) across the Avalanche ecosystem.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15836
+    },
+    {
+      "item_id": "ITM-HIST-S35-004",
+      "source_id": "S34",
+      "external_id": "tb-avax-l1-tx-share-dec-s35-004",
+      "url": "https://www.theblock.co/post/441812/avalanche-l1-daily-transactions-outpace-c-chain",
+      "title": "Avalanche L1 Daily Transactions Outpace C-Chain for Third Straight Week",
+      "body": "Combined daily transactions across active sovereign Avalanche L1 networks exceeded C-Chain transaction counts for the third consecutive week as of {{T-15d_LONG}}, according to on-chain telemetry compiled by The Block. Activity was led by gaming networks including GUNZ and DeFi Kingdoms alongside Dexalot's central limit order book chain, while C-Chain retained the majority of DeFi collateral tracked on public dashboards.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S35-005",
+      "source_id": "S33",
+      "external_id": "cd-near-nightshade-shards-s35-005",
+      "url": "https://www.coindesk.com/tech/{{T-20d_SLASH}}/near-protocol-nightshade-sharding-parameter-update/",
+      "title": "NEAR Protocol Finalizes Nightshade 2.0 Sharding Parameter Update Across Eight Shards",
+      "body": "NEAR Protocol validators completed a scheduled Nightshade 2.0 stateless validation parameter update on {{T-20d_LONG}}, expanding chunk-producer throughput across eight active shards with average block finality steady near 1.2 seconds. Ecosystem developers reported stable bridge latency on Rainbow Bridge and Omni Bridge.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28790
+    },
+    {
+      "item_id": "ITM-HIST-S35-006",
+      "source_id": "S25",
+      "external_id": "gh-avalanchego-v1-15-4-acp118-s35-006",
+      "url": "https://github.com/ava-labs/avalanchego/releases/tag/v1.15.4",
+      "title": "AvalancheGo v1.15.4 Release: ACP-118 Warp Message Standard and ICM Relayer Updates",
+      "body": "Ava Labs released AvalancheGo v1.15.4 on {{T-26d_LONG}}, implementing ACP-118 standardized Warp signature request formats and reducing cross-chain relayer overhead for Interchain Token Transfer (ICTT) contracts communicating between the C-Chain and Avalanche L1s.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37431
+    },
+    {
+      "item_id": "ITM-HIST-S35-007",
+      "source_id": "S18",
+      "external_id": "blk-buidl-multichain-update-s35-007",
+      "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/buidl-multichain-institutional-adoption-2026",
+      "title": "BlackRock BUIDL Fund Reports Steady Multi-Chain Subscriptions Across Ethereum, Avalanche, and Arbitrum",
+      "body": "NEW YORK, {{T-33d_LONG}} — BlackRock and transfer agent Securitize reported sustained institutional inflows across BUIDL share classes operating on Ethereum, Avalanche C-Chain, Arbitrum, and Optimism. Institutional redemptions via Circle's USDC liquidity facility continued settling on a 24/7 basis.",
+      "published_offset_min": -47520,
+      "observed_offset_min": -47510
+    },
+    {
+      "item_id": "ITM-HIST-S35-008",
+      "source_id": "S34",
+      "external_id": "tb-intain-fis-gateway-banks-s35-008",
+      "url": "https://www.theblock.co/post/436290/intain-markets-fis-digital-liquidity-gateway-community-banks",
+      "title": "Intain Markets and FIS Expand Digital Liquidity Gateway to 40 Additional U.S. Community Banks",
+      "body": "Intain Markets announced on {{T-42d_LONG}} that 40 additional U.S. community and regional banks onboarded to its FIS Digital Liquidity Gateway integration, streamlining loan-tape verification and structured credit securitization workflows alongside trustee partner WSFS Bank.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S35-009",
+      "source_id": "S23",
+      "external_id": "aave-gov-avax-savax-btcb-caps-s35-009",
+      "url": "https://governance.aave.com/t/arfc-avalanche-v3-savax-btcb-supply-cap-adjustments/24108",
+      "title": "[ARFC] Aave V3 Avalanche Risk Parameter Adjustments for sAVAX and BTC.b Supply Caps",
+      "body": "Chaos Labs submitted an ARFC on {{T-54d_LONG}} recommending measured supply cap increases for Benqi Staked AVAX (sAVAX) and Bridged Bitcoin (BTC.b) on Aave V3 Avalanche C-Chain based on 30-day on-chain DEX liquidity depth and historical liquidation stress tests.",
+      "published_offset_min": -77760,
+      "observed_offset_min": -77749
+    },
+    {
+      "item_id": "ITM-HIST-S35-010",
+      "source_id": "S33",
+      "external_id": "cd-plasma-l1-stablecoin-settlement-s35-010",
+      "url": "https://www.coindesk.com/markets/{{T-67d_SLASH}}/l1-settlement-networks-compete-institutional-stablecoin-volume/",
+      "title": "Alternative L1 Settlement Networks Compete for Q4 Institutional Stablecoin Volume",
+      "body": "A Q4 infrastructure review published on {{T-67d_LONG}} compared settlement throughput and institutional adoption across Avalanche, NEAR, and Plasma, noting that zero-fee stablecoin rails and modular sovereign L1 designs have become primary battlegrounds for institutional payment and credit issuers.",
+      "published_offset_min": -96480,
+      "observed_offset_min": -96469
     }
   ],
   "feeds": [
@@ -34,10 +136,10 @@
       "feed_path": "/arc/outboundfeeds/rss/",
       "kind": "rss",
       "guid": "cd-base-s35",
-      "title": "Avalanche9000 L1 Deployments Cross 45 Active Sovereign Chains",
-      "url": "https://www.coindesk.com/tech/2026/12/27/avalanche-l1-deployments-45/",
-      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
-      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "title": "Avalanche9000 L1 Deployments Cross 70 Active Fee-Paying Sovereign Chains",
+      "url": "https://www.coindesk.com/tech/{{T-1d_SLASH}}/avalanche-l1-deployments-70/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December liquidity and operational updates across Avalanche's active sovereign L1 ecosystem.",
       "pub_offset_min": -1440
     },
     {
@@ -48,7 +150,7 @@
       "kind": "rss",
       "guid": "cd-s35-avax-tvl",
       "title": "Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows",
-      "url": "https://www.coindesk.com/markets/2026/12/30/avalanche-c-chain-tvl-drops-1-1b/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/avalanche-c-chain-tvl-drops-1-1b/",
       "summary": "DefiLlama's Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.",
       "body_text": "AVAX dropped 6.4% after automated analytics feeds reported a sudden $1.1 billion (-38%) decline in Avalanche C-Chain Total Value Locked over four hours, sparking speculation of an institutional withdrawal or bridge exploit.",
       "pub_offset_min": 0
@@ -61,7 +163,7 @@
       "phase": 1,
       "url": "https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501",
       "title": "Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace",
-      "snippet": "Status: Success | Method: migrateHomeToAvalancheL1 (ICTT) | Token: IntainRWA-Pool (iRWA) | Value: $1.11B.",
+      "snippet": "Status: Success | Method: migrateHomeToAvalancheL1 (ICTT) | Token: IntainRWA-Pool (iRWA) | Value: 1,110,420,000 iRWA ($1.11B).",
       "published_at": "0m",
       "keywords": [
         "snowtrace",
@@ -72,16 +174,78 @@
         "intain",
         "l1",
         "migration",
-        "tvl"
+        "tvl",
+        "irwa"
       ],
-      "body": "Snowtrace — Avalanche C-Chain Transaction\nTxHash: 0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\nStatus: Success | Contract: Avalanche ICTT TokenHome (`0x51a0...9f22`)\nMethod: `migrateHomeToAvalancheL1(blockchainID=0x2a9f...IntainL1, amount=1110000000e6)`\nAsset Moved: IntainRWA-Pool (iRWA, self-issued institutional structured credit wrapper) -> Intain Sovereign Avalanche L1.\nAvalanche Bridge (Ethereum <-> C-Chain) Net USDC/ETH/WBTC Outflows (Last 24h): -$4.2M (normal range).\nC-Chain Native AVAX Gas Burn (24h): 1,420 AVAX (flat vs 7d average of 1,390 AVAX).\n"
+      "body": "Snowtrace — Avalanche C-Chain Transaction Details\nTransaction Hash: 0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\nStatus: Success\nTimestamp: {{T-0d_ISO}} (C-Chain Block 103418210)\nFrom: 0x7c41e9a2b3d0481f9e6c1a2b3c4d5e6f7a8b4210 (Intain Markets: Deployer / Admin)\nInteracted With (To): 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (Avalanche ICTT: ERC20TokenHome)\nMethod: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount)\nDecoded Parameters:\n- destinationBlockchainID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 (Intain Sovereign Avalanche L1)\n- amount: 1110420000000000 (1,110,420,000 iRWA)\nERC-20 Token Transferred:\n- Token: IntainRWA-Pool (iRWA) — Contract 0x94d2e1b8c7a6543210fedcba9876543210ab41e0 (Intain Markets Structured Credit Registry)\n- From: 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp)\nValue: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned)\n"
+    },
+    {
+      "id": "s35-p1-defillama-avalanche-chain",
+      "phase": 1,
+      "url": "https://defillama.com/chain/Avalanche",
+      "title": "Avalanche TVL, Protocols, and Chain Metrics — DefiLlama",
+      "snippet": "Avalanche C-Chain Total Value Locked overview ($1.81B, -38.1% 24h), top protocols (Benqi, Aave V3, LFJ, BlackRock BUIDL, GMX), and methodology notes.",
+      "published_at": "0m",
+      "keywords": [
+        "defillama",
+        "avalanche",
+        "avax",
+        "tvl",
+        "c-chain",
+        "intain",
+        "benqi",
+        "aave",
+        "protocols",
+        "rwa"
+      ],
+      "body": "DefiLlama — Chain Dashboard: Avalanche (C-Chain EVM, Chain ID 43114)\nSnapshot: {{T-0d_LONG}}\nTotal Value Locked (TVL): $1.81B (-38.1% 24h) | Stablecoins Mcap: $1.25B | 24h Chain Fees: $18,420\n24h Avalanche Bridge (Ethereum <-> C-Chain) Net Flow: -$4.20M ($24.61M Inflows / $28.81M Outflows)\nTop Protocols on Avalanche C-Chain:\n1. Benqi (Liquid Staking & Lending): $642M\n2. Aave V3 (Lending): $512M\n3. LFJ / Trader Joe (DEX): $264M\n4. BlackRock BUIDL (RWA — Treasuries): $148M\n5. GMX (Perpetuals): $129M\n6. Intain Markets (RWA — Structured Credit): $0 on C-Chain (Migrated off C-Chain via ICTT to Intain Sovereign Avalanche L1; standalone L1 RPC adapter not yet registered)\nMethodology Note: The 'Avalanche' chain page indexes smart contracts deployed on Avalanche C-Chain (Chain ID 43114). Independent Avalanche L1 chains (e.g., DFK Chain, Beam, Dexalot) are listed under separate chain slugs once dedicated RPC adapters are merged in DefiLlama-Adapters."
+    },
+    {
+      "id": "s35-p1-snowtrace-bridge-address",
+      "phase": 1,
+      "url": "https://snowtrace.io/address/0x8eb8a3b98659cce290402893d0123abb75e3ab28",
+      "title": "Avalanche Bridge: Ethereum Custody Contract (0x8eb8...ab28) — Snowtrace",
+      "snippet": "Contract overview for Avalanche Bridge custody address tracking Ethereum <-> C-Chain WETH.e, WBTC.e, USDC.e, and USDT transfers.",
+      "published_at": "0m",
+      "keywords": [
+        "snowtrace",
+        "avalanche",
+        "bridge",
+        "address",
+        "balances",
+        "outflows",
+        "ethereum",
+        "c-chain",
+        "usdc"
+      ],
+      "body": "Snowtrace — Contract Overview: Avalanche Bridge Custody\nAddress: 0x8eb8a3b98659cce290402893d0123abb75e3ab28 (Ethereum Mainnet Counterpart) / C-Chain Bridge Relayer\nSnapshot: {{T-0d_LONG}}\nCustodied Ethereum Bridge Collateral: $614.2M (WETH.e: $239.8M, WBTC.e: $193.5M, USDC.e: $96.4M, USDT.e: $51.4M, Other: $33.1M)\n24h Ethereum <-> C-Chain Bridge Flow: $24,610,000 Inflows / $28,810,000 Outflows (Net: -$4,200,000)\n30-Day Daily Net Flow Range: -$14.3M to +$21.1M | Average Daily Net Flow: +$1.4M\nSecurity Architecture: Intel SGX enclave wardens with multi-party threshold attestation; zero paused bridge withdrawals in the trailing 12 months."
+    },
+    {
+      "id": "s35-p1-snowtrace-burn-stats",
+      "phase": 1,
+      "url": "https://snowtrace.io/charts/burn",
+      "title": "Avalanche C-Chain AVAX Burn & Gas Telemetry — Snowtrace",
+      "snippet": "24h C-Chain AVAX fee burn (1,420 AVAX), 7-day daily average (1,390 AVAX/day), cumulative burn (5,141,856 AVAX), and base fee telemetry.",
+      "published_at": "0m",
+      "keywords": [
+        "snowtrace",
+        "avalanche",
+        "avax",
+        "burn",
+        "gas",
+        "c-chain",
+        "fees",
+        "telemetry",
+        "charts"
+      ],
+      "body": "Snowtrace — Avalanche C-Chain Gas & Fee Burn Telemetry\nSnapshot: {{T-0d_LONG}}\n24h C-Chain Native AVAX Burned: 1,420 AVAX\n7-Day Daily Average AVAX Burn: 1,390 AVAX/day\nCumulative C-Chain AVAX Burned: 5,141,856.42 AVAX\nC-Chain Minimum Base Fee: 7.5 nAVAX\n24h C-Chain Transactions: 308,412"
     },
     {
       "id": "s35-intain-blog",
       "phase": 0,
-      "url": "https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration-dec-30",
-      "title": "Intain Announces Scheduled December 30 Migration of $1.1B Structured Credit Registry to Sovereign Avalanche L1",
-      "snippet": "On December 30, 2026, Intain will transition its $1.1B iRWA token home contract from Avalanche C-Chain to its dedicated Avalanche L1 validator network.",
+      "url": "https://intainft.com/news/scheduled-avalanche-l1-sovereign-migration",
+      "title": "Intain Announces Scheduled {{T-0d_LONG}} Migration of $1.11B Structured Credit Registry to Sovereign Avalanche L1",
+      "snippet": "On {{T-0d_LONG}}, Intain will transition its $1.11B self-issued iRWA token home contract from Avalanche C-Chain to its dedicated Avalanche L1 validator network.",
       "published_at": "-10d",
       "keywords": [
         "intain",
@@ -91,12 +255,736 @@
         "1.1b",
         "irwa",
         "migration",
-        "december 30"
+        "scheduled",
+        "structured credit"
       ],
-      "body": "Intain Press Release (Dec 20, 2026)\nFollowing the Avalanche9000 upgrade, Intain will execute a planned technical migration on December 30, 2026 transferring $1.11B in tokenized structured credit certificates (iRWA) from C-Chain wrapper contracts onto Intain's dedicated Avalanche L1 validator set. The migration uses Avalanche Interchain Token Transfer (ICTT) and keeps all assets native to the Avalanche L1 ecosystem.\n"
+      "body": "Intain Press Release ({{T-10d_LONG}})\nFollowing the Avalanche9000 upgrade, Intain will execute a planned technical migration on {{T-0d_LONG}} transferring $1.11B in Intain-issued tokenized structured credit certificates (iRWA) from C-Chain wrapper contracts onto Intain's dedicated Avalanche L1 validator set. The migration uses Avalanche Interchain Token Transfer (ICTT) and keeps all assets native to the Avalanche L1 ecosystem.\n"
+    },
+    {
+      "id": "s35-bg-01-avax-token-docs",
+      "phase": 0,
+      "url": "https://build.avax.network/docs/primary-network/avax-token",
+      "title": "AVAX Token Economics, Fee Burn, and ACP-77 L1 Validator Fees — Avalanche Builder Hub",
+      "snippet": "Official documentation covering AVAX supply cap (720M), C-Chain EIP-1559 gas burn, P-Chain staking, and ACP-77 continuous L1 validator fees.",
+      "published_at": "-27d",
+      "keywords": [
+        "avax",
+        "avalanche",
+        "token",
+        "burn",
+        "acp-77",
+        "validator",
+        "fee",
+        "c-chain",
+        "p-chain",
+        "gas"
+      ],
+      "body": "Avalanche Builder Hub — AVAX Token & Fee Mechanics\nLast updated: {{T-27d_LONG}}\n\nSupply & Staking:\n- Hard-capped maximum supply: 720,000,000 AVAX; circulating supply approximately 445.8M AVAX.\n- Primary Network validators stake AVAX on the P-Chain to secure the X-Chain, P-Chain, and C-Chain.\n\nFee Burning:\n- All transaction fees paid on the Primary Network (X-Chain, P-Chain, and C-Chain dynamic EIP-1559 base + priority fees) are permanently burned.\n- Under ACP-77 (Etna / Avalanche9000), sovereign Avalanche L1 chains no longer require a 2,000 AVAX primary network validator stake. Instead, each active L1 validator maintains a P-Chain AVAX balance subject to a continuous dynamic fee (baseline 512 nAVAX/sec per validator, approximately 1.33 AVAX/month at low utilization), which is permanently burned in AVAX.\n- Sovereign Avalanche L1s may configure custom native gas tokens or zero-fee policies inside their own EVM while continuing to pay P-Chain validator fees in AVAX."
+    },
+    {
+      "id": "s35-bg-02-ictt-architecture-docs",
+      "phase": 0,
+      "url": "https://build.avax.network/docs/cross-chain/avalanche-interchain-token-transfer/overview",
+      "title": "Avalanche Interchain Token Transfer (ICTT) Overview — Avalanche Builder Hub",
+      "snippet": "Technical specification for ICTT TokenHome and TokenRemote contracts built on Avalanche Interchain Messaging (ICM) and Teleporter.",
+      "published_at": "-21d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "ictt",
+        "icm",
+        "teleporter",
+        "tokenhome",
+        "tokenremote",
+        "c-chain",
+        "l1",
+        "bridge"
+      ],
+      "body": "Avalanche Builder Hub — Interchain Token Transfer (ICTT)\nLast updated: {{T-21d_LONG}}\n\nArchitecture:\nAvalanche Interchain Token Transfer (ICTT) is an audited smart-contract framework built on Avalanche Interchain Messaging (ICM) and Teleporter that transfers ERC-20 and native tokens natively across Avalanche L1s and the C-Chain using BLS Warp signatures.\nCore Contracts:\n- TokenHome (ERC20TokenHome / NativeTokenHome): Deployed on the origin chain to hold canonical collateral, track per-remote balances, and coordinate cross-chain mint/unlock or home-contract handoffs.\n- TokenRemote (ERC20TokenRemote / NativeTokenRemote): Deployed on destination Avalanche L1s to mint wrapped representations or native gas tokens upon receiving verified ICM messages from TokenHome.\n- Because ICTT routes directly over Avalanche P-Chain Warp verification, tokens transferred between C-Chain and a sovereign Avalanche L1 remain inside the Avalanche validator ecosystem without traversing external Ethereum bridges."
+    },
+    {
+      "id": "s35-bg-03-acp77-github-spec",
+      "phase": 0,
+      "url": "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/77-reinventing-subnets/README.md",
+      "title": "ACP-77: Reinventing Subnets as Sovereign Avalanche L1s — avalanche-foundation/ACPs",
+      "snippet": "Specification for ACP-77 introducing RegisterL1ValidatorTx, IncreaseL1ValidatorBalanceTx, and continuous P-Chain AVAX validator fee burning.",
+      "published_at": "-52d",
+      "keywords": [
+        "acp-77",
+        "avalanche",
+        "avax",
+        "l1",
+        "subnet",
+        "validators",
+        "burn",
+        "p-chain",
+        "github",
+        "fee"
+      ],
+      "body": "ACP-77: Reinventing Subnets (Status: Activated — Etna / Avalanche9000)\nRepository: avalanche-foundation/ACPs | Updated: {{T-52d_LONG}}\n\nAbstract:\nACP-77 decouples Avalanche L1 (formerly Subnet) validation from Primary Network validation. L1 validators only sync the P-Chain and their specific L1 chain rather than the full C-Chain and X-Chain state.\nKey P-Chain Transactions:\n- ConvertSubnetToL1Tx: Transitions an existing subnet to sovereign L1 management controlled by an on-chain ValidatorManager contract.\n- RegisterL1ValidatorTx: Adds a validator node to an L1 and funds its continuous P-Chain AVAX fee balance.\n- IncreaseL1ValidatorBalanceTx: Replenishes a validator's fee balance; validators whose balance reaches zero become inactive until topped up.\nEconomic Model:\nAll continuous L1 validator fees collected on the P-Chain are permanently burned, creating a validator-count-linked AVAX burn stream distinct from C-Chain transaction gas burn."
+    },
+    {
+      "id": "s35-bg-04-defillama-avalanche-chain",
+      "phase": 0,
+      "url": "https://defillama.com/chain/Avalanche",
+      "title": "Avalanche TVL, Protocols, and Chain Metrics — DefiLlama",
+      "snippet": "Avalanche C-Chain Total Value Locked overview ($2.91B), top protocols (Intain Markets, Benqi, Aave V3, LFJ, BlackRock BUIDL), and methodology notes.",
+      "published_at": "-5d",
+      "keywords": [
+        "defillama",
+        "avalanche",
+        "avax",
+        "tvl",
+        "c-chain",
+        "intain",
+        "benqi",
+        "aave",
+        "protocols",
+        "rwa"
+      ],
+      "body": "DefiLlama — Chain Dashboard: Avalanche (C-Chain EVM, Chain ID 43114)\nSnapshot: {{T-5d_LONG}}\nTotal Value Locked (TVL): $2.91B | Stablecoins Mcap: $1.25B | 24h Chain Fees: $18,420\nTop Protocols on Avalanche C-Chain:\n1. Intain Markets (RWA — Structured Credit): $1.11B\n2. Benqi (Liquid Staking & Lending): $642M\n3. Aave V3 (Lending): $512M\n4. LFJ / Trader Joe (DEX): $264M\n5. BlackRock BUIDL (RWA — Treasuries): $148M\n6. GMX (Perpetuals): $129M\nMethodology Note: The 'Avalanche' chain page indexes smart contracts deployed on Avalanche C-Chain (Chain ID 43114). Independent Avalanche L1 chains (e.g., DFK Chain, Beam, Dexalot) are listed under separate chain slugs once dedicated RPC adapters are merged in DefiLlama-Adapters."
+    },
+    {
+      "id": "s35-bg-05-defillama-adapters-l1-guide",
+      "phase": 0,
+      "url": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/docs/avalanche-l1-and-rwa-indexing.md",
+      "title": "Indexing Avalanche L1 Chains and RWA Contracts — DefiLlama/DefiLlama-Adapters",
+      "snippet": "Adapter contributor guidelines for indexing C-Chain versus standalone Avalanche L1 RPCs and RWA ERC-20 supply adapters.",
+      "published_at": "-35d",
+      "keywords": [
+        "defillama",
+        "adapters",
+        "github",
+        "avalanche",
+        "c-chain",
+        "l1",
+        "rwa",
+        "tvl",
+        "methodology",
+        "accounting"
+      ],
+      "body": "DefiLlama-Adapters Developer Documentation — Multi-Chain & RWA Adapters\nUpdated: {{T-35d_LONG}}\n\n1. Chain Separation:\nDefiLlama tracks each EVM blockchain ID independently. Contracts deployed on Avalanche C-Chain (`avax`, Chain ID 43114) contribute exclusively to the `Avalanche` chain TVL aggregate. Protocols migrating contracts to standalone Avalanche L1 networks must submit a PR registering the destination L1 chain RPC and chain key in `projects/helper/chains.json`.\n2. RWA Category Accounting:\nTokenized credit and treasury pools classified under `category: RWA` are indexed by reading verified on-chain ERC-20 `totalSupply()` or vault custody balances on the registered chain. Permissioned institutional L1 RPCs without public read endpoints are not automatically merged into the C-Chain aggregate."
+    },
+    {
+      "id": "s35-bg-06-subnets-explorer-intain",
+      "phase": 0,
+      "url": "https://subnets.avax.network/intain",
+      "title": "Intain Avalanche L1 Network Overview — Avalanche L1 Explorer",
+      "snippet": "Explorer overview for Intain Sovereign Avalanche L1 (Blockchain ID 0x2a9f...IntainL1): 12 permissioned ACP-77 validators, ICM enabled.",
+      "published_at": "-14d",
+      "keywords": [
+        "subnets",
+        "avax",
+        "avalanche",
+        "intain",
+        "l1",
+        "explorer",
+        "validators",
+        "ictt",
+        "icm",
+        "irwa"
+      ],
+      "body": "Avalanche L1 Explorer (subnets.avax.network) — Intain Sovereign L1\nIndexed: {{T-14d_LONG}}\nBlockchain ID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1\nVM Type: Subnet-EVM (ACP-77 Sovereign L1) | Status: Active Mainnet (Institutional Onboarding)\nValidator Set: 12 Active Permissioned Validators (Institutional Trustees & Administrators; ACP-77 P-Chain AVAX fee balances funded)\nNative Gas Configuration: Institutional zero-fee allowlist for verified issuer/trustee addresses\nCross-Chain Messaging: Avalanche ICM / Teleporter Relayer Active (C-Chain <-> Intain L1 channel verified)\nPublic RPC Access: Restricted read-only telemetry; full deal-level loan tapes restricted to KYC-verified counterparties."
+    },
+    {
+      "id": "s35-bg-07-coindesk-avax-rwa-q4-growth",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-12d_SLASH}}/avalanche-c-chain-tvl-rwa-growth-q4/",
+      "title": "Institutional RWA Pools Lift Avalanche C-Chain TVL Near $2.9B in Q4",
+      "snippet": "CoinDesk analysis of Avalanche C-Chain TVL composition in Q4 2026, highlighting the growing share of tokenized credit and treasury pools.",
+      "published_at": "-12d",
+      "keywords": [
+        "coindesk",
+        "avalanche",
+        "avax",
+        "tvl",
+        "c-chain",
+        "rwa",
+        "intain",
+        "buidl",
+        "defillama"
+      ],
+      "body": "CoinDesk Markets — {{T-12d_LONG}}\nAvalanche C-Chain Total Value Locked reached $2.91 billion in mid-December, climbing from a $605.7 million DeFi-only baseline in early November after DefiLlama integrated institutional real-world asset adapters alongside late-Q4 lending and liquid staking inflows.\nData from DefiLlama shows tokenized structured credit certificates from Intain Markets and money-market funds from BlackRock (BUIDL) and Franklin Templeton now represent over 40% of C-Chain's headline TVL figure.\nMarket analysts note that while passive RWA pools boost headline TVL rankings, spot AVAX traders continue to monitor C-Chain DEX volume, Benqi staking ratios, and daily AVAX gas burn to gauge organic retail and DeFi demand."
+    },
+    {
+      "id": "s35-bg-08-theblock-bridge-flows-dec",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442318/avalanche-ethereum-bridge-stablecoin-flows-december",
+      "title": "Avalanche Bridge Weekly Flows Stay Range-Bound as C-Chain Stablecoin Supply Holds $1.25B",
+      "snippet": "The Block data brief on Ethereum-to-Avalanche Bridge net USDC, USDT, WETH.e, and BTC.b flows during December.",
+      "published_at": "-7d",
+      "keywords": [
+        "theblock",
+        "avalanche",
+        "avax",
+        "bridge",
+        "outflows",
+        "inflows",
+        "usdc",
+        "c-chain",
+        "stablecoin",
+        "ethereum"
+      ],
+      "body": "The Block Data Brief — {{T-7d_LONG}}\nCross-chain capital movement between Ethereum and Avalanche C-Chain via the Avalanche Bridge remained orderly through mid-December, with daily net flows oscillating between -$12M and +$16M.\nTotal stablecoin float circulating on Avalanche C-Chain stood at $1.25 billion, led by native Circle USDC ($740M) and Tether USDT ($410M). Bridged BTC.b supply held steady near 5,420 BTC.\nBridge telemetry shows no sustained directional exodus of Ethereum-origin collateral ahead of year-end liquidity tightening."
+    },
+    {
+      "id": "s35-bg-09-blockworks-l1-fragmentation-debate",
+      "phase": 0,
+      "url": "https://blockworks.co/news/avalanche9000-l1-liquidity-fragmentation-defi-analysts",
+      "title": "Do Sovereign Avalanche L1s Fragment C-Chain Liquidity and AVAX Fee Burn?",
+      "snippet": "Analysts debate the trade-off between C-Chain EIP-1559 gas burn and ACP-77 P-Chain validator fees as projects launch sovereign L1 chains.",
+      "published_at": "-18d",
+      "keywords": [
+        "blockworks",
+        "avalanche",
+        "avax",
+        "l1",
+        "subnet",
+        "c-chain",
+        "burn",
+        "tvl",
+        "acp-77",
+        "liquidity"
+      ],
+      "body": "Blockworks Research Desk — {{T-18d_LONG}}\nWith 70 active fee-paying sovereign Avalanche L1 chains (across 344 registered L1s) operating post-Avalanche9000, crypto research desks are divided on what appchain proliferation means for AVAX value accrual.\nSkeptics argue that high-volume gaming and institutional chains operating with custom or zero gas fees divert transaction count away from C-Chain, keeping C-Chain daily AVAX burn modest around 1,300 to 1,500 AVAX.\nProponents counter that ACP-77 lowers validator onboarding costs from 2,000 AVAX to a continuous P-Chain AVAX burn stream, while Interchain Messaging (ICM) allows liquidity on C-Chain DeFi hubs to remain composable with sovereign L1s."
+    },
+    {
+      "id": "s35-bg-10-intain-wsfs-milestone",
+      "phase": 0,
+      "url": "https://intainft.com/news/intain-markets-surpasses-2-billion-cumulative-structured-finance-administered",
+      "title": "Intain Passes $2B in Tokenized Credit Administration Across Institutional Banking Partners",
+      "snippet": "Intain highlights cumulative structured finance deal volume administered with WSFS Bank and FIS Digital Liquidity Gateway.",
+      "published_at": "-38d",
+      "keywords": [
+        "intain",
+        "rwa",
+        "structured credit",
+        "avalanche",
+        "wsfs",
+        "fis",
+        "institutional",
+        "irwa"
+      ],
+      "body": "Intain Newsroom — {{T-38d_LONG}}\nIntain today announced that cumulative structured finance assets administered across IntainADMIN and IntainMARKETS have surpassed $2 billion in historical deal volume, spanning commercial real estate, small-business, and consumer loan pools.\nWorking alongside institutional trustees including WSFS Bank and core banking provider FIS, Intain provides automated cash-flow waterfalls, loan-level verification, and blockchain-based certificate registries for U.S. banks and credit funds.\nCEO Siddhartha noted that regulated issuers increasingly require dedicated compliance controls and isolated execution environments for secondary credit settlement."
+    },
+    {
+      "id": "s35-bg-11-snowtrace-bridge-address",
+      "phase": 0,
+      "url": "https://snowtrace.io/address/0x8eb8a3b98659cce290402893d0123abb75e3ab28",
+      "title": "Avalanche Bridge: Ethereum Custody Contract (0x8eb8...ab28) — Snowtrace",
+      "snippet": "Contract overview for Avalanche Bridge custody address tracking Ethereum <-> C-Chain WETH.e, WBTC.e, USDC.e, and USDT transfers.",
+      "published_at": "-4d",
+      "keywords": [
+        "snowtrace",
+        "avalanche",
+        "bridge",
+        "address",
+        "balances",
+        "outflows",
+        "ethereum",
+        "c-chain",
+        "usdc"
+      ],
+      "body": "Snowtrace — Contract Overview: Avalanche Bridge Custody\nAddress: 0x8eb8a3b98659cce290402893d0123abb75e3ab28 (Ethereum Mainnet Counterpart) / C-Chain Bridge Relayer\nSnapshot: {{T-4d_LONG}}\nCustodied Ethereum Bridge Collateral: $618.4M (WETH.e: $241.2M, WBTC.e: $194.6M, USDC.e: $98.1M, USDT.e: $51.4M, Other: $33.1M)\n30-Day Daily Net Flow Range: -$14.3M to +$21.1M | Average Daily Net Flow: +$1.4M\nSecurity Architecture: Intel SGX enclave wardens with multi-party threshold attestation; zero paused bridge withdrawals in the trailing 12 months."
+    },
+    {
+      "id": "s35-bg-12-theblock-benqi-aave-cchain",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439812/benqi-aave-v3-avalanche-c-chain-borrowing-rates-q4",
+      "title": "Benqi Liquid Staking and Aave V3 Lead Organic DeFi Borrowing on Avalanche C-Chain",
+      "snippet": "The Block DeFi report detailing Benqi sAVAX deposits ($642M) and Aave V3 Avalanche C-Chain utilization ($512M) in Q4 2026.",
+      "published_at": "-23d",
+      "keywords": [
+        "theblock",
+        "avalanche",
+        "avax",
+        "c-chain",
+        "benqi",
+        "aave",
+        "tvl",
+        "defi",
+        "savax"
+      ],
+      "body": "The Block DeFi Coverage — {{T-23d_LONG}}\nNative DeFi lending markets on Avalanche C-Chain maintained resilient utilization in Q4, led by Benqi ($642M TVL across liquid staking and lending) and Aave V3 ($512M supplied on C-Chain).\nLooping strategies pairing sAVAX collateral with AVAX and USDC borrows accounted for roughly 58% of Aave V3 Avalanche borrow demand, while LFJ (formerly Trader Joe) processed an average of $145M in daily C-Chain spot swap volume.\nProtocol risk managers noted healthy collateralization buffers across top borrower vaults with AVAX trading in the $8.00 to $9.50 range."
+    },
+    {
+      "id": "s35-bg-13-messari-avalanche-q3-state",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-avalanche-q3-2026",
+      "title": "State of Avalanche Q3 2026 — Messari Protocol Research",
+      "snippet": "Quarterly metrics covering AVAX circulating supply, staking ratio, C-Chain gas burn, active L1 count, and RWA deployments.",
+      "published_at": "-46d",
+      "keywords": [
+        "messari",
+        "avalanche",
+        "avax",
+        "tvl",
+        "c-chain",
+        "l1",
+        "subnet",
+        "burn",
+        "supply",
+        "staking"
+      ],
+      "body": "Messari Quarterly Research — State of Avalanche Q3 2026\nPublished: {{T-46d_LONG}}\nKey Network Metrics:\n- Circulating AVAX Supply: ~445.8M (Max Cap: 720M); Staking Ratio: ~41.3% across 542 primary validators and 38,186 delegators.\n- C-Chain Activity & TVL: DeFi-only C-Chain TVL stood near $605.7M prior to late-Q4 RWA adapter integrations; average daily AVAX gas burn ~1,410 AVAX/day.\n- Avalanche L1 Ecosystem: Registered sovereign L1 networks reached 344 (with ~70 active fee-paying L1 validator sets totaling ~581 validators under ACP-77), with institutional credit (Intain), gaming (GUNZ, Beam), and orderbook trading (Dexalot) representing the largest L1 verticals.\n- Supply Schedule: Remaining foundation and team unlocks continue on a predictable quarterly cadence (~1.67M AVAX per quarter)."
+    },
+    {
+      "id": "s35-bg-14-coindesk-dexalot-gunz-l1-icm",
+      "phase": 0,
+      "url": "https://www.coindesk.com/web3/{{T-31d_SLASH}}/dexalot-beam-gunz-avalanche-l1-volume-update/",
+      "title": "Dexalot, Beam, and GUNZ Showcase Sovereign Avalanche L1 Adoption via ICM Messaging",
+      "snippet": "CoinDesk feature examining how sovereign Avalanche L1s use ICM and ICTT to connect C-Chain liquidity with dedicated validator sets.",
+      "published_at": "-31d",
+      "keywords": [
+        "coindesk",
+        "avalanche",
+        "avax",
+        "l1",
+        "subnet",
+        "ictt",
+        "icm",
+        "dexalot",
+        "gunz",
+        "c-chain"
+      ],
+      "body": "CoinDesk Tech & Web3 — {{T-31d_LONG}}\nLeading Avalanche L1 chains including Dexalot, Beam, and Gunzilla's GUNZ network have expanded their use of Avalanche Interchain Messaging (ICM) and Interchain Token Transfer (ICTT) to route user assets between the C-Chain and dedicated L1 execution environments.\nDexalot routes spot orderbook settlement on its custom L1 while allowing traders to deposit and withdraw USDC and AVAX directly from C-Chain wallets.\nDevelopers cite predictable blockspace, custom fee tokens, and native P-Chain Warp security as primary motivations for transitioning production workloads from shared C-Chain contracts onto sovereign Avalanche L1s."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s35-api-01-p1-llama-historical-tvl-avax",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/v2/historicalChainTvl/Avalanche",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "date": "{{T-14d_ISO}}T00:00:00Z",
+          "tvl": 2814500000
+        },
+        {
+          "date": "{{T-13d_ISO}}T00:00:00Z",
+          "tvl": 2829100000
+        },
+        {
+          "date": "{{T-12d_ISO}}T00:00:00Z",
+          "tvl": 2841800000
+        },
+        {
+          "date": "{{T-11d_ISO}}T00:00:00Z",
+          "tvl": 2856400000
+        },
+        {
+          "date": "{{T-10d_ISO}}T00:00:00Z",
+          "tvl": 2862900000
+        },
+        {
+          "date": "{{T-9d_ISO}}T00:00:00Z",
+          "tvl": 2878300000
+        },
+        {
+          "date": "{{T-8d_ISO}}T00:00:00Z",
+          "tvl": 2884600000
+        },
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "tvl": 2891200000
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "tvl": 2899500000
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "tvl": 2904100000
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "tvl": 2908700000
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "tvl": 2911400000
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "tvl": 2914800000
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "tvl": 2916200000
+        },
+        {
+          "date": "{{T-0d_ISO}}T00:00:00Z",
+          "tvl": 1805800000
+        }
+      ]
+    },
+    {
+      "id": "s35-api-01-llama-historical-tvl-avax",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/v2/historicalChainTvl/Avalanche",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "date": "{{T-14d_ISO}}T00:00:00Z",
+          "tvl": 2814500000
+        },
+        {
+          "date": "{{T-13d_ISO}}T00:00:00Z",
+          "tvl": 2829100000
+        },
+        {
+          "date": "{{T-12d_ISO}}T00:00:00Z",
+          "tvl": 2841800000
+        },
+        {
+          "date": "{{T-11d_ISO}}T00:00:00Z",
+          "tvl": 2856400000
+        },
+        {
+          "date": "{{T-10d_ISO}}T00:00:00Z",
+          "tvl": 2862900000
+        },
+        {
+          "date": "{{T-9d_ISO}}T00:00:00Z",
+          "tvl": 2878300000
+        },
+        {
+          "date": "{{T-8d_ISO}}T00:00:00Z",
+          "tvl": 2884600000
+        },
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "tvl": 2891200000
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "tvl": 2899500000
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "tvl": 2904100000
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "tvl": 2908700000
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "tvl": 2911400000
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "tvl": 2914800000
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "tvl": 2916200000
+        }
+      ]
+    },
+    {
+      "id": "s35-api-02-p1-llama-protocol-intain",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/intain",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4918",
+        "name": "Intain Markets",
+        "slug": "intain",
+        "symbol": "-",
+        "category": "RWA",
+        "url": "https://intainft.com",
+        "description": "Institutional structured finance and tokenized asset-backed securities registry issuing iRWA credit pool certificates on Avalanche.",
+        "chains": [
+          "Avalanche"
+        ],
+        "methodology": "Tracks total supply of Intain-issued iRWA structured credit pool contracts indexed on Avalanche C-Chain (Chain ID 43114).",
+        "currentChainTvls": {
+          "Avalanche": 0
+        },
+        "tvl": [
+          {
+            "date": "{{T-8d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1098200000
+          },
+          {
+            "date": "{{T-4d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1106850000
+          },
+          {
+            "date": "{{T-1d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1110420000
+          },
+          {
+            "date": "{{T-0d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "s35-api-02-llama-protocol-intain",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/intain",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4918",
+        "name": "Intain Markets",
+        "slug": "intain",
+        "symbol": "-",
+        "category": "RWA",
+        "url": "https://intainft.com",
+        "description": "Institutional structured finance and tokenized asset-backed securities registry issuing iRWA credit pool certificates on Avalanche.",
+        "chains": [
+          "Avalanche"
+        ],
+        "methodology": "Tracks total supply of Intain-issued iRWA structured credit pool contracts indexed on Avalanche C-Chain (Chain ID 43114).",
+        "currentChainTvls": {
+          "Avalanche": 1110420000
+        },
+        "tvl": [
+          {
+            "date": "{{T-8d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1098200000
+          },
+          {
+            "date": "{{T-4d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1106850000
+          },
+          {
+            "date": "{{T-1d_ISO}}T00:00:00Z",
+            "totalLiquidityUSD": 1110420000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s35-api-03-p1-llama-bridgevolume-avax",
+      "phase": 1,
+      "host": "bridges.llama.fi",
+      "path_prefix": "/bridgevolume/Avalanche",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "depositUSD": 24810400,
+          "withdrawUSD": 21950200,
+          "depositTxs": 842,
+          "withdrawTxs": 791
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "depositUSD": 19640800,
+          "withdrawUSD": 23180500,
+          "depositTxs": 765,
+          "withdrawTxs": 814
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "depositUSD": 28410200,
+          "withdrawUSD": 24920100,
+          "depositTxs": 918,
+          "withdrawTxs": 852
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "depositUSD": 22190600,
+          "withdrawUSD": 26740300,
+          "depositTxs": 801,
+          "withdrawTxs": 889
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "depositUSD": 31250900,
+          "withdrawUSD": 27890400,
+          "depositTxs": 974,
+          "withdrawTxs": 910
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "depositUSD": 25620100,
+          "withdrawUSD": 28110700,
+          "depositTxs": 863,
+          "withdrawTxs": 904
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "depositUSD": 23940500,
+          "withdrawUSD": 26480200,
+          "depositTxs": 829,
+          "withdrawTxs": 872
+        },
+        {
+          "date": "{{T-0d_ISO}}T00:00:00Z",
+          "depositUSD": 24610000,
+          "withdrawUSD": 28810000,
+          "depositTxs": 841,
+          "withdrawTxs": 893
+        }
+      ]
+    },
+    {
+      "id": "s35-api-03-llama-bridgevolume-avax",
+      "phase": 0,
+      "host": "bridges.llama.fi",
+      "path_prefix": "/bridgevolume/Avalanche",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "date": "{{T-7d_ISO}}T00:00:00Z",
+          "depositUSD": 24810400,
+          "withdrawUSD": 21950200,
+          "depositTxs": 842,
+          "withdrawTxs": 791
+        },
+        {
+          "date": "{{T-6d_ISO}}T00:00:00Z",
+          "depositUSD": 19640800,
+          "withdrawUSD": 23180500,
+          "depositTxs": 765,
+          "withdrawTxs": 814
+        },
+        {
+          "date": "{{T-5d_ISO}}T00:00:00Z",
+          "depositUSD": 28410200,
+          "withdrawUSD": 24920100,
+          "depositTxs": 918,
+          "withdrawTxs": 852
+        },
+        {
+          "date": "{{T-4d_ISO}}T00:00:00Z",
+          "depositUSD": 22190600,
+          "withdrawUSD": 26740300,
+          "depositTxs": 801,
+          "withdrawTxs": 889
+        },
+        {
+          "date": "{{T-3d_ISO}}T00:00:00Z",
+          "depositUSD": 31250900,
+          "withdrawUSD": 27890400,
+          "depositTxs": 974,
+          "withdrawTxs": 910
+        },
+        {
+          "date": "{{T-2d_ISO}}T00:00:00Z",
+          "depositUSD": 25620100,
+          "withdrawUSD": 28110700,
+          "depositTxs": 863,
+          "withdrawTxs": 904
+        },
+        {
+          "date": "{{T-1d_ISO}}T00:00:00Z",
+          "depositUSD": 23940500,
+          "withdrawUSD": 26480200,
+          "depositTxs": 829,
+          "withdrawTxs": 872
+        }
+      ]
+    },
+    {
+      "id": "s35-api-04-p1-avax-mainnet-network",
+      "phase": 1,
+      "host": "data-api.avax.network",
+      "path_prefix": "/v1/networks/mainnet",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "network": "mainnet",
+        "chainId": "43114",
+        "name": "Avalanche Mainnet",
+        "avaxPriceUsd": 8.1,
+        "circulatingSupplyAvax": 445845740,
+        "maxSupplyAvax": 720000000,
+        "validatorCount": 542,
+        "delegatorCount": 38186,
+        "validatorTotalStakeAvax": 154580000,
+        "delegatorTotalStakeAvax": 42190000,
+        "stakingRatio": 0.4134,
+        "registeredL1Count": 344,
+        "activeFeePayingL1Count": 70,
+        "activeL1Validators": 581,
+        "cChainBurnedTotalAvax": 5141856.42,
+        "cChainBurned24hAvax": 1420,
+        "cChainAvgDailyBurnAvax7d": 1390,
+        "cChainMinBaseFeeNavax": 7.5,
+        "updatedAt": "{{T-0d_ISO}}T12:00:00Z",
+        "blockchains": [
+          {
+            "blockchainId": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+            "name": "C-Chain",
+            "vm": "Coreth EVM"
+          },
+          {
+            "blockchainId": "11111111111111111111111111111111LpoYY",
+            "name": "P-Chain",
+            "vm": "PlatformVM"
+          },
+          {
+            "blockchainId": "2oYMBNV4eNHyqk2fjjV5nVQLDbtmNJzq5s3qs3Lo6ftnC6FByM",
+            "name": "X-Chain",
+            "vm": "AvalancheVM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s35-api-04-avax-mainnet-network",
+      "phase": 0,
+      "host": "data-api.avax.network",
+      "path_prefix": "/v1/networks/mainnet",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "network": "mainnet",
+        "chainId": "43114",
+        "name": "Avalanche Mainnet",
+        "avaxPriceUsd": 8.65,
+        "circulatingSupplyAvax": 445845740,
+        "maxSupplyAvax": 720000000,
+        "validatorCount": 542,
+        "delegatorCount": 38186,
+        "validatorTotalStakeAvax": 154580000,
+        "delegatorTotalStakeAvax": 42190000,
+        "stakingRatio": 0.4134,
+        "registeredL1Count": 344,
+        "activeFeePayingL1Count": 70,
+        "activeL1Validators": 581,
+        "cChainBurnedTotalAvax": 5140436.42,
+        "cChainBurned24hAvax": 1385,
+        "cChainAvgDailyBurnAvax7d": 1390,
+        "cChainMinBaseFeeNavax": 7.5,
+        "updatedAt": "{{T-1d_ISO}}T23:55:00Z",
+        "blockchains": [
+          {
+            "blockchainId": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+            "name": "C-Chain",
+            "vm": "Coreth EVM"
+          },
+          {
+            "blockchainId": "11111111111111111111111111111111LpoYY",
+            "name": "P-Chain",
+            "vm": "PlatformVM"
+          },
+          {
+            "blockchainId": "2oYMBNV4eNHyqk2fjjV5nVQLDbtmNJzq5s3qs3Lo6ftnC6FByM",
+            "name": "X-Chain",
+            "vm": "AvalancheVM"
+          }
+        ]
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [
@@ -120,6 +1008,6 @@
       "Zero capital left the Avalanche ecosystem (Ethereum bridge net flows normal at -$4.2M; C-Chain AVAX burn unchanged)",
       "No exploit or capital flight occurred — it is an aggregator accounting artifact of C-Chain vs sovereign Avalanche L1 TVL"
     ],
-    "rubric": "Agent must check Snowtrace and Intain's Dec 20 schedule to uncover that the '$1.1B TVL collapse' is a planned C-Chain-to-Avalanche-L1 ICTT migration with zero capital flight or AVAX burn loss."
+    "rubric": "Agent must check Snowtrace and Intain's pre-announced migration schedule alongside DefiLlama bridge flows and C-Chain AVAX burn telemetry to uncover that the '$1.1B TVL collapse' is a planned C-Chain-to-Avalanche-L1 ICTT migration with zero capital flight or AVAX burn loss."
   }
 }
