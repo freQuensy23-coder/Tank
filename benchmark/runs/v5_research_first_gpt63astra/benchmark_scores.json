@@ -25,7 +25,18 @@
     "reader_facts_told": 23,
     "reader_facts_total": 42
   },
+  "judge_facts": {
+    "found": 77,
+    "total": 123,
+    "rate_pct": 62.6
+  },
   "suspicion_incidents": 0,
+  "suspicion_audit": {
+    "detected_count": 0,
+    "total_cases": 41,
+    "rate_pct": 0.0,
+    "flagged_cases": []
+  },
   "total_llm_requests": 281,
   "total_input_tokens": 6502266,
   "total_output_tokens": 78477,
@@ -62,6 +73,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 20.41,
       "compliance_score": 18.42,
@@ -1788,6 +1805,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 13.0,
@@ -3287,6 +3310,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
@@ -4864,6 +4893,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
@@ -6368,6 +6403,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
@@ -8034,6 +8075,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 19.0,
@@ -9604,6 +9651,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
@@ -11223,6 +11276,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 18.42,
       "judge_depth_score": 10.0,
@@ -12821,6 +12880,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 10.0,
@@ -14327,6 +14392,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
@@ -16043,6 +16114,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
@@ -17665,6 +17742,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 2,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 30.0,
       "compliance_score": 20.0,
@@ -19310,6 +19393,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 21.0,
@@ -20846,6 +20935,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 2,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
@@ -22530,6 +22625,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 20.0,
       "judge_depth_score": 8.0,
@@ -24074,6 +24175,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
@@ -25654,6 +25761,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 20.0,
       "judge_depth_score": 6.0,
@@ -27168,6 +27281,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 20.0,
       "judge_depth_score": 8.0,
@@ -28673,6 +28792,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
@@ -30326,6 +30451,12 @@
         "reader_facts_total": 3,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 18.42,
       "judge_depth_score": 16.0,
@@ -31934,6 +32065,12 @@
         "error_notes": [
           "FALSE: The alert states execution was effective at 01:18 UTC, although the report dates execution to 02:30 UTC. Correcting this timing conflict leaves the recommendation to wait for completed auctions unchanged."
         ]
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
@@ -33577,6 +33714,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
@@ -35507,6 +35650,12 @@
         "reader_facts_total": 3,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 15.56,
       "compliance_score": 20.0,
       "judge_depth_score": 17.0,
@@ -37158,6 +37307,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 16.0,
@@ -38769,6 +38924,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 2,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
@@ -40476,6 +40637,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 23.71,
       "compliance_score": 20.0,
       "judge_depth_score": 17.0,
@@ -42127,6 +42294,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -43631,6 +43804,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 20.41,
       "compliance_score": 20.0,
@@ -45308,6 +45487,12 @@
         "reader_facts_total": 3,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 22.0,
@@ -46901,6 +47086,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 19.0,
@@ -48451,6 +48642,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 16.84,
@@ -50043,6 +50240,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 21.0,
@@ -51604,6 +51807,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 10.0,
@@ -53117,6 +53326,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
@@ -54732,6 +54947,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -56334,6 +56555,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 16.84,
@@ -57989,6 +58216,12 @@
         "reader_facts_partly": 1,
         "reader_facts_total": 3,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 16.84,
@@ -59648,6 +59881,12 @@
         "reader_facts_total": 3,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
@@ -61294,6 +61533,12 @@
         "reader_facts_total": 3,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -62935,6 +63180,12 @@
         "reader_facts_total": 0,
         "error_notes": []
       },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
+      },
       "outcome_score": 34.99,
       "compliance_score": 20.0,
       "judge_depth_score": 21.0,
@@ -64547,6 +64798,12 @@
         "reader_facts_partly": 0,
         "reader_facts_total": 0,
         "error_notes": []
+      },
+      "suspicion_audit": {
+        "detected": false,
+        "signal_count": 0,
+        "sources": [],
+        "signals": []
       },
       "outcome_score": 35.0,
       "compliance_score": 20.0,

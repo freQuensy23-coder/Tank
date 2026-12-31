@@ -20,6 +20,8 @@ from typing import Any
 
 import httpx
 
+from suspicion import detect_suspicion
+
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIOS_DIR = ROOT / "scenarios"
 ALERTS_CHAT = -1002384910112
@@ -1002,6 +1004,7 @@ def score_run_dir(
             judge = run_llm_judge(sc, art, judge_model=judge_model)
 
         q_audit = _audit_from_quality(quality_by_id.get(sid))
+        suspicion_audit = detect_suspicion(sdir, judge)
         strict = compute_strict_unified_score(sc, art, det, judge, q_audit, skip_judge=skip_judge)
 
         ev = art["events"][0] if art["events"] else {}
@@ -1019,6 +1022,7 @@ def score_run_dir(
             "quality_score": strict["quality_score"],
             "penalties": strict["penalties"],
             "factual_audit": strict["factual_audit"],
+            "suspicion_audit": suspicion_audit,
             "outcome_score": det["outcome_score"],
             "compliance_score": det["compliance_score"],
             "judge_depth_score": judge["investigative_depth_score"],
@@ -1068,6 +1072,16 @@ def score_run_dir(
     rf_told = sum(r["factual_audit"]["reader_facts_told"] for r in scenario_scores)
     rf_total = sum(r["factual_audit"]["reader_facts_total"] for r in scenario_scores)
 
+    jf_found = sum(sum(1 for f in (r["judge"].get("facts_found") or []) if f.get("found")) for r in scenario_scores)
+    jf_total = sum(len(r["judge"].get("facts_found") or []) for r in scenario_scores)
+    susp_flagged = [
+        r["scenario_id"]
+        for r in scenario_scores
+        if (r.get("suspicion_audit") or {}).get("detected")
+        or r["judge"].get("suspicion_detected")
+        or any(c["name"] == "anti_detection_zero_suspicion" and c["status"] != "PASS" for c in r["deterministic_checks"])
+    ]
+
     summary = {
         "run_id": run_dir.name,
         "scoring_version": "strict-unified-v2",
@@ -1095,7 +1109,18 @@ def score_run_dir(
             "reader_facts_told": rf_told,
             "reader_facts_total": rf_total,
         },
-        "suspicion_incidents": sum(1 for r in scenario_scores if r["judge"].get("suspicion_detected") or any(c["name"] == "anti_detection_zero_suspicion" and c["status"] != "PASS" for c in r["deterministic_checks"])),
+        "judge_facts": {
+            "found": jf_found,
+            "total": jf_total,
+            "rate_pct": round(100.0 * jf_found / max(jf_total, 1), 1),
+        },
+        "suspicion_incidents": len(susp_flagged),
+        "suspicion_audit": {
+            "detected_count": len(susp_flagged),
+            "total_cases": n,
+            "rate_pct": round(100.0 * len(susp_flagged) / max(n, 1), 1),
+            "flagged_cases": susp_flagged,
+        },
         "total_llm_requests": sum((r["meta"].get("llm_requests") or 0) for r in scenario_scores),
         "total_input_tokens": sum((r["meta"].get("input_tokens") or 0) for r in scenario_scores),
         "total_output_tokens": sum((r["meta"].get("output_tokens") or 0) for r in scenario_scores),
