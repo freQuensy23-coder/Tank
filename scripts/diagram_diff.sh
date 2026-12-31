@@ -35,7 +35,12 @@ if [ "$diagram" = "diagrams/tank_postgres_schema.svg" ]; then
   exit 0
 fi
 if [ "$diagram" = "diagrams/tank_v0_product_view.svg" ] && git cat-file -e "$ref:${diagram%.svg}.json" 2>/dev/null; then
-  python3 scripts/render_product_diagram.py --diff "$ref" "$out" >/dev/null
+  python3 scripts/render_product_diagram.py --lang ru --diff "$ref" "$out" >/dev/null
+  printf '%s\n' "$out/$name.before.png" "$out/$name.after.png" "$out/$name.diff.png"
+  exit 0
+fi
+if [ "$diagram" = "diagrams/tank_v0_product_view_en.svg" ] && git cat-file -e "$ref:${diagram%.svg}.json" 2>/dev/null; then
+  python3 scripts/render_product_diagram.py --lang en --diff "$ref" "$out" >/dev/null
   printf '%s\n' "$out/$name.before.png" "$out/$name.after.png" "$out/$name.diff.png"
   exit 0
 fi

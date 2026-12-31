@@ -1,6 +1,6 @@
-"""Render diagrams/tank_v0_product_view.svg, the path of a news item, from its JSON description.
+"""Render diagrams/tank_v0_product_view{,_en}.svg, the path of a news item, from JSON descriptions.
 
-The JSON file is the only thing to edit. A zone has an id, a title and steps from top to bottom:
+The JSON files are the only thing to edit. A zone has an id, a title and steps from top to bottom:
 id, by (code, model, agent, code+model, agent+code), title ("|" breaks the line), lines, and optionally
 kind "decision", next (label of the arrow down), stop (the end of the path, on the left), note (an
 explanation beside the step), aside (a detour on the right that returns to the next step), skip (an arrow
@@ -18,6 +18,10 @@ from pathlib import Path
 from typing import Any
 
 NAME = "tank_v0_product_view"
+VARIANTS = {
+    "ru": NAME,
+    "en": f"{NAME}_en",
+}
 WIDTH = 1180
 LEFT, MIDDLE, RIGHT = 150, 520, 1000
 STOP_WIDTH, STEP_WIDTH, SIDE_WIDTH = 220, 430, 250
@@ -25,18 +29,42 @@ LINE = 17
 GAP = 42
 LABELS = ("label", "next", "ask")
 PARTS = ("stop", "note", "aside", "send", "skip", "back")
-ACTORS = {
-    "code": ("КОД", "code"),
-    "model": ("МОДЕЛЬ-ФИЛЬТР", "model"),
-    "agent": ("АГЕНТ", "agent"),
-    "code+model": ("КОД + МОДЕЛЬ-ФИЛЬТР", "model"),
-    "agent+code": ("АГЕНТ + КОД", "agent"),
+LOCALES: dict[str, dict[str, Any]] = {
+    "ru": {
+        "actors": {
+            "code": ("КОД", "code"),
+            "model": ("МОДЕЛЬ-ФИЛЬТР", "model"),
+            "agent": ("АГЕНТ", "agent"),
+            "code+model": ("КОД + МОДЕЛЬ-ФИЛЬТР", "model"),
+            "agent+code": ("АГЕНТ + КОД", "agent"),
+        },
+        "legend": (
+            ("code", "жёсткое правило, без модели"),
+            ("model", "маленький классификатор «да или нет»"),
+            ("agent", "большая модель: ищет и рассуждает"),
+        ),
+        "sources_title": "1 · Источники новостей",
+        "inbox_title": "Ты в Telegram",
+    },
+    "en": {
+        "actors": {
+            "code": ("CODE", "code"),
+            "model": ("FILTER MODEL", "model"),
+            "agent": ("AGENT", "agent"),
+            "code+model": ("CODE + FILTER MODEL", "model"),
+            "agent+code": ("AGENT + CODE", "agent"),
+        },
+        "legend": (
+            ("code", "deterministic rule, no model"),
+            ("model", "small yes/no classifier"),
+            ("agent", "large model: searches and reasons"),
+        ),
+        "sources_title": "1 · News sources",
+        "inbox_title": "You in Telegram",
+    },
 }
-LEGEND = (
-    ("code", "жёсткое правило, без модели"),
-    ("model", "маленький классификатор «да или нет»"),
-    ("agent", "большая модель: ищет и рассуждает"),
-)
+ACTORS = LOCALES["ru"]["actors"]
+LEGEND = LOCALES["ru"]["legend"]
 STYLE = """
 text{font-family:Arial,"Helvetica Neue","Liberation Sans",sans-serif;fill:#1b2230;font-size:13px}
 .h1{font-size:26px;font-weight:700}.sub{font-size:14px;fill:#5d6676}
@@ -54,6 +82,13 @@ text{font-family:Arial,"Helvetica Neue","Liberation Sans",sans-serif;fill:#1b223
 
 Json = dict[str, Any]
 Text = tuple[str, str]
+
+
+def locale_of(description: Json) -> dict[str, Any]:
+    lang = str(description.get("lang", "ru"))
+    if lang not in LOCALES:
+        raise SystemExit(f"unknown diagram lang: {lang}")
+    return LOCALES[lang]
 
 
 def width_of(text: str, size: float = 13, bold: bool = False) -> float:
@@ -140,6 +175,7 @@ def plain(description: Json) -> Json:
         return copy
 
     return {
+        "lang": description.get("lang", "ru"),
         "titles": [(description["title"], "")],
         "subtitles": [(description["subtitle"], "")],
         "sources": [shown(source) for source in description["sources"]],
@@ -160,6 +196,7 @@ def difference(before: Json, after: Json) -> Json:
             }
         )
     return {
+        "lang": after.get("lang", before.get("lang", "ru")),
         "titles": merge_lines([before["title"]], [after["title"]]),
         "subtitles": merge_lines([before["subtitle"]], [after["subtitle"]]),
         "sources": [compare(old, new) for old, new in union(before["sources"], after["sources"])],
@@ -168,7 +205,8 @@ def difference(before: Json, after: Json) -> Json:
 
 
 class Drawing:
-    def __init__(self) -> None:
+    def __init__(self, actors: dict[str, tuple[str, str]]) -> None:
+        self.actors = actors
         self.back: list[str] = []
         self.arrows: list[str] = []
         self.front: list[str] = []
@@ -200,7 +238,7 @@ class Drawing:
     def lines(self, x: float, y: float, part: Json, anchor: str = "middle") -> None:
         rows: list[tuple[str, str]] = []
         if "by" in part:
-            who, style = ACTORS[part["by"]]
+            who, style = self.actors[part["by"]]
             rows.append((who, f"who {style}"))
         rows += [(line, f"b {state}") for line, state in part["titles"]]
         rows += [(line, state) for line, state in part["texts"]]
@@ -243,9 +281,9 @@ def check(part: Json, limit: float, where: str) -> None:
             raise SystemExit(f"{where}: the text does not fit: {line}")
 
 
-def check_step(step: Json) -> None:
+def check_step(step: Json, actors: dict[str, tuple[str, str]]) -> None:
     name = step["id"]
-    if step["by"] not in ACTORS:
+    if step["by"] not in actors:
         raise SystemExit(f"{name}: unknown actor {step['by']}")
     check(step, 270 if step.get("kind") == "decision" else STEP_WIDTH - 20, name)
     if "stop" in step:
@@ -288,12 +326,14 @@ def draw_step(d: Drawing, step: Json, y: float) -> None:
 
 
 def render(description: Json) -> str:
-    d = Drawing()
+    loc = locale_of(description)
+    actors = loc["actors"]
+    d = Drawing(actors)
     d.spans(20, 40, "", description["titles"], "h1", "start")
     d.spans(20, 64, "", description["subtitles"], "sub", "start")
     x = 20.0
-    for actor, meaning in LEGEND:
-        who, style = ACTORS[actor]
+    for actor, meaning in loc["legend"]:
+        who, style = actors[actor]
         d.text(x, 92, who, f"who {style}", "start")
         x += width_of(who, 11.5, True) + 14
         d.text(x, 92, meaning, "", "start")
@@ -306,7 +346,7 @@ def render(description: Json) -> str:
     d.back.append(
         f'<rect x="20" y="{top:g}" width="{WIDTH - 40}" height="{tall + 56:g}" rx="16" class="zone"/>'
     )
-    d.text(40, top + 26, "1 · Источники новостей", "zone-title", "start")
+    d.text(40, top + 26, loc["sources_title"], "zone-title", "start")
     centre = top + 40 + tall / 2
     bend = top + tall + 66
     entry: list[tuple[float, float, str]] = []
@@ -326,7 +366,7 @@ def render(description: Json) -> str:
         d.spans(40, zone_top + 26, f"{number + 2} · ", zone["titles"], "zone-title", "start")
         y += 38
         for step in zone["steps"]:
-            check_step(step)
+            check_step(step, actors)
             if previous and "aside" in previous and step.get("detached") and not step["state"]:
                 raise SystemExit(f"{previous['id']}: an aside needs a next step to return to")
             height = height_of(step)
@@ -379,7 +419,7 @@ def render(description: Json) -> str:
             f'<rect x="{RIGHT - 145}" y="{inbox_top:g}" width="290" '
             f'height="{messages[-1][1] + 10 - inbox_top:g}" rx="16" class="inbox"/>'
         )
-        d.text(RIGHT, inbox_top + 23, "Ты в Telegram", "zone-title")
+        d.text(RIGHT, inbox_top + 23, loc["inbox_title"], "zone-title")
     for at_y, _, step in drawn:
         half = shape_width(step) / 2
         for part, side in (("skip", 1), ("back", -1)):
@@ -425,49 +465,61 @@ def export_png(path: Path) -> None:
     print(target)
 
 
+def selected_variants(lang: str) -> list[str]:
+    if lang == "all":
+        return list(VARIANTS.values())
+    return [VARIANTS[lang]]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--check", action="store_true", help="exit 1 when the committed SVG is out of date")
+    parser.add_argument("--lang", choices=("all", "ru", "en"), default="all")
+    parser.add_argument("--check", action="store_true", help="exit 1 when a committed SVG is out of date")
     parser.add_argument("--png", action="store_true", help="also export a 2x PNG with rsvg-convert")
     parser.add_argument(
         "--diff",
         metavar=("BASE_REF", "OUT_DIR"),
         nargs=2,
-        help=f"write OUT_DIR/{NAME}.diff.{{svg,png}}: added text in red, removed text struck through",
+        help="write OUT_DIR/<name>.diff.{svg,png}: added text in red, removed text struck through",
     )
     args = parser.parse_args()
-    source = f"diagrams/{NAME}.json"
-    description = json.loads((args.root / source).read_text(encoding="utf-8"))
+    names = selected_variants(args.lang)
     if args.diff:
         ref, out = args.diff[0], Path(args.diff[1])
-        shown = subprocess.run(
-            ["git", "-C", str(args.root), "show", f"{ref}:{source}"], capture_output=True, text=True
-        )
-        if shown.returncode:
-            print(f"{source} does not exist at {ref}: there is nothing to compare", file=sys.stderr)
-            return 1
         out.mkdir(parents=True, exist_ok=True)
-        path = out / f"{NAME}.diff.svg"
-        path.write_text(render(difference(json.loads(shown.stdout), description)), encoding="utf-8")
-        export_png(path)
-        return 0
-    path = args.root / "diagrams" / f"{NAME}.svg"
-    svg = render(plain(description))
-    if args.check:
-        if not path.exists() or path.read_text(encoding="utf-8") != svg:
-            print(
-                f"Out of date: diagrams/{NAME}.svg; run scripts/render_product_diagram.py --png",
-                file=sys.stderr,
+        for name in names:
+            source = f"diagrams/{name}.json"
+            description = json.loads((args.root / source).read_text(encoding="utf-8"))
+            shown = subprocess.run(
+                ["git", "-C", str(args.root), "show", f"{ref}:{source}"], capture_output=True, text=True
             )
-            return 1
+            if shown.returncode:
+                print(f"{source} does not exist at {ref}: there is nothing to compare", file=sys.stderr)
+                return 1
+            path = out / f"{name}.diff.svg"
+            path.write_text(render(difference(json.loads(shown.stdout), description)), encoding="utf-8")
+            export_png(path)
         return 0
-    path.write_text(svg, encoding="utf-8")
-    print(path)
-    if args.png:
-        export_png(path)
+    for name in names:
+        source = f"diagrams/{name}.json"
+        description = json.loads((args.root / source).read_text(encoding="utf-8"))
+        path = args.root / "diagrams" / f"{name}.svg"
+        svg = render(plain(description))
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != svg:
+                print(
+                    f"Out of date: diagrams/{name}.svg; run scripts/render_product_diagram.py --png",
+                    file=sys.stderr,
+                )
+                return 1
+            continue
+        path.write_text(svg, encoding="utf-8")
+        print(path)
+        if args.png:
+            export_png(path)
     return 0
 
 

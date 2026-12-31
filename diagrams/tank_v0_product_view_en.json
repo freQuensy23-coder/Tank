@@ -1,0 +1,103 @@
+{
+  "lang": "en",
+  "title": "News Flow in Tank",
+  "subtitle": "From source to Telegram alert",
+  "sources": [
+    {"id": "regulators", "title": "Regulators", "lines": ["SEC, CFTC, Fed,", "US Treasury"]},
+    {"id": "exchanges", "title": "Exchanges", "lines": ["announcements and", "pair listings"]},
+    {"id": "projects", "title": "Projects, issuers", "lines": ["Tether, Circle blogs,", "BNY custodian"]},
+    {"id": "governance", "title": "Governance & code", "lines": ["forums, Snapshot,", "GitHub"]},
+    {"id": "x", "title": "X", "lines": ["project and founder", "accounts"]},
+    {"id": "media", "title": "Media", "lines": ["Bloomberg, Reuters,", "CoinDesk"]}
+  ],
+  "zones": [
+    {
+      "id": "tank",
+      "title": "Tank before the agent: intake, filter, matching",
+      "steps": [
+        {
+          "id": "intake", "by": "code", "title": "Intake",
+          "lines": ["polls feeds every 15 s – 10 min"]
+        },
+        {
+          "id": "is_new", "kind": "decision", "by": "code", "title": "Is the item new?", "next": "yes",
+          "stop": {"label": "no", "title": "Dropped", "lines": ["not processed"]},
+          "note": {
+            "title": "Hard rules. No if:",
+            "lines": [
+              "· this item ID already exists",
+              "· the same text arrived before",
+              "· the feed is being read the first time",
+              "· it is an old entry from feed history",
+              "· SEC filing is unrelated to crypto"
+            ]
+          }
+        },
+        {
+          "id": "needs_filter", "kind": "decision", "by": "code", "title": "Needs filter?", "next": "yes",
+          "skip": {"label": "no", "to": "match"},
+          "note": {
+            "title": "Configured per source.",
+            "lines": ["Media, GitHub commits, and X accounts", "of people and observers go through it.", "Everything else skips the filter."]
+          }
+        },
+        {
+          "id": "is_crypto", "kind": "decision", "by": "model", "title": "Is it about crypto?", "next": "yes",
+          "stop": {"label": "no", "title": "Filtered out", "lines": ["agent is not called"]},
+          "note": {
+            "title": "Small classifier model.",
+            "lines": ["Not an agent: yes/no only.", "Scores probability from 0 to 100%.", "Below 50%: filtered out."]
+          }
+        },
+        {
+          "id": "match", "by": "code", "title": "Match to asset",
+          "lines": ["looks up name, ticker, or account", "in the asset registry"]
+        },
+        {
+          "id": "same_event", "kind": "decision", "by": "code+model",
+          "title": "Same story as news|from the last 3 days?", "next": "no: new session",
+          "aside": {"label": "yes", "title": "Join existing session", "lines": ["agent keeps full context"]},
+          "note": {
+            "title": "How it decides",
+            "lines": [
+              "Code fetches open stories",
+              "for the same asset (last 3 days).",
+              "Model compares the item",
+              "to each one. Cutoff 50%.",
+              "No match: starts a new session."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "Agent",
+      "steps": [
+        {
+          "id": "research", "by": "agent", "title": "Research",
+          "lines": ["up to 30 min; obvious noise cut early", "primary source, first-public time,", "impact in numbers"]
+        },
+        {
+          "id": "decide", "kind": "decision", "by": "agent", "title": "New? True?|Reason to act?", "next": "three yeses",
+          "stop": {"label": "no", "title": "No alert", "lines": ["one doubt is enough;", "reason goes to Tank Ops"]}
+        },
+        {
+          "id": "alert", "by": "agent", "title": "One alert",
+          "lines": ["what happened, how large it is,", "what to do, what is unknown"],
+          "send": {"title": "Alert", "lines": ["a few plain sentences", "and primary source link"]}
+        },
+        {
+          "id": "continue", "by": "code", "title": "Story continues",
+          "lines": ["follow-up news or scheduled date", "wakes the same session"],
+          "back": {"label": "again", "to": "decide"}
+        },
+        {
+          "id": "answer", "by": "agent", "detached": true, "title": "Answer a reader question",
+          "lines": ["same session, priority queue"],
+          "send": {"label": "reply", "ask": "question", "title": "Question & reply", "lines": ["replying to any", "message in the thread"]}
+        }
+      ]
+    }
+  ]
+}
