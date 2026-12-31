@@ -1,0 +1,47 @@
+{
+  "repo": "freQuensy23-coder/Tank",
+  "experiments": [
+    {
+      "id": "v5_research_first_gpt63astra",
+      "title": "Research-first (one-decision)",
+      "date": "2026-12-31",
+      "model": "gpt-6.3-astra",
+      "prompt_version": "baseline-5.0-one-decision",
+      "branch": "main",
+      "commit": "c147cad7",
+      "run_dir": "v5_research_first_gpt63astra",
+      "changelog": [
+        "Switched from fast card + follow-up report to research-first one-decision pipeline (PR #187).",
+        "Agent researches up to 30m before calling decide(SEND | DO_NOT_SEND); removed cards, severity classes, and long reports.",
+        "Added S41 (4-day-old reworded catalyst trap with empty Tank DB history)."
+      ]
+    },
+    {
+      "id": "v3_40cases_gpt63astra",
+      "title": "Baseline 4.0 (card + report)",
+      "date": "2026-12-30",
+      "model": "gpt-6.3-astra",
+      "prompt_version": "baseline-4.0",
+      "branch": "main",
+      "commit": "213c2bf5",
+      "run_dir": "v3_40cases_gpt63astra",
+      "changelog": [
+        "Pre-PR #187 production pipeline: publishes initial card within 8m followed by a long research report.",
+        "Evaluated across 40 zero-hint scenarios (S01-S40) under the same strict binary SEND/DO_NOT_SEND scoring."
+      ]
+    },
+    {
+      "id": "full_v1_gpt63astra",
+      "title": "Initial 28-case run (baseline 4.0)",
+      "date": "2026-12-25",
+      "model": "gpt-6.3-astra",
+      "prompt_version": "baseline-4.0",
+      "branch": "main",
+      "commit": "213c2bf5",
+      "run_dir": "full_v1_gpt63astra",
+      "changelog": [
+        "First full evaluation on the initial 28 scenarios (S01-S28) before adding S29-S41 and removing scenario hints."
+      ]
+    }
+  ]
+}
