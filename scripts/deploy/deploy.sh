@@ -219,7 +219,7 @@ roll() {
   owner_role && migrate "$v" || return 1
   run_tank "$v" db clickhouse || return 1
   roll_capture "$v" || return 1
-  withdraw_ahead || return 1
+  hand_over || return 1
   echo "tank recreate $(date -u +%T)"
   compose "$v" up -d --no-deps tank || return 1
   healthy "$PROJECT-tank-1" || { echo "tank not running"; return 1; }

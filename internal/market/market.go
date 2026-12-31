@@ -32,11 +32,8 @@ const (
 	waitExpired    = "BOUNDED_PREREQUISITE_WAIT_EXPIRED"
 	backfillOpened = "PRE_EVENT_CAPTURE_PENDING"
 	incomplete     = "INCOMPLETE"
+	orderTime      = 72 * time.Hour
 )
-
-var classPriority = map[rows.EventClass]int16{
-	rows.ClassLow: 1, rows.ClassMaterial: 2, rows.ClassMajor: 3, rows.ClassShock: 4,
-}
 
 type Deps struct {
 	Store      *store.Store
@@ -88,13 +85,13 @@ func New(d Deps) (*Service, error) {
 	}, nil
 }
 
-func (s *Service) Escalate(ctx context.Context, eventID string, tokens []contracts.TokenPriority, anchor contracts.Anchor, now time.Time) error {
-	if len(tokens) == 0 {
-		return fault.Value("ESCALATE_TOKENS requires tokens")
+func (s *Service) Escalate(ctx context.Context, eventID string, tokenIDs []string, anchor contracts.Anchor, now time.Time) error {
+	if len(tokenIDs) == 0 {
+		return fault.Value("A capture order requires tokens")
 	}
-	for _, token := range tokens {
-		if _, known := s.registry.byToken[token.TokenID]; !known {
-			return fault.Value("unknown token %s", token.TokenID)
+	for _, token := range tokenIDs {
+		if _, known := s.registry.byToken[token]; !known {
+			return fault.Value("unknown token %s", token)
 		}
 	}
 	return s.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
@@ -105,34 +102,21 @@ func (s *Service) Escalate(ctx context.Context, eventID string, tokens []contrac
 		if err != nil {
 			return err
 		}
-		event, found := locked[eventID]
-		if !found {
+		if _, found := locked[eventID]; !found {
 			return fmt.Errorf("event %s: %w", eventID, eventsdb.ErrNotFound)
 		}
-		for _, token := range tokens {
-			target := rows.Target{EventID: eventID, TokenID: token.TokenID, Priority: token.Priority, Anchor: anchor.At}
-			if target.Priority == 0 {
-				target.Priority = priorityOf(event)
-			}
+		ends := anchor.At.Add(orderTime)
+		for _, token := range tokenIDs {
+			target := rows.Target{EventID: eventID, TokenID: token, Anchor: anchor.At, ExpiresAt: &ends}
 			if err := capturedb.SaveTarget(ctx, tx, target, now); err != nil {
 				return err
 			}
 		}
-		return s.settleOrders(ctx, tx, now)
+		return s.capOrders(ctx, tx, now)
 	})
 }
 
-func priorityOf(event rows.Event) int16 {
-	if event.Class == nil {
-		return 1
-	}
-	return max(1, classPriority[*event.Class])
-}
-
-func (s *Service) settleOrders(ctx context.Context, tx store.Tx, now time.Time) error {
-	if _, err := capturedb.RefreshExpiry(ctx, tx, now); err != nil {
-		return err
-	}
+func (s *Service) capOrders(ctx context.Context, tx store.Tx, now time.Time) error {
 	_, err := capturedb.ApplyCap(ctx, tx, s.gen.ThresholdInt("hot_token_cap", defaultHotCap), now)
 	return err
 }
@@ -150,7 +134,7 @@ func (s *Service) refreshOrders(ctx context.Context, now time.Time) error {
 		if err := capturedb.LockHotSet(ctx, tx); err != nil {
 			return err
 		}
-		return s.settleOrders(ctx, tx, now)
+		return s.capOrders(ctx, tx, now)
 	})
 }
 

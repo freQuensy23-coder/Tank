@@ -44,9 +44,6 @@ func TestAWrongCallIsAUsageError(t *testing.T) {
 		"nothing":                           "No such command 'nothing'.",
 		"review":                            "Usage:",
 		"review nothing":                    "No such command 'nothing'.",
-		"review metrics":                    "No such command 'metrics'.",
-		"reaction EVT-1":                    "No such command 'reaction'.",
-		"review show":                       "Missing argument 'EVENT_ID'.",
 		"review list extra":                 "Got unexpected extra argument (extra)",
 		"review list --limit 0":             "Invalid value for '--limit': 0 is not in the range 1<=x<=",
 		"review list --after x":             "Invalid value: ",
@@ -57,6 +54,9 @@ func TestAWrongCallIsAUsageError(t *testing.T) {
 		"replay case.json":                  "Missing option '--database-url'.",
 		"replay case.json --database-url x --mode y": "Invalid value for '--mode': 'y' is not one of 'fresh-session', 'captured-tools'.",
 		"calibrate nowhere.json --output-dir x":      "File 'nowhere.json' does not exist.",
+		"dry-run nothing":                            "No such command 'nothing'.",
+		"dry-run route":                              "Missing option '--server-url'.",
+		"dry-run decide --parallel 0":                "Invalid value for '--parallel': 0 is not in the range 1<=x<=16.",
 		"serve --wait":                               "unknown flag: --wait",
 	} {
 		if text, code := w.output(strings.Fields(args)...); code != 2 || !strings.Contains(text, want) {
@@ -106,17 +106,16 @@ outcome, attempts, next_attempt_at) VALUES ('ITM-1', 'S21', 'one', 'Fee switch',
 	}
 	w.is("NEW", `SELECT status FROM items`)
 
-	w.exec(`INSERT INTO events (event_id, statement, token_ids, entities, lifecycle, stage, stage_verified, certainty,
-known_at, last_news_at) VALUES ('EVT-1', 'Fee switch', '{uniswap:UNI}', '[]', 'OPEN', 'LIVE', true, 'HIGH', now(), now())`)
+	w.exec(`INSERT INTO events (event_id, statement, token_ids, entities, lifecycle, known_at, last_news_at) VALUES ('EVT-1', 'Fee switch', '{uniswap:UNI}', '[]', 'OPEN', now(), now())`)
 	w.told(0, "review", "list")
-	w.told(0, "review", "show", "EVT-1")
+	w.told(0, "review", "list", "--event-id", "EVT-1", "--sent")
 	w.sound()
 }
 
 func TestAReplayReproducesItsOwnBundle(t *testing.T) {
 	w := newSharedWorld(t)
 	path := w.replayCase(object{
-		"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "report_event", "arguments": noEvent(), "status": "OK", "result": object{},
+		"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "decide", "arguments": silentDecision(), "status": "OK", "result": object{},
 	})
 	first := w.told(0, "replay", path, "--mode", "captured-tools", "--database-url", testkit.PostgresURL(t))
 	if first["status"] != "COMPLETED" {

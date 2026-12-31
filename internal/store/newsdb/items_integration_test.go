@@ -43,7 +43,7 @@ func TestAnItemIsReadBackAsItWasInserted(t *testing.T) {
 		Route: &rows.Route{
 			Decision: "ADDED", Basis: "b", EventID: "EVT-1", Candidates: []string{"EVT-1"}, Scores: map[string]float64{"EVT-1": 0.83}, Reanalysis: 1,
 		},
-		ScoringCalls: 2, ScoringTokensIn: 900, ScoringTokensOut: 7, ScoredAt: ptr(now), SessionID: ptr("SES-1"),
+		ScoringCalls: 2, ScoringTokensIn: 900, ScoringTokensOut: 7, ScoredAt: ptr(now), SessionID: ptr("SES-1"), EventID: ptr("EVT-SES-1"),
 	}
 	insert(t, s, item)
 	same(t, get(t, s, "full"), item)
@@ -142,6 +142,27 @@ func TestTwoPollsInsertOnePublicationOnce(t *testing.T) {
 	if inserted.Load() != 1 {
 		t.Fatalf("%d inserts", inserted.Load())
 	}
+}
+
+func TestTheArticlesOfAStoryAreReadInTheirOrder(t *testing.T) {
+	s := testkit.Postgres(t)
+	session(t, s, "SES-1")
+	session(t, s, "SES-2")
+	for _, c := range []struct {
+		id, event string
+		status    rows.ItemStatus
+		observed  time.Duration
+	}{
+		{"late", "EVT-SES-1", rows.ItemWithAgent, time.Minute}, {"b", "EVT-SES-1", rows.ItemDone, 0}, {"A", "EVT-SES-1", rows.ItemFailed, 0},
+		{"page", "EVT-SES-1", rows.ItemEvidence, 0}, {"other", "EVT-SES-2", rows.ItemDone, 0},
+	} {
+		item := news(c.id)
+		item.Status, item.EventID, item.ObservedAt = c.status, ptr(c.event), later(c.observed)
+		insert(t, s, item)
+	}
+	found, err := newsdb.EventItems(testkit.Context(t), s, "EVT-SES-1")
+	must(t, err)
+	same(t, ids(found), "A b late")
 }
 
 func TestDueRowsOfEachStage(t *testing.T) {

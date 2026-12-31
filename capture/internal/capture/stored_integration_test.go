@@ -22,10 +22,10 @@ func TestStoredOrdersAreRecordedOnlyForTheAnchorThatWasLoaded(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	execute(`INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, class)
-VALUES ('EVT-1', 'x', 'OPEN', 'x', false, 'HIGH', @at::timestamptz, @at::timestamptz, 'LOW')`, pgx.NamedArgs{"at": anchor})
-	execute(`INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, anchor, backfill_status)
-VALUES ('EVT-1', 'a:A', 1, @at::timestamptz, @at::timestamptz, 'PENDING')`, pgx.NamedArgs{"at": anchor})
+	execute(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ('EVT-1', 'x', 'OPEN', @at::timestamptz, @at::timestamptz)`, pgx.NamedArgs{"at": anchor})
+	execute(`INSERT INTO tank.capture_targets (event_id, token_id, active_from, anchor, backfill_status)
+VALUES ('EVT-1', 'a:A', @at::timestamptz, @at::timestamptz, 'PENDING')`, pgx.NamedArgs{"at": anchor})
 	due := func() []rows.Target {
 		t.Helper()
 		found, err := orders.DueBackfills(ctx)

@@ -116,6 +116,46 @@ def session_box(r, network, database, *command):
     )
 
 
+def checks_of_the_rows_taken_over(r):
+    article = r.sql("SELECT status, event_id IS NOT NULL FROM tank.items WHERE item_id = 'ITM-REHEARSAL2'")
+    assert article in ("NEW|f", "WITH_AGENT|t"), article
+    card = r.sql(
+        "SELECT kind, decision_id IS NOT NULL FROM tank.telegram_messages WHERE event_id = 'EVT-REHEARSAL1'"
+    )
+    assert card == "ALERT|t", card
+    assert r.sql("SELECT milestone_id FROM tank.milestones WHERE status = 'ARMED'") == "CND-REHEARSAL1"
+    assert r.sql("SELECT count(*) FROM tank.watches WHERE status = 'ARMED'") == "0"
+    r.say("the new release has the article, the delivered card and the date of the old one")
+
+
+def checks_of_the_rows_handed_back(r):
+    def alerts():
+        return [line for line in r.sent() if "The rehearsal alert." in str(line["body"].get("text"))]
+
+    r.until("the alert of the newer release is sent", alerts)
+    waiting = (
+        "SELECT count(*) FROM tank.telegram_messages WHERE event_id = 'EVT-REHEARSAL3' AND status <> 'SENT'"
+    )
+    r.until("the alert is recorded as sent", lambda: r.sql(waiting) == "0")
+    assert len(alerts()) == 1, alerts()
+    sessions = r.sql(
+        "SELECT DISTINCT status FROM tank.agent_sessions WHERE session_id IN ('SES-REHEARSAL3', 'SES-REHEARSAL4')"
+    )
+    assert sessions == "OPEN", sessions
+    articles = r.sql(
+        "SELECT item_id, status FROM tank.items WHERE item_id LIKE 'ITM-REHEARSAL%' "
+        "AND item_id <> 'ITM-REHEARSAL3' AND status NOT IN ('NEW', 'WITH_AGENT')"
+    )
+    assert articles == "", articles
+    inputs = "SELECT count(*) FROM tank.agent_messages WHERE seq IS NULL AND dedup_key LIKE 'continue:%'"
+    assert r.sql(inputs) == "0"
+    armed = r.sql(
+        "SELECT watch_id, kind FROM tank.watches WHERE status = 'ARMED' ORDER BY watch_id COLLATE \"C\""
+    )
+    assert armed.split() == ["CND-REHEARSAL1|MILESTONE", "MST-REHEARSAL3|MILESTONE"], armed
+    r.say("the old release has the articles, the alert and the dates of the new one")
+
+
 def checks_of_the_sessions(r):
     agent = f"postgresql://tank_agent:{r.secrets['TANK_AGENT_DB_PASSWORD']}@postgres:5432/tank{OPTIONS}"
     box = session_box(r, "sandbox-net", agent, "python3", "-c", READ_BOTH)

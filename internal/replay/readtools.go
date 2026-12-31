@@ -107,9 +107,9 @@ func (c *Case) readReceipts(given record.Record) error {
 		return err
 	}
 	for _, row := range list {
-		card, numbered := record.Int(row, "card")
+		alert, numbered := record.Int(row, "alert")
 		id, sent := record.Int(row, "message_id")
-		if !numbered || !sent || card < 1 {
+		if !numbered || !sent || alert < 1 {
 			return refuse("insufficient_fixture: one captured SENT delivery receipt required")
 		}
 		if row["at"] == nil {
@@ -119,7 +119,7 @@ func (c *Case) readReceipts(given record.Record) error {
 		if err != nil {
 			return err
 		}
-		c.receipts = append(c.receipts, receipt{card: int(card), messageID: id, at: at})
+		c.receipts = append(c.receipts, receipt{alert: int(alert), messageID: id, at: at})
 	}
 	return nil
 }

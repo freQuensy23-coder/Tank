@@ -22,7 +22,7 @@ const (
 
 const itemColumns = `item_id, source_id, external_id, feed, url, title, body, content_hash, meta, published_at,
 	published_precision, observed_at, status, outcome, duplicate_of, priority, attempts, next_attempt_at, relevance,
-	route, scoring_calls, scoring_tokens_in, scoring_tokens_out, scored_at, session_id`
+	route, scoring_calls, scoring_tokens_in, scoring_tokens_out, scored_at, session_id, event_id`
 
 func (s Stage) condition() (string, error) {
 	switch s {
@@ -71,6 +71,12 @@ func SessionItems(ctx context.Context, q store.Querier, sessionID string, status
 		pgx.NamedArgs{"session": sessionID, "status": string(status)})
 }
 
+func EventItems(ctx context.Context, q store.Querier, eventID string) ([]rows.Item, error) {
+	return store.Collect[rows.Item](ctx, q, `SELECT `+itemColumns+` FROM tank.items
+		WHERE event_id = @event AND status <> 'EVIDENCE' ORDER BY observed_at, item_id COLLATE "C"`,
+		pgx.NamedArgs{"event": eventID})
+}
+
 func Due(ctx context.Context, q store.Querier, stage Stage, now time.Time, busy []string, n int) ([]rows.Item, error) {
 	condition, err := stage.condition()
 	if err != nil || n <= 0 {
@@ -97,6 +103,7 @@ func Insert(ctx context.Context, tx store.Tx, item rows.Item) (inserted bool, er
 		"duplicate_of": item.DuplicateOf, "priority": priority, "attempts": item.Attempts, "due": due,
 		"route": item.Route, "calls": item.ScoringCalls, "tokens_in": item.ScoringTokensIn,
 		"tokens_out": item.ScoringTokensOut, "scored_at": item.ScoredAt, "session": item.SessionID,
+		"event": item.EventID,
 	}) {
 		args[name] = value
 	}
@@ -104,7 +111,7 @@ func Insert(ctx context.Context, tx store.Tx, item rows.Item) (inserted bool, er
 			@id, @source, @external, @feed, @url, @title, @body, @content_hash, @meta::jsonb, @published_at::timestamptz,
 			@published_precision, @observed_at::timestamptz, @status, @outcome, @duplicate_of, @priority, @attempts,
 			@due::timestamptz, @relevance, @route::jsonb, @calls, @tokens_in, @tokens_out, @scored_at::timestamptz,
-			@session)
+			@session, @event)
 		ON CONFLICT DO NOTHING`, args)
 }
 

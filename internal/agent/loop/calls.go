@@ -90,7 +90,8 @@ func (t *turn) dispatch(ctx context.Context, b *batch, call *schema.FunctionTool
 		raw = json.RawMessage(`{"password":"` + redact.Mask + `"}`)
 	}
 	asked := contracts.ToolCall{
-		Tool: call.Name, SessionID: t.id, ItemID: t.given.ItemID, CallID: call.CallID,
+		Tool: call.Name, SessionID: t.id, EventID: t.given.Session.EventID, ItemID: t.given.ItemID,
+		MilestoneID: t.given.MilestoneID, NewsKey: t.given.NewsKey, CallID: call.CallID,
 		Trigger: t.given.Kind, CalledAt: b.at, Raw: raw,
 	}
 	var result contracts.ToolResult

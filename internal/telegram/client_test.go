@@ -231,7 +231,7 @@ func TestReceipts(t *testing.T) {
 	} {
 		var seen []map[string]any
 		api := answering(t, &seen, func(string) (int, []byte) { return 200, []byte(body) })
-		receipt, err := api.SendRich(testkit.Context(t), 1, json.RawMessage(`{"a":1}`), nil)
+		receipt, err := api.SendText(testkit.Context(t), contracts.TextMessage{ChatID: 1, Text: "x"})
 		if fault.KindOf(err) != want {
 			t.Errorf("%s: %v", body, err)
 		}
@@ -299,13 +299,11 @@ func TestTransportFailuresTellWhetherTheRequestLeftAndHideTheToken(t *testing.T)
 }
 
 func everySend(ctx context.Context, api *telegram.Client) []error {
-	message := int64(3)
 	_, text := api.SendText(ctx, contracts.TextMessage{ChatID: 1, Text: "x"})
-	_, rich := api.SendRich(ctx, 1, json.RawMessage(`{}`), &message)
 	edit := api.EditText(ctx, 1, 2, "x")
 	_, document := api.SendDocument(ctx, contracts.FileMessage{ChatID: 1, Filename: "a", Content: []byte("x")})
 	_, photo := api.SendPhoto(ctx, contracts.FileMessage{ChatID: 1, Filename: "a", Content: []byte("x")})
-	return []error{text, rich, edit, document, photo}
+	return []error{text, edit, document, photo}
 }
 
 func TestATimeoutAfterTheRequestWasWrittenIsNotCalledUnsent(t *testing.T) {

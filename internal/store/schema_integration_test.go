@@ -27,10 +27,10 @@ func TestTheSchemaScriptsRunGreen(t *testing.T) {
 		word, _, _ := strings.Cut(line, " ")
 		checks[word]++
 	}
-	if checks["ok"] < 80 || checks["refused"] < 100 {
+	if checks["ok"] < 55 || checks["refused"] < 110 {
 		t.Fatalf("only %d checks and %d refusals ran", checks["ok"], checks["refused"])
 	}
-	if last := moved[len(moved)-1]; !strings.Contains(last, "it allows no second UPDATE card") {
+	if last := moved[len(moved)-1]; !strings.Contains(last, "a taken input holds the text that the model reads") {
 		t.Fatalf("last line %q", last)
 	}
 }
@@ -45,13 +45,11 @@ var serviceRights = map[string]rights{
 	"items":                 {insert: true, update: "*"},
 	"events":                {insert: true, update: "*"},
 	"agent_sessions":        {insert: true, update: "*"},
-	"watches":               {insert: true, update: "*"},
 	"telegram_messages":     {insert: true, update: "*"},
 	"agent_messages":        {insert: true, update: "seq", remove: true},
-	"event_items":           {insert: true, update: "event_id"},
+	"decisions":             {insert: true},
+	"milestones":            {insert: true, update: "event_id,status,fired_at"},
 	"token_analyses":        {insert: true, update: "action,decision,decided_at", remove: true},
-	"cards":                 {insert: true, update: "reviews"},
-	"calls":                 {insert: true, update: "closed_at,closed_by"},
 	"token_sheets":          {insert: true, update: "revision,status,decided_at,decided_by"},
 	"capture_targets":       {insert: true, update: "*", remove: true},
 	"supply_obs":            {insert: true, remove: true},
@@ -59,7 +57,7 @@ var serviceRights = map[string]rights{
 	"preserved_market_days": {},
 }
 
-var agentTables = []string{"items", "events", "event_items", "token_analyses", "cards", "calls", "watches", "supply_obs"}
+var agentTables = []string{"items", "events", "decisions", "milestones", "token_analyses", "supply_obs"}
 
 type column struct {
 	TableName, ColumnName string
@@ -75,6 +73,16 @@ WHERE c.relnamespace = 'tank'::regnamespace AND c.relkind IN ('r', 'v') AND a.at
 	tables := map[string][]column{}
 	for _, c := range found {
 		tables[c.TableName] = append(tables[c.TableName], c)
+	}
+	unlisted := 0
+	for table := range tables {
+		if _, listed := serviceRights[table]; !listed {
+			delete(tables, table)
+			unlisted++
+		}
+	}
+	if len(tables) != len(serviceRights) || unlisted != 4 {
+		t.Fatalf("%d of %d listed tables and views, %d others, want 4 of the previous release", len(tables), len(serviceRights), unlisted)
 	}
 	return tables
 }
@@ -132,9 +140,6 @@ func connected(t *testing.T, target string) *pgx.Conn {
 func TestTheServiceChangesOnlyWhatItsRightsName(t *testing.T) {
 	s := testkit.Postgres(t)
 	tables := schemaColumns(t, s)
-	if len(tables) != len(serviceRights) {
-		t.Fatalf("%d tables and views, rights are listed for %d", len(tables), len(serviceRights))
-	}
 	conn := connected(t, s.Pool().Config().ConnString())
 	checkRights(t, conn, tables, func(string) bool { return true }, serviceRights)
 }
@@ -149,7 +154,7 @@ func TestTheAgentRolesOnlyRead(t *testing.T) {
 			conn := connected(t, target)
 			for _, statement := range []string{
 				"INSERT INTO tank.supply_obs (token_id, kind, ts, payload) VALUES ('AAVE', 'UNLOCKS', now(), '{}')",
-				"UPDATE tank.events SET class = 'LOW'", "DELETE FROM tank.items",
+				"UPDATE tank.events SET statement = 'x'", "DELETE FROM tank.items",
 				"CREATE TEMPORARY TABLE extra (a int)", "CREATE TEMPORARY TABLE extra AS SELECT 1", "SELECT 1 INTO TEMPORARY extra",
 			} {
 				_, err := conn.Exec(testkit.Context(t), statement)

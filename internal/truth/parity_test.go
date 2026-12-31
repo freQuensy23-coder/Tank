@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/truth/condition"
@@ -124,16 +123,12 @@ func decode(t testing.TB, data []byte, target any) {
 }
 
 type recordedArgs struct {
-	Config       json.RawMessage `json:"config"`
-	Snapshot     json.RawMessage `json:"snapshot"`
-	Evidence     evidenceRows    `json:"evidence"`
-	Requirements []struct {
-		Metric string `json:"metric"`
-		Window string `json:"window"`
-	} `json:"requirements"`
+	Config   json.RawMessage `json:"config"`
+	Snapshot json.RawMessage `json:"snapshot"`
+	Evidence evidenceRows    `json:"evidence"`
 }
 
-func inputOf(t testing.TB, c golden.Case) (flow.Input, []condexpr.Requirement) {
+func inputOf(t testing.TB, c golden.Case) flow.Input {
 	t.Helper()
 	var args recordedArgs
 	decode(t, c.Args, &args)
@@ -153,15 +148,11 @@ func inputOf(t testing.TB, c golden.Case) (flow.Input, []condexpr.Requirement) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var requirements []condexpr.Requirement
-	for _, r := range args.Requirements {
-		requirements = append(requirements, condexpr.Requirement(r))
-	}
-	return flow.Input{Params: params, Snapshot: snapshot, Evidence: args.Evidence.evidence(t)}, requirements
+	return flow.Input{Params: params, Snapshot: snapshot, Evidence: args.Evidence.evidence(t)}
 }
 
 func factsOf(in flow.Input) (map[string][]string, error) {
-	m, err := condition.Measure(in, true)
+	m, err := condition.Measure(in)
 	if err != nil {
 		return nil, err
 	}
@@ -193,17 +184,13 @@ func replay(t *testing.T, path string) {
 	t.Helper()
 	golden.Run(t, path, map[string]func(golden.Case) (any, error){
 		"market_truth": func(c golden.Case) (any, error) {
-			in, _ := inputOf(t, c)
+			in := inputOf(t, c)
 			truth, err := document(in)
 			if err != nil {
 				return nil, err
 			}
 			facts, err := factsOf(in)
 			return map[string]any{"truth": truth, "facts": facts}, err
-		},
-		"condition_values": func(c golden.Case) (any, error) {
-			in, requirements := inputOf(t, c)
-			return condition.Values(in, requirements)
 		},
 	}, golden.CompareOptions{})
 }
@@ -214,10 +201,6 @@ func TestParity_compute_market_truth(t *testing.T) { replay(t, "testdata/golden/
 
 func TestParity_benchmark_token_and_distribution(t *testing.T) {
 	replay(t, "testdata/golden/edges.jsonl.gz")
-}
-
-func TestParity_compute_condition_values(t *testing.T) {
-	replay(t, "condition/testdata/golden/values.jsonl.gz")
 }
 
 func TestParity_benchmark_reaction(t *testing.T) {

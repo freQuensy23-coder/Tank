@@ -19,7 +19,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/captureclient"
 	"github.com/freQuensy23-coder/Tank/internal/ratebudget"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
@@ -45,11 +44,12 @@ func (w *world) reads(after time.Duration) int {
 	return len(strings.Fields(w.site.calls()))
 }
 
-func (w *world) raise(sourceID string, until time.Duration) {
+func (w *world) date(sourceID string, due time.Duration) {
 	w.t.Helper()
-	must(w.t, w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
-		return newsdb.RaiseFast(ctx, tx, []string{sourceID}, w.clock.Now().Add(until))
-	}))
+	at := w.clock.Now()
+	w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at) VALUES ('main', 'x', 'OPEN', $1, $1)`, at)
+	w.exec(`INSERT INTO tank.milestones (milestone_id, event_id, text, source_id, due_at, status, created_at)
+		VALUES ('m', 'main', 'x', $1, $2, 'ARMED', $3)`, sourceID, at.Add(due), at)
 }
 
 func TestPort_control_ticks_do_not_overpoll_failed_normal_cadence(t *testing.T) {
@@ -80,13 +80,8 @@ func TestPort_milestone_producer_drives_source_cadence_and_cancellation(t *testi
 	w := newWorld(t, slow("S05", "/rss"), slow("S06", "/other"))
 	w.site.on("/rss", answer(rss(release("a"))))
 	w.site.on("/other", answer(rss(release("b"))))
-	w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, merged_into, stage, stage_verified, certainty, known_at, last_news_at)
-		SELECT id, 'x', state, target, 'LIVE', false, 'LOW', $1, $1
-		FROM (VALUES ('main', 'OPEN', NULL), ('part', 'MERGED', 'main')) AS e (id, state, target)`, testkit.Now())
-	w.exec(`INSERT INTO tank.watches (watch_id, event_id, kind, origin, text, source_id, due_at, expires_at, status, created_at)
-		VALUES ('w', 'main', 'MILESTONE', 'ANALYST', 'x', 'S05', $1::timestamptz + interval '1 hour', $1::timestamptz + interval '3 hours',
-			'ARMED', $1)`, testkit.Now())
-	set := func(sql string) { w.exec(`UPDATE tank.watches SET ` + sql) }
+	w.date("S05", time.Hour)
+	set := func(sql string) { w.exec(`UPDATE tank.milestones SET ` + sql) }
 	fast := func(want bool) {
 		t.Helper()
 		reads := 0
@@ -104,42 +99,26 @@ func TestPort_milestone_producer_drives_source_cadence_and_cancellation(t *testi
 	fast(true)
 	set(`status = 'FIRED', fired_at = created_at`)
 	fast(true)
-	set(`event_id = 'part'`)
-	fast(true)
-	set(`status = 'CONFIRMED'`)
-	fast(false)
-	set(`status = 'ARMED'`)
-	fast(true)
-	set(`status = 'CANCELLED'`)
+	set(`status = 'CANCELLED', fired_at = NULL`)
 	fast(false)
 	set(`status = 'ARMED'`)
 	w.clock.Advance(2 * time.Hour)
 	fast(false)
 }
 
-func TestPort_major_assessment_producer_activates_15s_source_reads(t *testing.T) {
+func TestFastReadsAroundADateSurviveARestart(t *testing.T) {
 	w := newWorld(t, slow("S05", "/rss"))
-	raised := false
-	w.site.on("/rss", func(rw http.ResponseWriter, r *http.Request) {
-		if !raised {
-			raised = true
-			w.raise("S05", 2*time.Hour)
-		}
-		answer(rss(release("a")))(rw, r)
-	})
+	w.site.on("/rss", answer(rss(release("a"))))
+	w.date("S05", time.Minute)
 	if w.reads(0) != 1 || w.reads(14*time.Second) != 0 || w.reads(time.Second) != 1 {
-		t.Error("the assessment made during a read starts fast reads")
-	}
-	w.raise("S05", time.Minute)
-	if w.reads(time.Hour) != 1 || w.reads(15*time.Second) != 1 {
-		t.Error("a shorter window changes nothing")
+		t.Error("a date near by starts fast reads")
 	}
 	w.restart()
 	if w.reads(15*time.Second) != 1 {
 		t.Error("the window survives a restart")
 	}
-	if w.reads(time.Hour) != 1 || w.reads(15*time.Second) != 0 {
-		t.Error("the window ends after two hours")
+	if w.reads(3*time.Hour) != 1 || w.reads(15*time.Second) != 0 {
+		t.Error("the window ends two hours after the date")
 	}
 }
 
@@ -166,7 +145,7 @@ func TestARequestedPauseSurvivesARestart(t *testing.T) {
 	if w.reads(0) != 1 {
 		t.Error("no read")
 	}
-	w.raise("S05", 2*time.Hour)
+	w.date("S05", time.Minute)
 	w.restart()
 	if w.reads(599*time.Second) != 0 || w.reads(time.Second) != 1 {
 		t.Error("the pause is not kept")

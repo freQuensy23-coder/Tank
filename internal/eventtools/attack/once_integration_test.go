@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/eventtools/scenario"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
@@ -18,9 +19,8 @@ import (
 const volumes = `SELECT json_build_object(
   'events', (SELECT count(*) FROM tank.events),
   'merged', (SELECT count(*) FROM tank.events WHERE lifecycle = 'MERGED'),
-  'readings', (SELECT count(*) FROM tank.event_items),
-  'watches', (SELECT count(*) FROM tank.watches),
-  'cards', (SELECT count(*) FROM tank.cards),
+  'decisions', (SELECT count(*) FROM tank.decisions),
+  'milestones', (SELECT count(*) FROM tank.milestones),
   'analyses', (SELECT count(*) FROM tank.token_analyses),
   'sessions', (SELECT count(*) FROM tank.agent_sessions),
   'inputs', (SELECT count(*) FROM tank.agent_messages WHERE kind <> 'TOOL_RESULT'),
@@ -39,24 +39,7 @@ func (w *world) counted() map[string]int {
 func ready(t *testing.T, tool string) (*world, contracts.ToolCall) {
 	t.Helper()
 	w := newWorld(t)
-	w.exec(`UPDATE tank.events SET known_at = known_at - interval '1 day' WHERE event_id = $1`, foreign)
-	w.session("SES-3", foreign)
-	holder := "SES-1"
-	if tool == "report_event" {
-		holder = w.session("SES-2", "")
-	}
-	item := w.item(50, holder)
-	if afterTheCard(tool) {
-		w.delivered(holder)
-	}
-	return w, w.call(holder, tool, every()[tool], item, triggerOf(tool))
-}
-
-func triggerOf(tool string) string {
-	if tool == "publish_research" {
-		return string(contracts.Research)
-	}
-	return ""
+	return w, w.about(w.item(50, bound), scenario.Session, tool, every()[tool])
 }
 
 func eachTool(t *testing.T, check func(t *testing.T, tool string)) {
@@ -73,8 +56,8 @@ func TestEveryToolActsOnceAfterACrashUnderTenConnections(t *testing.T) {
 	eachTool(t, func(t *testing.T, tool string) {
 		alone, once := ready(t, tool)
 		first := alone.dispatch(once)
-		if afterTheCard(tool) && first.Status != rows.ToolOK {
-			t.Fatalf("%s %s", first.Status, first.Text)
+		if (first.Status == rows.ToolOK) == (tool == "send_telegram_file") || first.EndsTurn != (tool == "decide") {
+			t.Fatalf("%+v", first)
 		}
 		want, state := alone.counted(), alone.state()
 		same(t, alone.dispatch(once), first)

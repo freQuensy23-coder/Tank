@@ -3,16 +3,16 @@ package eventsdb
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 )
 
-const eventColumns = `event_id, statement, token_ids, entities, lifecycle, merged_into, stage, stage_verified,
-	negative_marker, certainty, certainty_reason, freshness, event_time, public_at, public_precision, known_at,
-	last_news_at, class, major_at, assessment, beneficiaries, reviews`
+const eventColumns = `event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at`
 
 const (
 	lockEvents = `SELECT ` + eventColumns + ` FROM tank.events WHERE event_id = ANY(@ids::text[])
@@ -26,21 +26,15 @@ SELECT event_id FROM chain WHERE merged_into IS NULL`
 
 	getEvent = `SELECT ` + eventColumns + ` FROM tank.events WHERE event_id = @id`
 
-	insertEvent = `INSERT INTO tank.events (` + eventColumns + `)
-VALUES (@id, @statement, @token_ids::text[], @entities::jsonb, @lifecycle, @merged_into, @stage, @stage_verified,
-	@negative_marker, @certainty, @certainty_reason, @freshness, @event_time::timestamptz, @public_at::timestamptz,
-	@public_precision, @known_at::timestamptz, @last_news_at::timestamptz, @class, @major_at::timestamptz,
-	@assessment::jsonb, @beneficiaries::jsonb, @reviews::jsonb)`
+	createEvent = `INSERT INTO tank.events (` + eventColumns + `)
+VALUES (@id, @statement, @token_ids::text[], @entities::jsonb, @lifecycle, @merged_into, @known_at::timestamptz,
+	@last_news_at::timestamptz)`
 
-	saveEvent = `UPDATE tank.events SET
-	statement = @statement, token_ids = @token_ids::text[], entities = @entities::jsonb, lifecycle = @lifecycle,
-	merged_into = @merged_into, stage = @stage, stage_verified = @stage_verified,
-	negative_marker = @negative_marker, certainty = @certainty, certainty_reason = @certainty_reason,
-	freshness = @freshness, event_time = @event_time::timestamptz, public_at = @public_at::timestamptz,
-	public_precision = @public_precision, known_at = LEAST(known_at, @known_at::timestamptz),
-	last_news_at = GREATEST(last_news_at, @last_news_at::timestamptz), class = @class,
-	major_at = COALESCE(major_at, @major_at::timestamptz)
-WHERE event_id = @id AND (lifecycle <> 'MERGED' OR (@lifecycle = 'MERGED' AND merged_into = @merged_into))`
+	describeEvent = `UPDATE tank.events SET statement = @statement, token_ids = coalesce(@token_ids::text[], token_ids)
+WHERE event_id = @id AND lifecycle <> 'MERGED'`
+
+	freshNews = `UPDATE tank.events SET last_news_at = GREATEST(last_news_at, @now::timestamptz)
+WHERE event_id = @id AND lifecycle <> 'MERGED'`
 )
 
 func Lock(ctx context.Context, tx store.Tx, ids ...string) (map[string]rows.Event, error) {
@@ -118,61 +112,47 @@ func load(ctx context.Context, q store.Querier, eventID string) (Snapshot, error
 	if event == nil {
 		return Snapshot{}, missing("evt.events", eventID)
 	}
-	args := pgx.NamedArgs{"event_id": eventID}
-	readings, err := store.Collect[rows.Reading](ctx, q, readingsOfEvent, args)
-	if err != nil {
+	snapshot := Snapshot{Event: *event}
+	if snapshot.Articles, err = newsdb.EventItems(ctx, q, eventID); err != nil {
 		return Snapshot{}, err
 	}
-	watches, err := store.Collect[rows.Watch](ctx, q, watchesOfEvent, args)
-	if err != nil {
+	if snapshot.Decisions, err = Decisions(ctx, q, eventID); err != nil {
 		return Snapshot{}, err
 	}
-	return Snapshot{Event: *event, Readings: readings, Watches: watches}, nil
+	snapshot.Milestones, err = store.Collect[rows.Milestone](ctx, q, milestonesOfEvent, pgx.NamedArgs{"event": eventID})
+	return snapshot, err
 }
 
-func eventArgs(e rows.Event) (pgx.NamedArgs, error) {
-	var docs documents
-	args := cleaned(pgx.NamedArgs{
-		"id": e.EventID, "statement": e.Statement, "token_ids": e.TokenIDs, "entities": docs.add(e.Entities),
-		"lifecycle": string(e.Lifecycle), "merged_into": e.MergedInto, "stage": e.Stage,
-		"stage_verified": e.StageVerified, "negative_marker": e.NegativeMarker, "certainty": e.Certainty,
-		"certainty_reason": e.CertaintyReason, "freshness": e.Freshness, "event_time": e.EventTime,
-		"public_at": e.PublicAt, "public_precision": e.PublicPrecision, "known_at": e.KnownAt,
-		"last_news_at": e.LastNewsAt, "class": e.Class, "major_at": e.MajorAt, "assessment": docs.add(e.Assessment),
-		"beneficiaries": docs.add(e.Beneficiaries),
-	})
-	return args, docs.err
-}
-
-func Insert(ctx context.Context, tx store.Tx, e rows.Event) error {
-	args, err := eventArgs(e)
-	if err != nil {
-		return err
-	}
-	var docs documents
-	args["reviews"] = docs.add(e.Reviews)
-	if docs.err != nil {
-		return docs.err
-	}
-	_, err = store.Affected(ctx, tx, insertEvent, args)
+func Create(ctx context.Context, tx store.Tx, e rows.Event) error {
+	_, err := store.Affected(ctx, tx, createEvent, cleaned(pgx.NamedArgs{
+		"id": e.EventID, "statement": e.Statement, "token_ids": append([]string{}, e.TokenIDs...),
+		"entities": append([]rows.Entity{}, e.Entities...), "lifecycle": string(e.Lifecycle), "merged_into": e.MergedInto,
+		"known_at": e.KnownAt, "last_news_at": e.LastNewsAt,
+	}))
 	return err
 }
 
-func Save(ctx context.Context, tx store.Tx, e rows.Event) error {
-	args, err := eventArgs(e)
-	if err != nil {
-		return err
-	}
-	changed, err := store.Affected(ctx, tx, saveEvent, args)
+func Describe(ctx context.Context, tx store.Tx, eventID, statement string, tokenIDs []string) error {
+	return change(ctx, tx, eventID, describeEvent, pgx.NamedArgs{
+		"id": eventID, "statement": statement, "token_ids": tokenIDs,
+	})
+}
+
+func FreshNews(ctx context.Context, tx store.Tx, eventID string, now time.Time) error {
+	return change(ctx, tx, eventID, freshNews, pgx.NamedArgs{"id": eventID, "now": now})
+}
+
+func change(ctx context.Context, tx store.Tx, eventID, sql string, args pgx.NamedArgs) error {
+	changed, err := store.Affected(ctx, tx, sql, cleaned(args))
 	if err != nil || changed > 0 {
 		return err
 	}
-	stored, err := Get(ctx, tx, e.EventID)
+	stored, err := Get(ctx, tx, eventID)
 	if err != nil {
 		return err
 	}
 	if stored == nil {
-		return missing("evt.events", e.EventID)
+		return missing("evt.events", eventID)
 	}
 	return ErrMerged
 }

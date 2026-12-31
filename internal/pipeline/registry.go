@@ -7,7 +7,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
+
+const roleSubject = "SUBJECT"
 
 type entity struct {
 	id           string
@@ -75,6 +78,22 @@ func texts(row record.Record, name string) []string {
 }
 
 func handle(value any) string { return pytext.Lower(strings.TrimLeft(plain(value), "@")) }
+
+func (v *Views) Identities(item rows.Item) (tokenIDs []string, entities []rows.Entity) {
+	found := v.registry.identities(v.Item(item))
+	tokenIDs, entities = []string{}, []rows.Entity{}
+	for _, row := range v.registry.tokens {
+		if found[row.id] {
+			tokenIDs = append(tokenIDs, row.id)
+		}
+	}
+	for _, row := range v.registry.entities {
+		if found[row.id] {
+			entities = append(entities, rows.Entity{EntityID: row.id, Name: v.registry.names[row.id], Role: roleSubject})
+		}
+	}
+	return tokenIDs, entities
+}
 
 func (r registry) identities(item record.Record) map[string]bool {
 	found := map[string]bool{}

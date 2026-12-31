@@ -45,10 +45,6 @@ func handlers() map[string]func(golden.Case) (any, error) {
 			markdown, limit, err := input(c)
 			return texts(PlainChunks(markdown, limit)), err
 		},
-		"telegram_card_html": func(c golden.Case) (any, error) {
-			text, _, err := input(c)
-			return CardHTML(text), err
-		},
 	}
 }
 
@@ -69,6 +65,6 @@ func TestParity_formatted_chunks(t *testing.T) {
 	golden.Run(t, "testdata/golden/markdown.jsonl.gz", handlers(), golden.CompareOptions{})
 }
 
-func TestParity_chunks_and_telegram_card_html(t *testing.T) {
+func TestParity_chunks(t *testing.T) {
 	golden.Run(t, "testdata/golden/text.jsonl.gz", handlers(), golden.CompareOptions{})
 }

@@ -30,6 +30,7 @@ import (
 
 const (
 	session = "SES-READER"
+	story   = "EVT-READER"
 	itemID  = "ITM-00000000000000000000000001"
 )
 
@@ -70,8 +71,7 @@ func call(t *testing.T, s *store.Store, set *Set, tool string, args record.Recor
 
 func event(id string, known time.Time) rows.Event {
 	return rows.Event{
-		EventID: id, Statement: "News", TokenIDs: []string{}, Lifecycle: rows.LifecycleOpen, Stage: "ANNOUNCED",
-		Certainty: "HIGH", KnownAt: known, LastNewsAt: known,
+		EventID: id, Statement: "News", TokenIDs: []string{}, Lifecycle: rows.LifecycleOpen, KnownAt: known, LastNewsAt: known,
 	}
 }
 
@@ -79,7 +79,7 @@ func addEvents(t *testing.T, s *store.Store, events ...rows.Event) {
 	t.Helper()
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		for _, e := range events {
-			if err := eventsdb.Insert(ctx, tx, e); err != nil {
+			if err := eventsdb.Create(ctx, tx, e); err != nil {
 				return err
 			}
 		}
@@ -87,7 +87,7 @@ func addEvents(t *testing.T, s *store.Store, events ...rows.Event) {
 	})
 }
 
-func addSession(t *testing.T, s *store.Store, id string, eventID *string, status rows.SessionStatus, last time.Time) {
+func addSession(t *testing.T, s *store.Store, id, eventID string, status rows.SessionStatus, last time.Time) {
 	t.Helper()
 	row := rows.Session{
 		SessionID: id, EventID: eventID, Status: status, OpenedAt: testkit.Now().AddDate(0, 0, -30), LastInputAt: last,
@@ -97,6 +97,24 @@ func addSession(t *testing.T, s *store.Store, id string, eventID *string, status
 		row.ClosedAt, row.StatusReason = &last, ptr("ended")
 	}
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return agentdb.AddSession(ctx, tx, row) })
+}
+
+func reader(t *testing.T, s *store.Store) {
+	t.Helper()
+	addEvents(t, s, event(story, testkit.Now().AddDate(0, 0, -30)))
+	addSession(t, s, session, story, rows.SessionOpen, testkit.Now())
+}
+
+func addDecision(t *testing.T, s *store.Store, eventID, sessionID, newsKey string, send bool, at time.Time) {
+	t.Helper()
+	d := rows.Decision{
+		DecisionID: "DEC-" + newsKey, EventID: eventID, SessionID: sessionID, NewsKey: newsKey, Send: send, Reason: "Reason",
+		Model: "model", PromptVersion: "prompt", Build: "build", CreatedAt: at,
+	}
+	if send {
+		d.Text, d.SourceURL = ptr("Text"), ptr("https://example.org/news")
+	}
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.AddDecision(ctx, tx, d) })
 }
 
 func addInput(t *testing.T, s *store.Store, sessionID, key string, at time.Time) {

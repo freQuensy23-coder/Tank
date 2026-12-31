@@ -24,8 +24,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-var priorities = map[string]int16{"LOW": 1, "MATERIAL": 2, "MAJOR": 3, "STRUCTURAL_SHOCK": 4}
-
 func TestParity_hot_set(t *testing.T) {
 	golden.Run(t, "testdata/golden/hot_set.jsonl.gz", map[string]func(golden.Case) (any, error){
 		"hot_set": func(c golden.Case) (any, error) { return hotSet(t, c.Args) },
@@ -40,10 +38,7 @@ func hotSet(t *testing.T, raw []byte) (any, error) {
 			Anchor  time.Time `json:"anchor"`
 			Tokens  []string  `json:"tokens"`
 		} `json:"orders"`
-		Calls      []protection `json:"calls"`
-		Watches    []protection `json:"watches"`
-		Cap        int          `json:"cap"`
-		LaterCalls []protection `json:"later_calls"`
+		Cap int `json:"cap"`
 	}
 	if err := json.Unmarshal(raw, &args); err != nil {
 		return nil, err
@@ -51,44 +46,23 @@ func hotSet(t *testing.T, raw []byte) (any, error) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
 	defer s.Close()
 	addEvents(t, s, args.Events...)
-	holdRecordedCalls(t, s, args.Calls)
-	addWatches(t, s, args.Watches)
-	classes := map[string]int16{}
-	for _, e := range args.Events {
-		classes[e.ID] = 1
-		if e.Class != nil {
-			classes[e.ID] = priorities[*e.Class]
-		}
-	}
 	for _, order := range args.Orders {
+		expires := order.Anchor.Add(72 * time.Hour)
 		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 			if err := capturedb.LockHotSet(ctx, tx); err != nil {
 				return err
 			}
 			for _, token := range order.Tokens {
-				target := rows.Target{EventID: order.EventID, TokenID: token, Priority: classes[order.EventID], Anchor: order.Anchor}
+				target := rows.Target{EventID: order.EventID, TokenID: token, Anchor: order.Anchor, ExpiresAt: &expires}
 				if err := capturedb.SaveTarget(ctx, tx, target, now); err != nil {
 					return err
 				}
-			}
-			if _, err := capturedb.RefreshExpiry(ctx, tx, now); err != nil {
-				return err
 			}
 			_, err := capturedb.ApplyCap(ctx, tx, args.Cap, now)
 			return err
 		})
 	}
-	kept, err := active(ctx, s, now)
-	if err != nil {
-		return nil, err
-	}
-	holdRecordedCalls(t, s, args.LaterCalls)
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		_, err := capturedb.RefreshExpiry(ctx, tx, now)
-		return err
-	})
-	refreshed, err := active(ctx, s, now)
-	return map[string]any{"kept": kept, "refreshed": refreshed}, err
+	return active(ctx, s, now)
 }
 
 func active(ctx context.Context, s *store.Store, now time.Time) ([]any, error) {
@@ -98,13 +72,9 @@ func active(ctx context.Context, s *store.Store, now time.Time) ([]any, error) {
 	})
 	listed := []any{}
 	for _, target := range found {
-		var expires any
-		if target.ExpiresAt != nil {
-			expires = timeprec.ISO(*target.ExpiresAt)
-		}
 		listed = append(listed, map[string]any{
-			"token_id": target.TokenID, "event_id": target.EventID, "priority": int64(target.Priority),
-			"since": timeprec.ISO(target.Anchor), "expires_at": expires,
+			"token_id": target.TokenID, "event_id": target.EventID,
+			"anchor": timeprec.ISO(target.Anchor), "expires_at": timeprec.ISO(*target.ExpiresAt),
 		})
 	}
 	return listed, err
@@ -114,7 +84,7 @@ func TestManyWritersLeaveFifteenTokens(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
 	const writers, most = 12, 15
 	for i := range writers {
-		addEvents(t, s, event{ID: fmt.Sprint("ev-", i), KnownAt: now})
+		addEvents(t, s, event{ID: fmt.Sprint("ev-", i), Sent: i%3 == 0})
 	}
 	failures := make(chan error, writers)
 	var group sync.WaitGroup
@@ -127,7 +97,7 @@ func TestManyWritersLeaveFifteenTokens(t *testing.T) {
 					}
 					for n := range 3 {
 						token := fmt.Sprintf("token-%02d", (i*7+round*5+n*11)%40)
-						target := rows.Target{EventID: fmt.Sprint("ev-", i), TokenID: token, Priority: int16(1 + (i+round)%4), Anchor: now.Add(-time.Duration(i) * time.Minute)}
+						target := rows.Target{EventID: fmt.Sprint("ev-", i), TokenID: token, Anchor: now.Add(-time.Duration(i) * time.Minute)}
 						if err := capturedb.SaveTarget(ctx, tx, target, now); err != nil {
 							return err
 						}
@@ -165,13 +135,13 @@ func TestManyWritersLeaveFifteenTokens(t *testing.T) {
 
 func TestASecondWriterWaitsForTheHotSet(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
-	order := func(token string, priority int16, held func()) error {
+	addEvents(t, s, event{ID: "ev"})
+	order := func(token string, anchor time.Time, held func()) error {
 		return s.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 			if err := capturedb.LockHotSet(ctx, tx); err != nil {
 				return err
 			}
-			if err := capturedb.SaveTarget(ctx, tx, rows.Target{EventID: "ev", TokenID: token, Priority: priority, Anchor: now}, now); err != nil {
+			if err := capturedb.SaveTarget(ctx, tx, rows.Target{EventID: "ev", TokenID: token, Anchor: anchor}, now); err != nil {
 				return err
 			}
 			held()
@@ -180,8 +150,8 @@ func TestASecondWriterWaitsForTheHotSet(t *testing.T) {
 		})
 	}
 	second := make(chan error, 1)
-	err := order("weak", 1, func() {
-		go func() { second <- order("strong", 2, func() {}) }()
+	err := order("weak", *at(-1), func() {
+		go func() { second <- order("strong", now, func() {}) }()
 		testkit.Eventually(t, time.Minute, func() bool {
 			waiting, _, err := store.One[int64](ctx, s, `SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted
 AND database = (SELECT oid FROM pg_database WHERE datname = current_database())`, nil)
@@ -197,50 +167,51 @@ AND database = (SELECT oid FROM pg_database WHERE datname = current_database())`
 	}
 }
 
-func TestTheCapDropsWholeTokensWeakestFirst(t *testing.T) {
+func TestTheCapKeepsTokensOfSentStoriesAndThenTheNewest(t *testing.T) {
 	s, now := testkit.Postgres(t), testkit.Now()
-	addEvents(t, s, event{ID: "a", KnownAt: now}, event{ID: "b", KnownAt: now})
+	addEvents(t, s, event{ID: "quiet"}, event{ID: "sent", Sent: true}, event{ID: "alone"})
 	for _, target := range []rows.Target{
-		{EventID: "a", TokenID: "major-and-low", Priority: 1, Anchor: *at(-1)},
-		{EventID: "b", TokenID: "major-and-low", Priority: 3, Anchor: *at(-9)},
-		{EventID: "a", TokenID: "older", Priority: 2, Anchor: *at(-3)},
-		{EventID: "b", TokenID: "older", Priority: 1, Anchor: *at(0)},
-		{EventID: "a", TokenID: "newer", Priority: 2, Anchor: *at(-2)},
-		{EventID: "a", TokenID: "gone", Priority: 4, Anchor: *at(0), ExpiresAt: at(-1)},
+		{EventID: "sent", TokenID: "sent-and-old", Anchor: *at(-9)},
+		{EventID: "quiet", TokenID: "sent-and-older", Anchor: *at(0)},
+		{EventID: "sent", TokenID: "sent-and-older", Anchor: *at(-10)},
+		{EventID: "quiet", TokenID: "older", Anchor: *at(-3)},
+		{EventID: "alone", TokenID: "older", Anchor: *at(-4)},
+		{EventID: "quiet", TokenID: "newer", Anchor: *at(-2)},
+		{EventID: "sent", TokenID: "gone", Anchor: *at(0), ExpiresAt: at(-1)},
 	} {
 		save(t, s, target, now)
 	}
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		dropped, err := capturedb.ApplyCap(ctx, tx, 2, now)
-		if !slices.Equal(dropped, []string{"older"}) {
-			t.Errorf("%q", dropped)
-		}
-		return err
-	})
-	for id, want := range map[string]*time.Time{"a": &now, "b": &now} {
-		if got := load(t, s, id, "older"); got.ExpiresAt == nil || !got.ExpiresAt.Equal(*want) {
+	capped := func(most int, want ...string) {
+		t.Helper()
+		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+			dropped, err := capturedb.ApplyCap(ctx, tx, most, now)
+			if !slices.Equal(dropped, want) {
+				t.Errorf("%q, want %q", dropped, want)
+			}
+			return err
+		})
+	}
+	capped(3, "older")
+	for _, id := range []string{"quiet", "alone"} {
+		if got := load(t, s, id, "older"); got.ExpiresAt == nil || !got.ExpiresAt.Equal(now) {
 			t.Errorf("%+v", got)
 		}
 	}
-	if got := load(t, s, "a", "gone"); !got.ExpiresAt.Equal(*at(-1)) {
+	if got := load(t, s, "sent", "gone"); !got.ExpiresAt.Equal(*at(-1)) {
 		t.Errorf("an expired order was changed: %+v", got)
 	}
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		dropped, err := capturedb.ApplyCap(ctx, tx, 2, now)
-		if len(dropped) != 0 {
-			t.Errorf("%q", dropped)
-		}
-		return err
-	})
+	capped(3)
+	capped(2, "newer")
+	capped(1, "sent-and-older")
 }
 
 func TestAnOrderKeepsItsBackfillUntilTheAnchorMoves(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
+	addEvents(t, s, event{ID: "ev"})
 	if missing, err := capturedb.Target(ctx, s, "ev", "aave"); missing != nil || err != nil {
 		t.Fatalf("%v %v", missing, err)
 	}
-	order := rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: *at(-2), ExpiresAt: at(70)}
+	order := rows.Target{EventID: "ev", TokenID: "aave", Anchor: *at(-2), ExpiresAt: at(70)}
 	first := capturedb.TargetKey{EventID: "ev", TokenID: "aave", Anchor: order.Anchor}
 	save(t, s, order, now)
 	if got := load(t, s, "ev", "aave"); got.BackfillStatus != rows.BackfillPending || !got.ActiveFrom.Equal(now) || !got.ExpiresAt.Equal(*at(70)) || !got.Anchor.Equal(*at(-2)) {
@@ -249,9 +220,9 @@ func TestAnOrderKeepsItsBackfillUntilTheAnchorMoves(t *testing.T) {
 	claim(t, s, first, true)
 	claim(t, s, first, true)
 
-	order.Priority, order.ExpiresAt = 3, nil
+	order.ExpiresAt = at(80)
 	save(t, s, order, *at(1))
-	if got := load(t, s, "ev", "aave"); got.BackfillStatus != rows.BackfillRunning || got.Priority != 3 || got.ExpiresAt != nil || !got.ActiveFrom.Equal(now) {
+	if got := load(t, s, "ev", "aave"); got.BackfillStatus != rows.BackfillRunning || !got.ExpiresAt.Equal(*at(80)) || !got.ActiveFrom.Equal(now) {
 		t.Fatalf("%+v", got)
 	}
 
@@ -291,8 +262,8 @@ func TestAnOrderKeepsItsBackfillUntilTheAnchorMoves(t *testing.T) {
 
 func TestAFailedBackfillIsRepeatedWhenAskedAgain(t *testing.T) {
 	s, now := testkit.Postgres(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
-	order := rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: now}
+	addEvents(t, s, event{ID: "ev"})
+	order := rows.Target{EventID: "ev", TokenID: "aave", Anchor: now}
 	key := capturedb.TargetKey{EventID: "ev", TokenID: "aave", Anchor: now}
 	fail := func() {
 		claim(t, s, key, true)
@@ -334,14 +305,14 @@ func TestAFailedBackfillIsRepeatedWhenAskedAgain(t *testing.T) {
 
 func TestBackfillsOfEndedOrdersAreDueLast(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: *at(-100)}, event{ID: "other", KnownAt: now})
+	addEvents(t, s, event{ID: "ev"}, event{ID: "other"})
 	for _, target := range []rows.Target{
-		{EventID: "ev", TokenID: "ended", Priority: 4, Anchor: *at(-100), ExpiresAt: at(0)},
-		{EventID: "ev", TokenID: "running", Priority: 1, Anchor: *at(-1)},
-		{EventID: "other", TokenID: "newer", Priority: 2, Anchor: *at(-1), ExpiresAt: at(1)},
-		{EventID: "ev", TokenID: "older", Priority: 2, Anchor: *at(-2)},
-		{EventID: "ev", TokenID: "done", Priority: 4, Anchor: now},
-		{EventID: "ev", TokenID: "failed", Priority: 4, Anchor: now},
+		{EventID: "ev", TokenID: "ended", Anchor: *at(-100), ExpiresAt: at(0)},
+		{EventID: "ev", TokenID: "running", Anchor: *at(-1)},
+		{EventID: "other", TokenID: "newer", Anchor: *at(-1), ExpiresAt: at(1)},
+		{EventID: "ev", TokenID: "older", Anchor: *at(-2)},
+		{EventID: "ev", TokenID: "done", Anchor: now},
+		{EventID: "ev", TokenID: "failed", Anchor: now},
 	} {
 		save(t, s, target, now)
 	}
@@ -358,7 +329,7 @@ func TestBackfillsOfEndedOrdersAreDueLast(t *testing.T) {
 	for _, target := range due {
 		tokens = append(tokens, target.TokenID)
 	}
-	if err != nil || !slices.Equal(tokens, []string{"newer", "older", "running", "ended"}) {
+	if err != nil || !slices.Equal(tokens, []string{"newer", "running", "older", "ended"}) {
 		t.Fatalf("%q %v", tokens, err)
 	}
 	claim(t, s, key("ended", due[3].Anchor), true)
@@ -367,9 +338,9 @@ func TestBackfillsOfEndedOrdersAreDueLast(t *testing.T) {
 
 func TestABackfillCannotFinishAsUnfinished(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
+	addEvents(t, s, event{ID: "ev"})
 	key := capturedb.TargetKey{EventID: "ev", TokenID: "aave", Anchor: now}
-	save(t, s, rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: now}, now)
+	save(t, s, rows.Target{EventID: "ev", TokenID: "aave", Anchor: now}, now)
 	claim(t, s, key, true)
 	for _, status := range []rows.BackfillStatus{rows.BackfillPending, rows.BackfillRunning, "DONE"} {
 		if _, err := capturedb.FinishBackfill(ctx, s, key, status, ""); fault.KindOf(err) != "CheckViolation" {
@@ -380,8 +351,8 @@ func TestABackfillCannotFinishAsUnfinished(t *testing.T) {
 
 func TestTheAnchorMovesDuringTheFinish(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
-	order := rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: now}
+	addEvents(t, s, event{ID: "ev"})
+	order := rows.Target{EventID: "ev", TokenID: "aave", Anchor: now}
 	key := capturedb.TargetKey{EventID: "ev", TokenID: "aave", Anchor: now}
 	save(t, s, order, now)
 	claim(t, s, key, true)
@@ -413,8 +384,8 @@ WHERE datname = current_database() AND wait_event_type = 'Lock'`, nil)
 
 func TestAnExpiredOrderStartsAgain(t *testing.T) {
 	s, now := testkit.Postgres(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
-	order := rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: now, ExpiresAt: at(1)}
+	addEvents(t, s, event{ID: "ev"})
+	order := rows.Target{EventID: "ev", TokenID: "aave", Anchor: now, ExpiresAt: at(1)}
 	save(t, s, order, now)
 	order.ExpiresAt = at(5)
 	save(t, s, order, *at(1))
@@ -423,50 +394,9 @@ func TestAnExpiredOrderStartsAgain(t *testing.T) {
 	}
 }
 
-func TestExpiryFollowsWatchesAndTheEventAndNoOldCall(t *testing.T) {
-	s, now := testkit.Postgres(t), testkit.Now()
-	addEvents(t, s,
-		event{ID: "called", KnownAt: *at(-500)}, event{ID: "watched", KnownAt: *at(-500)},
-		event{ID: "known", KnownAt: *at(-1)}, event{ID: "public", KnownAt: *at(-1), PublicAt: at(-2), EventTime: at(-3)},
-		event{ID: "verified", KnownAt: *at(-1), PublicAt: at(-2), EventTime: at(-3), Verified: true},
-		event{ID: "vague", KnownAt: *at(-1), Verified: true}, event{ID: "old", KnownAt: *at(-73)}, event{ID: "dropped", KnownAt: now},
-	)
-	execute(t, s, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at) VALUES ('c', 'called', 'x', 1, now())`, nil)
-	addWatches(t, s, []protection{
-		{EventID: "watched", TokenID: "x", Status: "ARMED", ExpiresAt: *at(1)},
-		{EventID: "known", TokenID: "x", Status: "ARMED", ExpiresAt: now},
-		{EventID: "public", TokenID: "x", Status: "CANCELLED", ExpiresAt: *at(1)},
-	})
-	want := map[string]*time.Time{"called": at(0), "watched": nil, "known": at(71), "public": at(70), "verified": at(69), "vague": at(71), "old": at(0), "dropped": at(-1)}
-	for id := range want {
-		expires := at(9)
-		if id == "dropped" {
-			expires = at(-1)
-		}
-		save(t, s, rows.Target{EventID: id, TokenID: "x", Priority: 1, Anchor: now, ExpiresAt: expires}, *at(-2))
-	}
-	refresh := func(expected int64) {
-		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-			changed, err := capturedb.RefreshExpiry(ctx, tx, now)
-			if changed != expected {
-				t.Errorf("%d orders changed, want %d", changed, expected)
-			}
-			return err
-		})
-	}
-	refresh(7)
-	for id, expires := range want {
-		got := load(t, s, id, "x").ExpiresAt
-		if (got == nil) != (expires == nil) || got != nil && !got.Equal(*expires) {
-			t.Errorf("%s: %v, want %v", id, got, expires)
-		}
-	}
-	refresh(0)
-}
-
 func TestOnlyOrdersWakeCapture(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
+	addEvents(t, s, event{ID: "ev"})
 	listener := testkit.Admin(t, s)
 	if _, err := listener.Exec(ctx, "LISTEN tank_capture"); err != nil {
 		t.Fatal(err)
@@ -491,7 +421,7 @@ func TestOnlyOrdersWakeCapture(t *testing.T) {
 		wakes bool
 		run   func()
 	}{
-		{"order", true, func() { save(t, s, rows.Target{EventID: "ev", TokenID: "aave", Priority: 1, Anchor: now}, now) }},
+		{"order", true, func() { save(t, s, rows.Target{EventID: "ev", TokenID: "aave", Anchor: now}, now) }},
 		{"claim", false, func() { claim(t, s, key, true) }},
 		{"finish", false, func() { finish(t, s, key, rows.BackfillFailed, "x", true) }},
 		{"ask again", true, func() {
@@ -511,9 +441,9 @@ func TestOnlyOrdersWakeCapture(t *testing.T) {
 
 func TestExpiredOrdersAreDeleted(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
-	addEvents(t, s, event{ID: "ev", KnownAt: now})
+	addEvents(t, s, event{ID: "ev"})
 	for token, expires := range map[string]*time.Time{"open": nil, "edge": at(-10), "old": at(-11), "young": at(-9)} {
-		save(t, s, rows.Target{EventID: "ev", TokenID: token, Priority: 1, Anchor: now, ExpiresAt: expires}, now)
+		save(t, s, rows.Target{EventID: "ev", TokenID: token, Anchor: now, ExpiresAt: expires}, now)
 	}
 	count, err := capturedb.DeleteTargets(ctx, s, *at(-10))
 	if err != nil || count != 1 {

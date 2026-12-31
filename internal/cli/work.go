@@ -120,7 +120,7 @@ func reanalyse(ctx context.Context, a *app.App, ids []string, limit int, apply b
 		if apply {
 			var queued bool
 			if err := a.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-				made, err := work.Reanalyse(ctx, tx, item.ItemID, "reanalyse")
+				made, err := work.Reanalyse(ctx, tx, item.ItemID)
 				queued = made.Number > 0
 				return err
 			}); err != nil {

@@ -4,8 +4,10 @@ package eventsdb_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -16,39 +18,20 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-func fullEvent(id string) rows.Event {
-	e := event(id)
-	e.Entities = []rows.Entity{{EntityID: "aave", Name: "Aave", Role: "SUBJECT"}, {EntityID: "x", Role: "OTHER"}}
-	e.StageVerified = true
-	e.NegativeMarker, e.CertaintyReason, e.Freshness = ptr("PAUSED"), ptr("official"), ptr("FRESH")
-	e.EventTime, e.PublicAt, e.PublicPrecision = ptr(at.Add(time.Hour)), ptr(at.Add(-time.Hour)), ptr(rows.PrecisionExact)
-	e.Class, e.MajorAt = ptr(rows.ClassMajor), ptr(at)
-	e.Assessment = &rows.Assessment{
-		Dims:         record.Record{"magnitude": record.Record{"value": 8.0, "whole": 8}},
-		ClassReasons: []string{"large"}, Magnitude: record.Record{"kind": "USAGE_REVENUE"}, Horizon: record.Record{"impact_start": "NOW"},
-		CaptureChains: []record.Record{{"token_id": "AAVE"}}, AssessedAt: "2020-03-01T12:00:00Z", AddedTokenIDs: []string{"UNI"},
-	}
-	e.Beneficiaries = &rows.Beneficiaries{
-		MappedAt: "2020-03-01T12:00:00Z", Layers: map[string]rows.Layer{"DIRECT": {Status: "FOUND", Edges: []string{"EDG-1"}, Note: ptr("n")}},
-		AnalysisSet: []string{"AAVE"}, LeastRepriced: &rows.LeastRepriced{EdgeID: ptr("EDG-1"), Reason: "r"},
-		Edges: []record.Record{{"edge_id": "EDG-1", "current": true}}, AddedTokenIDs: []string{},
-	}
-	e.Reviews = []rows.Review{{Label: "CATCH", At: "2020-03-01T12:00:00Z", Reviewer: "r"}}
-	return e
+func change(t *testing.T, s *store.Store, fn func(ctx context.Context, tx store.Tx) error) error {
+	t.Helper()
+	return s.InTx(testkit.Context(t), fn)
 }
 
 func TestAnEventIsStoredAndReadBack(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	want := fullEvent("EVT-1")
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, want) })
+	want := event("EVT-1")
+	want.Entities = []rows.Entity{{EntityID: "aave", Name: "Aave", Role: "SUBJECT"}, {EntityID: "x", Role: "OTHER"}}
+	want.KnownAt = at.Add(-time.Hour)
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Create(ctx, tx, want) })
 	stored, err := eventsdb.Get(ctx, s, "EVT-1")
 	must(t, err)
-	if value := record.PyStr(record.Path(stored.Assessment.Dims, "magnitude", "value")); value != "8.0" {
-		t.Fatalf("a float became %s", value)
-	}
-	expect(t, "numbers", text(t, s, "SELECT (assessment -> 'dims' -> 'magnitude')::text FROM tank.events"), `{"value": 8.0, "whole": 8}`)
-	stored.Assessment.Dims = want.Assessment.Dims
 	same(t, "event", stored, want)
 
 	none, err := eventsdb.Get(ctx, s, "EVT-9")
@@ -56,115 +39,102 @@ func TestAnEventIsStoredAndReadBack(t *testing.T) {
 		t.Fatalf("%v %v", none, err)
 	}
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		return eventsdb.Insert(ctx, tx, rows.Event{EventID: "EVT-2", Statement: "a\x00b\xed\xa0\x80", Lifecycle: "OPEN", Certainty: "LOW", KnownAt: at, LastNewsAt: at,
-			CertaintyReason: ptr("c\x00d"), TokenIDs: []string{"UNRESOLVED:x\x00y"}})
+		return eventsdb.Create(ctx, tx, rows.Event{EventID: "EVT-2", Statement: "a\x00b\xed\xa0\x80", Lifecycle: rows.LifecycleOpen, KnownAt: at, LastNewsAt: at})
 	})
-	expect(t, "empty documents and cleaned texts",
-		text(t, s, "SELECT concat_ws('|', statement, certainty_reason, token_ids, entities, reviews, assessment IS NULL, beneficiaries IS NULL) FROM tank.events WHERE event_id = 'EVT-2'"),
-		"ab|cd|{UNRESOLVED:xy}|[]|[]|t|t")
+	expect(t, "empty lists and a cleaned text",
+		text(t, s, "SELECT concat_ws('|', statement, token_ids, entities) FROM tank.events WHERE event_id = 'EVT-2'"), "ab|{}|[]")
 }
 
-func TestSaveKeepsWhatMayOnlyMoveOneWay(t *testing.T) {
-	t.Parallel()
-	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, fullEvent("EVT-1")) })
-	next := event("EVT-1")
-	next.Statement, next.Stage, next.Lifecycle = "new", "APPROVED", rows.LifecycleInvalidated
-	next.KnownAt, next.LastNewsAt = at.Add(time.Hour), at.Add(-time.Hour)
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Save(ctx, tx, next) })
-	stored, err := eventsdb.Get(ctx, s, "EVT-1")
-	must(t, err)
-	want := next
-	want.KnownAt, want.LastNewsAt, want.MajorAt = at, at, ptr(at)
-	want.Entities, want.Reviews = []rows.Entity{}, fullEvent("EVT-1").Reviews
-	want.Assessment, want.Beneficiaries = fullEvent("EVT-1").Assessment, fullEvent("EVT-1").Beneficiaries
-	same(t, "saved event", stored, want)
-
-	next.KnownAt, next.LastNewsAt, next.MajorAt = at.Add(-time.Hour), at.Add(time.Hour), ptr(at.Add(time.Hour))
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Save(ctx, tx, next) })
-	stored, err = eventsdb.Get(ctx, s, "EVT-1")
-	must(t, err)
-	if !stored.KnownAt.Equal(at.Add(-time.Hour)) || !stored.LastNewsAt.Equal(at.Add(time.Hour)) || !stored.MajorAt.Equal(at) {
-		t.Fatalf("%v %v %v", stored.KnownAt, stored.LastNewsAt, stored.MajorAt)
-	}
-}
-
-func TestSaveDoesNotReviveAMergedEvent(t *testing.T) {
+func TestADecisionDescribesItsStory(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvents(t, s, "EVT-1", "EVT-2")
+	describe := func(id, statement string, tokens []string) error {
+		return change(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.Describe(ctx, tx, id, statement, tokens) })
+	}
+	for _, c := range []struct {
+		tokens []string
+		want   string
+	}{
+		{nil, "new AAVE"}, {[]string{"UNI", "CRV"}, "new UNI CRV"}, {[]string{}, "new "},
+	} {
+		must(t, describe("EVT-1", "ne\x00w", c.tokens))
+		stored, err := eventsdb.Get(ctx, s, "EVT-1")
+		must(t, err)
+		expect(t, "story", stored.Statement+" "+strings.Join(stored.TokenIDs, " "), c.want)
+	}
 	mergeInto(t, s, "EVT-1", "EVT-2")
-	save := func(e rows.Event) error {
-		return s.InTx(ctx, func(ctx context.Context, tx store.Tx) error { return eventsdb.Save(ctx, tx, e) })
-	}
-	if err := save(event("EVT-2")); !errors.Is(err, eventsdb.ErrMerged) {
+	if err := describe("EVT-2", "x", nil); !errors.Is(err, eventsdb.ErrMerged) {
 		t.Fatal(err)
 	}
-	if err := save(event("EVT-9")); !errors.Is(err, eventsdb.ErrNotFound) || err.Error() != "Missing evt.events: EVT-9" {
+	if err := describe("EVT-9", "x", nil); !errors.Is(err, eventsdb.ErrNotFound) || err.Error() != "Missing evt.events: EVT-9" {
 		t.Fatal(err)
 	}
-	merged, err := eventsdb.Get(ctx, s, "EVT-2")
-	must(t, err)
-	merged.Statement = "still merged"
-	must(t, save(*merged))
 }
 
-func TestTheReviewsOfThePastStayReadable(t *testing.T) {
+func TestFreshNewsNeverMovesTheTimeBack(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvents(t, s, "EVT-1")
-	addCard(t, s, card("EVT-1", 1, rows.CardFull, at), "PENDING")
-	exec(t, s, `UPDATE tank.events SET reviews = '[{"label": "LATE", "notes": "a"}, {"label": "NOISE", "miss_reason": "m"}]'`)
-	exec(t, s, `UPDATE tank.cards SET reviews = '[{"label": "CATCH"}, {"label": "FALSE_ALARM", "reviewer": "r"}]'`)
-	stored, err := eventsdb.Get(ctx, s, "EVT-1")
-	must(t, err)
-	same(t, "event reviews", stored.Reviews, []rows.Review{{Label: "LATE", Notes: "a"}, {Label: "NOISE", MissReason: ptr("m")}})
-	sent, err := eventsdb.Card(ctx, s, "EVT-1", 1)
-	must(t, err)
-	same(t, "card reviews", sent.Reviews, []rows.Review{{Label: "CATCH"}, {Label: "FALSE_ALARM", Reviewer: "r"}})
+	for _, c := range []struct{ now, want time.Time }{
+		{at.Add(time.Hour), at.Add(time.Hour)}, {at, at.Add(time.Hour)},
+	} {
+		must(t, change(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.FreshNews(ctx, tx, "EVT-1", c.now) }))
+		stored, err := eventsdb.Get(ctx, s, "EVT-1")
+		must(t, err)
+		expect(t, "last news", stored.LastNewsAt.Equal(c.want), true)
+	}
+	err := change(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.FreshNews(ctx, tx, "EVT-9", at) })
+	if !errors.Is(err, eventsdb.ErrNotFound) {
+		t.Fatal(err)
+	}
 }
 
-func TestReadingsAndFacts(t *testing.T) {
+func TestLoadGivesTheWholeStory(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvents(t, s, "EVT-1", "EVT-2")
-	addItem(t, s, "ITM-1")
-	whole := rows.Reading{
-		ReadingID: "OBS-B", EventID: "EVT-1", ItemID: "ITM-1", Link: rows.LinkDenial, PublicAt: ptr(at), CreatedAt: at,
-		PublicPrecision: ptr(rows.PrecisionDay), PublicBasis: ptr("Earliest: x"), Freshness: ptr("STALE"), StageAfter: ptr("LIVE"),
-		Facts: []rows.Fact{
-			{ID: "OBS-B.1", Type: "STATE", State: ptr("LIVE"), Verified: true, Evidence: []rows.Citation{{ItemID: "ITM-1", Quote: "q"}},
-				Supersedes: []string{}, ApprovalDependency: &rows.ApprovalDependency{Scope: "EVENT", TokenIDs: []string{}, ClaimIDs: []string{"OBS-0.1"}}},
-			{ID: "OBS-B.2", Quote: "second", Evidence: []rows.Citation{}, Supersedes: []string{"OBS-B.1"}},
-			{ID: "CLM-OLD", Quote: "converted", Evidence: []rows.Citation{}, Supersedes: []string{}},
-		},
-		Contradictions: []rows.Contradiction{{Severity: "FATAL", TokenID: ptr("AAVE"), Text: "x", FactIDs: []string{"OBS-B.1"}}},
-	}
-	second := reading("OBS-A", "EVT-1", "ITM-1", at)
-	second.Link = rows.LinkStateUpdate
-	addReadings(t, s, whole, second, reading("OBS-0", "EVT-1", "ITM-1", at.Add(time.Second)), reading("OBS-C", "EVT-2", "ITM-1", at))
+	addItem(t, s, "ITM-2", "EVT-1", at.Add(time.Minute))
+	addItem(t, s, "ITM-b", "EVT-1", at)
+	addItem(t, s, "ITM-A", "EVT-1", at)
+	addItem(t, s, "ITM-page", "EVT-1", at)
+	addItem(t, s, "ITM-other", "EVT-2", at)
+	exec(t, s, "UPDATE tank.items SET status = 'EVIDENCE' WHERE item_id = 'ITM-page'")
+	addSession(t, s, "SES-1", "EVT-1")
+	addDecisions(t, s, decision("DEC-1", "EVT-1", "SES-1", false, at))
+	later, sooner := milestone("MST-1", "EVT-1", "UNLOCK", at.Add(time.Hour)), milestone("MST-2", "EVT-1", "VOTE_END", at)
+	addMilestones(t, s, later, sooner, milestone("MST-3", "EVT-2", "LAUNCH", at))
 	snapshot, err := eventsdb.Load(ctx, s, "EVT-1")
 	must(t, err)
-	order := ""
-	for _, r := range snapshot.Readings {
-		order += r.ReadingID + " "
+	same(t, "event", snapshot.Event, event("EVT-1"))
+	articles := ""
+	for _, item := range snapshot.Articles {
+		articles += item.ItemID + " "
 	}
-	expect(t, "order of readings", order, "OBS-A OBS-B OBS-0 ")
-	same(t, "reading", snapshot.Readings[1], whole)
-
-	for id, want := range map[string]string{
-		"OBS-B.2": "EVT-1 second", "CLM-OLD": "EVT-1 converted", "OBS-C.1": "EVT-2 quote of OBS-C",
-		"OBS-B.9": "", "OBS-A": "", "CLM-NEW": "", "": "", "OBS-Z.1": "",
-	} {
-		eventID, fact, found, err := eventsdb.Fact(ctx, s, id)
-		must(t, err)
-		if got := eventID + " " + fact.Quote; found != (want != "") || found && got != want {
-			t.Errorf("%q: %q %v, want %q", id, got, found, want)
-		}
-	}
+	expect(t, "articles, without pages the agent opened", articles, "ITM-A ITM-b ITM-2 ")
+	same(t, "decisions", snapshot.Decisions, []eventsdb.StoryDecision{{Decision: decision("DEC-1", "EVT-1", "SES-1", false, at)}})
+	same(t, "milestones", snapshot.Milestones, []rows.Milestone{sooner, later})
 	if _, err := eventsdb.Load(ctx, s, "EVT-9"); !errors.Is(err, eventsdb.ErrNotFound) || err.Error() != "Missing evt.events: EVT-9" {
 		t.Fatal(err)
 	}
+}
+
+func TestAnAnalysisIsStoredAndReadBack(t *testing.T) {
+	t.Parallel()
+	s, ctx := testkit.Postgres(t), testkit.Context(t)
+	addEvents(t, s, "EVT-1")
+	want := analysis("MTA-1", "EVT-1")
+	want.CreatedAt, want.MoveClass, want.DataConfidence = at.Add(time.Second), ptr("SPOT_LED"), ptr("HIGH")
+	want.Truth = record.Record{"price": 14400.0, "whole": json.Number("14400"), "none": nil}
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return eventsdb.AddAnalysis(ctx, tx, want) })
+	stored, err := eventsdb.Analysis(ctx, s, "MTA-1")
+	must(t, err)
+	same(t, "analysis", stored, want)
+	absent, err := eventsdb.Analysis(ctx, s, "MTA-9")
+	if absent != nil || err != nil {
+		t.Fatalf("%v %v", absent, err)
+	}
+	expect(t, "numbers", text(t, s, "SELECT concat_ws(' ', truth ->> 'price', truth ->> 'whole') FROM tank.token_analyses"), "14400.0 14400")
 }
 
 func TestLockSurvivorFollowsMerges(t *testing.T) {

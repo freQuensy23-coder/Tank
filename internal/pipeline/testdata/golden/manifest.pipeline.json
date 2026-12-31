@@ -10,12 +10,13 @@
       "sha256": "344feff3a55d9e83515bd2e4e9c16b400c412e25611c6ef0769caea7e0ef2d8e"
     },
     "routing.jsonl.gz": {
-      "cases": 354,
-      "sha256": "c6cba2d0686cecdc7685ddfc3e9f44e6461f928765d7cfbf1025f8f681f6dea2"
+      "cases": 144,
+      "sha256": "540d7f477b6c9dd4ef7be3cbaf0bcaa259cb8a083fce3baa4d77a70773325b54"
     },
     "views.jsonl.gz": {
       "cases": 541,
-      "sha256": "5703ebc04efc46024580ba0f78bf624f09eb343f29087f2adecbd92e0a4e7f10"
+      "sha256": "7be9547c3ee7f43135898e98345c3a0729a6d6fab40e00f97bdd3a1e85e36137",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

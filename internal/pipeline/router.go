@@ -3,13 +3,14 @@ package pipeline
 import (
 	"context"
 	"errors"
+	"slices"
+	"strings"
 	"sync"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -23,7 +24,8 @@ const (
 	decisionNewSession = "NEW_SESSION"
 	basisInstrument    = "INSTRUMENT_ASSET"
 
-	majorEventPriority int16 = 1
+	routingCalls   = 8
+	statementLimit = 300
 )
 
 var (
@@ -33,7 +35,8 @@ var (
 
 type router struct {
 	*Pipeline
-	window, wait time.Duration
+	window time.Duration
+	most   int
 }
 
 var _ workloop.Source[string, rows.Item] = (*router)(nil)
@@ -45,20 +48,8 @@ func (r *router) Due(ctx context.Context, now time.Time, busy []string, n int) (
 func (r *router) Key(item rows.Item) string { return item.ItemID }
 
 func (r *router) Do(ctx context.Context, item rows.Item) workloop.Outcome {
-	now := r.Clock.Now()
-	related := relationOf(item)
-	if deadline := item.ObservedAt.Add(r.wait); !related.empty() && now.Before(deadline) {
-		sibling, waits, err := r.sibling(ctx, item, related, now)
-		if err != nil {
-			return workloop.Retry(err)
-		}
-		if waits {
-			r.Log.Info("Routing waits for the event of sibling "+sibling, "item_id", item.ItemID)
-			return workloop.Later(earlier(now.Add(siblingRecheck), deadline))
-		}
-	}
-	for ; ; now = r.Clock.Now() {
-		route, err := r.choose(ctx, item, related, now)
+	for {
+		route, err := r.choose(ctx, item, r.Clock.Now())
 		if err != nil {
 			return workloop.Retry(err)
 		}
@@ -74,16 +65,9 @@ func (r *router) Do(ctx context.Context, item rows.Item) workloop.Outcome {
 	}
 }
 
-func earlier(a, b time.Time) time.Time {
-	if b.Before(a) {
-		return b
-	}
-	return a
-}
-
-func (r *router) choose(ctx context.Context, item rows.Item, related relation, now time.Time) (rows.Route, error) {
-	if len(related.assets) > 0 {
-		event, found, err := r.instrumentEvent(ctx, item, related.assets, now)
+func (r *router) choose(ctx context.Context, item rows.Item, now time.Time) (rows.Route, error) {
+	if assets := assetsOf(item); len(assets) > 0 {
+		event, found, err := r.instrumentEvent(ctx, item, assets, now)
 		if err != nil {
 			return rows.Route{}, err
 		}
@@ -100,6 +84,13 @@ func (r *router) choose(ctx context.Context, item rows.Item, related relation, n
 	if len(candidates) == 0 {
 		return rows.Route{Decision: decisionNewSession}, nil
 	}
+	if left := len(candidates) - r.most; left > 0 {
+		r.Log.Warn("The oldest candidates were left out", "item_id", item.ItemID, "left_out", left)
+		candidates = candidates[:r.most]
+	}
+	slices.SortFunc(candidates, func(a, b record.Record) int {
+		return strings.Compare(record.Str(a, "event_id"), record.Str(b, "event_id"))
+	})
 	cutoff, err := r.cutoff("routing_cutoff")
 	if err != nil {
 		return rows.Route{}, err
@@ -134,6 +125,7 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 	scores, failures := make([]float64, len(candidates)), make([]error, len(candidates))
 	usages := make([]contracts.Usage, len(candidates))
 	paid := make([]bool, len(candidates))
+	places := make(chan struct{}, routingCalls)
 	var asking sync.WaitGroup
 	for i, event := range candidates {
 		state := r.views.RouteState(view, event)
@@ -146,6 +138,8 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 			continue
 		}
 		asking.Go(func() {
+			places <- struct{}{}
+			defer func() { <-places }()
 			defer func() {
 				if recover() != nil {
 					r.Log.Error("Decision-1 call panicked", "class", string(fault.Panic), "at", fault.PanicSite())
@@ -171,27 +165,16 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 
 func (r *router) give(ctx context.Context, item rows.Item, route rows.Route) error {
 	return r.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		to, kind, route, priority := contracts.Address{NewSubject: true}, contracts.NewItem, route, item.Priority
-		if route.EventID != "" {
-			event, err := eventsdb.LockSurvivor(ctx, tx, route.EventID)
-			if err != nil {
-				return err
-			}
-			if event.Lifecycle != rows.LifecycleOpen {
-				return errNotOpen
-			}
-			if _, err := store.Affected(ctx, tx, freshNewsSQL, pgx.NamedArgs{"id": event.EventID, "now": r.Clock.Now()}); err != nil {
-				return err
-			}
-			route.EventID = event.EventID
-			to, kind = contracts.Address{EventID: event.EventID}, contracts.ItemAdded
-			if event.Class != nil && (*event.Class == rows.ClassMajor || *event.Class == rows.ClassShock) {
-				priority = min(priority, majorEventPriority)
-			}
+		eventID, kind, err := r.story(ctx, tx, item, route)
+		if err != nil {
+			return err
+		}
+		if kind == contracts.ItemAdded {
+			route.EventID = eventID
 		}
 		routed := item
 		routed.Route = &route
-		posted, err := r.Sessions.PostItem(ctx, tx, to, routed, kind, priority)
+		posted, err := r.Sessions.PostItem(ctx, tx, eventID, routed, kind)
 		if err == nil && posted.Duplicate {
 			err = errSettled
 		}
@@ -199,8 +182,44 @@ func (r *router) give(ctx context.Context, item rows.Item, route rows.Route) err
 	})
 }
 
-func (r *router) Later(ctx context.Context, item rows.Item, at time.Time) error {
-	return newsdb.Later(ctx, r.Store, item.ItemID, at)
+func (r *router) story(ctx context.Context, tx store.Tx, item rows.Item, route rows.Route) (string, contracts.InputKind, error) {
+	if route.EventID == "" {
+		event := r.newStory(item)
+		return event.EventID, contracts.NewItem, eventsdb.Create(ctx, tx, event)
+	}
+	event, err := eventsdb.LockSurvivor(ctx, tx, route.EventID)
+	if err == nil && event.Lifecycle != rows.LifecycleOpen {
+		err = errNotOpen
+	}
+	if err != nil {
+		return "", "", err
+	}
+	return event.EventID, contracts.ItemAdded, eventsdb.FreshNews(ctx, tx, event.EventID, r.Clock.Now())
+}
+
+func (r *router) newStory(item rows.Item) rows.Event {
+	tokenIDs, entities := r.views.Identities(item)
+	return rows.Event{
+		EventID: r.IDs.NewID(rows.PrefixEvent), Statement: statement(item), TokenIDs: tokenIDs, Entities: entities,
+		Lifecycle: rows.LifecycleOpen, KnownAt: item.ObservedAt, LastNewsAt: r.Clock.Now(),
+	}
+}
+
+func statement(item rows.Item) string {
+	if item.Title != nil {
+		if title := pytext.CollapseSpace(*item.Title); title != "" {
+			return title
+		}
+	}
+	if item.Body != nil {
+		if text := pytext.CollapseSpace(*item.Body); text != "" {
+			return pytext.Slice(text, 0, statementLimit)
+		}
+	}
+	if item.URL != nil {
+		return *item.URL
+	}
+	return ""
 }
 
 func (r *router) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {

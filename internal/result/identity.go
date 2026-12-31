@@ -8,56 +8,47 @@ import (
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
 const (
-	kindEvent    = "event"
-	kindItem     = "item"
-	kindReading  = "reading"
-	kindFact     = "fact"
-	kindAnalysis = "analysis"
-	kindWatch    = "watch"
-	kindCall     = "call"
-	kindSession  = "session"
-	kindEdge     = "edge"
-	kindCard     = "card"
+	kindEvent     = "event"
+	kindItem      = "item"
+	kindAnalysis  = "analysis"
+	kindDecision  = "decision"
+	kindMilestone = "milestone"
+	kindCall      = "call"
+	kindSession   = "session"
 
 	webID = "web-"
 	blank = "@"
 )
 
-var idText = regexp.MustCompile(`\b(?:[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{26}(?:\.[0-9]+)?|web-[0-9a-f]{32})\b`)
+var (
+	idText = regexp.MustCompile(`\b(?:[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{26}|web-[0-9a-f]{32})\b`)
+
+	kindOfPrefix = map[string]string{
+		rows.PrefixEvent: kindEvent, rows.PrefixItem: kindItem, webID: kindItem, rows.PrefixAnalysis: kindAnalysis,
+		rows.PrefixDecision: kindDecision, rows.PrefixMilestone: kindMilestone, rows.PrefixSession: kindSession,
+	}
+)
 
 func kindOfKey(key string) string {
 	switch key {
-	case "event_id", "merged_into", "absorbed_event_id":
+	case "event_id", "merged_into":
 		return kindEvent
 	case "item_id":
 		return kindItem
-	case "reading_id", "observation_id", "obs_id":
-		return kindReading
-	case "fact_id", "claim_id":
-		return kindFact
-	case "analysis_id", "mta_id", "dec_id":
+	case "analysis_id", "mta_id":
 		return kindAnalysis
-	case "watch_id", "cond_id", "condition_id":
-		return kindWatch
+	case "decision_id":
+		return kindDecision
+	case "milestone_id":
+		return kindMilestone
 	case "call_id":
 		return kindCall
 	case "session_id":
 		return kindSession
-	case "edge_id":
-		return kindEdge
-	case "alert_id":
-		return kindCard
-	case "ems_id":
-		return "assessment"
-	case "outlook_id", "out_id":
-		return "outlook"
-	case "bundle_id", "evidence_bundle_id":
-		return "bundle"
-	case "state_change_id":
-		return "state"
 	}
 	return ""
 }
@@ -73,42 +64,7 @@ func kindOfRowKey(key string) string {
 }
 
 func kindOfID(id string) string {
-	if strings.HasPrefix(id, webID) {
-		return kindItem
-	}
-	prefix, rest, _ := strings.Cut(id, "-")
-	switch prefix {
-	case "EVT":
-		return kindEvent
-	case "ITM":
-		return kindItem
-	case "OBS":
-		if strings.Contains(rest, ".") {
-			return kindFact
-		}
-		return kindReading
-	case "CLM":
-		return kindFact
-	case "MTA", "DEC":
-		return kindAnalysis
-	case "CND":
-		return kindWatch
-	case "CAL":
-		return kindCall
-	case "SES":
-		return kindSession
-	case "EDG":
-		return kindEdge
-	case "ALR":
-		return kindCard
-	case "EMS":
-		return "assessment"
-	case "OUT":
-		return "outlook"
-	case "STC":
-		return "state"
-	}
-	return ""
+	return kindOfPrefix[id[:strings.IndexByte(id, '-')+1]]
 }
 
 func IsGeneratedID(key, value string) bool {

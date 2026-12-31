@@ -5,7 +5,6 @@ package outbox
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -90,34 +89,10 @@ type world struct {
 	mu     sync.Mutex
 	calls  []call
 	reply  func(c call, n int) (status int, body string)
-	onSent func(ctx context.Context, tx store.Tx, eventID string) error
+	onSent func(ctx context.Context, tx store.Tx, itemID string) error
 	html   string
 	broken error
-	posted []string
-	asked  int
-}
-
-type sessions struct {
-	contracts.Sessions
-	w *world
-}
-
-func (s sessions) Post(_ context.Context, tx store.Tx, in contracts.Input) (contracts.Posted, error) {
-	s.w.mu.Lock()
-	s.w.asked++
-	s.w.mu.Unlock()
-	tx.AfterCommit(func(context.Context) {
-		s.w.mu.Lock()
-		defer s.w.mu.Unlock()
-		s.w.posted = append(s.w.posted, fmt.Sprintf("%s %s %s %d %s", in.To.EventID, in.Kind, in.Key, in.Priority, in.Payload))
-	})
-	return contracts.Posted{SessionID: "S1"}, nil
-}
-
-func (w *world) posts() []string {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	return slices.Clone(w.posted)
+	made   int
 }
 
 var errRefused = &net.OpError{Op: "dial", Net: "tcp", Err: errors.New("connection refused")}
@@ -144,20 +119,20 @@ type cards struct {
 	w *world
 }
 
-func (c cards) Event(ctx context.Context, tx store.Tx, eventID string) error {
-	if _, err := tx.Exec(ctx, `UPDATE tank.events SET entities = entities || '[{}]' WHERE event_id = $1`, eventID); err != nil {
+func (c cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
+	if _, err := tx.Exec(ctx, `UPDATE tank.items SET attempts = attempts + 1 WHERE item_id = ANY($1)`, ids); err != nil {
 		return err
 	}
 	c.w.mu.Lock()
 	hook := c.w.onSent
 	c.w.mu.Unlock()
 	if hook != nil {
-		return hook(ctx, tx, eventID)
+		return hook(ctx, tx, ids[0])
 	}
 	return nil
 }
 
-func (c cards) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (c cards) Render(context.Context, store.Querier, string) (string, error) {
 	c.w.mu.Lock()
 	defer c.w.mu.Unlock()
 	return c.w.html, nil
@@ -168,10 +143,10 @@ type notices struct {
 	w *world
 }
 
-func (n notices) DeliveryFailed(ctx context.Context, tx store.Tx, id int64, eventID string, version int32) error {
+func (n notices) DeliveryFailed(ctx context.Context, tx store.Tx, id int64, decisionID string) error {
 	_, _, err := n.w.box.Enqueue(ctx, tx, contracts.OutMessage{
 		Kind: rows.TelegramNotice, Key: rows.TelegramKeyDeliveryFailed(id), ChatID: opsChat,
-		Content: rows.NoticeContent{Text: fmt.Sprintf("Delivery failed: %s:%d", eventID, version)},
+		Content: rows.NoticeContent{Text: "Delivery failed: " + decisionID},
 	})
 	return err
 }
@@ -181,10 +156,10 @@ func newWorld(t *testing.T) *world {
 	w := &world{
 		t: t, store: testkit.Postgres(t), clock: &quickClock{Fake: testkit.Clock()}, logs: &lockedBuffer{}, html: "<b>1</b>",
 	}
-	w.execute(`INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, entities, known_at, last_news_at)
-SELECT 'E' || n, 'x', 'OPEN', 'LIVE', false, 'LOW', '[]', now(), now() FROM generate_series(1, 2) n`)
+	w.execute(`INSERT INTO tank.events (event_id, statement, lifecycle, entities, known_at, last_news_at)
+SELECT 'E' || n, 'x', 'OPEN', '[]', now(), now() FROM generate_series(1, 3) n`)
 	w.execute(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
-VALUES ('S1', 'E1', 'OPEN', now(), now(), '{}', 'm', 'p')`)
+SELECT 'S' || n, 'E' || n, 'OPEN', now(), now(), '{}', 'm', 'p' FROM generate_series(1, 3) n`)
 	w.execute(`INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status)
 SELECT 'I' || n, 'S14', n::text, now(), 'NEW' FROM generate_series(1, 3) n`)
 	var err error
@@ -216,10 +191,9 @@ func (w *world) restart(wrap func(contracts.TelegramClient) contracts.TelegramCl
 	}
 	w.lost = make(chan struct{})
 	sender, err := NewSender(SenderDeps{
-		Store: w.store, Gen: generation(w.t), Clock: w.clock, Lost: w.lost,
+		Store: w.store, Clock: w.clock, Lost: w.lost,
 		Log:    slog.New(redact.NewHandler(w.logs, redact.NewSet(), slog.LevelInfo)),
 		Outbox: w.box, Client: client, OpsCards: cards{w: w}, Notices: notices{w: w}, TokenSheets: joinedPreview{},
-		Sessions: sessions{w: w},
 	})
 	must(w.t, err)
 	w.Sender = sender
@@ -253,7 +227,7 @@ func (w *world) answers(reply func(c call, n int) (int, string)) {
 	w.reply = reply
 }
 
-func (w *world) whenTouched(hook func(ctx context.Context, tx store.Tx, eventID string) error) {
+func (w *world) whenTouched(hook func(ctx context.Context, tx store.Tx, itemID string) error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	w.onSent = hook
@@ -355,50 +329,23 @@ func (w *world) queue(m contracts.OutMessage) (id int64) {
 	return id
 }
 
-type cardSpec struct {
-	event     string
-	version   int32
-	kind      rows.CardKind
-	immediate bool
-	evidence  string
-	after     time.Duration
-	linked    bool
+func (w *world) publish(event, text string) (id int64) {
+	w.t.Helper()
+	return w.decide(rows.Decision{
+		EventID: event, Text: &text, SourceURL: optional("https://a.test/?a=1&b=2"), ItemID: optional("I" + event[1:]),
+	})
 }
 
-func (w *world) publish(c cardSpec) (id int64) {
+func (w *world) decide(d rows.Decision) (id int64) {
 	w.t.Helper()
-	if c.event == "" {
-		c.event = "E1"
-	}
-	if c.evidence == "" {
-		c.evidence = "{}"
-	}
-	card := rows.CardBody{Text: fmt.Sprintf("%s v%d", c.kind, c.version)}
-	if c.linked {
-		card.Text += "\na.test · 14:30 UTC"
-		card.Source = &rows.CardLink{Text: "a.test", URL: "https://a.test/1"}
-	}
-	body, err := json.Marshal(card)
-	must(w.t, err)
-	w.inTx(func(ctx context.Context, tx store.Tx) error {
-		if _, err := tx.Exec(ctx, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-VALUES ($1, $2, $3, 'MAJOR', '{}', $4, '{}', $5, $6, 'b', $7)`, c.event, c.version, string(c.kind), body, json.RawMessage(c.evidence), c.immediate, w.clock.Now()); err != nil {
-			return err
-		}
-		message := contracts.OutMessage{
-			Kind: rows.TelegramCard, Key: rows.TelegramKeyCard(c.event, c.version), ChatID: alertsChat, EventID: c.event,
-			CardVersion: c.version,
-		}
-		if c.after > 0 {
-			message.NotBefore = w.clock.Now().Add(c.after)
-		}
-		var err error
-		if id, _, err = w.box.Enqueue(ctx, tx, message); err != nil {
-			return err
-		}
-		return w.box.SupersedeCards(ctx, tx, c.event, c.version)
+	w.made++
+	d.DecisionID, d.NewsKey = fmt.Sprint("D", w.made), fmt.Sprint("news:", w.made)
+	d.SessionID, d.Send, d.Reason, d.CreatedAt = "S"+d.EventID[1:], true, "r", w.clock.Now()
+	w.inTx(func(ctx context.Context, tx store.Tx) error { return eventsdb.AddDecision(ctx, tx, d) })
+	return w.queue(contracts.OutMessage{
+		Kind: rows.TelegramAlert, Key: rows.TelegramKeyAlert(d.DecisionID), ChatID: alertsChat, EventID: d.EventID,
+		SessionID: d.SessionID, DecisionID: d.DecisionID,
 	})
-	return id
 }
 
 func (w *world) row(id int64) rows.TelegramMessage {
@@ -432,36 +379,9 @@ func (w *world) until(id int64, status string) {
 	w.eventually(func() bool { got = w.status(id); return got == status })
 }
 
-func (w *world) milestones(ids ...string) (evidence string) {
+func (w *world) touches(item string) string {
 	w.t.Helper()
-	due := w.clock.Now()
-	w.inTx(func(ctx context.Context, tx store.Tx) error {
-		for _, id := range ids {
-			if err := eventsdb.AddWatch(ctx, tx, rows.Watch{
-				WatchID: id, EventID: "E1", Kind: "MILESTONE", Origin: "ANALYST", Text: id, DueAt: &due,
-				ExpiresAt: due.Add(time.Hour), Status: "CONFIRMED", FiredAt: &due, CreatedAt: due,
-			}); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-	return told(ids...)
-}
-
-func told(watchIDs ...string) (evidence string) {
-	raw, _ := json.Marshal(map[string]any{"milestone_watch_ids": watchIDs})
-	return string(raw)
-}
-
-func (w *world) consumed() string {
-	w.t.Helper()
-	return w.query(`SELECT watch_id FROM tank.watches WHERE consumed_at IS NOT NULL ORDER BY watch_id`)
-}
-
-func (w *world) touches(event string) string {
-	w.t.Helper()
-	return w.query(`SELECT jsonb_array_length(entities)::text FROM tank.events WHERE event_id = '` + event + `'`)
+	return w.query(`SELECT attempts::text FROM tank.items WHERE item_id = '` + item + `'`)
 }
 
 func refuse(status int) (int, string) { return status, `{"ok":false,"description":"secret text"}` }

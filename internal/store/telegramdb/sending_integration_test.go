@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"reflect"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -98,7 +97,7 @@ func TestNULInAKeyIsRemoved(t *testing.T) {
 	equal(t, row.DedupKey, "file:S1:c1")
 }
 
-func TestCrossingChangesOfOpsCardsDoNotDeadlock(t *testing.T) {
+func TestCrossingChangesOfItemMessagesDoNotDeadlock(t *testing.T) {
 	s := prepared(t)
 	touch(t, s, now, "I1", "I2", "I3")
 	var attempts atomic.Int32
@@ -128,34 +127,32 @@ func TestCrossingChangesOfOpsCardsDoNotDeadlock(t *testing.T) {
 
 func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 	s := prepared(t)
-	addCard(t, s, "E1", 1, rows.CardFull, false, 0)
-	ghost, bare, loose, poll := notice("k"), notice("k"), notice("k"), notice("k")
-	ghost.Kind, ghost.EventID, ghost.CardVersion = rows.TelegramCard, ptr("E1"), ptr(int32(7))
-	bare.Kind = rows.TelegramCard
-	loose.CardVersion = ptr(int32(1))
-	poll.Kind = "POLL"
-	empty := notice("k")
-	empty.Content = nil
-	for constraint, m := range map[string]rows.TelegramMessage{
-		"telegram_messages_card_ref_check": loose, "telegram_messages_kind_check": poll,
+	addAlert(t, s, "E1", "S1", "DEC-1", 0)
+	alert := func(change func(*rows.TelegramMessage)) rows.TelegramMessage {
+		m := rows.TelegramMessage{Kind: rows.TelegramAlert, DedupKey: "k", ChatID: alerts, EventID: ptr("E1"), DecisionID: ptr("DEC-2"), CreatedAt: now}
+		change(&m)
+		return m
+	}
+	poll, empty := notice("k"), notice("k")
+	poll.Kind, empty.Content = "POLL", nil
+	for _, c := range []struct {
+		kind, constraint string
+		message          rows.TelegramMessage
+	}{
+		{"CheckViolation", "telegram_messages_kind_check", poll},
+		{"CheckViolation", "telegram_messages_subject_check", empty},
+		{"CheckViolation", "telegram_messages_subject_check", alert(func(m *rows.TelegramMessage) { m.DecisionID = nil })},
+		{"CheckViolation", "telegram_messages_subject_check", alert(func(m *rows.TelegramMessage) { m.EventID = nil })},
+		{"ForeignKeyViolation", "telegram_messages_decision_id_fkey", alert(func(*rows.TelegramMessage) {})},
+		{"UniqueViolation", "telegram_messages_decision_idx", alert(func(m *rows.TelegramMessage) { m.DecisionID = ptr("DEC-1") })},
 	} {
-		refused(t, s, "CheckViolation", constraint, func(ctx context.Context, tx store.Tx) error {
-			_, _, err := telegramdb.Enqueue(ctx, tx, m)
+		refused(t, s, c.kind, c.constraint, func(ctx context.Context, tx store.Tx) error {
+			_, _, err := telegramdb.Enqueue(ctx, tx, c.message)
 			return err
 		})
 	}
-	for _, m := range []rows.TelegramMessage{bare, empty} {
-		refused(t, s, "CheckViolation", "telegram_messages_subject_check", func(ctx context.Context, tx store.Tx) error {
-			_, _, err := telegramdb.Enqueue(ctx, tx, m)
-			return err
-		})
-	}
-	refused(t, s, "ForeignKeyViolation", "telegram_messages_event_id_card_version_fkey", func(ctx context.Context, tx store.Tx) error {
-		_, _, err := telegramdb.Enqueue(ctx, tx, ghost)
-		return err
-	})
 	refused(t, s, "CheckViolation", "telegram_messages_delivered_check", func(ctx context.Context, tx store.Tx) error {
-		row, err := telegramdb.ByKey(ctx, tx, "card:E1:1")
+		row, err := telegramdb.ByKey(ctx, tx, rows.TelegramKeyAlert("DEC-1"))
 		must(t, err)
 		_, _, err = telegramdb.SetSent(ctx, tx, row.ID, 0, 1, now)
 		return err
@@ -169,7 +166,7 @@ func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 	}
 }
 
-func TestABurstOfChangesIsOneOpsCard(t *testing.T) {
+func TestABurstOfChangesIsOneItemMessage(t *testing.T) {
 	s := prepared(t)
 	touch(t, s, now, "I2", "I1", "I1", "nope")
 	for i := range 3 {
@@ -183,12 +180,12 @@ func TestABurstOfChangesIsOneOpsCard(t *testing.T) {
 	}
 	equal(t, dueKey(t, s, telegramdb.LaneOps, now.Add(delay-time.Microsecond)), "")
 	equal(t, due(t, s, telegramdb.LaneOps, now.Add(delay)).ItemID != nil, true)
-	equal(t, dueKey(t, s, telegramdb.LaneCards, now.Add(delay)), "")
+	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now.Add(delay)), "")
 	equal(t, dueKey(t, s, telegramdb.LaneRest, now.Add(delay)), "")
 	touch(t, s, now)
 }
 
-func TestItemsWithoutAnOpsCard(t *testing.T) {
+func TestItemsWithoutAnItemMessage(t *testing.T) {
 	s := prepared(t)
 	exec(t, s, "UPDATE tank.items SET status = 'BASELINE' WHERE item_id = 'I1'")
 	exec(t, s, "UPDATE tank.items SET status = 'EVIDENCE' WHERE item_id = 'I2'")
@@ -322,40 +319,6 @@ func TestAnswerPartsGoInOrderAndReplyToTheOneBefore(t *testing.T) {
 		t.Fatalf("%v", order)
 	}
 	equal(t, later < other, true)
-}
-
-func TestPartsOfAFindingAndOfAReportReplyToTheOneBefore(t *testing.T) {
-	s := prepared(t)
-	keyed := func(key func(part int) string, part int) rows.TelegramMessage {
-		m := answer(5, part, ptr("S1"))
-		m.DedupKey = key(part)
-		return m
-	}
-	for part := range 3 {
-		enqueue(t, s, keyed(func(part int) string { return rows.TelegramKeyFinding("S1", "call_1", part) }, part))
-	}
-	for part := range 2 {
-		enqueue(t, s, keyed(func(part int) string { return rows.TelegramKeyReport("E1", part) }, part))
-	}
-	var order []string
-	for message := int64(100); ; message++ {
-		row := due(t, s, telegramdb.LaneRest, now)
-		if row == nil {
-			break
-		}
-		equal(t, row.ReplyTo != nil, true)
-		if strings.HasSuffix(row.DedupKey, ":0") {
-			equal(t, *row.ReplyTo, int64(9005))
-		} else {
-			equal(t, *row.ReplyTo, message-1)
-		}
-		order = append(order, row.DedupKey)
-		sent(t, s, row.ID, message, 1, now)
-	}
-	want := []string{"finding:S1:call_1:0", "finding:S1:call_1:1", "finding:S1:call_1:2", "report:E1:0", "report:E1:1"}
-	if !reflect.DeepEqual(order, want) {
-		t.Fatalf("%v", order)
-	}
 }
 
 func TestAWaitingPartHoldsTheLaterOnesOnly(t *testing.T) {

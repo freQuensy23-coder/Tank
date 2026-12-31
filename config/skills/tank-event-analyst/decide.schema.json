@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decide",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "SEND",
+        "DO_NOT_SEND"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "One or two plain sentences for the operators. DO_NOT_SEND: which of the three questions has no clear yes, and why; when it is not new, the date and the link of the earlier publication. SEND: why all three are yes."
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 900,
+      "description": "Only with SEND. The whole message, plain text in English: what happened, how big it is in numbers, what to do, what is unknown. No link, no headings. Tank adds the link of source_url."
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000,
+      "description": "Only with SEND. The complete address of the primary source that you opened yourself. For a correction: the page that shows the error, or the source of the first alert."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "One sentence that says what the story is about, as you know it now. Tank uses it to recognise later articles on the same story. It is not shown to the reader."
+    },
+    "token_ids": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 10,
+      "items": {
+        "type": "string"
+      },
+      "description": "Registry keys of the tokens the story is about, such as uniswap:UNI. Null keeps the ones Tank already has."
+    },
+    "same_story_as": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Only with DO_NOT_SEND, when an open event of the brief or of list_open_events is the same real-world story: its event_key. This article goes to the session of that story, which decides about it. Other articles, decisions and dates of the present story stay where they are."
+    }
+  },
+  "required": [
+    "decision",
+    "reason",
+    "statement"
+  ],
+  "description": "Record your decision about the news of this turn. It is the last call of a turn about news: the turn ends with it. SEND puts `text` as one message into Tank Alerts. DO_NOT_SEND sends nothing to the reader; the reason is shown to the operators. In a turn about a reader's question it is used only to send a correction or an alert that the answer brought up, and the turn goes on."
+}

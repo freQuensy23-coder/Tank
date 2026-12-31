@@ -4,9 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"strconv"
-	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/workloop"
@@ -15,31 +13,26 @@ import (
 type InputKind string
 
 const (
-	NewItem            InputKind = "NEW_ITEM"
-	ItemAdded          InputKind = "ITEM_ADDED"
-	ConditionFired     InputKind = "CONDITION_FIRED"
-	Milestone          InputKind = "MILESTONE"
-	CallExpired        InputKind = "CALL_EXPIRED"
-	UserQuestion       InputKind = "USER_QUESTION"
-	CompletionReminder InputKind = "COMPLETION_REMINDER"
-	Research           InputKind = "RESEARCH"
-	ScheduleWake       InputKind = "SCHEDULE_WAKE"
+	NewItem      InputKind = "NEW_ITEM"
+	ItemAdded    InputKind = "ITEM_ADDED"
+	Milestone    InputKind = "MILESTONE"
+	UserQuestion InputKind = "USER_QUESTION"
+	Continue     InputKind = "CONTINUE"
 )
 
 const (
-	QuestionPriority   = rows.QuestionPriority
-	BackgroundPriority = rows.BackgroundPriority
-	WakePriority       = rows.WakePriority
-	ResearchPriority   = rows.ResearchPriority
+	WhyInterrupted = "INTERRUPTED"
+	WhyNoDecision  = "NO_DECISION"
+	WhyTimeLimit   = "TIME_LIMIT"
 )
 
-func Background(kind InputKind) bool { return kind == Research || kind == ScheduleWake }
+func News(kind InputKind) bool {
+	return kind == NewItem || kind == ItemAdded || kind == Milestone || kind == Continue
+}
 
 type Address struct {
-	NewSubject bool
-	EventID    string
-	SessionID  string
-	Question   bool
+	EventID, SessionID string
+	Question           bool
 }
 
 type Input struct {
@@ -47,14 +40,12 @@ type Input struct {
 	Kind     InputKind
 	Key      string
 	Priority int16
-	IfIdle   bool
 	Payload  json.RawMessage
 }
 
 type Posted struct {
 	SessionID string
 	Duplicate bool
-	Skipped   bool
 }
 
 type PostRefused struct {
@@ -66,10 +57,9 @@ func (e *PostRefused) ErrorKind() string { return "PostRefused" }
 
 type Sessions interface {
 	Post(ctx context.Context, tx store.Tx, in Input) (Posted, error)
-	PostItem(ctx context.Context, tx store.Tx, to Address, item rows.Item, kind InputKind, priority int16) (Posted, error)
+	PostItem(ctx context.Context, tx store.Tx, eventID string, item rows.Item, kind InputKind) (Posted, error)
+	HandOver(ctx context.Context, tx store.Tx, itemID, fromEventID, toEventID string, whole bool) error
 	EnsureOpen(ctx context.Context, tx store.Tx, eventID string) (sessionID string, err error)
-	Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID string, readings []string) error
-	BindEvent(ctx context.Context, tx store.Tx, sessionID, eventID string) error
 	Session(ctx context.Context, q store.Querier, sessionID string) (*rows.Session, error)
 	Folder(sessionID string) string
 	Wake()
@@ -83,8 +73,6 @@ type Answers interface {
 	Record(ctx context.Context, tx store.Tx, question int64, text string, ok bool) error
 	Message(ctx context.Context, question int64) (string, error)
 	Attachments(ctx context.Context, question int64) ([]Attachment, error)
-	Finding(ctx context.Context, tx store.Tx, call ToolCall, text string) (parts int, err error)
-	Report(ctx context.Context, tx store.Tx, call ToolCall, report record.Record) (parts int, err error)
 }
 
 type Attachment struct {
@@ -111,16 +99,6 @@ func KeyItem(itemID string, analysis int) string {
 	}
 	return "item:" + itemID
 }
-func KeyWatch(watchID string) string         { return "watch:" + watchID }
-func KeyWatchMissed(watchID string) string   { return "watch:" + watchID + ":missed" }
-func KeyMerge(absorbedEventID string) string { return "merge:" + absorbedEventID }
+func KeyMilestone(milestoneID string) string { return "milestone:" + milestoneID }
 func KeyQuestion(telegramID int64) string    { return "telegram:" + strconv.FormatInt(telegramID, 10) }
-func KeyReminder(n int) string               { return "reminder:" + strconv.Itoa(n) }
-func KeyResearch(eventID string) string      { return "research:" + eventID }
-func KeyResearchResumed(eventID string, endedInput int64) string {
-	return KeyResearch(eventID) + ":" + strconv.FormatInt(endedInput, 10)
-}
-func KeyScheduleWakes(watchID string) string { return "wake:" + watchID + ":" }
-func KeyScheduleWake(watchID string, tick time.Time) string {
-	return KeyScheduleWakes(watchID) + tick.UTC().Format("20060102T1504")
-}
+func KeyContinue(endedInput int64) string    { return "continue:" + strconv.FormatInt(endedInput, 10) }

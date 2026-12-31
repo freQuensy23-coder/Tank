@@ -43,10 +43,10 @@ func TestSheetsAreWrittenAndReadBack(t *testing.T) {
 	s, ctx := prepared(t), testkit.Context(t)
 	imported := rows.Sheet{
 		TokenID: "aave", Revision: ptr(int32(7)), BaseRevision: 6, Status: rows.SheetApproved, Markdown: "# v\x007", Reason: ptr("im\x00port"),
-		EventID: ptr("E1"), FactIDs: []string{"R1\x00.1"}, CreatedAt: now, DecidedAt: &now, DecidedBy: ptr(int64(42)),
+		EventID: ptr("E1"), EvidenceURLs: []string{"https://a\x00/1"}, CreatedAt: now, DecidedAt: &now, DecidedBy: ptr(int64(42)),
 	}
 	imported.SheetID = addSheet(t, s, imported)
-	imported.Markdown, imported.Reason, imported.FactIDs = "# v7", ptr("import"), []string{"R1.1"}
+	imported.Markdown, imported.Reason, imported.EvidenceURLs = "# v7", ptr("import"), []string{"https://a/1"}
 	current, err := telegramdb.CurrentSheet(ctx, s, "aave")
 	must(t, err)
 	if !reflect.DeepEqual(*current, imported) {
@@ -54,7 +54,7 @@ func TestSheetsAreWrittenAndReadBack(t *testing.T) {
 	}
 	next, err := decide(t, s, propose(t, s, "aave", 7, "# v8"), rows.SheetApproved)
 	must(t, err)
-	if *next.Revision != 8 || next.Status != rows.SheetApproved || *next.DecidedBy != 42 || !next.DecidedAt.Equal(now) || len(next.FactIDs) != 0 {
+	if *next.Revision != 8 || next.Status != rows.SheetApproved || *next.DecidedBy != 42 || !next.DecidedAt.Equal(now) || len(next.EvidenceURLs) != 0 {
 		t.Fatalf("%+v", next)
 	}
 	propose(t, s, "aave", 8, "# waits")

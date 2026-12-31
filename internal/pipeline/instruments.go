@@ -10,10 +10,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
-const (
-	releaseSource    = "S25"
-	instrumentSource = "S14"
-)
+const instrumentSource = "S14"
 
 func Repository(feed string) string {
 	feed = strings.NewReplacer("\t", "", "\r", "", "\n", "").Replace(
@@ -72,24 +69,12 @@ func InstrumentAssets(sourceID, text string) []string {
 	return slices.Compact(assets)
 }
 
-type relation struct {
-	repository string
-	assets     []string
+func assetsOf(item rows.Item) []string {
+	if assets := record.Strings(item.Meta, items.MetaAssets); len(assets) > 0 {
+		return assets
+	}
+	if item.Body == nil {
+		return nil
+	}
+	return InstrumentAssets(item.SourceID, *item.Body)
 }
-
-func relationOf(item rows.Item) relation {
-	var found relation
-	if item.Meta != nil {
-		found.repository = record.Str(item.Meta, items.MetaRepository)
-		found.assets = record.Strings(item.Meta, items.MetaAssets)
-	}
-	if found.repository == "" && item.SourceID == releaseSource && item.Feed != nil {
-		found.repository = Repository(*item.Feed)
-	}
-	if len(found.assets) == 0 && item.Body != nil {
-		found.assets = InstrumentAssets(item.SourceID, *item.Body)
-	}
-	return found
-}
-
-func (r relation) empty() bool { return r.repository == "" && len(r.assets) == 0 }

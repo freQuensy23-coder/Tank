@@ -26,7 +26,7 @@ func TestACapturedSearchGivesItsResultsAgain(t *testing.T) {
 		asked(2, "2020-03-01T12:01:10Z", "nothing", "OK", record.Record{
 			"items": []any{}, "search": record.Record{
 				"provider": "firecrawl", "error": "NO_RESULTS", "message": "No results", "attempts": 1, "retryable": true,
-				"verification": "UNCONFIRMED", "certainty": "MEDIUM",
+				"verification": "UNCONFIRMED",
 			},
 		}),
 		asked(3, "2020-03-01T12:01:20Z", "broken", "ERROR", record.Record{"ok": false, "error": record.Record{
@@ -48,7 +48,7 @@ func TestACapturedSearchGivesItsResultsAgain(t *testing.T) {
 	same(t, answers, []any{
 		"One https://x.io/1 First text", "Two https://x.io/2 Second text",
 		`OK {"attempts": 2, "billing_basis": "FIRECRAWL_CREDITS", "provider": "firecrawl"}`,
-		`OK {"search": {"attempts": 1, "certainty": "MEDIUM", "error": "NO_RESULTS", "message": "No results", ` +
+		`OK {"search": {"attempts": 1, "error": "NO_RESULTS", "message": "No results", ` +
 			`"provider": "firecrawl", "retryable": true, "verification": "UNCONFIRMED"}}`,
 		`ERROR {"error": {"category": "SEARCH", "reason": "The search provider is unavailable", "type": "SearchError"}, "ok": false}`,
 	})

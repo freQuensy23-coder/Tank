@@ -17,25 +17,27 @@
       "maxLength": 240,
       "description": "One sentence explaining which verified event requires these updates."
     },
-    "claim_ids": {
+    "evidence_urls": {
       "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
       "items": {
         "type": "string"
       },
-      "description": "Accepted verified claim IDs from the current event."
+      "description": "Addresses of the primary sources that you read."
     },
-    "user_requested_expansion": {
+    "reader_requested_expansion": {
       "type": [
         "boolean",
         "null"
       ],
-      "description": "True only when the user explicitly asks to add material in a follow-up."
+      "description": "True only when the reader explicitly asks to add material in a follow-up."
     }
   },
   "required": [
     "token_id",
     "updated_markdown",
     "reason",
-    "claim_ids"
+    "evidence_urls"
   ]
 }

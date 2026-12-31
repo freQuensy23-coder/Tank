@@ -26,20 +26,20 @@ func inside(value any, path ...any) any {
 	return value
 }
 
-func TestTheReviewCommandsPageThroughCardsAndPickOneVersion(t *testing.T) {
+func TestTheReviewCommandPagesThroughDecisions(t *testing.T) {
 	w := newSharedWorld(t)
-	w.exec(`INSERT INTO events (event_id, statement, token_ids, entities, lifecycle, stage, stage_verified, certainty,
-known_at, last_news_at) SELECT id, 'Fee switch', '{uniswap:UNI}', '[]', 'OPEN', 'LIVE', true, 'HIGH', '2026-12-01', '2026-12-01'
-FROM unnest(ARRAY['EVT-1', 'EVT-2']) id`)
-	w.exec(`INSERT INTO cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-SELECT id, version, 'UPDATE', 'MAJOR', '{uniswap:UNI}', '{}', '{}', '{}', false, 'b', '2026-12-01 10:00:00.123456+00'
-FROM unnest(ARRAY['EVT-1', 'EVT-2']) id, generate_series(1, 2) version`)
+	w.exec(`INSERT INTO events (event_id, statement, token_ids, lifecycle, known_at, last_news_at)
+SELECT id, 'Fee switch', '{uniswap:UNI}', 'OPEN', '2026-12-01', '2026-12-01' FROM unnest(ARRAY['EVT-1', 'EVT-2']) id`)
+	w.exec(`INSERT INTO agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+SELECT 'SES-' || n, 'EVT-' || n, 'OPEN', '2026-12-01', '2026-12-01', '{}', 'm', 'p' FROM generate_series(1, 2) n`)
+	w.exec(`INSERT INTO decisions (decision_id, event_id, session_id, news_key, send, text, reason, model, prompt_version, build, created_at)
+SELECT 'DEC-' || s || n, 'EVT-' || s, 'SES-' || s, 'item:' || n, n = 1, CASE n WHEN 1 THEN 'Fees are on' END, 'why', 'm', 'p', 'b',
+  '2026-12-01 10:00:00.123456+00' FROM generate_series(1, 2) s, generate_series(1, 2) n`)
 	var seen []string
 	args := []string{"review", "list", "--limit", "1"}
-	for range 4 {
+	for range 5 {
 		shown := w.told(0, args...)
-		card := inside(shown, "cards", 0)
-		seen = append(seen, fmt.Sprint(inside(card, "event_id"), ":", inside(card, "version")))
+		seen = append(seen, fmt.Sprint(inside(shown, "decisions", 0, "decision_id")))
 		next := inside(shown, "pagination", "next_after")
 		if next == nil {
 			break
@@ -48,13 +48,12 @@ FROM unnest(ARRAY['EVT-1', 'EVT-2']) id, generate_series(1, 2) version`)
 		must(t, err)
 		args = []string{"review", "list", "--limit", "1", "--after", string(after)}
 	}
-	slices.Sort(seen)
-	if !slices.Equal(seen, []string{"EVT-1:1", "EVT-1:2", "EVT-2:1", "EVT-2:2"}) {
+	if !slices.Equal(seen, []string{"DEC-11", "DEC-12", "DEC-21", "DEC-22"}) {
 		t.Errorf("pages: %v", seen)
 	}
-	one := w.told(0, "review", "show", "EVT-1", "--version", "2")
-	if versions, _ := inside(one, "versions").([]any); len(versions) != 1 || inside(versions, 0, "card", "version") != 2.0 {
-		t.Errorf("version 2: %v", one)
+	sent := w.told(0, "review", "list", "--event-id", "EVT-2", "--sent")
+	if all, _ := inside(sent, "decisions").([]any); len(all) != 1 || inside(all, 0, "text") != "Fees are on" {
+		t.Errorf("the sent decisions of EVT-2: %v", sent)
 	}
 	w.sound()
 }

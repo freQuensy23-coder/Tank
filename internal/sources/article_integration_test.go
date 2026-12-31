@@ -180,7 +180,7 @@ func TestAnArticleThatNeverOpensEndsWithOneCard(t *testing.T) {
 func TestAnArticleInAFastWindowIsTriedAgainSoon(t *testing.T) {
 	w := newWorld(t, releases())
 	w.discover("S08", "/press-releases", links(release1))
-	w.exec(`UPDATE tank.feeds SET fast_until = $1`, w.clock.Now().Add(time.Hour))
+	w.date("S08", time.Minute)
 	w.readArticles()
 	id := "https://www.dtcc.com" + release1
 	if at := w.item(id).NextAttemptAt; !at.Equal(w.clock.Now().Add(15 * time.Second)) {

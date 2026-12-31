@@ -28,7 +28,7 @@ type WindowState struct {
 	Features    Features
 }
 
-func Measure(in flow.Input, outcome bool) (Measured, error) {
+func Measure(in flow.Input) (Measured, error) {
 	start, usable := in.Snapshot.Start()
 	if !usable {
 		return Measured{}, fault.Value("anchor must precede cutoff")
@@ -40,7 +40,7 @@ func Measure(in flow.Input, outcome bool) (Measured, error) {
 	}
 	m.Relative, err = relative.Compute(in.Params, relative.Scope{
 		Snapshot: in.Snapshot, Registry: model.NewRegistry(in.Snapshot), Evidence: in.Evidence.Relative,
-		Start: start, End: m.End, Outcome: outcome,
+		Start: start, End: m.End, Outcome: true,
 	})
 	return m, err
 }

@@ -134,6 +134,7 @@ type world struct {
 	asked    int
 
 	outputs   string
+	requests  strings.Builder
 	replaying bool
 	sites     []string
 	live      http.HandlerFunc
@@ -383,10 +384,7 @@ func (w *world) sending(body string) string {
 	if strings.Contains(body, finalAnswer) {
 		return "answer"
 	}
-	if strings.Contains(body, researchVerdict) {
-		return "report"
-	}
-	return "card"
+	return "alert"
 }
 
 func (w *world) nextUpdates(ctx context.Context, offset int64) string {
@@ -423,7 +421,7 @@ func (w *world) replyIn(chat, to int64, text string) {
 	id := int64(100 + len(w.updates))
 	w.updates = append(w.updates, object{"update_id": id, "message": object{
 		"message_id": 9000 + id, "date": 1, "chat": object{"id": chat}, "from": object{"id": 9}, "text": text,
-		"reply_to_message": object{"message_id": to, "from": object{"id": botID}, "text": "card"},
+		"reply_to_message": object{"message_id": to, "from": object{"id": botID}, "text": "alert"},
 	}})
 }
 

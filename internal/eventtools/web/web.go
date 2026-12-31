@@ -134,7 +134,7 @@ func (f found) answer(views []any) record.Record {
 	if e := f.nothing; e != nil {
 		return record.Record{"items": []any{}, "search": record.Record{
 			"provider": websearch.Provider, "error": e.Code, "message": e.Text, "attempts": e.Attempts,
-			"retryable": e.CanRetry, "verification": "UNCONFIRMED", "certainty": "MEDIUM",
+			"retryable": e.CanRetry, "verification": "UNCONFIRMED",
 		}}
 	}
 	return record.Record{

@@ -77,110 +77,7 @@
    1767226200000
   ],
   "Model turns": [
-   1,
-   1
-  ]
- },
- "tank-pipeline 5 Session start to first sent card": {
-  "Time": [
-   1767225600000
-  ],
-  "Median": [
-   200
-  ],
-  "P95": [
-   200
-  ],
-  "Sessions": [
-   1
-  ]
- },
- "tank-pipeline 35 Cards · delivery": {
-  "Evidence": [
-   "Created in range",
-   "Created · FAILED",
-   "Created · NO MESSAGE",
-   "Created · SENT",
-   "Sent in range",
-   "Sent · without a session"
-  ],
-  "Cards": [
-   5,
-   1,
-   1,
    3,
-   3,
-   1
-  ]
- },
- "tank-pipeline 36 Publication decisions · calls in range": {
-  "Outcome": [
-   "All publication calls",
-   "NOT PUBLISHED",
-   "NOT PUBLISHED",
-   "PUBLISHED",
-   "REFUSED",
-   "Unknown"
-  ],
-  "Recorded reason": [
-   null,
-   "BELOW_MAJOR",
-   "LOW_CLASS",
-   "FIRST_CARD",
-   "Unknown / unclassified",
-   "Unknown / unclassified"
-  ],
-  "Calls": [
-   5,
-   1,
-   1,
-   1,
-   1,
-   1
-  ]
- },
- "tank-pipeline 6 Watches of the analyst · current state": {
-  "Kind": [
-   "METRIC",
-   "METRIC",
-   "MILESTONE",
-   "MILESTONE",
-   "REVIEW"
-  ],
-  "Current state": [
-   "ARMED",
-   "FIRED",
-   "CONFIRMED",
-   "EXPIRED",
-   "FIRED"
-  ],
-  "Watches": [
-   1,
-   1,
-   1,
-   1,
-   1
-  ]
- },
- "tank-pipeline 7 Fired watches of the analyst · by kind": {
-  "Kind": [
-   "METRIC",
-   "REVIEW"
-  ],
-  "Fired watches": [
-   1,
-   1
-  ]
- },
- "tank-pipeline 8 Milestones of the analyst · by creation time": {
-  "Current state": [
-   "All states",
-   "CONFIRMED",
-   "EXPIRED"
-  ],
-  "Milestones": [
-   2,
-   1,
    1
   ]
  },
@@ -188,28 +85,109 @@
   "Current outcome": [
    "Execution error",
    "Idle or finished",
-   "INCOMPLETE",
-   "Pending / running"
+   "Pending / running",
+   "RETENTION"
   ],
   "Sessions": [
    2,
    1,
-   1,
-   3
+   3,
+   1
   ]
  },
- "tank-pipeline 33 Session start to first importance grade": {
+ "tank-pipeline 5 Decisions per hour · sent and not sent": {
   "Time": [
    1767225600000
   ],
+  "Sent": [
+   3
+  ],
+  "Not sent": [
+   2
+  ]
+ },
+ "tank-pipeline 6 Article to decision": {
+  "Time": [
+   1767225600000,
+   1767226200000
+  ],
   "Median": [
-   120
+   3,
+   8
+  ],
+  "P90": [
+   3,
+   8.8
+  ],
+  "Articles": [
+   1,
+   2
+  ]
+ },
+ "tank-pipeline 7 Routing to the start of the research": {
+  "Time": [
+   1767225600000,
+   1767226200000
+  ],
+  "Median": [
+   3,
+   0.5
   ],
   "P95": [
-   174
+   3.9,
+   0.5
   ],
-  "Sessions": [
+  "Still waiting": [
+   0,
    2
+  ]
+ },
+ "tank-pipeline 8 Articles without a decision": {
+  "State": [
+   "Failed · SESSION_FAILED",
+   "Waiting or in work"
+  ],
+  "Articles": [
+   1,
+   2
+  ],
+  "Oldest": [
+   1767225900000,
+   1767222000000
+  ]
+ },
+ "tank-pipeline 9 Alerts · delivery": {
+  "Delivery": [
+   "All alerts",
+   "FAILED",
+   "PENDING",
+   "SENT"
+  ],
+  "Alerts": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "Last sent": [
+   1767226100000,
+   null,
+   null,
+   1767226100000
+  ]
+ },
+ "tank-pipeline 10 Armed dates": {
+  "Due": [
+   1768867200000,
+   1769904000000
+  ],
+  "Date": [
+   "unlock",
+   "vote ends"
+  ],
+  "Story": [
+   "e2",
+   "e1"
   ]
  },
  "tank-queue 1 Waiting now": {
@@ -224,7 +202,7 @@
  },
  "tank-queue 3 Scheduled for later": {
   "work": [
-   3
+   4
   ]
  },
  "tank-queue 5 Work by kind": {
@@ -250,7 +228,7 @@
    1,
    1,
    0,
-   1
+   2
   ]
  },
  "tank-queue 6 Failed and expired work": {
@@ -263,7 +241,7 @@
    null
   ],
   "Failed": [
-   2,
+   3,
    2
   ]
  },
@@ -276,13 +254,13 @@
   ],
   "outcome": [
    "Failed",
-   "Expired",
    "Failed",
+   "Expired",
    "Failed"
   ],
   "failures": [
    2,
-   1,
+   2,
    1,
    1
   ]

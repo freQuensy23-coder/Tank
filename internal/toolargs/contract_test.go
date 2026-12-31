@@ -12,38 +12,23 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
 )
 
-const (
-	reminder = "/workspace/token-context/ holds a read-only <token_id>.md file for each token. " +
-		"In the research of an event read the files of the affected tokens first; the fast step of a new source needs none."
-	recordedReminder = "Could you please read the markdown file for the token in this folder after work? " +
-		"/workspace/token-context/ — each affected token has a read-only <token_id>.md file. " +
-		"Read it after determining which tokens are affected, before final assessment."
-)
-
-func asRecorded(result func(tool string, value any) (string, error)) func(string, any) (string, error) {
-	return func(tool string, value any) (string, error) {
-		shown, err := result(tool, value)
-		return strings.ReplaceAll(shown, reminder, recordedReminder), err
-	}
-}
-
 func TestParity_ModelContext_result(t *testing.T) {
 	c := contract(t)
 	golden.Run(t, "testdata/golden/results.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"unknown_result": recorded(asRecorded(c.Result)),
+		"unknown_result": recorded(c.Result),
 	}, golden.CompareOptions{})
 }
 
-func TestSchemasKeepTheOrderAndLeaveOutTheRemovedTool(t *testing.T) {
+func TestSchemasKeepTheOrderOfTheToolList(t *testing.T) {
 	schemas, err := contract(t).Schemas()
-	if err != nil || len(schemas) != 20 {
+	if err != nil || len(schemas) != 13 {
 		t.Fatalf("got %d tools, %v", len(schemas), err)
 	}
 	source := string(files(t)[toolsFile])
 	last := 0
 	for _, schema := range schemas {
 		at := strings.Index(source, `"name": "`+schema.Name+`"`)
-		if at < last || schema.Description == "" || schema.Name == "propose_pattern" {
+		if at < last || schema.Description == "" {
 			t.Errorf("%s is out of place", schema.Name)
 		}
 		last = at
@@ -54,24 +39,6 @@ func TestSchemasKeepTheOrderAndLeaveOutTheRemovedTool(t *testing.T) {
 		if _, ok := decoded.(record.Object).Get("properties"); !ok {
 			t.Errorf("%s has no properties", schema.Name)
 		}
-	}
-}
-
-func TestSkeletonTakesFixedValues(t *testing.T) {
-	c := contract(t)
-	skeleton, err := c.Skeleton("schedule_milestone", record.Record{"milestone": "Vote", "zeta": 1, "alpha": 2})
-	if err != nil {
-		t.Fatal(err)
-	}
-	out, err := record.Dumps(skeleton, record.Style{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(out), `"milestone": "Vote"`) || !strings.HasSuffix(string(out), `"alpha": 2, "zeta": 1}`) {
-		t.Errorf("got %s", out)
-	}
-	if _, err := c.Skeleton("propose_pattern", nil); err == nil || err.Error() != "propose_pattern is not a tool of this agent" {
-		t.Errorf("got %v", err)
 	}
 }
 

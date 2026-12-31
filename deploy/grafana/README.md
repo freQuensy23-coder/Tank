@@ -4,7 +4,7 @@
 
 Run **Deploy** on `main`. No Grafana password, separate database, manual SQL or post-deploy command is required. The action ships the selected commit's Compose files, SQL, provisioning and dashboards. The PostgreSQL image admits the two Grafana logins only from `172.30.60.11` on `tank-net` using SCRAM. The first rollout replaces the Postgres container to load that rule; it preserves `pg-data`.
 
-Tank applies its migrations first. Deploy waits for the baseline of the schema `tank`, bootstraps the roles and schemas, refreshes the metric views in a transaction, then starts the pinned Grafana image. Before marking a release deployed it verifies the configured PostgreSQL reader's datasource health and both provisioned dashboards in the **Tank** folder through authenticated HTTP. Those API endpoints must deny anonymous access.
+Tank applies its migrations first. Deploy waits for the baseline of the schema `tank`, bootstraps the roles and schemas, replaces all metric views in one transaction, then starts the pinned Grafana image. Before marking a release deployed it verifies the configured PostgreSQL reader's datasource health and both provisioned dashboards in the **Tank** folder through authenticated HTTP. Those API endpoints must deny anonymous access.
 
 ### Browser access
 
@@ -40,10 +40,10 @@ The [HEL recipe](staging/hel/README.md) serves both dashboards to named Viewers 
 
 ## What the views read
 
-`queue-views.sql` and `pipeline-views.sql` define eight views in `tank_metrics` on the tables of the schema `tank`: `work_now`, `work_failed`, `feed_health`, `sessions`, `model_turns`, `analyst_watches`, `card_activity` and `publish_calls`. The log of `tank` has one line for each read of a feed.
+`queue-views.sql` and `pipeline-views.sql` define nine views in `tank_metrics` on the tables of the schema `tank`: `work_now`, `work_failed`, `feed_health`, `sessions`, `model_turns`, `research_waits`, `decisions`, `undecided_articles` and `milestones`. `install-views.sql` first drops every view of `tank_metrics`, so a view that is not in these files does not stay. The release before this one replaces views in place, and a rollback to it works only while `sessions` has exactly the columns `opened_at`, `status`, `status_reason` and `outcome`, in this order. The log of `tank` has one line for each read of a feed.
 
 ## Local verification
 
-Run `bash deploy/grafana/verify.sh` with a local Docker daemon, Compose, Python 3 and OpenSSL while the subnet `172.30.60.0/24` is free. It starts PostgreSQL from `deploy/postgres` and Grafana under a random project name, loads the schema and `tests/grafana/seed.sql`, runs the query of every panel through Grafana and compares the rows with `tests/grafana/panels.json`, checks that the reader sees nothing but the views, and removes everything. After a deliberate change of a panel run it with `--write` and review the difference of `panels.json`.
+Run `bash deploy/grafana/verify.sh` with a local Docker daemon, Compose, Python 3 and OpenSSL while the subnet `172.30.60.0/24` is free. It starts PostgreSQL from `deploy/postgres` and Grafana under a random project name, loads the schema and `tests/grafana/seed.sql`, runs the query of every panel through Grafana and compares the rows with `tests/grafana/panels.json`, checks that the views in the database are those of the files and that the reader sees nothing else, and removes everything. After a deliberate change of a panel run it with `--write` and review the difference of `panels.json`.
 
 `python3 tests/grafana/shared-nginx/edge-run.py` checks HTTPS through the shared nginx with a real certificate exchange against a local test authority, a Viewer's login and both dashboards. `tools/ci/rehearsal` replaces, rolls back and restores Grafana together with the whole release.

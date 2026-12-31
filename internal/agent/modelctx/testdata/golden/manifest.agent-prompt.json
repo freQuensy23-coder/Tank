@@ -6,12 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "messages.jsonl.gz": {
-      "cases": 54,
-      "sha256": "aa8766e40fa5e3bc2df4472b3b1a9b3900b35d02f0c65d630f4e7b562365f03d"
-    },
-    "reminders.jsonl.gz": {
-      "cases": 13,
-      "sha256": "0ecb353e7f318d40c4685cc91f03357fea948d59f8348c68e744d7b4816d95f2"
+      "cases": 44,
+      "sha256": "88dacd6239787817d6c16481982c1d95121209cd5ffd9e9f7352f3537000b049"
     }
   }
 }

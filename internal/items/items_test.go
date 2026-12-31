@@ -90,21 +90,19 @@ func TestViewHidesWhatOnlyTankUses(t *testing.T) {
 
 func TestViewShowsTheResultOfEarlierWork(t *testing.T) {
 	for _, c := range []struct {
-		status   rows.ItemStatus
-		outcome  *string
-		decision any
-		reason   any
+		status  rows.ItemStatus
+		outcome *string
+		reason  any
 	}{
-		{rows.ItemDone, text("NO_EVENT: advertising"), "NO_EVENT", "advertising"},
-		{rows.ItemDone, text("SESSION_FAILED"), nil, nil},
-		{rows.ItemFailed, text("AGENT_INCOMPLETE"), nil, "AGENT_INCOMPLETE"},
-		{rows.ItemFailed, text("SESSION_FAILED"), nil, "SESSION_FAILED"},
-		{rows.ItemFailed, text("ReadTimeout"), nil, nil},
-		{rows.ItemDone, nil, nil, nil},
+		{rows.ItemDone, text("SESSION_FAILED"), nil},
+		{rows.ItemFailed, text("AGENT_INCOMPLETE"), "AGENT_INCOMPLETE"},
+		{rows.ItemFailed, text("SESSION_FAILED"), "SESSION_FAILED"},
+		{rows.ItemFailed, text("ReadTimeout"), nil},
+		{rows.ItemDone, nil, nil},
 	} {
 		view := View(rows.Item{SourceID: "S01", Status: c.status, Outcome: c.outcome, Route: &rows.Route{Reanalysis: 2}})
-		if view["extraction_decision"] != c.decision || view["extraction_reason"] != c.reason {
-			t.Errorf("%s %v: %v %v", c.status, c.outcome, view["extraction_decision"], view["extraction_reason"])
+		if view["extraction_reason"] != c.reason {
+			t.Errorf("%s %v: %v", c.status, c.outcome, view["extraction_reason"])
 		}
 		if n, _ := record.Int(view, "reanalysis_attempt"); n != 2 {
 			t.Error("the number of the analysis is missing")

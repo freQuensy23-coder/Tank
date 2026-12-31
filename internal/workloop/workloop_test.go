@@ -42,7 +42,6 @@ type table struct {
 	askedBusy [][]string
 	started   []string
 	failures  []failure
-	postponed []time.Time
 	running   int
 	most      int
 }
@@ -119,19 +118,6 @@ func (s *table) Do(ctx context.Context, id string) workloop.Outcome {
 	}
 	s.drop(id)
 	return workloop.Done()
-}
-
-func (s *table) Later(ctx context.Context, id string, at time.Time) error {
-	if s.record != nil {
-		if err := s.record(ctx); err != nil {
-			return err
-		}
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.postponed = append(s.postponed, at)
-	s.find(id).due = at
-	return nil
 }
 
 func (s *table) Fail(ctx context.Context, id, class string, final bool, after time.Duration) error {
@@ -373,32 +359,9 @@ func TestADeadlineCostsAnAttempt(t *testing.T) {
 	})
 }
 
-func TestLaterCostsNoAttempt(t *testing.T) {
-	bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
-		s := newTable("a")
-		until := time.Now().Add(30 * time.Second)
-		s.work = func(context.Context, string) workloop.Outcome {
-			if time.Now().Before(until) {
-				return workloop.Later(time.Now().Add(15 * time.Second))
-			}
-			s.drop("a")
-			return workloop.Done()
-		}
-		l, _ := newLoop(1)
-		run(ctx, l, s)
-		time.Sleep(time.Minute)
-		synctest.Wait()
-		started, failures, waiting := s.snapshot()
-		if len(started) != 3 || len(failures) != 0 || waiting != 0 || len(s.postponed) != 2 {
-			t.Fatalf("%v %v %v", started, failures, s.postponed)
-		}
-	})
-}
-
 func TestCancellationLeavesTheRowAsItWas(t *testing.T) {
 	for name, outcome := range map[string]workloop.Outcome{
 		"retry":   workloop.Retry(context.Canceled),
-		"later":   workloop.Later(time.Now()),
 		"give up": workloop.GiveUp("CancelledError"),
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -422,8 +385,8 @@ func TestCancellationLeavesTheRowAsItWas(t *testing.T) {
 				time.Sleep(time.Second)
 				ended(t, done, context.Canceled)
 				started, failures, waiting := s.snapshot()
-				if len(started) != 1 || len(failures) != 0 || waiting != 2 || len(s.postponed) != 0 || s.find("a").attempts != 0 || out.Len() != 0 {
-					t.Fatalf("%v %v %v %s", started, failures, s.postponed, out)
+				if len(started) != 1 || len(failures) != 0 || waiting != 2 || s.find("a").attempts != 0 || out.Len() != 0 {
+					t.Fatalf("%v %v %v %s", started, failures, waiting, out)
 				}
 			})
 		})
@@ -431,48 +394,41 @@ func TestCancellationLeavesTheRowAsItWas(t *testing.T) {
 }
 
 func TestAFailedRecordingIsRepeatedAndTheWorkIsNot(t *testing.T) {
-	for name, outcome := range map[string]workloop.Outcome{
-		"fail":  workloop.Retry(fault.Runtime("x")),
-		"later": workloop.Later(time.Now().Add(1000 * time.Hour)),
-	} {
-		t.Run(name, func(t *testing.T) {
-			bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
-				s := newTable("a")
-				s.work = func(context.Context, string) workloop.Outcome { return outcome }
-				var tries []time.Time
-				s.record = func(context.Context) error {
-					tries = append(tries, time.Now())
-					switch len(tries) {
-					case 1, 2:
-						return errors.New("database away: secret")
-					case 3:
-						panic("secret")
-					}
-					return nil
-				}
-				l, out := newLoop(2)
-				run(ctx, l, s)
-				for range 3 {
-					synctest.Wait()
-					if !reflect.DeepEqual(l.Busy(), []string{"a"}) || l.Idle() {
-						t.Fatal("the row was released before its outcome was recorded")
-					}
-					time.Sleep(time.Second)
-				}
-				synctest.Wait()
-				started, failures, _ := s.snapshot()
-				if len(started) != 1 || len(failures)+len(s.postponed) != 1 || len(tries) != 4 || len(l.Busy()) != 0 {
-					t.Fatalf("%v %v %v %v", started, failures, s.postponed, tries)
-				}
-				if tries[3].Sub(tries[0]) != 3*time.Second {
-					t.Fatalf("recorded at %v", tries)
-				}
-				if strings.Contains(out.String(), "secret") || strings.Count(out.String(), "cannot record the outcome") != 3 {
-					t.Fatalf("%s", out)
-				}
-			})
-		})
-	}
+	bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
+		s := newTable("a")
+		s.work = func(context.Context, string) workloop.Outcome { return workloop.Retry(fault.Runtime("x")) }
+		var tries []time.Time
+		s.record = func(context.Context) error {
+			tries = append(tries, time.Now())
+			switch len(tries) {
+			case 1, 2:
+				return errors.New("database away: secret")
+			case 3:
+				panic("secret")
+			}
+			return nil
+		}
+		l, out := newLoop(2)
+		run(ctx, l, s)
+		for range 3 {
+			synctest.Wait()
+			if !reflect.DeepEqual(l.Busy(), []string{"a"}) || l.Idle() {
+				t.Fatal("the row was released before its outcome was recorded")
+			}
+			time.Sleep(time.Second)
+		}
+		synctest.Wait()
+		started, failures, _ := s.snapshot()
+		if len(started) != 1 || len(failures) != 1 || len(tries) != 4 || len(l.Busy()) != 0 {
+			t.Fatalf("%v %v %v", started, failures, tries)
+		}
+		if tries[3].Sub(tries[0]) != 3*time.Second {
+			t.Fatalf("recorded at %v", tries)
+		}
+		if strings.Contains(out.String(), "secret") || strings.Count(out.String(), "cannot record the outcome") != 3 {
+			t.Fatalf("%s", out)
+		}
+	})
 }
 
 func TestARecordingSurvivesTheStopForTenSeconds(t *testing.T) {
@@ -779,8 +735,6 @@ func (s *fakeSource) Do(context.Context, int) workloop.Outcome {
 	}
 	return workloop.Retry(errors.New("x"))
 }
-
-func (s *fakeSource) Later(context.Context, int, time.Time) error { return nil }
 
 func (s *fakeSource) Fail(context.Context, int, string, bool, time.Duration) error {
 	s.mu.Lock()

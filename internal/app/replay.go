@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	replayAlertsChat = -1
-	replayOpsChat    = -2
+	fakeAlertsChat = -1
+	fakeOpsChat    = -2
 )
 
 func (a *App) Replay(ctx context.Context, c *replay.Case, mode replay.Mode, databaseURL string) (*replay.Report, error) {
@@ -39,7 +39,7 @@ func (a *App) replayServices(ctx context.Context, r *replay.World) (*replay.Serv
 	}
 	w := &world{
 		gen: r.Gen, store: r.Store, clickhouse: r.ClickHouse, clock: r.Clock, ids: r.IDs, log: r.Log, secrets: a.Secrets,
-		chats: Chats{Alerts: replayAlertsChat, Ops: replayOpsChat}, capture: r.Capture, classifier: r.Classifier,
+		chats: Chats{Alerts: fakeAlertsChat, Ops: fakeOpsChat}, capture: r.Capture, classifier: r.Classifier,
 		searcher: r.Searcher, pages: r.PageFetcher, telegram: r.Telegram, opsCards: r.OpsCards, notices: r.Notices,
 		outbox: box, tools: r.Tools,
 	}
@@ -93,12 +93,5 @@ func (g *replayAgent) start(ctx context.Context, a *App, r *replay.World, w *wor
 func (g *replayAgent) close(ctx context.Context, sessions []string) error {
 	g.stop()
 	g.running.Wait()
-	if g.sandbox == nil {
-		return g.failure
-	}
-	problems := []error{g.failure}
-	for _, session := range sessions {
-		problems = append(problems, g.sandbox.Remove(ctx, session))
-	}
-	return errors.Join(append(problems, g.sandbox.Close(ctx))...)
+	return errors.Join(g.failure, removeSessions(ctx, g.sandbox, sessions))
 }

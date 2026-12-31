@@ -2,7 +2,7 @@
   "uid": "tank-pipeline",
   "title": "Tank / Pipeline",
   "schemaVersion": 39,
-  "version": 2,
+  "version": 3,
   "timezone": "utc",
   "editable": false,
   "refresh": "1m",
@@ -143,10 +143,10 @@
       }
     },
     {
-      "id": 5,
-      "title": "Session start to first sent card",
-      "description": "From the opening of the session to the confirmed send of the first card of its event, if this session published that card. Later cards and edits are not counted. Median and p95 are in seconds; a session without a sent card is left out, not counted as zero.",
-      "type": "timeseries",
+      "id": 31,
+      "title": "Agent sessions · current outcome",
+      "description": "Sessions opened in the range. Pending means that an input waits or a turn runs. A reason such as INCOMPLETE is shown as the session recorded it.",
+      "type": "table",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
@@ -166,221 +166,15 @@
           },
           "rawQuery": true,
           "editorMode": "code",
-          "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(opened_at, '$__interval'),\n       percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds_to_card) AS \"Median\",\n       percentile_cont(0.95) WITHIN GROUP (ORDER BY seconds_to_card) AS \"P95\",\n       count(*) AS \"Sessions\"\nFROM tank_metrics.sessions WHERE $__timeFilter(opened_at) AND seconds_to_card IS NOT NULL GROUP BY 1 ORDER BY 1"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "min": 0
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Sessions"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              },
-              {
-                "id": "custom.drawStyle",
-                "value": "bars"
-              },
-              {
-                "id": "custom.fillOpacity",
-                "value": 20
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": 35,
-      "title": "Cards · delivery",
-      "description": "Card versions created in the range, updates included, by the current state of their Telegram message. The last two rows count sends by the time of the send, so they can include older cards.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 23,
-        "w": 12,
-        "h": 9
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table",
-          "rawSql": "WITH made AS (\n    SELECT coalesce(delivery, 'NO MESSAGE') AS delivery, count(*) AS cards FROM tank_metrics.card_activity WHERE $__timeFilter(created_at) GROUP BY 1\n), sent AS (\n    SELECT count(*) AS cards, count(*) FILTER (WHERE NOT session_linked) AS no_session FROM tank_metrics.card_activity WHERE $__timeFilter(sent_at)\n)\nSELECT evidence AS \"Evidence\", cards AS \"Cards\" FROM (\n    SELECT 0 AS n, 'Created in range' AS evidence, coalesce(sum(cards), 0)::bigint AS cards FROM made\n    UNION ALL SELECT 1, 'Created · ' || delivery, cards FROM made\n    UNION ALL SELECT 2, 'Sent in range', cards FROM sent\n    UNION ALL SELECT 3, 'Sent · without a session', no_session FROM sent\n) rows ORDER BY n, evidence"
-        }
-      ]
-    },
-    {
-      "id": 36,
-      "title": "Publication decisions · calls in range",
-      "description": "Answers of report_event (publish_card before the first-card release) that decided about a card, not events. PUBLISHED means that a card was queued; the reason says why there was none.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 23,
-        "w": 12,
-        "h": 9
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table",
-          "rawSql": "SELECT CASE WHEN grouping(disposition) = 1 THEN 'All publication calls' ELSE disposition END AS \"Outcome\",\n       CASE WHEN grouping(reason) = 0 THEN reason END AS \"Recorded reason\", count(*) AS \"Calls\"\nFROM tank_metrics.publish_calls WHERE $__timeFilter(at)\nGROUP BY GROUPING SETS ((), (disposition,reason)) ORDER BY grouping(disposition) DESC, 1, 3 DESC, 2"
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "title": "Watches of the analyst · current state",
-      "description": "Watches that the analyst set itself, by kind. Those of a decision are not counted. The time picker does not apply. ARMED means that it still waits.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 32,
-        "w": 12,
-        "h": 7
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table",
-          "rawSql": "SELECT kind AS \"Kind\", status AS \"Current state\", count(*) AS \"Watches\"\nFROM tank_metrics.analyst_watches GROUP BY 1, 2 ORDER BY 1, 2"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "title": "Fired watches of the analyst · by kind",
-      "description": "Conditions, reviews and milestones of the analyst that fired in the selected range.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 32,
-        "w": 12,
-        "h": 7
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table",
-          "rawSql": "SELECT kind AS \"Kind\", count(*) AS \"Fired watches\"\nFROM tank_metrics.analyst_watches WHERE $__timeFilter(fired_at) GROUP BY 1 ORDER BY 1"
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "title": "Milestones of the analyst · by creation time",
-      "description": "Milestones that the analyst scheduled in the range, by current state.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 39,
-        "w": 12,
-        "h": 7
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table",
-          "rawSql": "SELECT CASE WHEN grouping(status) = 1 THEN 'All states' ELSE status END AS \"Current state\", count(*) AS \"Milestones\"\nFROM tank_metrics.analyst_watches WHERE $__timeFilter(created_at) AND kind = 'MILESTONE'\nGROUP BY GROUPING SETS ((), (status)) ORDER BY grouping(status) DESC, 1"
-        }
-      ]
-    },
-    {
-      "id": 31,
-      "title": "Agent sessions · current outcome",
-      "description": "Sessions opened in the range. Pending means that an input waits or a turn runs. A reason such as INCOMPLETE is shown as the session recorded it.",
-      "type": "table",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 39,
-        "w": 12,
-        "h": 7
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawQuery": true,
-          "editorMode": "code",
           "format": "table",
           "rawSql": "SELECT outcome AS \"Current outcome\", count(*) AS \"Sessions\"\nFROM tank_metrics.sessions WHERE $__timeFilter(opened_at) GROUP BY 1 ORDER BY 1"
         }
       ]
     },
     {
-      "id": 33,
-      "title": "Session start to first importance grade",
-      "description": "First successful report_event with a class in the session (set_assessment before the first-card release). Median and p95 are in seconds; a session without a grade is left out, not counted as zero.",
+      "id": 5,
+      "title": "Decisions per hour · sent and not sent",
+      "description": "Decisions of the agent about news, by the time of the decision. Sent means one message in Tank Alerts, not sent means a reason in Tank Ops.",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -388,9 +182,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 46,
+        "y": 23,
         "w": 12,
-        "h": 8
+        "h": 7
       },
       "targets": [
         {
@@ -402,19 +196,55 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(opened_at, '$__interval'),\n       percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds_to_importance) AS \"Median\",\n       percentile_cont(0.95) WITHIN GROUP (ORDER BY seconds_to_importance) AS \"P95\",\n       count(*) AS \"Sessions\"\nFROM tank_metrics.sessions WHERE $__timeFilter(opened_at) AND seconds_to_importance IS NOT NULL GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h'),\n       count(*) FILTER (WHERE send) AS \"Sent\", count(*) FILTER (WHERE NOT send) AS \"Not sent\"\nFROM tank_metrics.decisions WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s",
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "Article to decision",
+      "description": "Minutes from the moment Tank saw an article to the decision about it, by the time of the decision. Decisions about dates and in answers to the reader have no article and are left out.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "tank-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "tank-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(created_at, '$__interval'),\n       percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds_to_decision) / 60 AS \"Median\",\n       percentile_cont(0.9) WITHIN GROUP (ORDER BY seconds_to_decision) / 60 AS \"P90\",\n       count(*) AS \"Articles\"\nFROM tank_metrics.decisions WHERE $__timeFilter(created_at) AND seconds_to_decision IS NOT NULL GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m",
           "min": 0
         },
         "overrides": [
           {
             "matcher": {
               "id": "byName",
-              "options": "Sessions"
+              "options": "Articles"
             },
             "properties": [
               {
@@ -439,19 +269,152 @@
       }
     },
     {
-      "id": 9,
-      "type": "text",
-      "title": "Coverage limits",
+      "id": 7,
+      "title": "Routing to the start of the research",
+      "description": "Minutes from the routing of an article to the first answer of the model after it, by the time of the routing. An article without an answer yet is counted as still waiting and has no part in the median and p95.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "tank-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "tank-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroupAlias(routed_at, '$__interval'),\n       percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds_to_start) / 60 AS \"Median\",\n       percentile_cont(0.95) WITHIN GROUP (ORDER BY seconds_to_start) / 60 AS \"P95\",\n       count(*) FILTER (WHERE seconds_to_start IS NULL) AS \"Still waiting\"\nFROM tank_metrics.research_waits WHERE $__timeFilter(routed_at) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Still waiting"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "bars"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "Articles without a decision",
+      "description": "Articles that the agent got and has not decided. Those in work are shown whatever the time picker says; failed ones by the time Tank saw them, with the recorded reason.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "tank-postgres"
+      },
       "gridPos": {
         "x": 12,
-        "y": 46,
+        "y": 30,
         "w": 12,
-        "h": 8
+        "h": 7
       },
-      "options": {
-        "mode": "markdown",
-        "content": "**Not shown here:** each single read of a feed, the minute check of the watches and the time of a failure are only in the log of `tank`.\n\n**History:** rows from before the change to the new database were converted; their times are the original ones. Turns and tool calls from before it are missing unless the conversation was imported."
-      }
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "tank-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT CASE status WHEN 'WITH_AGENT' THEN 'Waiting or in work' ELSE 'Failed · ' || coalesce(outcome, 'no reason recorded') END AS \"State\",\n       count(*) AS \"Articles\", min(observed_at) AS \"Oldest\"\nFROM tank_metrics.undecided_articles WHERE status = 'WITH_AGENT' OR $__timeFilter(observed_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Alerts · delivery",
+      "description": "Decisions to send in the range, by the current state of their Telegram message. The total is zero when there is none.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "tank-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "tank-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT CASE WHEN grouping(delivery) = 1 THEN 'All alerts' ELSE coalesce(delivery, 'NO MESSAGE') END AS \"Delivery\",\n       count(*) AS \"Alerts\", max(sent_at) AS \"Last sent\"\nFROM tank_metrics.decisions WHERE send AND $__timeFilter(created_at)\nGROUP BY GROUPING SETS ((), (delivery)) ORDER BY grouping(delivery) DESC, 1"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Armed dates",
+      "description": "Dates that the agent named and that will wake their story. The time picker does not apply.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "tank-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 37,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "tank-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT due_at AS \"Due\", text AS \"Date\", event_id AS \"Story\"\nFROM tank_metrics.milestones WHERE status = 'ARMED' ORDER BY due_at, text, event_id"
+        }
+      ]
     }
   ]
 }

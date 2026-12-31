@@ -20,8 +20,18 @@ import (
 
 var at = time.Date(2020, 2, 29, 23, 59, 59, 123456000, time.UTC)
 
-const addEvent = `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ('EVT-1', 'x', 'OPEN', 'LIVE', false, 'LOW', $1, $1)`
+const addEvent = `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ('EVT-1', 'x', 'OPEN', $1, $1)`
+
+const (
+	feedColumns     = "source_id, feed, cursor, reported_errors, last_poll_at, not_before, last_ok_at, last_error, recent_reads"
+	eventColumns    = "event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at"
+	analysisColumns = "analysis_id, event_id, token_id, cutoff, created_at, move_class, data_confidence, truth, build"
+	sessionColumns  = "session_id, event_id, status, status_reason, opened_at, last_input_at, closed_at, turn_started_at, turn_attempts, next_turn_at, sheet_revisions, sandbox_spec, model, prompt_version"
+	sheetColumns    = "sheet_id, token_id, revision, base_revision, status, markdown, reason, event_id, evidence_urls, created_at, decided_at, decided_by"
+	targetColumns   = "event_id, token_id, active_from, expires_at, anchor, backfill_status, backfill_reason, backfill_finished_at"
+	messageColumns  = "id, direction, kind, dedup_key, chat_id, message_id, reply_to, event_id, decision_id, item_id, session_id, sheet_id, content, status, wanted_rev, sent_rev, attempts, next_attempt_at, error, created_at, sent_at"
+)
 
 func TestAFeedIsInsertedAndReadBack(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
@@ -34,7 +44,7 @@ VALUES (@source, @feed, @cursor, @errors, @poll::timestamptz, @reads)`, args)
 	if err != nil || changed != 1 {
 		t.Fatalf("%d %v", changed, err)
 	}
-	found, err := store.Collect[rows.Feed](ctx, s, "SELECT * FROM tank.feeds WHERE last_poll_at > @now::timestamptz - interval '1 day'", pgx.NamedArgs{"now": at})
+	found, err := store.Collect[rows.Feed](ctx, s, "SELECT "+feedColumns+" FROM tank.feeds WHERE last_poll_at > @now::timestamptz - interval '1 day'", pgx.NamedArgs{"now": at})
 	if err != nil || len(found) != 1 {
 		t.Fatalf("%v %v", found, err)
 	}
@@ -48,7 +58,7 @@ VALUES (@source, @feed, @cursor, @errors, @poll::timestamptz, @reads)`, args)
 
 func TestOneSaysWhetherThereIsARow(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	if _, found, err := store.One[rows.Feed](ctx, s, "SELECT * FROM tank.feeds", nil); err != nil || found {
+	if _, found, err := store.One[rows.Feed](ctx, s, "SELECT "+feedColumns+" FROM tank.feeds", nil); err != nil || found {
 		t.Fatalf("%v %v", found, err)
 	}
 	if n, found, err := store.One[int64](ctx, s, "SELECT count(*) FROM tank.feeds", nil); err != nil || !found || n != 0 {
@@ -77,7 +87,7 @@ func TestDocumentsKeepTheirNumbersAndNulls(t *testing.T) {
 	}
 	exec(t, s, `INSERT INTO tank.token_analyses (analysis_id, event_id, token_id, cutoff, created_at, truth, build)
 VALUES ('MTA-1', 'EVT-1', 'aave', $1, $1, $2, 'b')`, at, truth)
-	stored := one[rows.Analysis](t, s, "SELECT * FROM tank.token_analyses", nil)
+	stored := one[rows.Analysis](t, s, "SELECT "+analysisColumns+" FROM tank.token_analyses", nil)
 	want := record.Record{
 		"whole": json.Number("14400"), "real": float64(14400), "huge": json.Number("9007199254740993"),
 		"price": "1.50", "at": "2020-02-29T23:59:59.123456Z", "none": nil, "list": []any{"<&>", true},
@@ -89,10 +99,10 @@ VALUES ('MTA-1', 'EVT-1', 'aave', $1, $1, $2, 'b')`, at, truth)
 	if left != right {
 		t.Fatalf("got  %s\nwant %s", left, right)
 	}
-	if stored.Decision != nil || stored.DecidedAt != nil || stored.Cutoff != at {
+	if stored.MoveClass != nil || stored.Cutoff != at {
 		t.Fatalf("%+v", stored)
 	}
-	if _, _, err := store.One[rows.Event](ctx, s, "SELECT * FROM tank.events", nil); err != nil {
+	if _, _, err := store.One[rows.Event](ctx, s, "SELECT "+eventColumns+" FROM tank.events", nil); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -113,69 +123,60 @@ func TestDecimalsAreReadExactly(t *testing.T) {
 }
 
 const oneRowPerTable = `INSERT INTO tank.feeds (source_id, feed, cursor) VALUES ('S', 'f', '{}');
-INSERT INTO tank.events (event_id, statement, token_ids, entities, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, assessment, beneficiaries, reviews)
-  VALUES ('E', 'x', '{aave}', '[{"entity_id":"a","role":"SUBJECT"}]', 'OPEN', 'LIVE', false, 'LOW', now(), now(), '{"dims":{"a":{"level":1.0}}}', '{"layers":{"DIRECT":{"status":"x"}}}', '[{"label":"USEFUL"}]');
+INSERT INTO tank.events (event_id, statement, token_ids, entities, lifecycle, known_at, last_news_at)
+  VALUES ('E', 'x', '{aave}', '[{"entity_id":"a","role":"SUBJECT"}]', 'OPEN', now(), now());
 INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
   VALUES ('SE', 'E', 'OPEN', now(), now(), '{"aave":3}', 'm', 'p');
 INSERT INTO tank.agent_messages (session_id, kind, dedup_key, content) VALUES ('SE', 'INPUT', 'item:I', '{"payload":{"a":"\u0000","n":1.0}}');
-INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, relevance, route, session_id)
-  VALUES ('I', 'S', 'x', now(), 'WITH_AGENT', 0.35, '{"decision":"ADDED","scores":{"E":0.5}}', 'SE');
-INSERT INTO tank.event_items (reading_id, event_id, item_id, link, facts, contradictions)
-  VALUES ('R', 'E', 'I', 'ORIGIN', '[{"fact_id":"R.1","evidence":[{"item_id":"I","quote":"q"}]}]', '[{"severity":"FATAL","fact_ids":["R.1"]}]');
-INSERT INTO tank.token_analyses (analysis_id, event_id, token_id, cutoff, created_at, truth, action, decision, decided_at, build)
-  VALUES ('A', 'E', 'aave', now(), now(), '{"a":1}', 'START', '{"b":2.0}', now(), 'b');
-INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-  VALUES ('E', 1, 'FULL', 'MAJOR', '{aave}', '{"text":"t","rich_message":{"x":1}}', '{A}', '{"milestone_watch_ids":[]}', true, 'b', now());
-INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at, entry_price) VALUES ('C', 'E', 'aave', 1, now(), 101.50);
-INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, expires_at, status, created_at)
-  VALUES ('W', 'E', 'aave', 'METRIC', 'DECISION', 't', '{"metric":"price"}', now(), 'ARMED', now());
+INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, relevance, route, session_id, event_id)
+  VALUES ('I', 'S', 'x', now(), 'WITH_AGENT', 0.35, '{"decision":"ADDED","scores":{"E":0.5}}', 'SE', 'E');
+INSERT INTO tank.milestones (milestone_id, event_id, text, due_at, status, created_at) VALUES ('M', 'E', 'vote', now(), 'ARMED', now());
+INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, milestone_id, send, text, reason, model, prompt_version, build, created_at)
+  VALUES ('D', 'E', 'SE', 'item:I', 'I', 'M', true, 't', 'r', 'm', 'p', 'b', now());
+INSERT INTO tank.token_analyses (analysis_id, event_id, token_id, cutoff, created_at, truth, build) VALUES ('A', 'E', 'aave', now(), now(), '{"a":1}', 'b');
 INSERT INTO tank.token_sheets (token_id, base_revision, status, markdown, created_at) VALUES ('aave', 0, 'PROPOSED', '#', now());
-INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, event_id, card_version, status, created_at)
-  VALUES ('OUT', 'CARD', 'card:E:1', -100, 'E', 1, 'PENDING', now());
-INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, anchor) VALUES ('E', 'aave', 1, now(), now());
+INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, event_id, decision_id, status, created_at)
+  VALUES ('OUT', 'ALERT', 'alert:D', -100, 'E', 'D', 'PENDING', now());
+INSERT INTO tank.capture_targets (event_id, token_id, active_from, anchor) VALUES ('E', 'aave', now(), now());
 INSERT INTO tank.supply_obs (token_id, kind, ts, payload) VALUES ('aave', 'UNLOCKS', now(), '{}')`
 
-func whole[T any](t *testing.T, s *store.Store, table string) T {
+func row[T any](t *testing.T, s *store.Store, columns, table string) T {
 	t.Helper()
-	return one[T](t, s, "SELECT * FROM tank."+table, nil)
+	return one[T](t, s, "SELECT "+columns+" FROM tank."+table, nil)
 }
 
 func TestEveryRowTypeMatchesItsTable(t *testing.T) {
 	s := testkit.Postgres(t)
 	exec(t, s, oneRowPerTable)
-	whole[rows.Feed](t, s, "feeds")
-	whole[rows.Card](t, s, "cards")
-	whole[rows.Sheet](t, s, "token_sheets")
-	whole[rows.TelegramMessage](t, s, "telegram_messages")
-	whole[rows.Target](t, s, "capture_targets")
-	whole[rows.SupplyObs](t, s, "supply_obs")
+	row[rows.Feed](t, s, feedColumns, "feeds")
+	row[rows.Sheet](t, s, sheetColumns, "token_sheets")
+	row[rows.Target](t, s, targetColumns, "capture_targets")
+	row[rows.SupplyObs](t, s, "*", "supply_obs")
 	columns := one[string](t, s, `SELECT string_agg(column_name, ',') FROM information_schema.columns
 WHERE table_schema = 'tank' AND table_name = 'items' AND column_name <> 'search'`, nil)
-	item := one[rows.Item](t, s, "SELECT "+columns+" FROM tank.items", nil)
-	if *item.Relevance != 0.35 || item.Route.Scores["E"] != 0.5 || item.Status != rows.ItemWithAgent || item.Outcome != nil {
+	item := row[rows.Item](t, s, columns, "items")
+	if *item.Relevance != 0.35 || item.Route.Scores["E"] != 0.5 || item.Status != rows.ItemWithAgent || item.Outcome != nil || *item.EventID != "E" {
 		t.Errorf("%+v", item)
 	}
-	event := whole[rows.Event](t, s, "events")
-	level := record.Path(event.Assessment.Dims, "a", "level")
-	if event.Entities[0].Role != "SUBJECT" || record.PyStr(level) != "1.0" || event.Class != nil || event.Reviews[0].Label != "USEFUL" {
-		t.Errorf("%+v, level %#v", event, level)
+	if event := row[rows.Event](t, s, eventColumns, "events"); event.Entities[0].Role != "SUBJECT" || event.TokenIDs[0] != "aave" || event.MergedInto != nil {
+		t.Errorf("%+v", event)
 	}
-	if reading := whole[rows.Reading](t, s, "event_items"); reading.Facts[0].Evidence[0].Quote != "q" || reading.Contradictions[0].FactIDs[0] != "R.1" {
-		t.Errorf("%+v", reading)
+	if decision := row[rows.Decision](t, s, "*", "decisions"); !decision.Send || *decision.Text != "t" || *decision.MilestoneID != "M" || decision.SourceURL != nil {
+		t.Errorf("%+v", decision)
 	}
-	if call := whole[rows.Call](t, s, "calls"); call.EntryPrice.String() != "101.50" || call.InvalidationPrice != nil {
-		t.Errorf("%+v", call)
+	if milestone := row[rows.Milestone](t, s, "*", "milestones"); milestone.Status != rows.MilestoneArmed || milestone.FiredAt != nil {
+		t.Errorf("%+v", milestone)
 	}
-	if watch := whole[rows.Watch](t, s, "watches"); watch.Expr["metric"] != "price" || watch.Role != nil {
-		t.Errorf("%+v", watch)
+	if alert := row[rows.TelegramMessage](t, s, messageColumns, "telegram_messages"); alert.Kind != rows.TelegramAlert || *alert.DecisionID != "D" {
+		t.Errorf("%+v", alert)
 	}
-	if session := whole[rows.Session](t, s, "agent_sessions"); session.SheetRevisions["aave"] != 3 {
+	if session := row[rows.Session](t, s, sessionColumns, "agent_sessions"); session.SheetRevisions["aave"] != 3 {
 		t.Errorf("%+v", session)
 	}
-	if message := whole[rows.Message](t, s, "agent_messages"); string(message.Content) != `{"payload":{"a":"\u0000","n":1.0}}` || message.Seq != nil {
+	if message := row[rows.Message](t, s, "*", "agent_messages"); string(message.Content) != `{"payload":{"a":"\u0000","n":1.0}}` || message.Seq != nil {
 		t.Errorf("%s", message.Content)
 	}
-	if analysis := whole[rows.Analysis](t, s, "token_analyses"); analysis.Decision["b"] != 2.0 || *analysis.Action != "START" {
+	if analysis := row[rows.Analysis](t, s, analysisColumns, "token_analyses"); analysis.Truth["a"] != json.Number("1") {
 		t.Errorf("%+v", analysis)
 	}
 }
@@ -188,7 +189,7 @@ func TestCleanedTextIsAccepted(t *testing.T) {
 		t.Fatal("PostgreSQL took U+0000")
 	}
 	exec(t, s, add, "clean", store.CleanJSON(raw), store.CleanText(text))
-	feed := one[rows.Feed](t, s, "SELECT * FROM tank.feeds", nil)
+	feed := one[rows.Feed](t, s, "SELECT "+feedColumns+" FROM tank.feeds", nil)
 	if string(feed.Cursor) != `{"a": "x😀\\u0000"}` || *feed.LastError != "ab\uFFFD" {
 		t.Fatalf("%s %q", feed.Cursor, *feed.LastError)
 	}

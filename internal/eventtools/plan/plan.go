@@ -19,44 +19,29 @@ type Deps struct {
 
 type Set struct {
 	Deps
-	tokens, sources map[string]bool
-	replay          bool
+	sources map[string]bool
 }
 
 var _ contracts.ToolSet = (*Set)(nil)
 
 func New(d Deps) (*Set, error) {
-	tokens, err := listed(d.Gen, "registry", "tokens", "token_id")
+	document, err := d.Gen.YAML("sources")
 	if err != nil {
 		return nil, err
 	}
-	sources, err := listed(d.Gen, "sources", "sources", "source_id")
-	if err != nil {
-		return nil, err
-	}
-	return &Set{Deps: d, tokens: tokens, sources: sources, replay: d.Gen.Settings().Replay}, nil
-}
-
-func listed(gen *config.Generation, file, section, key string) (map[string]bool, error) {
-	document, err := gen.YAML(file)
-	if err != nil {
-		return nil, err
-	}
-	ids := map[string]bool{}
-	for _, value := range record.List(document, section) {
+	sources := map[string]bool{}
+	for _, value := range record.List(document, "sources") {
 		row, _ := value.(record.Record)
-		if id := record.Str(row, key); id != "" {
-			ids[id] = true
+		if id := record.Str(row, "source_id"); id != "" {
+			sources[id] = true
 		}
 	}
-	return ids, nil
+	return &Set{Deps: d, sources: sources}, nil
 }
 
 func (s *Set) Tools() []contracts.Tool {
 	return []contracts.Tool{
 		{Name: "schedule_milestone", Lock: contracts.LockEvent, Handle: s.scheduleMilestone},
-		{Name: "set_watch_condition", Lock: contracts.LockEvent, Handle: s.setWatchCondition},
-		{Name: "set_wake_schedule", Lock: contracts.LockEvent, Handle: s.setWakeSchedule},
 		{Name: "propose_token_context_edit", Lock: contracts.LockEvent, Handle: s.proposeEdit},
 	}
 }

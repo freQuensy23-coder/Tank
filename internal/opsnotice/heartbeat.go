@@ -24,10 +24,20 @@ const (
 
 	numbersSQL = `WITH waiting AS (
 	SELECT m.created_at FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
-	WHERE m.seq IS NULL AND s.status <> 'CLOSED')
+	WHERE m.seq IS NULL AND s.status <> 'CLOSED'),
+news AS (
+	SELECT m.created_at, coalesce((SELECT min(a.created_at) FROM tank.agent_messages a
+		WHERE a.session_id = m.session_id AND a.kind = 'ASSISTANT' AND a.seq > m.seq),
+		CASE WHEN s.status = 'OPEN' THEN @now::timestamptz END) AS started_at
+	FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
+	WHERE m.kind = 'INPUT' AND m.priority >= @news AND (m.seq IS NULL OR m.created_at >= @now::timestamptz - interval '1 day')),
+decided AS (SELECT send, item_id, milestone_id FROM tank.decisions WHERE created_at >= @now::timestamptz - interval '1 day')
 SELECT
-	(SELECT count(*) FROM tank.telegram_messages WHERE direction = 'OUT' AND kind = 'CARD' AND status = 'SENT'
+	(SELECT count(*) FROM decided WHERE item_id IS NOT NULL OR milestone_id IS NOT NULL) AS researched,
+	(SELECT count(*) FROM tank.telegram_messages WHERE direction = 'OUT' AND kind = 'ALERT' AND status = 'SENT'
 		AND sent_at >= @now::timestamptz - interval '1 day') AS alerts,
+	(SELECT count(*) FROM decided WHERE NOT send) AS not_sent,
+	greatest(0, extract(epoch FROM (SELECT max(started_at - created_at) FROM news)))::float8 AS longest_wait,
 	(SELECT count(DISTINCT token_id) FROM tank.capture_targets
 		WHERE expires_at IS NULL OR expires_at > @now::timestamptz) AS hot_tokens,
 	(SELECT count(*) FROM tank.items WHERE status = 'NEW') + (SELECT count(*) FROM waiting) AS queued,
@@ -45,8 +55,7 @@ FROM (SELECT coalesce(sum(scoring_calls), 0)::bigint AS calls, coalesce(sum(scor
 	overdueSQL = `SELECT
 	EXISTS (SELECT 1 FROM tank.agent_sessions s JOIN tank.agent_messages m USING (session_id)
 		WHERE s.status = 'CLOSED' AND s.closed_at < @old::timestamptz)
-	OR EXISTS (SELECT 1 FROM tank.token_analyses a WHERE a.created_at < @old::timestamptz
-		AND NOT EXISTS (SELECT 1 FROM tank.cards c, unnest(c.analysis_ids) AS named(id) WHERE named.id = a.analysis_id))
+	OR EXISTS (SELECT 1 FROM tank.token_analyses a WHERE a.created_at < @old::timestamptz)
 	OR EXISTS (SELECT 1 FROM tank.supply_obs
 		WHERE ts < CASE kind WHEN 'EXCHANGE_INVENTORY' THEN @old::timestamptz ELSE @week::timestamptz END)
 	OR EXISTS (SELECT 1 FROM tank.capture_targets WHERE expires_at < @old::timestamptz)`
@@ -60,10 +69,12 @@ FROM (SELECT coalesce(sum(scoring_calls), 0)::bigint AS calls, coalesce(sum(scor
 )
 
 type numbers struct {
-	Alerts, HotTokens, Queued, Running int64
-	Lag                                float64
-	FailedCards                        int64
-	FilterCalls, TokensIn, TokensOut   int64
+	Researched, Alerts, NotSent      int64
+	LongestWait                      float64
+	HotTokens, Queued, Running       int64
+	Lag                              float64
+	FailedCards                      int64
+	FilterCalls, TokensIn, TokensOut int64
 }
 
 func (n *Notices) heartbeat(ctx context.Context, now time.Time) error {
@@ -76,7 +87,7 @@ func (n *Notices) heartbeat(ctx context.Context, now time.Time) error {
 	if err != nil || sent != nil {
 		return err
 	}
-	found, _, err := store.One[numbers](ctx, n.store, numbersSQL, pgx.NamedArgs{"now": now})
+	found, _, err := store.One[numbers](ctx, n.store, numbersSQL, pgx.NamedArgs{"now": now, "news": rows.NewsPriority})
 	if err != nil {
 		return err
 	}
@@ -94,9 +105,9 @@ func (n *Notices) heartbeat(ctx context.Context, now time.Time) error {
 }
 
 func (f numbers) text(disk string, problems, failing []string) string {
-	text := fmt.Sprintf("Tank 24h: alerts=%d; hot tokens=%d; queue lag=%ss; analysis backlog queued=%d, running=%d; "+
-		"filter calls=%d, tokens=%d/%d; %s",
-		f.Alerts, f.HotTokens, strconv.FormatFloat(f.Lag, 'f', 0, 64), f.Queued, f.Running,
+	text := fmt.Sprintf("Tank 24h: researched=%d; alerts sent=%d; not sent=%d; longest wait=%dm; hot tokens=%d; "+
+		"queue lag=%ss; analysis backlog queued=%d, running=%d; filter calls=%d, tokens=%d/%d; %s",
+		f.Researched, f.Alerts, f.NotSent, int64(f.LongestWait/60), f.HotTokens, strconv.FormatFloat(f.Lag, 'f', 0, 64), f.Queued, f.Running,
 		f.FilterCalls, f.TokensIn, f.TokensOut, disk)
 	if f.FailedCards > 0 {
 		text += fmt.Sprintf("; Ops: не удалось доставить или обновить %d карточек", f.FailedCards)

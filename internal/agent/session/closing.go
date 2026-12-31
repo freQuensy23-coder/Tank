@@ -27,29 +27,25 @@ const (
 SET status = 'CLOSED', closed_at = @now::timestamptz, status_reason = coalesce(s.status_reason, @reason),
   turn_attempts = 0, next_turn_at = NULL
 WHERE s.session_id IN (
-  SELECT x.session_id FROM tank.agent_sessions x LEFT JOIN tank.events e USING (event_id)
+  SELECT x.session_id FROM tank.agent_sessions x JOIN tank.events e USING (event_id)
   WHERE x.status <> 'CLOSED' AND x.turn_started_at IS NULL AND x.last_input_at <= @before::timestamptz
-    AND (x.status = 'FAILED' OR x.event_id IS NULL OR e.lifecycle IN ('CLOSED','INVALIDATED','MERGED'))
+    AND (x.status = 'FAILED' OR e.lifecycle IN ('CLOSED','MERGED'))
     AND NOT EXISTS (SELECT 1 FROM tank.agent_messages m WHERE m.session_id = x.session_id AND m.seq IS NULL)
     AND NOT EXISTS (SELECT 1 FROM tank.items i WHERE i.session_id = x.session_id AND i.status = 'WITH_AGENT')
     AND (@replay OR NOT EXISTS (
       SELECT 1 FROM tank.telegram_messages t WHERE t.session_id = x.session_id AND t.direction = 'IN'))
     AND (@replay OR NOT EXISTS (
-      SELECT 1 FROM tank.cards c JOIN tank.telegram_messages t
-        ON t.dedup_key = 'card:' || c.event_id || ':' || c.version
-      WHERE c.event_id = x.event_id AND t.status IN ('PENDING','SENT')))
+      SELECT 1 FROM tank.decisions d JOIN tank.telegram_messages t USING (decision_id)
+      WHERE d.event_id = x.event_id AND t.status IN ('PENDING','SENT')))
     AND (x.status = 'FAILED' OR NOT EXISTS (
-      SELECT 1 FROM tank.watches w WHERE w.event_id = x.event_id AND w.status = 'ARMED'))
+      SELECT 1 FROM tank.milestones m WHERE m.event_id = x.event_id AND m.status = 'ARMED'))
   ORDER BY x.last_input_at, x.session_id COLLATE "C" LIMIT @n
   FOR NO KEY UPDATE OF x SKIP LOCKED)
 RETURNING s.session_id`
 )
 
 func (s *Service) Steps() []workloop.Step {
-	return []workloop.Step{
-		{Name: "close sessions", Every: closeEvery, Timeout: stepTimeout, Run: s.closeStep},
-		{Name: "lost research", Every: reviveEvery, Timeout: stepTimeout, Run: s.reviveStep},
-	}
+	return []workloop.Step{{Name: "close sessions", Every: closeEvery, Timeout: stepTimeout, Run: s.closeStep}}
 }
 
 func (s *Service) closeStep(ctx context.Context, now time.Time) error {

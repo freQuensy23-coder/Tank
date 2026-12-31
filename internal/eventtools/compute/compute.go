@@ -13,15 +13,11 @@ import (
 )
 
 type MarketPort interface {
-	Escalate(ctx context.Context, eventID string, tokens []contracts.TokenPriority, anchor contracts.Anchor, now time.Time) error
+	Escalate(ctx context.Context, eventID string, tokenIDs []string, anchor contracts.Anchor, now time.Time) error
 }
 
 type TruthPort interface {
 	Compute(ctx context.Context, eventID, tokenID string, cutoff time.Time) (*rows.Analysis, error)
-}
-
-type OpsCardsPort interface {
-	Event(ctx context.Context, tx store.Tx, eventID string) error
 }
 
 type FoldersPort interface {
@@ -40,7 +36,6 @@ type Deps struct {
 	IDs        clock.IDGen
 	Market     MarketPort
 	Truth      TruthPort
-	OpsCards   OpsCardsPort
 	Folders    FoldersPort
 	Projection ProjectionPort
 }
@@ -51,7 +46,7 @@ var _ contracts.ToolSet = (*Set)(nil)
 
 func New(d Deps) (*Set, error) {
 	if d.Store == nil || d.Gen == nil || d.Clock == nil || d.IDs == nil || d.Market == nil || d.Truth == nil ||
-		d.OpsCards == nil || d.Folders == nil || d.Projection == nil {
+		d.Folders == nil || d.Projection == nil {
 		return nil, errors.New("compute: every dependency is required")
 	}
 	return &Set{d}, nil

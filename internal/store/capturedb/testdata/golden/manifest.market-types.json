@@ -1,13 +1,10 @@
 {
-  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
-  "python_source_modified": false,
-  "python": "3.13.13",
-  "unicode": "15.1.0",
+  "source": "computed from the rule of the cap, independently of the Go code, 2027-01",
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "hot_set.jsonl.gz": {
       "cases": 60,
-      "sha256": "bb5ed85c170c6bf54c5350d700c49a7c06e39b2530c69c1c35e4ca4c82161163"
+      "sha256": "e2617c4f5d21399ce94b00753f439e6fb733189d9954fa955c3ea6ce0eb49b77"
     }
   }
 }

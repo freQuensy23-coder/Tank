@@ -2,7 +2,6 @@ package opsnotice
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 	"strconv"
 	"strings"
@@ -23,7 +22,11 @@ import (
 )
 
 const (
+	stallAlarm = "agent_stall_alarm_min"
+	queueAlarm = "agent_queue_alarm_min"
+
 	defaultStallMinutes  = 15
+	defaultQueueMinutes  = 30
 	defaultReadAlarm     = 0.1
 	defaultLowDiskGiB    = 10
 	defaultHeartbeatTime = "08:00"
@@ -55,6 +58,11 @@ type feed struct {
 	source, key, label string
 }
 
+type limit struct {
+	name, label string
+	window      time.Duration
+}
+
 type Notices struct {
 	store   *store.Store
 	log     *slog.Logger
@@ -64,8 +72,7 @@ type Notices struct {
 	entries bool
 	names   map[string]string
 
-	stallMinutes float64
-	stallLabel   string
+	stall, queue limit
 
 	hour, minute int
 	feeds        []feed
@@ -88,23 +95,25 @@ func New(d Deps) (*Notices, error) {
 	n := &Notices{
 		store: d.Store, log: d.Log.With(redact.LoggerKey, "tank.opsnotice"), outbox: d.Outbox,
 		items: d.Items, chat: d.OpsChat, names: map[string]string{},
-		entries:      settings.OpsProgressEnabled && !settings.Replay && d.OpsChat != 0,
-		stallMinutes: d.Gen.ThresholdFloat("agent_stall_alarm_min", defaultStallMinutes),
-		readAlarm:    d.Gen.ThresholdFloat("source_failed_read_alarm", defaultReadAlarm),
-		lowDisk:      d.Gen.ThresholdFloat("disk_free_low_gib", defaultLowDiskGiB),
-		dataDir:      settings.DataDir, disk: diskSpace,
+		entries:   settings.OpsProgressEnabled && !settings.Replay && d.OpsChat != 0,
+		stall:     limitOf(stallAlarm, d.Gen.ThresholdFloat(stallAlarm, defaultStallMinutes)),
+		queue:     limitOf(queueAlarm, d.Gen.ThresholdFloat(queueAlarm, defaultQueueMinutes)),
+		readAlarm: d.Gen.ThresholdFloat("source_failed_read_alarm", defaultReadAlarm),
+		lowDisk:   d.Gen.ThresholdFloat("disk_free_low_gib", defaultLowDiskGiB),
+		dataDir:   settings.DataDir, disk: diskSpace,
 		market: d.ClickHouse, checkTimeout: checkTimeout,
 		checkDeletes: d.ClickHouse != nil && d.ClickHouse.Database() == productionMarket,
 	}
-	thresholds := d.Gen.Thresholds()
-	n.stallLabel = strconv.Itoa(defaultStallMinutes)
-	if minutes, ok := thresholds["agent_stall_alarm_min"]; ok {
-		n.stallLabel = record.PyStr(minutes)
-	}
-	if err := n.setHeartbeatTime(thresholds["heartbeat_utc"]); err != nil {
+	if err := n.setHeartbeatTime(d.Gen.Thresholds()["heartbeat_utc"]); err != nil {
 		return nil, err
 	}
 	return n, n.readSources(d.Gen)
+}
+
+func limitOf(name string, minutes float64) limit {
+	return limit{
+		name: name, label: strconv.FormatFloat(minutes, 'f', -1, 64), window: time.Duration(minutes * float64(time.Minute)),
+	}
 }
 
 func (n *Notices) setHeartbeatTime(value any) error {
@@ -124,7 +133,7 @@ func (n *Notices) setHeartbeatTime(value any) error {
 
 func (n *Notices) Steps() []workloop.Step {
 	return []workloop.Step{
-		{Name: "agent stall", Every: time.Minute, Timeout: stepTimeout, Run: n.stall},
+		{Name: "agent stall", Every: time.Minute, Timeout: stepTimeout, Run: n.checkStall},
 		{Name: "heartbeat", Every: time.Minute, Timeout: stepTimeout, Run: n.heartbeat},
 	}
 }
@@ -162,10 +171,26 @@ func (n *Notices) EntryErrors(
 	return n.send(ctx, tx, contracts.OutMessage{Key: key, Content: content})
 }
 
-func (n *Notices) DeliveryFailed(ctx context.Context, tx store.Tx, messageID int64, eventID string, version int32) error {
+func (n *Notices) DeliveryFailed(ctx context.Context, tx store.Tx, messageID int64, decisionID string) error {
 	return n.send(ctx, tx, contracts.OutMessage{
-		Key: rows.TelegramKeyDeliveryFailed(messageID), EventID: eventID,
-		Content: rows.NoticeContent{Text: fmt.Sprintf("Delivery failed: %s:%d", eventID, version)},
+		Key:     rows.TelegramKeyDeliveryFailed(messageID),
+		Content: rows.NoticeContent{Text: "Delivery failed: " + decisionID},
+	})
+}
+
+func (n *Notices) DateDecided(
+	ctx context.Context, tx store.Tx, decision rows.Decision, statement, milestone string,
+) error {
+	outcome := "не отправлено"
+	if decision.Send {
+		outcome = "отправлено"
+	}
+	return n.send(ctx, tx, contracts.OutMessage{
+		Key: "date-decided:" + decision.DecisionID, EventID: decision.EventID, SessionID: decision.SessionID,
+		Content: rows.NoticeContent{Text: strings.Join([]string{
+			"TANK OPS · Решение по дате", "История: " + statement, "Дата: " + milestone,
+			"Решение: " + outcome, "Причина: " + decision.Reason,
+		}, "\n")},
 	})
 }
 
@@ -174,18 +199,18 @@ const failedInputSQL = `SELECT s.event_id, (SELECT m.id FROM tank.agent_messages
 FROM tank.agent_sessions s WHERE s.session_id = @session`
 
 var inputNames = map[contracts.InputKind]string{
-	contracts.ConditionFired: "сработало условие наблюдения",
-	contracts.Milestone:      "наступил срок этапа события",
-	contracts.CallExpired:    "истёк срок рекомендации",
-	contracts.Research:       "исследование после первой карточки",
-	contracts.ScheduleWake:   "проверка по расписанию",
+	contracts.NewItem:      "статья",
+	contracts.ItemAdded:    "статья",
+	contracts.Milestone:    "дата",
+	contracts.Continue:     "продолжение разбора",
+	contracts.UserQuestion: "вопрос читателя",
 }
 
 func (n *Notices) InputFailed(
 	ctx context.Context, tx store.Tx, sessionID string, kind contracts.InputKind, class string,
 ) error {
 	input, found, err := store.One[struct {
-		EventID *string
+		EventID string
 		Message *int64
 	}](ctx, tx, failedInputSQL, pgx.NamedArgs{"session": sessionID})
 	if err != nil {
@@ -194,20 +219,12 @@ func (n *Notices) InputFailed(
 	if !found || input.Message == nil {
 		return fault.Runtime("Agent session %s has no input that could fail", sessionID)
 	}
-	name := inputNames[kind]
-	if name == "" {
-		name = string(kind)
-	}
-	lines := []string{"TANK OPS · Агент не обработал сообщение", "Сообщение: " + name}
-	event := ""
-	if input.EventID != nil {
-		event = *input.EventID
-		lines = append(lines, "Событие: "+event)
-	}
-	lines = append(lines, "Ошибка: "+class)
 	return n.send(ctx, tx, contracts.OutMessage{
-		Key: rows.TelegramKeyTurnFailed(*input.Message), EventID: event, SessionID: sessionID,
-		Content: rows.NoticeContent{Text: strings.Join(lines, "\n")},
+		Key: rows.TelegramKeyTurnFailed(*input.Message), EventID: input.EventID, SessionID: sessionID,
+		Content: rows.NoticeContent{Text: strings.Join([]string{
+			"TANK OPS · Агент не обработал сообщение", "Сообщение: " + inputNames[kind],
+			"История: " + input.EventID, "Ошибка: " + class,
+		}, "\n")},
 	})
 }
 

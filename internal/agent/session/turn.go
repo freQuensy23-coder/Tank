@@ -8,12 +8,12 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/modelctx"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const ReplacedNotice = "The sandbox of this session was replaced with a fresh one after a sandbox environment update. " +
@@ -21,12 +21,16 @@ const ReplacedNotice = "The sandbox of this session was replaced with a fresh on
 	"profile from earlier turns are gone; files in /mnt/session/outputs and memory stores under /mnt/memory are kept, " +
 	"and this conversation and its history are intact. Recreate anything from the old sandbox that you still need."
 
-const movedNotice = "The model was unavailable for a while. That time does not count for this turn, so its times moved: " +
-	"turn.started_at is now %s and turn.ends_at is now %s; turn.publish_by, if the turn has one, moved by the same time."
+const (
+	movedNotice = "Work on this news stood still for a while, and that time does not count. This turn now ends at %s UTC."
+
+	changedNotice = "Tank's instructions changed since your last turn. Follow the current ones; " +
+		"tools named only in the history no longer exist."
+)
 
 var (
 	errTurnLimit = errors.New("the turn reached its time limit")
-	errTurnYield = errors.New("the turn gave way to a more urgent input of its session")
+	errTurnYield = errors.New("the turn gave way to a question of the reader")
 )
 
 func (s *Service) turn(ctx context.Context, j *job) error {
@@ -51,6 +55,7 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 	if err != nil {
 		return err
 	}
+	changed := started && session.PromptVersion != prompt.Version
 	if started {
 		session, err = s.refresh(ctx, *session, prompt, box)
 	} else {
@@ -61,42 +66,50 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 	}
 	j.attempts = session.TurnAttempts
 	given := contracts.Turn{
-		Session: *session, Input: active.row, Kind: active.trigger(), ItemID: active.lastItem(), Prompt: prompt, Box: box,
+		Session: *session, Input: active.row, Kind: active.newsKind(), ItemID: active.ItemID, MilestoneID: active.MilestoneID,
+		NewsKey: active.newsKey(), Prompt: prompt, Box: box,
 	}
-	if given.Kind == contracts.Research {
+	if contracts.News(active.Kind) {
 		given.Effort = s.agent.ResearchEffort
 	}
 	var notices []string
 	if started && box.Replaced() {
 		notices = append(notices, ReplacedNotice)
 	}
+	if changed {
+		notices = append(notices, changedNotice)
+	}
 	if moved := s.moved(*session, *active); moved != "" {
 		notices = append(notices, moved)
 	}
 	given.Notice = strings.Join(notices, "\n\n")
 	text, err := s.run(ctx, given, *active)
-	yielded := errors.Is(err, errTurnYield)
-	if yielded || errors.Is(err, errTurnLimit) {
-		s.Log.Warn("A background turn was ended early",
-			"session_id", session.SessionID, "kind", string(given.Kind), "reason", err.Error())
-		text, err = "", nil
-	}
-	if err != nil {
+	why := contracts.WhyNoDecision
+	switch {
+	case errors.Is(err, errTurnYield):
+		why = contracts.WhyInterrupted
+	case errors.Is(err, errTurnLimit):
+		why = contracts.WhyTimeLimit
+	case err != nil:
 		return err
 	}
-	return s.finish(ctx, session.SessionID, *active, text, yielded)
+	if err != nil {
+		s.Log.Warn("A turn about news was ended early",
+			"session_id", session.SessionID, "kind", string(given.Kind), "reason", err.Error())
+	}
+	return s.finish(ctx, session.SessionID, *active, text, why)
 }
 
 func (s *Service) moved(session rows.Session, active input) string {
 	var told rows.InputContent
-	if !contracts.Background(active.Kind) || json.Unmarshal(active.row.Content, &told) != nil || told.Text == nil {
+	if !contracts.News(active.Kind) || json.Unmarshal(active.row.Content, &told) != nil || told.Text == nil {
 		return ""
 	}
-	began := timeprec.ISO(*session.TurnStartedAt)
-	if strings.Contains(*told.Text, began) {
+	endsAt := modelctx.EndsAt(session.TurnStartedAt.Add(s.limit(active)))
+	if strings.Contains(*told.Text, endsAt) {
 		return ""
 	}
-	return fmt.Sprintf(movedNotice, began, timeprec.ISO(session.TurnStartedAt.Add(s.limit(active))))
+	return fmt.Sprintf(movedNotice, endsAt)
 }
 
 func (s *Service) activeInput(ctx context.Context, session rows.Session) (*input, error) {
@@ -144,16 +157,30 @@ func (s *Service) openBox(ctx context.Context, session rows.Session, active inpu
 	return box, err
 }
 
-func (s *Service) message(ctx context.Context, session rows.Session, active input, box contracts.Box) (text string, err error) {
+func (s *Service) message(
+	ctx context.Context, session rows.Session, active input, promptVersion string, box contracts.Box,
+) (text string, err error) {
 	if active.Kind == contracts.UserQuestion {
 		text, err = s.Answers.Message(ctx, active.QuestionID)
 	} else {
 		text, err = s.Prompts.Message(ctx, s.Store, session, active.Kind, active.raw)
 	}
-	if err == nil && box.Replaced() {
+	if err != nil {
+		return "", err
+	}
+	if session.PromptVersion != promptVersion {
+		read, err := readInputs(ctx, s.Store, session.SessionID)
+		if err != nil {
+			return "", err
+		}
+		if len(read) > 0 {
+			text = changedNotice + "\n\n" + text
+		}
+	}
+	if box.Replaced() {
 		text = ReplacedNotice + "\n\n" + text
 	}
-	return text, err
+	return text, nil
 }
 
 func (s *Service) take(
@@ -161,7 +188,7 @@ func (s *Service) take(
 ) (*rows.Session, *input, error) {
 	now := s.Clock.Now()
 	session.TurnStartedAt = &now
-	text, err := s.message(ctx, session, active, box)
+	text, err := s.message(ctx, session, active, prompt.Version, box)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -249,28 +276,24 @@ func (s *Service) run(ctx context.Context, turn contracts.Turn, active input) (s
 
 func (s *Service) bounded(ctx context.Context, turn contracts.Turn, active input) (context.Context, func()) {
 	started := turn.Session.TurnStartedAt
-	if !contracts.Background(turn.Kind) || started == nil {
+	if !contracts.News(active.Kind) || started == nil {
 		return ctx, func() {}
 	}
-	limit, below, sessionID := s.limit(active), interruptedBelow(active), turn.Session.SessionID
+	limit, sessionID := s.limit(active), turn.Session.SessionID
 	bounded, cancel := context.WithCancelCause(ctx)
 	var watching sync.WaitGroup
 	watching.Go(func() {
 		for {
-			wait := pollEvery
-			if limit > 0 {
-				left := limit - s.Clock.Now().Sub(*started)
-				if left <= 0 {
-					cancel(errTurnLimit)
-					return
-				}
-				wait = min(left, pollEvery)
+			left := limit - s.Clock.Now().Sub(*started)
+			if left <= 0 {
+				cancel(errTurnLimit)
+				return
 			}
-			if urgent, err := agentdb.UrgentWaiting(bounded, s.Store, sessionID, below); err == nil && urgent {
+			if asked, err := agentdb.UrgentWaiting(bounded, s.Store, sessionID, rows.ContinuePriority); err == nil && asked {
 				cancel(errTurnYield)
 				return
 			}
-			if s.Clock.Sleep(bounded, wait) != nil {
+			if s.Clock.Sleep(bounded, min(left, pollEvery)) != nil {
 				return
 			}
 		}

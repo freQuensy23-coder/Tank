@@ -21,10 +21,9 @@ const (
 	turnEnded    = "replay agent session terminated before a settled completion"
 	noFirstItem  = "insufficient_fixture: initial source item is absent"
 	noItem       = "insufficient_fixture: replay source item or timestamp is absent"
-	notFired     = "Recorded timer predicate does not fire for the actual fresh object at its original trigger"
-	tooLate      = "Original condition trigger predates the fresh available-state clock"
+	notFired     = "The recorded date of a milestone does not come due in the fresh run"
 	notDelivered = "Fresh routing did not deliver the recorded item message: "
-	notFinished  = "incomplete_replay: source extraction did not finish: "
+	notFinished  = "incomplete_replay: articles without a decision: "
 
 	progressSQL = `SELECT
   EXISTS (SELECT FROM tank.agent_sessions WHERE status = 'FAILED' OR status = 'OPEN' AND next_turn_at IS NOT NULL) AS failed,
@@ -105,9 +104,6 @@ func (c *Case) groups() [][]message {
 
 func (r *run) receive(ctx context.Context, group []message, limit time.Time, last bool) error {
 	first, at := group[0], group[len(group)-1].at
-	if r.world.Clock.Now().After(at) && slices.ContainsFunc(group, func(m message) bool { return m.kind == contracts.ConditionFired }) {
-		return diverge(tooLate)
-	}
 	if err := r.loader.reach(ctx, at); err != nil {
 		return err
 	}
@@ -216,7 +212,7 @@ func (r *run) fire(ctx context.Context, group []message, at time.Time) error {
 	}
 	for i, in := range produced {
 		got[i] = in.Kind
-		if !strings.HasPrefix(in.DedupKey, contracts.KeyWatch("")) {
+		if !strings.HasPrefix(in.DedupKey, contracts.KeyMilestone("")) {
 			return diverge(notFired)
 		}
 	}

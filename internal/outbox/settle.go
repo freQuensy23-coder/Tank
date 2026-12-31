@@ -14,7 +14,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/workloop"
 )
@@ -33,18 +32,6 @@ var (
 
 	errSettledBefore = errors.New("this delivery was recorded before")
 )
-
-type effects struct {
-	Milestones []string `json:"milestone_watch_ids"`
-}
-
-func effectsOf(card rows.Card) (found effects, err error) {
-	raw, err := json.Marshal(card.Evidence)
-	if err != nil {
-		return found, err
-	}
-	return found, json.Unmarshal(raw, &found)
-}
 
 type failure struct {
 	class string
@@ -145,10 +132,15 @@ func guarded(ctx context.Context, write func(ctx context.Context) error) (err er
 
 func (l *lane) record(ctx context.Context, row rows.TelegramMessage, sent delivered, at time.Time) error {
 	err := l.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		if sent.card != nil {
-			return l.recordCard(ctx, tx, row, sent, at)
+		if row.Kind == rows.TelegramAlert {
+			if err := l.redraw(ctx, tx, row); err != nil {
+				return err
+			}
 		}
-		_, _, err := telegramdb.SetSent(ctx, tx, row.ID, sent.messageID, row.WantedRev, at)
+		first, _, err := telegramdb.SetSent(ctx, tx, row.ID, sent.messageID, row.WantedRev, at)
+		if err == nil && !first {
+			err = errSettledBefore
+		}
 		return err
 	})
 	if err != nil && !errors.Is(err, errSettledBefore) {
@@ -158,46 +150,12 @@ func (l *lane) record(ctx context.Context, row rows.TelegramMessage, sent delive
 	return nil
 }
 
-func (l *lane) recordCard(
-	ctx context.Context, tx store.Tx, row rows.TelegramMessage, sent delivered, at time.Time,
-) error {
-	event := sent.card.EventID
-	locked, err := eventsdb.Lock(ctx, tx, event)
-	if err != nil {
+func (l *lane) redraw(ctx context.Context, tx store.Tx, row rows.TelegramMessage) error {
+	decision, err := l.alert(ctx, tx, row)
+	if err != nil || decision.ItemID == nil {
 		return err
 	}
-	current, err := telegramdb.Get(ctx, tx, row.ID)
-	if err != nil {
-		return err
-	}
-	if current == nil || current.MessageID != nil {
-		return errSettledBefore
-	}
-	earlier, err := telegramdb.ThreadCard(ctx, tx, event)
-	if err != nil {
-		return err
-	}
-	if earlier == nil {
-		if err := l.askResearch(ctx, tx, locked[event], *sent.card, at); err != nil {
-			return err
-		}
-	}
-	if err := l.OpsCards.Event(ctx, tx, event); err != nil {
-		return err
-	}
-	if sent.card.Kind != rows.CardPreliminary {
-		if err := eventsdb.ConsumeWatches(ctx, tx, sent.effects.Milestones, at); err != nil {
-			return err
-		}
-	}
-	first, _, err := telegramdb.SetSent(ctx, tx, row.ID, sent.messageID, row.WantedRev, at)
-	if err != nil {
-		return err
-	}
-	if !first {
-		return errSettledBefore
-	}
-	return telegramdb.Hold(ctx, tx, event, at.Add(l.hold))
+	return l.OpsCards.Items(ctx, tx, *decision.ItemID)
 }
 
 func (l *lane) Fail(
@@ -206,22 +164,17 @@ func (l *lane) Fail(
 	now := l.Clock.Now()
 	var status rows.TelegramStatus
 	err := l.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) (err error) {
-		card := row.Kind == rows.TelegramCard && row.EventID != nil && row.CardVersion != nil
-		if card {
-			if _, err = eventsdb.Lock(ctx, tx, *row.EventID); err != nil {
+		alerted := row.Kind == rows.TelegramAlert && row.DecisionID != nil
+		if alerted && (final || row.Attempts == 0 || row.Attempts >= lastAttempt) {
+			if err = l.redraw(ctx, tx, row); err != nil {
 				return err
-			}
-			if final || row.Attempts == 0 || row.Attempts >= lastAttempt {
-				if err = l.OpsCards.Event(ctx, tx, *row.EventID); err != nil {
-					return err
-				}
 			}
 		}
 		status, err = telegramdb.SetFailed(ctx, tx, row.ID, row.WantedRev, class, final, retryAfter, now)
-		if err != nil || !card || status != rows.TelegramFailed {
+		if err != nil || !alerted || status != rows.TelegramFailed {
 			return err
 		}
-		return l.Notices.DeliveryFailed(ctx, tx, row.ID, *row.EventID, *row.CardVersion)
+		return l.Notices.DeliveryFailed(ctx, tx, row.ID, *row.DecisionID)
 	})
 	if err != nil {
 		return err

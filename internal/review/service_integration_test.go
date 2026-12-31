@@ -4,13 +4,12 @@ package review
 
 import (
 	"context"
-	"fmt"
+	"encoding/json"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
@@ -20,200 +19,187 @@ import (
 var opened = time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC)
 
 type world struct {
+	*testing.T
 	service *Service
 	store   *store.Store
 }
 
 func newWorld(t *testing.T) world {
 	t.Helper()
-	w := world{store: testkit.Postgres(t)}
+	w := world{T: t, store: testkit.Postgres(t)}
 	service, err := New(w.store)
-	must(t, err)
+	w.must(err)
 	w.service = service
+	for _, id := range []string{"E1", "E2"} {
+		w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at) VALUES ($1, 's', 'OPEN', $2, $2)`, id, opened)
+		w.exec(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+VALUES ('S' || $1, $1, 'OPEN', $2, $2, '{}', 'm', 'p')`, id, opened)
+	}
 	return w
 }
 
-func must(t *testing.T, err error) {
-	t.Helper()
+func (w world) must(err error) {
+	w.Helper()
 	if err != nil {
-		t.Fatal(err)
+		w.Fatal(err)
 	}
 }
 
-func (w world) write(t *testing.T, fn func(ctx context.Context, tx store.Tx) error) {
-	t.Helper()
-	must(t, w.store.InTx(testkit.Context(t), fn))
+func (w world) exec(sql string, args ...any) {
+	w.Helper()
+	_, err := w.store.Exec(testkit.Context(w), sql, args...)
+	w.must(err)
 }
 
-func (w world) event(t *testing.T, id string, class rows.EventClass, known time.Time) {
-	t.Helper()
-	e := rows.Event{
-		EventID: id, Statement: "statement of " + id, TokenIDs: []string{"T1"}, Lifecycle: rows.LifecycleOpen, Stage: "LIVE",
-		Certainty: "HIGH", KnownAt: known, LastNewsAt: known,
+func (w world) decide(id, eventID string, send bool, created time.Time) {
+	w.Helper()
+	d := rows.Decision{
+		DecisionID: id, EventID: eventID, SessionID: "S" + eventID, NewsKey: "telegram:" + id, Send: send, Reason: "why " + id,
+		Model: "m", PromptVersion: "p", Build: "b", CreatedAt: created,
 	}
-	if class != "" {
-		e.Class, e.MajorAt = &class, &known
+	if send {
+		text, source := "text of "+id, "https://a.example/"+id
+		d.Text, d.SourceURL = &text, &source
 	}
-	w.write(t, func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, e) })
+	w.must(w.store.InTx(testkit.Context(w), func(ctx context.Context, tx store.Tx) error {
+		return eventsdb.AddDecision(ctx, tx, d)
+	}))
 }
 
-func (w world) card(t *testing.T, eventID string, version int32, created time.Time, change func(*rows.Card)) {
-	t.Helper()
-	c := rows.Card{
-		EventID: eventID, Version: version, Kind: rows.CardFull, Class: rows.ClassMajor, TokenIDs: []string{"T1"},
-		Body: rows.CardBody{Text: "START"}, Evidence: record.Record{}, Build: "b1", CreatedAt: created,
+func (w world) list(page Page) Listed {
+	w.Helper()
+	found, err := w.service.List(testkit.Context(w), page)
+	w.must(err)
+	return found
+}
+
+func ids(listed Listed) string {
+	found := make([]string, len(listed.Decisions))
+	for i, d := range listed.Decisions {
+		found[i] = d.DecisionID
 	}
-	if change != nil {
-		change(&c)
-	}
-	w.write(t, func(ctx context.Context, tx store.Tx) error { return eventsdb.AddCard(ctx, tx, c) })
+	return strings.Join(found, " ")
 }
 
-func (w world) deliver(t *testing.T, eventID string, version int32, status string, sent *time.Time) {
-	t.Helper()
-	_, err := w.store.Exec(testkit.Context(t), `INSERT INTO tank.telegram_messages
-	(direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status, attempts, created_at, sent_at)
-VALUES ('OUT', 'CARD', $1, -100, $2, $3, $4, $5, 2, $6, $7)`,
-		rows.TelegramKeyCard(eventID, version), 1000*int64(eventID[len(eventID)-1]-'1')+int64(version)+500, eventID, version, status, opened, sent)
-	must(t, err)
-}
-
-func plain(t *testing.T, value any) record.Record {
-	t.Helper()
-	data, err := record.Dumps(value, record.Style{})
-	must(t, err)
-	decoded, err := record.DecodeRecord(data)
-	must(t, err)
-	return decoded
-}
-
-func compact(t *testing.T, value any) string {
-	t.Helper()
-	data, err := record.Dumps(value, record.Style{SortKeys: true})
-	must(t, err)
-	return string(data)
-}
-
-func expect(t *testing.T, what string, got, want any) {
-	t.Helper()
-	if fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Fatalf("%s: got %v, want %v", what, got, want)
-	}
-}
-
-func refused(t *testing.T, err error, kind, text string) {
-	t.Helper()
-	if err == nil || err.Error() != text || fault.KindOf(err) != kind {
-		t.Fatalf("got %s %v, want %s %s", fault.KindOf(err), err, kind, text)
-	}
-}
-
-func TestListPagesOfEqualTimesNeitherLoseNorRepeatACard(t *testing.T) {
+func TestPagesOfEqualTimesNeitherLoseNorRepeatADecision(t *testing.T) {
 	w := newWorld(t)
-	for _, id := range []string{"b", "a:1", "B"} {
-		w.event(t, id, "", opened)
-		for version := range int32(3) {
-			w.card(t, id, version+1, opened, nil)
-		}
+	for _, id := range []string{"b", "a:1", "B", "a", "c"} {
+		w.decide(id, "E1", id != "c", opened)
 	}
-	w.card(t, "b", 4, opened.Add(time.Hour), nil)
+	w.decide("A", "E2", false, opened.Add(time.Hour))
 	var seen []string
 	page := Page{Limit: 2}
 	for {
-		found, err := w.service.List(testkit.Context(t), page)
-		must(t, err)
-		document := plain(t, found)
-		for _, card := range record.List(document, "cards") {
-			row := card.(record.Record)
-			seen = append(seen, fmt.Sprintf("%s:%v", row["event_id"], row["version"]))
+		found := w.list(page)
+		seen = append(seen, ids(found))
+		if found.Pagination.HasMore != (found.Pagination.NextAfter != nil) || found.Pagination.Returned != len(found.Decisions) {
+			t.Fatalf("got %+v", found.Pagination)
 		}
-		next := record.Path(document, "pagination", "next_after")
-		expect(t, "has_more", record.Path(document, "pagination", "has_more"), next != nil)
-		if next == nil {
+		if found.Pagination.NextAfter == nil {
 			break
 		}
-		page.After, err = ParseCursor(compact(t, next))
-		must(t, err)
+		text, err := json.Marshal(found.Pagination.NextAfter)
+		w.must(err)
+		page.After, err = ParseCursor(string(text))
+		w.must(err)
 	}
-	expect(t, "cards", strings.Join(seen, " "), "B:1 B:2 B:3 a:1:1 a:1:2 a:1:3 b:1 b:2 b:3 b:4")
-	later := opened.Add(time.Minute)
+	if got := strings.Join(seen, " | "); got != "B a | a:1 b | c A" {
+		t.Fatalf("got %s", got)
+	}
+}
+
+func TestDecisionsAreFiltered(t *testing.T) {
+	w := newWorld(t)
+	w.decide("D1", "E1", true, opened)
+	w.decide("D2", "E1", false, opened.Add(time.Minute))
+	w.decide("D3", "E2", true, opened.Add(2*time.Minute))
+	later, yes, no := opened.Add(time.Minute), true, false
 	for name, c := range map[string]struct {
 		page Page
-		want int
+		want string
 	}{
-		"event":    {Page{Limit: 100, EventID: "b"}, 4},
-		"versions": {Page{Limit: 100, EventID: "b", Versions: []int32{2, 4, 9}}, 2},
-		"since":    {Page{Limit: 100, Since: &later}, 1},
-		"until":    {Page{Limit: 100, Until: &later}, 9},
-		"at start": {Page{Limit: 100, Since: &opened, Until: &opened}, 0},
+		"all":      {Page{}, "D1 D2 D3"},
+		"story":    {Page{EventID: "E1"}, "D1 D2"},
+		"unknown":  {Page{EventID: "nobody"}, ""},
+		"since":    {Page{Since: &later}, "D2 D3"},
+		"until":    {Page{Until: &later}, "D1"},
+		"empty":    {Page{Since: &opened, Until: &opened}, ""},
+		"sent":     {Page{Sent: &yes}, "D1 D3"},
+		"not sent": {Page{Sent: &no}, "D2"},
+		"together": {Page{EventID: "E1", Sent: &yes, Since: &opened, Until: &later}, "D1"},
 	} {
-		found, err := w.service.List(testkit.Context(t), c.page)
-		must(t, err)
-		expect(t, name, record.Path(plain(t, found), "pagination", "returned"), c.want)
+		c.page.Limit = 100
+		if got := ids(w.list(c.page)); got != c.want {
+			t.Errorf("%s: got %q, want %q", name, got, c.want)
+		}
 	}
 	for _, limit := range []int{0, 10001} {
 		_, err := w.service.List(testkit.Context(t), Page{Limit: limit})
-		refused(t, err, "ValueError", "limit must be 1..10000")
+		if err == nil || err.Error() != "limit must be 1..10000" || fault.KindOf(err) != "ValueError" {
+			t.Errorf("limit %d: got %v", limit, err)
+		}
 	}
 }
 
-func TestTheLabelsOfThePastStayReadable(t *testing.T) {
+func TestADecisionIsShownWithItsDelivery(t *testing.T) {
 	w := newWorld(t)
-	ctx := testkit.Context(t)
-	w.event(t, "E1", "", opened)
-	w.event(t, "silent", "", opened)
-	w.card(t, "E1", 1, opened, func(c *rows.Card) {
-		c.Reviews = []rows.Review{{At: "2026-12-24T00:00:01Z", Label: "CATCH", Reviewer: "bob"}}
-	})
-	notes := "seen twice"
-	w.card(t, "E1", 2, opened, func(c *rows.Card) {
-		c.Reviews = []rows.Review{{At: "2026-12-24T00:00:00Z", Label: "NOISE", Reviewer: "ann", Notes: notes, Reason: &notes}}
-	})
-	_, err := w.store.Exec(ctx, `UPDATE tank.events SET reviews =
-	'[{"at": "2026-12-24T00:00:02Z", "label": "MISS", "reviewer": "eve", "notes": "no card", "reason": "OLD_NEWS", "miss_reason": "OLD_NEWS"}]'
-WHERE event_id = 'silent'`)
-	must(t, err)
-	shown, err := w.service.Show(ctx, Page{EventID: "E1", Limit: 100})
-	must(t, err)
-	expect(t, "card labels", compact(t, plain(t, shown)["reviews"]), `[{"at": "2026-12-24T00:00:00Z", "label": "NOISE", "miss_reason": null, "notes": "seen twice", "reason": "seen twice", "reviewer": "ann", "version": 2}, {"at": "2026-12-24T00:00:01Z", "label": "CATCH", "miss_reason": null, "notes": "", "reason": null, "reviewer": "bob", "version": 1}]`)
-	shown, err = w.service.Show(ctx, Page{EventID: "silent", Limit: 100})
-	must(t, err)
-	expect(t, "event labels", compact(t, plain(t, shown)["reviews"]), `[{"at": "2026-12-24T00:00:02Z", "label": "MISS", "miss_reason": "OLD_NEWS", "notes": "no card", "reason": "OLD_NEWS", "reviewer": "eve", "version": null}]`)
-}
-
-func TestShowGivesTheEvidenceAndTheDeliveryOfACard(t *testing.T) {
-	w := newWorld(t)
-	w.event(t, "E1", rows.ClassMajor, opened)
-	w.write(t, func(ctx context.Context, tx store.Tx) error {
-		return eventsdb.AddAnalysis(ctx, tx, rows.Analysis{
-			AnalysisID: "A1", EventID: "E1", TokenID: "T1", Cutoff: opened, CreatedAt: opened, Truth: record.Record{}, Build: "b1",
-		})
-	})
-	w.card(t, "E1", 1, opened, func(c *rows.Card) {
-		c.AnalysisIDs, c.Evidence = []string{"A1"}, record.Record{"decisions": record.Record{"T1": record.Record{"action": "START"}}}
-	})
-	w.card(t, "E1", 2, opened, func(c *rows.Card) { c.Kind, c.Evidence = rows.CardFirst, record.Record{"class": "MAJOR"} })
-	sent := opened.Add(90 * time.Second)
-	w.deliver(t, "E1", 1, "SENT", &sent)
-	shown, err := w.service.Show(testkit.Context(t), Page{EventID: "E1", Limit: 100})
-	must(t, err)
-	versions := record.List(plain(t, shown), "versions")
-	old, short := versions[0].(record.Record), versions[1].(record.Record)
-	expect(t, "an old card", compact(t, old["evidence"]), `{"payload": {"decisions": {"T1": {"action": "START"}}}, "reason": null, "valid": true}`)
-	expect(t, "delivery", compact(t, old["delivery"]), `{"attempts": 2, "created_at": "2026-10-01T00:00:00Z", "error": null, "message_id": 501, "sent_at": "2026-10-01T00:01:30Z", "status": "SENT"}`)
-	expect(t, "a short card", compact(t, short["evidence"]), `{"payload": {"class": "MAJOR"}, "reason": null, "valid": true}`)
-	expect(t, "no delivery", short["delivery"], nil)
-}
-
-func TestShowNamesAMissingAnalysis(t *testing.T) {
-	w := newWorld(t)
-	w.event(t, "E1", "", opened)
-	w.card(t, "E1", 1, opened, func(c *rows.Card) { c.AnalysisIDs, c.Evidence = []string{"gone"}, record.Record{} })
-	shown, err := w.service.Show(testkit.Context(t), Page{EventID: "E1", Limit: 1})
-	must(t, err)
-	version := record.List(plain(t, shown), "versions")[0].(record.Record)
-	expect(t, "evidence", compact(t, version["evidence"]), `{"payload": null, "reason": "MISSING_ANALYSIS", "valid": false}`)
-	shown, err = w.service.Show(testkit.Context(t), Page{EventID: "nobody", Limit: 1})
-	must(t, err)
-	expect(t, "unknown", compact(t, plain(t, shown)), `{"pagination": {"has_more": false, "limit": 1, "next_after": null, "returned": 0}, "reviews": [], "subject": "nobody", "versions": []}`)
+	w.decide("D1", "E1", true, opened)
+	w.decide("D2", "E1", false, opened.Add(time.Minute))
+	w.exec(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, decision_id, status, attempts, created_at, sent_at)
+VALUES ('OUT', 'ALERT', 'alert:D1', -100, 501, 'E1', 'D1', 'SENT', 2, $1, $2)`, opened, opened.Add(90*time.Second))
+	got, err := json.MarshalIndent(w.list(Page{Limit: 100}), "", " ")
+	w.must(err)
+	want := `{
+ "decisions": [
+  {
+   "decision_id": "D1",
+   "event_id": "E1",
+   "session_id": "SE1",
+   "news_key": "telegram:D1",
+   "item_id": null,
+   "milestone_id": null,
+   "send": true,
+   "text": "text of D1",
+   "source_url": "https://a.example/D1",
+   "reason": "why D1",
+   "model": "m",
+   "prompt_version": "p",
+   "build": "b",
+   "created_at": "2026-10-01T00:00:00Z",
+   "delivery": {
+    "status": "SENT",
+    "attempts": 2,
+    "error": null,
+    "message_id": 501,
+    "sent_at": "2026-10-01T00:01:30Z"
+   }
+  },
+  {
+   "decision_id": "D2",
+   "event_id": "E1",
+   "session_id": "SE1",
+   "news_key": "telegram:D2",
+   "item_id": null,
+   "milestone_id": null,
+   "send": false,
+   "text": null,
+   "source_url": null,
+   "reason": "why D2",
+   "model": "m",
+   "prompt_version": "p",
+   "build": "b",
+   "created_at": "2026-10-01T00:01:00Z",
+   "delivery": null
+  }
+ ],
+ "pagination": {
+  "limit": 100,
+  "returned": 2,
+  "has_more": false,
+  "next_after": null
+ }
+}`
+	if string(got) != want {
+		t.Fatalf("got %s", got)
+	}
 }

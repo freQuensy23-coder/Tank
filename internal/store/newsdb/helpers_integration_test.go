@@ -87,16 +87,10 @@ func get(t *testing.T, s *store.Store, id string) rows.Item {
 
 func session(t *testing.T, s *store.Store, id string) {
 	t.Helper()
-	exec(t, s, `INSERT INTO tank.agent_sessions (session_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
-		VALUES ($1, 'OPEN', $2, $2, '{}', 'm', 'p')`, id, now)
-}
-
-func reading(t *testing.T, s *store.Store, itemID string) {
-	t.Helper()
-	exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-		VALUES ('EVT-1', 'x', 'OPEN', 'LIVE', false, 'LOW', $1, $1) ON CONFLICT DO NOTHING`, now)
-	exec(t, s, `INSERT INTO tank.event_items (reading_id, event_id, item_id, link, created_at)
-		VALUES ('OBS-' || $1, 'EVT-1', $1, 'ORIGIN', $2)`, itemID, now)
+	exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+		VALUES ('EVT-' || $1::text, 'x', 'OPEN', $2, $2)`, id, now)
+	exec(t, s, `INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+		VALUES ($1::text, 'EVT-' || $1::text, 'OPEN', $2, $2, '{}', 'm', 'p')`, id, now)
 }
 
 var allStatuses = []rows.ItemStatus{
@@ -110,7 +104,7 @@ func inStatus(id string, status rows.ItemStatus) rows.Item {
 	item.Relevance = ptr(0.9)
 	item.Attempts = 3
 	item.Outcome = ptr("old")
-	item.SessionID = ptr("SES-1")
+	item.SessionID, item.EventID = ptr("SES-1"), ptr("EVT-SES-1")
 	item.Route = &rows.Route{Decision: "ADDED", EventID: "EVT-1", Reanalysis: 1}
 	item.Meta = record.Record{"a": "b"}
 	if status == rows.ItemDuplicate {

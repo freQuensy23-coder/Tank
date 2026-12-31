@@ -10,7 +10,7 @@ A rate limit, a timeout, an HTTP 5xx or a broken connection is tried again after
 
 ## Results
 
-Each result has a title, an address and a description. Tank stores each one as an item with status PAGE, so that the agent can cite it as evidence, and returns its `item_id`.
+Each result has a title, an address and a description. Tank stores each one as an item with status EVIDENCE. A result shows where to look; the agent opens the page itself before it relies on it.
 
 | Outcome | What the agent sees |
 |---|---|
@@ -22,7 +22,7 @@ Each result has a title, an address and a description. Tank stores each one as a
 | No connection | `SOURCE_TRANSPORT` |
 | No key, or an answer that cannot be read | `TOOL_EXECUTION` |
 
-A failed search stores nothing and cannot make a fact more certain. Error texts contain neither the query nor the key.
+A failed search stores nothing and proves nothing. Error texts contain neither the query nor the key.
 
 ## Cost
 

@@ -19,18 +19,18 @@ const (
 	notSent     = "Fresh delivery code rejected or deferred the recorded SENT transition"
 	notDelivery = "FIRST_REFERENCE_NO_CAPTURED_DELIVERY"
 
-	cardMessagesSQL = `SELECT id FROM tank.telegram_messages WHERE direction = 'OUT' AND kind = 'CARD' ORDER BY id`
+	alertsSQL = `SELECT id FROM tank.telegram_messages WHERE direction = 'OUT' AND kind = 'ALERT' ORDER BY id`
 )
 
 func (r *run) deliver(ctx context.Context, limit time.Time) error {
 	if r.c.fixture != nil {
 		return nil
 	}
-	cards, err := store.Collect[int64](ctx, r.world.Store, cardMessagesSQL, nil)
+	alerts, err := store.Collect[int64](ctx, r.world.Store, alertsSQL, nil)
 	if err != nil {
 		return err
 	}
-	for i, id := range cards {
+	for i, id := range alerts {
 		row, err := telegramdb.Get(ctx, r.world.Store, id)
 		if err != nil {
 			return err
@@ -55,10 +55,10 @@ func (r *run) deliver(ctx context.Context, limit time.Time) error {
 	return nil
 }
 
-func (c *Case) receipt(card int) (*receipt, error) {
+func (c *Case) receipt(alert int) (*receipt, error) {
 	var found []receipt
 	for _, known := range c.receipts {
-		if known.card == card {
+		if known.alert == alert {
 			found = append(found, known)
 		}
 	}

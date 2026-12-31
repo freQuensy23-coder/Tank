@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
-	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/redact"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -18,14 +17,12 @@ import (
 )
 
 const (
-	pollEvery      = time.Second
-	opsSpacing     = 3100 * time.Millisecond
-	updateInterval = 900
+	pollEvery  = time.Second
+	opsSpacing = 3100 * time.Millisecond
 )
 
 type SenderDeps struct {
 	Store       *store.Store
-	Gen         *config.Generation
 	Clock       clock.Clock
 	Log         *slog.Logger
 	Lost        <-chan struct{}
@@ -34,12 +31,10 @@ type SenderDeps struct {
 	OpsCards    contracts.OpsCards
 	Notices     contracts.Notices
 	TokenSheets contracts.TokenSheets
-	Sessions    contracts.Sessions
 }
 
 type Sender struct {
 	SenderDeps
-	hold  time.Duration
 	seen  digests
 	lanes []*lane
 
@@ -62,11 +57,8 @@ func NewSender(d SenderDeps) (*Sender, error) {
 	if d.Log == nil {
 		d.Log = slog.New(slog.DiscardHandler)
 	}
-	s := &Sender{
-		SenderDeps: d,
-		hold:       time.Duration(d.Gen.ThresholdFloat("update_rate_limit_s", updateInterval) * float64(time.Second)),
-	}
-	for _, name := range []telegramdb.Lane{telegramdb.LaneCards, telegramdb.LaneOps, telegramdb.LaneRest} {
+	s := &Sender{SenderDeps: d}
+	for _, name := range []telegramdb.Lane{telegramdb.LaneAlerts, telegramdb.LaneOps, telegramdb.LaneRest} {
 		s.lanes = append(s.lanes, &lane{Sender: s, name: name, loop: &workloop.Loop[int64, rows.TelegramMessage]{
 			Name: "outbox." + string(name), Slots: 1, Poll: pollEvery, Clock: d.Clock, Log: d.Log, Lost: d.Lost,
 		}})
@@ -141,8 +133,6 @@ func (l *lane) Due(ctx context.Context, now time.Time, _ []int64, _ int) ([]rows
 }
 
 func (l *lane) Key(row rows.TelegramMessage) int64 { return row.ID }
-
-func (l *lane) Later(context.Context, rows.TelegramMessage, time.Time) error { return nil }
 
 func (l *lane) log(ctx context.Context, level slog.Level, message string, row rows.TelegramMessage, args ...any) {
 	l.Log.Log(ctx, level, message, append([]any{

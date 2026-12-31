@@ -27,33 +27,31 @@ MARGIN = 40
 
 GROUPS = {
     "intake": ("#2B6CB0", "#EBF4FF", "news: feeds, items and what was read from them"),
-    "event": ("#2F855A", "#F0FFF4", "events and everything that waits for them"),
-    "agent": ("#2C7A7B", "#E6FFFA", "conversations with the analyst"),
-    "market": ("#6B46C1", "#FAF5FF", "calculations, cards and calls"),
+    "event": ("#2F855A", "#F0FFF4", "stories, their decisions and dates"),
+    "agent": ("#2C7A7B", "#E6FFFA", "conversations with the agent"),
+    "market": ("#6B46C1", "#FAF5FF", "market calculations"),
     "reader": ("#C05621", "#FFFAF0", "Telegram and fact sheets"),
     "capture": ("#B7791F", "#FFFFF0", "capture orders and supply readings"),
-    "system": ("#4A5568", "#EDF2F7", "bookkeeping"),
+    "system": ("#4A5568", "#EDF2F7", "bookkeeping, and tables that Tank does not use"),
 }
 
 PG_LAYOUT = (
     ("feeds", "items", "supply_obs"),
-    ("event_items", "agent_sessions", "agent_messages"),
-    ("events", "token_sheets", "schema_migrations"),
-    ("cards", "token_analyses", "watches", "capture_targets"),
-    ("telegram_messages", "calls", "preserved_market_days"),
+    ("agent_sessions", "agent_messages", "token_sheets"),
+    ("events", "milestones", "schema_migrations"),
+    ("decisions", "token_analyses", "capture_targets"),
+    ("telegram_messages", "preserved_market_days"),
 )
 
 PG_GROUP = {
     "feeds": "intake",
     "items": "intake",
-    "event_items": "intake",
     "events": "event",
-    "watches": "event",
+    "decisions": "event",
+    "milestones": "event",
     "agent_sessions": "agent",
     "agent_messages": "agent",
     "token_analyses": "market",
-    "cards": "market",
-    "calls": "market",
     "telegram_messages": "reader",
     "token_sheets": "reader",
     "capture_targets": "capture",
@@ -64,7 +62,7 @@ LINE_COLORS = {
     "events": "#2F855A",
     "items": "#2B6CB0",
     "agent_sessions": "#0E7490",
-    "cards": "#6B46C1",
+    "decisions": "#6B46C1",
     "token_sheets": "#C05621",
 }
 
@@ -279,7 +277,7 @@ def pg_alter(tables, text):
             gone = re.sub(r"^DROP\s+CONSTRAINT\s+(IF EXISTS\s+)?", "", action).split()[0]
             for note in table.named.pop(gone, []):
                 table.notes.remove(note)
-        else:
+        elif not re.match(r"ALTER\s+COLUMN\s+\w+\s+SET\s+DEFAULT\s", action):
             raise ValueError(f"{table.name}: cannot read {action[:60]}")
 
 
@@ -295,7 +293,8 @@ def pg_statement(tables, text):
         return
     view = re.match(r"CREATE (?:OR REPLACE )?VIEW\s+tank\.(\w+)\s+AS\s+SELECT\s+(.*?)\s+FROM\s", text, re.S)
     if view:
-        table = tables[view[1]] = Table(view[1], "view")
+        table = tables.setdefault(view[1], Table(view[1], "view"))
+        table.columns = []
         for part in split_list(re.sub(r"^DISTINCT\s+", "", view[2])):
             value, name = re.split(r"\s+AS\s+", part)
             table.columns.append(Column(name, value.rsplit("::", 1)[1] if "::" in value else ""))

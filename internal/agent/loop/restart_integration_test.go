@@ -269,3 +269,20 @@ func TestASecondWriterIsRefused(t *testing.T) {
 	must(t, err)
 	same(t, "rows", len(stored), 4)
 }
+
+func TestARestartAfterTheDecisionAsksTheModelNothing(t *testing.T) {
+	w := newWorld(t, inOrder())
+	input := w.input("news")
+	w.append(rows.Message{Kind: rows.MessageAssistant, Content: w.assistant(
+		calls("c1", "decide", `{"name":"a"}`), calls("c2", "save", `{"name":"b"}`), calls("c3", "bash", `{"command":"x"}`))})
+	ok, id, name := rows.ToolOK, "c1", "decide"
+	w.append(rows.Message{
+		Kind: rows.MessageToolResult, CallID: &id, Tool: &name, ToolStatus: &ok, Content: json.RawMessage(`{"text":"{}","ends_turn":true}`),
+	})
+	got, err := w.runNews(testkit.Context(t), input)
+	must(t, err)
+	same(t, "answer", got, "")
+	same(t, "effects", w.effects(), "b")
+	same(t, "requests", len(w.wire.requests()), 0)
+	same(t, "bash", w.result("c3").Text, interrupted)
+}

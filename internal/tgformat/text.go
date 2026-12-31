@@ -5,7 +5,6 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
-	"github.com/freQuensy23-coder/Tank/internal/richmsg"
 )
 
 const (
@@ -60,38 +59,10 @@ func PlainChunks(text string, limit int) []Chunk {
 	return parts
 }
 
-func CardHTML(text string) string {
-	lines := pytext.SplitLines(text)
-	for index, line := range lines {
-		escaped := EscapeHTML(line)
-		if bold, label := richmsg.Emphasis(index, line); bold {
-			escaped = "<b>" + escaped + "</b>"
-		} else if label != "" {
-			escaped = "<b>" + label + ":</b>" + escaped[len(label)+1:]
-		}
-		lines[index] = escaped
+func AlertHTML(text, url string) string {
+	html := EscapeHTML(text)
+	if url == "" {
+		return html
 	}
-	return strings.Join(lines, "\n")
-}
-
-func ShortCardHTML(text, linked, url string) string {
-	lines := pytext.SplitLines(text)
-	for index, line := range lines {
-		escaped := EscapeHTML(line)
-		switch {
-		case index == 0:
-			escaped = "<b>" + escaped + "</b>"
-		case index == len(lines)-1 && linked != "" && url != "" && strings.HasPrefix(line, linked):
-			escaped = `<a href="` + EscapeHTML(url) + `">` + EscapeHTML(linked) + "</a>" +
-				EscapeHTML(line[len(linked):])
-		default:
-			for _, label := range [...]string{"Why it matters:", "Not confirmed:"} {
-				if strings.HasPrefix(line, label) {
-					escaped = "<b>" + label + "</b>" + EscapeHTML(line[len(label):])
-				}
-			}
-		}
-		lines[index] = escaped
-	}
-	return strings.Join(lines, "\n")
+	return html + "\n\n" + `<a href="` + EscapeHTML(url) + `">Source</a>`
 }

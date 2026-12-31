@@ -10,9 +10,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/items"
-	"github.com/freQuensy23-coder/Tank/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -44,7 +44,7 @@ const (
 )
 
 type SubjectPort interface {
-	Subjects(item rows.Item) []pipeline.Subject
+	Subjects(item rows.Item) []contracts.Subject
 }
 
 type PricePort interface {
@@ -131,7 +131,7 @@ func fitted(brief record.Record, events, recent []any) (record.Record, error) {
 }
 
 func (b *Briefs) events(
-	ctx context.Context, q store.Querier, item rows.Item, subjects []pipeline.Subject, now time.Time,
+	ctx context.Context, q store.Querier, item rows.Item, subjects []contracts.Subject, now time.Time,
 ) ([]any, error) {
 	from, err := since(now, record.Record{"days": b.set.window})
 	if err != nil {
@@ -146,7 +146,7 @@ func (b *Briefs) events(
 		scores = item.Route.Scores
 	}
 	active = slices.DeleteFunc(active, func(e openEvent) bool {
-		return !slices.ContainsFunc(subjects, func(subject pipeline.Subject) bool { return e.concerns([][]string{identified(subject)}) })
+		return !slices.ContainsFunc(subjects, func(subject contracts.Subject) bool { return e.concerns([][]string{identified(subject)}) })
 	})
 	slices.SortFunc(active, func(x, y openEvent) int {
 		return cmp.Or(cmp.Compare(scores[y.EventID], scores[x.EventID]), y.Activity.Compare(x.Activity),
@@ -154,19 +154,13 @@ func (b *Briefs) events(
 	})
 	shown := []any{}
 	for _, e := range active[:min(len(active), briefEvents)] {
-		view := record.Record{
-			"event_key": e.EventID, "statement": clipped(e.Statement), "stage": e.Stage, "stage_verified": e.StageVerified,
-			"certainty": e.Certainty, "class": nil, "last_activity_at": timeprec.ISO(e.Activity),
-		}
-		if e.Class != nil {
-			view["class"] = e.Class.Name()
-		}
-		shown = append(shown, view)
+		e.Statement = clipped(e.Statement)
+		shown = append(shown, e.view(false))
 	}
 	return shown, nil
 }
 
-func identified(subject pipeline.Subject) []string {
+func identified(subject contracts.Subject) []string {
 	ids := []string{pytext.CaseFold(subject.EntityID)}
 	for _, token := range subject.TokenIDs {
 		ids = append(ids, pytext.CaseFold(token))
@@ -182,7 +176,7 @@ func clipped(text string) string {
 }
 
 func (b *Briefs) items(
-	ctx context.Context, q store.Querier, incoming rows.Item, subjects []pipeline.Subject, now time.Time,
+	ctx context.Context, q store.Querier, incoming rows.Item, subjects []contracts.Subject, now time.Time,
 ) ([]any, error) {
 	from := now.Add(-briefItemsBack)
 	var found []rows.Item

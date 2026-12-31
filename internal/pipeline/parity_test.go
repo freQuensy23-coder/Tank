@@ -11,6 +11,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
+const releaseSource = "S25"
+
 func testViews(t *testing.T) *Views {
 	t.Helper()
 	views, err := NewViews(testkit.Generation(t))
@@ -69,12 +71,12 @@ func TestCandidatesAreSortedAndShareAnIdentity(t *testing.T) {
 func TestStatesNameTheItemAndTheEventInThisOrder(t *testing.T) {
 	views := testViews(t)
 	state := views.RouteState(record.Record{"source": "Reuters", "title": "Aave vote", "author": "Jane"},
-		record.Record{"statement": "Aave votes", "entities": []any{"aave"}, "tokens_mentioned": []any{"aave:AAVE"}, "event_state": "LIVE"})
+		record.Record{"statement": "Aave votes", "entities": []any{"aave"}, "tokens_mentioned": []any{"aave:AAVE"}})
 	got, err := record.Dumps(state, record.Style{Compact: true})
 	if err != nil {
 		t.Fatal(err)
 	}
-	const want = `{"item":{"source":"Reuters","author":"Jane","title":"Aave vote"},"event":{"statement":"Aave votes","entities":["Aave"],"tokens":["AAVE"],"stage":"live"}}`
+	const want = `{"item":{"source":"Reuters","author":"Jane","title":"Aave vote"},"event":{"statement":"Aave votes","entities":["Aave"],"tokens":["AAVE"]}}`
 	if string(got) != want {
 		t.Fatal(string(got))
 	}
@@ -89,9 +91,7 @@ func TestStoredRowsBecomeTheItemAndTheEventOfTheQuestion(t *testing.T) {
 	})
 	event := Event(rows.Event{
 		EventID: "e", Statement: "NEAR releases", Entities: []rows.Entity{{EntityID: "near", Role: "SUBJECT"}},
-		TokenIDs: []string{"near:NEAR", "aave:AAVE", "uniswap:UNI"}, Stage: "LIVE",
-		Assessment:    &rows.Assessment{AddedTokenIDs: []string{"aave:AAVE"}},
-		Beneficiaries: &rows.Beneficiaries{AddedTokenIDs: []string{"uniswap:UNI"}},
+		TokenIDs: []string{"near:NEAR"},
 	})
 	got, err := record.Dumps(views.RouteState(item, event), record.Style{Compact: true})
 	if err != nil {
@@ -99,13 +99,13 @@ func TestStoredRowsBecomeTheItemAndTheEventOfTheQuestion(t *testing.T) {
 	}
 	name := record.Str(views.sources["S25"], "name")
 	want := `{"item":{"source":"` + name + `","author":"Jane","title":"v2.14.0","text":"Release notes for validators","quoted":"Earlier text"},` +
-		`"event":{"statement":"NEAR releases","entities":["NEAR Protocol"],"tokens":["NEAR"],"stage":"live"}}`
+		`"event":{"statement":"NEAR releases","entities":["NEAR Protocol"],"tokens":["NEAR"]}}`
 	if name == "" || string(got) != want {
 		t.Fatal(string(got))
 	}
 	aave := views.Item(rows.Item{ItemID: "j", SourceID: "S30", Title: ptrTo("Aave vote")})
 	if views.Candidates(item, []record.Record{event}) == nil || views.Candidates(aave, []record.Record{event}) != nil {
-		t.Fatal("an affected token made the event a candidate, or its own entity did not")
+		t.Fatal("the entity of the event did not decide about the candidate")
 	}
 }
 

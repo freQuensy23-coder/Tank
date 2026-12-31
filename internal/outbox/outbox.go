@@ -42,7 +42,7 @@ func (o *Outbox) Enqueue(ctx context.Context, tx store.Tx, m contracts.OutMessag
 	id, inserted, err = telegramdb.Enqueue(ctx, tx, rows.TelegramMessage{
 		Direction: rows.Out, Kind: m.Kind, DedupKey: m.Key, ChatID: m.ChatID, ReplyTo: m.ReplyTo,
 		EventID: optional(m.EventID), ItemID: optional(m.ItemID), SessionID: optional(m.SessionID),
-		CardVersion: optional(m.CardVersion), SheetID: optional(m.SheetID), Content: content,
+		DecisionID: optional(m.DecisionID), SheetID: optional(m.SheetID), Content: content,
 		NextAttemptAt: m.NotBefore, CreatedAt: o.Clock.Now(),
 	})
 	if err == nil && inserted {
@@ -57,11 +57,6 @@ func optional[T comparable](value T) *T {
 		return nil
 	}
 	return &value
-}
-
-func (o *Outbox) SupersedeCards(ctx context.Context, tx store.Tx, eventID string, version int32) error {
-	_, err := telegramdb.Supersede(ctx, tx, eventID, version)
-	return err
 }
 
 func (o *Outbox) Await(ctx context.Context, id int64) (contracts.SendState, error) {

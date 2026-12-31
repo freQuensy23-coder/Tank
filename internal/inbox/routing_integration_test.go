@@ -20,10 +20,8 @@ import (
 
 func TestRoutingFindsTheSessionOfEveryKindOfMessage(t *testing.T) {
 	w := newWorld(t)
-	w.exec(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, closed_at, sheet_revisions, model, prompt_version)
-VALUES ('S0', 'E1', 'FAILED', now() + interval '1 day', now(), now(), '{}', 'm', 'p')`)
-	w.card("E1", 1, 100, ptr("S2"), `{"text":"Карта"}`)
-	w.card("E1", 2, 101, nil, `{"text":"Карта без сессии"}`)
+	w.alert("E1", "S2", 100, "Карта")
+	w.alert("E1", "S1", 101, "Второе сообщение")
 	w.given("I1", "S1", "item:I1:2", true)
 	w.opsCard("I1", 102)
 	w.exec(`UPDATE tank.items SET status = 'DONE', session_id = 'S2' WHERE item_id = 'I2'`)
@@ -31,6 +29,7 @@ VALUES ('S0', 'E1', 'FAILED', now() + interval '1 day', now(), now(), '{}', 'm',
 	w.sent(rows.TelegramAnswer, alertsChat, 104, ptr("E1"), nil, ptr("S1"), rows.AnswerContent{Text: "a"})
 	w.sent(rows.TelegramFile, opsChat, 105, ptr("E1"), nil, ptr("S1"), rows.FileContent{Filename: "f"})
 	w.sent(rows.TelegramAnswer, opsChat, 106, nil, ptr("I1"), nil, rows.AnswerContent{Text: "refusal"})
+	w.sent(rows.TelegramNotice, opsChat, 107, ptr("E1"), nil, ptr("S1"), rows.NoticeContent{Text: "Решение по дате"})
 	for i, c := range []struct {
 		chat, replied int64
 		session       string
@@ -42,6 +41,7 @@ VALUES ('S0', 'E1', 'FAILED', now() + interval '1 day', now(), now(), '{}', 'm',
 		{alertsChat, 104, "S1 E1 -"},
 		{opsChat, 105, "S1 E1 -"},
 		{opsChat, 106, "S1 E1 I1"},
+		{opsChat, 107, "S1 E1 -"},
 	} {
 		id := w.receive(message(c.chat, 200+int64(i), c.replied, object{"text": "Почему?"}))
 		w.handle()
@@ -51,7 +51,7 @@ VALUES ('S0', 'E1', 'FAILED', now() + interval '1 day', now(), now(), '{}', 'm',
 		}
 		same(t, w.answers(id), "")
 	}
-	same(t, w.called("sendChatAction"), 7)
+	same(t, w.called("sendChatAction"), 8)
 	own := w.receive(message(opsChat, 300, 202, object{"text": "Ещё"}))
 	w.handle()
 	same(t, w.state(own), "HANDLED S1 E1 I1 - 0")
@@ -70,12 +70,11 @@ func TestRoutingRefusesWithTheReason(t *testing.T) {
 		}
 	}
 	w.sent(rows.TelegramNotice, opsChat, 110, nil, nil, nil, rows.NoticeContent{Text: "heartbeat"})
-	w.card("E3", 1, 111, nil, `{"text":"x"}`)
 	for i, c := range []struct {
 		chat, replied int64
 		text, state   string
 	}{
-		{opsChat, 100, opsFilteredText, "REFUSED - - I1 JEV_REJECTED 0"},
+		{opsChat, 100, opsFilteredText, "REFUSED - - I1 FILTERED_OUT 0"},
 		{opsChat, 101, opsWaitingText, "REFUSED - - I2 NOT_YET_RECEIVED 0"},
 		{opsChat, 102, "Продолжить нельзя: агент не получал этот материал (ошибка обработки). Сессии по нему нет.", "REFUSED - - I3 PROCESSING_FAILED 0"},
 		{opsChat, 103, "Продолжить нельзя: агент не получал этот материал (истёк срок обработки). Сессии по нему нет.", "REFUSED - - I4 PROCESSING_EXPIRED 0"},
@@ -84,7 +83,6 @@ func TestRoutingRefusesWithTheReason(t *testing.T) {
 		{opsChat, 110, opsUnmatchedText, "REFUSED - - - UNMATCHED 0"},
 		{opsChat, 999, opsUnmatchedText, "REFUSED - - - UNMATCHED 0"},
 		{alertsChat, 999, noSessionText, "REFUSED - - - UNMATCHED 0"},
-		{alertsChat, 111, noSessionText, "REFUSED - - - UNMATCHED 0"},
 	} {
 		id := w.receive(message(c.chat, 200+int64(i), c.replied, object{"text": "Почему?"}))
 		w.handle()
@@ -99,7 +97,7 @@ WHERE kind = 'ANSWER' AND content->>'question' = @p1`, id), fmt.Sprintf("answer:
 
 func TestMessagesThatAskNothingAreNotStoredOrStaySilent(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	for i, m := range []object{
 		message(alertsChat, 200, 0, object{"text": "просто текст"}),
 		message(alertsChat, 201, 100, object{"new_chat_title": "x"}),
@@ -132,7 +130,7 @@ VALUES ('IN', 'QUESTION', 'in:55:1', 55, 1, '{"message":{"text":"x"}}', 'NEW', $
 
 func TestTheSameUpdateTwiceIsOneQuestion(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	asked := message(alertsChat, 200, 100, object{"text": "Почему?"})
 	id := w.receive(asked)
 	same(t, w.receive(asked), id)
@@ -156,7 +154,7 @@ func TestTheSameUpdateTwiceIsOneQuestion(t *testing.T) {
 
 func TestTheQuestionAndItsRowAreOneTransaction(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	id := w.receive(message(alertsChat, 200, 100, object{"text": "Почему?"}))
 	admin := testkit.Admin(t, w.env.Store)
 	change := func(sql string) {
@@ -178,7 +176,7 @@ WHEN (NEW.status = 'HANDLED') EXECUTE FUNCTION tank.broken()`)
 
 func TestAMessageSettledMeanwhileIsNotPassedTwice(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	id := w.receive(message(alertsChat, 200, 100, object{"text": "Почему?"}))
 	row, err := telegramdb.Get(w.ctx(), w.env.Store, number64(t, id))
 	must(t, err)
@@ -199,8 +197,8 @@ func TestAMessageSettledMeanwhileIsNotPassedTwice(t *testing.T) {
 
 func TestClosedAndFailedSessions(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
-	w.card("E2", 1, 101, ptr("S2"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
+	w.alert("E2", "S2", 101, "x")
 	w.end("S1", "CLOSED")
 	document := object{"document": object{"file_id": "F", "file_name": "a.txt"}}
 	id := w.receive(message(alertsChat, 200, 100, document))
@@ -225,7 +223,7 @@ VALUES ('S9', 'E2', 'OPEN', now(), now(), '{}', 'm', 'p')`)
 
 func TestAMessageThatKeepsFailingIsSetAsideWithoutBlockingTheOthers(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	w.on("getFile", refusing(http.StatusBadGateway))
 	id := w.receive(message(alertsChat, 200, 100, object{"document": object{"file_id": "F", "file_name": "a.txt"}}))
 	next := w.receive(message(alertsChat, 201, 100, object{"text": "Почему?"}))
@@ -253,7 +251,7 @@ WHERE kind = 'ANSWER' AND content->>'question' = @p1`, id), fmt.Sprintf("%d 200 
 
 func TestOnlyAReaderOfTankHearsThatAMessageWasNotHandled(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	first := w.receive(message(alertsChat, 200, 100, object{"text": "Почему?"}))
 	from := func(m object, id int64) object {
 		m["reply_to_message"].(object)["from"] = object{"id": id}
@@ -263,7 +261,7 @@ func TestOnlyAReaderOfTankHearsThatAMessageWasNotHandled(t *testing.T) {
 	for _, c := range []struct {
 		name, id, want string
 	}{
-		{"a reply to a card", first, notHandledText},
+		{"a reply to an alert", first, notHandledText},
 		{"a reply to the reader's own question", w.receive(from(message(alertsChat, 201, 200, object{"text": "Ещё"}), 9)), notHandledText},
 		{"a reply to a message of the bot that is not stored", w.receive(message(alertsChat, 202, 999, object{"text": "Ещё"})), notHandledText},
 		{"a file that is too large", w.receive(message(alertsChat, 203, 0, big)), notHandledText},
@@ -285,7 +283,7 @@ func TestOnlyAReaderOfTankHearsThatAMessageWasNotHandled(t *testing.T) {
 
 func TestAPauseAskedByTelegramIsKept(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	w.on("getFile", func(object) (int, string) {
 		return 429, `{"ok":false,"error_code":429,"description":"x","parameters":{"retry_after":77}}`
 	})
@@ -334,8 +332,8 @@ func TestTwoAnswersAtOnceLeaveOne(t *testing.T) {
 
 func TestTheAgentReadsWhatTheReaderAnswered(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"Старый текст","rich_message":{"blocks":[{"type":"paragraph","text":"Богатая карта"}]}}`)
-	w.card("E1", 2, 101, ptr("S1"), `{"text":"Вход: 1 < 2"}`)
+	w.alert("E1", "S1", 100, "Запуск\n\nсети")
+	w.alert("E1", "S1", 101, "Вход: 1 < 2")
 	w.given("I1", "S1", "item:I1", true)
 	w.opsCard("I1", 102)
 	w.sent(rows.TelegramAnswer, alertsChat, 103, nil, nil, ptr("S1"), rows.AnswerContent{Text: "Прошлый ответ"})
@@ -348,7 +346,7 @@ func TestTheAgentReadsWhatTheReaderAnswered(t *testing.T) {
 		chat, replied int64
 		text          string
 	}{
-		{alertsChat, 100, "Богатая карта"},
+		{alertsChat, 100, "Запуск сети"},
 		{alertsChat, 101, "Вход: 1 < 2"},
 		{opsChat, 102, "Показанный текст\n\nВопрос задан в чате Tank Ops о материале I1; ответ уйдёт туда же."},
 		{alertsChat, 103, "Прошлый ответ"},

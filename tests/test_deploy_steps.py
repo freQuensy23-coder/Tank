@@ -15,7 +15,8 @@ from pathlib import Path
 host = Path(os.environ["HOST"])
 words = sys.argv[1:]
 text = " ".join(words)
-piped = "" if sys.stdin.isatty() or words[0] in ("ps", "inspect", "image", "stop", "rm") else sys.stdin.read()
+if not sys.stdin.isatty() and words[0] not in ("ps", "inspect", "image", "stop", "rm"):
+    sys.stdin.read()
 up = host / "up"
 running = json.loads(up.read_text()) if up.exists() else []
 
@@ -43,6 +44,9 @@ if words[0] == "compose":
         command = text.split(" -T tank ", 1)[1]
         note(f"{release} {command}")
         if command.startswith("tank db script"):
+            (host / "schema").write_text(release)
+            if release == "new":
+                (host / "functions").touch()
             print("INSERT INTO tank.schema_migrations (version) VALUES ('0001_baseline');")
     elif " up " in f" {text} ":
         service = words[-1]
@@ -71,12 +75,13 @@ elif words[0] in ("stop", "rm"):
 elif words[0] == "exec":
     if "20-tank-owner.sql" in text:
         note("sql owner role")
-    elif "tank.watches" in piped:
-        note("sql withdraw the work of a newer release")
-    elif "to_regclass" in text:
-        print("t" if (host / "ahead").exists() else "f")
-    elif "count(*)" in text:
-        print((host / "ahead").read_text() if "schema_migrations_ahead" in text else "0")
+    elif "to_regprocedure" in text:
+        print("t" if (host / "functions").exists() else "f")
+    elif "0003_one_decision" in text:
+        known, unknown = re.search(r"THEN '(\w+)' ELSE '(\w+)'", text).groups()
+        print(known if (host / "schema").read_text() == "new" else unknown)
+    elif converted := re.search(r"SET ROLE tank_owner -c SELECT tank\.(\w+)\(\)", text):
+        note(f"sql {converted[1]}")
 """
 
 
@@ -128,7 +133,8 @@ def deploy(host, sha, *, verify=True, broken="", interrupt=""):
     return result, calls.read_text().splitlines() if calls.exists() else []
 
 
-def steps(release, *withdrawn):
+def steps(release, *, converted=True):
+    function = {"new": "take_over", "old": "hand_back"}[release]
     return [
         f"{release} up postgres",
         f"{release} up clickhouse",
@@ -138,7 +144,7 @@ def steps(release, *withdrawn):
         f"{release} tank db clickhouse",
         f"{release} up tank-capture",
         "stop tank-capture",
-        *withdrawn,
+        *(["stop tank", f"sql {function}"] if converted else []),
         f"{release} up tank",
     ]
 
@@ -183,21 +189,37 @@ def test_an_interrupted_deploy_returns_to_the_previous_release(host, step):
     assert calls[-1] == "old up tank" and (host / "deployed").read_text() == OLD + "\n"
 
 
-@pytest.mark.parametrize("ahead", ["1", "0"])
-def test_a_rollback_withdraws_the_work_of_the_newer_release_between_the_two(host, ahead):
-    assert deploy(host, NEW)[0].returncode == 0
-    (host / "ahead").write_text(ahead)
+def newer_release_runs(host):
+    (host / "deployed").write_text(NEW + "\n")
+    (host / "functions").touch()
+
+
+def test_going_back_by_hand_converts_the_rows_for_the_older_release(host):
+    newer_release_runs(host)
+    result, calls = deploy(host, OLD)
+    assert result.returncode == 0 and "are converted: hand_back" in result.stdout, (
+        result.stdout + result.stderr
+    )
+    assert calls == steps("old")
+
+
+def test_nothing_is_converted_in_a_database_without_the_functions(host):
     result, calls = deploy(host, OLD)
     assert result.returncode == 0, result.stdout + result.stderr
-    withdrawn = ["stop tank", "sql withdraw the work of a newer release"] if ahead == "1" else []
-    assert calls == steps("old", *withdrawn)
+    assert calls == steps("old", converted=False)
 
 
-def test_a_rollback_whose_withdrawal_fails_starts_no_older_release(host):
-    assert deploy(host, NEW)[0].returncode == 0
-    (host / "ahead").write_text("1")
-    result, calls = deploy(host, OLD, broken="withdraw")
-    assert result.returncode == 1 and "old up tank" not in calls, result.stdout + result.stderr
+def test_a_release_does_not_start_on_rows_that_could_not_be_converted(host):
+    result, calls = deploy(host, NEW, broken="take_over")
+    assert result.returncode == 1 and f"rolled back to {OLD}" in result.stdout, result.stdout + result.stderr
+    assert "new up tank" not in calls and calls[-2:] == ["sql hand_back", "old up tank"]
+
+
+def test_an_older_release_does_not_start_on_rows_that_could_not_be_handed_back(host):
+    newer_release_runs(host)
+    result, calls = deploy(host, OLD, broken="hand_back")
+    assert result.returncode == 1 and f"rolled back to {NEW}" in result.stdout, result.stdout + result.stderr
+    assert "old up tank" not in calls and calls[-2:] == ["sql take_over", "new up tank"]
 
 
 def test_a_stopped_capture_of_an_interrupted_deploy_goes_before_the_new_one_starts(host):

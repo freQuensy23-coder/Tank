@@ -22,14 +22,14 @@ type Prompts interface {
 }
 
 type Turn struct {
-	Session rows.Session
-	Input   rows.Message
-	Kind    InputKind
-	ItemID  string
-	Prompt  PromptBundle
-	Box     Box
-	Notice  string
-	Effort  string
+	Session                      rows.Session
+	Input                        rows.Message
+	Kind                         InputKind
+	ItemID, MilestoneID, NewsKey string
+	Prompt                       PromptBundle
+	Box                          Box
+	Notice                       string
+	Effort                       string
 }
 
 type TurnFailure struct {
