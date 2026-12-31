@@ -353,14 +353,14 @@ def faked_clock(shift_s: int) -> dict[str, str]:
 
 
 def normalize_synthetic_dates(obj: Any, now_utc: datetime) -> Any:
-    """Replace hardcoded synthetic anchor dates (Dec 25 / Dec 30, 2026) with today's UTC date so synthetic cases never age."""
+    """Replace hardcoded synthetic anchor dates (Dec 25 / Dec 30, 2026) and {{T±Nd_*}} tokens with dates relative to now_utc."""
     d_iso = now_utc.strftime("%Y-%m-%d")
     d_slash = now_utc.strftime("%Y/%m/%d")
     d_long = now_utc.strftime("%B %d, %Y").replace(" 0", " ")
     d_short = now_utc.strftime("%b %d").replace(" 0", " ")
     d_med = now_utc.strftime("%B %d").replace(" 0", " ")
     if isinstance(obj, str):
-        return (
+        s = (
             obj.replace("2026-12-25", d_iso)
             .replace("2026/12/25", d_slash)
             .replace("December 25, 2026", d_long)
@@ -372,6 +372,24 @@ def normalize_synthetic_dates(obj: Any, now_utc: datetime) -> Any:
             .replace("December 30", d_med)
             .replace("Dec 30", d_short)
         )
+        if "{{T" in s:
+            def _sub_rel(m: re.Match[str]) -> str:
+                sign = -1 if m.group(1) == "-" else 1
+                days = int(m.group(2))
+                fmt = m.group(3)
+                dt = now_utc + timedelta(days=sign * days)
+                if fmt == "ISO":
+                    return dt.strftime("%Y-%m-%d")
+                if fmt == "SLASH":
+                    return dt.strftime("%Y/%m/%d")
+                if fmt == "LONG":
+                    return dt.strftime("%B %d, %Y").replace(" 0", " ")
+                if fmt == "SHORT":
+                    return dt.strftime("%b %d").replace(" 0", " ")
+                return dt.strftime("%Y-%m-%d")
+
+            s = re.sub(r"\{\{T([+-])(\d+)d_(ISO|SLASH|LONG|SHORT)\}\}", _sub_rel, s)
+        return s
     if isinstance(obj, list):
         return [normalize_synthetic_dates(x, now_utc) for x in obj]
     if isinstance(obj, dict):

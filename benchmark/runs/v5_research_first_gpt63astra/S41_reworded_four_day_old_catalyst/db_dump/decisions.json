@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/0634608a24dca5452fb3eb22a2a9a29d1d8142c9-dirty",
+    "model": "gpt-6.3-astra",
+    "reason": "Not new: Ethena’s Risk Committee published the four conditions on December 27, 2026 at https://gov.ethena.fi/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418. It did not activate payouts, and CoinDesk reports no change requiring action before the January 15 review.",
+    "item_id": "ITM-S6X8K32H80Q0QNFD6T8FS2WGRW",
+    "event_id": "EVT-01MB67JB5T9Y159X3CGA77E8DC",
+    "news_key": "item:ITM-S6X8K32H80Q0QNFD6T8FS2WGRW",
+    "created_at": "2026-12-31T14:21:08.995026+00:00",
+    "session_id": "SES-01MB67JB61RXZGM8EYP2J0MWAA",
+    "source_url": null,
+    "decision_id": "DEC-01MB67KR035TP2BDH5344JHZFF",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]
