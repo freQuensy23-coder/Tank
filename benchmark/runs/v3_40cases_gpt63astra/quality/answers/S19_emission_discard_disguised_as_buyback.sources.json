@@ -1,0 +1,243 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that PancakeSwap sent 68 million CAKE to a burn address in one day.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming CoinDesk headline and body describe a single-day transfer from PancakeSwap's burn multisig to the dead address."
+  },
+  {
+   "words": "PancakeSwap’s Dec 30 burn feed reported 68,012,400 CAKE sent to the dead address, comprising 65,412,400 discarded emissions and 2,600,000 buyback tokens worth $4.784 million.",
+   "status": "backed",
+   "pieces": [
+    10,
+    63,
+    80
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The feed explicitly gives all four figures and a Dec 30 update date."
+  },
+  {
+   "words": "Treating the whole transfer as a purchase overstates it by 26.2×. At $1.84 per CAKE the gross transfer was worth $125.14 million.",
+   "status": "backed",
+   "pieces": [
+    10,
+    14,
+    61
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "68,012,400 / 2,600,000 = 26.1586; 68,012,400 × $1.84 = $125,142,816."
+  },
+  {
+   "words": "The buyback represented 0.82% of reference market cap, 0.82% of circulating supply and 0.79% of effective supply.",
+   "status": "backed",
+   "pieces": [
+    10,
+    12,
+    14,
+    61
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The respective calculations give 0.8189%, 0.8186% and 0.7900%. These are comparisons with reference values, not demonstrated supply reductions."
+  },
+  {
+   "words": "Against Tank’s four spot venues at 22:27 UTC, the buyback was 4.15% of trailing 24-hour volume of 62.58 million CAKE.",
+   "status": "backed",
+   "pieces": [
+    5,
+    10,
+    61
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 22:27 ticker total was 62,578,290.27 CAKE; 2,600,000 divided by that total gives 4.1548%. The separate flow-bar totals in pieces 87 and 88 use different observations."
+  },
+  {
+   "words": "PancakeSwap’s October report already described routing unallocated MasterChef block emissions to the dead address separately from fee-funded burns.",
+   "status": "backed",
+   "pieces": [
+    3,
+    9,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The October report explicitly distinguishes routine emission discards from economic burns."
+  },
+  {
+   "words": "The 2.60 million CAKE buyback was larger than the historical monthly average and equivalent to 1.45–1.69 months of fee-funded burns.",
+   "status": "backed",
+   "pieces": [
+    10,
+    12,
+    61
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The October report gives a monthly range of 1.54–1.79 million CAKE. Dividing 2.60 million by those endpoints gives 1.6883 and 1.4525 months."
+  },
+  {
+   "words": "PancakeSwap’s account showed no separate announcement of a new buyback program.",
+   "status": "backed",
+   "pieces": [
+    17,
+    77
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The account page reported no announcements during the preceding 24 hours."
+  },
+  {
+   "words": "BscScan shows MasterChef v2 supplying 64,490,000 CAKE, v1 supplying 922,400 and the fee collector supplying 2,600,000 to the burn Safe, with one outgoing transfer of 68,012,400. CoinDesk described two outgoing transfers.",
+   "status": "backed",
+   "pieces": [
+    8,
+    11,
+    65
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer's three inputs sum exactly to its listed output. The MasterChef and collector shares are 96.1772% and 3.8228%. CoinDesk explicitly describes two transfers."
+  },
+  {
+   "words": "BscScan lists block 45,910,204, below block 132,743,937 recorded in Tank’s Nov 10 notes, and its page says 22:27 UTC, later than CoinDesk.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    11,
+    65
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The previous notes and explorer display the stated block numbers. CoinDesk's publication timestamp was 22:24:10 UTC."
+  },
+  {
+   "words": "The current discard was 2.16% above the largest of the three prior weekly discards, and Tank’s Nov 10 notes recorded two Safe burns totaling 69,469,974 CAKE, above the Dec 30 gross figure.",
+   "status": "backed",
+   "pieces": [
+    3,
+    10,
+    61
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "65,412,400 / 64,027,103 − 1 = 2.1636%. The Nov 10 amounts add to 5,442,871 + 64,027,103 = 69,469,974."
+  },
+  {
+   "words": "DefiLlama reported $3.75 million in 30-day holder revenue, making the reported buyback 1.28× that amount. Its fee, revenue and holder-revenue series returned the same total.",
+   "status": "backed",
+   "pieces": [
+    10,
+    37,
+    54,
+    64
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three endpoints returned 3,750,000 for total30d. The ratio is 4.784 / 3.75 = 1.2757."
+  },
+  {
+   "words": "The October report says the approved transition gives liquidity providers 88% and the treasury 12% of v3 and Infinity fees, while v2 retains a 23% burn share.",
+   "status": "backed",
+   "pieces": [
+    3,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The report gives those allocations, and the earlier governance notes record the vote passing."
+  },
+  {
+   "words": "Most of the rally was already over when CoinDesk published at 22:24:10 UTC. From 21:58 to 22:24, CAKE rose from $1.8064 to $2.0354, or 12.68%, with net aggressive spot buying of 899,802 CAKE.",
+   "status": "backed",
+   "pieces": [
+    1,
+    32,
+    48,
+    84
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The pre-publication candles show a 12.679% gain against a full gain of 13.693%. The four-venue flow was 1,855,842.2 − 956,039.9 = 899,802.3 CAKE."
+  },
+  {
+   "words": "From 22:25 to 22:35, CAKE was flat at $2.05375 with net buying of 49,449 CAKE. The full rally was 13.69%, with a high of $2.05457 rather than $2.10.",
+   "status": "backed",
+   "pieces": [
+    8,
+    61,
+    84
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank's four spot candle series show $2.053747 opening and closing prices, a $2.054569 high and a 13.693% full-window gain. Net buying was 49,448.5 CAKE. CoinDesk's $2.10 differs from the measured high."
+  },
+  {
+   "words": "The burn feed says it was updated at 03:00 UTC; Binance spot fell 2.67% from $1.85514 to $1.80566 between 03:00 and 21:58.",
+   "status": "backed",
+   "pieces": [
+    9,
+    10,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The feed timestamp and Binance candle endpoints match. The calculated return is approximately −2.667%; the feed timestamp does not establish public availability."
+  },
+  {
+   "words": "Aggressive buying rose from 48.9% of volume in the prior 30 minutes to 66% during the rally. Net buying was approximately 449,129 CAKE on Binance, 236,069 on Coinbase, 129,417 on Bybit and 85,188 on Kraken.",
+   "status": "backed",
+   "pieces": [
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The flow output gives 48.87% and 66%, with venue-level net quantities matching the reported rounded figures."
+  },
+  {
+   "words": "In the seven complete minutes from 22:28 to 22:35, net buying of 13,520 CAKE was below a threshold of 15,074 CAKE.",
+   "status": "backed",
+   "pieces": [
+    47,
+    84
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The script calculated the limit as twice the square root of summed squared quantities. Its output gives 175,760 buys minus 162,240 sells and a limit of 15,074. The material does not independently establish that this is an official Tank significance standard."
+  },
+  {
+   "words": "Cointelegraph cited a 28% open-interest jump. Tank’s Binance and Bybit readings from 20:28 to 22:27 show dollar open interest rising from $40.48 million to $52.18 million (+28.9%) and native open interest from 22.44 million to 25.41 million CAKE (+13.2%). Both venues’ eight-hour funding estimates rose from 0.010% at 21:57 to 0.045% at 21:58 and returned to 0.010% at 22:26.",
+   "status": "backed",
+   "pieces": [
+    34,
+    60,
+    61,
+    84
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Summing the two venues gives dollar and native increases of 28.9075% and 13.2173%. The minute readings confirm the funding changes on both venues."
+  },
+  {
+   "words": "Tank’s four-hour Bitcoin-adjusted gain to 22:33 was 13.86%, outside its historical −6.26% to +6.61% range.",
+   "status": "backed",
+   "pieces": [
+    70,
+    71
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 22:33 assessment reports the stated adjusted return and normal range; the script also displays the unrounded range endpoints."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "1c7811d38594ae8f"
+}

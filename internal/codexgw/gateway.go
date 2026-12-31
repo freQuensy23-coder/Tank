@@ -40,23 +40,25 @@ const (
 var _ contracts.ModelGateway = (*Gateway)(nil)
 
 type Deps struct {
-	Gen       *config.Generation
-	Clock     clock.Clock
-	Log       *slog.Logger
-	Transport http.RoundTripper
+	Gen          *config.Generation
+	Clock        clock.Clock
+	Log          *slog.Logger
+	Transport    http.RoundTripper
+	AllowedModel string
 }
 
 type Gateway struct {
-	key         string
-	address     string
-	authPath    string
-	upstreamURL string
-	upstreamKey string
-	clock       clock.Clock
-	log         *slog.Logger
-	model       *http.Client
-	tokens      *http.Client
-	secrets     *secretSet
+	key          string
+	address      string
+	authPath     string
+	upstreamURL  string
+	upstreamKey  string
+	allowedModel string
+	clock        clock.Clock
+	log          *slog.Logger
+	model        *http.Client
+	tokens       *http.Client
+	secrets      *secretSet
 
 	credentialsLimit time.Duration
 	shutdownGrace    time.Duration
@@ -82,12 +84,21 @@ func New(d Deps) (*Gateway, error) {
 			Connect: connectLimit, Read: idle, HTTP1Only: true, Transport: d.Transport,
 		})
 	}
+	allowed := strings.TrimSpace(d.AllowedModel)
+	if allowed == "" {
+		if agentCfg, err := d.Gen.Agent(); err == nil && strings.TrimSpace(agentCfg.ModelID) != "" {
+			allowed = strings.TrimSpace(agentCfg.ModelID)
+		} else {
+			allowed = defaultModel
+		}
+	}
 	return &Gateway{
 		key:              s.GatewayKey.Reveal(),
 		address:          net.JoinHostPort(s.GatewayHost, strconv.Itoa(s.GatewayPort)),
 		authPath:         s.CodexAuthPath,
 		upstreamURL:      strings.TrimSpace(s.CodexUpstreamURL),
 		upstreamKey:      s.CodexUpstreamKey.Reveal(),
+		allowedModel:     allowed,
 		clock:            d.Clock,
 		log:              d.Log.With(redact.LoggerKey, "tank.codex_gateway"),
 		model:            client(responseIdle),

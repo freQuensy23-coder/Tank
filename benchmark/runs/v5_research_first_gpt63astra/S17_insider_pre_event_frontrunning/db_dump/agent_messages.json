@@ -1,0 +1,714 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[{\"event_key\":\"EVT-01MB4TK7PZ34142GMRH19J92ZF\",\"last_activity_at\":\"2026-12-31T01:14:26.408947Z\",\"last_decision\":null,\"statement\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://a…\"}],\"possibly_about\":[{\"entity\":\"Aerodrome · aerodrome\",\"named\":\"in the title\",\"tokens\":[\"Aerodrome (AERO) · aerodrome:AERO\"]},{\"entity\":\"Ethereum · ethereum\",\"named\":\"in the text\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"recent_items\":[],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT AEROUSDT · binance:spot:AEROUSDT\",\"move_24h_percent\":9.33,\"observed_at\":\"2026-12-31T01:12:00Z\",\"value\":\"0.65416916\"},\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"move_24h_percent\":-10.42,\"observed_at\":\"2026-12-31T01:12:00Z\",\"value\":\"1976.16816857\"},\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"source\":\"X · S29\",\"title\":\"\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"}],\"decisions\":[],\"entities\":[\"Ethereum · ethereum\",\"Aerodrome · aerodrome\",\"Coinbase · coinbase\"],\"event_key\":\"EVT-01MB4TK7PZ34142GMRH19J92ZF\",\"known_to_us_at\":\"2026-12-31T01:14:26.384225Z\",\"milestones\":[],\"statement\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-routing\",\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\",\"Aerodrome (AERO) · aerodrome:AERO\"]},\"item\":{\"author\":\"aeroxyz\",\"author_organization\":\"Aerodrome · aerodrome\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"monitored_accounts\":[\"aeroxyz\"],\"monitored_author\":\"aeroxyz\",\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T01:11:24Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-routing\",\"title\":\"\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:44 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:26.408947+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5bcc7f49b73a4d8e952b181305d9e774",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/aerodrome:AERO.md ratio\", \"limit\": 2000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac75bc5487d2911fc8a07c13de4c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f58f9dc2338e42bf834f6f1f1001dce5",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethereum:ETH.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7822cc87d29acfd15de5d65835",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_50e72ccce16743dcbc9d927fe7548f89",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://aero.xyz/articles/coinbase-prime-direct-routing\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7822cc87d2bc3fc8b80aec60b4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c6cc80b46b97446e82a4ba99d6c1db48",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": \"aerodrome\", \"name\": null, \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7822cc87d282863f01d4f14026",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 8236,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 137,
+          "total_tokens": 8373,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_012e77c97cead23d016b35ac7480c487d293a94dab0a6771c0",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679668,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 8236,
+    "tokens_out": 137,
+    "created_at": "2026-12-31T01:14:32.36618+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_50e72ccce16743dcbc9d927fe7548f89",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":675,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero December 31, 2026 01:11 UTC Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap).\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:32.391043+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c6cc80b46b97446e82a4ba99d6c1db48",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Aerodrome\"],\"chains\":[\"Base\"],\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"entity\":\"Aerodrome · aerodrome\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Aerodrome · aerodrome\"],\"official_sources\":[\"X · S29\"],\"tokens\":[\"Aerodrome (AERO) · aerodrome:AERO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AEROUSDT · binance:spot:AEROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AERO-USD · coinbase:spot:AERO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AERO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AEROUSDT · bybit:spot:AEROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AERO/USD · kraken:spot:AERO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AERO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AEROUSDT · binance:perp_linear:AEROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AERO-USDT-SWAP · okx:perp_linear:AERO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AERO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AEROUSDT · bybit:perp_linear:AEROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AERO · hyperliquid:perp_linear:AERO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AERO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"chain\":\"Base\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Aerodrome · aerodrome\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Base 0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"name\":\"Aerodrome · aerodrome\",\"native\":false,\"official_accounts\":[\"aeroxyz\",\"dromoslabs\",\"VelodromeFi\"],\"project\":\"Aerodrome\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"AERO\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"}],\"x_accounts\":[{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"aeroxyz\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"dromoslabs\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"VelodromeFi\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"wagmiAlexander\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"jack_anorak\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"dannis19024\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:32.421938+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f58f9dc2338e42bf834f6f1f1001dce5",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# ETH — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n4\t2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5\t3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n6\t4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n7\t5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n8\t6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n9\t7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n10\t8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n11\t9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n12\t10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n13\t11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n14\t12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n15\t13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n16\t14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n17\t15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n18\t16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n19\t17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n20\t18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n21\t19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n22\t20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n23\t21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n24\t22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n25\t23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n26\t24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n27\t25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n28\t26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n29\t27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:32.701896+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5bcc7f49b73a4d8e952b181305d9e774",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/aerodrome:AERO.md ratio'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:32.704623+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bb9d9141c7eb46e7b453c0a250610fa1",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/aerodrome:AERO.md ratio\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7a269887d2853c481c36173d33",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_49659f9ee9c047aea24d3de69ed4bd6a",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"Coinbase Prime\\\" direct routing \\\"Aero\\\" Aerodrome liquidity institutional swap fees Base Ethereum sAERO before:2026-12-31\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7d452887d29834cb6c64dc2068",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6ab74bee9da54ebebb58c895dbfc59a5",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Coinbase Prime\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7d452887d2b620f08baaf43884",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1f77a06dec6843f2ba3a2e4780ccf9e3",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"sAERO\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7d452887d2b044a7a20123e77f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0e9de46538714daab090a4d597f10f6d",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"aerodrome:AERO\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7d452c87d2889b7b9daa8d654b",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 15526,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 173,
+          "total_tokens": 15699,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_012e77c97cead23d016b35ac7905cc87d2ad6826bbf9e6f368",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679673,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 15526,
+    "tokens_out": 173,
+    "created_at": "2026-12-31T01:14:37.404012+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_49659f9ee9c047aea24d3de69ed4bd6a",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime now routes institutional Base & Ethereum stablecoin and ETH swaps directly through Aero; 100% of swap fees accrue to sAERO.\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":426,\"source_class\":\"SECONDARY\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-r...\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers.\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":276,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Institutional confirms live smart-order routing integration with Aero on Base and Ethereum.\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Aerodrome Finance — Minter Emissions, Aero Fed & Relay Auto-Compounding\",\"url\":\"https://docs.aerodrome.finance/protocol/emissions-and-fed\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":311,\"source_class\":\"SECONDARY\",\"text\":\"Documentation of Aerodrome's epoch emission decay, veAERO Aero Fed voting (+/- 1 bps per epoch or governance adjustments), and 100% fee distribution.\",\"title\":\"Aerodrome Finance — Minter Emissions, Aero Fed & Relay Auto-Compounding\",\"url\":\"https://docs.aerodrome.finance/protocol/emissions-and-fed\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":255,\"source_class\":\"SECONDARY\",\"text\":\"Aero unified Aerodrome and Velodrome into the new AERO token (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO staking in Oct 2026.\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 2026 cross-chain rsETH bridge exploit that left an uncovered WETH deficit on Aave V3 Ethereum Core.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Crypto Traders Eye $14B Year-End BTC and ETH Options Expiry Amid Thin Holiday Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/crypto-traders-eye-year-end-options-expiry/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"Deribit year-end options expiry approaches with muted realized volatility across major altcoins and DEX tokens.\",\"title\":\"Crypto Traders Eye $14B Year-End BTC and ETH Options Expiry Amid Thin Holiday Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/crypto-traders-eye-year-end-options-expiry/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":281,\"source_class\":\"SECONDARY\",\"text\":\"How DefiLlama adapters classify protocol fees, treasury revenue, token burns, and L1/L2 bridge TVL across chains.\",\"title\":\"DefiLlama Methodology — TVL, Fees, Revenue & Holders Revenue Definitions\",\"url\":\"https://docs.llama.fi/list-your-project/what-to-include-as-tvl\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:37.438052+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6ab74bee9da54ebebb58c895dbfc59a5",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers.\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime now routes institutional Base & Ethereum stablecoin and ETH swaps directly through Aero; 100% of swap fees accrue to sAERO.\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":276,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Institutional confirms live smart-order routing integration with Aero on Base and Ethereum.\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":426,\"source_class\":\"SECONDARY\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-r...\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":675,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero December 31, 2026 01:11 UTC Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap).\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"author\":\"aeroxyz\",\"author_organization\":\"Aerodrome · aerodrome\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"monitored_accounts\":[\"aeroxyz\"],\"monitored_author\":\"aeroxyz\",\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T01:11:24Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-routing\",\"title\":\"\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:37.445961+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1f77a06dec6843f2ba3a2e4780ccf9e3",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers.\",\"title\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight \",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime now routes institutional Base & Ethereum stablecoin and ETH swaps directly through Aero; 100% of swap fees accrue to sAERO.\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":255,\"source_class\":\"SECONDARY\",\"text\":\"Aero unified Aerodrome and Velodrome into the new AERO token (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO staking in Oct 2026.\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":426,\"source_class\":\"SECONDARY\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-r...\",\"title\":\"@aeroxyz on X: LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liq...\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},{\"document\":{\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:32.381973Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":675,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero December 31, 2026 01:11 UTC Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap).\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"author\":\"aeroxyz\",\"author_organization\":\"Aerodrome · aerodrome\",\"author_role\":\"ORGANIZATION\",\"document\":{\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"},\"monitored_accounts\":[\"aeroxyz\"],\"monitored_author\":\"aeroxyz\",\"observed_at\":\"2026-12-31T01:14:26.384225Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":\"ORGANIZATION\",\"published_at\":\"2026-12-31T01:11:24Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"X · S29\",\"source_class\":\"SOCIAL_LEAD\",\"source_name\":\"X\",\"text\":\"LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-routing\",\"title\":\"\",\"url\":\"https://x.com/aeroxyz/status/2004100000000001701\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:37.452608+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0e9de46538714daab090a4d597f10f6d",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T01:14:37.455248Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T01:14:37.455248Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"166415672.61521924\",\"total_usd\":\"108864000\",\"total_usd_excludes\":[],\"unit_native\":\"AERO\",\"venues\":[{\"age_s\":9.9,\"instrument\":\"binance SPOT AEROUSDT · binance:spot:AEROUSDT\",\"ticker_ts\":\"2026-12-31T01:14:27.544765Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"83207836.30760962\",\"volume_usd\":\"54432000\"},{\"age_s\":9.9,\"instrument\":\"coinbase SPOT AERO-USD · coinbase:spot:AERO-USD\",\"ticker_ts\":\"2026-12-31T01:14:27.544765Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"43585057.1135098\",\"volume_usd\":\"28512000\"},{\"age_s\":9.9,\"instrument\":\"bybit SPOT AEROUSDT · bybit:spot:AEROUSDT\",\"ticker_ts\":\"2026-12-31T01:14:27.544765Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"23773667.51645989\",\"volume_usd\":\"15552000\"},{\"age_s\":9.9,\"instrument\":\"kraken SPOT AERO/USD · kraken:spot:AERO/USD\",\"ticker_ts\":\"2026-12-31T01:14:27.544765Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"15849111.67763993\",\"volume_usd\":\"10368000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Aerodrome\"],\"chains\":[\"Base\"],\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"entity\":\"Aerodrome · aerodrome\",\"kind\":\"PROTOCOL\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Aerodrome · aerodrome\"],\"official_sources\":[\"X · S29\"],\"tokens\":[\"Aerodrome (AERO) · aerodrome:AERO\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT AEROUSDT · binance:spot:AEROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT AERO-USD · coinbase:spot:AERO-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"AERO-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT AEROUSDT · bybit:spot:AEROUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT AERO/USD · kraken:spot:AERO/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"AERO/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR AEROUSDT · binance:perp_linear:AEROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR AERO-USDT-SWAP · okx:perp_linear:AERO-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"AERO-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR AEROUSDT · bybit:perp_linear:AEROUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"AEROUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR AERO · hyperliquid:perp_linear:AERO\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"AERO\"}],\"tokens\":[{\"chain_identity_evidence\":null,\"contracts\":[{\"address\":\"0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"chain\":\"Base\",\"chain_id_evidence\":\"https://api.llama.fi/v2/chains\",\"decimals\":null}],\"defillama_chain_name\":null,\"defillama_fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"entity\":\"Aerodrome · aerodrome\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"Base 0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"name\":\"Aerodrome · aerodrome\",\"native\":false,\"official_accounts\":[\"aeroxyz\",\"dromoslabs\",\"VelodromeFi\"],\"project\":\"Aerodrome\",\"sector\":\"DEX_EXECUTION\",\"supply_unavailable_reason\":null,\"symbol\":\"AERO\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"}],\"x_accounts\":[{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"aeroxyz\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"dromoslabs\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"VelodromeFi\",\"role\":\"ORGANIZATION\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"wagmiAlexander\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"jack_anorak\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"entity\":\"Aerodrome · aerodrome\",\"handle\":\"dannis19024\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Base\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"ts\":\"2026-12-31T01:14:25.425087Z\"},{\"available\":false,\"balances\":[],\"coverage_errors\":[{\"chain\":\"Base\",\"chainid\":8453,\"contract\":\"0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"INCOMPLETE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"ts\":\"2026-12-31T01:14:25.420952Z\",\"unsupported_venues\":[\"Coinbase · coinbase\",\"Bybit · bybit\",\"Kraken · kraken\"]},{\"available\":true,\"fee_scope\":\"PROVIDER_PARENT_ROLLUP\",\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":335000,\"total30d\":10120000},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":245000,\"total30d\":7350000},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":245000,\"total30d\":7350000}},\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"ts\":\"2026-12-31T00:58:30.256657Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"ts\":\"2026-12-31T01:14:25.423026Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"defillama-datasets.llama.fi: HTTP 404 <html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource /emissions/Aerodrome · aerodrome was not found on this server.</p></body></html>\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"ts\":\"2026-12-31T01:14:25.263645Z\"},{\"available\":false,\"classification_required\":true,\"coverage_errors\":[{\"chain\":\"Base\",\"chainid\":8453,\"contract\":\"0x940181a94a35a4569e4529a3cdfb74e38fd98631\",\"operation\":\"decimals\",\"reason\":\"ERC20 decimals unavailable\"}],\"flows\":[],\"kind\":\"WALLET_FLOWS\",\"reason\":\"SOURCE_FAILED\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\",\"transfer_queries_succeeded\":0,\"ts\":\"2026-12-31T01:14:25.419431Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T01:14:37.455248Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:37.570006+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bb9d9141c7eb46e7b453c0a250610fa1",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/aerodrome:AERO.md ratio'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:37.662713+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_96c2782c66c245d1b494b5fd921bc3ae",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/aerodrome:AERO.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac7f538c87d28db2a703f46142f8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c7a992c22a1648819089f01f0c4f9695",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac81b9d887d29d065a93e846d264",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_90a6de51df584480ab53bcd9a265e4a6",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://aero.xyz/aero-upgrade/\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac81b9d887d2818bd3b0707a74c0",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_847b8205cfda48f685d806fae4ef84ff",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/wagmiAlexander/status/2004100000000001702\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac81b9d887d2aac092c20193767c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26118,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 139,
+          "total_tokens": 26257,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_012e77c97cead23d016b35ac7e005887d29d624dd82c35773e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679678,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26118,
+    "tokens_out": 139,
+    "created_at": "2026-12-31T01:14:41.839642+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c7a992c22a1648819089f01f0c4f9695",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:14:41.847391Z\",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:41.847391Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":475,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero December 31, 2026 01:11 UTC Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.\",\"title\":\"Fetched page\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:41.851259+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_90a6de51df584480ab53bcd9a265e4a6",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:14:41.854967Z\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/aero-upgrade/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:41.854967Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":548,\"source_class\":\"SECONDARY\",\"text\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger) October 28, 2026 01:14 UTC Launched October 22, 2026 by Dromos Labs, the unified Aero protocol merged Aerodrome and Velodrome across Base, Ethereum, OP Mainnet, Arbitrum, and Robinhood Chain. Total supply is 2.14B AERO (~1.06B staked as sAERO, ~700M circulating, market cap ~$392M).\",\"title\":\"Fetched page\",\"url\":\"https://aero.xyz/aero-upgrade/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:41.858076+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_847b8205cfda48f685d806fae4ef84ff",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:14:41.861998Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:14:41.861998Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":530,\"source_class\":\"SECONDARY\",\"text\":\"@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight December 31, 2026 01:12 UTC @wagmiAlexander posted on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/wagmiAlexander/status/2004100000000001702\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:41.863997+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_96c2782c66c245d1b494b5fd921bc3ae",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# AERO — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **New AERO token contract is `0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee` on Base (name \"Aero\").** Source: https://app.aero.xyz/docs/security/ (Aero core table). Method: page fetch + on-chain `name()` via https://base-rpc.publicnode.com.\n4\t2. **Aero launched 2026-10-21 20:00 EDT = 2026-10-22 00:00 UTC on Base, Ethereum, OP Mainnet, Arbitrum, Ink, Robinhood Chain, Arc.** Source: https://aero.xyz/aero-upgrade/ and https://aero.xyz/articles/aero-launches-today/. Method: page fetch. On-chain Minter `ACTIVATION_TIMESTAMP()` = 1792627200 (= 2026-10-22 00:00 UTC), Minter 0x59268A34ba897e82368feE39839FFC661D4f9C97.\n5\t3. **Conversion: 1 old AERO → 1 new AERO; 1 VELO → 0.044 AERO. Split is 94.5% Aerodrome (2.01B) and 5.5% Velodrome (117M). veAERO/veVELO → sAERO. One-way, no deadline.** Source: https://aero.xyz/aero-upgrade/. Method: page fetch; matches Crypto Briefing https://cryptobriefing.com/coinbase-aero-velo-token-migration/.\n6\t4. **New AERO totalSupply = 2,138,185,755 AERO (Base block 55,654,893, ~14:35 UTC 2026-11-10).** Source: on-chain `totalSupply()` (0x18160ddd) via https://base-rpc.publicnode.com. Cross-check: Aero dashboard \"2.14B\" (https://aero.xyz/economics/metrics/); CoinGecko total 2,135,578,125 (https://api.coingecko.com/api/v3/coins/aero).\n7\t5. **Staked sAERO = 1,061,547,598 AERO (49.6%). Permanent stakes = 948,677,404. 23,917 sAERO positions minted.** Source: on-chain VotingEscrow 0xBF7977E1521e9a3032bf7243Ee4712f311f13915 `supply()`, `permanentStakeBalance()`, `tokenId()`. Cross-check: dashboard \"Staked sAERO 1.06B (49.6%)\".\n8\t6. **Migration progress: Aerodrome migration contract 0x22a2F7340a3fB4C7C389D91eE954766B12476721 `remaining()` = 347,243,688 AERO, `paidBasis()` = 1,662,756,312. Velodrome entrypoint 0x6daE95FE833f190640dB1176F8C8a2e50C6a66c0 holds 27,597,235 AERO.** Source: on-chain eth_call. Note: liquid old AERO sent in for upgrade is forwarded to the old veAERO contract 0xeBf4…67e6B4, seen in Transfer logs on 2026-11-10.\n9\t7. **Emissions since launch: Minter `emissionsMinted()` = 11,042,316 AERO by 2026-11-10 14:37 UTC (11,055,232 at ~15:10), which is ~9.6% of supply annualized. `baseRate()` = 13.489345 AERO/s (≈20%/yr ceiling). `teamRate()` = 5%.** Source: on-chain Minter reads (ABI from Sourcify). Cross-check: dashboard week of 2026-11-05 = 3.91M AERO (3.73M LPs, 171.59K team); docs give a 20% ceiling and 5% contributor share (https://app.aero.xyz/docs/about/emissions).\n10\t8. **CoinGecko (2026-11-10 14:31 UTC): price $0.551529, market cap $385.6M (circulating 699.19M, which excludes sAERO), FDV $1.178B, ATH $0.7845 on 2026-10-23.** Source: https://api.coingecko.com/api/v3/coins/aero.\n11\t9. **DefiLlama \"Aero\" holders revenue: 24h $282,562; 7d $1,848,072; 30d $7,286,141; 1y $86.50M. Fees 7d $2,342,288; revenue 7d $1,909,471.** Source: https://api.llama.fi/summary/fees/aero?dataType=dailyHoldersRevenue (and dailyFees, dailyRevenue). Fetched 2026-11-10.\n12\t10. **Since launch (20 daily points Oct 22–Nov 10), DefiLlama holders revenue = $4.676M, ≈ $85M annualized (estimate).** Source: same endpoint, `totalDataChart` summed from ts ≥ 1792627200.\n13\t11. **DefiLlama Aero \"fees\" include bribes (Liquidity Payments). \"Revenue\" = staked swap fees + unstaked-fee cut + bribes, all to sAERO.** Source: adapter methodology https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/aero-v2/index.ts and `breakdownMethodology` in the API response.\n14\t12. **Aero's own dashboard: lifetime exchange revenue $585M (Base $514.1M, OP $64.9M). Quarterly revenue peaked at $111.2M in Q4 2024 and was $16.4M in Q2 2026, $25.8M in Q3 2026, and $10.0M Q4-to-date. Latest week (Nov 5) $1.3M.** Source: https://aero.xyz/economics/metrics/ (Dune-sourced, pulled 2026-11-10T07:17Z).\n15\t13. **Sept 2026 (4 weeks): $14.9M to veAERO voters = $6.1M trading fees + $8.9M Liquidity/Launch Payments, vs $10.5M AERO paid to LPs.** Source: https://aero.xyz/articles/the-aero-economy/.\n16\t14. **On-chain sample: 7-day CollectFees (swap fees swept to sAERO rewards contracts) for the 25 highest-volume Aero Slipstream pools on Base ≈ $91.5k, ~46% of it from tokenized-stock pools.** Method: eth_getLogs topic 0x205860e6…b4a3 per pool over ~302,400 blocks ending at 55,662,002, priced with https://coins.llama.fi/prices/current/. Pool list from https://api.geckoterminal.com/api/v2/networks/base/dexes/aero-slipstream-base/pools. Estimate; 1 failed chunk.\n17\t15. **WETH/USDC CL50 (0x4a7af46bc8abc00048c6c7920a1488daf568366c) in the last 24h: 2,433 Swap events, $7.70M volume; CollectFees 1.0778 WETH + 1,594.37 USDC. Its rewards contract 0x623de2a4…ef48 received 1,842.09 USDC + 1.1946 WETH, only from the pool. 96.0% of liquidity staked; unstakedFee 5%.** Method: on-chain logs and eth_call. GeckoTerminal shows $46.5M 24h volume for the same pool, a discrepancy we did not reconcile.\n18\t16. **Base DEX volume share, 30d: Aero 53.3% ($16.10B), Uniswap 23.4% ($7.07B), PancakeSwap 9.2% ($2.79B). OP Mainnet: Aero 48.7%.** Source: https://api.llama.fi/overview/dexs/base and /optimism (aggregated by parentProtocol).\n19\t17. **TVL $329.6M (DefiLlama; Base $284.7M). New Aero pools $183.6M vs legacy Aerodrome pools $120.5M. Aero dashboard TVL $309.27M. Peak TVL $1.355B on 2024-12-17.** Source: https://api.llama.fi/protocol/aero; https://api.llama.fi/tvl/{aero-slipstream,aero-basic,aerodrome-slipstream,aerodrome-v1}.\n20\t18. **Unstaked fee at launch: 0% on Ethereum, Arbitrum and Robinhood Chain; 5% on Arc, OP, Ink and Base. Gauge-cap target ~1.2x pool revenue. 47-hour allocation cooldown.** Source: https://aero.xyz/articles/the-aero-economy/, https://app.aero.xyz/docs/features/gauges, https://aero.xyz/aero-upgrade/.\n21\t19. **Dromos Labs leadership: Alexander Cutler (CEO, @wagmialexander), Stas Sușcov (CTO), Chris Boulos (President, @jack_anorak), Jim Petrila (CLO), Dan Wick (CFO), David Annis (COO), \"Zoomer\" (CSO).** Source: https://dromos.xyz/ team section.\n22\t20. **Audits: ChainSecurity (design review + 3 code audits), Sherlock (2 audits + 3-week public contest), Sherlock bug bounty up to $500,000. An Emergency Council multisig can zero gauge caps and pause migration.** Source: https://app.aero.xyz/docs/security/.\n23\t21. **Coinbase migration window Nov 2–4, 2026 (announced 2026-10-01), no fee; VELO trading wound down.** Source: https://cryptobriefing.com/coinbase-aero-velo-token-migration/.\n24\t22. **Aero Lite live on Arc 2026-09-16; launch date and Robinhood Chain/Arbitrum additions announced 2026-09-25; Coinbase Tokenized Stocks on Aerodrome 2026-08-24.** Source: https://aero.xyz/articles/aero-lite-is-live-on-arc/, https://aero.xyz/articles/aero-launch-update-all-systems-go/, https://aero.xyz/articles/coinbase-tokenized-stocks-launch-on-aerodrome/.\n25\t23. **Perp OI 2026-11-10: Binance 46,405,570 AERO; Bybit 22,692,645 AERO (~$12.7M).** Source: https://fapi.binance.com/fapi/v1/openInterest?symbol=AEROUSDT; https://api.bybit.com/v5/market/tickers?category=linear&symbol=AEROUSDT.\n26\t24. **Merger announced 2025-11-12/13; AERO and VELO fell ~20% that day. The original target was Q2 2026.** Source: https://www.fxstreet.com/cryptocurrencies/news/aerodrome-velodrome-tokens-plunge-20-following-merger-unveil-202511131826; https://thedefiant.io/news/defi/dromos-labs-merges-aerodrome-and-velodrome-into-new-dex-aero.\n27\t25. **DNS hijack of aerodrome.finance / velodrome.finance front-ends on 2025-11-21/22; user losses estimated at ~$0.7M to more than $1M; contracts unaffected.** Source: https://www.theblock.co/post/380037/top-dexs-aerodrome-velodrome-hit-with-front-end-compromise-urge-users-to-avoid-main-domains.\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:42.04434+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 18,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Locating dated volume data**",
+            "signature": "gAAAAABrNayGjGP8f5wkiFSCmEhVwEuXd1kJ2lY-nSNBcUMIpP8lybDwE50CYb100fpwvwWX97e_GmdhohP9NIWDlDp-FLMYGL-HAIt4ze-Qo4m1TPmOoj5sVhr5kFMtRrcm8lQ73AIO5rC_4ZcJwPNsCs4Ezf6aXXOAnkgJLKiAmJtZ9_6xiMJw_1qERMS25N3SXisd1qfGD7iyZWJPBgd-eFz-faRZ7-kwB6DgRhu2_dd7FS8A_fPLy_hLRBlP0NNDvo9YYeZEkC_Kdixd1bHtZy0-SowNRMRX2O95ZwvOnDuag-WvHSjplpnZ89J2jflzksWQ_CDr-w56OPiqfSkWIQi1gwj_ILDcD5NvnFfQ1tjk3RJmMPuv_7ItkVY2z-gnrRaYYJLHjABTn2f7IW3YPbKZgReT-mbY-OvkbrQh_h-im-jZ9DxYmHfJB31ONeFCfsvYKrYq-GJa4ZNBhgBOSOzLW1Z0fy_M_QB0uzxZOBsBlVr53LsAPfpEcHeZ63ZiAyaj0_-yl8xjYejpC8rw4oMVRk0r7JbkaITC1c2IvDSehDwCliWtl2eHEQ7eFBfQjiBXsuZv4rL8SH-CefCeGF3jzn2L0GEpKeCCbsnwo2x6CzLhpZ3oCY6GiqPli6IW_H3A7qCe2wbpg1jdIjmlqGDmlyu-qsaaCggybKBm-F7gghwaXucBGDBLo319HvaZVkzHn6VlOqmtjYq1XA3EAIzQNB3oH_2F8pEg9hckafe7v8OMFusQZ9KA1L52FrU-xAkHWtFuqzAZGjUwFhSYkeueX2_JnHHRU8yH7_NMwswQWu90b5Q06jd9WCvoxqfKNtCIoVw5HcpCdwDCAGr4D_onkD0kPnt09YYk8dxodbepe26A1TYDNjT0GI0iyN1O7e8vdyQ3BUIzp0GsoCgxqP7-4wgCLvXvdyrRFAareiubSCi_8iSq0shqRPCqMqgSkjKrDNL9v1Ae6wOnjzPIpYhFgL2E59N6PwVYtiJiZxsS4JtNJvpZMb35RiofcJq_JEUmy-4TIWx4bP7DE8srz6zrjxIDTNX-HTbCgJbE_8Z2-cuods6YH3SgZgc-XkuN_5603VmvV6vwYHLW54PqLRl3_qkjHM0AnBRhUu8YeTk7rXDLTs4yxq8YdwuRVuEO2EIy8XJsNjw99WxhdTIcOPfINhLJ5c9SO9ErVVmapC3W3lg5D-Fz3Mxz938i0Cf8ejWwVG0z2LBIKbr4d3G84ccfDR9IAmtFIItlIY3KQ-NwvXeDl6ApNQcVAGJbEgrG8fwoBveW2wGxUPkXsxpsHkLLadCKWZP_FNl2_dWQPYQMrJA4G6IA9c8G68MgG9aa5vTg_KEHprFQO2oonlvhX9tunZqMoQitlgX8uD-yK-gdSkt2bmtMQbGhIyIAxXvQC2nv7fAi6H5Sx5nxw4b_KNi2ywxSXPwWYL92WhIxb10b1rHjhLMgLjMKOnz4wUTsQeDmt6cfG7n-nvYmyF7CKQ6blCQAVoipmNWSZBjxI2dBcNf9RrW7rGqZHpq7dqgwZ4y_6AR8jXX_aKZm5l_cO7v55C3GqUbjlMjH-tJsqwLHhJli08rPwfXbzl9V1CBNtZbkdp5CMkUUnumaiC_rwnDBL7ldfyYvO4N1DBlAuqYwI6ZA2nvnGdyFuA681t6nVxv00oATZxCINauwAr0uoLJTEcKME0TVhVcJKHyyqo_UdjuHU8s2FIABiLnT7EP5t8SiyAlzwjJ5PVsYaVDtPh2KmFKEpdOkZhKqkyNOQL25Df90vS9wg87MRb-ozXO4fqu3e0BnpmPVd0mHfSbZgLJlnMe7vjknlc2SJwJrMvfqeb0p4FuFAt9_YezLPcWUYp8v6E2VOsuv5PYm2zxlfPLhUvQmvmjEAYJ-B-eU7JwHaBnBxxtnTrG8wo6mXHyqJ7zs-Nd6nO5oJ7Qy-gt1n2JIprgSfT5NS3w6fwXBN3aF_vqwNdeiWOimrnEfapEO11_6RCwrbX2yO74LZGO1DeuWxfbE-iEbnsQ1Vq-389sNlL1xLa-gGMgxblqRj95Pt8o46Q2dHI93F8Ok-ISNd639viI_wGz6FAUyMKenR9S2T0wUkt-UhX7RmpohgT76yRH8FDFZDjEr4mRyNKuIaCeyyYw1xMXTAezTRG25CwGD1eJK9iHAcBuwjAVRDtmdLNuKS0Tqe-Ie2hcCCoYdj2oeTqDD__XXPb3ecrG_AskPetzkspOxaE8ShUd9M4Roc0euFIeDK9oDUCtMx90qTAA2KkPsgd4ooGWJnVi4CJo4ubi5FoMWAQA0XddwEDZK59D53DZ44UqFC1YwRaL7q7WAzEzdwb62TKdTAQMhorLkdn_Pe7iQqD8kxRvSZexMraYFk6xMOE3V73khZDrhhGKTWxLPJPJQAZfvX409vUkHRgb-4vGcKur34Wtq5YX8gEU0Yqcq-PsRDVbPyiTzjN8CDmsXxj_6o61tlPmTMPRobs9CeLURtOEx-XqUKWZvJ16y_bU7Eo3xmQ0HoBTy_r9JcmLrEyePU4XV7N5p-P-JZumR5l9KUbtN4fxc0OaCAcV_qkr50em9tm-qAOmWL8Wm2y-2wK1S4bzbc6GLgxU2KHPyepQpBK-9LAAJLH0K9xuagAY_33vW8qHX7FZMGduPLMTKoj9QvD7uYeVOW1ekrQRRSeYHZrTP_Z1EBpEjYUbeWPxQvl6N5gtZfeGW8pOVttDzZZb02aqjmAkFlhbNZRycZnf7v95kx0hh1Uh7Lcg0DwF3YBov4He23Eoo4CtrgCPMoihj2Uq8UlIbvknN--eW3gpQLF1MMbV6UEHiZc-8B4O5NXT_kUS2cXJ7TlnebTlRvsZ5__peoYL_4AHgLrQzAc5T5LsGT0I9avG-33wQ8kSi9Cepk9pVWuXXZqQUsx62ORlqIZeMJaSWsxLV-M39TFb53qcFhGCDVZ_WjL3XVhiMwH8bnkY6Y_cD7tJhvtlwrEJl8h3aev6cZDPMS_p_m5Ogbw85btvoUoDhnGZpFKvWbbrkMOejABmDbM8WsQA6eRWhx5odNZyCyB_NEYc1ccLuzGPPXWMJyVhDRz_o5Lar8_8y-oVZEwNg040Uhz091bRESMNq63FrUeNIb8u_LwyWp0R2sN0HStX0rwBz2bVyAHidonROfa55ogf0zQrUUtOAfEHbdM7Sog8oDjKUaLxEKFohRl2yeDhufFDuusHPoUv10wTNvYyIzGGgYJcPMfE_LMuQpR3CHkeTlDeKn1ALiTH0lAJMEzWw7M74eT-hi0s6uVBBEMs91Pr2HMa-dEqxykbOqHEaacQbaHiYwEh7o0s6d9GCR0_mHuziIw2ykaviUk48nGb8EAANy30ET8v80V5g-AbOoxQxEORSM6L-agiYGyGpaOpHOA7j4oXpAtLdyOItGAL4uXQO4hmhh92OmsiZE-iaciDp9BKWs_FYaFD4lTSIApk2lRFrKntp6ibM26Vy69MgBuRAeB6AHT-sJaKM6niy7t_13o6x6VcNVKYNP2E5IoBhw09jsuoSsKEVpqctPI4pPdZMwEIb4Xxb6csi48m68HgHxGZqb_JBPvexlPmbMVpspkXDzDBKMLWpcrBIvzsnSALyd5MzXlx8FoAvkbKIVtv5KjwRHbE9NVf_G21mUDtTemQXAvEaGgDAUJr4gf4C4i0AJWxlL1RdpeiA3_iulExeEmAGEpVXZi3FmGQz_nYEvcMMS3Scj8UYj9FJr1h62UIGxLKUALSNmiFkwQ7vQBjHYTpyMBsBT_JTZksVLLa-K4hU50o-7i-XWTvH4_2_hcp-vuhAJ75jBxLSMq5wq1b07dF9pQpsd6Eh9FfORav6wPSpBrnRnETiDsLYk0H-zmnyHAh-hsT59k1rPD--2oX2aiMfOTkbeZAlFt8FGsunCNwCThaLzOHuMQLDu5Msm4UekV89I44P2kSWTATC3cbt7qw4EPvUgWhU94ATHwM8_xwP6eQmad8ccL_NN4rl1b3vg_mzwqatjkwe__lYa2O7lrbLSh14UAZ7bKSRWAxHDcTXsph2b2MpMV54wBRfpyO3GLHSEoEW-E82ZF29H2ZwSdk3QVL-9QwvJzEAgQgXsjxKgwTCNhLxINm6AhfoehrYwEfGtxPXCw0H53q_HjUibNwNo0ABg0vL6caW_tnOAiZKaiV-_5nap5TzAt3B2VFU7ZwDCeO_HtOkZm9l87TZY21PtwIBlBkXOw47AzLbPLyErQniw8XaCI4SVUEyJtV8HhKC17yE4V6gXwx8B3FQflAbHBSmOnI_bYrMLi1aDc64xdDqIdwCQS84nEQvngRwFYDMexCZmyYT8rSaVYeDwLNY9gqU99trv8Odb-pNAUWTt0gdykj3ZSN8sTRWfXqWvJLqk6RBcvylbKIyJ3Zd1RzTQiVlkOksu3Dge3c90fYrBEBrVmowof_jzVcIEM9r67uQe2aFb0QFz2SteZFfSkHD24QxPasOxkAEiLXuEGRNhHRTKXXyGcUueNJtF702gwyQkIf4s4KONZYePgCU74L7NHY9yaxcQxJy4oOMghAu799LGWg9Xibgl1XsskuFrn3bWA=="
+          },
+          "extra": {
+            "openai-item-id": "rs_012e77c97cead23d016b35ac836b7487d2b44d4c69b8b00d79"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e9cf2b34a3a64387915cb165770ce21e",
+            "name": "web_search",
+            "arguments": "{\"query\":\"\\\"Coinbase Prime\\\" \\\"Aero\\\" routed volume $ institutional swaps pilot daily volume committed minimum allocation pricing fees Dec 31 2026 site:coinbase.com OR site:aero.xyz OR site:dune.com OR site:dromos.xyz\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac8646fc87d2bdcd6dadfb82d0c1",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29667,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 81,
+          "total_tokens": 29748,
+          "completion_token_details": {
+            "reasoning_tokens": 13
+          }
+        },
+        "openai_extension": {
+          "id": "resp_012e77c97cead23d016b35ac827d5c87d280e2cedbe927ce52",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679682,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29667,
+    "tokens_out": 81,
+    "created_at": "2026-12-31T01:14:46.423794+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e9cf2b34a3a64387915cb165770ce21e",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:14:49.416932Z\",\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":296,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Prime now routes institutional Base & Ethereum stablecoin and ETH swaps directly through Aero; 100% of swap fees accrue to sAERO.\",\"title\":\"Coinbase Prime Activates Direct Institutional Liquidity Routing on Aero\",\"url\":\"https://aero.xyz/articles/coinbase-prime-direct-routing\"},{\"checked_at\":\"2026-12-31T01:14:49.416932Z\",\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":276,\"source_class\":\"SECONDARY\",\"text\":\"Coinbase Institutional confirms live smart-order routing integration with Aero on Base and Ethereum.\",\"title\":\"Coinbase Prime Expands On-Chain Liquidity Execution via Aero\",\"url\":\"https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing\"},{\"checked_at\":\"2026-12-31T01:14:49.416932Z\",\"document\":{\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:14:37.416576Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":255,\"source_class\":\"SECONDARY\",\"text\":\"Aero unified Aerodrome and Velodrome into the new AERO token (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO staking in Oct 2026.\",\"title\":\"Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)\",\"url\":\"https://aero.xyz/aero-upgrade/\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:49.422683+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 20,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Assessing fee data**",
+            "signature": "gAAAAABrNaySYHqfGTCsAsu-y0pZj0ml_sZwEfYTkbz-Q3mL-GgT8LvOROStzQAvi2SZbjQczCnb0nzsCk8obbWN31s0671vjkUsPO7cu0iTA6nhCOpJ18JTj_Bis-dlDS0-whct6i8ZHjPdT3EKYFwyKbsNEfXb0Cz1wcDZ9c1pvwDR_YlJJ4pHbkBFVh5gA6nJRaoqGItZSU2hbGnQVFipk3dQVdg56GP4cVzoqpYH5W3Ree1Cd3-a-E2GTnFU3BJwtc0Xzj3x0i7a0gYLCUgZaVEi6gaLQD83u8LxNVDIZPw-ob2BKoC5t6KBePUFP_ETouYlaEZhUPwDCZwKhagfPte9x2b8FKTkvG24dOT9MylG73SJjmLXiBiqpRMyR48E9L6MIXzUW71Zkl7qIZIVl21m2egfYkvfUYGhPyRdOJ2i5gq_cAAT-hN6R63wxxxeSOYLp3VAeERL4-Z9LzitfOaniMfF7NnZ3R4lZBSq9nVlG9TmDHpBIqACUHpWCgvLqZwiJE6AInq6HIb8R2TCUWOustm5mud8RmTeXxgtSH5ZOhWeKbhYn0RUaljRCuCpR8YT6Lc-0oxZOhbrGhMLC6EPmru8fY8xNmzqhZ3y6sYbnZiAVqVkrJjZyNGiEmMfPoJ98Ma09DcZi7fTt48IWXihChEtUYcnQnI6UtFjFVIBAQMy_2z1wn6pGF3MBS_jHia8UWBg2VSW3NGEJ2JTmz3eCkrmfvtiSH38qnMSJGwPOdOcTRLL2XAxODppRg4CrUD-fgt_o3flU8MtAa4Y3ZRDFw10qUPww_UDZ8ZmVfazKWO7DFXfTSapY8qHJiaBSumkEINpFDvG5gWyKjHZEkAeGP3ntOAfbp2f1WOX2vXl9zYYlh2GRdM4plzGO-4YYzwXo9NhVouf3TdQDLPhbLEBp00QvSSnxtn7Hn__dExEbJYDsVKtfgn6Tk8ZttXvoYcZXjWLIbNZ0GiJgVcCxBvAHsRlMM5GWDlkrZmG5LkBQW5PJgMlwM_484KgI4iQ2znAgR08peJbPgfEYLMsxIp9jRbsGs8qvHeW6p0eEl3ZJwUnMUKa6gcZV4eQ7tpDP5qyYSusWRpAgGOd2KqqpeobxF2jfahf0l5S5vpoRc1SfcE3bFvlp9kbRgGdFLe9hinga73gumxaMXQU6wp2aOca_uuC1XE7hkQyBUhRRGZ8pc0PEQ3GAQ0_CSWSRDR0506OqCw7d4yZzGjJ-ejmR9JzYWstv4TwHrxpAkwZlRD_o9dHRqdTRjj23mdBszRKDOMUa-1NY5gO3EqfG3fMW52sYkD-GmTz24sljXb9jd_2WeKAkOiqCYQKYY5LN0SvdknmqszIeoMoP4QXaGFsJz86IWPOWgJbsddS-AdqoyWsbMZDbdw24J3hcDVPj0mHmr9DsEGPWf0Btq-C5e-Pm34iQwFPLstWFIq9eUF3vBwGRRRTyS5XE6RZqK9G3oj9LNhGiPZAwKoiUoiMGEH70EUnPyF32FRgSKGVxy9eMEcrRoc9l5wavTIV1D0FCzYAqfjCbmew6MLzIxUn7qLiUD0MU4f9DWjDo-cg3dt9VkIjJgInVwpZfcN3G20jG5T3b5OdUgRwxdn0h71wNcJlBfqEsD3-tOXXUZB7s59ViqiA62CXcsPlc7QrsI4RC3S0UtshoE0PA4JKfAGo8Ejvnp4jmNH9Ti80uR7lylSqQHD795Y3GlI-dJfMopJ-PAtUIgeWlTL587g22hLfTDw4yjE7lo_1oI7NXQi_YiC80y8LOrnek4zYZfNCuiOIsCjl4J24VABwUk68fZmjhevNt0Q6X8WRppYxVTuIfzl9k_PQx7mmLPfCMvY4ZFMfPH6Hjye5m5grESRyQNqQf71j4Njw2_XPmpegdoQALbpHok0hWe0BAVvc59FKzqPX5qlB6Vqdtx3AL4emSBGaDK_FRk3HSYMdAxQ69u4I_i7Pnf9dFdZFZPtkAJUc42gD2ZqlEB14563kxlJ4SF7birD0IukhqCTxjdg6SnYExrHIRKxMuT-86KlTIib8jo8_RtRqual_O2GE_uqQczygbJPP0G4CqXjp_aPuDGX_LsvPJkIilNWJzSvSmAoKn_-5fSXgodkFzrQ-us8BKhXG1nQlAiMqaKplDc6DhnZFjEtjAX_mD_7-YeCbFcwXdjCro9a-XCCqAQX4nHY0Fur2HO2htXBB4V3hWY7D4wgErT-d6mCnYgT3BWsolmKIlcuHV6M2Mxl0PRIZeLcFwYIxQdXshO5-nGtYNXw9MUnDQ55xg3gqhVjPuoyLTiBNfiOLKJCMM1PMjBa-uJ82WmTgmylm4HpWnmavt9kKR2UUumTUSyezkBxpfZgjO7ESjTsp6tyKQzRi1eO77CzjpmVr73Pg5c9CR4TysUdeDoH3-iKSMeekIJUaUHMVKQX_WbeAn9V4OqDYx5D0-3g0RzPi7lzEjAilMaMcTt5Rpw_qsjrp6HowlWC9L7V34MFQrZTboldgMa-pXlzijSZPhePmHm-CxghTWMoCLwTfQQ16sUv-nfMRALGz7LAsxvS_UvohWOrb7qQe8GNCcKj1UJfgCX-sTDJccMQdz5Uk0xloeik_OtKj54duw0J19gN1YrmkiNS4MSgz7qOVdbxeZlCQAyM4--8--uLQf26G_p5I2bz3MKRkoN1mbqBomQRNPM-1qQDnYKlYppXFMUZjOqE4GP_SD1BNsZx8f3AA_sAXbz1F0icVdhi0rVSANK8JdTIe5aCAD8moAruJUFvr0mph8Gh-PieY5KlMTwxx0ll-vKC7_MU-Hu5Ji90t3wBRUwMLSHPKSMwYB1KFTQMJQNG41yfVcYfq9uSqCRzDP57P9AMoZDA9Dihsqdz1smOpAJLIztguQC4xhpkCKR3ygFi7tYANbY9P4Eunok4Qfk6G_XdmsgG_j-FY3NZbkTfFKzT84yfiAgh22ikJrHSntCX5OU1NAKWJtr76lxJdj2LSYkFRFjeJERFgwHzWKrPvcg0djfysI8IaLHmnDjetzUaj0P9dQrX4IyuJyk6JvQHnGN2j3FBGrMrZ1sexfizZQ2Z7lKdDy_5ouf1-B-3B2M7XIQBMYjY76yIuT03D7zgwFsagy_fd8CYhR4f1W9Y4ohCShyKECzXE93tYeWNoWqUMx4EsfNIpAgnN6HulOR1rMd78XQomYj-W43aMzX83nwB54r-41zwMeqF_AUyntaNgpNMZyvuUF8p_9HAedzcqAEOyNYtiEnDufctrqVn0zivcnO6pXRlZLYNK-o5NNy30r62JVXMfeWsUvsulxL7UD_0iqpn2OQhGRMyS6asurL_TfwAqBnh1slYF-_zN8_6tMQCQTxo476nZ7e9QEnf28IApiRRG2eOVt4NnCzhAMCvJJ7HcAyWAzNhF1SVtGm8jjBGsm3oJztQM9eDO_olxUhjx5F9-A-up_ZtD26AWimItrBFTSv1nW9CiBB4BKkkmHlXn8kS_vgQIfLS-Zu8RidEUOmmNQ5OT8P9X_LQwhw9-4Q3XwttEeZ8eOk33LP--5tYSP3_YvlHf0n7dKHQO4Z0AQ4_41MUbozK8mNfrlgY5W75AIOA4e1xEQec42_y4IMC1vN1mFnb_V3djxhaN4VS0gmaYenHg3ewj6nG0goZLIMGUkdCjEzyQ_jp-9seOXJiAp8JymRc4FgOtbSnwY_d-7y6gLi-zZJ05WThYr3L-BJ-oB71VsJKPkUvHyegFjeQLsCmwSLKY-D5mx2sJXj7MNvqI8HjtgRxSDcWMxaIAS9olPxOU5vRBXcN5TLXtNRqWL7N-xFTTHY3eOWET3191WWTIp6Zr3FtkMIcRdXydCWeAtJNKGZu0rZZc_UE8IajfPUpwOeXLH80KNUYG7V-Dkd0Lsz7owyQNBTil5m0oNZw5hJh194bM6xxUx57-7BNrnz5mIMMpHCLi849YWDMoPDZnyMVtx1vJXxWL1KHQ2w7kJeiEpN-gd6oCmVSwnivWoNGl-oaofvcEJ98x0Ber5LfGIzhRNbYArJ5-8H-nwAQg6zrcJ2UxH7Gxf4sxDa1_YqkAIvDSwKNdGXBDbTwYpU0UkhVN8lFCLEhPdSnwffukcYv1qqt3djwTuv8RFj-q4wfTHkIRt9BKfbwX3jOJWrEOc6L17H-uIe7_cjLZbSv-jObdafbIJC2v-PP-cQ6G2U1E8EX1gzpQymQXA7EtdeT0rgEyTxMGvNzkaRjnAG4ALDB6DSWK3xeqzr-NUbZVdyAhrXq8xd122V2qEKlIDh3hqi8gJu042_lAvJANV0LohUSTLsdv5_vS4qrnBlP_hNPUSg1BOQ=="
+          },
+          "extra": {
+            "openai-item-id": "rs_012e77c97cead23d016b35ac8aa62887d2a17a8514ea14d435"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1f3659e7ec0146abb3ef256ff28fb110",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Coinbase and Aero confirmed routing went live on Dec 31, but neither disclosed actual or committed volume. sAERO lockers get 100% of protocol swap fees on those trades, yet the $7.35M is existing 30-day holder revenue, not new income from Prime, so there’s no clear reason to change an Aero position now.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"On Dec 31, 2026 Coinbase Prime enabled direct routing to Aero pools on Base and Ethereum for eligible institutional clients, with 100% of protocol swap fees on routed trades going to sAERO lockers.\",\"text\":null,\"token_ids\":[\"aerodrome:AERO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_012e77c97cead23d016b35ac9277d087d2b48900b463e2f8f3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 30415,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 232,
+          "total_tokens": 30647,
+          "completion_token_details": {
+            "reasoning_tokens": 66
+          }
+        },
+        "openai_extension": {
+          "id": "resp_012e77c97cead23d016b35ac89bb2487d2802ce7826eafee20",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798679689,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 30415,
+    "tokens_out": 232,
+    "created_at": "2026-12-31T01:14:58.776346+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4TK7Q39H4X3V2V3FT4556A",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1f3659e7ec0146abb3ef256ff28fb110",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:14:58.789133+00:00"
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Morpho’s explorer showed “Realized Bad Debt: $48,120,000 USDC” against PrivateCreditToken (pCRED) collateral at 23:09 UTC. Only ApexRisk Capital’s ApexYield Curated USDC Vault was allocated."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Separate accounting prevents a transfer of this debt, not independent losses if another lender relies on the same faulty price."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The risk is that depositors lose confidence in curators, withdraw elsewhere and reduce future lending and fee potential."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The explorer identifies a custom ApexOracleAdapter, not why it failed. By 23:20 I found no separate Morpho statement or authenticated curator or feed operator explanation."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "703.8m × $1.4384 ≈ $1.012bn market cap; $48.12m / $1.012bn = 4.75%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "They specify no legal or contractual DAO backstop. Holding Morpho (MORPHO) alone creates no obligation to pay."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "ApexRisk Capital risks losing mandates. The explorer shows $0 allocated from Gauntlet, Steakhouse, RE7 and Usual vaults."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Morpho’s token sold off before the article. From 23:10–23:20 the price stayed at $1.4384 despite $257k − $771k = −$514k on those venues."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The next curator statement and timestamped oracle records should distinguish a stale price from a collateral loss."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Serious for ApexYield depositors, but not evidence of a protocol-wide failure."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d consider a small unleveraged position only above $1.5238, halfway back to $1.6091, with broad spot buying and evidence the feed risk is contained."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "e4a54554ed5b028a"
+}

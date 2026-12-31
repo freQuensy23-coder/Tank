@@ -1,0 +1,34 @@
+{
+  "phase": 1,
+  "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-30T23:07:14Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=1s; analysis backlog queued=1, running=0; filter calls=1, tokens=120/2; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=1s; analysis backlog queued=1, running=0; filter calls=1, tokens=120/2; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-30T23:07:15Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-30T23:07:26Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>The Block reports that attackers used fake Solana deposits to withdraw $81.4 million in Circle’s USDC and $5 million in Coinbase’s wrapped bitcoin from Coinbase.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — низкая (LOW)\n<b>Alerts:</b> не отправлено — ниже порога карточки\n<b>Причина:</b> Низкая значимость\n\n<a href=\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>The Block reports that attackers used fake Solana deposits to withdraw $81.4 million in Circle’s USDC and $5 million in Coinbase’s wrapped bitcoin from Coinbase.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — низкая (LOW)\\n<b>Alerts:</b> не отправлено — ниже порога карточки\\n<b>Причина:</b> Низкая значимость\\n\\n<a href=\\\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

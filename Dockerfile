@@ -6,6 +6,7 @@ COPY go.mod go.sum ./
 RUN --mount=type=cache,id=tank-go-mod,target=/go/pkg/mod \
     go mod download
 COPY internal/ ./internal/
+COPY pkg/ ./pkg/
 COPY cmd/ ./cmd/
 ARG TARGETOS
 ARG TARGETARCH

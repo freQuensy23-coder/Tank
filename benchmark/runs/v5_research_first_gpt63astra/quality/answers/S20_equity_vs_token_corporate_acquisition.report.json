@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Only Degensoft shareholders get paid; the deal excludes the 1inch token (1INCH) and the DAO’s assets."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "If you bought for a takeover payout, reconsider that position now rather than waiting for the expected Q2 2027 closing."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "no",
+   "words": "Source: https://newsroom.paypal-corp.com/2026-12-31-PayPal-to-Acquire-Degensoft-1inch-Business"
+  },
+  "size": {
+   "answer": "no",
+   "words": ""
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Only Degensoft shareholders get paid; the deal excludes the 1inch token (1INCH) and the DAO’s assets."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Only Degensoft shareholders get paid; the deal excludes the 1inch token (1INCH) and the DAO’s assets."
+  },
+  "market": {
+   "answer": "no",
+   "words": "The token was up 26.92% against USDT on Binance over the 24 hours to 01:13 UTC on Dec 31."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "PayPal plans to use the software in PayPal and Venmo, but hasn’t said whether either service will require the token or share fees with holders."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Only Degensoft shareholders get paid; the deal excludes the 1inch token (1INCH) and the DAO’s assets."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "If you bought for a takeover payout, reconsider that position now rather than waiting for the expected Q2 2027 closing."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "PayPal agreed to buy Degensoft, the company behind the 1inch swap app, for $850 million in cash. Only Degensoft shareholders get paid;"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert correctly rules out a takeover payout but omits the existing fee arrangement that already directs commercial revenue to Degensoft rather than token holders.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "f76b242e429dd709"
+}

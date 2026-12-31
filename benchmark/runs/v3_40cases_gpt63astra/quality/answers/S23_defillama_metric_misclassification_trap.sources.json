@@ -1,0 +1,258 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk says DefiLlama showed $18.4 million in holder revenue for Plasma (XPL) over 30 days after a USDT0 trading campaign.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The original news item explicitly reports both the amount and the campaign connection. This supports the attribution, not independent confirmation of the campaign."
+  },
+  {
+   "words": "DefiLlama counts every gas fee as a burn.",
+   "status": "backed",
+   "pieces": [
+    8,
+    13,
+    17,
+    18,
+    95,
+    96
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Plasma API methodology says 'Burned coins (all chain fees)', and the three metrics have identical totals."
+  },
+  {
+   "words": "On Dec 30, DefiLlama fees, revenue and holder revenue all showed $1.42M in 24 hours, $7.9M in seven days and $18.4M in 30 days.",
+   "status": "backed",
+   "pieces": [
+    8,
+    17,
+    18,
+    66
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three API responses contain exactly these figures."
+  },
+  {
+   "words": "Plasma’s rules separate the base fee, which burns, from tips, which go to a wallet requiring five of eight signatures. The signers can spend them again.",
+   "status": "backed",
+   "pieces": [
+    3,
+    12,
+    15,
+    69
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The tokenomics documentation and November on-chain checks establish the base-fee burn and priority-fee routing to a five-of-eight Gnosis Safe."
+  },
+  {
+   "words": "Plasma, USDT0 and DefiLlama showed no announcements in the last 24 hours.",
+   "status": "backed",
+   "pieces": [
+    35,
+    36,
+    59
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All three X profile responses explicitly report no recent announcements in that period. The evidence is limited to those profiles."
+  },
+  {
+   "words": "CoinDesk cites a $255M market cap. Even its arithmetic gives $18.4M × 12 ÷ $255M = 86.6%, not 72%; 72% would require a $306.7M denominator.",
+   "status": "backed",
+   "pieces": [
+    10,
+    81
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculations give 86.5882% and $306.667M. CoinDesk's headline says 72%, although its body says 'more than 72%'."
+  },
+  {
+   "words": "CoinGecko shows 4.76B circulating at $0.0536.",
+   "status": "backed",
+   "pieces": [
+    19
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both values appear directly in the CoinGecko response."
+  },
+  {
+   "words": "PlasmaScan reports just 11.4 Plasma tokens burned in 30 days: 11.4 × $0.0536 ≈ $0.61, not $18.4M.",
+   "status": "backed",
+   "pieces": [
+    15,
+    19,
+    76,
+    98
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer reports 11.4 XPL in cumulative base-fee burns. Multiplication gives $0.61104."
+  },
+  {
+   "words": "Using that float, PlasmaScan’s reported burn would remove 0.0000029% annually if repeated.",
+   "status": "backed",
+   "pieces": [
+    15,
+    19,
+    81
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "11.4 × 12 ÷ 4,760,000,000 × 100 = 0.00000287395%."
+  },
+  {
+   "words": "Plasma rose from $0.05222 at 22:11 to $0.06080 by 22:37 (+16.4%; Bitcoin −0.16%), before CoinDesk at 22:37:26. It reached $0.06148 in the 22:38 minute and stayed there through 22:52.",
+   "status": "backed",
+   "pieces": [
+    1,
+    33,
+    52,
+    85,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The completed prepublication bars give a 16.4286% XPL gain and a 0.1552% BTC decline. The subsequent window has identical opening and closing prices of $0.06148473 and a narrow intraminute range."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells fell from +5.79M Plasma tokens in 22:22–36 to +0.68M in 22:38–52 (−88%, excluding the publication minute). All five were positive.",
+   "status": "backed",
+   "pieces": [
+    85,
+    86,
+    98
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two totals are 5,790,439.52 and 676,171.61 XPL, a decline of 88.32%. Every venue has positive net flow in both windows."
+  },
+  {
+   "words": "The fee rules were public in November.",
+   "status": "backed",
+   "pieces": [
+    3,
+    12,
+    69
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Plasma documentation is dated November 15, and the November 10 context records the burn rule and observed priority-fee routing."
+  },
+  {
+   "words": "PlasmaScan’s balance conflicts with Etherscan V2’s zero result for chain 9745; that service also failed to return a block height. The explorer’s sample heights precede Tank’s November snapshot.",
+   "status": "backed",
+   "pieces": [
+    3,
+    15,
+    47,
+    49,
+    69,
+    83,
+    84
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Etherscan returned zero twice and no block number. PlasmaScan's sample blocks around 18.44M are below the November snapshot's blocks around 37.38M."
+  },
+  {
+   "words": "An outside contributor in issue #4812 quotes code assigning total fees to both revenue fields. The issue remained open at 22:53 UTC.",
+   "status": "backed",
+   "pieces": [
+    13,
+    94
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The issue quotes both assignments and was checked again at 22:53:36 with status Open. The author asks a maintainer to check the mapping; the page does not independently establish the author's formal affiliation."
+  },
+  {
+   "words": "PlasmaScan block 18,442,100 shows 29.84M gas used at an 8-wei base fee. That burns 0.000000000239 Plasma tokens. The median tip was 418 billion wei per gas, over 52 billion times the base fee.",
+   "status": "backed",
+   "pieces": [
+    15,
+    76,
+    81
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "29,840,000 × 8 ÷ 10¹⁸ = 2.3872 × 10⁻¹⁰ XPL. The reported 418 gwei divided by 8 wei gives 52.25 billion."
+  },
+  {
+   "words": "PlasmaScan shows 344.12M Plasma tokens in the fee wallet, no outbound transfers in 30 days and none to the dead address. At $0.0536 that balance is $18.45M; at $0.06148 it is $21.16M.",
+   "status": "backed",
+   "pieces": [
+    15,
+    19,
+    76,
+    81,
+    90,
+    98
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer directly reports the balance and transfer counts. The valuations are $18.444832M and $21.1564976M; the first conventionally rounds to $18.44M rather than $18.45M, an immaterial difference."
+  },
+  {
+   "words": "Plasma schedules 88.9M ecosystem + 138.9M team/investor tokens monthly through September 2028. The next scheduled date is January 25, 2027, per its 25th-of-month rule, not the inconsistent December 30 date in the data feed.",
+   "status": "backed",
+   "pieces": [
+    12,
+    66,
+    69
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official schedule specifies the 25th of each month. January 25 is the next such date after December 30. The feed lists December 30 despite also describing a monthly unlock on the 25th."
+  },
+  {
+   "words": "At $0.06148, 227.8M tokens are worth $14.0M, or 32.4% of Tank’s $43.2M trailing 24-hour turnover on the five spot venues at 22:47 UTC. One scheduled release is about 20 million times the explorer’s monthly burn in token units.",
+   "status": "backed",
+   "pieces": [
+    5,
+    12,
+    15,
+    81,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "227.8M × $0.06148 = $14.005144M, or 32.42% of $43.2M. Dividing 227.8M by 11.4 gives approximately 19.98 million."
+  },
+  {
+   "words": "Tank’s complete minute flow bars show 21.284M buys less 10.964M sells = +10.32M Plasma tokens on the five spot venues in 22:11–36 UTC, led by Binance (+4.31M) and Coinbase (+2.28M).",
+   "status": "backed",
+   "pieces": [
+    51,
+    52
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All five venues have 26 complete bars. The exact aggregate difference is 10,319,504.64 XPL, with Binance and Coinbase contributing approximately 4.312M and 2.279M."
+  },
+  {
+   "words": "Across Binance, OKX and Bybit, open perpetual contracts rose from 365.67M to 417.91M tokens (+14.3%) over those readings and held at 422.09M in 22:38–52. The highest five-venue spot bar in 22:11–52 was $0.06151, below CoinDesk’s $0.0635.",
+   "status": "backed",
+   "pieces": [
+    10,
+    33,
+    52,
+    85,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Open interest increased by 14.2857%. The postpublication window begins and ends at 422,089,552.24 XPL. All five venues show a maximum of $0.06150933, about 3.13% below CoinDesk's reported price."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "925082607a55be4e"
+}

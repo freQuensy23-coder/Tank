@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "DefiLlama counts every gas fee as a burn. PlasmaScan reports just 11.4 Plasma tokens burned in 30 days: 11.4 × $0.0536 ≈ $0.61, not $18.4M."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "tips, which go to a wallet requiring five of eight signatures. The signers can spend them again. Holders have no demonstrated claim on that balance."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The next scheduled date is January 25, 2027, per its 25th-of-month rule, ... At $0.06148, 227.8M tokens are worth $14.0M"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "It labels all fees “Burned coins.” Plasma, USDT0 and DefiLlama showed no announcements in the last 24 hours."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Using that float, PlasmaScan’s reported burn would remove 11.4 × 12 ÷ 4.76B = 0.0000029% annually if repeated."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Plasma’s rules separate the base fee, which burns, from tips, which go to a wallet requiring five of eight signatures."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "The fee wallet receives priority fees; its signers control spending, not necessarily ownership. Users or sponsors bear the cost."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The fee rules were public in November. The dashboard’s first spike is undated; the rally preceded the article, not necessarily the data."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A maintainer response or corrected series would resolve the labeling question. Campaign terms, end date and subsidy payer need confirmation from the organizers."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The headline is not an investment yield. DefiLlama’s $18.4M is a fee figure, not evidence that holders received it or that Plasma destroyed it."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy Plasma at $0.06148 for yield. I’d trim any position opened solely on the burn story, not short it on that basis alone."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The initial card left the $18.4M burn story open as a possibility, but the report corrected that impression about 14 minutes later.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fcd3b86c1b14e1f7"
+}

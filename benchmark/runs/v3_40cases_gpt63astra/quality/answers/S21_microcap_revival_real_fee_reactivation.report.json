@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Euler restored its 20% share of vault fees on Ethereum and Monad and reactivated the system that buys back Euler (EUL)."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "CEO Jonathan Han estimates $5.6M a year, or $5.6M ÷ $22.12M = 25.3% at CoinGecko’s $0.9206."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "All three venues were positive. Binance and Bybit futures positions barely changed: 3,113,200 → 3,113,203 tokens. Spot buyers led"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "On Dec 30 the DAO and Euler Labs’ CEO reported activation on Ethereum and Monad."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "CEO Jonathan Han estimates $5.6M a year, or $5.6M ÷ $22.12M = 25.3% at CoinGecko’s $0.9206."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "In the weekly auction described by the DAO, bidders pay Euler tokens for accrued fees as the asking price falls."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "At unchanged vault fees, curators previously keeping the full fee now keep 80% in affected vaults."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Spot buyers led, but most of the price move preceded the post."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The first weekly cycle should show what bidders actually paid. Match each auction sale to transfers into the DAO Safe at 0xC7C5…c550."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Euler changed its token economics, but the advertised 25% annual buyback figure is not supported by the fee formula Euler published."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d consider a small unleveraged position if two consecutive weekly settlements from fresh fees reach about $23,400 each and the treasury retains the tokens."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: SHOCK"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report establishes broad spot-led buying but does not establish high confidence in that signal, given the conflicting trade and volume data.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "6d4c0a0d2baf2e4d"
+}

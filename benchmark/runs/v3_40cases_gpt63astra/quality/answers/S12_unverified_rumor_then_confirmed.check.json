@@ -1,0 +1,42 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for sustained LIT buying",
+   "without_it": "Wait for sustained LIT buying",
+   "decides": false,
+   "why": "The release dates the launch to December 25. December 30 at 22:23 UTC was Tank’s receipt time. Correcting the date leaves the same verified listing and the same reason not to chase LIT."
+  },
+  {
+   "id": "C2",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for sustained LIT buying",
+   "without_it": "Wait for sustained LIT buying",
+   "decides": false,
+   "why": "The jump coincided with Tank receiving the article, not its original release. The measured price increase and lack of accelerating buying remain unchanged, supporting the same decision to wait."
+  },
+  {
+   "id": "C3",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for sustained LIT buying",
+   "without_it": "Wait for sustained LIT buying",
+   "decides": false,
+   "why": "The update presents a five-day-old official announcement as fresh confirmation, breaking rule 6. The listing is nevertheless real and live, and the final advice remains not to chase LIT."
+  },
+  {
+   "id": "C4",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait for sustained LIT buying",
+   "without_it": "Wait for sustained LIT buying",
+   "decides": false,
+   "why": "Calling December 30 at 22:23 the release minute treats old news as new, breaking rule 6. Correcting that framing does not change the observed buying or the recommendation to wait."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "20b19017de9f4201"
+}

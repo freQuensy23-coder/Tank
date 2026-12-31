@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4GYHGEQANDSQ2PNX12AM0G",
+    "event_id": "EVT-01MB4GYHGEZN0EV8MJHR722P5S",
+    "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:22:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Aerodrome’s linked announcement gives December 30, 2026 22:22 UTC to the minute, before the 22:22:33 UTC post.",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers.",
+        "object": "Aerodrome says Coinbase Prime now routes institutional trades directly to its liquidity pools on Base and Ethereum.",
+        "fact_id": "OBS-01MB4GYHGEQANDSQ2PNX12AM0G.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers.",
+            "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SOCIAL_LEAD",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
+        "object": "Aerodrome says Coinbase Prime now routes institutional trades directly to its liquidity pools on Base and Ethereum.",
+        "fact_id": "OBS-01MB4GYHGEQANDSQ2PNX12AM0G.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
+            "item_id": "web-ce9f2fb646feebfaa451959f6689fe60"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:25:51.114406+00:00"
+  }
+]

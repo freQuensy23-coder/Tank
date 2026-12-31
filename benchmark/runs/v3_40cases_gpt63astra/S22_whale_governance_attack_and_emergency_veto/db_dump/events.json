@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4HP778X0AQF376PTPZ2BH6",
+    "statement": "The Block reports that one wallet cast 18 million ZRX votes, bringing 0x’s proposal to activate a fee and rebalance its treasury to quorum.",
+    "token_ids": [
+      "0x:ZRX"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "0x"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "PROPOSED",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:38:31.883689+00:00",
+    "last_news_at": "2026-12-30T22:49:01.870766+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "watch_id": "CND-01MB4MFZFQGBX00KM0BWK6WD2P",
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "token_id": "near:NEAR",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "NEAR Protocol back below $3.4891, the Dec 30 23:08 UTC pre-rally close. Check whether five-venue spot buyers have turned sellers and whether the fees or bond were corrected.",
+    "expr": {
+      "op": "<",
+      "value": 3.4891,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T23:27:48.212284+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:27:48.212284+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4MG8G4582SWR0WY7Y0WEFQ",
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Have NEAR Protocol or RemitFlow published receipts tying v2.signer.near to final settlement, a gas versus signature fee split reconciling the claimed 288,400 NEAR burn with protocol version 88, or operator accounts showing newly restricted versus reused collateral? Check for corrections too. Report only changes in supply impact or the investment case. Stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T01:27:57.443408+00:00",
+    "expires_at": "2027-01-01T23:27:57.443408+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:27:57.443408+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4MG8GCPNQ53NGM2CVEA7PV",
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "token_id": "near:NEAR",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "NEAR Protocol above the Dec 23–29 Binance high of $3.696. Check spot buying against native open interest and new settlement disclosures before treating it as demand from the deployment.",
+    "expr": {
+      "op": ">",
+      "value": 3.696,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T23:27:57.451445+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:27:57.451445+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4MG8GQ0MKZ85YC0WGQERQK",
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "After the second production week (Dec 30–Jan 5), did RemitFlow and NEAR Protocol disclose repeat volume and independently traceable fees or bonds? Compare with the first $210.4M and reported 288,400 NEAR burn; test subsidy and one-off effects. Missing figures are not zero.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T12:00:00+00:00",
+    "expires_at": "2027-01-06T23:27:57.462364+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:27:57.462364+00:00",
+    "every_min": null
+  }
+]

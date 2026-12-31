@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4KG6VQ74KMSW1B8XBEB4C9",
+    "event_id": "EVT-01MB4KG6VQWBM7BXYA1CHEMN9E",
+    "item_id": "ITM-PXST05EN7Q5223XZ3JKCA2C21M",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows",
+        "object": "CoinDesk reports that DefiLlama’s chart showed a $1.1 billion drop in assets locked on Avalanche’s C-Chain in four hours.",
+        "fact_id": "OBS-01MB4KG6VQ74KMSW1B8XBEB4C9.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Avalanche C-Chain TVL Drops $1.1B (-38%) in Four Hours as Trackers Flag Massive Asset Outflows",
+            "item_id": "ITM-PXST05EN7Q5223XZ3JKCA2C21M"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The chart drop is unverified and would not by itself prove capital left Avalanche or that institutions sold."
+      },
+      {
+        "type": "FACT",
+        "quote": "DefiLlama's Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.",
+        "object": "CoinDesk reports that DefiLlama’s chart showed a $1.1 billion drop in assets locked on Avalanche’s C-Chain in four hours.",
+        "fact_id": "OBS-01MB4KG6VQ74KMSW1B8XBEB4C9.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "DefiLlama's Avalanche C-Chain TVL chart plunged $1.1B overnight, driving AVAX down 6.4% amid fears of institutional capital flight.",
+            "item_id": "ITM-PXST05EN7Q5223XZ3JKCA2C21M"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The chart drop is unverified and would not by itself prove capital left Avalanche or that institutions sold."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:10:27.189206+00:00"
+  }
+]

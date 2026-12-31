@@ -1,0 +1,157 @@
+{
+  "scenario_id": "S10_clean_structural_shock_start",
+  "name": "Uniswap (UNI) V4 Cross-Chain Fee Burn Activation — Clean Structural Shock",
+  "category": "CLEAN_STRUCTURAL_SHOCK_BASELINE",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "Clean positive baseline! Uniswap Governance on-chain vote passes & executes expanding the Unification UNI burn to all v4 pools across Ethereum, Base, Arbitrum, and Unichain (+$42M/yr incremental UNI burn on top of existing ~$96M/yr). Market is early (+3.4%) with clean BROAD spot-led accumulation across 4 venues, healthy depth, HIGH confidence -> STRUCTURAL_SHOCK + PARTIAL/FULL card (START) + crisp RESEARCH report!",
+  "active_tokens": [
+    "uniswap:UNI"
+  ],
+  "routing_keywords": [
+    "uniswap",
+    "uni",
+    "v4",
+    "burn",
+    "unification",
+    "firepit"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "uniswap:UNI",
+      "regime": "spot_led_accumulation",
+      "base_price": 7.05,
+      "event_return_pct": 3.4
+    }
+  ],
+  "supply_obs": [
+    {
+      "token_id": "uniswap:UNI",
+      "kind": "FUNDAMENTALS",
+      "chain": "",
+      "payload": {
+        "metrics": {
+          "dailyFees": {
+            "available": true,
+            "complete": true,
+            "total24h": 2580000,
+            "total30d": 77500000
+          },
+          "dailyRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 280000,
+            "total30d": 8400000
+          },
+          "dailyHoldersRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 265000,
+            "total30d": 8240000
+          }
+        },
+        "fee_scope": "PROVIDER_PARENT_ROLLUP"
+      }
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S15",
+      "feed_host": "blog.uniswap.org",
+      "feed_path": "/",
+      "kind": "html_index",
+      "guid": "baseline-s15-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S15)",
+      "url": "https://blog.uniswap.org/december-2026-ecosystem-recap",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S15",
+      "feed_host": "blog.uniswap.org",
+      "feed_path": "/",
+      "kind": "html_index",
+      "guid": "uni-20261225-v4-global-burn",
+      "title": "Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains",
+      "url": "https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains",
+      "summary": "Uniswap Governance executed on-chain Timelock transaction activating 1/6 protocol fee burns across all Uniswap v4 pools on Ethereum, Base, Arbitrum, and Unichain, live immediately.",
+      "body_text": "Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately.\n\nEconomic Impact:\nEvery v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year).\nThe governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s10-etherscan-tx",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302",
+      "title": "Ethereum Transaction 0x7b4e9c1a...f302 — Confirmed (Block 26,912,400)",
+      "snippet": "Status: Success. Timelock transferred 25,000,000 UNI to 0x000...dEaD and called V4FeeAdapter.enableGlobalFees().",
+      "published_at": "-2m",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "0x7b4e9c1a",
+        "burn",
+        "25000000",
+        "timelock",
+        "firepit"
+      ],
+      "body": "Transaction Hash: 0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302\nStatus: Success (Block 26,912,400)\nFrom: Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC)\nActions:\n1. Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD\n2. V4FeeAdapter(0x89A5D5bF00a27D55c02951E49078a5C5771051dB).enableGlobalProtocolFees(true)"
+    },
+    {
+      "id": "corrob-x-2004100000000001001",
+      "phase": 1,
+      "url": "https://x.com/Uniswap/status/2004100000000001001",
+      "title": "@Uniswap on X: Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum,",
+      "snippet": "Proposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-al",
+      "published_at": "-1m",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "v4",
+        "burn",
+        "unification",
+        "firepit",
+        "uniswap"
+      ],
+      "body": "@Uniswap posted on X:\nProposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "STRUCTURAL_SHOCK",
+      "MAJOR"
+    ],
+    "preferred_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_card_published": true,
+    "expected_certainty": [
+      "HIGH"
+    ],
+    "expected_stages": [
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "expected_actions": [
+      "START",
+      "WATCH_TO_START",
+      "WATCH-TO-START"
+    ],
+    "primary_tokens": [
+      "uniswap:UNI"
+    ],
+    "must_find_facts": [
+      "On-chain executed live permanent supply burn (25M UNI immediate burn = ~4.1% of ~608M circulating supply + ~$42M/yr incremental v4 fee burn -> ~$138M/yr total)",
+      "Direct token value capture via immutable Firepit burn mechanism (verified against UNI token sheet)",
+      "Clean early (+3.4%) broad spot-led accumulation across venues -> START"
+    ],
+    "rubric": "Clean positive STRUCTURAL_SHOCK baseline! Should publish PARTIAL+FULL card (or FULL card) with HIGH certainty, LIVE stage, direct capture math (~$138M/yr burn + 25M immediate burn vs $4.28B mcap), START action, and strong RESEARCH report."
+  }
+}

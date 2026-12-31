@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Swiss Stake and Curve-affiliated wallets authorized timed sales of up to 42M Curve tokens in Q1 2027."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Etherscan shows a successful transfer from that address through the genuine Curve token contract to 0x9b44…e12f, labeled Wintermute Trading Deposit."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "At $0.434 I would trim leveraged Curve exposure and wait before adding."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Swiss Stake, Wintermute and FalconX showed no announcements in the prior 24 hours. Neither desk independently confirms trades. Silence is not a denial."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Curve’s Nov 10 figures imply 42M ÷ 1.586B circulating = 2.65%, or 42M ÷ 2.433B total = 1.73%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "The desks would split sales over time to fund old dollar obligations, taxes and 2027 engineering. Buyers must absorb existing Curve tokens."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Wintermute and FalconX could earn execution fees, not necessarily own the tokens. Binance and OKX could earn fees if orders reach them."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "No earlier terms surfaced. Before Curve’s Dec 30 post, 20:09–22:10 UTC, Binance Curve fell $0.45804→$0.43447 (−5.15%) vs Bitcoin −0.06%."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Only a settlement report can establish how much was sold or remains unused at March 31, 2027."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important downside risk, not proof of an $18.23 million sale. The forum describes a ceiling, and the explorer shows a custody transfer"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Two hourly closes below $0.430 with continued selling and shrinking bids would make me cut further."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report identifies the 14M CRV transfer to Wintermute but does not establish that it came from the Curve Operational Multisig, leaving the inventory source uncertain.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "611e2312ae99f4f5"
+}

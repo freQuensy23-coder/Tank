@@ -1,0 +1,23 @@
+{
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "model": "gpt-6.3-astra",
+  "tank_branch": "feat/research-first-alerts",
+  "tank_sha": "ca02730ab7bd",
+  "tank_branch_label": "feat/research-first-alerts (ca02730a \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "elapsed_s": 160.8,
+  "llm_requests": 8,
+  "input_tokens": 190010,
+  "output_tokens": 1942,
+  "events_count": 1,
+  "cards_count": 0,
+  "decisions_count": 1,
+  "decisions_sent": 1,
+  "milestones_count": 0,
+  "watches_count": 0,
+  "sandbox_requests": 1,
+  "alerts_sent": 1,
+  "completed_at": "2026-12-31T01:14:13.592261+00:00",
+  "warning": null,
+  "error": null
+}

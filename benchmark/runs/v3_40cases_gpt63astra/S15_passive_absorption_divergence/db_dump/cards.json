@@ -1,0 +1,136 @@
+[
+  {
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "near:NEAR"
+    ],
+    "body": {
+      "text": "MAJOR · NEAR (NEAR) · media report\nNEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.\nWhy it matters: Each settlement uses NEAR tokens for network fees, of which 70% are burned; the value of the GPU bills is not token demand.\nNot confirmed: CoreWeave’s own documentation and actual settlement volumes have not yet been checked.\nnear.org · 30 Dec 22:15 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://near.org/blog/coreweave-near-intents-live",
+        "text": "near.org"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "web-dfeaad23d4ddd7f3909deb5e4de50bf3",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "near"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "UNRESOLVED:CoreWeave"
+          }
+        ],
+        "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T22:15:00Z",
+        "statement": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T22:18:04.603705Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": "NEAR joint announcement dated 22:15 UTC; time stated only to the minute.",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "near:NEAR"
+        ],
+        "certainty_evidence_claims": [
+          "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.1",
+          "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.2"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet.",
+          "object": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+          "fact_id": "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet.",
+              "item_id": "web-dfeaad23d4ddd7f3909deb5e4de50bf3"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+          "object": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+          "fact_id": "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.2",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+              "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Each settlement uses NEAR tokens for network fees, of which 70% are burned; the value of the GPU bills is not token demand.",
+        "lead": "Check CoreWeave’s developer portal for settlement accounts and trace their fees on NEAR mainnet.",
+        "what": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+        "carried": [],
+        "unconfirmed": "CoreWeave’s own documentation and actual settlement volumes have not yet been checked."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4GG9YH5N0AA04R10PV3K3T",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T22:18:17.129567+00:00",
+    "reviews": []
+  }
+]

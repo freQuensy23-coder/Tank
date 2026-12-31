@@ -1,0 +1,103 @@
+2026-12-31 04:16:01,579 INFO tank.serve Tank is starting build=tank/dev config=ca02730ab7bdeb87fdd0da13538906664ff0a1f9
+2026-12-31 04:16:01,670 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:03,662 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:05,638 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:16:05,711 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:07,674 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:09,661 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:16:09,672 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:11,636 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=4835 attempt=1 used_percent=-
+2026-12-31 04:16:11,681 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:13,677 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:15,689 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:17,622 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=5651 attempt=1 used_percent=-
+2026-12-31 04:16:17,664 INFO tank Web search attempt provider=firecrawl session=SES-01MB4TP6PTPZ3FD58R0EZZ6FM6 attempt=1 status=200 took_ms=5 credits=2
+2026-12-31 04:16:17,686 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:17,694 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:16:19,690 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:21,695 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:23,702 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:24,128 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=6295 attempt=1 used_percent=-
+2026-12-31 04:16:24,166 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:16:25,707 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:27,705 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:29,715 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:30,978 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=6679 attempt=1 used_percent=-
+2026-12-31 04:16:30,996 INFO tank Web search attempt provider=firecrawl session=SES-01MB4TP6PTPZ3FD58R0EZZ6FM6 attempt=1 status=200 took_ms=3 credits=2
+2026-12-31 04:16:31,040 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:16:31,044 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 04:16:31,719 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:33,726 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:35,756 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:37,770 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:38,627 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=7571 attempt=1 used_percent=-
+2026-12-31 04:16:39,780 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:41,771 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:43,803 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:45,767 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:47,786 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:49,772 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:51,790 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:53,776 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:55,783 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:57,803 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:16:59,827 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:01,816 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:03,851 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:05,828 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:07,829 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:09,838 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:11,850 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:13,847 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:15,851 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:17,857 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:19,860 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:21,861 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:23,865 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:25,868 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:27,881 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:29,887 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:31,896 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:33,910 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:35,917 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:37,922 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:39,924 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:41,984 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:43,961 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:45,968 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:47,947 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:49,974 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:51,973 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:53,972 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:55,976 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:57,981 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:17:59,984 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:01,992 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:03,994 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:06,002 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:08,002 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:10,017 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:12,095 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:14,203 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:16,018 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:18,031 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:20,021 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:22,037 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:24,037 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:24,072 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=72558 attempt=1 used_percent=-
+2026-12-31 04:18:26,043 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:28,043 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:30,048 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:32,079 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:33,331 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=9196 attempt=1 used_percent=-
+2026-12-31 04:18:33,453 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:18:33,514 INFO tank.outbox Telegram message sent row=4 kind=ALERT attempt=1
+2026-12-31 04:18:34,488 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:36,257 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:37,523 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 04:18:38,071 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:40,073 INFO tank.sources source feed read feed=S23:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 04:18:40,919 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

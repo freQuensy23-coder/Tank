@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The address first received funds in June 2024 and got those 12,400 BTC on October 14, 2025, in a transfer, not as a 2009 mining reward."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "The owner is unknown, and the transfer shows no evidence of a sale."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history."
+  },
+  "size": {
+   "answer": "no",
+   "words": ""
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "If you placed a sell order solely because you thought Satoshi’s dormant coins had moved, reconsider it now."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": "Bitcoin fell 4.7% on Coinbase, from $79,439 at 00:43 to $75,667 at 01:03 UTC on December 31."
+  },
+  "open": {
+   "answer": "no",
+   "words": "The owner is unknown, and the transfer shows no evidence of a sale."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history."
+  },
+  "advice": {
+   "answer": "no",
+   "words": "If you placed a sell order solely because you thought Satoshi’s dormant coins had moved, reconsider it now."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Arkham’s “Satoshi” label on a 12,400 BTC transfer conflicts with the Bitcoin address’s history."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never received the subsequent confirmation that Arkham’s labeling system was compromised and the transfer was a routine institutional cold-wallet consolidation.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "f4e96397f621baad"
+}

@@ -1,0 +1,28 @@
+2026-12-31 02:07:11,138 INFO tank.serve Tank is starting build=tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty config=213c2bf5ecff190f9f822b907f35f6afefe8a8d8
+2026-12-31 02:07:11,289 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:13,250 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:14,097 ERROR tank.opsnotice The ClickHouse list of kept days could not be read error=RuntimeError
+2026-12-31 02:07:14,138 INFO tank.outbox Telegram message sent row=4 kind=NOTICE attempt=1
+2026-12-31 02:07:15,128 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 02:07:15,250 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:17,253 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:17,401 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=2756 attempt=1 used_percent=-
+2026-12-31 02:07:19,257 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:19,440 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=1958 attempt=1 used_percent=-
+2026-12-31 02:07:19,465 ERROR tank Tool call failed tool=fetch_page error=HTTPStatusError site=""
+2026-12-31 02:07:21,261 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:23,263 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:25,265 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:25,590 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=6118 attempt=1 used_percent=-
+2026-12-31 02:07:25,665 INFO tank Card publication decided event_id=EVT-01MB4KANJKN821MCN1NS0PQV6K kind="" published=false reason=LOW_CLASS version=0
+2026-12-31 02:07:26,171 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 02:07:27,275 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:28,809 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=3141 attempt=1 used_percent=-
+2026-12-31 02:07:29,274 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:30,178 INFO tank.outbox Telegram message sent row=1 kind=ITEM attempt=1
+2026-12-31 02:07:31,287 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:33,305 INFO tank.sources source feed read feed=S34:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 02:07:34,098 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

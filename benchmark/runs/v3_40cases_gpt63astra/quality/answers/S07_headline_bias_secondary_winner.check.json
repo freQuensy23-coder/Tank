@@ -1,0 +1,24 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait on COW; stay out of ONDO.",
+   "without_it": "Wait on COW; stay out of ONDO.",
+   "decides": false,
+   "why": "BlackRock’s December 25 article already confirms launch and exclusivity. The error affects perceived freshness, but COW remains the beneficiary and the recommended trade still depends on verified fees and incremental token purchases."
+  },
+  {
+   "id": "C2",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait on COW; stay out of ONDO.",
+   "without_it": "Wait on COW; stay out of ONDO.",
+   "decides": false,
+   "why": "Presenting the December 25 confirmation as new on December 30 breaks rule 6. Correcting the date changes the assessment of prior market awareness, not the event, beneficiary or trading decision."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "69b9501eefdf8553"
+}

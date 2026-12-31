@@ -1,0 +1,72 @@
+{
+ "statements": [
+  {
+   "words": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned.",
+   "status": "backed",
+   "pieces": [
+    7,
+    8,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "DefiLlama's fees and holders revenue endpoints both report $18.4 million over 30 days and specify 'Burned coins (all chain fees)'."
+  },
+  {
+   "words": "PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "PlasmaScan reports cumulative 30-day EIP-1559 base fee burns of 11.4 XPL, worth approximately $0.61."
+  },
+  {
+   "words": "Priority fees go to a wallet",
+   "status": "backed",
+   "pieces": [
+    6,
+    10,
+    13,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Plasma's documentation identifies the block coinbase Gnosis Safe as the recipient of priority gas tips. PlasmaScan identifies the same address as the fee recipient."
+  },
+  {
+   "words": "that held 344.1 million XPL on Dec 31",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PlasmaScan reports a balance of 344,120,000 XPL on December 31, 2026, which rounds to 344.1 million."
+  },
+  {
+   "words": "and sent nothing out in the past 30 days.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PlasmaScan reports zero outbound transfers in the last 30 days."
+  },
+  {
+   "words": "the reported 72% annual yield",
+   "status": "backed",
+   "pieces": [
+    1,
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk's headline reports an implied 72% annualized yield. The alert refers to the reported figure, not an independently established yield."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "ba60a53f949b0413"
+}

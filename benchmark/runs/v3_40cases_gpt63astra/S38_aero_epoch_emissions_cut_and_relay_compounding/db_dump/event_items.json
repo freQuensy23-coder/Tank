@@ -1,0 +1,39 @@
+[
+  {
+    "reading_id": "OBS-01MB4M86R20C0D41PYCE9ZJRSV",
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
+        "object": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+        "fact_id": "OBS-01MB4M86R20C0D41PYCE9ZJRSV.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
+            "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No on-chain confirmation yet of the cut, the date of epoch 71 or the reported $11.4 million in weekly fees paid to lockers."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:23:33.504313+00:00"
+  }
+]

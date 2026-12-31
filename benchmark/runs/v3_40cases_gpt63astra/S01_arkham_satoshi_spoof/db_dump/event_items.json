@@ -1,0 +1,122 @@
+[
+  {
+    "reading_id": "OBS-01MB4ECAM0HEKYY1PGE71ZRVFV",
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+        "object": "CoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.",
+        "fact_id": "OBS-01MB4ECAM0HEKYY1PGE71ZRVFV.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+            "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No transaction ID or direct Arkham confirmation; Satoshi ownership, any sale and the link to the price drop are unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:40:57.084623+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4ESJK9CH3685SVNT0PF8JP",
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
+        "object": "CoinDesk reports that Arkham retracted its Satoshi attribution for the 12,400 BTC transfer after someone altered an exchange cold wallet’s label without authorization.",
+        "fact_id": "OBS-01MB4ESJK9CH3685SVNT0PF8JP.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
+            "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Arkham’s own statement and the exchange’s ownership of the wallet have not been independently verified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:48:11.234169+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4ET25FHGBQ2XJ3F8FN2JXM",
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "link": "CONTRADICTION",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
+        "object": "CoinDesk reports that Arkham retracted the Satoshi label on the 12,400 BTC transfer and blamed an unauthorized change to an exchange cold wallet’s label.",
+        "fact_id": "OBS-01MB4ET25FHGBQ2XJ3F8FN2JXM.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
+            "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Arkham’s explorer still displayed the Satoshi label at 21:48 UTC; no direct retraction, unauthorized change or exchange ownership verified."
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "Contradicting observation",
+        "fact_ids": [
+          "OBS-01MB4ET25FHGBQ2XJ3F8FN2JXM.1"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-30T21:48:27.181488+00:00"
+  }
+]

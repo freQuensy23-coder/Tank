@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Its wording does not override the binding order. ... within 48 hours of service. ... The order sets a ceiling of €10M per day"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "25–30% of active EU Orb verifications ... existing verified users retain World App access. ... does not restrict trading in World (WLD)."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "World says Tools for Humanity is temporarily pausing Orb identity checks in Germany and Spain while appealing the joint privacy order."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "BayLDA and Spain’s AEPD ordered World Foundation and Tools for Humanity GmbH ... World acknowledges receipt, calls it a “procedural notice”"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "No current country breakdown supports a revenue estimate. ... I could not confirm legal service time, actual shutdowns, a court stay, affected records, daily local enrollments"
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "That weakens the case for future demand for World (WLD). It could also reduce new user rewards available to sell."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Tools for Humanity and World Foundation bear compliance costs. Local Orb operators could lose appointments, and app partners could reach fewer new users."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Scrutiny was public in June; I found no earlier release of this order. ... fell 3.10% ... 1.43M net sold ... and a flat $1.2658."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Proof of service sets the clock. Operator notices and booking data can show compliance; a regulator or court must clarify any stay, restart conditions"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Confirmed and negative for World’s European expansion. The threat to World (WLD) is slower adoption, especially if other countries follow."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reduce leveraged longs and wait before adding or shorting World (WLD). ... I would cut further if another country joins"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO ... WHAT HAPPENED, BOTH SIDES"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "21e1b7c2482c93d6"
+}

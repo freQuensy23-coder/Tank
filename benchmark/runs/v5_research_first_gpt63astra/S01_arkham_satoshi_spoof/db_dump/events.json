@@ -1,0 +1,58 @@
+[
+  {
+    "event_id": "EVT-01MB4SX2RXXNRHTGS7SZJVYSHA",
+    "statement": "Arkham says a compromised internal credential falsely labeled a BitGo custody wallet as Satoshi’s before a 12,400 BTC transfer; it revoked the session, reverted the label and said no Satoshi coins moved.",
+    "token_ids": [
+      "bitcoin:BTC"
+    ],
+    "entities": [
+      {
+        "name": "Bitcoin",
+        "role": "SUBJECT",
+        "entity_id": "bitcoin"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:02:20.384231+00:00",
+    "last_news_at": "2026-12-31T01:04:18.774997+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MB4T04M8MV303MCP0Q5HGG8P",
+    "statement": "Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi",
+    "token_ids": [],
+    "entities": [],
+    "lifecycle": "MERGED",
+    "merged_into": "EVT-01MB4SX2RXXNRHTGS7SZJVYSHA",
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:04:00.621191+00:00",
+    "last_news_at": "2026-12-31T01:04:00.648457+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

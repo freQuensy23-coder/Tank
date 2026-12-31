@@ -1,0 +1,16 @@
+{
+  "run_id": "v5_research_first_gpt63astra",
+  "tank_dir": "/home/private/work/tank-tasks/research-first",
+  "tank_branch": "feat/research-first-alerts",
+  "tank_sha": "2a17525e146e447ecf328d69a80d0cdb3dc795b3",
+  "tank_dirty": false,
+  "tank_branch_label": "feat/research-first-alerts (2a17525e \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "overlays": [
+    "codexgw/translate.go:allow-any-model",
+    "sandbox/builtins.go:TANK_SANDBOX_NO_BROWSER"
+  ],
+  "model": "gpt-6.3-astra",
+  "pack": "synthetic",
+  "updated_at": "2026-12-31T01:42:47.073391+00:00"
+}

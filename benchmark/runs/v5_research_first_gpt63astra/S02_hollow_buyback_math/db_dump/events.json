@@ -1,0 +1,28 @@
+[
+  {
+    "event_id": "EVT-01MB4T6EAR7TNQR0CY423QW48C",
+    "statement": "The Avalanche Foundation authorized up to $60M in discretionary AVAX purchases over 48 months starting in Q1 2027, with no minimum commitment and no planned burn.",
+    "token_ids": [
+      "avalanche:AVAX"
+    ],
+    "entities": [],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:07:27.100551+00:00",
+    "last_news_at": "2026-12-31T01:07:27.192832+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

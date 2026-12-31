@@ -28,28 +28,30 @@ const (
 )
 
 type Deps struct {
-	Gen   *config.Generation
-	Clock clock.Clock
-	Log   *slog.Logger
-	Name  string
+	Gen            *config.Generation
+	Clock          clock.Clock
+	Log            *slog.Logger
+	Name           string
+	DisableBrowser bool
 }
 
 type Sandbox struct {
-	gen      *config.Generation
-	clock    clock.Clock
-	log      *slog.Logger
-	docker   *client.Client
-	settings config.SandboxSettings
-	limits   limits
-	env      []string
-	data     string
-	name     string
-	instance string
-	user     string
-	uid, gid int
-	owned    bool
-	replay   bool
-	sheets   bool
+	gen            *config.Generation
+	clock          clock.Clock
+	log            *slog.Logger
+	docker         *client.Client
+	settings       config.SandboxSettings
+	limits         limits
+	env            []string
+	data           string
+	name           string
+	instance       string
+	user           string
+	uid, gid       int
+	owned          bool
+	replay         bool
+	sheets         bool
+	disableBrowser bool
 
 	mu    sync.Mutex
 	locks map[string]*sessionLock
@@ -91,7 +93,8 @@ func New(d Deps) (*Sandbox, error) {
 		data: data, name: d.Name, instance: instance,
 		uid: os.Getuid(), gid: os.Getgid(),
 		replay: settings.Replay, sheets: settings.TokenContextEnabled && !settings.Replay,
-		locks: map[string]*sessionLock{}, using: map[string]*os.File{},
+		disableBrowser: d.DisableBrowser,
+		locks:          map[string]*sessionLock{}, using: map[string]*os.File{},
 	}
 	if s.name == "" {
 		s.name = defaultName

@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 806.6,
+  "llm_requests": 61,
+  "input_tokens": 4541820,
+  "output_tokens": 15637,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 3,
+  "sandbox_requests": 22,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T23:22:27.481174+00:00",
+  "warning": null,
+  "error": null
+}

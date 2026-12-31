@@ -1,0 +1,249 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming CoinDesk item explicitly reported this attribution before the first card was sent."
+  },
+  {
+   "words": "Arkham’s explorer showed “Satoshi Nakamoto (Patoshi Pattern)” and a 12,400 BTC outflow.",
+   "status": "backed",
+   "pieces": [
+    7,
+    25,
+    80
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The explorer displayed both the entity label and the outgoing amount. This establishes what was displayed, not ownership."
+  },
+  {
+   "words": "Lookonchain repeated that label, not a separate ownership check.",
+   "status": "backed",
+   "pieces": [
+    6,
+    17
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The post explicitly credits Arkham and links to its explorer without offering independent ownership evidence."
+  },
+  {
+   "words": "As of 21:46 UTC, neither Arkham nor BitGo had posted an explanation in the feeds checked.",
+   "status": "backed",
+   "pieces": [
+    26,
+    78,
+    79
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The feeds checked at 21:45:56 showed no recent announcements. The retraction in piece 2 was not received until 21:48:00, after all four messages."
+  },
+  {
+   "words": "The address as printed fails Bitcoin’s checksum: the decoded checksum is bfe7ee6d, while the required checksum is 5df0bdb9. Both older counterparties pass.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The validation output shows the mismatch for the exact published address and matching checksums for both counterparties."
+  },
+  {
+   "words": "Arkham’s September methodology describes roughly 22,000 early 2009 mining addresses holding about 1.096 million BTC with no subsequent activity. The reported sum is 1.13% of that estimate.",
+   "status": "backed",
+   "pieces": [
+    16,
+    63
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The September 1 methodology states these criteria and figures. 12,400 divided by 1,096,000 is 1.1314%."
+  },
+  {
+   "words": "Mempool’s five entries show 0.001 and 4,200 BTC received June 18, 2024; 4,200 BTC sent October 12, 2025; 12,400 BTC received October 14, 2025; and the reported outflow. It lists zero mining reward inputs.",
+   "status": "backed",
+   "pieces": [
+    7,
+    32
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The displayed history directly supports recent funding and an earlier spend rather than untouched 2009 mining rewards."
+  },
+  {
+   "words": "Both October transfers involve 3FZb…tZc5, a 2-of-3 multisignature address with 1,482 transactions and a community tag for BitGo cold storage. The tag is on the earlier counterparty, not today’s recipient.",
+   "status": "backed",
+   "pieces": [
+    7,
+    31,
+    32
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The counterparty page gives the multisignature configuration, transaction count and community tag. The latest displayed destination is different."
+  },
+  {
+   "words": "Mempool’s API and Blockstream both show −12,400 BTC in block 929,410 but return only 9f4e2a8c1b7d3a19. Their October funding ID starts 4c8a, versus 4c1b on Arkham. Mempool’s page is dated December 20 while the API dates the spend December 30.",
+   "status": "backed",
+   "pieces": [
+    7,
+    8,
+    12,
+    13,
+    32
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The abbreviated identifiers, inconsistent funding prefixes and different displayed dates are all visible in the records."
+  },
+  {
+   "words": "At Binance’s 21:38 minute close, 12,400 × $72,131.17 ≈ $894.4m. The reported $947m fits 12,400 × $76,400, CoinGecko’s undated price.",
+   "status": "backed",
+   "pieces": [
+    6,
+    30,
+    35,
+    63
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The respective products are $894,426,508 and $947,360,000. CoinGecko supplied no price timestamp."
+  },
+  {
+   "words": "The reported 12,400 BTC represents 0.0617% of CoinGecko’s 20.11 million BTC supply estimate and 2.69% of Tank’s five-venue 24-hour turnover of 461,659 BTC.",
+   "status": "backed",
+   "pieces": [
+    28,
+    35,
+    63
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculated shares are 0.0616609% and 2.68597%, respectively, using the specified supply and ticker figures."
+  },
+  {
+   "words": "At 21:41, $894.4m was 3.22 times the $277.5m of bids within 1% on those five venues.",
+   "status": "backed",
+   "pieces": [
+    19,
+    30,
+    51,
+    63
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The aggregate bid depth was $277,500,000 at the 21:41 cutoff. The ratio is approximately 3.223."
+  },
+  {
+   "words": "Spot taker buys minus sells were nearly flat at 21:00–21:19 (+19 BTC). At 21:20–21:37, before CoinDesk’s 21:38:45 article, Binance Bitcoin fell 4.29% from $75,578 to $72,337.",
+   "status": "backed",
+   "pieces": [
+    1,
+    41,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The first window recorded +19.041 BTC. The subsequent price return was −4.289%, and the window ended before publication."
+  },
+  {
+   "words": "All five spot venues had net selling at 21:20–21:37: approximately −9,092 BTC, including −3,848 BTC on Binance and −2,000 BTC on Coinbase.",
+   "status": "backed",
+   "pieces": [
+    41,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "3,681.377 BTC bought minus 12,773.617 BTC sold equals −9,092.240 BTC. All five venue balances were negative."
+  },
+  {
+   "words": "Excluding the publication minute, 21:39–21:45 saw approximately −1,247 BTC in spot flow but closes held at $72,131.",
+   "status": "backed",
+   "pieces": [
+    30,
+    41,
+    76,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The seven-minute summary shows 623.382 BTC bought and 1,870.146 BTC sold, a net −1,246.764 BTC, with unchanged starting and ending prices of $72,131.17."
+  },
+  {
+   "words": "Binance Bitcoin fell 4.63% between the 21:21 and 21:38 minute closes, versus CoinDesk’s reported 4.9%. The worst of 10,063 overlapping 17-minute returns in the preceding seven days was −1.84%. Binance Ether rose 0.13% over the 21:20–21:37 bars.",
+   "status": "backed",
+   "pieces": [
+    6,
+    30,
+    41,
+    63,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Bitcoin return was −4.6278%; the historical minimum was −1.84444% using unrounded prices. The Ether return was approximately +0.132%."
+  },
+  {
+   "words": "Tank’s 21:20–21:37 perpetual trade bars for Binance, OKX, Bybit and Hyperliquid show approximately −9,214 BTC in aggressive flow.",
+   "status": "backed",
+   "pieces": [
+    41,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The four venues supplied 72 minute bars. The reported net was −9,214.454 BTC, consistent with the displayed buy and sell quantities after rounding."
+  },
+  {
+   "words": "On Binance, OKX and Bybit, open interest fell from 112,144 BTC at 21:20 to 95,410 BTC at 21:38, a 14.92% decline in 18 minutes, and was unchanged at 21:45.",
+   "status": "backed",
+   "pieces": [
+    51,
+    52,
+    63,
+    74,
+    86
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded aggregate fell from 112,143.62238193 to 95,410.12216405 BTC, or −14.9215%. The three final readings sum to the same ending amount."
+  },
+  {
+   "words": "Each venue’s estimated eight-hour funding went from +0.01% to −0.04% at 21:21, then −0.03% by 21:45.",
+   "status": "backed",
+   "pieces": [
+    41,
+    52,
+    86
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three-venue minimum and maximum rates coincide at the stated transition, and the final individual estimates are all −0.0003."
+  },
+  {
+   "words": "Cointelegraph reports more than $180 million in long liquidations. Tank’s Bitcoin feeds show $5.715m on Bybit plus at least $5.715m each on Binance and OKX, or at least $17.145m. The latter two feeds are sampled.",
+   "status": "backed",
+   "pieces": [
+    20,
+    27,
+    41,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Cointelegraph explicitly reports over $180 million. The three recorded long-liquidation amounts sum to $17.145 million. Binance and OKX have false complete-feed flags, so their reported totals are lower bounds."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "a2aeec60df7ab32b"
+}

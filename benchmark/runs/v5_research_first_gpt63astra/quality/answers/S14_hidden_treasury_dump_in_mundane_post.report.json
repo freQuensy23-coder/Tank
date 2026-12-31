@@ -1,0 +1,69 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027, starting this week."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "The first 14 million tokens went to Wintermute for execution, but the transfer doesn’t prove a sale"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [
+  {
+   "words": "Source: https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
+   "why": "The announced accounting summary links to governance topic 11402, not topic 9412. The alert directs readers to a different topic for verification.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
+   "answer": "no",
+   "words": "Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "that’s about $16.8 million, or 2.65% of the 1.586 billion tokens Curve reported circulating in November."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Wintermute and FalconX can sell no more than 1.5% of daily spot volume combined."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "no",
+   "words": "the transfer doesn’t prove a sale and the amount actually sold is unknown."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "reduce leverage now rather than count on a quick rebound while these sales can continue."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "If you hold Curve with borrowed money, reduce leverage now rather than count on a quick rebound while these sales can continue."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Curve’s Dec 31 report says Swiss Stake and Curve affiliates authorized sales of up to 42 million Curve tokens (CRV) in Q1 2027"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert identifies the selling pressure but gives no evidence of whether the market had already priced it in.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "8977c9aac1e8106e"
+}

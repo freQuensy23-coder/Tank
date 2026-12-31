@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The answer has “no legal force or binding effect” and does not name Uniswap."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Independent holders voting together do not by themselves form a controlling group."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Question 4 said unilateral admin keys or effective voting control by coordinated insiders may indicate managerial efforts."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The answer has “no legal force or binding effect” and does not name Uniswap. Uniswap Labs and the Foundation showed no announcements through 23:18 UTC."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "At that pace, $8.24M × 365/30 ≈ $100M a year, 2.61% of market value."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A caller gives up Uniswap tokens to release accumulated assets; the Firepit contract sends those tokens to an inaccessible address."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "If Uniswap returned the protocol’s share to liquidity providers, those suppliers could earn more per swap at unchanged volume."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "CoinDesk on Nov 12 reported that lawyers were awaiting clarification and already distinguished staff views from rules. I found no earlier copy of this answer."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Who can override independent votes today? Current contract permissions, signer affiliations and delegate votes could settle that; there is no announced deadline."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Uniswap faces a question about who actually controls fees, not a fee ban. No order, registration requirement or interruption to burns follows from this FAQ."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "For a new position, I’d wait for verified continuing burns and broad spot buying above $6.52, halfway back from $6.32 to $6.72."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL\nThe guidance matters for who can direct an existing burn mechanism worth an estimated $8.24 million over 30 days."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "36eedd85ed758caf"
+}

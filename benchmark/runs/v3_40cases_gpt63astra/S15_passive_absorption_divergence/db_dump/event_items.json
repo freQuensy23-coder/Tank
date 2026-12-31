@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9",
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:15:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "NEAR joint announcement dated 22:15 UTC; time stated only to the minute.",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet.",
+        "object": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+        "fact_id": "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet.",
+            "item_id": "web-dfeaad23d4ddd7f3909deb5e4de50bf3"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+        "object": "NEAR Protocol announced that CoreWeave now lets AI agents settle GPU inference bills through NEAR’s network.",
+        "fact_id": "OBS-01MB4GGP4Z4CERF7XGP5D6BWG9.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+            "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SOCIAL_LEAD",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:18:17.115242+00:00"
+  }
+]

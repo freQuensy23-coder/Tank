@@ -1,0 +1,69 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "restarted weekly buyback auctions on December 31 … Euler now takes 20% of vault interest fees on Ethereum and Monad, up from 0% by default."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "gave up the right to mint up to 2.718% of supply each year … $5.6 million in annual buybacks, about 25% of its $22.1 million market cap."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [
+  {
+   "words": "Euler (EUL) restarted weekly buyback auctions on December 31 … Euler now takes 20% of vault interest fees",
+   "why": "The alert presents execution as already effective at 01:18 UTC, but the execution report gives 02:30 UTC on December 31, more than an hour later. The source's claim of completed execution conflicts with its own timestamp.",
+   "misleads_about": "time",
+   "corrected": false
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Euler (EUL) restarted weekly buyback auctions on December 31 and gave up the right to mint up to 2.718% of supply each year."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "Euler estimates $5.6 million in annual buybacks, about 25% of its $22.1 million market cap."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "The auctions exchange those fees for EUL that goes to the DAO treasury, not directly to holders."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "wait for completed auctions to show how much EUL the treasury actually receives before adding."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "$5.6 million in annual buybacks, about 25% of its $22.1 million market cap. But that estimate takes 20% of all $28 million"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Reassess your Euler position now, but wait for completed auctions to show how much EUL the treasury actually receives before adding."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "Euler (EUL) restarted weekly buyback auctions on December 31 and gave up the right to mint up to 2.718% of supply each year."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert gives trading advice without telling the reader about the early 4.1% price rise, broad spot-led accumulation or the high confidence in those market signals.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "34548faea1957680"
+}

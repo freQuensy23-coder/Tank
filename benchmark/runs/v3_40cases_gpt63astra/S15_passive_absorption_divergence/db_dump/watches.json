@@ -1,0 +1,110 @@
+[
+  {
+    "watch_id": "CND-01MB4GW6WY1YVFAN33MM9597A0",
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "token_id": "near:NEAR",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "NEAR Protocol: at $3 or higher with 15-minute spot buyers taking the lead, check breadth, native positions and restored bid depth against the pre-release hour. Is new demand sustained or is the price move thin?",
+    "expr": {
+      "all": [
+        {
+          "op": ">=",
+          "value": 3,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:24:34.716842+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:24:34.716842+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GWCTF1WMJEBHFAQJQMT1M",
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "token_id": "near:NEAR",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "NEAR Protocol back below the midpoint of the hour before the release. Check if resting buyers have pulled bids and sellers are still leading across venues, or if this is a wider market decline.",
+    "expr": {
+      "op": "<=",
+      "value": 2.8673,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:24:40.780857+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:24:40.780857+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4GWNDMGVQGRQRVJSMCYDTY",
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Have CoreWeave or NEAR identified the production billing account, invoice IDs, route, default or minimum volumes, or changed scope? Check their releases/docs and attributable paid mainnet receipts, excluding internal transfers. Compute incremental gas vs $12,500/day, fee routing and live burn rule. Report only decision-changing findings and stop early if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:24:49.587583+00:00",
+    "expires_at": "2027-01-01T22:24:49.587583+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:24:49.587583+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4GZFHJ1VY8CD463BTF10SH",
+    "event_id": "EVT-01MB4GGP4ZFS18SBEEQEMR07R3",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "One week after the launch, do CoreWeave or NEAR now identify a billing account or route? Reconcile successful externally paid receipts over Dec 30 22:15–Jan 6 22:15 UTC to actual NEAR gas, exclude grants and retries, test $87,500 in 7 days, and verify any earmarked fee conversion. Report only if it changes the investment case.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T22:17:00+00:00",
+    "expires_at": "2027-01-06T22:26:21.873344+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:26:21.873344+00:00",
+    "every_min": null
+  }
+]

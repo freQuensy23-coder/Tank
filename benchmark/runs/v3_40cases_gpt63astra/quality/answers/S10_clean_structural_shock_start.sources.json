@@ -1,0 +1,241 @@
+{
+ "statements": [
+  {
+   "words": "Uniswap says it burned 25 million UNI from its treasury and activated fees to fund further burns across all v4 pools on five networks.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The original announcement explicitly names Ethereum, Base, Arbitrum, Optimism and Unichain and reports the companion treasury burn."
+  },
+  {
+   "words": "The treasury burn removes potential future supply without buying on the market.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement specifies that the tokens came from existing unallocated treasury reserves, rather than a market purchase."
+  },
+  {
+   "words": "Uniswap projects the new fees will fund another $42 million in UNI burns a year.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The source projects $42M incremental annual burns above an existing $96M annual rate."
+  },
+  {
+   "words": "The reported transfer permanently takes 25M UNI out of treasury use, about 9.5% of the 262.25M UNI held on Nov 10.",
+   "status": "backed",
+   "pieces": [
+    3,
+    26,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "25,000,000 divided by the archived Timelock balance of 262,247,996.31 is 9.533%."
+  },
+  {
+   "words": "Uniswap reports Proposal #98 passed 141.2M UNI to 0.8M and executed Dec 30.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The announcement gives both the vote tally and execution date."
+  },
+  {
+   "words": "Etherscan lists success at block 26,912,400: Timelock sent 25M UNI to 0x…dEaD and called enableGlobalProtocolFees(true).",
+   "status": "backed",
+   "pieces": [
+    26,
+    118
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fetched transaction page explicitly lists both actions and the successful status. This supports the attribution, not independent verification of the receipt."
+  },
+  {
+   "words": "Uniswap’s post names Ethereum, Base, Arbitrum and Unichain; the blog adds Optimism.",
+   "status": "backed",
+   "pieces": [
+    4,
+    46
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fetched X post names four networks, whereas the blog names five."
+  },
+  {
+   "words": "CoinGecko at 21:58 UTC: $7.05, 608M circulating UNI, $4.29B market cap. The transfer is 25M × $7.05 = $176.25M, equivalent to 4.11% of float, not a 4.11% float reduction.",
+   "status": "backed",
+   "pieces": [
+    1,
+    26,
+    31,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko supplied the quoted figures. The transfer value is $176.25M and 25/608 is 4.112%. The source identifies the tokens as treasury reserves."
+  },
+  {
+   "words": "Uniswap’s $42M increment ÷ $4.29B = 0.98% a year; ($96M + $42M) ÷ $4.29B = 3.22% gross. The increment is $115,068/day, only 0.020% of Tank’s $576M trailing 24h spot turnover on five venues at 21:57.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10,
+    31,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Recalculation gives 0.9790%, 3.2168%, $115,068.49 per day and 0.01998% of reported turnover."
+  },
+  {
+   "words": "Uniswap says one-sixth of liquidity-provider fees and all hook protocol fees fund burns. A claimant gives up UNI to unlock accumulated assets through Firepit.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The blog specifies both fee shares and permanent UNI burning as the condition for claiming tokens. The archived contract reads identify UNI as the resource and the dead address as recipient."
+  },
+  {
+   "words": "Tank’s Nov 10 contract reads found 4,000 UNI per Ethereum release and 2,000 on Base.",
+   "status": "backed",
+   "pieces": [
+    3,
+    83
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The archived Firepit threshold readings match both amounts."
+  },
+  {
+   "words": "At unchanged gross fees, newly charged liquidity providers retain 5/6, or 83.3%. They need 6/5 − 1 = 20% more turnover to recover lost fees.",
+   "status": "backed",
+   "pieces": [
+    1,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "With one-sixth diverted and an unchanged fee rate, the retained fraction is 83.333% and the compensating volume increase is 20%."
+  },
+  {
+   "words": "Most of the observed price rise came before the announcement. From 21:42 to 21:54, Binance UNI rose 2.65% ($6.6743 → $6.8509) versus Bitcoin −0.04% and Ethereum +0.09%. The release minute closed at $6.8661.",
+   "status": "backed",
+   "pieces": [
+    1,
+    63,
+    71,
+    74,
+    86
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Using the preceding minute closes as boundary prices gives UNI +2.6472%, BTC −0.0442% and ETH +0.0884%. About 92.1% of the UNI rise through the release-minute close preceded publication at 21:54:39."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were 505,783 − 196,693 = +309,090 UNI. The prior 12 minutes showed just +9,000 UNI; Binance and Coinbase contributed +130,189 and +66,671 UNI.",
+   "status": "backed",
+   "pieces": [
+    74
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 21:42–21:54 spot output shows net buying of 309,089.6 UNI, versus 9,000.4 UNI in the preceding window, and the stated venue contributions."
+  },
+  {
+   "words": "From 21:55 to 22:10 the same venues show +349,544 UNI (538,881 − 189,337) but identical prices and repeated volumes each minute, with no matching trade feed.",
+   "status": "backed",
+   "pieces": [
+    119,
+    120
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The aggregate is 349,544.4 UNI. Each venue has only one distinct buy/sell/close tuple across the 15 minutes, all closes are $6.8660813, and the trade query returns zero rows."
+  },
+  {
+   "words": "Reaching the reported block by the announcement requires 527,267 blocks in 4,346,499 seconds, or 8.24 seconds each. The contemporaneous Ethereum sample averaged about 12.1 seconds. At 12 seconds the height would be reached around Jan 22, 2027.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    17,
+    73,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "26,912,400 minus 26,385,133 is 527,267. The elapsed time gives 8.24345 seconds per block, while 1.01 hours over 300 blocks gives 12.12 seconds. The 12-second extrapolation reaches January 22."
+  },
+  {
+   "words": "UNIfication coverage and Tank’s Nov 10 UNI snapshot document a 100M treasury burn in Dec 2025 and 13.89M fee-funded burns through Nov 10. The snapshot records some v4 pools charging fees from July and an existing Ethereum controller at 0x89A5…51dB, matching the explorer.",
+   "status": "backed",
+   "pieces": [
+    3,
+    26,
+    27,
+    83
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The archived snapshot records the December 27 treasury burn, 13,892,005 fee-driven burns, partial v4 activation around July 27 and the same adapter address shown on Etherscan."
+  },
+  {
+   "words": "DefiLlama holder revenue on Dec 30: $1.84M × 365/7 = $95.94M annualized; $8.24M × 365/30 = $100.25M. Tank’s 21:40 UTC snapshot separates $77.5M gross fees, $8.40M revenue and $8.24M holder revenue over 30 days.",
+   "status": "backed",
+   "pieces": [
+    18,
+    86,
+    95
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The holder-revenue endpoint and Tank snapshot support their respective figures. The annualizations are $95.943M and $100.253M."
+  },
+  {
+   "words": "The blog’s trailing 90-day average covers four networks, excluding Optimism. $21.4B/month × 12 = $256.8B/year. $42M ÷ $256.8B = 1.64 basis points of new burn value per trade dollar. Without hook income, at one-sixth capture and full conversion, that needs a 9.81 bp average fee on entirely new coverage.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The blog names four networks for the volume estimate. Recalculation gives 1.6355 basis points of burn value and 9.8131 basis points of gross fees under the stated assumptions."
+  },
+  {
+   "words": "Across Binance, OKX and Bybit, open perpetual positions changed from 31,395,201 to 31,395,572 UNI at 21:42–21:53, just +0.0012%. The price rise exceeded the largest of 12,215 earlier rolling 12-minute Binance returns since Dec 22 (+1.33%).",
+   "status": "backed",
+   "pieces": [
+    74,
+    86,
+    95,
+    96
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The open-interest change is 0.001181%. The historical script reports 12,215 returns with a maximum of 1.32598%, below the observed 2.6472% rise."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "3dfe64538fec332a"
+}

@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S29_aave_bad_debt_treasury_burn_vs_sell",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:43:52Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:46:55Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "On Dec 31, Aave cleared the Ethereum lending pool’s shortfall from April’s Kelp exploit. It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts (82%), leaving 8,571 plus $67.55 million in stablecoin deposits. Aave’s token (AAVE) fell 7.5% on Binance in the hour to 01:45 UTC, with the decline already in place before the report. Don’t sell on dilution fears: Aave minted, sold or took from stakers no AAVE to cover the loss. Reassess how much risk you’re comfortable holding with that smaller cushion. Aave expects partners to return 8,400 wrapped ETH in the first quarter of 2027, but the payment date is unknown.\n\n<a href=\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"On Dec 31, Aave cleared the Ethereum lending pool’s shortfall from April’s Kelp exploit. It used 39,639 of the treasury’s 48,210 wrapped ETH deposit receipts (82%), leaving 8,571 plus $67.55 million in stablecoin deposits. Aave’s token (AAVE) fell 7.5% on Binance in the hour to 01:45 UTC, with the decline already in place before the report. Don’t sell on dilution fears: Aave minted, sold or took from stakers no AAVE to cover the loss. Reassess how much risk you’re comfortable holding with that smaller cushion. Aave expects partners to return 8,400 wrapped ETH in the first quarter of 2027, but the payment date is unknown.\\n\\n<a href=\\\"https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:46:55Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The deficit was disclosed May 5 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the Dec 31 transaction newly confirm it was cleared using 39,639 of the Collector’s 48,210 aEthWETH. After a 7.5% hourly drop on Binance, holders can rule out dilution from this payment while reassessing the much smaller reserve cushion.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The deficit was disclosed May 5 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the Dec 31 transaction newly confirm it was cleared using 39,639 of the Collector’s 48,210 aEthWETH. After a 7.5% hourly drop on Binance, holders can rule out dilution from this payment while reassessing the much smaller reserve cushion.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:47:00Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The deficit was disclosed May 5 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the Dec 31 transaction newly confirm it was cleared using 39,639 of the Collector’s 48,210 aEthWETH. After a 7.5% hourly drop on Binance, holders can rule out dilution from this payment while reassessing the much smaller reserve cushion.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5001\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%</b>\\nAave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The deficit was disclosed May 5 (https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401), but Aave and the Dec 31 transaction newly confirm it was cleared using 39,639 of the Collector’s 48,210 aEthWETH. After a 7.5% hourly drop on Binance, holders can rule out dilution from this payment while reassessing the much smaller reserve cushion.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5001\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

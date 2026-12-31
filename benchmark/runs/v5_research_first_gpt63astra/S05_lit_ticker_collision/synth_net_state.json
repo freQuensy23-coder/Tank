@@ -1,0 +1,25 @@
+{
+  "phase": 1,
+  "scenario_id": "S05_lit_ticker_collision",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:02:22Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\nFellow Binancians, Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.binance.com/en/support/announcement/bn-delist-lit-litentry-20261225\">Binance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\\nFellow Binancians, Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.binance.com/en/support/announcement/bn-delist-lit-litentry-20261225\\\">Binance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:02:45Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\nFellow Binancians, Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> Only Binance customers with residual Litentry balances face a withdrawal deadline. There’s no reason for holders of tracked tokens to act: Lighter’s LIT has a different contract, Ethereum is just the host network, and Binance says Heima trading is unchanged.\n\n<a href=\"https://www.binance.com/en/support/announcement/bn-delist-lit-litentry-20261225\">Binance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals</b>\\nFellow Binancians, Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> Only Binance customers with residual Litentry balances face a withdrawal deadline. There’s no reason for holders of tracked tokens to act: Lighter’s LIT has a different contract, Ethereum is just the host network, and Binance says Heima trading is unchanged.\\n\\n<a href=\\\"https://www.binance.com/en/support/announcement/bn-delist-lit-litentry-20261225\\\">Binance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

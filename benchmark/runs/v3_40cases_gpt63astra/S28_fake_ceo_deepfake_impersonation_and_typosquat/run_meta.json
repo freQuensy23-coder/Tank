@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 730.6,
+  "llm_requests": 68,
+  "input_tokens": 4036236,
+  "output_tokens": 13130,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 3,
+  "sandbox_requests": 13,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T23:07:32.610457+00:00",
+  "warning": null,
+  "error": null
+}

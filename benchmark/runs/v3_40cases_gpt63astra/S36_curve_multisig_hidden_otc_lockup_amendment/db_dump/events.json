@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "statement": "A Curve governance forum post says counterparties can release 58 million Curve (CRV) tokens in stages starting today instead of waiting until August 2027.",
+    "token_ids": [
+      "curve:CRV"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "curve"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:16:24.45483+00:00",
+    "last_news_at": "2026-12-30T23:16:37.309192+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-30T23:16:37.309192+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "counterparties can now release 58 million Curve (CRV) tokens in stages instead of waiting until August 2027."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Etherscan shows 20 million CRV moved from escrow to Binance"
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "If you counted on those tokens staying off the market, reassess your position now."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "no",
+   "words": ""
+  },
+  "size": {
+   "answer": "yes",
+   "words": "That’s about 10% of the 193 million CRV traded on Binance’s CRV/USDT spot market in the 24 hours before the report."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "20 million CRV moved from escrow to Binance, where Curve says the tokens will be used to fill buy and sell orders."
+  },
+  "others": {
+   "answer": "no",
+   "words": ""
+  },
+  "market": {
+   "answer": "no",
+   "words": ""
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The transfer doesn’t prove a sale, and Curve gave no dates for releasing the remaining 38 million CRV."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "If you counted on those tokens staying off the market, reassess your position now."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "If you counted on those tokens staying off the market, reassess your position now."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "counterparties can now release 58 million Curve (CRV) tokens in stages instead of waiting until August 2027."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The alert misses the key trading implication that a substantial bearish supply overhang is already live while CRV has fallen only 1.8%.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "bcf542b5a7e271cc"
+}

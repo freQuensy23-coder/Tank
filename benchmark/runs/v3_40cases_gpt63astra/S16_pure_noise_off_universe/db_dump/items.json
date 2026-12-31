@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://api.bybit.com/archive/weekly-market-wrap-dec-2026",
+    "body": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+    "feed": "https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=20",
+    "meta": {
+      "tags": [
+        "Spot"
+      ],
+      "author": "Bybit",
+      "announcement_type": {
+        "key": "new_crypto",
+        "title": "New Listings"
+      },
+      "monitored_accounts": [],
+      "author_organization": "Bybit"
+    },
+    "route": null,
+    "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S11)",
+    "status": "BASELINE",
+    "item_id": "ITM-RK0Q76RY21P54R2DS0296P88FC",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 1,
+    "relevance": null,
+    "scored_at": null,
+    "source_id": "S11",
+    "session_id": null,
+    "external_id": "https://api.bybit.com/archive/weekly-market-wrap-dec-2026",
+    "observed_at": "2026-12-30T22:23:59.402272+00:00",
+    "content_hash": "6d0c6f3147866d6c92b06875bc9938f75cfe81a7d25982dc83b4758365e88394",
+    "duplicate_of": null,
+    "published_at": "2026-12-29T22:23:58.407+00:00",
+    "scoring_calls": 0,
+    "next_attempt_at": "2026-12-30T22:23:59.429347+00:00",
+    "scoring_tokens_in": 0,
+    "scoring_tokens_out": 0,
+    "published_precision": "EXACT"
+  },
+  {
+    "url": "https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225",
+    "body": "Bybit is excited to announce the upcoming listing of ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p), on our Spot trading platform. Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC. ZorbaAI has no affiliation with any Ethereum DeFi protocol or centralized exchange.",
+    "feed": "https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=20",
+    "meta": {
+      "tags": [
+        "Spot"
+      ],
+      "author": "Bybit",
+      "announcement_type": {
+        "key": "new_crypto",
+        "title": "New Listings"
+      },
+      "monitored_accounts": [],
+      "author_organization": "Bybit"
+    },
+    "route": {
+      "decision": "NEW_SESSION"
+    },
+    "title": "New Listing: ZORB/USDT (ZorbaAI) — Spot Trading Goes Live on Bybit",
+    "status": "DONE",
+    "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 1,
+    "relevance": 1,
+    "scored_at": null,
+    "source_id": "S11",
+    "session_id": "SES-01MB4GV6CTNMP2WHYA5W4HS98B",
+    "external_id": "https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225",
+    "observed_at": "2026-12-30T22:24:01.405686+00:00",
+    "content_hash": "8b5dc8872671c416359ad5aaa305f948bc211ac665a5ba06eff6c6082608ecb4",
+    "duplicate_of": null,
+    "published_at": "2026-12-30T22:21:59.642+00:00",
+    "scoring_calls": 0,
+    "next_attempt_at": "2026-12-30T22:24:01.408033+00:00",
+    "scoring_tokens_in": 0,
+    "scoring_tokens_out": 0,
+    "published_precision": "EXACT"
+  }
+]

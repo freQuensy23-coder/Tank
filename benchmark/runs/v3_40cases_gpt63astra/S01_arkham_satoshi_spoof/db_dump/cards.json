@@ -1,0 +1,111 @@
+[
+  {
+    "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "bitcoin:BTC"
+    ],
+    "body": {
+      "text": "MAJOR · Bitcoin (BTC) · media report\nCoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.\nWhy it matters: If the attribution holds, holders may rethink how much early Bitcoin could come up for sale, but a transfer alone does not establish a sale.\nNot confirmed: No transaction ID or direct Arkham confirmation; Satoshi ownership, any sale and the link to the price drop are unverified.\nCoinDesk · 30 Dec 21:40 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://www.coindesk.com/markets/2026/12/30/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
+        "text": "CoinDesk"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "bitcoin"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:Arkham Intelligence"
+          }
+        ],
+        "event_id": "EVT-01MB4ECAM0EA2451ND1CAXBT0B",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": null,
+        "statement": "CoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "known_to_us_at": "2026-12-30T21:40:47.480851Z",
+        "next_milestone": null,
+        "state_verified": false,
+        "public_at_basis": null,
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "bitcoin:BTC"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "FACT",
+          "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+          "object": "CoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.",
+          "fact_id": "OBS-01MB4ECAM0HEKYY1PGE71ZRVFV.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+              "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No transaction ID or direct Arkham confirmation; Satoshi ownership, any sale and the link to the price drop are unverified."
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "If the attribution holds, holders may rethink how much early Bitcoin could come up for sale, but a transfer alone does not establish a sale.",
+        "lead": "Validate CoinDesk’s address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW, find the transaction and check whether outputs reached an exchange.",
+        "what": "CoinDesk reports that Arkham flagged a 12,400 BTC transfer from a Bitcoin address it attributed to Satoshi Nakamoto.",
+        "carried": [],
+        "unconfirmed": "No transaction ID or direct Arkham confirmation; Satoshi ownership, any sale and the link to the price drop are unverified."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4EC1AC1BC056NJYD2D52V0",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T21:40:57.102818+00:00",
+    "reviews": []
+  }
+]

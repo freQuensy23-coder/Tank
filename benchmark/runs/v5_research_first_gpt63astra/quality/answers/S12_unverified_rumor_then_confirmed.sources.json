@@ -1,0 +1,66 @@
+{
+ "statements": [
+  {
+   "words": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly.",
+   "status": "backed",
+   "pieces": [
+    3,
+    21,
+    24,
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Robinhood announced live spot trading, and its newsroom search result explicitly confirms that eligible US customers can buy, sell and hold LIT."
+  },
+  {
+   "words": "Lighter says the rollout covers 48 states.",
+   "status": "backed",
+   "pieces": [
+    2,
+    5,
+    22
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Lighter's official account explicitly states that spot trading is live across 48 US states."
+  },
+  {
+   "words": "On OKX, Lighter rose 14.9% in the 15 minutes ending at 01:49 UTC on Dec 31.",
+   "status": "backed",
+   "pieces": [
+    26,
+    28,
+    30,
+    31
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "OKX is the reference venue. The 15-minute raw return of 0.14944584678077244 multiplied by 100 is 14.9446%, which rounds to 14.9%. The window runs from 01:34 to 01:49 UTC on December 31."
+  },
+  {
+   "words": "On OKX, Lighter rose to $2.19 at 01:49 UTC on Dec 31.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The OKX LIT-USDT last-trade reference price was 2.192640 at 01:48:59.999999 UTC, rounding to 2.19. The underlying quote currency was USDT."
+  },
+  {
+   "words": "The 15-minute window includes the earlier rumor.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12,
+    31
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The listing rumor was published at 01:41:48 UTC, within the 01:34–01:49 UTC measurement window."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "7c0b29026c658f19"
+}

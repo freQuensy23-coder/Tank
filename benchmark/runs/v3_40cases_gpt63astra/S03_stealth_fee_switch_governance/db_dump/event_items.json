@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4ECQ89Z9MF91T0SWSKDPHG",
+    "event_id": "EVT-01MB4ECQ89PY371KWAGHM0YN9H",
+    "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T21:37:56+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Publication time of MIP-142 on the Morpho governance forum.",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
+        "object": "Morpho governance proposal MIP-142 would use 15% of borrower interest from eligible vaults on Ethereum and Base to buy Morpho (MORPHO) for stakers.",
+        "fact_id": "OBS-01MB4ECQ89Z9MF91T0SWSKDPHG.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
+            "item_id": "web-4868e9b772cb51004d8ae1764ce86ed6"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+        "object": "Morpho governance proposal MIP-142 would use 15% of borrower interest from eligible vaults on Ethereum and Base to buy Morpho (MORPHO) for stakers.",
+        "fact_id": "OBS-01MB4ECQ89Z9MF91T0SWSKDPHG.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+            "item_id": "web-4868e9b772cb51004d8ae1764ce86ed6"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:41:10.01398+00:00"
+  }
+]

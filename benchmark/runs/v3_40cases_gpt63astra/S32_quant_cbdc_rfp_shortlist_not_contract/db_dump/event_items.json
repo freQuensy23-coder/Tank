@@ -1,0 +1,39 @@
+[
+  {
+    "reading_id": "OBS-01MB4KD56K571C7FWS6FQCJ369",
+    "event_id": "EVT-01MB4KD56KEP3QFHR6DZ7W24F8",
+    "item_id": "ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.",
+        "object": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+        "fact_id": "OBS-01MB4KD56K571C7FWS6FQCJ369.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.",
+            "item_id": "ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "The central banks’ selection notice, scope of work and any requirement to lock Quant (QNT) remain unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:08:47.160944+00:00"
+  }
+]

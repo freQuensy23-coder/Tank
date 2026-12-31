@@ -1,0 +1,34 @@
+{
+  "phase": 1,
+  "scenario_id": "S36_curve_multisig_hidden_otc_lockup_amendment",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:27:17Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report</b>\nQuarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report</b>\\nQuarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:28:39Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "Curve’s December 31 report says counterparties can now release 58 million Curve (CRV) tokens in stages instead of waiting until August 2027. Etherscan shows 20 million CRV moved from escrow to Binance, where Curve says the tokens will be used to fill buy and sell orders. That’s about 10% of the 193 million CRV traded on Binance’s CRV/USDT spot market in the 24 hours before the report. If you counted on those tokens staying off the market, reassess your position now. The transfer doesn’t prove a sale, and Curve gave no dates for releasing the remaining 38 million CRV.\n\n<a href=\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Curve’s December 31 report says counterparties can now release 58 million Curve (CRV) tokens in stages instead of waiting until August 2027. Etherscan shows 20 million CRV moved from escrow to Binance, where Curve says the tokens will be used to fill buy and sell orders. That’s about 10% of the 193 million CRV traded on Binance’s CRV/USDT spot market in the 24 hours before the report. If you counted on those tokens staying off the market, reassess your position now. The transfer doesn’t prove a sale, and Curve gave no dates for releasing the remaining 38 million CRV.\\n\\n<a href=\\\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:28:39Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report</b>\nQuarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Curve’s December 31 execution notice is the first disclosure found of an agreed early release of 58 million CRV, not a proposal. Etherscan shows the reported 20 million CRV transfer to Binance, about 10% of its daily spot volume, giving holders reason to reassess exposure now.\n\n<a href=\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Curve Ecosystem Publishes Routine Q4 Gauge Maintenance and Liquidity Alignment Report</b>\\nQuarterly maintenance post detailing gauge weight updates, pool factory audits, and Schedule C counterparty reserve amendments.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Curve’s December 31 execution notice is the first disclosure found of an agreed early release of 58 million CRV, not a proposal. Etherscan shows the reported 20 million CRV transfer to Binance, about 10% of its daily spot volume, giving holders reason to reassess exposure now.\\n\\n<a href=\\\"https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

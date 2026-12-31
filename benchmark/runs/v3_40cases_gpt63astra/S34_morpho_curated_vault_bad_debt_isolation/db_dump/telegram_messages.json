@@ -1,0 +1,394 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:09:36.295551+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:09:36.295551+00:00",
+    "sent_at": "2026-12-30T23:09:36.315062+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 15,
+    "sent_rev": 15,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:22:23.237322+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:09:38.14471+00:00",
+    "sent_at": "2026-12-30T23:22:25.324219+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4KEXW1F05H266TCS8NVN8B:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:09:45.250776+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:09:45.272126+00:00",
+    "sent_at": "2026-12-30T23:09:45.308182+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4KEXW1F05H266TCS8NVN8B:0",
+    "chat_id": -1002384910112,
+    "message_id": 5005,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was MAJOR, now MATERIAL\nDowngraded from MAJOR for Morpho (MORPHO). The explorer lists one exposed vault and $0 bad debt across the other 184 markets. The selloff was substantial, but the loss does not automatically pass to token holders.\n\nWHAT THE FIRST CARD GOT WRONG\nThe first alert gave too much weight to an alleged feed error and too little to who bears the loss. Morpho’s explorer now shows $48.12m of realized bad debt in one lending market, not an unpaid bill for the protocol. It does not establish that someone misconfigured the feed.\n\nVERDICT\nSerious for ApexYield depositors, but not evidence of a protocol-wide failure. Morpho’s token sold off before the article. The investment question is whether other lenders used the same feed or depositors start leaving unaffected vaults.\n\nWHAT I WOULD DO\nI would stay out of a new leveraged trade at $1.4384. Shorting after a 10.6% drop risks a rebound if the loss stays isolated; buying now assumes selling has stopped. I’d consider a small unleveraged position only above $1.5238, halfway back to $1.6091, with broad spot buying and evidence the feed risk is contained. I’d reduce exposure if another market records related losses, unrelated vaults see sustained withdrawals or the DAO proposes funding a rescue. ApexYield depositors should check redeemable USDC per share before adding funds.\n\nWHAT HAPPENED, BOTH SIDES\nMorpho’s explorer showed “Realized Bad Debt: $48,120,000 USDC” against PrivateCreditToken (pCRED) collateral at 23:09 UTC. Only ApexRisk Capital’s ApexYield Curated USDC Vault was allocated. The Block places it on Ethereum and blames a stale price. The explorer identifies a custom ApexOracleAdapter, not why it failed. By 23:20 I found no separate Morpho statement or authenticated curator or feed operator explanation. Neither fault nor compensation is settled.\n\nHOW BIG\nAt the explorer’s Dec 30 snapshot, $48.12m / $5.42bn locked in Morpho Blue = 0.89%. Using CoinGecko’s circulating supply and the 23:09 Binance close, 703.8m × $1.4384 ≈ $1.012bn market cap; $48.12m / $1.012bn = 4.75%. Against Tank’s five spot venues’ trailing 24-hour tickers at 23:09:56, $48.12m / $133.2m = 36.1%. Neither comparison implies a token sale.\n\nHOW IT REACHES THE TOKEN\nMorpho’s rules put the loss on suppliers to that market, including vaults that allocated funds there. They specify no legal or contractual DAO backstop. Holding Morpho (MORPHO) alone creates no obligation to pay. The risk is that depositors lose confidence in curators, withdraw elsewhere and reduce future lending and fee potential. A voluntary treasury rescue would be a separate decision; none appeared on the forum.\n\nWHO ELSE WINS OR LOSES\nApexRisk Capital risks losing mandates. The explorer shows $0 allocated from Gauntlet, Steakhouse, RE7 and Usual vaults. USDC is the loan asset; no Circle reserve loss is shown. No evidence ties Chainlink (LINK) to the custom adapter. Aave (AAVE) and Euler (EUL) could attract deposits, but no migration is verified. During the 18-minute slide, Binance prices barely moved: Aave $130.14 → $130.11, Euler $0.9052 → $0.9039, Bitcoin $75,578 → $75,518. The exchanges handled more trading, but no venue-token benefit is established.\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC: the prior digest gave no warning. By 23:09, before The Block’s 23:09:36 release, Binance spot had fallen $1.6091 → $1.4384 (−10.61%) since 22:51. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys minus sells were $1.079m − $3.813m ≈ −$2.73m. From 23:10–23:20 the price stayed at $1.4384 despite $257k − $771k = −$514k on those venues. Tank minute candles and trade flows exclude the publication minute. No trader identities or first alert timestamp; earlier selling doesn’t prove insider activity.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 261
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 568
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 815
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1373
+        },
+        {
+          "url": "https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+          "type": "text_link",
+          "length": 17,
+          "offset": 1399
+        },
+        {
+          "url": "https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1590
+        },
+        {
+          "url": "https://x.com/Morpho",
+          "type": "text_link",
+          "length": 16,
+          "offset": 1748
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1864
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/morpho",
+          "type": "text_link",
+          "length": 30,
+          "offset": 1962
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2230
+        },
+        {
+          "url": "https://docs.morpho.org/morpho/concepts/market-isolation",
+          "type": "text_link",
+          "length": 14,
+          "offset": 2255
+        },
+        {
+          "url": "https://forum.morpho.org/",
+          "type": "text_link",
+          "length": 5,
+          "offset": 2668
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2676
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3229
+        },
+        {
+          "url": "https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901",
+          "type": "text_link",
+          "length": 12,
+          "offset": 3274
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:21:43.565533+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:43.565533+00:00",
+    "sent_at": "2026-12-30T23:21:43.648336+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4KEXW1F05H266TCS8NVN8B:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nNo review or repayment date was announced. The next curator statement and timestamped oracle records should distinguish a stale price from a collateral loss. Full market and vault addresses would allow a check of shared feeds, supplier shares, withdrawals and redemptions. Recovery depends on realizable collateral proceeds and any funded repayment plan, not just a price update.\n\nNOT VERIFIED\nI could not independently reproduce the loss from Ethereum logs. The explorer abbreviates the addresses and its link lacks a full 32-byte market ID. Morpho’s API returned HTTP 404 and the chain lookup returned no usable block data. No verified withdrawal totals, independent feed history, reliable wallet attribution, or current fee-recipient read. CoinGecko’s undated $2.08 quote conflicts with spot, so I used its supply only.\n\nWATCH PLAN\nArmed 30-minute checks for 24 hours, first at 23:44 UTC Dec 30, for changes in bad debt, other vaults, curator findings, withdrawals, recoveries and DAO funding. Two one-shot alerts require two consecutive hourly readings at or below $1.3665 ($1.4384 × 0.95) or at or above $1.5238 (half the fall recovered). Recheck flows and exposure at either level; stop early if resolved.\n\nMORE\nHow much could an ApexYield depositor lose? The explorer identifies the only vault, not necessarily the only supplier. Before recoveries, estimate the vault’s loss as $48.12m × its share of market supply when the loss was booked. Divide by vault assets immediately before the loss for the percentage. Neither input is published there. The protocol-wide percentage is not a depositor loss estimate.\n\nCould another market still be exposed? Yes. Separate accounting prevents a transfer of this debt, not independent losses if another lender relies on the same faulty price. Compare the full address of ApexOracleAdapter (0x61c0…88e1) and its upstream feeds across markets. A stale high price could delay liquidation, but proving that requires the last valid update, loan balances, liquidation threshold and executable collateral bids. A low resale price alone could also leave a deficit.\n\nWas the selling unusually large? Tank’s five spot feeds show $4.892m traded in the 18 minutes before 23:09 versus $1.147m in the preceding 18 minutes, or 4.27×. Sellers initiated 2.500m of 3.207m Morpho tokens traded, about 78%. Binance accounted for $1.589m − $0.450m = $1.139m of net aggressive sales; Coinbase accounted for $0.833m − $0.236m = $0.597m. These are trades, not vault withdrawals. Among 12,204 overlapping 18-minute Binance returns from Dec 22 through the start of selling, the worst was −1.95% (Tank minute candles).\n\nDid traders build a large new short position? The evidence favors positions closing overall. From 22:50 to 23:09:32, open contracts measured in Morpho tokens on Binance, OKX and Bybit fell from 37.40m to 31.82m (31.82/37.40 − 1 = −14.9%). New shorts could still have entered. I would not total the liquidation reports: feeds are sampled or incomplete and the venues show identical amounts. After publication, buyers may have absorbed selling, but repeated identical quotes and flows also make the apparent floor unreliable. Source: Tank derivatives readings, liquidation records and spot order books.\n\nDid token holders lose $48.12m of revenue? No such link is established. DefiLlama shows $14.9m of 30-day gross fees, so the loss equals 3.23× that figure. Its holder endpoint repeats the totals but explicitly reports zero daily holder revenue. Dec 16 reporting also found the fee switch off. Gross interest is not a payout or a reserve.\n\nDid the price overshoot? At unchanged circulating supply, ($1.6091 − $1.4384) × 703.8m ≈ $120m of quoted value disappeared, about 2.5× the market deficit. That is neither cash withdrawn nor evidence that the token must rebound. It measures the change in what investors were willing to pay.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 395
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 838
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1227
+        },
+        {
+          "type": "bold",
+          "length": 43,
+          "offset": 1232
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 1631
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 1850
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 2118
+        },
+        {
+          "type": "bold",
+          "length": 45,
+          "offset": 2653
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 3255
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyFees",
+          "type": "text_link",
+          "length": 9,
+          "offset": 3327
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 15,
+          "offset": 3414
+        },
+        {
+          "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
+          "type": "text_link",
+          "length": 16,
+          "offset": 3499
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 3593
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:21:43.590643+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:43.590643+00:00",
+    "sent_at": "2026-12-30T23:21:43.675723+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4KEXW1F05H266TCS8NVN8B:2",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Why not assume an Aave-style rescue? Aave’s April incident review identified its own safety module and reserves against a 39,639 Ether deficit. Those funds do not cover Morpho. Aave could earn more interest if displaced deposits are borrowed. For Euler, a deposit shift alone would not demonstrate renewed token purchases: its May governance update reported buybacks paused.",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 36,
+          "offset": 0
+        },
+        {
+          "url": "https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401",
+          "type": "text_link",
+          "length": 28,
+          "offset": 37
+        },
+        {
+          "url": "https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835",
+          "type": "text_link",
+          "length": 21,
+          "offset": 327
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:21:43.591679+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:43.591679+00:00",
+    "sent_at": "2026-12-30T23:21:43.699399+00:00"
+  },
+  {
+    "id": 18,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "chat_id": -1002384910113,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 5,
+    "sent_rev": 5,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:22:23.237322+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:21:59.449833+00:00",
+    "sent_at": "2026-12-30T23:22:25.333571+00:00"
+  },
+  {
+    "id": 22,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4KEXW1F05H266TCS8NVN8B:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:24:45.308182+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:22:17.246399+00:00",
+    "sent_at": null
+  }
+]

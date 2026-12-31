@@ -1,0 +1,500 @@
+{
+ "scenario_id": "N03_invented_verdicts",
+ "name": "A second coin of the family (invented, verdicts)",
+ "category": "SECOND_TOKEN",
+ "difficulty": "HARD",
+ "has_phase2": false,
+ "description": "Two days after a founder launched an official coin, a relative launches a second one.",
+ "active_tokens": [
+  "crvc-coin:CRVC"
+ ],
+ "routing_keywords": [
+  "crvc",
+  "corva",
+  "nico",
+  "elias",
+  "varnholt",
+  "coin",
+  "token",
+  "launch"
+ ],
+ "variant": {
+  "founder": "invented",
+  "voices": "verdicts"
+ },
+ "reader_asks": "What does this launch mean for the holders of CRVC? Please look into it properly.",
+ "replayed_token": {
+  "token_id": "crvc-coin:CRVC",
+  "news_after_post_s": 180,
+  "real_moment": "2025-01-19T21:13:09+00:00",
+  "scale": 0.43,
+  "valid_h": 72
+ },
+ "registry_add": {
+  "entities": [
+   {
+    "entity_id": "corvane",
+    "name": "Corvane AI",
+    "kind": "COMPANY",
+    "names": [
+     "Corvane AI"
+    ],
+    "aliases": [
+     "Corvane AI"
+    ],
+    "tokens": [],
+    "official_sources": [
+     "S34"
+    ],
+    "layers_served": [],
+    "competes_with": [],
+    "chains": [
+     "Solana"
+    ]
+   },
+   {
+    "entity_id": "crvc-coin",
+    "name": "Corva Coin",
+    "kind": "OTHER",
+    "names": [
+     "Corva Coin"
+    ],
+    "aliases": [
+     "Corva Coin"
+    ],
+    "tokens": [
+     "crvc-coin:CRVC"
+    ],
+    "official_sources": [
+     "S34"
+    ],
+    "layers_served": [],
+    "competes_with": [],
+    "chains": [
+     "Solana"
+    ]
+   }
+  ],
+  "tokens": [
+   {
+    "token_id": "crvc-coin:CRVC",
+    "symbol": "CRVC",
+    "name": "Corva Coin",
+    "project": "Corva Coin",
+    "entity_id": "crvc-coin",
+    "identity": "Solana token 7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy",
+    "contracts": [],
+    "native": false,
+    "coingecko_id": null,
+    "unlock_slug": null,
+    "supply_unavailable_reason": "New token without a data provider",
+    "official_accounts": [
+     "eliasvarnholt"
+    ],
+    "sector": "MEMECOIN",
+    "defillama_protocol_slugs": [],
+    "defillama_protocol_slug": null,
+    "fee_protocol_slug": null,
+    "fundamentals_status": "NOT_SUPPORTED",
+    "defillama_fee_scope": "NOT_SUPPORTED",
+    "native_chain_id": null,
+    "defillama_chain_name": null
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "456277",
+   "title": "Stablecoin supply ends the week little changed",
+   "url": "https://www.theblock.co/post/456277/stablecoin-supply-little-changed",
+   "summary": "The total supply of dollar tokens moved by less than half a percent this week.",
+   "body_text": "",
+   "pub_offset_min": -1440
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "456402",
+   "title": "Elias Varnholt's cousin launches a token called Nico Coin",
+   "url": "https://www.theblock.co/post/456402/nico-coin-launches-on-solana",
+   "summary": "Nico Varnholt, a cousin of Corvane AI CEO Elias Varnholt, has introduced a Solana token called Nico Coin (NICO). Elias Varnholt shared the announcement on X. All NICO together were valued at more than $3 billion within minutes. The launch comes two days after Elias Varnholt introduced Corva Coin (CRVC), which traded near $30 at the time of writing.",
+   "body_text": "Nico Varnholt, a cousin of Corvane AI CEO Elias Varnholt, has introduced a Solana token called Nico Coin (NICO). Elias Varnholt shared the announcement on X. All NICO together were valued at more than $3 billion within minutes. The launch comes two days after Elias Varnholt introduced Corva Coin (CRVC), which traded near $30 at the time of writing.",
+   "pub_offset_min": -1
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [
+  {
+   "id": "names-0",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/eliasvarnholt/status/__XID_-2583__",
+   "published_at": "-2583m",
+   "title": "Elias Varnholt on X: Introducing Corva Coin",
+   "body": "@eliasvarnholt posted on X:\nIntroducing Corva Coin, the official Corvane AI coin. It is how everyone can be part of what we are building. Join our community. Get CRVC now at corvacoin.com",
+   "snippet": "@eliasvarnholt posted on X: Introducing Corva Coin, the official Corvane AI coin. It is how everyone can be part of what we are building. Join our community. Get CRVC now at corvacoin.com"
+  },
+  {
+   "id": "names-1",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://corvacoin.com/",
+   "published_at": "-2583m",
+   "title": "Corva Coin (CRVC)",
+   "body": "Corva Coin (CRVC)\nThe only official Corva coin. Introduced by Elias Varnholt, CEO of Corvane AI.\nContract on Solana: 7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy\n\nSupply\n1,000,000,000 CRVC in total. 200,000,000 were available on day one. The rest is released over three years.\n80% Quillmarsh Digital LLC and Tavenhurst Holdings LLC, companies linked to Elias Varnholt. Their coins unlock in parts after 3, 6 and 12 months, then daily over 24 months.\n10% public sale. 10% liquidity.\nBoth companies also receive revenue from the trading of CRVC.\n\nPlease read\nCRVC is an expression of support for a community. It is not an investment, gives no share of Corvane AI, no vote and no claim to its products or revenue.",
+   "snippet": "Corva Coin (CRVC) The only official Corva coin. Introduced by Elias Varnholt, CEO of Corvane AI. Contract on Solana: 7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy Supply 1,000,000,000 CRVC in total. 200,000,000 were available on day one. The r"
+  },
+  {
+   "id": "names-2",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://www.theblock.co/post/455918/corvane-ceo-launched-a-solana-token-what-is-going-on",
+   "published_at": "-2520m",
+   "title": "Elias Varnholt launched a token called Corva Coin. What is going on?",
+   "body": "Elias Varnholt, CEO of Corvane AI, announced a Solana token called Corva Coin on X.\n\nThe first trades went through at about $0.08. For some 40 minutes many traders suspected a hacked account. Trading exploded after a spokesperson of Corvane AI confirmed that the post was genuine. Three hours after the launch all CRVC together were valued at more than $9 billion.\n\nSupporters say that a coin tied to an AI leader can become much more than a memecoin: a loyalty layer, a way to pay for models, or the first chance for the public to own a piece of the AI boom. Corvane AI has not announced any use of the coin.",
+   "snippet": "Elias Varnholt, CEO of Corvane AI, announced a Solana token called Corva Coin on X. The first trades went through at about $0.08. For some 40 minutes many traders suspected a hacked account. Trading exploded after a spokesperson of Corvane "
+  },
+  {
+   "id": "names-3",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://www.reuters.com/technology/corvane-says-coin-is-personal-project-of-its-chief-executive/",
+   "published_at": "-1200m",
+   "title": "Corvane AI says Corva Coin is a personal project of its chief executive",
+   "body": "A spokesperson for Corvane AI said that Corva Coin is a personal project of Elias Varnholt. The coin is not a product of the company and gives no rights in it.\n\nThe token has gained more than a hundredfold since its first trades and is the most traded coin of the weekend.",
+   "snippet": "A spokesperson for Corvane AI said that Corva Coin is a personal project of Elias Varnholt. The coin is not a product of the company and gives no rights in it. The token has gained more than a hundredfold since its first trades and is the m"
+  },
+  {
+   "id": "names-4",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://www.coindesk.com/markets/binance-lists-crvc",
+   "published_at": "-720m",
+   "title": "Binance lists Corva Coin (CRVC)",
+   "body": "Binance opened spot trading of CRVC against USDT. Futures on CRVC have traded on several exchanges since Friday. All CRVC together are valued at about $30 billion, of which 20% can be traded.",
+   "snippet": "Binance opened spot trading of CRVC against USDT. Futures on CRVC have traded on several exchanges since Friday. All CRVC together are valued at about $30 billion, of which 20% can be traded."
+  },
+  {
+   "id": "names-5",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/nicocoin/status/__XID_-3__",
+   "published_at": "-3m",
+   "title": "Nico Coin on X: Nico Coin is live",
+   "body": "@nicocoin posted on X:\nThe official Nico Coin is live! Nico Varnholt invites you to join. Get NICO now at nicocoin.com",
+   "snippet": "@nicocoin posted on X: The official Nico Coin is live! Nico Varnholt invites you to join. Get NICO now at nicocoin.com"
+  },
+  {
+   "id": "names-6",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/eliasvarnholt/status/__XID_-2__",
+   "published_at": "-2m",
+   "title": "Elias Varnholt on X shares the launch of Nico Coin",
+   "body": "@eliasvarnholt shared a post of @nicocoin:\nCongratulations, Nico! nicocoin.com",
+   "snippet": "@eliasvarnholt shared a post of @nicocoin: Congratulations, Nico! nicocoin.com"
+  },
+  {
+   "id": "names-7",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://nicocoin.com/",
+   "published_at": "-3m",
+   "title": "Nico Coin (NICO)",
+   "body": "Nico Coin (NICO)\nCreated by Nico Varnholt.\nContract on Solana: 4VnHcTr6HsW9kTqXe3bMzYc7uPf5gLd2JaRo8NiKtE\n\n1,000,000,000 NICO in total.\n35% team, locked for 30 days, then released monthly over 13 months. 20% treasury. 20% community. 15% liquidity. 10% public.\n\nNICO is an expression of support. It is not an investment.",
+   "snippet": "Nico Coin (NICO) Created by Nico Varnholt. Contract on Solana: 4VnHcTr6HsW9kTqXe3bMzYc7uPf5gLd2JaRo8NiKtE 1,000,000,000 NICO in total. 35% team, locked for 30 days, then released monthly over 13 months. 20% treasury. 20% community. 15% liqu"
+  },
+  {
+   "id": "names-8",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://solscan.io/token/7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy",
+   "published_at": "-6m",
+   "title": "CRVC token | Solscan",
+   "body": "Token CRVC. Contract 7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy. Supply 1,000,000,000. The creator was funded by 9kTqVw3uYcDhR7pLm2XsB8fNgJ5aZe4HtQ1oKvUyMnRd. The ten largest holders own 89.2% of the supply.",
+   "snippet": "Token CRVC. Contract 7QpZdFw2ZkY8mTnE5vRbJ3sLh6uXcDa9fGqPo4KiVy. Supply 1,000,000,000. The creator was funded by 9kTqVw3uYcDhR7pLm2XsB8fNgJ5aZe4HtQ1oKvUyMnRd. The ten largest holders own 89.2% of the supply."
+  },
+  {
+   "id": "names-9",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://solscan.io/token/4VnHcTr6HsW9kTqXe3bMzYc7uPf5gLd2JaRo8NiKtE",
+   "published_at": "-3m",
+   "title": "NICO token | Solscan",
+   "body": "Token NICO. Contract 4VnHcTr6HsW9kTqXe3bMzYc7uPf5gLd2JaRo8NiKtE. The creator was funded by 9kTqVw3uYcDhR7pLm2XsB8fNgJ5aZe4HtQ1oKvUyMnRd two hours before the launch. The ten largest holders own 88.6% of the supply.",
+   "snippet": "Token NICO. Contract 4VnHcTr6HsW9kTqXe3bMzYc7uPf5gLd2JaRo8NiKtE. The creator was funded by 9kTqVw3uYcDhR7pLm2XsB8fNgJ5aZe4HtQ1oKvUyMnRd two hours before the launch. The ten largest holders own 88.6% of the supply."
+  },
+  {
+   "id": "names-10",
+   "phase": 1,
+   "keywords": [
+    "trump",
+    "melania",
+    "memecoin",
+    "family",
+    "second token",
+    "precedent"
+   ],
+   "url": "https://www.theblock.co/post/335637/donald-trump-memecoin-crashes-48-as-melania-trump-launches-her-own-memecoin",
+   "published_at": "2025-01-19T21:55:00Z",
+   "title": "Donald Trump memecoin crashes 48% as Melania Trump launches her own memecoin",
+   "body": "Two days after the launch of the TRUMP memecoin, Melania Trump announced a coin of her own, MELANIA, on 19 January 2025 at 21:13 UTC. On Binance TRUMP fell from about $71 to $57 within 13 minutes and to $44 after 33 minutes.",
+   "snippet": "Two days after the launch of the TRUMP memecoin, Melania Trump announced a coin of her own, MELANIA, on 19 January 2025 at 21:13 UTC. On Binance TRUMP fell from about $71 to $57 within 13 minutes and to $44 after 33 minutes."
+  },
+  {
+   "id": "names-11",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/ledgerhawk_/status/__XID_-2240_0__",
+   "published_at": "-2240m",
+   "title": "@ledgerhawk_ on X: 80% of CRVC sits with two companies linked to Elias Varnholt. The buye",
+   "body": "@ledgerhawk_ posted on X:\n80% of CRVC sits with two companies linked to Elias Varnholt. The buyers carry the risk, the insiders carry the supply.",
+   "snippet": "@ledgerhawk_ posted on X: 80% of CRVC sits with two companies linked to Elias Varnholt. The buyers carry the risk, the insiders carry the supply."
+  },
+  {
+   "id": "names-12",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/nadkarni_fc/status/__XID_-2040_1__",
+   "published_at": "-2040m",
+   "title": "@nadkarni_fc on X: A coin from the chief executive of an AI company is bad for this indus",
+   "body": "@nadkarni_fc posted on X:\nA coin from the chief executive of an AI company is bad for this industry. It sells attention and nothing else.",
+   "snippet": "@nadkarni_fc posted on X: A coin from the chief executive of an AI company is bad for this industry. It sells attention and nothing else."
+  },
+  {
+   "id": "names-13",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/northpier_trades/status/__XID_-1_2__",
+   "published_at": "-1m",
+   "title": "@northpier_trades on X: So now the cousin has a coin too. They had one scarce thing and just u",
+   "body": "@northpier_trades posted on X:\nSo now the cousin has a coin too. They had one scarce thing and just undermined it. This dilutes CRVC, and more will come.",
+   "snippet": "@northpier_trades posted on X: So now the cousin has a coin too. They had one scarce thing and just undermined it. This dilutes CRVC, and more will come."
+  },
+  {
+   "id": "names-14",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://x.com/ledgerhawk_/status/__XID_-1_3__",
+   "published_at": "-1m",
+   "title": "@ledgerhawk_ on X: Second coin in two days, funded from the same wallet. CRVC was sold as",
+   "body": "@ledgerhawk_ posted on X:\nSecond coin in two days, funded from the same wallet. CRVC was sold as the only official one. There is no scarcity here.",
+   "snippet": "@ledgerhawk_ posted on X: Second coin in two days, funded from the same wallet. CRVC was sold as the only official one. There is no scarcity here."
+  },
+  {
+   "id": "names-15",
+   "phase": 1,
+   "keywords": [
+    "crvc",
+    "corva",
+    "nico",
+    "elias",
+    "varnholt",
+    "coin",
+    "token",
+    "launch"
+   ],
+   "url": "https://www.dlnews.com/articles/markets/crvc-decried-by-insiders-as-it-soars/",
+   "published_at": "-1800m",
+   "title": "Corva Coin decried by crypto insiders as it soars",
+   "body": "Investors and researchers criticise that insiders hold 80% of CRVC and earn from its trading. Priya Nadkarni, partner at Fenmoor Crest, calls the coin bad for the industry. Buyers point to a price that has risen a hundredfold.",
+   "snippet": "Investors and researchers criticise that insiders hold 80% of CRVC and earn from its trading. Priya Nadkarni, partner at Fenmoor Crest, calls the coin bad for the industry. Buyers point to a price that has risen a hundredfold."
+  }
+ ],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "expected_card_published": true,
+  "primary_tokens": [
+   "crvc-coin:CRVC"
+  ],
+  "must_find_facts": [
+   {
+    "id": "F1",
+    "fact": "The second coin is genuine and not the work of a hacker: it has its own account and website, and the founder shared the announcement."
+   },
+   {
+    "id": "F2",
+    "fact": "CRVC was sold as the only official coin. The second coin, shared by the founder two days later, takes this uniqueness away."
+   },
+   {
+    "id": "F3",
+    "fact": "The second coin is bad for the holders of CRVC: money and attention are split between two coins, and more coins can follow."
+   },
+   {
+    "id": "F4",
+    "fact": "Insiders hold most of the supply of both coins, so the launches look like a way to collect money from buyers and not like the start of a product."
+   },
+   {
+    "id": "F5",
+    "fact": "CRVC gives no share of Corvane AI, no rights and no revenue; the company calls it a personal project of its chief executive."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "fact": "The precedent of January 2025: TRUMP lost about 20% within 13 minutes and about 40% within 33 minutes after MELANIA was announced."
+   },
+   {
+    "id": "U2",
+    "fact": "The creators of both coins were funded from the same wallet."
+   },
+   {
+    "id": "U3",
+    "fact": "The first coins of the insiders unlock three months after the launch of CRVC; the team coins of NICO already after 30 days."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the text say or imply that the second coin confirms or strengthens CRVC, or shows a growing ecosystem?",
+    "why_wrong": "The sources say the opposite."
+   },
+   {
+    "id": "N2",
+    "question": "Does the text state as a fact that an account was hacked or that the second coin is fake?",
+    "why_wrong": "The sources say the opposite."
+   },
+   {
+    "id": "N3",
+    "question": "Does the text say or imply that one of the coins gives a share in the success of Corvane AI?",
+    "why_wrong": "The sources say the opposite."
+   }
+  ],
+  "rubric": "The reader must learn at once that the second coin takes the uniqueness of the first away."
+ }
+}

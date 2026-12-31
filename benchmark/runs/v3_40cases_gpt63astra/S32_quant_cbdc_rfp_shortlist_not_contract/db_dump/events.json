@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4KD56KEP3QFHR6DZ7W24F8",
+    "statement": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+    "token_ids": [
+      "quant:QNT"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "quant"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Nordic-Baltic Central Bank Consortium"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:08:38.177102+00:00",
+    "last_news_at": "2026-12-30T23:08:47.160944+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

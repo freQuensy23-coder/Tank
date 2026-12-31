@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Both parties confirm live access on two networks through Coinbase Prime, with a direct route from protocol fees to stakers."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "The price had already risen 21.6% in four hours before the announcement and did not rise further in the next 15 minutes."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Tank’s individual trades show 45 unusually regular buys of $240K–$500K alternating between Binance and Coinbase every three minutes from 19:21 to 21:33."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Aero announced production activation and said 100% of protocol swap fees on those trades go to sAERO lockers. Coinbase does not specify a minimum volume"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "A 10% increase requires $7.35M × 10% = $735,000 extra per 30 days."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "A Prime order must actually trade in an Aero pool. Aero says the resulting protocol swap fees go to sAERO lockers."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Prime clients gain another source of liquidity. Aero liquidity providers may see more trades, with no guaranteed profit."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The price had already risen 21.6% in four hours before the announcement and did not rise further in the next 15 minutes."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Only execution reports or identified router transactions can establish which orders were filled."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "This matters for Aero’s access to institutional customers, but a revenue jump is not proven."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reconsider a small position if a week of identifiable Prime swaps adds at least $171,500 in locker fees"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report uses Coinbase’s 22:22 UTC confirmation as its market-event baseline without explaining how that relates to the earlier 22:00 UTC Aero post shown on the card.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "0eb16b5853b1253e"
+}

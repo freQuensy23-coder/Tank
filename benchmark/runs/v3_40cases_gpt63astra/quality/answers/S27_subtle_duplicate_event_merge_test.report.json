@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "independent delegate @BlockResearchDelegate asked for feedback. The author explicitly says there is no Snapshot vote, executable code, Labs commitment or implementation timeline."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "independent delegate @BlockResearchDelegate asked for feedback. The author explicitly says there is no Snapshot vote, executable code, Labs commitment or implementation timeline."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "the delegate’s $1.8 million a year divided by CoinGecko’s $4.29 billion Uniswap market cap is only 0.042% annually."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "The operator would have to make the money available. A payout benefits eligible recipients; a burn removes tokens from circulation. Neither is specified here."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "If Labs retains the relevant fees today, it would give up the amount redirected."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Binance closes rose 6.67500→6.67542 before and 6.67572→6.67677 after (+0.016% after)."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A formal proposal would need to specify eligibility and control of the funds; actual transfers would confirm execution."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Not an investment catalyst for Uniswap (UNI). The delegate opened a discussion, not a vote. There is no new entitlement"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy Uniswap (UNI) or increase a position on this post."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never learned that CoinDesk’s later 9% price-move headline merely amplified the same non-binding discussion without any governance progress.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "61f8c9167110e1ba"
+}

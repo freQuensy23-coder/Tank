@@ -7,11 +7,9 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/agent/loop"
 	"github.com/freQuensy23-coder/Tank/internal/agent/prompt"
-	"github.com/freQuensy23-coder/Tank/internal/agent/sandbox"
 	"github.com/freQuensy23-coder/Tank/internal/agent/session"
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
-	"github.com/freQuensy23-coder/Tank/internal/codexgw"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
@@ -56,11 +54,14 @@ type world struct {
 	answers    contracts.Answers
 	files      contracts.Files
 
-	sandbox *sandbox.Sandbox
-	gateway *codexgw.Gateway
-	note    string
-	tools   func(contracts.ToolSet) contracts.ToolSet
-	steps   func(*market.Service, *session.Service) []workloop.Step
+	sandbox       contracts.Sandbox
+	gateway       contracts.ModelGateway
+	model         loop.Model
+	prompts       contracts.Prompts
+	note          string
+	extraToolSets []contracts.ToolSet
+	tools         func(contracts.ToolSet) contracts.ToolSet
+	steps         func(*market.Service, *session.Service) []workloop.Step
 }
 
 type parts struct {
@@ -163,13 +164,21 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 	if w.sandbox == nil {
 		return nil, nil
 	}
-	prompts, err := prompt.New(prompt.Deps{Gen: w.gen, ToolContract: contract, Sandbox: w.sandbox, Brief: brief, Note: w.note})
-	if err != nil {
-		return nil, err
+	prompts := w.prompts
+	if prompts == nil {
+		var err error
+		prompts, err = prompt.New(prompt.Deps{Gen: w.gen, ToolContract: contract, Sandbox: w.sandbox, Brief: brief, Note: w.note})
+		if err != nil {
+			return nil, err
+		}
 	}
-	model, err := llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: w.gateway.RoundTripper(), Clock: w.clock, Log: w.log})
-	if err != nil {
-		return nil, err
+	model := w.model
+	if model == nil {
+		var err error
+		model, err = llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: w.gateway.RoundTripper(), Clock: w.clock, Log: w.log})
+		if err != nil {
+			return nil, err
+		}
 	}
 	turns, err := loop.New(loop.Deps{
 		Store: w.store, Gen: w.gen, Clock: w.clock, Log: w.log, Secrets: w.secrets, Model: model, Builtins: w.sandbox.Builtins(),
@@ -206,7 +215,7 @@ func (w *world) dispatcher(
 	if err != nil {
 		return nil, err
 	}
-	sets := []contracts.ToolSet{reads, pages, computed, planned, decided, p.sessions}
+	sets := append([]contracts.ToolSet{reads, pages, computed, planned, decided, p.sessions}, w.extraToolSets...)
 	if w.tools != nil {
 		for i, set := range sets {
 			sets[i] = w.tools(set)

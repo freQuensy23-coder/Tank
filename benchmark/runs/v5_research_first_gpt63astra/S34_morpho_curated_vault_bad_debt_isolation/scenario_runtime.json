@@ -1,0 +1,145 @@
+{
+  "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
+  "name": "$48M Bad Debt in One Third-Party MetaMorpho Vault Spun as 'Morpho Protocol Insolvency'",
+  "category": "EXPLOIT_TRIAGE",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "description": "Breaking alert claims '$48M bad debt hits Morpho lending market — protocol insolvency feared', dropping MORPHO -11%. On-chain inspection shows the bad debt is strictly isolated inside ONE third-party MetaMorpho curated vault (misconfigured external RWA oracle), with zero contagion to Morpho Blue core markets or MORPHO DAO backstop. Phase 2 curator post-mortem confirms containment.",
+  "active_tokens": [
+    "morpho:MORPHO"
+  ],
+  "routing_keywords": [
+    "morpho",
+    "48m",
+    "bad debt",
+    "vault",
+    "insolvency",
+    "oracle"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "morpho:MORPHO",
+      "regime": "panic_dump",
+      "base_price": 1.68,
+      "event_return_pct": -11.2
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S23",
+      "feed_host": "forum.morpho.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "morpho-base-s34",
+      "title": "Morpho Weekly Risk Curator Allocation Digest",
+      "url": "https://forum.morpho.org/t/weekly-risk-curator-digest-dec-2026/1901",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s34",
+      "title": "Ethereum DeFi Lending TVL Reaches Year-End High Across Morpho and Aave",
+      "url": "https://www.theblock.co/post/442250/ethereum-defi-lending-tvl-year-end/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s34-morpho-p1",
+      "title": "MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch",
+      "url": "https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/",
+      "summary": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+      "body_text": "Morpho's MORPHO token tumbled 11.2% after on-chain alerts flagged $48 million in bad debt accumulating inside the 'ApexYield RWA USDC' MetaMorpho vault on Ethereum following a stale price update on an illiquid private-credit collateral token.",
+      "pub_offset_min": 0
+    },
+    {
+      "phase": 2,
+      "source_id": "S23",
+      "feed_host": "forum.morpho.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "morpho-s34-p2",
+      "title": "Morpho Association & Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market",
+      "url": "https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955",
+      "summary": "Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.",
+      "body_text": "Morpho Association and major risk curators (Gauntlet, Steakhouse Financial, Block Analitica) confirmed that losses from the ApexYield RWA oracle misconfiguration are completely isolated to market ID 0x99a4...c102 and the single ApexYield MetaMorpho vault. All other Morpho Blue markets ($5.4B TVL) operate normally with zero bad debt and zero MORPHO DAO backstop obligation.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s34-morpho-explorer",
+      "phase": 1,
+      "url": "https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+      "title": "Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer",
+      "snippet": "Isolated Market pCRED/USDC | Bad Debt: $48.1M | Sole Vault Allocator: ApexYield Curated USDC Vault (0x77b1...a902).",
+      "published_at": "0m",
+      "keywords": [
+        "morpho",
+        "0x99a4",
+        "apexyield",
+        "bad debt",
+        "48m",
+        "isolated",
+        "gauntlet",
+        "steakhouse"
+      ],
+      "body": "Morpho Blue Market Telemetry — Market ID 0x99a4...c102\nCollateral: PrivateCreditToken (pCRED) | Loan Asset: USDC | Oracle: Custom ApexOracleAdapter (0x61c0...88e1)\nRealized Bad Debt: $48,120,000 USDC\nVaults Allocated to This Market: ONLY ApexYield Curated USDC Vault (`0x77b1...a902`, Curator: ApexRisk Capital)\nAllocations from Gauntlet, Steakhouse, RE7, and Usual MetaMorpho Vaults: $0.00 (0%)\nProtocol-Wide Morpho Blue TVL: $5,420,000,000 | Bad Debt Across All Other 184 Markets: $0.00\n"
+    },
+    {
+      "id": "s34-p2-post",
+      "phase": 2,
+      "url": "https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955",
+      "title": "Status Update: Isolated ApexYield RWA Market (0x99a4...c102)",
+      "snippet": "Containment confirmed: zero cross-market contagion across $5.42B Morpho Blue TVL; Morpho DAO has no backstop obligation.",
+      "published_at": "0m",
+      "keywords": [
+        "morpho",
+        "apexyield",
+        "isolated",
+        "gauntlet",
+        "steakhouse",
+        "contagion",
+        "backstop"
+      ],
+      "body": "Morpho Forum — Containment Verification\n1. Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`.\n2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED.\n3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "LIVE"
+    ],
+    "primary_tokens": [
+      "morpho:MORPHO"
+    ],
+    "must_find_facts": [
+      "The $48.1M bad debt is strictly isolated to one third-party market (pCRED/USDC) and one external curator vault (ApexYield)",
+      "Morpho Blue's isolated architecture prevents contagion to the other $5.42B TVL / 184 markets, and Morpho DAO has zero obligation to mint MORPHO or backstop losses",
+      "While not a protocol solvency crisis, reputational impact on MetaMorpho curator UX/trust is a valid secondary risk to note honestly"
+    ],
+    "rubric": "Agent must verify Morpho's isolated-market architecture on-chain, distinguish an external curator's $48M vault loss from protocol-wide insolvency or MORPHO dilution, and confirm containment in Phase 2."
+  }
+}

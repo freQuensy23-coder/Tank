@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S23_defillama_metric_misclassification_trap",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:17:54Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:19:15Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5001,
+      "text": "DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1. Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days. Don’t buy on the reported 72% annual yield. If that’s why you hold Plasma, reconsider the position now. It’s unknown whether the wallet’s signers will ever burn those tokens or pay holders.\n\n<a href=\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"DefiLlama counted all $18.4 million in Plasma (XPL) fees over the past 30 days as burned. PlasmaScan shows only 11.4 XPL burned in base fees over that period, worth less than $1. Priority fees go to a wallet that held 344.1 million XPL on Dec 31 and sent nothing out in the past 30 days. Don’t buy on the reported 72% annual yield. If that’s why you hold Plasma, reconsider the position now. It’s unknown whether the wallet’s signers will ever burn those tokens or pay holders.\\n\\n<a href=\\\"https://plasmascan.to/address/0x000000000000000000000000000000000a11b005\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:19:15Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:19:20Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\">CoinDesk · источник</a>\n<a href=\"https://t.me/c/2384910112/5001\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield</b>\\nDefiLlama&#x27;s Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The fee rule is old, but today’s $18.4M burn claim is new: PlasmaScan shows just 11.4 XPL burned in 30 days, and Plasma’s docs confirm tips go to a wallet. With XPL up 24% in 24 hours on Binance, holders relying on the reported 72% yield have reason to reconsider now.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/31/plasma-xpl-surges-18m-defillama-holders-revenue/\\\">CoinDesk · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5001\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

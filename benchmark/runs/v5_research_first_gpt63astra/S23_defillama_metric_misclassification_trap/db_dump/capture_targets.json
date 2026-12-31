@@ -1,0 +1,13 @@
+[
+  {
+    "anchor": "2026-12-31T01:14:50+00:00",
+    "event_id": "EVT-01MB4TSH4GDJQQ7HZFT2QFXQ6J",
+    "priority": 1,
+    "token_id": "plasma:XPL",
+    "expires_at": "2027-01-03T01:14:50+00:00",
+    "active_from": "2026-12-31T01:18:18.036697+00:00",
+    "backfill_reason": null,
+    "backfill_status": "PENDING",
+    "backfill_finished_at": null
+  }
+]

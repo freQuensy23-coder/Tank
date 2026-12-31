@@ -1,0 +1,25 @@
+{
+  "phase": 1,
+  "scenario_id": "S33_ondo_aum_milestone_vs_equity_capture_and_unlock",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:25:58Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM</b>\nDecember 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European ba…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\">Ondo Finance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM</b>\\nDecember 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European ba…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\\\">Ondo Finance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:26:12Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM</b>\nDecember 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European ba…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The $4.21 billion is assets managed across OUSG and USDY, not a reason for Ondo token holders to change their positions. Ondo Finance Inc. collects the fees, and the announcement explicitly leaves token fee rights and DAO governance unchanged.\n\n<a href=\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\">Ondo Finance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM</b>\\nDecember 31, 2026 01:25 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European ba…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The $4.21 billion is assets managed across OUSG and USDY, not a reason for Ondo token holders to change their positions. Ondo Finance Inc. collects the fees, and the announcement explicitly leaves token fee rights and DAO governance unchanged.\\n\\n<a href=\\\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\\\">Ondo Finance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "ethena:ENA",
+      "ondo:ONDO",
+      "UNRESOLVED:USDSy",
+      "UNRESOLVED:sUSDSy"
+    ],
+    "body": {
+      "text": "MAJOR · Ethena (ENA), Ondo (ONDO), USDSy +1 · official source\nThe SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.\nWhy it matters: The SEC’s case could put Ethena’s similar USDe model at risk even with geographic restrictions, while the SEC explicitly excludes Ondo’s OUSG Treasury fund from this action.\nNot confirmed: The order does not name Ethena in the release; the SEC’s broader argument is not a court ruling on other issuers.\nSEC · 30 Dec 22:48 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-248",
+        "text": "SEC"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "REGULATOR",
+            "entity_id": "sec"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "UNRESOLVED:SynthDollar Labs Inc."
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "ondo"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "blackrock"
+          }
+        ],
+        "event_id": "EVT-01MB4JDHMDCS0RZFVCECE4SAGQ",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T22:48:11Z",
+        "statement": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T22:51:12.846959Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": "SEC release publication timestamp",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "ethena:ENA",
+          "ondo:ONDO",
+          "UNRESOLVED:USDSy",
+          "UNRESOLVED:sUSDSy"
+        ],
+        "certainty_evidence_claims": [
+          "OBS-01MB4JDHMDG3RGA51BHX9V17XA.1",
+          "OBS-01MB4JDHMDG3RGA51BHX9V17XA.2",
+          "OBS-01MB4JDHMDG3RGA51BHX9V17XA.3"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy.",
+          "object": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+          "fact_id": "OBS-01MB4JDHMDG3RGA51BHX9V17XA.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy.",
+              "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
+          "object": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+          "fact_id": "OBS-01MB4JDHMDG3RGA51BHX9V17XA.2",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
+              "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
+          "object": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+          "fact_id": "OBS-01MB4JDHMDG3RGA51BHX9V17XA.3",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
+              "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "The SEC’s case could put Ethena’s similar USDe model at risk even with geographic restrictions, while the SEC explicitly excludes Ondo’s OUSG Treasury fund from this action.",
+        "lead": "Compare the New York court order and complaint with Ethena’s USDe hedging strategy and access through decentralized trading pools.",
+        "what": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+        "carried": [],
+        "unconfirmed": "The order does not name Ethena in the release; the SEC’s broader argument is not a court ruling on other issuers."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4JCZKY697MAGYD9S7YMM37",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T22:51:31.354677+00:00",
+    "reviews": []
+  }
+]

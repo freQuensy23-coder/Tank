@@ -1,0 +1,98 @@
+[
+  {
+    "reading_id": "OBS-01MB4KEXW1J7SXVY4BJ176YASS",
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+        "object": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+        "fact_id": "OBS-01MB4KEXW1J7SXVY4BJ176YASS.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+            "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No primary confirmation of the affected vault, the price feed error or the size of the shortfall."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:09:45.215012+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4M5W7NG6WJRKX84PCVE50Y",
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.",
+        "object": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+        "fact_id": "OBS-01MB4M5W7NG6WJRKX84PCVE50Y.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.",
+            "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`. 2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED. 3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.",
+        "object": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+        "fact_id": "OBS-01MB4M5W7NG6WJRKX84PCVE50Y.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`. 2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED. 3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.",
+            "item_id": "web-d25123cf488c0382022c7bd2acf52cc2"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:22:17.177708+00:00"
+  }
+]

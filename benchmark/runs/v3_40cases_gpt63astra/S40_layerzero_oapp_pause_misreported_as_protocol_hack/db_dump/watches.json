@@ -1,0 +1,77 @@
+[
+  {
+    "watch_id": "CND-01MB4MVCBQRBZ2TR4DGYZVWXA2",
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has BridgeFlow explained or reversed setPeer(30110,0), quantified unsettled transfers, or demonstrated resumed delivery? Check dated LayerZeroScan Arbitrum settlements for Stargate V2, USDT0, USDe, WBTC, LayerZero/Arbitrum statements and linked transfers. Escalate independent app failures, verifiable loss, false verification or impaired buybacks. Compare refreshed LayerZero spot selling with pre-report activity. Stop once scope is settled and risk has cleared.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:04:01.842555+00:00",
+    "expires_at": "2026-12-31T11:34:01.842555+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:34:01.842555+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4MVJRRYF21HJ1KC2NYK6X6",
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "token_id": "layerzero:ZRO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "If LayerZero (ZRO) closes at or below $2.52 twice, check renewed spot selling, market depth, linked asset movements and independent application failures before changing the isolated-pause view.",
+    "expr": {
+      "op": "<=",
+      "value": 2.52,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T11:34:08.407256+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:34:08.407256+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4MXD0XS03ACCC7F60E3W88",
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "token_id": "layerzero:ZRO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "At two closes at or above $2.775, about half the drop recovered, check for a switch to aggressive spot buying across venues versus short covering before reconsidering LayerZero (ZRO).",
+    "expr": {
+      "op": ">=",
+      "value": 2.775,
+      "metric": "price.close_vs_level",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T11:35:08.048079+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:35:08.048079+00:00",
+    "every_min": null
+  }
+]

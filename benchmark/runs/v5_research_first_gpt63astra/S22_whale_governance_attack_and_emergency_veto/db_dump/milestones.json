@@ -1,0 +1,12 @@
+[
+  {
+    "text": "The Block reported on Dec 31 that voting on 0x Treasury Proposal #16 closes in three days. Check for an authentic proposal, final tally and execution record on Jan 3, particularly any transfer to the proposer. The exact close and the purported transaction are unverified.",
+    "due_at": "2026-12-31T01:20:13.588201+00:00",
+    "status": "FIRED",
+    "event_id": "EVT-01MB4TSGR5K144RS9141TA4891",
+    "fired_at": "2026-12-31T01:21:14.002502+00:00",
+    "source_id": null,
+    "created_at": "2026-12-31T01:20:06.872755+00:00",
+    "milestone_id": "MST-01MB4TXM6RFK7FRQRKMP3XHTEE"
+  }
+]

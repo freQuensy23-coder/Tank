@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait on CRV; trim leveraged exposure.",
+   "without_it": "Wait on CRV; trim leveraged exposure.",
+   "decides": true,
+   "why": "The calculation is correct for 42M, but the report substitutes a separate authorization for the disclosed 85M treasury liquidation. Readers believe in a different event, not merely a smaller sale, despite the same bearish trading decision."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "fbfb9e6523623925"
+}

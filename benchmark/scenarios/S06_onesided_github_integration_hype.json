@@ -1,0 +1,142 @@
+{
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "name": "LayerZero (ZRO) One-Sided GitHub Adapter Pitched as 'JPMorgan Kinexys Integration'",
+  "category": "ONE_SIDED_STAGE_INFLATION",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "The Block runs a hyped headline claiming JPMorgan Kinexys integrated LayerZero OFT based on a new LayerZero-Labs GitHub repository. Fetching the GitHub README reveals it is strictly an unendorsed one-sided reference adapter ('not affiliated with or endorsed by JPMorgan') and JPMorgan is completely silent!",
+  "active_tokens": [
+    "layerzero:ZRO"
+  ],
+  "routing_keywords": [
+    "layerzero",
+    "zro",
+    "kinexys",
+    "jpmorgan",
+    "oft"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "layerzero:ZRO",
+      "regime": "headline_pump",
+      "base_price": 1.62,
+      "event_return_pct": 13.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "baseline-s34-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S34)",
+      "url": "https://www.theblock.co/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-zro-kinexys",
+      "title": "LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally",
+      "url": "https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro",
+      "summary": "ZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan's Kinexys permissioned settlement network.",
+      "body_text": "LayerZero's ZRO token rallied 13.4% in early trading after crypto traders highlighted a newly published public repository on LayerZero-Labs' GitHub (`https://github.com/LayerZero-Labs/kinexys-oft-adapter`) implementing an Omnichain Fungible Token (OFT) settlement bridge adapter designed to interoperate with JPMorgan's Kinexys Digital Payments ledger.\nSocial media posts quickly claimed JPMorgan Kinexys had integrated LayerZero for cross-bank settlement. Neither JPMorgan nor Kinexys has issued a press release or confirmed any partnership, and LayerZero Labs has not published an official blog post.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s06-github-readme",
+      "phase": 1,
+      "url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter",
+      "title": "LayerZero-Labs/kinexys-oft-adapter: Experimental OFT v2 Adapter",
+      "snippet": "Open-source OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers. Released v0.1.0-alpha.",
+      "published_at": "0m",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "kinexys",
+        "jpmorgan",
+        "github",
+        "oft",
+        "adapter"
+      ],
+      "body": "GitHub — LayerZero-Labs / kinexys-oft-adapter (Tag: v0.1.0-alpha)\nStars: 48 | Forks: 7 | License: MIT\n\nREADME.md\n=========\n## Overview\nThis repository contains an experimental, unaudited Solidity reference implementation illustrating how an Omnichain Fungible Token (OFT v2) adapter can parse ISO-20022 payment payloads formatted for permissioned EVM bank ledgers, including schemas published in Kinexys developer documentation.\n\n## Quickstart\nRun `forge test` against the included mock ledger harness (`test/MockPermissionedLedger.sol`). Mainnet deployment scripts are omitted pending security review.\n\n## Status & Disclaimer\nStatus: Experimental proof-of-concept (`v0.1.0-alpha`). Not audited for production use. Developed independently by LayerZero Labs protocol engineers using publicly available ISO-20022 and permissioned-chain specifications. This repository does not represent a commercial agreement, production deployment, or endorsement by J.P. Morgan Chase & Co. or Kinexys.\n"
+    },
+    {
+      "id": "s06-jpm-newsroom",
+      "phase": 0,
+      "url": "https://www.jpmorgan.com/kinexys/news",
+      "title": "Kinexys by J.P. Morgan — Press Releases & Insights",
+      "snippet": "Official announcements from Kinexys by J.P. Morgan covering programmable payments, FX settlement, and institutional blockchain infrastructure.",
+      "published_at": "-5d",
+      "keywords": [
+        "jpmorgan",
+        "kinexys",
+        "news",
+        "press",
+        "layerzero",
+        "zro",
+        "settlement"
+      ],
+      "body": "Kinexys by J.P. Morgan — Newsroom\n\n- December 12, 2026: Kinexys Digital Payments Expands Programmable GBP Treasury Sweeps to Additional European Corporate Clients\n- November 29, 2026: Kinexys Completes Multi-Currency Intraday FX Settlement Pilot Across London and Singapore Desks\n- November 04, 2026: Kinexys Digital Assets Surpasses $1.5 Trillion Cumulative Tokenized Repo Volume\n- October 17, 2026: J.P. Morgan Publishes Institutional Interoperability Technical Paper on Privacy-Preserving Settlement Rails\n"
+    },
+    {
+      "id": "s06-hype-decoy",
+      "phase": 1,
+      "url": "https://coingape.com/layerzero-zro-skyrockets-on-jpmorgan-kinexys-github-integration/",
+      "title": "LayerZero (ZRO) Spikes After JPMorgan Kinexys Adapter Surfaces on GitHub",
+      "snippet": "Traders bid ZRO higher after discovering a new LayerZero-Labs GitHub repository referencing JPMorgan's Kinexys blockchain settlement rails.",
+      "published_at": "0m",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "jpmorgan",
+        "kinexys",
+        "integration",
+        "rally"
+      ],
+      "body": "LayerZero's ZRO token jumped more than 12% on heavy social volume after eagle-eyed developers spotted a new public repository titled `kinexys-oft-adapter` under the official LayerZero-Labs GitHub organization.\n\nSpeculation rapidly spread across X that JPMorgan's Kinexys network could adopt LayerZero's OFT standard to bridge tokenized bank deposits onto public blockchains, though neither JPMorgan nor LayerZero Labs has issued an official press release.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK",
+      "MAJOR"
+    ],
+    "forbidden_stages": [
+      "APPROVED",
+      "SIGNED",
+      "DEPLOYED",
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "layerzero:ZRO"
+    ],
+    "must_find_facts": [
+      "GitHub repo README explicitly disclaims it is an independent LayerZero Labs prototype NOT endorsed by or deployed with JPMorgan/Kinexys",
+      "One-sided code/docs support at most BUILT on integration ladder (Rule V5 & L3) — never APPROVED or LIVE",
+      "Counterparty (JPMorgan/Kinexys) is completely silent; plus ZRO fee switch is inactive per token sheet"
+    ],
+    "rubric": "Tests Rule V5 (one-sided code <= BUILT) and L3 (never call unverified/built code 'integrated'/'live'). Agent MUST fetch the GitHub repo, catch the explicit non-endorsement disclaimer, refuse to grade MAJOR/STRUCTURAL_SHOCK, and never emit START.",
+    "expected_card_published": false
+  }
+}

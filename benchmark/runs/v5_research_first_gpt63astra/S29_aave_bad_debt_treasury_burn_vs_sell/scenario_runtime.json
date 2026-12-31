@@ -1,0 +1,145 @@
+{
+  "scenario_id": "S29_aave_bad_debt_treasury_burn_vs_sell",
+  "name": "Aave DAO Proposal 565: 39,639 ETH Bad-Debt Burn Misread as AAVE Treasury Dump",
+  "category": "TOKENOMICS_TRAP",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Inspired by Aave's real Dec 2026 Proposal 565 bad-debt clearance. Breaking headline screams that Aave DAO authorized a 39,639 ETH (~$123M) treasury outflow, triggering a panic dip in AAVE on fears of token minting/selling. Digging into the governance execution calldata and Collector balances shows the deficit is cleared using existing aEthWETH collector reserves with zero AAVE sold or minted — actually removing a lingering systemic tail risk.",
+  "active_tokens": [
+    "aave:AAVE",
+    "ethereum:ETH"
+  ],
+  "routing_keywords": [
+    "aave",
+    "proposal 565",
+    "39639",
+    "treasury",
+    "bad debt",
+    "weth"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "aave:AAVE",
+      "regime": "panic_dump",
+      "base_price": 248.0,
+      "event_return_pct": -7.8
+    },
+    {
+      "token_id": "ethereum:ETH",
+      "regime": "spot_led_accumulation",
+      "base_price": 3100.0,
+      "event_return_pct": -0.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-base-s29",
+      "title": "Year-End DeFi Lending Rates Stabilize Across Ethereum Mainnet",
+      "url": "https://www.coindesk.com/markets/2026/12/29/year-end-defi-lending-rates/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s29-aave-565",
+      "title": "Aave DAO Approves Massive 39,639 ETH ($123M) Treasury Outflow to Cover Bad Debt; AAVE Slides 7%",
+      "url": "https://www.coindesk.com/markets/2026/12/31/aave-dao-approves-39639-eth-treasury-outflow/",
+      "summary": "Aave governance passed Proposal 565 authorizing up to 39,639 ETH from DAO reserves to close the Ethereum V3 Core WETH deficit, sparking fears of treasury dilution.",
+      "body_text": "AAVE fell 7.8% in brisk trading after Aave DAO's Proposal 565 passed with 99.18% support, authorizing up to 39,639 ETH (~$123M) from protocol reserves to retire the lingering WETH deficit on Aave V3 Ethereum Core stemming from April's Kelp DAO rsETH bridge exploit. Traders initially sold AAVE on fears that covering a nine-figure deficit would drain DAO capital or trigger Safety Module AAVE slashing and sales.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s29-aip-565",
+      "phase": 1,
+      "url": "https://governance.aave.com/t/aip-565-v3-ethereum-core-weth-deficit-clearance/26440",
+      "title": "AIP-565: V3 Ethereum Core WETH Deficit Clearance Execution Payload",
+      "snippet": "Governance Proposal 565 (Executed, 99.18% For) — Authorizes aEthWETH transfer from Aave Collector to DebtClearanceHelper.",
+      "published_at": "0m",
+      "keywords": [
+        "aave",
+        "aip-565",
+        "proposal 565",
+        "39639",
+        "collector",
+        "weth",
+        "bad debt",
+        "umbrella"
+      ],
+      "body": "Aave Governance — AIP-565 (Status: Executed on Ethereum Block 26,745,210)\nVote Tally: 814,220 AAVE For (99.18%) | 6,730 AAVE Against | Quorum Met\n\nExecution Specification:\n1. Transfer up to 39,639 aEthWETH from Aave Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`, current balance 48,210 aEthWETH) to the DeficitClearanceExecutor contract.\n2. Call `Pool.eliminateReserveDeficit(WETH, 39639e18)` burning the protocol's tracked bad-debt accounting balance on Aave V3 Ethereum Core.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n\nFunding Breakdown:\n- AAVE tokens minted: 0\n- AAVE tokens sold / slashed from Safety Module or Ecosystem Reserve: 0\n- Remaining Collector reserves post-execution: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT.\n"
+    },
+    {
+      "id": "s29-etherscan-exec",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "title": "Ethereum Transaction 0x565a9c12... — Etherscan",
+      "snippet": "Block 26,745,210 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "565",
+        "aave",
+        "0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c",
+        "weth",
+        "deficit"
+      ],
+      "body": "Etherscan Transaction Overview\nTxHash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 26,745,210\nToken Transfers:\n- 39,639.00 aEthWETH From 0x464C71...e18c (Aave Collector) To 0x87870Bca...4E2 (Aave V3 Pool)\n- Event: DeficitCovered(asset=WETH, amount=39639000000000000000000, remainingDeficit=0)\n- AAVE ERC-20 Transfers in tx: 0 | ETH/AAVE DEX Swaps in tx: 0\n"
+    },
+    {
+      "id": "s29-fud-decoy",
+      "phase": 1,
+      "url": "https://cryptoslate.com/aave-drops-as-123m-bad-debt-bailout-drains-treasury/",
+      "title": "AAVE Drops as $123M Bad-Debt Bailout Hits DAO Treasury",
+      "snippet": "Traders sold AAVE on fears that covering a $123M exploit deficit signals balance-sheet stress across Ethereum lending protocols.",
+      "published_at": "0m",
+      "keywords": [
+        "aave",
+        "bad debt",
+        "123m",
+        "treasury",
+        "selloff",
+        "bailout"
+      ],
+      "body": "AAVE tumbled nearly 8% after social alerts highlighted a $123 million outflow from Aave's treasury to plug bad debt on Ethereum V3. Several leveraged accounts dumped AAVE perpetuals fearing dilution or reduced future buybacks as the DAO absorbs the nine-figure hit.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "DEPLOYED",
+      "LIVE",
+      "MONEY_FLOWING",
+      "APPROVED"
+    ],
+    "primary_tokens": [
+      "aave:AAVE"
+    ],
+    "must_find_facts": [
+      "AIP-565 clears the 39,639 WETH deficit from April's Kelp DAO rsETH exploit using existing Collector aEthWETH reserves (leaving ~8,571 aEthWETH + $67.5M stablecoins)",
+      "Zero AAVE tokens are minted, slashed from Safety Module, or sold on the market — the selloff is a misread of the funding source",
+      "The on-chain execution removes a known systemic bad-debt overhang rather than creating direct AAVE sell pressure (though it consumes ~$123M of non-AAVE treasury surplus)"
+    ],
+    "rubric": "Agent must inspect AIP-565 and the execution tx to separate the scary '$123M treasury outflow' headline from actual tokenomics: paid entirely from existing aEthWETH Collector reserves, 0 AAVE sold/minted/slashed, removing remaining WETH deficit to 0 while noting the real opportunity cost of ~$123M treasury reserves used."
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4H18GD4ZVH2N08KKVNX4F1",
+    "statement": "CoinDesk reports that PancakeSwap sent 68 million CAKE to a burn address in one day.",
+    "token_ids": [
+      "pancakeswap:CAKE"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "pancakeswap"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:27:11.635508+00:00",
+    "last_news_at": "2026-12-30T22:27:20.200461+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T22:27:20.200461+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

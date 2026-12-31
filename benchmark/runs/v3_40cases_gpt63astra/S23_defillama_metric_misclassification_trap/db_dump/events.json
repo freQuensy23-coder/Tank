@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4HSSSX51G5F75TF1M85JGT",
+    "statement": "CoinDesk says DefiLlama showed $18.4 million in holder revenue for Plasma (XPL) over 30 days after a USDT0 trading campaign.",
+    "token_ids": [
+      "plasma:XPL"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "plasma"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T22:40:28.260447+00:00",
+    "last_news_at": "2026-12-30T22:40:44.339041+00:00",
+    "class": "MATERIAL",
+    "major_at": "2026-12-30T22:40:44.339041+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The lookalike domain substitutes a zero for the “o” in “foundation.”"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The lookalike page displays an excerpt requesting setApprovalForAll and a maximum token allowance."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "CoinDesk now reports the migration portal is a phishing scam."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Neither @HyperFND nor @HyperliquidX announced a migration or explicitly denied the notice by 23:05. Silence is not a denial."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "333.9M × ($24.3048 at 22:37 − $22.5143 at 23:04) ≈ $598M lower market value, not stolen funds or cash withdrawn."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Where supported, these can let a third party move assets covered by the permission."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Leveraged longs suffered forced closures."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "most of the decline preceded publication, and the original post’s timing is unknown."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A project warning or incident report, advancing block heights and settled withdrawals would clarify operations."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Treat the Hyperliquid migration notice as phishing. There is a real wallet risk and a sharp market selloff"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d reconsider adding after normal settlement is independently confirmed and broad buying returns near the pre-selloff $24.27."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The final update does not tell readers that @HyperliquidX explicitly confirmed the phishing scam, that HyperCore never halted and that there is no HYPE migration.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "600e054594e7341a"
+}

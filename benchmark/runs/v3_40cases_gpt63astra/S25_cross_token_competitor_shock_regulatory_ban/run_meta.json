@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 1089.5,
+  "llm_requests": 74,
+  "input_tokens": 6644889,
+  "output_tokens": 16471,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 3,
+  "sandbox_requests": 42,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T23:07:44.068417+00:00",
+  "warning": null,
+  "error": null
+}

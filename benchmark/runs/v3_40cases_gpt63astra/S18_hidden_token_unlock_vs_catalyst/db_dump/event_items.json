@@ -1,0 +1,83 @@
+[
+  {
+    "reading_id": "OBS-01MB4GYRDZN3M5QE4B998Q53Q9",
+    "event_id": "EVT-01MB4GYRDZ55N7773TGKC2M0VK",
+    "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T22:23:33+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Ondo Finance announcement timestamp; earliest identified disclosure.",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.",
+        "object": "Ondo Finance says institutions can now use its USDY and OUSG tokens as collateral on OKX and Bybit while earning about 4.6% Treasury yield.",
+        "fact_id": "OBS-01MB4GYRDZN3M5QE4B998Q53Q9.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.",
+        "object": "Ondo Finance says institutions can now use its USDY and OUSG tokens as collateral on OKX and Bybit while earning about 4.6% Treasury yield.",
+        "fact_id": "OBS-01MB4GYRDZN3M5QE4B998Q53Q9.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer); the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.",
+        "object": "Ondo Finance says institutions can now use its USDY and OUSG tokens as collateral on OKX and Bybit while earning about 4.6% Treasury yield.",
+        "fact_id": "OBS-01MB4GYRDZN3M5QE4B998Q53Q9.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer); the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:25:58.204704+00:00"
+  }
+]

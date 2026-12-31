@@ -1,0 +1,49 @@
+[
+  {
+    "watch_id": "CND-01MB4EPH8VZDYEZQ09N33PFWJQ",
+    "event_id": "EVT-01MB4EHD748FMXRD2K761H44T7",
+    "token_id": "layerzero:ZRO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "LayerZero: two closes at or below $1.6963 retrace half the Dec 30 move from $1.5944 to $1.7983. Check matched spot selling, native open interest and company statements before interpreting the move.",
+    "expr": {
+      "op": "<=",
+      "value": 1.6963,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T21:46:31.577972+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:46:31.577972+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4EPTD5K1125GM9A10YTMWC",
+    "event_id": "EVT-01MB4EHD748FMXRD2K761H44T7",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has J.P. Morgan/Kinexys issued confirmation, a denial or a named pilot, or has LayerZero replaced the independent mock-only disclaimer with verifiable deployment and fee evidence? Re-read https://www.jpmorgan.com/kinexys/news and https://github.com/LayerZero-Labs/kinexys-oft-adapter and check official statements. Separate a proposed pilot from production or token demand. Report only material changes and stop on resolution.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T22:16:40.93289+00:00",
+    "expires_at": "2026-12-31T21:46:40.93289+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T21:46:40.93289+00:00",
+    "every_min": 30
+  }
+]

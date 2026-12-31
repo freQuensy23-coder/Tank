@@ -1,0 +1,887 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "priority": 3,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00"
+      },
+      "text": "{\"brief\":{\"possibly_about\":null},\"current_event\":{\"articles\":[{\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"source\":\"The Block · S34\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"}],\"decisions\":[],\"entities\":[],\"event_key\":\"EVT-01MB4TXXN2C8XKCPXD5KDZMJQ4\",\"known_to_us_at\":\"2026-12-31T01:20:16.521192Z\",\"milestones\":[],\"statement\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"tokens\":[]},\"item\":{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:17:15Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"kind\":\"NEW_ITEM\"}}\n\nResearch this article and end with one call of decide. Time: until 2026-12-31 01:50 UTC."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:16.555645+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5ec5266339414009a968d50e89918d30",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\": null, \"name\": \"ETH\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35add6d11c87d290094bfa6ea272e6",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5e82bdfef145478da239c5833906442b",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": null, \"offset\": null, \"query\": \"8099 Glamsterdam blob\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35add9d13087d288f0e36971a23abb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d7897ab4f9d843f793f74cc10a030396",
+            "name": "get_item",
+            "arguments": "{\"item_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35add9d13087d2a3834d789f92e79b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_00db5a6f68ae47a995fb8d3d52ce1509",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35add9d13087d28eba9d5702a7bd6e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8a5cdf89dedb4623a1849f9098ebea48",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://eips.ethereum.org/EIPS/eip-8099\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35add9d13087d29278549bd1c9fb73",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 7988,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 167,
+          "total_tokens": 8155,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0e9903e0b76216ea016b35add5ba2487d29066bd90ca412373",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680021,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 7988,
+    "tokens_out": 167,
+    "created_at": "2026-12-31T01:20:26.365609+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5ec5266339414009a968d50e89918d30",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethereum\"],\"chains\":[],\"competes_with\":[],\"entity\":\"Ethereum · ethereum\",\"kind\":\"PROTOCOL\",\"layers_served\":[],\"names\":[\"Ethereum · ethereum\"],\"official_sources\":[\"S29\"],\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ETH-USD · coinbase:spot:ETH-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ETH-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ETH-USDT · okx:spot:ETH-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ETH-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ETHUSDT · bybit:spot:ETHUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ETH/USD · kraken:spot:ETH/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ETH/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ETHUSDT · binance:perp_linear:ETHUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ETH-USDT-SWAP · okx:perp_linear:ETH-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ETH-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ETHUSDT · bybit:perp_linear:ETHUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ETH · hyperliquid:perp_linear:ETH\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ETH\"}],\"name_identities\":[\"Ethereum · ethereum\",\"Ethereum (ETH) · ethereum:ETH\"],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Ethereum\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Ethereum · ethereum\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"Ethereum · ethereum\",\"native\":true,\"official_accounts\":[\"Ethereum · ethereum\",\"ethereumfndn\"],\"project\":\"Ethereum\",\"sector\":\"BENCHMARK\",\"supply_unavailable_reason\":null,\"symbol\":\"ETH\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"}],\"x_accounts\":[{\"entity\":\"Ethereum · ethereum\",\"handle\":\"Ethereum · ethereum\",\"role\":\"ORGANIZATION\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"ethereumfndn\",\"role\":\"ORGANIZATION\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"VitalikButerin\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"AyaMiyagotchi\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"aerugoettinea\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:26.387189+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5e82bdfef145478da239c5833906442b",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[{\"event_key\":\"EVT-01MB4TXXN2C8XKCPXD5KDZMJQ4\",\"last_activity_at\":\"2026-12-31T01:20:16.555645Z\",\"last_decision\":null,\"statement\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\"}],\"next_offset\":null,\"offset\":0,\"total\":1}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:26.397276+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d7897ab4f9d843f793f74cc10a030396",
+    "tool": "get_item",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:17:15Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:26.400997+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_00db5a6f68ae47a995fb8d3d52ce1509",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:20:26.403797Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:20:26.403797Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1119,\"source_class\":\"SECONDARY\",\"text\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year December 31, 2026 01:17 UTC Ether (ETH) jumped 5.8% to $2,181 on Friday after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027. Researchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:26.408339+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8a5cdf89dedb4623a1849f9098ebea48",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:26.412568+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e83cc4ed9d0f49fb8a51aca50d80abda",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethereum:ETH.md_full_REPLACE_1a2b3c4d5e6f7a8b9c0d_abcdef1234567890fedcba0987654321abcdef1234567890fedcba0987654321.md_basic_0.md\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35addbd1f087d29f0412054076fbd7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7adfebb2aa094163abd16d23a7ea548a",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ethereum ACDE 254 EIP-8099 Glamsterdam minimum blob base fee floor January 18 2027 ethereum pm notes\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade0051487d28b72cc761f7407ab",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_32db7d45ddec451e8cba99e7cb3ca5c0",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Glamsterdam\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade0051487d2a19654fcfdf8a313",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9bc3c6fca5664267a92bf4dd34aeb45b",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://eips.ethereum.org/EIPS/eip-7773\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade0051487d2b4ab08fb4af25f30",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2ab37b551b434e90a675763cd5825e04",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8099.md\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade0051487d2aca117f61fb31813",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 13181,
+          "prompt_token_details": {
+            "cached_tokens": 3840,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 227,
+          "total_tokens": 13408,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0e9903e0b76216ea016b35addaaf2087d2bcb036acb239f035",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680026,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 13181,
+    "tokens_out": 227,
+    "created_at": "2026-12-31T01:20:32.12929+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7adfebb2aa094163abd16d23a7ea548a",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"During ACDE #254, Ethereum client teams confirmed inclusion of EIP-8099 in the Glamsterdam upgrade, targeting mainnet activation around January 18, 2027.\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":448,\"source_class\":\"SECONDARY\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":303,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum core devs delayed Hoodi testnet activation; L1 burn averages ~$48M/yr vs ~$2.2B/yr issuance (+0.86%/yr net inflation).\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Ondo DAO — ONDO Governance Rights & Unlock Schedule\",\"url\":\"https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":252,\"source_class\":\"SECONDARY\",\"text\":\"Overview of ONDO token governance scope, circulating supply, and scheduled cliff unlocks through 2028.\",\"title\":\"Ondo DAO — ONDO Governance Rights & Unlock Schedule\",\"url\":\"https://docs.ondo.finance/ondo-dao/tokenomics-and-unlock-schedule\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Euler Labs cut default protocolFeeShare from 50% to 0% across chains in May 2026 and paused Fee Flow EUL buybacks.\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Morpho Vaults Cross $4.8B TVL as Fee Switch Remains Inactive\",\"url\":\"https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":283,\"source_class\":\"SECONDARY\",\"text\":\"Morpho Blue has never enabled protocol fees (feeRecipient remains zero address), though delegates have debated revenue capture.\",\"title\":\"Morpho Vaults Cross $4.8B TVL as Fee Switch Remains Inactive\",\"url\":\"https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Ondo leads tokenized Treasuries with OUSG/USDY, though ONDO remains governance-only ahead of its annual cliff unlock.\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Ethereum Staking Entry Queue Holds Near 900k ETH\",\"url\":\"https://www.theblock.co/post/441810/ethereum-staking-entry-queue-december\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":235,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-week market & protocol update covering late December 2026 activity.\",\"title\":\"Ethereum Staking Entry Queue Holds Near 900k ETH\",\"url\":\"https://www.theblock.co/post/441810/ethereum-staking-entry-queue-december\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:32.162182+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_32db7d45ddec451e8cba99e7cb3ca5c0",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":448,\"source_class\":\"SECONDARY\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":303,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum core devs delayed Hoodi testnet activation; L1 burn averages ~$48M/yr vs ~$2.2B/yr issuance (+0.86%/yr net inflation).\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"During ACDE #254, Ethereum client teams confirmed inclusion of EIP-8099 in the Glamsterdam upgrade, targeting mainnet activation around January 18, 2027.\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:26.403797Z\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:20:26.403797Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1119,\"source_class\":\"SECONDARY\",\"text\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year December 31, 2026 01:17 UTC Ether (ETH) jumped 5.8% to $2,181 on Friday after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027. Researchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.\",\"title\":\"Fetched page\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},{\"author\":\"The Block\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-31T01:20:16.521192Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-31T01:17:15Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"The Block · S34\",\"source_class\":\"SECONDARY\",\"source_name\":\"The Block\",\"subtype\":\"releases\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:32.170502+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9bc3c6fca5664267a92bf4dd34aeb45b",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:32.173881+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2ab37b551b434e90a675763cd5825e04",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:32.18042+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e83cc4ed9d0f49fb8a51aca50d80abda",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/ethereum:ETH.md_full_REPLACE_1a2b3c4d5e6f7a8b9c0d_abcdef1234567890fedcba0987654321abcdef1234567890fedcba0987654321.md_basic_0.md'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:32.354781+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5816486c60b343e49089f5850dd5c7ee",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/ethereum:ETH.md_full_REPLACE_1a2b3c4d5e6f7a8b9c0d_abcdef1234567890fedcba0987654321abcdef1234567890fedcba0987654321.md_basic_0.md\", \"limit\": 1, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade1d27487d2b81a6c28759f7e9c",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0b9fa240eac74f08a43f0c1847187cd3",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/ethereum:ETH.md_full_REPLACE_1a2b3c4d5e6f7a8b9c0d_abcdef1234567890fedcba0987654321abcdef1234567890fedcba0987654321.md_basic_0.md 2>/dev/null || cat /workspace/token-context/ethereum:ETH*.md* | head -c 17000 \", \"timeout\": 5000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade7900487d28337e2f1635d5833",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_0f65e356aea34739b9b85ddaa8ed4b64",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade7900487d2bc693a39af143574",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1cf9ea8a25dd4b9b89dafdb641a437f7",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade7900487d29bd9afb097268959",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_bcd0f9c4edab4dd79103bb47445317d7",
+            "name": "get_token_facts",
+            "arguments": "{\"token_id\": \"ethereum:ETH\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ade7900487d2ba858878788a15fc",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 17174,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 304,
+          "total_tokens": 17478,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0e9903e0b76216ea016b35ade0b7ac87d29a67f2b3d2221332",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680032,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 17174,
+    "tokens_out": 304,
+    "created_at": "2026-12-31T01:20:39.682186+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0f65e356aea34739b9b85ddaa8ed4b64",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:20:39.727250Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:20:39.727250Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1243,\"source_class\":\"SECONDARY\",\"text\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes December 31, 2026 01:20 UTC Ethereum Foundation Protocol Support — ACDE #254 Recap  Client teams (Geth, Nethermind, Besu, Reth, Erigon) reviewed final Hoodi testnet benchmarks and agreed to lock EIP-8099 (Minimum Blob Base Fee Floor = 5 gwei) into the Glamsterdam upgrade scope. Tentative mainnet activation is targeted for Epoch 428,800 (approximately January 18, 2027), contingent on a clean final Hoodi shadow fork next week.  Technical Parameters: - Minimum blob base fee: 5 gwei (up from 1 wei). - Target blobs per block: 9 (max 15); 131,072 blob gas per blob; ~7,200 blocks/day. - At current rollup demand (~44,000 blobs/day) and ETH ~$3,100, blob burn represents a meaningful floor compared to sub-cent blob fees over H2 2026, while remaining subject to rollup posting elasticity and Hoodi testnet verification. Current beacon-chain staking issuance remains approximately 725,000 ETH per year. \",\"title\":\"Fetched page\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:39.732519+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1cf9ea8a25dd4b9b89dafdb641a437f7",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-31T01:20:39.737466Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-31T01:20:39.737466Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":726,\"source_class\":\"SECONDARY\",\"text\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits November 1, 2026 01:20 UTC Ethereum's Glamsterdam upgrade experienced testnet delays in Q4 2026 while L2 blob rent to Ethereum L1 fell to ~$83.6k/month following BPO2 blob expansion (target 14 / max 21 blobs). On a 30-day annualized basis, ETH issuance is ~1.09M ETH/yr (~$2.25B/yr) versus ~33.2k ETH/yr burned (~$68M/yr), leaving ETH net inflationary at +0.86%/yr on a ~$252B market cap (122.2M ETH supply).\",\"title\":\"Fetched page\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:39.740603+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 17,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_bcd0f9c4edab4dd79103bb47445317d7",
+    "tool": "get_token_facts",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"analysis_cutoff\":\"2026-12-31T01:20:39.743565Z\",\"covered_daily_volume\":{\"analysis_cutoff\":\"2026-12-31T01:20:39.743565Z\",\"excluded\":[],\"market_cap\":null,\"market_cap_reason\":\"NOT_STORED: Tank stores no circulating supply or market cap for the token\",\"reason\":null,\"total_native\":\"9534935.79989618\",\"total_usd\":\"19890000000\",\"total_usd_excludes\":[],\"unit_native\":\"ETH\",\"venues\":[{\"age_s\":8.3,\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"ticker_ts\":\"2026-12-31T01:20:31.401112Z\",\"usd_reason\":null,\"venue\":\"Binance · binance\",\"volume_native\":\"4004673.0359564\",\"volume_usd\":\"8353800000\"},{\"age_s\":8.3,\"instrument\":\"coinbase SPOT ETH-USD · coinbase:spot:ETH-USD\",\"ticker_ts\":\"2026-12-31T01:20:31.401112Z\",\"usd_reason\":null,\"venue\":\"Coinbase · coinbase\",\"volume_native\":\"2097685.87597716\",\"volume_usd\":\"4375800000\"},{\"age_s\":8.3,\"instrument\":\"okx SPOT ETH-USDT · okx:spot:ETH-USDT\",\"ticker_ts\":\"2026-12-31T01:20:31.401112Z\",\"usd_reason\":null,\"venue\":\"OKX · okx\",\"volume_native\":\"1525589.72798339\",\"volume_usd\":\"3182400000\"},{\"age_s\":8.3,\"instrument\":\"bybit SPOT ETHUSDT · bybit:spot:ETHUSDT\",\"ticker_ts\":\"2026-12-31T01:20:31.401112Z\",\"usd_reason\":null,\"venue\":\"Bybit · bybit\",\"volume_native\":\"1144192.29598754\",\"volume_usd\":\"2386800000\"},{\"age_s\":8.3,\"instrument\":\"kraken SPOT ETH/USD · kraken:spot:ETH/USD\",\"ticker_ts\":\"2026-12-31T01:20:31.401112Z\",\"usd_reason\":null,\"venue\":\"Kraken · kraken\",\"volume_native\":\"762794.86399169\",\"volume_usd\":\"1591200000\"}],\"window\":\"trailing 24 h at the venue's latest 24 h ticker up to the analysis cutoff\"},\"registry\":{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Ethereum\"],\"chains\":[],\"competes_with\":[],\"entity\":\"Ethereum · ethereum\",\"kind\":\"PROTOCOL\",\"layers_served\":[],\"names\":[\"Ethereum · ethereum\"],\"official_sources\":[\"S29\"],\"tokens\":[\"Ethereum (ETH) · ethereum:ETH\"]}],\"instruments\":[{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance SPOT ETHUSDT · binance:spot:ETHUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"coinbase SPOT ETH-USD · coinbase:spot:ETH-USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Coinbase · coinbase\",\"venue_symbol\":\"ETH-USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx SPOT ETH-USDT · okx:spot:ETH-USDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ETH-USDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit SPOT ETHUSDT · bybit:spot:ETHUSDT\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"kraken SPOT ETH/USD · kraken:spot:ETH/USD\",\"lot_size\":null,\"market_type\":\"SPOT\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Kraken · kraken\",\"venue_symbol\":\"ETH/USD\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"binance PERP_LINEAR ETHUSDT · binance:perp_linear:ETHUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Binance · binance\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":null,\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"okx PERP_LINEAR ETH-USDT-SWAP · okx:perp_linear:ETH-USDT-SWAP\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"OKX · okx\",\"venue_symbol\":\"ETH-USDT-SWAP\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":null,\"instrument\":\"bybit PERP_LINEAR ETHUSDT · bybit:perp_linear:ETHUSDT\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USDT\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Bybit · bybit\",\"venue_symbol\":\"ETHUSDT\"},{\"active\":true,\"contract_multiplier\":\"1\",\"coverage_verified_date\":\"2026-10-16\",\"funding_interval_h\":1,\"instrument\":\"hyperliquid PERP_LINEAR ETH · hyperliquid:perp_linear:ETH\",\"lot_size\":null,\"market_type\":\"PERP_LINEAR\",\"metadata_status\":\"REQUIRES_LIVE_DISCOVERY\",\"quote_asset\":\"USD\",\"resolved_at\":null,\"tick_size\":null,\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"venue\":\"Hyperliquid · hyperliquid\",\"venue_symbol\":\"ETH\"}],\"tokens\":[{\"chain_identity_evidence\":\"https://api.llama.fi/v2/chains\",\"contracts\":[],\"defillama_chain_name\":\"Ethereum\",\"defillama_fee_scope\":\"NATIVE_CHAIN_FEES\",\"entity\":\"Ethereum · ethereum\",\"fundamentals_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"fundamentals_inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"fundamentals_status\":\"SUPPORTED\",\"identity\":\"native\",\"name\":\"Ethereum · ethereum\",\"native\":true,\"official_accounts\":[\"Ethereum · ethereum\",\"ethereumfndn\"],\"project\":\"Ethereum\",\"sector\":\"BENCHMARK\",\"supply_unavailable_reason\":null,\"symbol\":\"ETH\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"}],\"x_accounts\":[{\"entity\":\"Ethereum · ethereum\",\"handle\":\"Ethereum · ethereum\",\"role\":\"ORGANIZATION\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"ethereumfndn\",\"role\":\"ORGANIZATION\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"VitalikButerin\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"AyaMiyagotchi\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"},{\"entity\":\"Ethereum · ethereum\",\"handle\":\"aerugoettinea\",\"role\":\"FOUNDER_C_LEVEL\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"}]},\"supply_obs\":[{\"available\":true,\"chain\":\"Ethereum\",\"kind\":\"CHAIN_LIQUIDITY\",\"series\":[{\"supply_usd\":\"12450000000\",\"ts\":\"2026-12-24T00:00:00Z\"},{\"supply_usd\":\"12468000000\",\"ts\":\"2026-12-25T00:00:00Z\"},{\"supply_usd\":\"12486000000\",\"ts\":\"2026-12-26T00:00:00Z\"},{\"supply_usd\":\"12504000000\",\"ts\":\"2026-12-27T00:00:00Z\"},{\"supply_usd\":\"12522000000\",\"ts\":\"2026-12-28T00:00:00Z\"},{\"supply_usd\":\"12540000000\",\"ts\":\"2026-12-29T00:00:00Z\"},{\"supply_usd\":\"12558000000\",\"ts\":\"2026-12-30T00:00:00Z\"},{\"supply_usd\":\"12576000000\",\"ts\":\"2026-12-31T00:00:00Z\"}],\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"ts\":\"2026-12-31T01:20:14.616138Z\"},{\"available\":false,\"kind\":\"EXCHANGE_INVENTORY\",\"reason\":\"NOT_SUPPORTED_NATIVE_OR_NON_EVM\",\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"ts\":\"2026-12-31T01:20:14.588192Z\"},{\"available\":true,\"coverage_errors\":[],\"fee_scope\":\"NATIVE_CHAIN_FEES\",\"identity_evidence\":{\"catalog_url\":\"https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees\",\"metrics\":{\"dailyFees\":\"SUPPORTED\",\"dailyHoldersRevenue\":\"SUPPORTED\",\"dailyRevenue\":\"SUPPORTED\"},\"reason\":null,\"verified_at\":\"2026-10-17T16:51:36.786630+00:00\"},\"inference_limits\":[\"Provider fees/revenue are not proof of value accruing to this token. Use capture mechanism evidence.\",\"Use the verified parent rollup once; never add its children again.\"],\"kind\":\"FUNDAMENTALS\",\"metrics\":{\"dailyFees\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"complete\":true,\"total24h\":\"125000\",\"total30d\":\"3750000\",\"totalDataChart\":[]}},\"protocols\":{\"ethereum\":{\"dailyFees\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyHoldersRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/ethereum?dataType=dailyHoldersRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]},\"dailyRevenue\":{\"available\":true,\"source_url\":\"https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue\",\"total24h\":125000,\"total30d\":3750000,\"totalDataChart\":[]}}},\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"ts\":\"2026-12-31T01:20:14.820545Z\"},{\"available\":false,\"kind\":\"LENDING\",\"reason\":\"DefiLlama lendBorrow schema absent\",\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"ts\":\"2026-12-31T01:20:14.609508Z\"},{\"available\":false,\"kind\":\"UNLOCKS\",\"reason\":\"NO_PUBLISHED_DATASET\",\"token\":\"Ethereum (ETH) · ethereum:ETH\",\"ts\":\"2026-12-31T01:20:14.581851Z\"}],\"token_context_reminder\":\"/workspace/token-context/ holds a read-only <token_id>.md file for each token. Read the files of the affected tokens before you judge what the news means for them.\",\"unlock_summary\":{\"analysis_cutoff\":\"2026-12-31T01:20:39.743565Z\",\"by_label\":[],\"count\":0,\"note\":\"Unlocks are potential supply, never a sale.\",\"rows_shown\":0,\"window_days\":14},\"unlocks\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:39.910365+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_0b9fa240eac74f08a43f0c1847187cd3",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# ETH — key claims for fact-check (as of 2026-11-10)\n\n1. ETH price $2,061.43, market cap $251.9B, 24h volume $11.05B, 1y change −42.9%, 30d −17.6%; ATH $4,946.05 on 2025-08-24. Source: https://api.coingecko.com/api/v3/coins/ethereum, API pull 2026-11-10 14:31 UTC.\n2. Total supply 122,206,811 ETH (CoinGecko). Cross-check: Etherscan ethsupply2 gives EthSupply 122,373,866.22 + Eth2Staking 4,476,259.23 − BurntFees 4,643,279.94 = 122,206,845.5 ETH; ultrasound.money gives 122,206,304.5. Sources: https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply2 (own API call; key not shown) and https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n3. Cumulative EIP-1559 burn is 4,643,571 ETH (ultrasound burn-sums since_burn) or 4,643,280 ETH (Etherscan BurntFees). Source: https://ultrasound.money/api/v2/fees/burn-sums (own call).\n4. Supply rose from 120,521,141 ETH at the Merge (2022-09-15) to 122,206,305 ETH (+1,685,164 ETH). The 30-day net change is +86,758 ETH. Source: https://ultrasound.money/api/v2/fees/supply-over-time (own call).\n5. Issuance is ≈1,089,633 ETH a year and burn ≈33,201 ETH a year (30-day basis), so supply growth is +0.8645% a year. Issuance per slot is 0.41554 ETH. Source: https://ultrasound.money/api/v2/fees/gauge-rates and /issuance-estimate (own calls).\n6. DefiLlama Ethereum fees: 24h (2026-11-09) $287,999; 7d $2,517,134; 30d $20,054,370; 1y $176,476,330. Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees (own call).\n7. DefiLlama revenue = holders revenue = burn: 24h $69,138; 7d $699,504; 30d $6,212,654; 1y $48,117,861. The methodology says revenue is \"base fees plus blob fees burned\". Source: https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue and dailyHoldersRevenue (own calls).\n8. Cross-check for 6 and 7: ultrasound burn d1 32.93 ETH/$69,754, d7 311.48 ETH/$705,004, d30 2,726.84 ETH/$6,237,134; growthepie Ethereum fees_paid_usd over 30d $20,297,992. Sources: https://ultrasound.money/api/v2/fees/burn-sums and https://api.growthepie.com/v1/fundamentals.json (own calls and aggregation).\n9. Own on-chain read: blocks 26,384,839–26,385,138 (300 blocks, 1.01 h) burned 2.7901 ETH in base fees plus 0.0083 ETH in blob fees. The average was 30.9M gas/block of a 60M limit and 9.92 blobs/block. Latest block 26,385,129 had a base fee of 0.3704 gwei. Method: eth_getBlockByNumber + eth_feeHistory on https://ethereum-rpc.publicnode.com (script /home/private/tank-token-research/scripts/eth_burn.py).\n10. Calendar-year fees/burn (DefiLlama sums): 2021 $9.91B/$5.14B; 2022 $4.30B/$3.66B; 2023 $2.41B/$2.02B; 2024 $2.47B/$1.99B; 2025 $523M/$285M; 2026 YTD $152M/$43M. Source: DefiLlama totalDataChart from the URLs in 6 and 7, own aggregation.\n11. Staked ETH 44,489,256 (36.41% of supply), 814,454 validators, entry queue 903,754 ETH (16.15 days), exit queue 5,061 ETH, APR 2.462% on 2026-11-09. Exit queue 567,363 ETH on 2026-10-01. Entry queue peak 4,037,053 ETH on 2026-02-01. Source: https://www.validatorqueue.com/ (embedded data parsed). Cross-check: ultrasound supply-parts beaconBalancesSum 44,583,639 ETH.\n12. Chain DeFi TVL: Ethereum $41.32B (52.9% share) vs $74.11B on 2025-11-10. Stablecoins on Ethereum $133.76B of $289.6B total, with Tron at $93.59B. Sources: https://api.llama.fi/v2/chains, https://api.llama.fi/v2/historicalChainTvl/Ethereum, https://stablecoins.llama.fi/stablecoinchains (own calls).\n13. 30-day chain fees: Tron $24.53M > Ethereum $20.05M > Solana $17.53M. 365-day: Tron $333.7M, Solana $231.8M, Ethereum $176.5M. Source: https://api.llama.fi/overview/fees (own call, category Chain).\n14. L2s paid L1 ≈$83.6k (\"rent_paid_usd\") over 30 days. L2s ran 769M transactions over 30 days (25.6M a day) vs 53.2M (1.84M a day) on L1. Source: https://api.growthepie.com/v1/fundamentals.json (own aggregation).\n15. MEV-Boost 7-day builder share: Titan 52.13%, Quasar 17.73%, BuilderNet 15.19%. Source: https://www.relayscan.io/overview?t=7d (page fetched 2026-11-10).\n16. On-chain balances 2026-11-10: EF wallet 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 4,774.55 ETH; WETH 2,102,909 ETH; beacon deposit contract 93,255,027 ETH (cumulative deposits); Arbitrum bridge 755,400 ETH; Base OptimismPortal 854,222 ETH. Method: eth_getBalance via publicnode RPC.\n17. Fusaka activated on mainnet 2025-12-03. BPO1 (2025-12-09) set the blob target/max to 10/15 and BPO2 (2026-01-07) to 14/21. Gas limit 60M. Source: https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement\n18. Glamsterdam activated on Sepolia 2026-10-06. Hoodi (planned 2026-10-26) was postponed on 2026-10-22 by ACDE #248, and no mainnet date is set. On 2026-11-06/09 the EF reported deployed contracts that break under EIP-8037/8038. Sources: https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement, https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay, https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038\n19. Tomasz Stańczak stepped down as EF Co-ED on 2026-02-13 and Bastian Aue was appointed interim. Source: https://blog.ethereum.org/en/2026/02/13/leadership-update. Hsiao-Wei Wang resigned 2026-06-18. Source: https://thedefiant.io/news/people/ethereum-foundation-hsiao-wei-wang-resigns-co-executive-director\n20. EF board as of 2026-07-29: Aya Miyaguchi (President), Vitalik Buterin, Patrick Storchenegger, pcaversaccio. Source: https://blog.ethereum.org/en/2026/07/29/ef-board-update. EF reorganization on 2026-06-23 cut 54 staff (~20%). Source: https://blog.ethereum.org/en/2026/06/23/ef-structure\n21. Protocol cluster coordinators Will Corcoran, Kev Wedderburn and Fredrik (Svantes) replaced Tim Beiko, Barnabé Monnot and Alex Stokes on 2026-05-11. Source: https://www.theblock.co/news/ecosystems/2026-05-11-ethereum-foundation-names-three-new-co-leads-major-protocol-cluster-400835\n22. Vitalik Buterin posted on 2026-11-08 that ETH should be valued as a store of value. He said EIP-1559 should be kept but burn can be \"< 10% of breakeven indefinitely\". Source: https://www.theblock.co/news/ecosystems/2026-11-08-vitalik-buterin-says-eth-should-be-valued-as-a-store-of-value-not-a-fee-burning-token-436022 (via search snippets; the page was Cloudflare-blocked for curl)\n23. On 2026-11-09: BitMine held 6,070,092 ETH, US spot ETH ETFs had −$184.51M of net outflow, $12.07B net assets and $11.74B cumulative inflow, and liquidations were ≈$462M. On 2026-11-10 an EF-linked wallet sold 1,000 ETH (Lookonchain). Source: https://crypto.news/why-is-ethereum-price-down-today-november-10-2026/ (fetched)\n24. Tom Lee said in early October 2026 (TOKEN2049) that BitMine's 5% of supply is a \"hard cap\". Source: https://decrypt.co/380287/bitmine-ethereum-buying-will-stop-tom-lee (via search summary; not fetched directly)\n25. Lawsuit by former EF Protocol Support lead Kayleen Fulton against Stiftung Ethereum, Buterin and others, reported 2026-11-05. Source: https://protos.com/ethereum-foundation-sued-for-firing-employee-who-opposed-suicide-pledge/ (fetched)\n26. MetaMask Staking disclosed a security incident on 2026-09-30 and exited Lido-run validators. Source: https://cointelegraph.com/news/metamask-exits-lido-validators-as-it-investigates-security-incident (via search summary)\n27. BlackRock ETHB staked-ETH ETF listed 2026-03-12, stakes 70–95% of its ETH and passes 82% of rewards to holders. Source: https://thedefiant.io/news/tradfi-and-fintech/blackrock-launches-staked-ethereum-etf-ethb (via search summary)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:39.940627+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 19,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5816486c60b343e49089f5850dd5c7ee",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "Error: [Errno 2] No such file or directory: '/workspace/token-context/ethereum:ETH.md_full_REPLACE_1a2b3c4d5e6f7a8b9c0d_abcdef1234567890fedcba0987654321abcdef1234567890fedcba0987654321.md_basic_0.md'"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:40.158904+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 20,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5c66850711024acfb5e0801051c9a09b",
+            "name": "web_search",
+            "arguments": "{\"query\": \"\\\"EIP-8099\\\" \\\"Glamsterdam\\\" inclusion 5 gwei earlier ACDE 253 before:2026-12-31 blob fees Ethereum December\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35adea07dc87d2a06efee4dd777157",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_98c32338cae54cbab4f6c0f8f2309f4b",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"8099\", \"source_ids\": [\"S29\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35adef54ac87d29eac656045521e19",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e5d2bb3f590c46e2bcdfbf62a708895a",
+            "name": "get_market_truth",
+            "arguments": "{\"cutoff\": null, \"cutoff_bucket_size_s\": null, \"cutoff_prec\": null, \"public_at\": \"2026-12-31T01:17:15Z\", \"token_ids\": [\"ethereum:ETH\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35adef54ac87d2bd6a3fc5cf3562cd",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_00cc59c4310246a9971f68102f91c614",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://ultrasound.money/api/v2/fees/gauge-rates\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35adef54ac87d289a7bcb2bcdbd175",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a4406978d8384d46a682f86e82147817",
+            "name": "bash",
+            "arguments": "{\"command\": \"python - <<'PY'\\nimport datetime as dt\\nprint(dt.datetime.fromtimestamp(1606824023+428800*384,dt.timezone.utc))\\nburn=5e-9*131072*44000*365\\nprint(burn,burn*2181,burn*3100,burn/725000,burn/122206811,336e6/burn/2181)\\nPY\", \"timeout\": 5000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35adef54ac87d2a74ec3400c9f22b7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 26454,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 282,
+          "total_tokens": 26736,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0e9903e0b76216ea016b35ade8c7d087d29978938ef6df51de",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680040,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 26454,
+    "tokens_out": 282,
+    "created_at": "2026-12-31T01:20:47.435279+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 21,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5c66850711024acfb5e0801051c9a09b",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":332,\"source_class\":\"SECONDARY\",\"text\":\"During ACDE #254, Ethereum client teams confirmed inclusion of EIP-8099 in the Glamsterdam upgrade, targeting mainnet activation around January 18, 2027.\",\"title\":\"All Core Devs Execution (ACDE #254) Summary & Glamsterdam Client Notes\",\"url\":\"https://blog.ethereum.org/en/2026/12/31/acde-254-glamsterdam-eip-8099-summary\"},{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":448,\"source_class\":\"SECONDARY\",\"text\":\"All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.\",\"title\":\"ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year\",\"url\":\"https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam\"},{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":303,\"source_class\":\"SECONDARY\",\"text\":\"Ethereum core devs delayed Hoodi testnet activation; L1 burn averages ~$48M/yr vs ~$2.2B/yr issuance (+0.86%/yr net inflation).\",\"title\":\"Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits\",\"url\":\"https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay\"},{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Ethereum Staking Entry Queue Holds Near 900k ETH\",\"url\":\"https://www.theblock.co/post/441810/ethereum-staking-entry-queue-december\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":235,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-week market & protocol update covering late December 2026 activity.\",\"title\":\"Ethereum Staking Entry Queue Holds Near 900k ETH\",\"url\":\"https://www.theblock.co/post/441810/ethereum-staking-entry-queue-december\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":351,\"source_class\":\"SECONDARY\",\"text\":\"Technical accounting of the April 2026 cross-chain rsETH bridge exploit that left an uncovered WETH deficit on Aave V3 Ethereum Core.\",\"title\":\"Kelp DAO rsETH Bridge Incident — Aave V3 Ethereum Core WETH Deficit Accounting (April 2026)\",\"url\":\"https://governance.aave.com/t/kelp-dao-rseth-incident-postmortem-and-deficit-accounting/22401\"},{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin and major DeFi governance tokens traded in tight ranges during late December as desks prepared for Q1 2027 tax and fund rebalancing.\",\"title\":\"Year-End Crypto Liquidity Wrap: Spot Volumes Thin Ahead of 2027 Rebalancing\",\"url\":\"https://www.theblock.co/post/442110/year-end-crypto-liquidity-outlook-dec-2026\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"title\":\"Spot Bitcoin and Ether ETFs Record Mild Year-End Outflows Amid Holiday Lull\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-27/bitcoin-eth-spot-etf-flows-december-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"US spot BTC and ETH ETFs posted modest $95M net outflows across thin year-end sessions.\",\"title\":\"Spot Bitcoin and Ether ETFs Record Mild Year-End Outflows Amid Holiday Lull\",\"url\":\"https://www.bloomberg.com/news/articles/2026-12-27/bitcoin-eth-spot-etf-flows-december-2026\"},{\"checked_at\":\"2026-12-31T01:20:47.445837Z\",\"document\":{\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:32.140596Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":254,\"source_class\":\"SECONDARY\",\"text\":\"Plasma (XPL, Chain ID 9745) EIP-1559 gas fee specification, coinbase Safe address, and monthly unlock schedule.\",\"title\":\"Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule\",\"url\":\"https://docs.plasma.org/docs/get-started/xpl/tokenomics\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":346,\"source_class\":\"SECONDARY\",\"text\":\"In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via trading/product fees; MasterChef Safe transfers also route unallocated block emissions to 0x...dEaD.\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},{\"document\":{\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-31T01:20:47.445837Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin traded near $76,400 in mid-December 2026 as spot ETF net inflows moderated following October volatility.\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:47.466557+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_98c32338cae54cbab4f6c0f8f2309f4b",
+    "tool": "search_tank_items",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys».\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "$.source_ids[0]: not a registered source_id. Use the registry key shown after « · » next to the name in Tank's messages and results (Name · key); a key not shown yet is in tank-data data guide, «Finding record IDs for tool arguments», «Registry keys»."
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:47.470739+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 23,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a4406978d8384d46a682f86e82147817",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "2026-02-19 06:40:23+00:00\n10525.0816 22955202.9696 32627752.959999997 0.014517353931034482 8.612516367847943e-05 14.637204491067713"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:20:47.747932+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e5d2bb3f590c46e2bcdfbf62a708895a",
+    "tool": "get_market_truth",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"cutoff_minute\":\"2026-12-31T01:20:00Z\",\"market_truth\":[{\"class_confidence\":\"LOW\",\"decisive_facts\":[\"W4H spot flow BUY: CVD +140,026.29 ETH, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\",\"W4H BTC-adjusted price move +5.39%; normal range -6.52% to +6.67%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\"],\"divergence\":{\"candidates\":[],\"confirmed\":false,\"state\":\"NONE\",\"triggered\":false,\"unresolved\":[]},\"flags\":[\"NOT_COHORT_CONSISTENT\"],\"move_class\":\"UNKNOWN\",\"path\":\"/workspace/market_truth/ethereum_ETH_20261231T0120Z.json\",\"primary_window\":\"W4H\",\"token\":\"Ethereum (ETH) · ethereum:ETH\"}],\"requested_cutoff\":\"2026-12-31T01:20:00Z\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:21:18.722409+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 25,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_00cc59c4310246a9971f68102f91c614",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:21:18.7822+00:00"
+  },
+  {
+    "id": 27,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 26,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Holding evidence**",
+            "signature": "gAAAAABrNa4X4RIefimfN1kU5RS8Du_zrkyZ3typB-L3oZAfwug-xVk9cC82d8J5AmcI-wek9j8Q2lvE10SnqrBkDLQmRJrCqvy3uB6Kgn3q963ttzydy5h1oqSiivkQSdV3jH6MdFX5SqsDufrgm1Gxpf9hvYJxMUbGH-6ECNFh2ddi4mooEEFUj7MDIRHbeW5qzXcXS_jhif44Erb6YkEnd4R_R7X-5S9WMPGIhOUrN6FLiu-_PxVLgPCfxnewPdF2ktZu4gzM3LfUkQrCggFVp-e17KoC5oWhd5ROdtDVoh1G2JngbC0Am7sf15asEWwHm-dhbq5lhdJp88k9Jdmj9mkGX5PlW2XNkqVOihfTr_pJPLF_xtOKlXoKNbZ7hUT5DcanRchsJ1ivv1zjXMrpWcLSF52quBGnc7DwDht1LnBUrmD27D0ne5NmHuDG5rhMJlvE3tcuw44PXbRXOWexMDp-WomFI7VyKv4kN3QTltXfy7IV3wjh0cMWb6LnbmSaih-VcUhTvern6orkBT4rG7mB9ty43C7vvnEH7tl7cIzMRtQn-Tgf7jH70rlLZiF-OTBaLDrDE5fx5LNOcPXULYf08Vg-5fVoHBSwyqNnIVkhKf7ggKFR_Avmt504PIKrw3kk8ZMdeyViH8p5xfhDLe6ToGkEyRuY-IoPEaR0pNopFzjHI8UYgr4lpP_Qtvo5wv4p8vs_V8F4cW56XC5E8PjcYeW6LUOEPq-sipuIIs3swCubFJC6zqCS7CRWyteBq51mgzDaK0CAUkvNkYrSLAlgZVuyqMy0PfOrde3Y2uBmyFN4Wee1NjQqjxk3DvKPmXgqszT_dwcoA3s3Ql0JMXt8IQvwqIn_VF2vKHqAy_-wdfxZ-2P9MKldeSIpQPd9vlUcyMAoV_bLGL-dyRY8_dvYKIc27yZGi4MmCskEIbRalXsD7ZzGDhcfVwJPNVZmPQ58fSgqz9_rOddXkXKICx2eF6T6m3fPeC1SoI6v5r7_g3dQ_d234ZByt8-XVwAn2N8aBduBSXnv5s3e8hjXATvR3fSDY0-FuhRDshIv1qgUEaz5BhvRnNRl9up209kY2LyrB2moEQ4C0waGybH1LFEBkqcOesvJyIC7TXCzU5ZkwbjucbvmK-KGgbEkR7_h3o6wXlzsfifeJ208ZQCXm6Ro4z7OkJ-Q8QVqUfTjqcVxT71kxoLuMvvwQn0H-PMYqiIREIrxaC3o2JCIxNtP_5i2_T8YSPEBkp_PWZJYDmqUsROUap254qEDt6rXd4mntFqXi9_dN8mTmo5bIwhlnpworAJoYLarT0zTwKiJsv-cK31TZLpCjjajOY32IIbn0LeGEMPBi4LQW73PoKEt3LzcmBxhY-D6nacv7U_rSvjia5WvSPsOHL2CeE2cmXhWj4dq9G0xeUMtaJq9CC50FOXHWTrfX4PlWYGSC17YiqjG7kDbhXoYNnavSlhqPGwif96yiXMzjiOV36-rSmq7Io3v21mrsHfeYJFbIbcQe9kZovRAfIYPNeUzJEUTQnxgEdhc4pfbeYgZcFJbwwtb7yDuaDUlcuxFrHxSiBTDAUTDzZPbL1WckrxdiJNEluPeqO_7XPgBOREPGhKsXxbpLMo52SGSfTR3s0Jac925s2IvENCEKUdj8FBcoA7ZPWhyiovPwv0hmubdRoevYRoeUViODtfpiG7ZM_CMjGYuqQPPEtjKMSfbNYpn9R_4eZCbz40btrA0JiN2CV2wy6sIn2lXTDqVxW9kpj0PzPCIsNgnsPpI_VKU95HqqnmqGXXLYu-8WBsjw6a-WTJfFWcWsqmT0AnCFiPGIRk520Mzr2d8Z3HIhLFyqNloqhu0CjUNW0aFWrBrK1vHhkVRD3Ts7qkqIXyEhjNZiBwwP65LuKl41kTbLOaXxF-rIIW81VV8qSvJokHWBkpM0xvxJ78GUJ0VrDR0YTCxk_ZWBIwCls4y04dxLgdv_AxY2DLWw3gRjexSsKesO5ZIAqL6qHSfNsWmMCEDxrg3ERWOeKZzv9Tgm6puJzd-M1uG9lDCjl3SqPH5GSHEVFvfUF4Ly_ydwRuXiUXP6TVIiet7UsknmGuYSDblPDKysaq2FFOq1J4iwTAISDdqWdXWreLBtocdkFNzWc0byUJJHZuJULjWzxNco1_zkDoD3jmdhP6XCm3O8Y83pWjNIA8-bWcQdRtfOcuBTWuZNYYcrdWOF5pYaCfFi4fwSy8gLkc25xgQBBvjDYYNofxx2kJ8gXDymj8EuaPYs4ZC2i2e9-XBqt5DZx1SRk_AhqxUdWRQUkkh8S6XSmV8HIipwDLiepGflGB8bBjpyi5pbocXTOu6EjE8FjuWStQJO0A0Zj86BQ-CExMOs0OH-5P8INCc8b_oDRZ-7BB4acH6X7qLlRgK8HUxFOeC6o4ecFPmE_oyd0biCp8OCiM4x-0v1tZ6D0h_ZpYTMyksR_ZFYASlzuFizLNBsy3pMkVMpFq6IY-YbmNolgMfkIemHTrUMrl-m3w5EOpBGmhCOy2Gndopup4urUWRLZ-DzO-iTfIppvH_WMJp_jbGWuIgvAFSiE-llI9FN0DnYs9mmXDOnODfq9hcZ6v-OnrHO6T09v2T_z3Ok4IZI7TcQn4g5tjtUiFJvQphk4Mv6iDwpcPkI-sHG3A3zv9CPexeAwDsW_k3v_UxlGPiO37OiympusbV0R46a_qxTfpmA_buNXXU99qIoBMdIrTw3H5kwARGtWoy3NZgu2f9LWB8CaTud6QYKWD4avMVLCu96P8rWF3nHLGp5AM3kDwT8Dsm3ddoh_a27uj2SdovMqc6ixv9kD6KrXeqmhTM89B5NSE1_weFSYXCvP6V2EX8-6FCK0nsTmx-K8MN9lkAy4rt_vazZZEqglPa5YHzwStjFpbwWgff6BPEleUdyaTieCaFxV9xiXwYo5jgLYonpqPO9wt22oFioYHZdSWdfVbcW6vL3vCEsWZOjMTDI-rsHtuyM99eF6I6JhJM431bOE3mJQEdTeDujmYvN7UbCDUSKiybjpOsv2v8y9VKEnqMfHVCa2mGPIc_y-AH_c7FZPIkxqbOOztcic43V16Bfg-FLnxugYtyPT4EPO36CH1maUJiPpQAGDawY9CYhb1Uqz1nUqvvoKaiP_1bMaLX7zJjV3WHXXtPxe2le9IbOLSzE6UsSYvp5WWxYqBk3O02zjy60F_XcevOSJ46LkS-6bQveEWXx7hkYNjKROzZvMv-QCNS7yI3GJor_6uCUwkja5_MYsBeRbUEpyoeFPUbLAkSs4berhH4z8vzpWyJXnF8HDQpDM43J7sl3EHnTNWofl1LXz9Rsc197CcLrCXdclau-wthSiox71ePLBA33ZMA_b-7CQ1R5LmOMOF2hhTzm3cIsQ9LtNGvBRu5E4EtAdFWbhzWW8_IveDu_QjwP8h4GUnGpFnPG73eU3gsB8DScxiT2kIKE0QkRL039IsTrqZ9qcmnjgtD-oeaywgObxeVqAt4uwxuvY4agSUlvmQJkjWB_GD7z4UhRV0jAa6N6lvQ80Q9pVrZAhb4rcicq4gwyX5D7hg2bk_qmbFf9FBADrMYItwM3_63PltPAwRBgGAYbhj7ufHuXx6_hgveA7oxGAqxBHBXPi3FHMI1bs7c1D61KLhDyLK9UIhq34AKNlLV1lcxsm1agAfLjBrtLWlvcB3RHxeNyJ5-63-3IzFRdRvER2Xess--tkvV_UcZbpBFieTxfeQv_ufFsxW8B3hNsLW6JVg1EdqU0scoGsosEsmt4SW8eY-l559oO5gFUEKsGTLKADuHNPVX7S8HVIB8_UJZe92VQ0H7ZpPQXzVWlTIFHXPH0k3l7r6UQMqxfsdn55TEwM1uClx9fyqw5744w6DC1hfTyOdoOOyupYmazJXPamsohitqmdQi7nZKhPQKZwjC3vqHl8vFZvp_Z0dBzVzgAon3oa6rcKh1Rsmu_wDqLwkt0sy2OZ4U8zmC3dHzGe2e9jY4mORvUJZo09U0TYst8qL4VNM222pW46IQljxJVsfxydu756DUP4W3v4bfl0dfOcjNs-V9bfWed3q8dRgrhOxTg4oqU6Zn1TMg6linscP9yQmmIdFuEruzQCG7l87G5pGNNP20bA4qEgkIEblsqsZThmloKKlO4rp6-nHJEQW3hgIM3xargHkDI8LBIe9Phhpmzb5TvJ4ga-qX87rXq8RZu4gTj2LIBTaKodPdjrdjlFYIsSnHMNG0HooqqgpECfzXEDlwvsMg1LZr_ZAyr6O-nC9qhFtCk5UcitSgg4Eg3Vmsv1UQVMwxWS7ftO-hbqbZ-4n768D_M4r2mz9SGwOgZZwDSLzrlQRGgRb98kUXXFQiiBDu5DM5alkXpChkb0JQC-ZggPeKpY3HtW9yRwwC3KnLz62DPMBXx3xoYGBisLN0h2Gx8qOIBJGXE4zxa9ZB4mEAGk1a9A5x53y8ZBhla1kvNR33HQyLn42Bby2FgFoZ4BZt5r-q0WcW0ivfDd-1jq0CRtgMhc4Y4S0c-XVnpdZg7-1OzVmoLxAn3IXnA03zGFp_lI9ZZkVdO0tx1VS8MwKSgjS4rm9_55AqMdXDQJ2SzRigXjAx-aOlPESI9XFZ5hDq1-PNj2-xix6VlonaqRGDRd62akx1TExBw4VIiy3HoP16QNLNQ0ZmtSa0UG5TvlSv-DOkmnV8witT85oGpjdg5nyYnnl1aBBCWPUQ7o-EmoG5-_Muf81VXM9oBxYan70ENTOvrKMq5atp2s2o8Xt16MvHzUTjAvJ-Y6LVYSPKucCnxNJM8Hf1oghjvhAN-EzkHxVggt3SloSE-KpRYwbignPz_PXonUTPE4WPvaVBISIffhodW2GEzTbWWb0R9nQsVLygNmrY0fahYNgW0iwSr6x6tFo2Zdo71oiUVLNAlgY8IQXNikaeIEc7kH2zahIZP_r0nOpvMtQQk8UxCNRMtJav2UzzvM35vhRTqi6XDuFPOm5AF574QmMddAPY6zVcPt3-QilP8cv5yRbaaQYuOAqpYp0YSgk3tgPh3k1OOQBYIqTUkYIDqFoZPTkYeeCfB6rJxmsJ_gHX9FYHhUYE0xvFj1H4Ihybrg3ZQl0mR58HNSz1CUdRwIKTGt8CQo4S8bBPHjfR6dKpgxv-2tuKXOUyAsGBXEQLwVh1HZqMQTKK5kEK0qTu_6lzST0m_Rrvmz1_KG1e75OWO7rtrdsXeNxTX-ydCt6vewf8XBCpeS-z6FhgKsoZ9vFJC6Wzmi6bZaMbOe426qPxbAMr_arwERiBCFTmMmNXaJq6ceFuzKLDfYL8pDsSI3e4uR7x7-wfX-e62TAr0Ub6vOudySxeyDtY3gwpUXGpAeJidDnHWfsdQ6dbExeaI_vE3KxgNxPeS1X5qJLj_TqVuxUipwOt4nRw10PfaotHfrWCGeyK78tSJf41sJkFzfdWOq_wlOpeT-4rIkGFo4ES3jxxsi2qCAmpioFXvwM3ICsAZLqaute2pxIqMTRyV4e66-kfxKdfv7lzXAFcRMgmWDkQ8mw-ww2-6JwgOzJoUUuvfYTdRIgqQ72ap6l5PPloXLEI_kKzQkyfhN2cyLm2AWvbEoT1e78P29OPd9DF2bMTi-dP14o69hoLPB-3Fe7x0HEvhBtO16XTXH9y_FvEQs0xDZwxWQQT0J9RqKBbhUGtTwYcN8Zs1_e89V762Gra30at6zkJo0lvFhcFakaRq85B95bdkgPvIumA5_Pxo9-vvos-nNrqSftFb4D9tUE064Ugr7mtoaP4V2sZx4wvuzpj8SHBHqLb_9_XpoDf9oWzBeRnZaraCOE-hqPcSILVKhikfeB3PsEMyXsImpTxWViPuCOdC3eLiUbxgdEyiCjWJ5kR6H-hDUmmzF6AOaeXkfdGuG_5IKO0yAAFd8RA9TdfAZnv39uiE7akvyjqJ8OE4xWs-PmIkwIfr_8YG2ktgnAJUEaAjG6yw9ID_ccJ5J3wh_uKOjlYYSElvDwJgQXdx5yGF7RiO0AnSJpDN7y8YGVcMaM2dAhfsZYb94_HOnHfLVfIhE-_bX3s6zhOsZhPUMI="
+          },
+          "extra": {
+            "openai-item-id": "rs_0e9903e0b76216ea016b35ae102fbc87d29aefc5e1352863c0"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a6b56a6e29dd4619b733a0df63bcbf87",
+            "name": "decide",
+            "arguments": "{\"decision\":\"DO_NOT_SEND\",\"reason\":\"Ethereum’s client teams agreed on the floor, but activation still depends on Hoodi testing. At 5 gwei × 131,072 gas × 44,000 blobs/day × 365, the floor would burn about 10,525 ETH/year ($23M at the article’s $2,181, not $336M), only 1.45% of the Foundation’s stated annual issuance—too little to justify changing an ETH position.\",\"same_story_as\":null,\"source_url\":null,\"statement\":\"Ethereum client teams agreed to include EIP-8099’s 5 gwei minimum blob base fee in Glamsterdam, pending final Hoodi testing; the floor at current demand does not support the reported $336M annual burn.\",\"text\":null,\"token_ids\":[\"ethereum:ETH\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0e9903e0b76216ea016b35ae17405487d28ae89ef7e1d12e2c",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 29524,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 241,
+          "total_tokens": 29765,
+          "completion_token_details": {
+            "reasoning_tokens": 55
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0e9903e0b76216ea016b35ae0f212c87d28edaea7d7c50f24c",
+          "status": "completed",
+          "reasoning": {
+            "effort": "high",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798680079,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 29524,
+    "tokens_out": 241,
+    "created_at": "2026-12-31T01:21:27.543106+00:00"
+  },
+  {
+    "id": 28,
+    "session_id": "SES-01MB4TXXN6AGS163PAVZ0HCAFD",
+    "seq": 27,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a6b56a6e29dd4619b733a0df63bcbf87",
+    "tool": "decide",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"alert\":\"NONE\",\"recorded\":true}",
+      "ends_turn": true
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-31T01:21:27.599922+00:00"
+  }
+]

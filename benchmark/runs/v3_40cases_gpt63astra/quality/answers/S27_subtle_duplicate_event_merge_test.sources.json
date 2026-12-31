@@ -1,0 +1,245 @@
+{
+ "statements": [
+  {
+   "words": "An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s future net revenue from ordering transactions with Uniswap (UNI) holders.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance forum item available before the first card describes exactly this request."
+  },
+  {
+   "words": "The request itself gives holders no right to payments.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The original item explicitly describes a non-binding request for comment."
+  },
+  {
+   "words": "On Dec 30 at 22:50:50 UTC, independent delegate @BlockResearchDelegate asked for feedback.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    24
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The forum page identifies the author, and the original item and RSS feed establish the exact publication time."
+  },
+  {
+   "words": "The author explicitly says there is no Snapshot vote, executable code, Labs commitment or implementation timeline.",
+   "status": "backed",
+   "pieces": [
+    5,
+    122
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All four limitations appear explicitly in the author's disclaimer."
+  },
+  {
+   "words": "Uniswap Labs, Unichain and the Foundation showed no announcement when checked at 23:06 UTC.",
+   "status": "backed",
+   "pieces": [
+    7,
+    108,
+    123,
+    124,
+    125
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three registered official X accounts showed no recent announcements when checked at 23:06. The separate @UniswapLabs account also showed none at 23:05."
+  },
+  {
+   "words": "This is not a Gauntlet announcement.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    24,
+    46,
+    109
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The forum attributes the post to an independent delegate described as Gauntlet-adjacent, not to Gauntlet. Neither Gauntlet account showed a recent announcement."
+  },
+  {
+   "words": "The delegate estimates $18m in annual net fees. At 10%, that is $1.8m/year, or approximately $4,932/day.",
+   "status": "backed",
+   "pieces": [
+    5,
+    115,
+    122
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The delegate gives both annual figures. $18m multiplied by 10% is $1.8m, and $1.8m divided by 365 is $4,931.51."
+  },
+  {
+   "words": "The delegate’s $1.8 million a year divided by CoinGecko’s $4.29 billion Uniswap market cap is only 0.042% annually.",
+   "status": "backed",
+   "pieces": [
+    5,
+    18,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$1.8m divided by $4.29bn multiplied by 100 equals 0.041958%."
+  },
+  {
+   "words": "If all 608m circulating Uniswap tokens qualified equally, the illustrative amount would be $2.96 a year per 1,000 tokens before costs.",
+   "status": "backed",
+   "pieces": [
+    5,
+    18,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko reports 608 million circulating tokens. $1.8m divided by 608m multiplied by 1,000 equals $2.9605."
+  },
+  {
+   "words": "The proposal concerns net income from ordering Unichain transactions, not Uniswap trading fees. Neither a payout nor a burn is specified.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    122
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The RFC concerns net sequencer fees and does not specify a distribution or burn mechanism."
+  },
+  {
+   "words": "The existing Firepit burns do not establish where today’s sequencer fees go.",
+   "status": "backed",
+   "pieces": [
+    4,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both sources document existing protocol fee burns through Firepit without establishing current Unichain sequencer fee routing."
+  },
+  {
+   "words": "The Dec 30 post allows 30 days for comment, putting the end around Jan 29, 2027. Only then would the author consider an informal poll.",
+   "status": "backed",
+   "pieces": [
+    5,
+    24,
+    122
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "December 30 plus 30 days is January 29. The RFC says a Temperature Check would only be considered after the discussion period."
+  },
+  {
+   "words": "In the 24 hours to Dec 30, 22:50 UTC, Binance Uniswap fell from 7.17589 to 6.67542 USDT (−6.97%).",
+   "status": "backed",
+   "pieces": [
+    102
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 1,440 complete Binance minute candles give a return of −6.97429%, before publication."
+  },
+  {
+   "words": "Comparing 22:35–22:50 with 22:51–23:06, Binance closes rose 6.67500→6.67542 before and 6.67572→6.67677 after (+0.016% after).",
+   "status": "backed",
+   "pieces": [
+    126,
+    129
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The four boundary closes match. The post-publication close-to-close return is 0.015753%, which rounds to 0.016%."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys minus sells rose from approximately 17,460 to 29,022 UNI. Buying preceded the post.",
+   "status": "backed",
+   "pieces": [
+    120,
+    126,
+    131,
+    138
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Unrounded purchases minus sales equal 17,459.62 UNI before and 29,021.74 UNI after. Both windows exclude the publication minute."
+  },
+  {
+   "words": "DefiLlama showed the same $3.75 million over 30 days for Unichain fees, revenue and holder revenue. At a constant pace that is $45.63m/year, implying $27.63m/year of deductions if comparable to gross income.",
+   "status": "backed",
+   "pieces": [
+    5,
+    17,
+    25,
+    26,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three endpoints report $3.75m despite different metric definitions. Annualizing gives $45.625m; subtracting the delegate’s $18m estimate gives $27.625m. The deductions are conditional, not observed."
+  },
+  {
+   "words": "DefiLlama’s Uniswap figure was $8.24m for the last 30 days. The illustrative share is approximately $148,000 over 30 days, or 1.8%. Uniswap’s fee and revenue fields also returned identical totals.",
+   "status": "backed",
+   "pieces": [
+    5,
+    27,
+    59,
+    60,
+    115
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three Uniswap endpoints report $8.24m. $1.8m multiplied by 30/365 is $147,945.21, or 1.79545% of $8.24m."
+  },
+  {
+   "words": "CoinGecko quoted $7.05 without a trade timestamp. Using the Binance 23:06 close of 6.67677 USDT instead, assuming dollar parity, 608m tokens imply a $4.06bn market cap and an annual share of 0.044%.",
+   "status": "backed",
+   "pieces": [
+    5,
+    18,
+    129
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinGecko supplies the price and circulating supply but no trade timestamp. Multiplication by the Binance close gives $4.05948bn; $1.8m divided by that amount is approximately 0.04434%."
+  },
+  {
+   "words": "On the same five venues, UNI spot turnover rose about 52% versus 54% for ETH. Buyer-initiated UNI volume was 51.87% before versus 52.05% after, and Binance accounted for about 7,345 of the 17,460 net UNI bought before the post.",
+   "status": "backed",
+   "pieces": [
+    120,
+    131,
+    138
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The turnover totals imply increases of approximately 52.01% for UNI and 53.73% for ETH. The unrounded UNI buy shares are 51.8703% and 52.0458%. Piece 120 reports Binance’s pre-publication net buying as 7,345 UNI."
+  },
+  {
+   "words": "From 22:51 to 23:06 UTC, open futures positions on Binance, OKX and Bybit rose by approximately 48 UNI. Tank Market Truth put the Bitcoin-adjusted 15-minute return at +0.016%, inside its usual −1.46% to +1.45% range.",
+   "status": "backed",
+   "pieces": [
+    121,
+    126
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Open interest increased by 48.59847 UNI, or 48 using the displayed rounded endpoints. The adjusted return was 0.015989%, within the reported −1.46325% to +1.44952% range."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "45a5bf25d2392597"
+}

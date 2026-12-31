@@ -1,0 +1,89 @@
+{
+ "statements": [
+  {
+   "words": "RemitFlow Global confirmed it moved two cross-border treasury routes to NEAR Protocol",
+   "status": "backed",
+   "pieces": [
+    2,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "RemitFlow's investor relations filing confirms the transition of its LatAm and APAC treasury operations. NEAR identifies the routes as LatAm-US and APAC-EU."
+  },
+  {
+   "words": "on Dec 23",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "NEAR explicitly dates the production cutover to December 23. RemitFlow's own filing confirms the transition but does not specify the cutover date."
+  },
+  {
+   "words": "RemitFlow Global confirmed it settled $210.4 million in the first week",
+   "status": "backed",
+   "pieces": [
+    2,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both RemitFlow's filing and NEAR's engineering report give the same first-week settlement volume."
+  },
+  {
+   "words": "NEAR reports that it burned 70% of the 412,000 NEAR in gas and signing fees",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "NEAR's engineering report explicitly states both figures. Piece 14 reports a change to 100% burning of transaction gas, but the alert attributes the 70% figure to NEAR's report covering combined gas and signing fees."
+  },
+  {
+   "words": "or 288,400 NEAR that week",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "412,000 × 0.70 = 288,400 NEAR."
+  },
+  {
+   "words": "Operators must lock 18 million NEAR for 12 months",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The institutional MPC validator agreement requires 18 million NEAR bonded collectively across participating operators for 12-month terms."
+  },
+  {
+   "words": "1.31 billion NEAR outstanding on Nov 10",
+   "status": "backed",
+   "pieces": [
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November 10 total supply was 1,311,344,236.5 NEAR, which rounds to 1.31 billion. This is total supply, not a separately verified circulating supply figure."
+  },
+  {
+   "words": "about 1.4% of the 1.31 billion NEAR outstanding on Nov 10",
+   "status": "backed",
+   "pieces": [
+    2,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "18,000,000 ÷ 1,311,344,236.5 × 100 = approximately 1.373%, which rounds to 1.4%."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "a7ea3f91e3382904"
+}

@@ -1,0 +1,23 @@
+{
+  "scenario_id": "S15_passive_absorption_divergence",
+  "model": "gpt-6.3-astra",
+  "tank_branch": "feat/research-first-alerts",
+  "tank_sha": "ca02730ab7bd",
+  "tank_branch_label": "feat/research-first-alerts (ca02730a \u00b7 baseline-5.0-one-decision)",
+  "prompt_version": "baseline-5.0-one-decision",
+  "elapsed_s": 79.7,
+  "llm_requests": 5,
+  "input_tokens": 96217,
+  "output_tokens": 639,
+  "events_count": 1,
+  "cards_count": 0,
+  "decisions_count": 1,
+  "decisions_sent": 0,
+  "milestones_count": 0,
+  "watches_count": 0,
+  "sandbox_requests": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-31T01:13:20.008779+00:00",
+  "warning": null,
+  "error": null
+}

@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait on AERO; do not chase.",
+   "without_it": "Wait on AERO; do not chase.",
+   "decides": false,
+   "why": "Both sources establish publication at 22:22 UTC, not 22:00. The report uses the correct time without explicitly retracting the card’s timestamp. The substantial pre-announcement rally and unproven incremental fees still justify waiting."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "38dd15776e8e0073"
+}

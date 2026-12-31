@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Intain’s Dec 20 notice scheduled its $1.11B structured-credit registry move for Dec 30. Snowtrace marks the C-Chain transfer of Intain’s iRWA certificates"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "It moved tokenized credit certificates, not Avalanche (AVAX) or cash out of the network."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The best explanation for the reported $1.1 billion drop is a scheduled move from one Avalanche chain to another, not institutional flight or a bridge exploit."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Intain’s Dec 20 notice scheduled its $1.11B structured-credit registry move for Dec 30. Snowtrace marks the C-Chain transfer of Intain’s iRWA certificates"
+  },
+  "size": {
+   "answer": "yes",
+   "words": "At Coinbase’s 23:10 price, 445.8M × $23.19 ≈ $10.34B, giving 10.7% instead. Neither ratio measures a loss to holders."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "They benefit when transaction fees are burned. Fewer future C-Chain transactions could reduce that burn, but the amount transferred does not set the fee."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Intain’s own validators now have the role of processing registry activity. Certificate holders should check balances and transfer access there."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The plan was public Dec 20. The selloff preceded CoinDesk’s Dec 30, 23:10:18 UTC story. Prices repeated at $23.19 after publication."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The decisive check is whether Intain credited the same certificates on its own chain without a shortfall. A destination receipt or issuer reconciliation would settle that"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "It matters for leveraged traders, but there is little evidence of a lasting loss for Avalanche (AVAX) holders."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would neither short the reported outflow nor buy the dip while spot sellers still dominate."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now LOW"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "8382814a4178a802"
+}

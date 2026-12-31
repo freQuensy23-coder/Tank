@@ -1,0 +1,264 @@
+{
+ "statements": [
+  {
+   "words": "Ondo Finance says institutions can now use its USDY and OUSG tokens as collateral on OKX and Bybit while earning about 4.6% Treasury yield.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The issuer's announcement explicitly names both exchanges, both products, institutional derivatives accounts and the approximate yield."
+  },
+  {
+   "words": "The issuer keeps OUSG management fees and the Ondo governance token gets no fee share, buyback or burn.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement explicitly allocates management fees to Ondo Finance Inc. and excludes direct ONDO benefits from collateral usage."
+  },
+  {
+   "words": "Only OKX independently confirmed eligibility. Bybit remains issuer-reported, not denied.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10,
+    18,
+    29,
+    47,
+    86,
+    97,
+    98,
+    115,
+    126,
+    127
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "OKX published its own confirmation. The available Bybit sources contain neither a matching confirmation nor a denial. Ondo's assertion that both exchanges confirmed is not independent confirmation from Bybit."
+  },
+  {
+   "words": "OKX confirms immediate off-exchange eligibility for qualified accounts with a 5% haircut.",
+   "status": "backed",
+   "pieces": [
+    10,
+    128
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The OKX announcement dated December 30 at 22:23 UTC states these terms."
+  },
+  {
+   "words": "The launch creates no disclosed requirement to buy or stake ONDO and no direct payout. No new subscriptions or pledged amounts were disclosed.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10,
+    38,
+    130
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The launch documents describe USDY and OUSG eligibility without an ONDO purchase or staking requirement, subscription figures or pledged balances. The issuer expressly excludes direct token fee participation."
+  },
+  {
+   "words": "Ondo DAO gives governance holders votes on Flux Finance parameters and treasury grants, not a claim on the company’s fees.",
+   "status": "backed",
+   "pieces": [
+    1,
+    38,
+    39,
+    129
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The DAO documentation separates governance rights from corporate management fees, and CoinDesk describes ONDO as governance-only."
+  },
+  {
+   "words": "At the last full pre-release Binance close, $0.66424 × about 3.16bn circulating tokens = $2.10bn market value. CoinGecko agrees on the supply, but its $0.62 quote differs from Binance.",
+   "status": "backed",
+   "pieces": [
+    2,
+    14,
+    38,
+    108,
+    120,
+    135
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance close of $0.66423694 multiplied by 3.16 billion gives $2.09899 billion. The current CoinGecko response and DAO documentation both give 3.16 billion circulating, although the older November 10 snapshot in piece 4 reported a different supply."
+  },
+  {
+   "words": "$100m of additional Ondo OUSG held a year at the 0.15%–0.35% annual fee, if charged, yields $150k–$350k for the company, or 0.007%–0.017% of ONDO’s market value, with $0 passed directly to governance holders.",
+   "status": "backed",
+   "pieces": [
+    1,
+    38,
+    120,
+    133
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The conditional calculation gives $150,000–$350,000, equivalent to approximately 0.00715%–0.01667% of $2.099 billion. The issuer excludes direct fee sharing."
+  },
+  {
+   "words": "At OKX, $100m of eligible assets provides $95m of margin, and $100m of margin requires $105.26m of assets before other limits. At Ondo’s indicative rate, $100m earns approximately $4.6m a year.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Applying the 5% haircut gives $95 million and $100 million divided by 0.95 gives $105.263 million. The indicative 4.6% rate gives $4.6 million annually, not a guaranteed net return."
+  },
+  {
+   "words": "Almost all the observed price rise came before the release. Before 22:23:33 UTC, Binance spot rose from $0.64443 to $0.66424 (+3.07%) between 22:11 and 22:23; Bitcoin fell 0.04%. The mixed release minute ended at $0.66604 (+0.27%).",
+   "status": "backed",
+   "pieces": [
+    1,
+    62,
+    108,
+    120,
+    135
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The minute bars give +3.0731% for ONDO, −0.0442% for Bitcoin and +0.2716% for the release minute. Approximately 91.65% of the observed absolute ONDO price increase occurred before that minute."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, pre-release aggressive spot buys minus sells were $2.536m − $0.986m = +$1.55m.",
+   "status": "backed",
+   "pieces": [
+    108,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank's 22:11–22:23 results give $2,535,964.90 in buys and $986,208.57 in sells, for net buying of $1,549,756.33."
+  },
+  {
+   "words": "In the next full 12 minutes to 22:36, the same venues recorded $2.158m − $0.758m = +$1.40m, with Binance flat and identical repeated prices and flows.",
+   "status": "backed",
+   "pieces": [
+    62,
+    108,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The final matched window gives $2,158,333.33 in buys and $758,333.33 in sells. Binance remained at $0.66604123, and the output shows repeated observations."
+  },
+  {
+   "words": "The preceding 12 minutes showed $927k of aggressive buys against $882k of sells. The pre-release $1.55m imbalance was 14.4× the largest positive imbalance in the prior 123 complete, nonoverlapping 12-minute blocks ($108k).",
+   "status": "backed",
+   "pieces": [
+    108,
+    120,
+    131,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The preceding interval gives $926,666.20 and $882,394.19. Dividing $1,549,756.33 by the historical peak of $107,952.85 gives approximately 14.36."
+  },
+  {
+   "words": "Binance and Coinbase accounted for ($652k + $347k) ÷ $1.55m = 64% of the pre-release imbalance. It was not concentrated on the two exchanges in the story.",
+   "status": "backed",
+   "pieces": [
+    108,
+    133,
+    135
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Binance and Coinbase contributed $651,747 and $347,018, or 64.45% combined. OKX and Bybit contributed approximately 27.79% combined."
+  },
+  {
+   "words": "From 22:11 to 22:26 UTC, Binance, OKX and Bybit futures open interest rose from 247.5925m to 247.5956m ONDO (+0.0013%), while dollar open interest rose from $159.55m to $164.91m (+3.36%). Almost all of that was the higher price of existing positions.",
+   "status": "backed",
+   "pieces": [
+    92,
+    133
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Tank reports native growth of 0.0012554% and dollar growth of 3.3613%. Its price-markup component accounts for approximately 99.96% of the dollar increase."
+  },
+  {
+   "words": "Ondo DAO published the governance scope and January schedule on Nov 20. CoinDesk had already discussed the distinction between product growth and token rights.",
+   "status": "backed",
+   "pieces": [
+    38,
+    39,
+    129
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The DAO page is dated November 20, 2026. The CoinDesk article is dated December 6, 2026, before the December 30 announcement."
+  },
+  {
+   "words": "The DAO schedules the unlock for Jan 18, 2027, while Tank’s Dec 30 unlock feed gives Jan 5. Both give 1.94bn tokens for ecosystem growth, development and private sales.",
+   "status": "backed",
+   "pieces": [
+    2,
+    38,
+    116,
+    129
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two sources genuinely disagree on the date but agree on the amount and allocation categories. The analyst reports the discrepancy rather than treating either date as independently settled."
+  },
+  {
+   "words": "The 1.94bn unlock is 61.4% of estimated circulation, 19.4% of the 10bn total and about $1.29bn at $0.66424. Full release into circulation would increase the estimate from 3.16bn to 5.10bn, without a new mint.",
+   "status": "backed",
+   "pieces": [
+    4,
+    14,
+    38,
+    108,
+    116,
+    120
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculations give 61.3924%, 19.4%, $1.28862 billion and 5.10 billion tokens respectively. Piece 4 reports that the entire 10 billion supply was previously minted."
+  },
+  {
+   "words": "Five venue tickers reported $420m of daily turnover, while 1,440 one-minute candles per venue gave $206.6m. The full unlock is 3.1× and 6.2× those figures respectively. Tank showed $2.625m of bids within 1% at 22:26 UTC.",
+   "status": "backed",
+   "pieces": [
+    7,
+    92,
+    120,
+    131,
+    133
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five candle totals sum to $206,608,543.63. Dividing the unrounded unlock value by the two turnover figures gives 3.068× and 6.237×. Piece 92 reports $2,625,000 of aggregate bid depth within 1%."
+  },
+  {
+   "words": "Fees, revenue and holder revenue each show the identical $125k over 24 hours and $3.75m over 30 days at the parent level. The Nov 10 research snapshot noted an OUSG fee waiver until Jan 1.",
+   "status": "backed",
+   "pieces": [
+    4,
+    7,
+    15,
+    24,
+    25,
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All three current DefiLlama responses contain identical totals. The registry identifies the parent-level scope and warns that provider revenue does not prove token-holder accrual. The November snapshot explicitly records the 0.15% waiver until January 1, 2027."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "40ced8b4f76d0691"
+}

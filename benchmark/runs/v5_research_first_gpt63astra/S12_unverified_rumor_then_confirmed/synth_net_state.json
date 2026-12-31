@@ -1,0 +1,97 @@
+{
+  "phase": 2,
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:43:52Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\nROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/tier10k/status/2004100000000001201\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\nROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/tier10k/status/2004100000000001201\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:48:36Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\nROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The US spot listing is unverified. Tier10k cites unnamed people, and I found no confirmation or launch time in Robinhood’s newsroom or on the official Robinhood Crypto and Lighter accounts.\n\n<a href=\"https://x.com/tier10k/status/2004100000000001201\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\nROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The US spot listing is unverified. Tier10k cites unnamed people, and I found no confirmation or launch time in Robinhood’s newsroom or on the official Robinhood Crypto and Lighter accounts.\\n\\n<a href=\\\"https://x.com/tier10k/status/2004100000000001201\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:48:55Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>В очереди к агенту</b>\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/Lighter_xyz/status/2004200000000001202\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/Lighter_xyz/status/2004200000000001202\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:48:59Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>В очереди к агенту</b>\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:49:03Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>Ожидает решения агента</b>\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://x.com/Lighter_xyz/status/2004200000000001202\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5002,\"text\":\"<b>Ожидает решения агента</b>\\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://x.com/Lighter_xyz/status/2004200000000001202\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-31T01:49:51Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5005,
+      "text": "Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly. Lighter says the rollout covers 48 states. On OKX, Lighter rose 14.9% to $2.19 in the 15 minutes ending at 01:49 UTC on Dec 31, a window that includes the earlier rumor. If you bought for the listing, consider taking partial profits now rather than adding after the jump. Robinhood hasn’t disclosed how much its customers are buying.\n\n<a href=\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"Robinhood now lets eligible US customers buy and sell Lighter (LIT) directly. Lighter says the rollout covers 48 states. On OKX, Lighter rose 14.9% to $2.19 in the 15 minutes ending at 01:49 UTC on Dec 31, a window that includes the earlier rumor. If you bought for the listing, consider taking partial profits now rather than adding after the jump. Robinhood hasn’t disclosed how much its customers are buying.\\n\\n<a href=\\\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-31T01:49:51Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>Решение: отправлено в Alerts</b>\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> Robinhood’s 01:48 UTC release confirms live US spot trading for the exact Lighter contract, a new fact beyond the Dec 31 rumor (https://x.com/tier10k/status/2004100000000001201). Broad US retail access and a 14.9% move in 15 minutes warrant reassessing positions taken for the listing.\n\n<a href=\"https://x.com/Lighter_xyz/status/2004200000000001202\">X · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5002,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> Robinhood’s 01:48 UTC release confirms live US spot trading for the exact Lighter contract, a new fact beyond the Dec 31 rumor (https://x.com/tier10k/status/2004100000000001201). Broad US retail access and a 14.9% move in 15 minutes warrant reassessing positions taken for the listing.\\n\\n<a href=\\\"https://x.com/Lighter_xyz/status/2004200000000001202\\\">X · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-31T01:49:55Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5002,
+      "text": "<b>Решение: отправлено в Alerts</b>\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> Robinhood’s 01:48 UTC release confirms live US spot trading for the exact Lighter contract, a new fact beyond the Dec 31 rumor (https://x.com/tier10k/status/2004100000000001201). Broad US retail access and a 14.9% move in 15 minutes warrant reassessing positions taken for the listing.\n\n<a href=\"https://x.com/Lighter_xyz/status/2004200000000001202\">X · источник</a>\n<a href=\"https://t.me/c/2384910112/5005\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5002,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> Robinhood’s 01:48 UTC release confirms live US spot trading for the exact Lighter contract, a new fact beyond the Dec 31 rumor (https://x.com/tier10k/status/2004100000000001201). Broad US retail access and a 14.9% move in 15 minutes warrant reassessing positions taken for the listing.\\n\\n<a href=\\\"https://x.com/Lighter_xyz/status/2004200000000001202\\\">X · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5005\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-31T01:49:59Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Ожидает решения агента</b>\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 10,
+      "ts": "2026-12-31T01:50:03Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Решение: не отправлено</b>\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> CoinDesk repeats Robinhood’s December 31, 2026 announcement (https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026), already sent to readers at 01:49 UTC. It adds nothing that changes what holders should do.\n\n<a href=\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States</b>\\nRobinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> CoinDesk repeats Robinhood’s December 31, 2026 announcement (https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026), already sent to readers at 01:49 UTC. It adds nothing that changes what holders should do.\\n\\n<a href=\\\"https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 190
+}

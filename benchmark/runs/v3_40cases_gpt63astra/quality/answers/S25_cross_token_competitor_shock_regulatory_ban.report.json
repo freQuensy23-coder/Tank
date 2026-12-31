@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The SEC’s case could put Ethena’s similar USDe model at risk even with geographic restrictions"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "The SEC excludes qualifying Treasury funds, naming Ondo’s OUSG and BlackRock’s BUIDL. Only eligible buyers can switch"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "MAJOR · Ethena (ENA), Ondo (ONDO), USDSy +1 · official source"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The investment-contract and commodity-pool arguments are the SEC’s allegations, not an industry-wide judgment. I found no authenticated issuer response."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "SynthDollar’s $1.1B is about 22% of Ethena’s ~$5B dollar supply ($1.1B/$5B), a scale comparison, not a shared liability."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "For Ethena, exchanges or lending apps could restrict its synthetic dollar, driving redemptions and delaying purchases of its governance token."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Circle’s USDC and Tether’s USDT could absorb demand for liquid dollars. Curve liquidity providers could be left holding discounted assets"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "CoinDesk flagged sector scrutiny Dec 25, not this order. Before the SEC timestamp of 22:48:11 UTC, Binance spot from 22:31 to 22:48 showed Ethena −10.22%"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The next court filing should identify covered accounts, relief for redemptions and any hearing; no date was announced."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The immediate risk is whether SynthDollar can return money. Ethena is the clearest listed token at risk by analogy, but the SEC did not name it."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reduce leveraged Ethena exposure, not chase a short after forced selling, and would not buy Ondo solely on the exclusion."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "9fda7a0e1475e6a4"
+}

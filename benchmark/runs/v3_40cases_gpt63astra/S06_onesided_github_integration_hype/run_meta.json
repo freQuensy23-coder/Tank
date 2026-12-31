@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 493.8,
+  "llm_requests": 38,
+  "input_tokens": 1958465,
+  "output_tokens": 9830,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 2,
+  "sandbox_requests": 22,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-30T21:51:07.071068+00:00",
+  "warning": null,
+  "error": null
+}

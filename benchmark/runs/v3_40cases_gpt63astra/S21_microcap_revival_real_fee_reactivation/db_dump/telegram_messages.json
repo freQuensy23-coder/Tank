@@ -1,0 +1,367 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:38:00.030803+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:00.030803+00:00",
+    "sent_at": "2026-12-30T22:38:00.062461+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 13,
+    "sent_rev": 13,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:52:26.475325+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:02.048637+00:00",
+    "sent_at": "2026-12-30T22:52:27.171083+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4HN6V1TEGKNVX5H8MN36X8:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4HMVB6BBZ7VEBP273V8948",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:38:13.88073+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:38:13.885295+00:00",
+    "sent_at": "2026-12-30T22:38:13.910942+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "SHEET_PROPOSAL",
+    "dedup_key": "sheet:23",
+    "chat_id": -1002384910113,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HMVB6BBZ7VEBP273V8948",
+    "sheet_id": 23,
+    "content": {
+      "caption": "Euler's December 30 EIP-74 execution supersedes the zero default on Ethereum and Monad, the inactive auction status and the prior availability of the inflation mint."
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:43:42.458889+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:43:42.458889+00:00",
+    "sent_at": "2026-12-30T22:43:42.852238+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HN6V1TEGKNVX5H8MN36X8:0",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": 5004,
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HMVB6BBZ7VEBP273V8948",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: SHOCK\nThe Ethereum transaction both reactivated fee-funded auctions and revoked authority to mint up to 2.718% a year. That changes potential supply and demand even if the first auction clears well below Euler’s forecast.\n\nWHAT THE FIRST CARD GOT WRONG\nThe restart was real. But “restored to 20%” could imply a return to the old rate. The default was 50% before May, then zero. The new 20% applies to vault interest fees, not all borrower interest. The card also missed the revocation of Euler’s inflation minting role.\n\nVERDICT\nEuler changed its token economics, but the advertised 25% annual buyback figure is not supported by the fee formula Euler published. The strongest evidence is the minting-role revocation and active auction system. I found no verified settlement or payout to holders.\n\nWHAT I WOULD DO\nI would not chase Euler at $1.01 or buy on the advertised 25% figure. I’d consider a small unleveraged position if two consecutive weekly settlements from fresh fees reach about $23,400 each and the treasury retains the tokens. That’s my 5% annual hurdle: $24.31M × 5% ÷ 52. Repeated receipts near $10,800 would fall short. A renewed pause or transfers back to market would weaken the case. A drop below $0.98 would erase the initial rally, not make it an automatic buy.\n\nWHAT HAPPENED, BOTH SIDES\nOn Dec 30 the DAO and Euler Labs’ CEO reported activation on Ethereum and Monad. Etherscan shows the Ethereum default rising from zero to 2,000 basis points, auctions restarting and the minting role being revoked. Euler calls that permanent. This was an internal governance action, not a bilateral deal. I found no separate treasury confirmation of receipts or Monad explorer record.\n\nHOW BIG\nCEO Jonathan Han estimates $5.6M a year, or $5.6M ÷ $22.12M = 25.3% at CoinGecko’s $0.9206. At 22:50 UTC, 24.03M circulating × $1.01167 on Binance gives $24.31M, so even that estimate is 23.0%. More importantly, $28M gross interest × 20% = $5.6M skips the vault fee. At an illustrative 10% fee and full collection, $28M × 10% × 20% = $560,000 a year, or 2.30% of $24.31M. The current weighted fee and actual collections are missing.\n\nHOW IT REACHES THE TOKEN\nA vault charges a fee on interest borrowers pay. At the new default, $100 of interest with a 10% vault fee leaves $90 for lenders, $8 for the curator and $2 for Euler, before collection costs. In the weekly auction described by the DAO, bidders pay Euler tokens for accrued fees as the asking price falls. They can use existing holdings instead of buying on an exchange. The DAO names its treasury as recipient. Treasury inventory can be spent again; it is neither a burn nor a cash distribution to holders.\n\nWHO ELSE WINS OR LOSES\nAt unchanged vault fees, curators previously keeping the full fee now keep 80% in affected vaults. Tank’s Nov 10 vault review identified K3 Capital and Valos on Monad. Lenders lose only if curators raise fees to compensate; keeping $10 from every $100 of interest would require $10 ÷ 80% = $12.50 in fees. Aave and Morpho could attract deposits if net rates worsen, but I found no migration. No exchange or swap venue has guaranteed orders. Ethereum and Monad host the vaults; no material demand for their native tokens is established.\n\nWHAT THE MARKET KNEW AND DID\nDec 30 UTC, Binance spot and Binance, Coinbase and Kraken order flow (Tank minute bars). In the 15 minutes before the 22:35 post, Euler rose from $0.98065 to $1.00631 (+2.62%); aggressive buys minus sells were 48,998 − 22,296 = +26,702 Euler tokens. In the next 15 minutes it reached $1.01167 (+0.53%); 50,133 − 17,766 = +32,367. All three venues were positive. Binance and Bybit futures positions barely changed: 3,113,200 → 3,113,203 tokens. Spot buyers led, but most of the price move preceded the post. No trader identities are available.\n\n",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 245
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 543
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 819
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1307
+        },
+        {
+          "url": "https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948",
+          "type": "text_link",
+          "length": 3,
+          "offset": 1347
+        },
+        {
+          "url": "https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1414
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1718
+        },
+        {
+          "url": "https://euler.finance/blog/eip-74-fee-flow-reactivated",
+          "type": "text_link",
+          "length": 16,
+          "offset": 1726
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2160
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2694
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3254
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:52:14.072881+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:52:14.072881+00:00",
+    "sent_at": "2026-12-30T22:52:14.101525+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HN6V1TEGKNVX5H8MN36X8:1",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HMVB6BBZ7VEBP273V8948",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nThe first weekly cycle should show what bidders actually paid. Match each auction sale to transfers into the DAO Safe at 0xC7C5…c550. Tank’s Nov 10 review identified 0xcAD001… as the old receiver, so check any forwarding. The next two cycles should help distinguish recurring receipts from a backlog. There is no firm date for the missing Monad receipt, fee breakdown or role permissions; these require contract records or a detailed disclosure.\n\nNOT VERIFIED\nI could not verify the vote tally, precise execution time, Monad transaction, current vault-by-vault loan quality and fees, a completed auction, the payment route or treasury retention. Snapshot, Safe and contract endpoints returned HTTP 404; Etherscan’s API returned status without the logs or balances needed. The explorer shows revocation, but I could not independently rule out every way to grant the role again. Wallet flows and unlock coverage were unavailable.\n\nWATCH PLAN\nArmed six-hour checks for seven days for auction settlements, treasury transfers, Monad execution and corrections to the fee estimate. A separate review on Jan 6 at 22:40 UTC checks the full first week. Two consecutive hourly closes below $0.98 trigger a market review. I’ll report only material changes and stop early if the evidence resolves the open questions.\n\nMORE\nHow much of the loan book matters? The execution report calls $310M on Monad and $170M on Ethereum healthy. Its $28M annual borrower interest implies $28M ÷ $480M = 5.83% a year. Monad accounts for $310M ÷ $480M = 64.6% of loans. With equal rates and 10% fees, Ethereum alone would generate $560,000 × 170/480 = $198,333 a year. The Monad receipt matters.\n\nWhy test a 10% fee? Tank’s Nov 10 on-chain review of six networks found $0.56M of annual vault fees on $5.66M of interest in vaults below 99% utilization: 9.9%. That is a historical comparison, not today’s two-chain rate. It classified another $196.1M of loans at or above 99% utilization separately. Accrued fees can be difficult to redeem when cash is scarce. It also found nine Ethereum vaults with individual 50% settings. Updating a default does not establish that each override changed.\n\nWhat if the fee is different? Holding reported interest constant and assuming full collection, a 5% vault fee gives $28M × 5% × 20% = $280,000 a year, or 1.15% of current capitalization. At 20% it gives $1.12M, or 4.61%. Each percentage point of vault fees changes annual receipts by $28M × 1% × 20% = $56,000.\n\nHow large is the first auction? The Ethereum transaction sets an opening ask of 25,000 Euler tokens, worth 25,000 × $1.01167 ≈ $25,292 at 22:50 UTC. This is not a fill or a weekly commitment. The CEO’s forecast needs $5.6M ÷ 52 ≈ $107,692 a week across both chains. The 10% illustration needs $560,000 ÷ 52 ≈ $10,769. Exclude old fee balances before annualizing a first sale.\n\nHow much dilution was at stake? CoinGecko reports 27.18M total tokens. The former annual option was 27.18M × 2.718% ≈ 738,752 Euler tokens, equivalent to 3.07% of the 24.03M circulating. It was discretionary, not scheduled issuance. No existing tokens disappeared.\n\nWas there advance notice? May’s decision was public. Dec 27 reporting still described zero capture. The DAO says approval was unanimous and execution occurred at 02:30 UTC on Dec 30. The explorer page displays 22:34 UTC without a separately verified block time. The 22:35 forum post is the announcement benchmark, not necessarily first disclosure. From 02:30 to 22:35 Binance spot rose $1.00631 ÷ $0.85985 − 1 = 17.0%. That is not proof of trading on inside information.\n\n",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 461
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 943
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1319
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 1324
+        },
+        {
+          "url": "https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948",
+          "type": "text_link",
+          "length": 16,
+          "offset": 1363
+        },
+        {
+          "type": "bold",
+          "length": 19,
+          "offset": 1681
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 2175
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2487
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 2864
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/euler",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2896
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 3130
+        },
+        {
+          "url": "https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835",
+          "type": "text_link",
+          "length": 14,
+          "offset": 3156
+        },
+        {
+          "url": "https://www.theblock.co/post/441105/monad-lending-tvl-competition-euler-morpho-aave",
+          "type": "text_link",
+          "length": 16,
+          "offset": 3183
+        },
+        {
+          "url": "https://forum.euler.finance/latest.rss",
+          "type": "text_link",
+          "length": 10,
+          "offset": 3402
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:52:14.078175+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:52:14.078175+00:00",
+    "sent_at": "2026-12-30T22:52:14.122207+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HN6V1TEGKNVX5H8MN36X8:2",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HN6V1TEGKNVX5H8MN36X8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HMVB6BBZ7VEBP273V8948",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "How unusual was the buying? From 22:24 to 22:35 UTC, three-venue spot volume was $59,429 versus a median $29,110 for rolling 11-minute periods from Dec 22 to 22:24 on Dec 30: 2.04×. Binance’s 2.60% gain exceeded the prior sample maximum of 1.20%. Bitcoin fell 0.04%. After the post, the Bitcoin-adjusted gain was within Tank’s usual 15-minute range of −1.47% to +1.50%. Sources: Tank minute candles and 22:50 Market Truth.\n\nCan we trust the other figures? From 22:17 to 22:35, Tank’s individual prints show $482,500 of buys against just $52,846 + $26,127 = $78,973 of total three-venue minute volume. I used the consistent candle and minute-flow series, not the individual prints, to assess direction. DefiLlama fees, revenue and holder revenue all returned the same $3.75M for 30 days with no daily series. That cannot substantiate post-restart purchases.",
+      "class": "STRUCTURAL_SHOCK",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 424
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/euler-v2?dataType=dailyFees",
+          "type": "text_link",
+          "length": 14,
+          "offset": 702
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/euler-v2?dataType=dailyRevenue",
+          "type": "text_link",
+          "length": 7,
+          "offset": 718
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/euler-v2?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 14,
+          "offset": 730
+        }
+      ],
+      "question": 5
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:52:14.079183+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:52:14.079183+00:00",
+    "sent_at": "2026-12-30T22:52:14.14017+00:00"
+  }
+]

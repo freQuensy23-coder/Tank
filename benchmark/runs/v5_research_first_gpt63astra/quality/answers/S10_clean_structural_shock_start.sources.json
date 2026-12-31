@@ -1,0 +1,104 @@
+{
+ "statements": [
+  {
+   "words": "On Dec 31, Uniswap extended fee-funded UNI burns to every v4 pool on Ethereum, Base, Arbitrum, Optimism and Unichain.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    28,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Uniswap announcement explicitly names all five chains and 100% of v4 pools. The transaction record confirms successful activation on December 31."
+  },
+  {
+   "words": "Anyone claiming the protocol’s share of those fees must permanently burn Uniswap (UNI) tokens.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    5,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Uniswap states that tokens in the Firepit contract can only be claimed by permanently burning UNI to the dead address."
+  },
+  {
+   "words": "At recent trading volumes, Uniswap estimates an extra $42 million in burns per year.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Uniswap projects approximately $42 million in additional annual burns based on trailing 90-day v4 trading volume."
+  },
+  {
+   "words": "Bringing the annual total from $96 million to $138 million.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    30,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The attributed projection explicitly gives both annualized figures. The calculation also checks: $96 million plus $42 million equals $138 million."
+  },
+  {
+   "words": "Uniswap also burned 25 million UNI from unallocated treasury reserves.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    28,
+    29,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Uniswap identifies the source as unallocated treasury reserves. The transaction record confirms that the governance Timelock transferred 25 million UNI to the dead address."
+  },
+  {
+   "words": "The 25 million UNI burned were not tokens bought on the market.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    28,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement identifies existing unallocated treasury reserves as the source, and the execution record shows a direct Timelock transfer rather than a market purchase for the burn."
+  },
+  {
+   "words": "Actual burns depend on trading volume and how much of the fees people claim.",
+   "status": "backed",
+   "pieces": [
+    1,
+    2,
+    3,
+    5,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The stated mechanism links fee accumulation to trading activity and requires UNI burning to claim fees. Uniswap explicitly bases its projected burns on recent trading volume."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "40b61091745f7e3b"
+}

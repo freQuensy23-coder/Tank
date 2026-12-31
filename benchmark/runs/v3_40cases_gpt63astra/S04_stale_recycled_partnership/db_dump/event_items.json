@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4ECVFMQW23TA7TRGK1JBAZ",
+    "event_id": "EVT-01MB4ECVFMYJ0H7EMA7FVJHP6P",
+    "item_id": "ITM-JX50TB3NMK7EHA6R6FG9Z32SBC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-19T09:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Quant’s release gives the announcement time and confirms global distribution on December 19.",
+    "freshness": "STALE",
+    "stage_after": "SIGNED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026.",
+        "object": "Quant Network and EuroClearNet signed an agreement to test cross-border settlement of tokenized sovereign bonds using Overledger in the first half of 2027.",
+        "fact_id": "OBS-01MB4ECVFMQW23TA7TRGK1JBAZ.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026.",
+            "item_id": "web-4d4f1d0546175a72203e7434a17477e4"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "SIGNED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.",
+        "object": "Quant Network and EuroClearNet signed an agreement to test cross-border settlement of tokenized sovereign bonds using Overledger in the first half of 2027.",
+        "fact_id": "OBS-01MB4ECVFMQW23TA7TRGK1JBAZ.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.",
+            "item_id": "ITM-JX50TB3NMK7EHA6R6FG9Z32SBC"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "SIGNED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T21:41:14.351366+00:00"
+  }
+]

@@ -1,0 +1,76 @@
+{
+ "statements": [
+  {
+   "words": "Aerodrome cut weekly AERO issuance on Base by 25% on Dec 31, from 8.20 million to 6.15 million tokens.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    8,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The successful Dec 31 transaction records the Epoch 71 emission update. (8.20 − 6.15) / 8.20 = 25%."
+  },
+  {
+   "words": "Last week’s swap fees totaled $11.42 million.",
+   "status": "backed",
+   "pieces": [
+    3,
+    8,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "BaseScan records $11,420,000 distributed for Epoch 70, and Dune identifies this amount as total swap fees for that epoch."
+  },
+  {
+   "words": "Automated vaults used $7.05 million of last week’s swap fees to buy 7.50 million AERO.",
+   "status": "backed",
+   "pieces": [
+    8,
+    9,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "BaseScan records the Relay vaults converting $7.05 million of Epoch 70 locker fees into 7,500,000 AERO through open-market Base pools. The documentation confirms the automatic purchase mechanism."
+  },
+  {
+   "words": "The automated vaults locked the purchased 7.50 million AERO for four years.",
+   "status": "backed",
+   "pieces": [
+    8,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both BaseScan and Dune report the four-year lock."
+  },
+  {
+   "words": "That’s 1.35 million more tokens than Aerodrome will issue this week.",
+   "status": "backed",
+   "pieces": [
+    8,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "7.50 million purchased and locked minus 6.15 million in Epoch 71 weekly emissions equals 1.35 million AERO. Dune also reports this difference explicitly."
+  },
+  {
+   "words": "The purchases are already complete.",
+   "status": "backed",
+   "pieces": [
+    8,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "BaseScan reports a successful transaction and describes the conversion and locking as completed actions before the alert was sent."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "b3d71c9ee81cfe10"
+}

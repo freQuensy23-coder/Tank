@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "Aerodrome cut weekly AERO issuance on Base by 25% on Dec 31, from 8.20 million to 6.15 million tokens. Automated vaults used $7.05 million of last week’s $11.42 million in swap fees to buy 7.50 million AERO and lock them for four years. That’s 1.35 million more tokens than Aerodrome will issue this week. If dilution was your main reason to sell, reconsider before trimming your position. The purchases are already complete, and it’s unclear whether next week’s fees will fund another round that large.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "BaseScan shows the Aero Minter executed the cut on Dec 31 at 01:43 UTC, and neither web nor Tank searches found an earlier disclosure of the result. Weekly issuance fell by 2.05M AERO, enough to put it below the 7.50M bought and locked with fees this round, changing the case for selling on dilution.",
+    "item_id": "ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "event_id": "EVT-01MB4W963BAMSX8QFMSDHBQXZN",
+    "news_key": "item:ITM-NJZYVAQTN03NHKCEB65MBTBG58",
+    "created_at": "2026-12-31T01:46:13.444968+00:00",
+    "session_id": "SES-01MB4W963QE1H0Q2N4W0HPMRZ2",
+    "source_url": "https://basescan.org/tx/0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100",
+    "decision_id": "DEC-01MB4WDE248PQNYEF9MGKB2YFE",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

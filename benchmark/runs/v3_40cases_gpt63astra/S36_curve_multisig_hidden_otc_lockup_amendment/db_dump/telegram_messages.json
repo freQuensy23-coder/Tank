@@ -1,0 +1,320 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:16:22.522926+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:16:22.522926+00:00",
+    "sent_at": "2026-12-30T23:16:22.538725+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-3C78PTA0TX8WBZX7CVFXDK5JQG",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-3C78PTA0TX8WBZX7CVFXDK5JQG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T23:26:39.728172+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:16:24.459898+00:00",
+    "sent_at": "2026-12-30T23:26:39.956212+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4KVGA328ZP4KGFMRXR3NBQ:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4KV3RV6NWB1D75MZ9BQFDH",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:16:37.331989+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:16:37.340277+00:00",
+    "sent_at": "2026-12-30T23:16:37.366295+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4KVGA328ZP4KGFMRXR3NBQ:0",
+    "chat_id": -1002384910112,
+    "message_id": 5005,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4KV3RV6NWB1D75MZ9BQFDH",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: MAJOR\nIf the amendment holds, 58 million Curve (CRV) tokens become eligible for staged release months early. That is 3.66% of Curve’s November circulating supply. This changes potential selling pressure, not permanent issuance. Confidence remains low.\n\nWHAT THE FIRST CARD GOT WRONG\nThe card relayed the post’s description of a Binance market maker. The Etherscan page labels the destination “Binance 14,” not a specific trader. Its block number conflicts with a December 30 transfer.\n\nVERDICT\nImportant supply risk, not a confirmed sell-off. The forum and explorer agree on the amount but the block chronology fails. Selling was already heavy two hours before the headline and did not accelerate in the first eight complete minutes afterward.\n\nWHAT I WOULD DO\nI would not short Curve on this post or add leverage to a long. I’d trim an oversized long if a dated Ethereum receipt and signer confirmation establish early distribution, especially if selling persists below 0.4806 USDT, about 2% below 0.49038. A price break alone warrants a risk review, not attribution. A denial, or proof that the restriction still holds, removes this reason to hedge. A verified deposit with stable bids would weaken the case for immediate selling.\n\nWHAT HAPPENED, BOTH SIDES\nSchedule C on Curve’s forum says written consent brought forward a 58m-token restriction from August 2027 to staged release starting December 30, 2026. It reports 20m sent for liquidity provision. It names no over-the-counter signatories or trading firm. Curve, its founder and Binance showed no recent announcement. Binance’s bulletin returned no articles. Silence neither confirms nor denies private terms.\n\nHOW BIG\nAt Binance’s pre-item 0.49038 USDT, treating USDT as $1, 58m × 0.49038 ≈ $28.44m. The reported first 20m ≈ $9.81m; the other 38m ≈ $18.63m. Against Curve’s November 10 figures, 20m ÷ 1,586m = 1.26% of circulating tokens and 58m ÷ 1,586m = 3.66%. At 97.16m tokens issued per year, 58m ÷ 97.16m × 365 ≈ 218 days of issuance in size, not additional issuance.\n\nHOW IT REACHES THE TOKEN\nA private transfer restriction can end without minting tokens or unwinding Curve’s voting locks. Privately restricted balances may already count as circulating. A market maker can quote both sides, hold inventory, hedge with futures or sell outright. Only persistent selling into insufficient bids would support the immediate downside case. Schedule C shows no change to voting power, holder fees or emissions.\n\nWHO ELSE WINS OR LOSES\nIf genuine, the private holders gain flexibility and the market maker gains inventory. Binance could earn trading fees if orders execute there. Coinbase, OKX, Bybit and Kraken could see arbitrage if prices diverge. There is no demonstrated gain for Binance Coin (BNB), no evidence of swaps moving to Uniswap (UNI), and no identified lender exposure large enough to infer losses.\n\nWHAT THE MARKET KNEW AND DID\nNo earlier terms surfaced. The Block’s December 30 item ran at 23:16:22 UTC. From 21:12 to 23:16, Binance’s Curve price fell from 0.49968 to 0.49038 USDT (−1.86%); Bitcoin fell 0.07%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive Curve buys minus sells were 17.35m − 44.65m = −27.30m tokens. Selling slowed after the item: −1.73m in 23:08–23:16 versus −1.30m in 23:17–23:25, with Binance flat at 0.49038 afterward. Tank minute trades and closes; excluded the mixed news minute. Identical recent closes across venues limit confidence in the apparent stability. No trader identified.\n\nSTILL UNKNOWN\nNo timetable was given for the remaining 58m − 20m = 38m Curve tokens. A signed amendment should establish effective dates and resale limits. A corrected transaction receipt must show the registered token, full sender, recipient and block time. Further transfers would show distribution; only trading records or a counterparty disclosure could establish actual sales. No confirmation deadline was announced.\n\n",
+      "class": "MAJOR",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 275
+        },
+        {
+          "url": "https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601",
+          "type": "text_link",
+          "length": 14,
+          "offset": 376
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 508
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 767
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1256
+        },
+        {
+          "url": "https://gov.curve.finance/t/q4-2026-gauge-maintenance-and-liquidity-alignment-report/9508",
+          "type": "text_link",
+          "length": 27,
+          "offset": 1282
+        },
+        {
+          "url": "https://x.com/CurveFinance",
+          "type": "text_link",
+          "length": 5,
+          "offset": 1537
+        },
+        {
+          "url": "https://x.com/newmichwill",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1544
+        },
+        {
+          "url": "https://x.com/binance",
+          "type": "text_link",
+          "length": 7,
+          "offset": 1560
+        },
+        {
+          "url": "https://www.binance.com/en/support/announcement",
+          "type": "text_link",
+          "length": 18,
+          "offset": 1599
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1692
+        },
+        {
+          "url": "https://docs.curve.finance/developer/curve-dao/crv-token",
+          "type": "text_link",
+          "length": 27,
+          "offset": 1848
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2057
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2494
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 2897
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 3523
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:26:33.865462+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:26:33.865462+00:00",
+    "sent_at": "2026-12-30T23:26:33.913587+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4KVGA328ZP4KGFMRXR3NBQ:1",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4KV3RV6NWB1D75MZ9BQFDH",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "NOT VERIFIED\nI could not authenticate the forum author, signed agreement, original August 2027 restriction, exact current float, complete escrow address, market-maker mandate or any sale. Etherscan’s receipt query gave no usable result. Blockscout and the forum’s author metadata returned HTTP 404. Tank’s exchange inventory and wallet feeds lacked token decimals; the unlock feed also returned 404. None of those gaps establishes a zero balance or zero flow.\n\nWATCH PLAN\nArmed for 24 hours: every 30 minutes, check for confirmation, denial, corrected transaction evidence or another release. A separate alert fires after two consecutive one-hour closes at or below 0.4806 USDT. I’ll compare spot selling and bid depth with the pre-news readings before attributing any move. Stop when resolved.\n\nMORE\nCan the cited block be from today? No, if the Ethereum heights are correct. The explorer shows “Status: Success” and 20 million tokens from 0x4f12…c801 to 0x28C6…1d60. But Tank’s November 10 Curve snapshot, from Ethereum PublicNode, was already at about block 26,385,135. The cited block is 26,385,135 − 24,121,044 = 2,264,091 blocks earlier. A separate Ethereum snapshot records blocks 26,384,839–26,385,138 that same November day. A mistaken block reference is possible. The page date alone cannot resolve it.\n\nDoes the wallet trail settle it? Etherscan V2 returned no matching transfers for the registered Curve contract and recipient. Even the chain-height query returned “No transactions found,” so that is a failed check, not evidence that no transfer occurred. Tank’s limited list of 17 Binance addresses does not include this one. Neither the label nor that omission proves who controls the inventory.\n\nWhat about the forum’s 4.6%? That implies 58m ÷ 0.046 = 1.261bn circulating. CoinGecko returned 1.30bn, implying 4.46%, and $0.44 per token, or $25.52m for 58m. Its undated 2.20bn total supply is below Curve’s November 2.433bn. I would not use it as a synchronized market-cap figure. The forum’s $27.8m implies $0.479 per token.\n\nHow much could hit bids at once? At 23:22 UTC, Tank Market Truth showed $1.725m of bids within 1% across the five venues, unchanged from before the item. Binance alone showed $724,500. The first tranche at $9.81m would be 5.7× those combined bids or 13.5× Binance’s. Even a tenth ($981,000) exceeds Binance’s displayed bids in that band. Orders can refill or disappear; these are not forecasts of price impact.\n\nHow long might distribution take? The five venues’ 24-hour tickers at 23:16:50 summed to 422.12m tokens ($207m), versus 312.69m ($152.73m) from 7,200 complete minute bars ending 23:16. On those two measures, 20m is 4.74% or 6.40% of turnover; 58m is 13.74% or 18.55%. At a hypothetical 10% of the lower daily turnover, 58 ÷ (312.69 × 0.10) = 1.85 days. Turnover is not available buying power.\n\nDid traders anticipate the news? The preceding 124 minutes, 19:08–21:12 UTC, showed 12.255m buys − 11.771m sells = +0.484m Curve tokens. Then volume rose from 24.03m to 62.00m, or 2.58×. Binance accounted for 11.43m ÷ 27.30m = 41.9% of net selling, almost exactly its 25.97m ÷ 62.00m share of volume. No unusual concentration there. Tank’s individual trade sample captures only 20 sells worth $555,000 from 22:55–23:14; it cannot establish a leak or link sales to escrow.\n\nWere leveraged traders involved? At 21:11–21:12 UTC, open positions on Binance, OKX and Bybit rose from 223.01m to 227.50m Curve tokens (+2.01%). Each venue’s estimated funding rate moved from +0.010% to −0.015% per eight hours. By 23:16:18 it was back to +0.010%, just before the news item. Open positions remained at 227.50m through 23:24:57. That fits earlier hedging or short selling, not proof of either. Source: Tank exchange readings.\n\nWas there an earlier warning? The December 29 recap contains no release terms. The stored news history was thin, so first public disclosure remains uncertain.",
+      "class": "MAJOR",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 461
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 796
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 801
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 941
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 956
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1118
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 1314
+        },
+        {
+          "url": "https://etherscan.io/token/0xd533a949740bb3306d119cc777fa900ba034cd52?a=0x28c6c06298d514db089934071355e5743bf21d60",
+          "type": "text_link",
+          "length": 39,
+          "offset": 1399
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1712
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/curve-dao-token",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1789
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 2042
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 2454
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 2848
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 3321
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 3764
+        },
+        {
+          "url": "https://www.theblock.co/post/442190/stablecoin-dex-volumes-dec-2026/",
+          "type": "text_link",
+          "length": 17,
+          "offset": 3798
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T23:26:33.870888+00:00",
+    "error": null,
+    "created_at": "2026-12-30T23:26:33.870888+00:00",
+    "sent_at": "2026-12-30T23:26:33.924842+00:00"
+  }
+]

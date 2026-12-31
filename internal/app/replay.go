@@ -7,6 +7,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/sandbox"
 	"github.com/freQuensy23-coder/Tank/internal/codexgw"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/replay"
 	"github.com/freQuensy23-coder/Tank/internal/sourceparse"
@@ -64,22 +65,26 @@ func (a *App) replayServices(ctx context.Context, r *replay.World) (*replay.Serv
 }
 
 type replayAgent struct {
-	sandbox *sandbox.Sandbox
+	sandbox contracts.Sandbox
 	stop    context.CancelFunc
 	running sync.WaitGroup
 	failure error
 }
 
 func (g *replayAgent) start(ctx context.Context, a *App, r *replay.World, w *world) (err error) {
-	if w.gateway, err = codexgw.New(codexgw.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport}); err != nil {
+	gw, err := codexgw.New(codexgw.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport})
+	if err != nil {
 		return err
 	}
+	w.gateway = gw
 	if err := w.gateway.Preflight(ctx); err != nil {
 		return err
 	}
-	if g.sandbox, err = sandbox.New(sandbox.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Name: a.SandboxName}); err != nil {
+	box, err := sandbox.New(sandbox.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Name: a.SandboxName})
+	if err != nil {
 		return err
 	}
+	g.sandbox = box
 	if err := g.sandbox.Ready(ctx); err != nil {
 		return err
 	}

@@ -125,7 +125,7 @@ jobs:
           - image: tank
             context: .
             file: Dockerfile
-            content: Dockerfile .dockerignore go.mod go.sum internal cmd config
+            content: Dockerfile .dockerignore go.mod go.sum internal cmd pkg config
           - image: tank-capture
             context: .
             file: capture/Dockerfile

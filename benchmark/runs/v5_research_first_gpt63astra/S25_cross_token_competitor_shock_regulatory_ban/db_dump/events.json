@@ -1,0 +1,44 @@
+[
+  {
+    "event_id": "EVT-01MB4V0HSPCAMKH83QYVF40VV3",
+    "statement": "The SEC obtained an emergency injunction and asset freeze against SynthDollar Labs over USDSy, arguing that DeFi access can defeat mint restrictions on synthetic dollars earning futures income, a risk for Ethena’s model but not the named Treasury funds.",
+    "token_ids": [
+      "ethena:ENA"
+    ],
+    "entities": [
+      {
+        "name": "Ondo",
+        "role": "SUBJECT",
+        "entity_id": "ondo"
+      },
+      {
+        "name": "BlackRock",
+        "role": "SUBJECT",
+        "entity_id": "blackrock"
+      },
+      {
+        "name": "Securities and Exchange Commission",
+        "role": "SUBJECT",
+        "entity_id": "sec"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:21:42.580493+00:00",
+    "last_news_at": "2026-12-31T01:21:42.710556+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

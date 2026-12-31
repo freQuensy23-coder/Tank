@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "EVT-01MB4MFNV0D2T2A2XH9PMNM1J0",
+    "statement": "The Block reports that monitoring bots flagged an emergency pause affecting LayerZero transfers on Arbitrum and that LayerZero (ZRO) fell 9.2%.",
+    "token_ids": [
+      "layerzero:ZRO"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "layerzero"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:BridgeFlow"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": "PAUSED",
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:27:31.081262+00:00",
+    "last_news_at": "2026-12-30T23:39:22.7759+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

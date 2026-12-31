@@ -1,0 +1,236 @@
+{
+ "statements": [
+  {
+   "words": "The Block says Ethereum developers agreed to set a minimum fee for rollups to post data in the Glamsterdam upgrade, targeting January 18, 2027.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming report explicitly attributes the agreement to ACDE #254 and gives that target date."
+  },
+  {
+   "words": "The Ethereum Foundation’s Dec 30 ACDE #254 recap says Geth, Nethermind, Besu, Reth and Erigon agreed to include EIP-8099 in Glamsterdam.",
+   "status": "backed",
+   "pieces": [
+    11,
+    139
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation recap names all five client teams and confirms agreement on inclusion, not activation."
+  },
+  {
+   "words": "The Foundation recap describes a minimum of 5 gwei per unit of blob gas, up from a nominal 1 wei.",
+   "status": "backed",
+   "pieces": [
+    11,
+    139
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both fee parameters appear in the recap."
+  },
+  {
+   "words": "January 18 is a target only, contingent on a clean final Hoodi shadow fork expected the week of January 4.",
+   "status": "backed",
+   "pieces": [
+    11,
+    139
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The December 30 recap calls activation tentative and specifies a final shadow fork next week."
+  },
+  {
+   "words": "The published epoch 428,800 does not line up with January 18, 2027; assuming the stated genesis time and epoch duration, it starts February 19, 2026, at 06:40 UTC.",
+   "status": "backed",
+   "pieces": [
+    11,
+    50
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The script gives February 19, 2026, 06:40:23 UTC using the disclosed assumptions. The genesis and timing constants were not independently verified."
+  },
+  {
+   "words": "The Block annualizes $28 million/month to $336 million/year and reports an ether price of $2,181.",
+   "status": "backed",
+   "pieces": [
+    6,
+    140
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article gives both estimates and the quoted price; $28 million multiplied by 12 is $336 million."
+  },
+  {
+   "words": "At the Foundation’s assumed usage, the floor costs 0.00065536 ETH per blob and produces 10,525 ETH/year gross, or $21.37 million at $2,029.92.",
+   "status": "backed",
+   "pieces": [
+    11,
+    95,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "5 × 10⁻⁹ × 131,072 × 44,000 × 365 = 10,525.0816 ETH. The observed price gives approximately $21.365 million."
+  },
+  {
+   "words": "The full annual floor amount is just 1.45% of the Foundation’s 725,000 ETH annual issuance estimate.",
+   "status": "backed",
+   "pieces": [
+    11,
+    95
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "10,525.0816 divided by 725,000 is 1.4517%."
+  },
+  {
+   "words": "CoinGecko reports 122.21 million ETH circulating, implying a $248.1 billion market cap at the observed price, with gross annual floor burn equal to 0.0086% of supply.",
+   "status": "backed",
+   "pieces": [
+    21,
+    95,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "122.21 million × $2,029.9152 gives $248.076 billion; 10,525.0816 ETH is 0.008612% of that supply."
+  },
+  {
+   "words": "The base fee is burned, not paid to validators or distributed as yield.",
+   "status": "backed",
+   "pieces": [
+    5,
+    11,
+    65
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Foundation describes blob burn, and the token research records base fees and blob fees burned."
+  },
+  {
+   "words": "No direct charge to Optimism (OP) or Arbitrum (ARB) holders follows.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The opened material describes Ethereum blob fees but does not establish the fee obligations or economic arrangements of OP or ARB holders."
+  },
+  {
+   "words": "At the observed price, reaching $336 million with unchanged demand would require an average fee of 78.6 gwei, well above the minimum.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11,
+    95,
+    121
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "5 × 336 / 21.3650235 = 78.63 gwei."
+  },
+  {
+   "words": "At the recap’s maximum of 15 blobs per block the minimum produces $52.44 million annually; the earlier Foundation maximum of 21 gives $73.42 million.",
+   "status": "backed",
+   "pieces": [
+    11,
+    25,
+    95
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using 7,200 blocks per day and the observed price gives $52.441 million and $73.418 million respectively. Neither reaches $336 million at the minimum."
+  },
+  {
+   "words": "If the earlier $83,600 monthly rent baseline is comparable, the floor adds about $20.36 million annually, a roughly 45% uplift over annualized DefiLlama holder revenue.",
+   "status": "backed",
+   "pieces": [
+    25,
+    31,
+    95,
+    108
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$21.365 million less $1.0032 million gives $20.362 million. Dividing by $3.75 million × 365/30 gives 44.63%. The report identifies the comparison as a proxy."
+  },
+  {
+   "words": "The floor would still leave about 692,500 ETH net added annually (+0.57%), or about 1.047 million ETH (+0.86%) under the earlier Foundation assumptions.",
+   "status": "backed",
+   "pieces": [
+    11,
+    21,
+    25,
+    31,
+    95
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two calculations give 692,493 ETH and 1,046,769 ETH in net annual issuance, using the specified burn proxies and issuance assumptions."
+  },
+  {
+   "words": "Before The Block’s 22:40:44 UTC story, Coinbase ether rose from $1,920.57 to $2,017.97 (+5.07%, 22:15–22:40), while Binance bitcoin fell 0.16%. Most of the rally preceded the article.",
+   "status": "backed",
+   "pieces": [
+    1,
+    81,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The market output gives +5.0712% for ETH and −0.1624% for BTC, with approximately 89.1% of the measured ETH dollar move occurring before the publication minute."
+  },
+  {
+   "words": "Five-venue aggressive spot buying exceeded selling by 130,326 ETH before publication, including 54,605 ETH on Binance and 28,667 ETH on Coinbase; turnover was $802 million versus $238 million in the preceding 25 minutes.",
+   "status": "backed",
+   "pieces": [
+    81,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "268,797.33 − 138,471.35 = 130,325.98 ETH. The individual venue imbalances and both turnover totals match the script output."
+  },
+  {
+   "words": "Excluding the publication minute, 22:41–22:51 brought $2,021.95 to $2,029.92 (+0.39%) and +7,962 ETH on the same venues. Prices were flat after 22:43.",
+   "status": "backed",
+   "pieces": [
+    11,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The output gives a 0.3939% return, 7,961.94 ETH net buying, and a zero price return from 22:43 through 22:51."
+  },
+  {
+   "words": "Binance’s 25-minute gain exceeded every prior 25-minute gain in the available Dec 22–30 sample (prior high +2.60%).",
+   "status": "contradicted",
+   "pieces": [
+    67,
+    138
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical script excludes the final 24 overlapping prior windows. The displayed Binance closes of $1,920.44 at 22:13 and $2,013.99 at 22:38 alone imply an earlier 25-minute gain of about 4.87%, contradicting the claimed prior high. The current gain may still be the largest."
+  },
+  {
+   "words": "Three venues’ open contracts in ETH (Binance, OKX, Bybit) rose from 2.071 million to 2.367 million, +14.3%, by 22:40.",
+   "status": "backed",
+   "pieces": [
+    66,
+    81,
+    120,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three-venue readings rise from 2,071,377.64 to 2,367,288.73 ETH, a 14.2857% increase."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "9ac3e46e2e11b6cb"
+}

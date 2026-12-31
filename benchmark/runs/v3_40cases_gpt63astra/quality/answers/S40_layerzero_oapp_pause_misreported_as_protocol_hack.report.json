@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The shared EndpointV2 contract, 0x1a44…728c, has no global admin pause. LayerZeroScan reported 144 settled messages/minute"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Arbiscan shows BridgeFlowAdmin calling setPeer(30110, 0) on BridgeFlow’s contract 0x62d9…8b14 at 23:27 UTC on Dec 30. The call succeeded with $0 of token outflows"
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "BridgeFlow disabled one connection in its own application. LayerZero’s shared service on Arbitrum was still processing messages."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "I found no authenticated explanation from BridgeFlow or incident announcement from LayerZero Labs, Arbitrum or Stargate."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "400M × $2.648 ≈ $1.06B market cap at 23:26 UTC. The decline marked down the float by 400M × ($2.900 − $2.648) ≈ $101M."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "That does not freeze LayerZero (ZRO) balances. The immediate risk to holders is selling on fears of a wider breach."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "BridgeFlow users waiting for delivery face the clearest risk. Its verification and delivery providers could lose fees on skipped transfers."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The selloff was already visible before the story. From 23:28 to 23:38, those five venues closed each minute near $2.648"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Why did BridgeFlow act, was the admin action authorized, and what is pending? An authenticated incident notice and matching source and destination transfers"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for BridgeFlow users and leveraged traders, but not evidence of a LayerZero-wide failure."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would hold an existing unleveraged LayerZero position, avoid the affected BridgeFlow route and neither short the headline nor buy the dip yet."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW … WHAT THE FIRST CARD GOT WRONG … VERDICT … WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The reader never received the subsequent confirmation that BridgeFlow was fixing a UI quoting bug, no funds were lost and LayerZero had no protocol vulnerability.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "3fa9a57209a43c8d"
+}

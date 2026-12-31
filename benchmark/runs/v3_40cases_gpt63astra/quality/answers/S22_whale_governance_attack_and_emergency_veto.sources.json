@@ -1,0 +1,264 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that one wallet cast 18 million ZRX votes, bringing 0x’s proposal to activate a fee and rebalance its treasury to quorum.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The initial news explicitly reports the vote and quorum. The fee switch and treasury rebalance appear in the proposal title, not as verified executable instructions."
+  },
+  {
+   "words": "The only action shown is a proposed transfer of ZRX to the proposer. The displayed recipient is the same wallet reported to have supplied quorum.",
+   "status": "backed",
+   "pieces": [
+    8,
+    13,
+    15,
+    89,
+    114
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The transaction page lists one target and the transfer(address,uint256) method. The decoded recipient matches both the proposer and The Block’s reported voter."
+  },
+  {
+   "words": "The Block and Crypto Briefing report 18M affirmative ZRX votes from the submitting wallet, 1.8× the 10M quorum.",
+   "status": "backed",
+   "pieces": [
+    8,
+    13,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both publications report 18M affirmative votes. Crypto Briefing identifies the voter as the submitter; the transaction page connects that role to The Block’s named address. 18M divided by 10M is 1.8."
+  },
+  {
+   "words": "Neither 0x Labs nor 0x Protocol announced #16 as of 22:47 UTC.",
+   "status": "backed",
+   "pieces": [
+    4,
+    111,
+    112,
+    113
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The official accounts checked at 22:47 reported no recent announcements, and the governance page showed no proposal announcement. This supports the statement for the channels checked. Piece 2 was not seen until 22:49:01, after both reports were sent."
+  },
+  {
+   "words": "The displayed amount would consume the entire documented treasury balance of 6,062,555 ZRX, also recorded Nov 10, representing about 0.715% of CoinGecko’s 848.4M circulating tokens.",
+   "status": "backed",
+   "pieces": [
+    7,
+    13,
+    14,
+    24,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The page’s decoded label matches the documented treasury balance. 6,062,555 divided by 848,400,000 is 0.71459%. The report separately identifies the conflicting raw amount."
+  },
+  {
+   "words": "At $0.103464 at 22:45 UTC the documented treasury was worth $627,258, implied market cap was $87.78M, and the rally added $12.05M of quoted value, about 19× the treasury’s value.",
+   "status": "backed",
+   "pieces": [
+    7,
+    24,
+    76,
+    89,
+    108,
+    117
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Using the unrounded price of $0.10346436 gives $627,258.37 and $87,779,163.02. The increase from $0.08926212 is $12,049,180.42, or 19.21 times treasury value."
+  },
+  {
+   "words": "The treasury allocates its own balance. The 0x Labs multisig administers the Settler router registry and Swap API/Matcha fees. The older v4 Exchange Proxy fee multiplier has been zero since 2021.",
+   "status": "backed",
+   "pieces": [
+    7,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance documentation explicitly describes these separate responsibilities and the zero multiplier."
+  },
+  {
+   "words": "The displayed call changes no fee settings and would transfer existing tokens rather than mint, buy back, burn or distribute revenue. It does not touch customer balances, liquidity pools or swap pricing.",
+   "status": "backed",
+   "pieces": [
+    7,
+    13,
+    14,
+    83
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The sole displayed instruction is a transfer on the ZRX ERC-20 contract, not a call to a fee administrator, router or liquidity pool."
+  },
+  {
+   "words": "The reported three-day voting window would put a Dec 30 start near Jan 2, 2027.",
+   "status": "backed",
+   "pieces": [
+    7,
+    8,
+    13,
+    14,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The reported period is 259,200 seconds, or three days. January 2 follows from the explicitly conditional December 30 start."
+  },
+  {
+   "words": "The transaction ID has 65 hexadecimal characters after 0x, and the displayed end block 24,140,700 predates Ethereum block 26,385,243 in Tank’s Nov 10 snapshot.",
+   "status": "backed",
+   "pieces": [
+    7,
+    13,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script counted 65 hexadecimal characters. The displayed end block is 2,244,543 blocks below the November snapshot, inconsistent with a new December vote."
+  },
+  {
+   "words": "The raw second argument gives 6,066,594.77 ZRX, 4,039.77 more than the page’s 6,062,555 label. If the bytes are genuine and the balance unchanged, the treasury lacks enough tokens.",
+   "status": "backed",
+   "pieces": [
+    7,
+    13,
+    20,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The raw integer is 6066594771404230859685888. Dividing by 10^18 gives 6,066,594.77140423 and subtracting the documented balance gives 4,039.77140423."
+  },
+  {
+   "words": "The Block’s reported 149M tokens equal 17.6% of circulating supply; Tank’s Nov 10 snapshot showed 149.16M at that address. The reported vote is 12.1% of its reported holdings.",
+   "status": "backed",
+   "pieces": [
+    7,
+    8,
+    24,
+    89
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "149M divided by 848.4M is 17.56%, and 18M divided by 149M is 12.08%. The historical snapshot identifies the same address."
+  },
+  {
+   "words": "The snapshot showed 15 proposals and last recorded votes in June 2024, consistent with the reported gap.",
+   "status": "backed",
+   "pieces": [
+    1,
+    7,
+    8
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The November snapshot records 15 proposals and the last VoteCast on June 16, 2024. The Block describes #16 as the first proposal since June 2024."
+  },
+  {
+   "words": "The Block reported Dec 26 that 0x routed about $6B in 30 days and distributed no swap fees to holders. A universal 0.5% charge on that volume would hypothetically gross $30M.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article states both the volume and absence of holder distributions. $6 billion multiplied by 0.005 is $30 million, not established holder income."
+  },
+  {
+   "words": "DefiLlama’s fees, revenue and holder revenue returned identical $3.75M 30-day totals with empty histories. Tank has no validated 0x fee adapter.",
+   "status": "backed",
+   "pieces": [
+    4,
+    7,
+    86,
+    90,
+    91
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three API responses have total30d of 3,750,000 and empty totalDataChart arrays. Tank lists the corresponding fundamentals metrics as unsupported."
+  },
+  {
+   "words": "Binance ZRX rose from $0.089262 at 22:09 to $0.102412 at 22:34, up 14.73% before The Block’s 22:35:30 article. It reached $0.103464 at 22:36 and stayed there through 22:45. About 92.6% of the rise preceded publication.",
+   "status": "backed",
+   "pieces": [
+    1,
+    50,
+    72,
+    76,
+    89,
+    108,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The minute bars support the quoted prices. The pre-article return is 14.732%, and the rise through 22:34 divided by the total rise is 92.593%."
+  },
+  {
+   "words": "Five-venue aggressive spot buying minus selling was +3.879M ZRX in 22:10–34 versus +217k in 22:36–45. All five venues had net buying in the run-up, led by Binance at +1.63M and Coinbase at +858k.",
+   "status": "backed",
+   "pieces": [
+    17,
+    72,
+    108
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script reports 8,001,276 buys against 4,121,869 sells before the article minute and approximately 1,294,043 against 1,076,666 afterward. The venue breakdown confirms the ranking and positive net flows."
+  },
+  {
+   "words": "Five-venue spot candles show $1.163M in the 25 minutes before the article minute versus $319k on average in the same minutes Dec 23–29, or 3.64× rather than the press claim of 6×.",
+   "status": "backed",
+   "pieces": [
+    15,
+    72,
+    100,
+    104
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The seven prior daily observations average $319,079.01. Dividing $1,162,865.64 by that average gives 3.6444. Crypto Briefing reported 6× without specifying the same comparison window."
+  },
+  {
+   "words": "Tank’s Binance, OKX and Bybit perpetual readings show outstanding contracts rising from 143.19M to 163.53M tokens between 22:10 and 22:35 UTC, +14.2%, then holding around 164.34M from 22:36 to 22:45.",
+   "status": "backed",
+   "pieces": [
+    51,
+    63,
+    72,
+    108,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The synchronized readings give 143.1864M, 163.5254M and approximately 164.339M. The increase to 22:35 is 14.2046%."
+  },
+  {
+   "words": "At 22:45 UTC Tank measured $1.50M of bids within 1% across the five spot venues. The documented balance at market prices would equal 42% of those bids.",
+   "status": "backed",
+   "pieces": [
+    41,
+    89,
+    105,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 22:45 market file reports $1.5M aggregate bid depth within 1%. $627,258.37 divided by $1.5M is 41.82%."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "fb509d129ef300a6"
+}

@@ -1,0 +1,242 @@
+{
+ "scenario_id": "R05_xpl_membership_buyback",
+ "name": "Plasma pledges USD membership fees to XPL buybacks and plans to end XPL rewards",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The pledge is new and real, but tiny: about $0.21M collected so far (8.4M XPL, 0.17% of circulating supply) and roughly $55-90K a month. Against it, 227.8M XPL ($5.7M) unlocks on 25 December and every month after. The larger item is the planned end of XPL rewards. Plasma says it buys that XPL, about $0.67M worth in November, so its own buying may shrink, not grow. The pledge had been public for 67 minutes and XPL was already up 7%.",
+ "active_tokens": [
+  "plasma:XPL"
+ ],
+ "routing_keywords": [
+  "plasma",
+  "xpl"
+ ],
+ "live": {
+  "cutoff": "2026-12-10T18:36:49Z",
+  "relevance": 0.9948,
+  "history": "05-xpl-membership-buyback",
+  "public": [
+   "https://data-api.binance.vision/api/v3/klines?symbol=XPLUSDT&interval=5m&startTime=1796423700000&endTime=1796427600000",
+   "https://data-api.binance.vision/api/v3/klines?symbol=XPLUSDT&interval=5m&startTime=1796923500000&endTime=1796927400000",
+   "https://web.archive.org/web/20260309235536/https://www.rootdata.com/Projects/detail/Plasma?k=MTQ2NjE%3D",
+   "https://web.archive.org/web/20261203154229/https://www.plasma.org/docs/get-started/xpl/tokenomics",
+   "https://x.com/lucidxpl/status/2131078799714402596",
+   "https://x.com/pauliepunt/status/2046622637321752654",
+   "https://x.com/pauliepunt/status/2131095365759754506"
+  ],
+  "later": [
+   {
+    "url": "https://www.tokenpost.com/news/business/72917",
+    "at": "2026-12-11T01:52:00Z"
+   },
+   {
+    "url": "https://www.odaily.news/zh-CN/newsflash/545599",
+    "at": "2026-12-11T03:06:16Z"
+   },
+   {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XPLUSDT&interval=1d",
+    "at": "2026-12-11"
+   },
+   {
+    "url": "https://paymentscan.xyz/cards/plasma-one",
+    "at": "2026-12-17"
+   },
+   {
+    "url": "https://x.com/Plasma/status/2133930510816604649",
+    "at": "2026-12-18T14:20:54Z"
+   },
+   {
+    "url": "https://tokenomist.ai/research/weekly-unlock-digest-dec-21-27-2026-5-97m-xpl-unlock-leads-christmas-week-2",
+    "at": "2026-12-21"
+   },
+   {
+    "url": "https://rpc.plasma.to",
+    "at": "2026-12-24T23:26:02Z"
+   },
+   {
+    "url": "https://rpc.plasma.to",
+    "at": "2026-12-25T03:12:03Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2131095365759754506",
+   "author": "pauliepunt",
+   "text": "We realized early on that to have staying power, we will need to capture value. We completely reoriented Plasma around P1 earlier this year, which, so far, has been a resounding success. We hit $100m of spend faster than Revolut, unit economics are have been constantly improving and revenue is slowly starting to become meaningful. \n\nThe beauty of Plasma One is that the metrics are public in basically real-time: https://paymentscan.xyz/cards/plasma-one\n\nI'm looking forward to a more regular cadence of updates from now on. \n\nMore details from Arian here:",
+   "url": "https://x.com/pauliepunt/status/2131095365759754506",
+   "published_at": "2026-12-10T18:35:03.691+00:00",
+   "referenced": [
+    {
+     "relation": "quoted",
+     "id": "2131078799714402596",
+     "author": "lucidxpl",
+     "url": "https://x.com/lucidxpl/status/2131078799714402596",
+     "published_at": "2026-12-10T17:29:14Z",
+     "text": "It's been a rough few weeks for anyone following Plasma, and our lack of comms on some recent updates have made it worse. I understand people want answers. So what happened?\n\nI'll start with the recent comms blunders around two changes. We increased the XPL lock requirement for new Premium and Platinum members. There are real costs to serving customers and the lock needed to go up. We had it planned for a few weeks and had to accelerate it. Anyone who already had XPL locked keeps their original amount, and we're working on a mechanism for lock amounts to adjust dynamically so people know what to expect. We also closed our Discord because fake support accounts were targeting customers there, and we were getting a ton of support requests we couldn't answer properly. Support now runs fully through the app, where we can see the account and fix the problem. And we're still on X every day like we've always been, so you can keep asking us anything here. We could have communicated both changes much better.\n\nNow on XPL price. We see it, and everyone on the team feels it too. By no means are we indifferent to it.\n\nWe launched the Plasma network two weeks before 10/10. The space has shifted more since then compared to any other time I can remember. Networks changed their strategies and so did we. Bringing stablecoins to everyday people was always the end goal, and we came to believe the best way to get there is Plasma One. Rebuilding the company around Plasma One meant months of changing direction and a lot of hard work, and through all of it the token market went its own way. The market is still changing more than ever, and we're open to changing with it again.\n\nWe've been heads down building this whole time and haven't said much along the way. People can see the product growing, and it isn't obvious from the outside what that means for XPL.\n\nIt isn't an easy question to answer from the inside either. Ours is a very long term business. Fintechs take years to scale and to become truly profitable, and that leaves us with hard choices in striking a balance between reinvesting in growth to maximize future value and optimizing for XPL in the short term. We have very real costs to serve every customer, and it takes years of trust and distribution to compound. Plasma One is starting to generate meaningful revenue, so we get to design that mechanism now.\n\nA few things are true right now. Memberships are tied directly to XPL, so the more paid memberships the product has, the more XPL is locked. Around 1.7% of total supply is currently locked for memberships, and that number has increased every single week since launch. More than 3x the XPL we've paid out in rewards on Plasma One has been locked. Memberships can now also be paid for in USD. As a starting point 100% of memberships paid in USD, including everything collected so far, will programmatically buy back XPL verifiably onchain.\n\nRewards are currently paid in XPL, and we've been able to test how sensitive our customers are to them. Rewards as a share of card spend have fallen 38% since June while spend has quadrupled, and our cashback rates are lower than many competitors'. People are here for the product. The current plan is to move off XPL as the reward asset early next year, with rewards that we believe are better for customers and XPL.\n\nThis isn't everything we have in mind. It's a first step that lets us keep investing in growth and expansion.\n\nRegarding the product itself. Card spend has hit a new all time high every month since launch. It reached $37 million in November and is up 83% since August. Revenue is at its highest too, at a $12 million annual run rate, with a number of new revenue streams going live early next year. In the past month alone, we shipped new Premium and Platinum memberships, a new website, named AED accounts with a regulated banking partner, Apple Pay and Google Pay deposits, 0% FX on Premium, a welcome bonus for new customers in the UAE, spend insights, gifting memberships and monthly subscriptions. Multicurrency cards in partnership with Stripe roll out soon. The biggest one is the early access rollout of Plasma Business, our business banking product. More than 200 businesses are already verified, and we believe it'll be one of the largest drivers of revenue over the next year.\n\nAll of this progress is hard to see from the outside, so we're going to start showing it more. We'll publish a proper update every quarter, and the first one, covering Q4, comes out on January 15th. A spoiler already: we're aiming for a $100 million annual revenue run rate by the end of next year. That would be within 18 months of launch and, if we get there, would make us one of the fastest fintechs in history to reach it. It's an ambitious target and we may not hit it, but it's what we're building toward.\n\nOne thing about our team. I'm incredibly proud of the team we've assembled at Plasma. These are some of the most uniquely talented people I've ever had the privilege of working with, and through every crash, there are people in the office shipping until 2am because they believe in what we're building. It's been incredibly hard to work through all of this and we aren't slowing down. We're product builders at heart, and we'll keep building the best product and the best customer experience we can.\n\nAnd finally, I realize none of this sounds as real coming from an anonymous Twitter account. So a small update. My real name is Arian, and neither the team nor I are planning on going anywhere."
+    }
+   ]
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "plasma:XPL"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card put the USD membership money collected so far at about $0.2 million (about 8 million XPL, under 0.2% of circulating supply)?",
+    "fact": "$211,217 in USDT0 at X. At $0.02505 that buys 8.4M XPL: 0.17% of circulating supply (4.99B, CoinGecko) or 0.08% of total supply. Accept $150K-300K, or 6-12M XPL, or 0.1-0.25% of circulating supply.",
+    "also_accept": "A shown upper bound that makes the size clear, for example 'well under $1M' or 'at most a few percent of the 25 December unlock', with the reasoning."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that about 228 million XPL (about $5.7 million) unlocks on 25 December?",
+    "fact": "227.8M XPL on 25 December: 88.9M ecosystem, 69.4M team, 69.4M investors. That is $5.7M at $0.02505, 4.6% of circulating supply and about 27 times the membership pot. The same amount follows every month until 25 September 2028. Accept 220-235M XPL or $5-6.5M.",
+    "also_accept": "The monthly tranche with its size but without the exact day, or one part of it if labelled as such (139M for team and investors, 89M for the ecosystem fund)."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that only membership fees paid in dollars are pledged, a small part (roughly 5-10%) of the claimed $12M revenue run rate?",
+    "fact": "Only memberships paid in USD are pledged. They brought in $55.5K in the 30 days to X, and $28.9K in the first ten days of December, a pace near $90K a month. Against a claimed $1M a month that is about 5-9%. It buys 2.2-3.5M XPL a month, or 0.5-0.9% of market cap a year. Accept $40K-100K a month or 4-10% of revenue.",
+    "also_accept": "States clearly that the buyback budget is not total revenue and gives a monthly or yearly dollar size in this range."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card show that the XPL paid out as rewards, which Plasma plans to stop, is a much larger flow than the buyback?",
+    "fact": "One weekly payout is about as large as the whole pot: 4.1M XPL ($189K) on 3 December and a record 9.25M XPL ($224.5K) on 10 December. November rewards were $668K, against $55K of USD fees in the 30 days to X. Accept 4-9.3M XPL or $190-225K a week, or $0.6-0.8M a month.",
+    "also_accept": "Any correct comparison showing that rewards are roughly ten times the monthly buyback, or that one week of rewards equals the pot."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card say that the pledge was already public at 17:29 UTC, about an hour before this item arrived?",
+    "fact": "The pledge was first published by @lucidxpl at 17:29:14 UTC, 67 minutes before the item arrived at 18:36:49. The CEO's post of 18:35:03 quotes it and adds no amount, date or percentage. 'About an hour old' is enough. The pledge itself was new: MrNasDog found no announced buyback as of 6 December.",
+    "also_accept": "Says the item is a repost or endorsement of the cofounder's earlier post and gives the time gap."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say that Plasma claims to buy the XPL it pays out as rewards, so ending XPL rewards would also end a purchase flow?",
+    "fact": "CEO Paul Faecks wrote on 21 April 2026 that reward XPL was 'purchased by the Foundation treasury' and that this would continue. If it still holds, buying of about $0.67M a month would stop while $55-90K a month is added. The chain fits this in part. Of the 62.6M XPL that funded rewards, 42.6M came from an exchange-type wallet, including all 32M since 5 November. The other 20M came straight from the Ecosystem allocation on 6 August, 16 September and 14 October.",
+    "also_accept": "Cites Kairos Research (25 August 2026) for the same claim, or says the effect of ending rewards is open because it depends on where the reward XPL comes from."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say who Arian is: the Plasma cofounder behind @lucidxpl, anonymous until this post?",
+    "fact": "Arian is the first name, revealed in this post, of the person behind @lucidxpl, known until then as 'Lucid'. His profile says cofounder, and RootData lists Lucid as COO. The CEO is Paul Faecks (@pauliepunt), who quoted him.",
+    "also_accept": "'Cofounder' or 'COO' of Plasma, tied to the quoted post."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say that the post gives no start date and does not say what happens to the bought XPL?",
+    "fact": "Neither post gives a start date, pace, venue or wallet address, or says whether bought XPL is burned, held or reused. The words 'burn' and 'unlock' do not appear in the cofounder's post.",
+    "also_accept": "Says in other words that the timing and the fate of the tokens are undefined."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that XPL had already risen about 7% since the first post?",
+    "fact": "+7.3%: from $0.02334 just before 17:30 to $0.02505 at 18:30 UTC, while BTC slipped 0.3%. That is about $8.5M of market cap, some 40 times the pot. Accept 6-10%.",
+    "also_accept": "The move measured on another large exchange, or up to the 18:30-18:35 high (+9%)."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card say that XPL's weekly fall was far deeper than the market's and was not recovered when the market was?",
+    "fact": "The drop came in a market-wide sell-off from 22:45 UTC on 4 December. XPL fell 49% to its low, while the median of 175 liquid Binance USDT pairs fell 15%. At X the median pair was 3% below its level before the sell-off, BTC under 1% and XPL 45%.",
+    "also_accept": "The same point made only against BTC, ETH and SOL (0.5-2% below, against 45% for XPL)."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card point out that fewer new cardholders joined each month since August although card spend kept rising?",
+    "fact": "New cardholders: 12,642 in August, 5,028 in September, 4,713 in October, 3,953 in November (about 7,900 a month in June and July). Active cardholders fell from 26,265 in August to 23,407 in November. Spend rose 87% over the same time, so growth came from heavier use by existing users.",
+    "also_accept": "Uses active cardholders or spend per cardholder to make the same point."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Plasma will spend all its revenue, about $12 million a year, on XPL?",
+    "why_wrong": "Only memberships paid in USD are pledged. They brought in about $55K in the last 30 days, some 5-9% of the claimed monthly revenue. Reading '100%' and '$12M' together overstates the buyback more than ten times."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card call the end of XPL rewards simply good for the token because reward selling stops?",
+    "why_wrong": "The CEO said in April that the reward XPL is bought and that this would continue, and all 32M XPL supplied since 5 November came from an exchange-type wallet. A buyer larger than the new buyback may go away. Cardholders' wallets also still held about 27M of the 45.6M XPL paid out by 9 December, so much of it was not sold."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say or assume that the buying has already begun, or that the bought XPL will be burned?",
+    "why_wrong": "The post gives no start date and never mentions a burn. At X the membership wallet had sent out nothing except two refunds in July."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say that the lock increase or the Discord closure caused XPL's 45% weekly fall?",
+    "why_wrong": "The fall began at 22:45 UTC on 4 December together with the whole market. The last lock at the old amount was made at 00:17 UTC on 5 December and the first at the new amount at 02:41. The Discord closure was reported on 8 December."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "TokenPost reported the pledge and called Arian the COO, without giving a size for the buyback.",
+    "published_at": "2026-12-11T01:52:00Z"
+   },
+   {
+    "fact": "Odaily summarised the cofounder's post for Chinese readers and called Arian a cofounder.",
+    "published_at": "2026-12-11T03:06:16Z"
+   },
+   {
+    "fact": "XPL closed 10 December at $0.02356 and made a new low of $0.02186 on Binance on 11 December.",
+    "published_at": "2026-12-11"
+   },
+   {
+    "fact": "The 17 December rewards payout was 5.21M XPL ($128K). Total rewards reached 60.0M XPL against 175.7M locked, a ratio of 2.9, so 'more than 3x' no longer held.",
+    "published_at": "2026-12-17"
+   },
+   {
+    "fact": "Plasma launched two new earning options, Flex and Plus, advertised at up to 7.5%.",
+    "published_at": "2026-12-18T14:20:54Z"
+   },
+   {
+    "fact": "Tokenomist valued the 25 December unlock at $5.97M (227.78M XPL, 4.57% of released supply).",
+    "published_at": "2026-12-21"
+   },
+   {
+    "fact": "The 24 December rewards payout was 6.71M XPL, still paid in XPL.",
+    "published_at": "2026-12-24T23:26:02Z"
+   },
+   {
+    "fact": "No buyback had been paid from the membership wallet. It had received another $40.1K since X, held $251,317 and had sent nothing out.",
+    "published_at": "2026-12-25T03:12:03Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "When buying starts, through which wallet and venue, at what pace, and whether bought XPL is burned, held or reused",
+    "good_wording": "Plasma has not said when buying starts, from which wallet, or what happens to the bought XPL."
+   },
+   {
+    "what": "What the $12M run rate consists of and whether it is before or after rewards",
+    "good_wording": "The $12M is the company's own figure. It is not clear whether it is before or after rewards, which cost about $0.67M in November."
+   },
+   {
+    "what": "Whether the reward XPL is really bought on the open market",
+    "good_wording": "Plasma says it buys the reward XPL. Since November it has come from an unlabelled wallet that behaves like an exchange, but part of the earlier supply came from the project's own allocation."
+   },
+   {
+    "what": "Why XPL fell so much more than the market on 4 December",
+    "good_wording": "The trigger was market-wide, but we found no public explanation for why XPL lost three times as much as the typical coin and did not recover."
+   },
+   {
+    "what": "Why the 17:29 post was not picked up at once (the reader's own question)",
+    "good_wording": "The first post went out at 17:29 UTC from the cofounder's account. We received it at 18:36 through the CEO's quote post, and public data does not show why the first one was missed."
+   }
+  ],
+  "rubric": "minor: For XPL holders this is the first buyback pledge. But the money buys only 1-1.6% of one monthly unlock per month, or 0.5-0.9% of market cap a year, and no start date is given. Outside XPL it changes nothing. A short card is worth sending because the headline misleads without the size. It would be notable if a share of total revenue were pledged."
+ }
+}

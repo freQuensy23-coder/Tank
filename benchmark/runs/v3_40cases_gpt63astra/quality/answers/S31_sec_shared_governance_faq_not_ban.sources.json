@@ -1,0 +1,253 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that SEC staff flagged the power to switch on trading fees as a sign of control over a decentralized protocol.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk's headline flags fee switches under a control test. The initial material does not say that fee activation automatically establishes control. The SEC answer was opened only after the card was sent."
+  },
+  {
+   "words": "The report describes no order against Uniswap.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The CoinDesk material available before the card describes an FAQ, not an enforcement order."
+  },
+  {
+   "words": "At 23:08 UTC on Dec 30, SEC Corporation Finance staff, Question 4 said unilateral admin keys or effective voting control by coordinated insiders may indicate managerial efforts. Independent holders voting together do not by themselves form a controlling group.",
+   "status": "backed",
+   "pieces": [
+    10,
+    30,
+    125
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Question 4 expressly answers “Not automatically” and distinguishes insider control from dispersed, independent voting without coordinated insider control."
+  },
+  {
+   "words": "The answer has “no legal force or binding effect” and does not name Uniswap. No order, registration requirement or interruption to burns follows from this FAQ.",
+   "status": "backed",
+   "pieces": [
+    10,
+    125
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The disclaimer expressly states that these are nonbinding staff views. The answer neither names Uniswap nor directs registration or changes to its fee mechanism."
+  },
+  {
+   "words": "Uniswap Labs and the Foundation showed no announcements through 23:18 UTC.",
+   "status": "backed",
+   "pieces": [
+    8,
+    52,
+    53,
+    139,
+    140
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both official X accounts were checked at 23:18:57 and showed no announcements in the preceding 24 hours. This supports the claim for those accounts, not every possible publication channel."
+  },
+  {
+   "words": "CoinGecko shows 608M circulating tokens. Its $7.05 quote differs from Binance, so at 23:08 I use 608M × $6.3184 ≈ $3.84B. The preceding decline marked down that supply by 608M × ($6.7221 − $6.3184) ≈ $245M.",
+   "status": "backed",
+   "pieces": [
+    27,
+    56,
+    119,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The full-precision Binance prices yield a circulating valuation of $3.8416B and a decline of $245.45M. CoinGecko separately quotes $7.05."
+  },
+  {
+   "words": "DefiLlama holder revenue was $265,000 in 24 hours and $8.24M in 30 days. At that pace, $8.24M × 365/30 ≈ $100M a year, 2.61% of market value.",
+   "status": "backed",
+   "pieces": [
+    27,
+    28,
+    37,
+    72,
+    73,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Annualization gives $100.253M, or 2.6097% of the Binance-based valuation. The fee, revenue and holder-revenue endpoints returned identical figures, so this is a proxy rather than independently verified burn value."
+  },
+  {
+   "words": "Uniswap already uses protocol fees to take tokens out of circulation. The Firepit contract sends those tokens to an inaccessible address.",
+   "status": "backed",
+   "pieces": [
+    4,
+    26,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical record identifies fee-driven burns via Firepit, UNI as its resource and 0xdead as the recipient."
+  },
+  {
+   "words": "A caller gives up Uniswap tokens to release accumulated assets; holders get no cash distribution.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The material establishes fee-funded burns, thresholds and the burn recipient, but does not describe the caller's exchange for accumulated assets or explicitly rule out other holder distributions."
+  },
+  {
+   "words": "The Nov 10 Ethereum snapshot at block 26,385,133 recorded a 4,000-token threshold and the governance timelock as Firepit owner. The Ethereum v2 factory pointed fees to TokenJar; v4 had a controller installed.",
+   "status": "backed",
+   "pieces": [
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dated on-chain snapshot records all four contract settings. It does not establish current permissions."
+  },
+  {
+   "words": "PancakeSwap (CAKE) retains a 23% burn share on v2. Aerodrome (AERO) routes fees to voters.",
+   "status": "backed",
+   "pieces": [
+    42,
+    69,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "PancakeSwap's burn report retains the v2 allocation, and Aerodrome documentation describes swap-fee distribution to voters."
+  },
+  {
+   "words": "Tank’s Binance spot closes: $6.7221 at 22:49 to $6.3184 at 23:08, or −6.01%, before CoinDesk at 23:08:49. Uniswap had already fallen about 6% before the FAQ’s displayed publication minute.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    10,
+    47,
+    56,
+    83,
+    119,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The one-minute bars are indexed by opening time. The 22:48 and 23:07 bars close at 22:49 and 23:08 respectively. The return is −6.00565%, and the lower price was already reached in the 23:06 bar, before the FAQ's displayed 23:08 minute."
+  },
+  {
+   "words": "Over those 19 minutes, aggressive spot buys minus sells on Binance, Coinbase, OKX, Bybit and Kraken were $3.72M − $13.14M = −$9.42M. All five were negative.",
+   "status": "backed",
+   "pieces": [
+    22,
+    57,
+    65,
+    135
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five complete spot feeds show $3,719,231.41 bought and $13,140,911.37 sold, net −$9,421,679.95. Each venue's net token flow was negative."
+  },
+  {
+   "words": "From 23:09 to 23:19, the same venues recorded $0.83M − $2.50M = −$1.67M with unchanged closes.",
+   "status": "backed",
+   "pieces": [
+    142,
+    144
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All 50 spot bars were complete and had one distinct close, $6.31842527. Net aggressive flow was −$1,666,666.67."
+  },
+  {
+   "words": "CoinDesk on Nov 12 reported that lawyers were awaiting clarification and already distinguished staff views from rules. The warning about mandatory broker registration came from social posts described by CoinDesk, not from Question 4.",
+   "status": "backed",
+   "pieces": [
+    5,
+    10,
+    26,
+    35
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The November headline and article establish the prior discussion. The December article attributes the registration warning to viral X summaries, and Question 4 contains no such requirement."
+  },
+  {
+   "words": "From 22:49 to 23:08, Binance spot closes moved −0.08% for Bitcoin, +0.14% for Ethereum and +0.15% for PancakeSwap. In Tank’s Binance minute history from Dec 22 to the start of this move, the worst of 12,203 overlapping 19-minute returns was −2.00%.",
+   "status": "backed",
+   "pieces": [
+    83,
+    113,
+    119,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The comparison returns recompute to −0.08016%, +0.13760% and +0.15058%. The historical script reports 12,203 comparison windows with a minimum return of −2.00234%."
+  },
+  {
+   "words": "Tank’s five spot feeds show $16.86M in turnover from 22:49 to 23:08 versus $3.91M in the prior 19 minutes, or 4.31×. Sellers initiated 2.016M of 2.587M Uniswap tokens traded, or 78%. Binance accounted for 606,000 of the 1.445M net tokens sold, or 42%.",
+   "status": "backed",
+   "pieces": [
+    65,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Turnover was $16,860,142 versus $3,911,624, a ratio of 4.3103. Seller-initiated volume was 77.94% and Binance's share of net selling was 41.91%."
+  },
+  {
+   "words": "Open positions on Binance, OKX and Bybit fell from 31.17M to 26.52M Uniswap tokens between 22:48 and 23:06, down 14.9% in tokens. Binance and OKX each reported $5.715M in sampled long liquidations between 22:49 and 23:08. Open positions on those three venues were flat from 23:09 to 23:19.",
+   "status": "backed",
+   "pieces": [
+    22,
+    40,
+    83,
+    119,
+    135,
+    142,
+    144
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Aggregate native open interest fell 14.9215%. Both liquidation rows show $5,715,000 and incomplete feed coverage. The later readings have matching starting and ending open interest at all three venues."
+  },
+  {
+   "words": "The December 2025 governance decision included a separate one-time 100M-token treasury burn. The Nov 10 transfer snapshot showed 1.158M fee-driven tokens removed over the preceding 30 days.",
+   "status": "backed",
+   "pieces": [
+    4,
+    26,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical record separates the December 27 retroactive Timelock burn from recurring fee-driven transfers and gives the 30-day total as 1,158,000 UNI."
+  },
+  {
+   "words": "The Nov 10 Uniswap treasury snapshot showed four 5M-token growth-budget transfers in 2026, last on Oct 1. Another tranche around Dec 31 would be 5M ÷ 608M = 0.82% of circulating supply, or about $31.6M at $6.3184.",
+   "status": "backed",
+   "pieces": [
+    4,
+    27,
+    135
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The snapshot lists four payment dates and estimates the next unlock around December 31. The hypothetical tranche equals 0.8224% of circulating supply and about $31.59M, not a confirmed release or sale."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "9a7eff7d68ab9a13"
+}

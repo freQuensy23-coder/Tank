@@ -1,0 +1,67 @@
+{
+ "statements": [
+  {
+   "words": "World says World App users can now spend USDC at 42 million merchant terminals worldwide through Visa and Stripe.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "World's announcement confirms the global terminal count and settlement partners. Its launch FAQ confirms that users spend USDC balances."
+  },
+  {
+   "words": "Circle’s USDC",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The launch FAQ names USDC but not Circle. The registry identifying Circle as the issuer was opened after the card was sent."
+  },
+  {
+   "words": "Users need no World (WLD) tokens.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The FAQ explicitly says users need not hold or stake WLD and are not charged a fee in WLD."
+  },
+  {
+   "words": "Payment fees fund neither token buybacks nor burns.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The FAQ identifies the recipients of interchange revenue and explicitly excludes WLD buybacks and burns."
+  },
+  {
+   "words": "World reports no transaction volume.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Neither the announcement nor the launch FAQ discloses transaction volume. This does not mean transaction volume was zero."
+  },
+  {
+   "words": "world.org · 30 Dec 21:00 UTC",
+   "status": "contradicted",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The world.org launch page displays December 30, 2026 at 21:48 UTC, not 21:00 UTC. World's X announcement was published at 21:48:52 UTC. The 48-minute discrepancy affects the timing of the news relative to market activity."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "e823ac447fb72af2"
+}

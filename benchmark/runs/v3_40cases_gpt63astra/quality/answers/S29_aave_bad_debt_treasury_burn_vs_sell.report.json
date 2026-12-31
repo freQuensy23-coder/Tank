@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Etherscan shows 39,639 deposit receipts from the treasury to Ethereum V3 Core and zero remaining wrapped-ether deficit. This is internal settlement of April’s Kelp bridge loss."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Proposal 565 says zero Aave tokens minted, sold or taken from stakers."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "That materially reduces the buffer, but it covers a known shortfall without changing Aave token supply or mandating a sale."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Aave marks it executed. Etherscan shows 39,639 deposit receipts from the treasury to Ethereum V3 Core and zero remaining wrapped-ether deficit."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "At Binance’s $240.87 that implies $3.61B, so $117.50M ÷ $3.61B ≈ 3.25%."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Giving up those claims against bad debt reduces the DAO’s assets and future interest income."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Aave’s Ethereum wrapped-ether suppliers benefit if the recorded hole is closed."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Aave disclosed the amount in May. On Dec 30, Binance Aave fell $260.07 → $240.87 (−7.38%) from 21:05 to 21:23 UTC, before CoinDesk at 21:24:03."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A corrected transaction receipt and before/after balances would resolve the execution discrepancy."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Aave’s reserves, not evidence of a new hack or forced token sales."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I’d keep an existing unleveraged position unchanged. I’d consider adding only after a reconciled zero deficit and sustained spot buying above $250.47"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra",
+ "question": "b16537c6a3035cdd"
+}

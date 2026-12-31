@@ -1,0 +1,77 @@
+[
+  {
+    "watch_id": "CND-01MB4JXGZS50P3WXP9W3G17ZGJ",
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Ethena posted a current signed Copper/Ceffu reconciliation versus USDe and evidence redemptions clear? Check OKX and Curve for outage resolution and actual swap/recovery; re-read Aave V3 Ethereum sUSDe CAPO price, HF<1.05, liquidations and deficits against 22:53 UTC ($1.1482, $410k, $0 liquidated). Flag verified backing, redemption, pricing or loss changes, not repeated headlines; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:06:00.213274+00:00",
+    "expires_at": "2026-12-31T11:00:14.968217+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:00:14.968217+00:00",
+    "every_min": 20
+  },
+  {
+    "watch_id": "CND-01MB4JXRH36JANMS8T5BFYDFRR",
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "token_id": "ethena:ENA",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Ethena (ENA) below $0.14 on two successive checks: test for further forced selling versus a change to USDe backing, redemptions or exchange-rate pricing.",
+    "expr": {
+      "op": "<",
+      "value": 0.14,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T11:00:22.690211+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:00:22.690211+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4JXRHBJVPJQNTVDTDENZST",
+    "event_id": "EVT-01MB4JH3W3ER2HNXN8Z5ABQSMY",
+    "token_id": "aave:AAVE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Aave (AAVE) below $118 on two successive checks: verify whether sUSDe liquidations, oracle changes or a deficit appeared, and check spot versus perpetual activity.",
+    "expr": {
+      "op": "<",
+      "value": 118,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T11:00:22.698645+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:00:22.698645+00:00",
+    "every_min": null
+  }
+]

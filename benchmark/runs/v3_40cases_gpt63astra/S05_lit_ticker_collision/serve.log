@@ -1,0 +1,34 @@
+2026-12-31 00:42:13,860 INFO tank.serve Tank is starting build=tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty config=213c2bf5ecff190f9f822b907f35f6afefe8a8d8
+2026-12-31 00:42:13,970 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:14,090 ERROR tank.opsnotice The ClickHouse list of kept days could not be read error=RuntimeError
+2026-12-31 00:42:14,104 INFO tank.outbox Telegram message sent row=1 kind=NOTICE attempt=1
+2026-12-31 00:42:15,966 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=1 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:15,976 INFO tank.sources source article read source=S09 item=ITM-Y9XRY2G62DV5TK97J693PKXVXR ok=true duplicate=false
+2026-12-31 00:42:17,155 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 00:42:18,000 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:19,976 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:21,168 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 00:42:21,994 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:23,187 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=2769 attempt=1 used_percent=-
+2026-12-31 00:42:23,982 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:25,997 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:27,999 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:30,050 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:32,020 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:32,251 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=9003 attempt=1 used_percent=-
+2026-12-31 00:42:32,304 INFO tank Card publication decided event_id=EVT-01MB4EF7JXE8HZ46PAKCSXCE0V kind="" published=false reason=LOW_CLASS version=0
+2026-12-31 00:42:33,201 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 00:42:34,023 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:35,856 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=3549 attempt=1 used_percent=-
+2026-12-31 00:42:36,035 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:38,036 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:39,627 INFO tank.codex_gateway Codex upstream response: status=200 latency_ms=3743 attempt=1 used_percent=-
+2026-12-31 00:42:40,117 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:42,173 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:43,229 INFO tank.outbox Telegram message sent row=2 kind=ITEM attempt=1
+2026-12-31 00:42:44,090 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:46,095 INFO tank.sources source feed read feed=S09:0 ok=true unchanged=false items=0 duplicates=0 entry_errors=0 boundary_lost=false
+2026-12-31 00:42:47,512 INFO tank.serve Tank is stopping
+{
+  "status": "stopped"
+}

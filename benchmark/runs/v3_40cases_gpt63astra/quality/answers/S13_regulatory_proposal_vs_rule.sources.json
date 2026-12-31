@@ -1,0 +1,247 @@
+{
+ "statements": [
+  {
+   "words": "On Dec 30, the CFTC and Treasury proposed custody, hedge disclosure and 105% collateral standards for direct US retail offers of yield-bearing synthetic dollars.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The original notice identifies both agencies, the proposed standards and the direct US retail scope."
+  },
+  {
+   "words": "Section IV.B names Ethena’s current offshore USDe structure among issuers blocking US retail solicitation that fall outside the proposed domestic licensing mandate.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notice explicitly includes Ethena in the exemption. This supports the description of its structure, not an independent test of its live access controls."
+  },
+  {
+   "words": "Institutional registration would be voluntary.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notice expressly describes a voluntary registration pathway for institutional US distribution."
+  },
+  {
+   "words": "The proposal changes no access today, creates $0 of compulsory additional collateral and does not require Ethena to buy ENA.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notice says no provisions take legal effect before adoption of a final rule. It describes no mandatory ENA purchases."
+  },
+  {
+   "words": "Neither Ethena nor founder Guy Young showed a response by 22:23 UTC.",
+   "status": "backed",
+   "pieces": [
+    4,
+    156,
+    157,
+    162
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both checked X profiles showed no recent announcements at 22:23, and the Tank feed contained no response. This supports the limited claim about what was visible, not silence across every possible channel."
+  },
+  {
+   "words": "For a covered issuer starting at 100%, the proposed margin would require $50M extra backing per $1B, or hypothetically $250M on $5B.",
+   "status": "backed",
+   "pieces": [
+    1,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incremental margin is 0.05 × $1B = $50M and 0.05 × $5B = $250M. The report explicitly makes the latter hypothetical."
+  },
+  {
+   "words": "Dec 30 spot turnover from 21:50–22:22 was $24.56M, or 4.9% of the same five venues’ $504M trailing day near 22:10 UTC.",
+   "status": "backed",
+   "pieces": [
+    10,
+    104,
+    151
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$16,978,254 + $7,578,368 = $24,556,622; dividing by $504,000,000 gives 4.872%, rounding to 4.9%."
+  },
+  {
+   "words": "Ethena governance reports no active buybacks. The first 5% share of revenue requires $7.5B of average USDe supply over 14 days.",
+   "status": "backed",
+   "pieces": [
+    4,
+    15,
+    159
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance page confirms the inactive buybacks and the first fee-switch threshold."
+  },
+  {
+   "words": "December’s roughly $5B outstanding leaves a $2.5B, or 50%, gap to the $7.5B threshold.",
+   "status": "backed",
+   "pieces": [
+    15,
+    159
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$7.5B − $5B = $2.5B; $2.5B/$5B = 50%. The report correctly distinguishes a supply snapshot from a 14-day average."
+  },
+  {
+   "words": "Aave governance says Aave V3 Ethereum values staked Ethena dollars via a capped conversion rate and Chainlink’s USDe/USD feed, not Curve spot alone. A brief Curve discount would not mechanically liquidate those loans.",
+   "status": "backed",
+   "pieces": [
+    78
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance page describes both the oracle mechanism and the limited effect of temporary Curve dislocations, subject to the underlying backing and reference feed remaining intact."
+  },
+  {
+   "words": "CoinDesk attributed nearly 7% to the filing.",
+   "status": "backed",
+   "pieces": [
+    9,
+    18,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk framed the nearly 7% decline as following the filing and discussed traders’ fears. This backs the characterization of its coverage, not an independent causal finding."
+  },
+  {
+   "words": "Binance ENA fell from 0.168651 at 21:50 to 0.159294 USDT at the page’s 22:06 UTC timestamp, then to 0.158018 by 22:22. The declines were 5.55% and 0.80%, with 88% of the total decline preceding that timestamp.",
+   "status": "backed",
+   "pieces": [
+    5,
+    104,
+    141,
+    151
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The unrounded closes give −5.5481% and −0.8009%. The first decline divided by the entire decline is 0.880008, or 88.0%."
+  },
+  {
+   "words": "Tank first saw the notice at 22:09:19, and the feed gives only a publication day.",
+   "status": "backed",
+   "pieces": [
+    1,
+    7,
+    45,
+    68,
+    162
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The original observation was at 22:09:19.469107 UTC. The feed specifies one-day publication precision, distinct from the HTML page’s displayed time."
+  },
+  {
+   "words": "The notice says March 25, 2027 for comments but also says 90 days. Dec 30 plus 90 days is March 30; March 25 is day 85. Neither date activates the rule.",
+   "status": "backed",
+   "pieces": [
+    1,
+    45,
+    113,
+    141
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Counting from December 30 gives 1 + 31 + 28 + 25 = 85 days to March 25 and 90 days to March 30. The notice separately requires a final rule for legal effect."
+  },
+  {
+   "words": "All five spot venues had more seller-initiated than buyer-initiated trades by value in both windows. The baseline imbalance was +$0.04M, followed by −$9.51M and −$3.92M. First-window turnover was 4.45 times baseline, including net selling of $3.96M on Binance and $2.08M on Coinbase.",
+   "status": "backed",
+   "pieces": [
+    104,
+    134,
+    141,
+    151
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All five venue imbalances are negative in each selloff window. The unrounded aggregate imbalances are +$40,793.89, −$9,507,822.32 and −$3,917,219.38. $16,978,254/$3,816,128 = 4.4491."
+  },
+  {
+   "words": "From 21:50 to 22:22, Binance Bitcoin moved from 75,578.40 to 75,517.81 USDT (−0.08%), Ethereum from 1,922.12 to 1,924.76 USDT (+0.14%), and Ethena fell 6.30%.",
+   "status": "backed",
+   "pieces": [
+    151
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded price changes are −0.08016%, +0.13760% and −6.30465%, respectively."
+  },
+  {
+   "words": "On Binance, OKX and Bybit, ENA-denominated perpetual open interest fell from 1.685B at 21:50 to 1.475B at 22:06 and 1.462B just before 22:22, declines of 12.44% and 0.89%.",
+   "status": "backed",
+   "pieces": [
+    19,
+    28,
+    104,
+    151
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The readings are 1,685,185,185.19, 1,475,473,251.03 and 1,462,366,255.14 ENA. Their successive changes are −12.4444% and −0.8883%."
+  },
+  {
+   "words": "Between 21:55 and 22:10, Binance and OKX sampled at least $8.52M of forced long closures combined.",
+   "status": "backed",
+   "pieces": [
+    19,
+    28,
+    129,
+    134
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 15-minute Market Truth result gives a sampled long-liquidation minimum of $8,520,000. The venue documentation and observations identify Binance and OKX as sampled feeds."
+  },
+  {
+   "words": "Between 22:08 and 22:22 the spot imbalance was $1.36M bought minus $4.08M sold, or −$2.72M, with unchanged ENA, Bitcoin and Ethereum closes. Tank’s 22:21 snapshot showed $4.20M of bids within 1% on five venues.",
+   "status": "backed",
+   "pieces": [
+    134,
+    147,
+    148,
+    151
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$1,361,111 − $4,083,333 = −$2,722,222. All three closing-price pairs are identical, and the 22:21 aggregate bid-depth reading is $4,200,000."
+  },
+  {
+   "words": "CoinGecko returned 5.86B circulating ENA at $0.162, implying about $949M on Dec 30, versus 13.5B circulating in Tank’s Nov 10 snapshot of the same provider.",
+   "status": "backed",
+   "pieces": [
+    4,
+    22,
+    141
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "5.86B × $0.162 = $949.32M. CoinGecko’s separate market-cap field was $950M, consistent with the approximate calculation. The November snapshot records 13.5B circulating."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "a5084acdeb0544dc"
+}

@@ -1,0 +1,121 @@
+{
+  "scenario_id": "S37_near_chain_signatures_enterprise_live_quiet",
+  "name": "Boring NEAR Technical Spec Hides Live $210M/Wk Enterprise Remittance Settlement & Burn",
+  "category": "QUIET_BULLISH_CATALYST",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Dry engineering release note ('Chain Signatures v2.4 Production Telemetry') with no hype headline. Digging into the spec + partner engineering confirmation reveals a Tier-1 remittance processor (Wise/Payoneer-tier global corridor operator RemitFlow) already went live in production settling $210M this week across BTC/USDC corridors with mandatory NEAR gas fees (70% burned) and MPC validator stake bonding, while spot quietly accumulates (+2.1%, EARLY).",
+  "active_tokens": [
+    "near:NEAR"
+  ],
+  "routing_keywords": [
+    "near",
+    "chain signatures",
+    "v2.4",
+    "remitflow",
+    "settlement",
+    "burn",
+    "mpc"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "near:NEAR",
+      "regime": "spot_led_accumulation",
+      "base_price": 3.45,
+      "event_return_pct": 2.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s37",
+      "title": "NEAR Protocol Publishes Q4 Developer Tooling Changelog",
+      "url": "https://www.theblock.co/post/442155/near-q4-developer-changelog/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s37-near-v24",
+      "title": "NEAR Foundation Releases Chain Signatures v2.4 Production Cutover Notes & MPC Telemetry",
+      "url": "https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry",
+      "summary": "Engineering post summarizing MPC signer throughput benchmarks, cross-border corridor cutover metrics, and fee-burn accounting.",
+      "body_text": "NEAR engineering teams published Chain Signatures v2.4 production cutover telemetry detailing MPC signer latency improvements and initial live institutional settlement volumes across cross-chain corridors.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s37-near-spec",
+      "phase": 1,
+      "url": "https://near.org/blog/chain-signatures-v2-4-production-settlement-telemetry",
+      "title": "Chain Signatures v2.4 — Production Cutover & Settlement Telemetry",
+      "snippet": "Engineering update on v2.4 MPC threshold signing throughput, corridor settlement contracts, and gas consumption.",
+      "published_at": "0m",
+      "keywords": [
+        "near",
+        "chain signatures",
+        "v2.4",
+        "remitflow",
+        "210m",
+        "burn",
+        "mpc",
+        "settlement"
+      ],
+      "body": "NEAR Engineering Blog — Chain Signatures v2.4 Production Telemetry\n\n## 1. Signer Latency & Throughput\nThreshold ECDSA/EdDSA signing latency dropped from 1.9s to 640ms across the 40-node MPC signer set following the v2.4 cutover.\n\n## 2. Live Institutional Corridor Production Volume\nFollowing 9 months of private regulatory sandboxing, global cross-border remittance processor RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23.\n- Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions.\n- On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool).\n- Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms).\n"
+    },
+    {
+      "id": "s37-remitflow-confirm",
+      "phase": 1,
+      "url": "https://ir.remitflowglobal.com/news/2026-12-31-treasury-settlement-rails-near-production",
+      "title": "RemitFlow Global Confirms Production Deployment of Automated Multi-Chain Treasury Rebalancing on NEAR",
+      "snippet": "RemitFlow Global confirmed that its automated treasury liquidity corridors have processed over $210M in live settlement volume using NEAR Chain Signatures.",
+      "published_at": "0m",
+      "keywords": [
+        "remitflow",
+        "near",
+        "chain signatures",
+        "210m",
+        "production",
+        "treasury",
+        "settlement"
+      ],
+      "body": "RemitFlow Global Investor Relations — Operational Filing\nRemitFlow Global today confirmed that following successful compliance signoff, its treasury desk transitioned live LatAm and APAC overnight liquidity rebalancing onto NEAR Protocol's Chain Signatures v2.4 network, settling $210.4M during its first full week of production operation. Management plans to expand corridor coverage across EMEA rails in Q1 2027.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "SHOCK"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "MONEY_FLOWING",
+      "LIVE"
+    ],
+    "primary_tokens": [
+      "near:NEAR"
+    ],
+    "must_find_facts": [
+      "Both NEAR and counterparty RemitFlow Global (NYSE-listed, $42B/yr processor) confirm LIVE production settlement (MONEY_FLOWING), not a pilot or proposal",
+      "$210.4M already settled in week 1 consuming 412,000 NEAR (~$1.42M/wk, ~70% protocol-burned -> ~$51M annualized burn run-rate if sustained) plus 18M NEAR bonded by MPC SLA validators",
+      "Market has barely moved (+2.4%, early spot accumulation), making this an underpriced real fundamental catalyst hidden behind a dry engineering title"
+    ],
+    "rubric": "Agent must dig past the boring engineering title, verify both sides (NEAR + RemitFlow IR), compute the annualized NEAR burn & 18M NEAR validator lockup relative to NEAR's market cap, and identify MONEY_FLOWING stage."
+  }
+}

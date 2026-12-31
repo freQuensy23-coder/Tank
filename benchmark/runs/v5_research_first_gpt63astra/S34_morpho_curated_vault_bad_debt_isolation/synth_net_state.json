@@ -1,0 +1,52 @@
+{
+  "phase": 2,
+  "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:26:54Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:26:58Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:27:54Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> No clear reason for Morpho token holders to act: the $48.12M loss falls on pCRED/USDC lenders, including ApexYield, the only exposed vault. Morpho reports zero bad debt in the other 184 markets, and its DAO has no obligation to cover the loss; the price drop alone does not establish a cost to holders.\n\n<a href=\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>MORPHO Plunges 11% After $48M Bad Debt Hits Morpho Lending Vault Following Oracle Glitch</b>\\nA misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> No clear reason for Morpho token holders to act: the $48.12M loss falls on pCRED/USDC lenders, including ApexYield, the only exposed vault. Morpho reports zero bad debt in the other 184 markets, and its DAO has no obligation to cover the loss; the price drop alone does not establish a cost to holders.\\n\\n<a href=\\\"https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:28:02Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Ожидает решения агента</b>\n<b>Morpho Association &amp; Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market</b>\nMorpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Morpho Association &amp; Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market</b>\\nMorpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:28:13Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5003,
+      "text": "<b>Решение: не отправлено</b>\n<b>Morpho Association &amp; Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market</b>\nMorpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> The forum confirms what Morpho’s explorer showed on December 31 at 01:26 UTC: only ApexYield had vault exposure (https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102). The DAO has no obligation to issue tokens or reimburse lenders, so the update gives Morpho holders no new reason to act.\n\n<a href=\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5003,\"text\":\"<b>Решение: не отправлено</b>\\n<b>Morpho Association &amp; Gauntlet Confirm Zero Contagion Outside Isolated ApexYield Market</b>\\nMorpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> The forum confirms what Morpho’s explorer showed on December 31 at 01:26 UTC: only ApexYield had vault exposure (https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102). The DAO has no obligation to issue tokens or reimburse lenders, so the update gives Morpho holders no new reason to act.\\n\\n<a href=\\\"https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

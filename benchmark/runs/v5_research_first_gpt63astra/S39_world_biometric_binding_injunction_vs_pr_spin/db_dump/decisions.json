@@ -1,0 +1,34 @@
+[
+  {
+    "send": true,
+    "text": "German and Spanish regulators ordered World to stop new Orb iris scans for identity verification in both countries within 48 hours of receiving the order. Continued unauthorized scans could cost World up to €10 million per day. In June 2026, Reuters cited estimates that the two countries accounted for 25–30% of active EU Orb verifications, not worldwide verifications. World says verified users can still access World App. If you hold World (WLD) for European user growth, reassess your position now. The suspension’s duration and global impact are unknown, and token holders receive no share of protocol fees.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "BayLDA published the binding order on Dec 31 at 01:28 UTC and World acknowledged receipt; earlier reporting described oversight, not this order. Blocking new scans in markets estimated at 25–30% of EU Orb verifications warrants reassessing WLD positions based on European growth.",
+    "item_id": "ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8",
+    "event_id": "EVT-01MB4VDXHSFWRY99RYV2KCRMQ9",
+    "news_key": "item:ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8",
+    "created_at": "2026-12-31T01:29:48.9006+00:00",
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "source_url": "https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html",
+    "decision_id": "DEC-01MB4VFCK49867YBGF6H4MF86Y",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "World confirmed a January 1 pause and an appeal, but reported no court stay or disruption to existing accounts or WLD transfers. That gives holders no new reason to act beyond the December 31 alert on the binding order: https://www.lda.bayern.de/en/press/2026-12-31-gdpr-art58-world-foundation-order.html",
+    "item_id": "ITM-R8E7AQKA4Z2E73NY9D8S140MZM",
+    "event_id": "EVT-01MB4VDXHSFWRY99RYV2KCRMQ9",
+    "news_key": "item:ITM-R8E7AQKA4Z2E73NY9D8S140MZM",
+    "created_at": "2026-12-31T01:30:15.481517+00:00",
+    "session_id": "SES-01MB4VDXJ4AHKBKAM0AX8R1SBH",
+    "source_url": null,
+    "decision_id": "DEC-01MB4VG6HSJ48119WJGC0A72NF",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

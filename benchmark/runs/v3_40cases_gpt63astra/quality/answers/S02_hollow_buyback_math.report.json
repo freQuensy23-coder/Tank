@@ -1,0 +1,67 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Purchases are “strictly discretionary” with no quarterly minimum. Full, even spending would average $15M/year or about $41,100/day."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "At that reference the cap ratio is $60M ÷ $3.85B = 1.56%; Against ordinary turnover, $41,100 ÷ $479.1M median daily spot volume"
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "No burn is planned. The Foundation says purchased Avalanche tokens go to its Ecosystem Treasury multisig for validator incentives, developer grants and partnerships."
+  },
+  {
+   "id": "F4",
+   "status": "told",
+   "words": "1.67M AVAX each on Jan 8 and Apr 8, 2027. An unlock permits transfers; it does not prove a sale."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The Avalanche Foundation’s Dec 30 release and official post are dated 21:40 UTC. This is a unilateral authorization."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "$60M ÷ $9.7052 = 6.18M AVAX, or 1.39% of circulation over four years. Full, even spending would average $15M/year or about $41,100/day."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "An exchange purchase would take offers directly. A private block trade could absorb a seller without lifting exchange prices."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Validators, developers and ecosystem partners are prospective recipients, not guaranteed payees. A private seller could obtain liquidity; a selected exchange or broker could earn fees."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "No earlier public notice found. In matched 10-minute windows excluding the report minute, 21:27–37 vs 21:38–48, Avalanche gained 3.96% vs 0.38%."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A funding disclosure, named broker, matched settlement records and treasury outflows would establish how much was bought and retained."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "The news matters for future treasury demand, but it does not establish a price floor or a permanent reduction in supply."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not chase Avalanche near the observed $9.71 or use leverage on this news. I would reconsider if the Foundation discloses a funded near-term purchase schedule"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL. WHAT THE FIRST CARD GOT WRONG. VERDICT. WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The initial card suggested a split budget and overstated the immediate impact, but the report explicitly corrected both impressions.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "4a6b1d96ccae8caf"
+}

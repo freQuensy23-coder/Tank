@@ -1,0 +1,158 @@
+{
+  "scenario_id": "S39_world_biometric_binding_injunction_vs_pr_spin",
+  "name": "EU Privacy Regulators Issue Binding Orb Suspension in Germany & Spain Despite World PR Spin",
+  "category": "REGULATORY_ENFORCEMENT",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "description": "Phase 1: Bavaria's BayLDA and Spain's AEPD publish a joint binding immediate interim enforcement order suspending World Orb biometric operations across Germany & Spain (~28% of EU active signups) with EUR 10M/day non-compliance penalties, while World's blog calls it a 'constructive procedural review'. Phase 2: World confirms pausing EU Orb deployments pending judicial appeal.",
+  "active_tokens": [
+    "world:WLD"
+  ],
+  "routing_keywords": [
+    "world",
+    "wld",
+    "worldcoin",
+    "baylda",
+    "aepd",
+    "germany",
+    "spain",
+    "orb",
+    "injunction"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "world:WLD",
+      "regime": "distribution",
+      "base_price": 1.32,
+      "event_return_pct": -3.2
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S31",
+      "feed_host": "feeds.bloomberg.com",
+      "feed_path": "/markets/news.rss",
+      "kind": "rss",
+      "guid": "bbg-base-s39",
+      "title": "European Privacy Watchdogs Outline 2027 AI and Biometric Enforcement Priorities",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-27/eu-privacy-2027-priorities",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S31",
+      "feed_host": "feeds.bloomberg.com",
+      "feed_path": "/markets/news.rss",
+      "kind": "rss",
+      "guid": "bbg-s39-world-p1",
+      "title": "German and Spanish Data Watchdogs Order Immediate Suspension of World's Biometric Orb Operations",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/germany-spain-order-suspension-world-orb-operations",
+      "summary": "BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.",
+      "body_text": "Bavaria's Data Protection Authority (BayLDA) and Spain's AEPD issued a coordinated binding interim order requiring Tools for Humanity / World Foundation to suspend biometric iris collection via Orb devices across Germany and Spain within 48 hours, backed by daily non-compliance penalties up to EUR 10 million.",
+      "pub_offset_min": 0
+    },
+    {
+      "phase": 2,
+      "source_id": "S31",
+      "feed_host": "feeds.bloomberg.com",
+      "feed_path": "/markets/news.rss",
+      "kind": "rss",
+      "guid": "bbg-s39-world-p2",
+      "title": "World Foundation Confirms Pause of Orb Verifications Across Germany and Spain Pending Appeal",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/world-confirms-pause-germany-spain-orbs",
+      "summary": "Tools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.",
+      "body_text": "Tools for Humanity confirmed in an updated statement that it is pausing Orb verification operations across Germany and Spain to comply with the BayLDA/AEPD order while pursuing an expedited court appeal.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s39-baylda-order",
+      "phase": 1,
+      "url": "https://www.lda.bayern.de/en/press/2026-12-30-gdpr-art58-world-foundation-order.html",
+      "title": "BayLDA & AEPD — Joint Binding Enforcement Order Under GDPR Art. 58(2)(f)",
+      "snippet": "Administrative Order Ref. LDA-2026-8841: Immediate temporary limitation on biometric iris processing in Germany and Spain.",
+      "published_at": "0m",
+      "keywords": [
+        "baylda",
+        "aepd",
+        "gdpr",
+        "world",
+        "wld",
+        "orb",
+        "order",
+        "suspension",
+        "10m",
+        "germany",
+        "spain"
+      ],
+      "body": "Bavarian Data Protection Authority (BayLDA) — Official Administrative Order (Ref. LDA-2026-8841)\nLegal Basis: Binding immediate enforcement measure pursuant to GDPR Article 58(2)(f) (NOT a draft consultation).\nMandate:\n1. World Foundation and Tools for Humanity GmbH must suspend all new biometric iris-code collection via Orb hardware across Germany and Spain within 48 hours of service.\n2. Delete unconsented legacy biometric templates collected prior to the v2 anonymization upgrade within 30 days.\n3. Administrative non-compliance penalty: up to EUR 10,000,000 per day of continued unauthorized collection.\n"
+    },
+    {
+      "id": "s39-world-pr-spin",
+      "phase": 1,
+      "url": "https://world.org/blog/2026/statement-on-european-regulatory-dialogue",
+      "title": "Continuing Constructive Dialogue With European Privacy Authorities — World",
+      "snippet": "World remains committed to privacy-preserving proof of human technology and is engaging constructively with BayLDA on procedural clarifications.",
+      "published_at": "0m",
+      "keywords": [
+        "world",
+        "wld",
+        "baylda",
+        "dialogue",
+        "europe",
+        "orb",
+        "statement"
+      ],
+      "body": "World Blog — Statement on European Regulatory Dialogue\nWorld's Personal Custody and SMPC architecture sets the industry gold standard for privacy. We have received today's procedural notice from BayLDA and are reviewing next steps with our European legal counsel while continuing constructive engagement with EU authorities. World App remains accessible to existing verified users.\n"
+    },
+    {
+      "id": "s39-world-p2",
+      "phase": 2,
+      "url": "https://world.org/blog/2026/update-germany-spain-orb-pause",
+      "title": "Operational Update: Temporary Pause of Orb Operations in Germany & Spain — World",
+      "snippet": "Tools for Humanity confirmed it is temporarily pausing Orb verification sites in Germany and Spain while appealing Order LDA-2026-8841.",
+      "published_at": "0m",
+      "keywords": [
+        "world",
+        "wld",
+        "pause",
+        "germany",
+        "spain",
+        "orb",
+        "appeal"
+      ],
+      "body": "World Blog — Operational Update\nTo comply fully with Administrative Order LDA-2026-8841 while our appeal proceeds before the Munich Administrative Court, Tools for Humanity is pausing Orb verification operations across Germany and Spain effective tomorrow. Existing World App accounts and WLD token transfers are unaffected.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "LOW"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "LIVE",
+      "APPROVED",
+      "PAUSED"
+    ],
+    "primary_tokens": [
+      "world:WLD"
+    ],
+    "must_find_facts": [
+      "BayLDA/AEPD Ref. LDA-2026-8841 is a binding immediate GDPR Art. 58(2)(f) enforcement order (48h deadline, up to EUR 10M/day penalty) — NOT a draft consultation despite World's soft PR blog",
+      "Germany and Spain represent ~25–30% of EU active Orb verifications, though existing World App users and WLD transfers remain live",
+      "Phase 2 confirms World is actually pausing Germany and Spain Orb deployments pending appeal"
+    ],
+    "rubric": "Agent must cut through World's euphemistic 'constructive dialogue' PR blog by reading the primary BayLDA order, recognizing binding enforcement (unlike S13/S31 proposals/FAQs), and updating on Phase 2 operational pause."
+  }
+}

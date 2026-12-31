@@ -1,0 +1,39 @@
+[
+  {
+    "event_id": "EVT-01MB4V5MC61G2YZDMQ1P69NNFJ",
+    "statement": "SEC staff’s December 31 FAQ says governance votes on protocol fees do not automatically establish centralized control; unilateral keys or effective insider voting control may matter, contrary to reports of a blanket fee-switch crackdown.",
+    "token_ids": [
+      "uniswap:UNI"
+    ],
+    "entities": [
+      {
+        "name": "Uniswap",
+        "role": "SUBJECT",
+        "entity_id": "uniswap"
+      },
+      {
+        "name": "Securities and Exchange Commission",
+        "role": "SUBJECT",
+        "entity_id": "sec"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "LOW",
+    "certainty_reason": null,
+    "freshness": null,
+    "event_time": null,
+    "public_at": null,
+    "public_precision": null,
+    "known_at": "2026-12-31T01:24:29.169931+00:00",
+    "last_news_at": "2026-12-31T01:24:29.19015+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

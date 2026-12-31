@@ -1,0 +1,323 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.2 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:40:56.989329+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:56.989329+00:00",
+    "sent_at": "2026-12-30T21:40:56.995228+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T21:50:04.364787+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:40:58.952092+00:00",
+    "sent_at": "2026-12-30T21:50:04.98655+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4ECW07PV6WS0XBTTVDKMWS:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECW07PV6WS0XBTTVDKMWS",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4ECCFMJW2WGZTRFJXT8WYN",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:41:14.9495+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:41:14.96897+00:00",
+    "sent_at": "2026-12-30T21:41:15.02225+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECW07PV6WS0XBTTVDKMWS:0",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": 5003,
+    "event_id": "EVT-01MB4ECW07PV6WS0XBTTVDKMWS",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4ECCFMJW2WGZTRFJXT8WYN",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was MAJOR, now MATERIAL\nThe Foundation approved a real purchase option, not an order. Even full use spread evenly over 48 months averages $60M ÷ 48 = $1.25M a month. There is no guaranteed buying or permanent supply cut.\n\nWHAT THE FIRST CARD GOT WRONG\nI overstated the immediate impact and suggested a split budget. The Foundation can spend up to the full $60M on Avalanche (AVAX) purchases, but it can also spend nothing. Ecosystem support describes what happens to the tokens afterward. No burn is planned.\n\nVERDICT\nThe Avalanche Foundation approved a four-year option, not a $60M bid for today. Most of the near-12% rally came before the earliest report I found. The news matters for future treasury demand, but it does not establish a price floor or a permanent reduction in supply.\n\nWHAT I WOULD DO\nI would not chase Avalanche near the observed $9.71 or use leverage on this news. A return to the pre-run $8.71 would mean $8.71 ÷ $9.71 − 1 ≈ −10%; that level is not a floor. I would reconsider if the Foundation discloses a funded near-term purchase schedule and verified market purchases materially exceed distributions. A private transfer into the treasury alone would not change my view.\n\nWHAT HAPPENED, BOTH SIDES\nThe Avalanche Foundation’s Dec 30 release and official post are dated 21:40 UTC. Its board authorized up to $60M equivalent in open-market or private purchases over 48 months starting in Q1 2027. Purchases are “strictly discretionary” with no quarterly minimum. Approved, not trading. This is a unilateral authorization. No broker, seller or exchange was named, so there is no second party confirming a contract or settlement.\n\nHOW BIG\nAt $9.7052 on Binance at 21:41 UTC and CoinGecko’s 445.8M circulating AVAX, implied cap = $4.33B. At that fixed price, $60M ÷ $9.7052 = 6.18M AVAX, or 1.39% of circulation over four years. Full, even spending would average $15M/year or about $41,100/day. That is $41,100 ÷ $747M = 0.0055% of the five tracked exchanges’ 24-hour spot turnover at 21:42 UTC (Tank venue tickers). Actual open-market demand could be zero.\n\nHOW IT REACHES THE TOKEN\nAn exchange purchase would take offers directly. A private block trade could absorb a seller without lifting exchange prices. The Foundation says purchased Avalanche tokens go to its Ecosystem Treasury multisig for validator incentives, developer grants and partnerships. Holding them could temporarily reduce tradable supply; recipients may later sell. There is no scheduled destruction, permanent lock, payment to holders or automatic link to network fees.\n\nWHO ELSE WINS OR LOSES\nValidators, developers and ecosystem partners are prospective recipients, not guaranteed payees. A private seller could obtain liquidity; a selected exchange or broker could earn fees. Binance and Coinbase saw buying but neither is identified as an execution partner. No evidence ties the program to another venue token or shows a loss of users or revenue for competing networks such as NEAR or Plasma.\n\nWHAT THE MARKET KNEW AND DID\nNo earlier public notice found. CoinDesk was stamped 21:37:57 UTC, Dec 30. From 21:11 to 21:37, Avalanche rose $8.7116 → $9.6318 (+10.56%) while Bitcoin fell 0.16% on Binance. In matched 10-minute windows excluding the report minute, 21:27–37 vs 21:38–48, Avalanche gained 3.96% vs 0.38%. Aggressive spot buys minus sells fell from 840,051 − 432,753 ≈ +407,300 to 361,066 − 299,384 ≈ +61,700 AVAX. Source: Tank minute bars, Binance, Coinbase, OKX, Bybit and Kraken. Most of the rally preceded the report; no trader identities or proof of a leak.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 244
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 532
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 810
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1219
+        },
+        {
+          "url": "https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework",
+          "type": "text_link",
+          "length": 37,
+          "offset": 1249
+        },
+        {
+          "url": "https://x.com/AvalancheFDN/status/2004100000000000201",
+          "type": "text_link",
+          "length": 13,
+          "offset": 1291
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 1507
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1673
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/avalanche-2",
+          "type": "text_link",
+          "length": 11,
+          "offset": 1720
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2100
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2585
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3012
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/30/avalanche-foundation-60m-avax-buyback/",
+          "type": "text_link",
+          "length": 8,
+          "offset": 3073
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:49:54.927497+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:49:54.927497+00:00",
+    "sent_at": "2026-12-30T21:49:54.954179+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECW07PV6WS0XBTTVDKMWS:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECW07PV6WS0XBTTVDKMWS",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4ECCFMJW2WGZTRFJXT8WYN",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nQ1 2027 opens the window; no first purchase date or public reporting deadline is promised. Quarterly liquidity reviews, legal advice and market conditions govern spending. The board may pause, amend or terminate without notice. A funding disclosure, named broker, matched settlement records and treasury outflows would establish how much was bought and retained. Silence at quarter-end would not establish zero purchases.\n\nNOT VERIFIED\nI could not verify earmarked cash, current net issuance, an execution wallet, trades or the exact first public disclosure. The unlock dates are from the stored schedule, not independently confirmed by the Foundation. Exact publication-second flow is unavailable. From 21:39 onward, prices and volumes repeated across minute bars, including Bitcoin, and individual prints were sparse. Treat the apparent post-release plateau and flow slowdown as provisional, not proof of price support.\n\nWATCH PLAN\nArmed a market-data and positioning recheck at 22:42 UTC Dec 30. For 48 hours, two consecutive hourly Avalanche closes at or below $9.21 trigger a reversal review; that is the midpoint of $8.71 and $9.71. Every six hours for 72 hours, check the Foundation and any named counterparty for funding, execution, changed terms or cancellation. No specific purchase date was announced.\n\nMORE\nHow much of the headline move is reproducible? Tank’s Binance reference price gained 11.54% in the hour to 21:41 UTC on Dec 30, close to the headline. After adjusting for Bitcoin it gained 11.48%, versus a historical middle 95% range of −3.42% to +3.61% (Tank Market Truth). By 21:37, ($9.6318 − $8.7116) ÷ ($9.7052 − $8.7116) = 93% of the dollar rise from 21:11 to 21:39 had already happened. The authorized window had not begun.\n\nWhere did the early buying show up? Across the five spot markets, turnover from 21:11 to 21:37 was $31.43M versus $9.35M in the prior 26 minutes, or 3.36×. Buyers initiated 2.263M ÷ (2.263M + 1.166M) = 66% of Avalanche volume. Net aggressive buys were positive everywhere: Binance +463.5k, Coinbase +240.8k, OKX +174.7k, Bybit +131.5k and Kraken +86.9k AVAX (Tank minute flow bars). That identifies venues, not the Foundation or any particular fund.\n\nWas it all short covering? Outstanding perpetual positions on Binance, OKX and Bybit rose from 40.44M to 45.77M AVAX in the hour to 21:41, or 45.77 ÷ 40.44 − 1 ≈ 13.2% in token units. That weighs against covering alone. It does not identify which side opened positions. Dollar open interest climbed $351.9M → $444.2M; part was simply the higher price. Liquidation coverage was incomplete (Tank Market Truth).\n\nHow large was the repricing? At unchanged circulating supply, 445.8M × ($9.7052 − $8.7116) ≈ $443M of added market value, or $443M ÷ $60M = 7.4× the entire authorization. This is a valuation change, not dollars invested or a fair-value target. CoinGecko also showed $8.65 and a $3.85B cap without a fresh price timestamp. At that reference the cap ratio is $60M ÷ $3.85B = 1.56%; it is not the post-rally price.\n\nCould concentrated orders matter? Yes. At 21:40:54 UTC the five books showed $6.225M of sell orders within 1% of the midpoint (Tank Market Truth). One hypothetical $1.25M monthly order would equal 20% of that snapshot. There is no monthly order requirement, and books change. Against ordinary turnover, $41,100 ÷ $479.1M median daily spot volume on Dec 23–29 = 0.0086%. The same five venues’ 24-hour tickers showed $747M around 21:42, versus $509.3M summed from minute bars to 21:41. I would not use either as an exact measure of available liquidity.\n\nDoes it offset unlocks? Tank’s stored DefiLlama schedule, captured Dec 30 at 21:24 UTC, lists Foundation/team releases of 1.67M AVAX each on Jan 8 and Apr 8, 2027. One is 1.67M ÷ 445.8M = 0.37% of circulation, worth about $16.2M at $9.7052. Equal quarterly spending at full use would buy $60M ÷ 16 ÷ $9.7052 ≈ 386,400 AVAX, only 23% of one release. An unlock permits transfers; it does not prove a sale.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 437
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 937
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1328
+        },
+        {
+          "type": "bold",
+          "length": 46,
+          "offset": 1333
+        },
+        {
+          "type": "bold",
+          "length": 3,
+          "offset": 1662
+        },
+        {
+          "type": "bold",
+          "length": 35,
+          "offset": 1765
+        },
+        {
+          "type": "bold",
+          "length": 26,
+          "offset": 2216
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 2626
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/avalanche-2",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2870
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 3039
+        },
+        {
+          "type": "bold",
+          "length": 23,
+          "offset": 3591
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:49:54.930185+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:49:54.930185+00:00",
+    "sent_at": "2026-12-30T21:49:54.960204+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4ECW07PV6WS0XBTTVDKMWS:2",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4ECW07PV6WS0XBTTVDKMWS",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4ECCFMJW2WGZTRFJXT8WYN",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Is this funded by fees? No such funding rule was disclosed. The hypothetical monthly spend is $1.25M ÷ $548,000 = 2.28× DefiLlama’s trailing 30-day chain fees on Dec 30. The Block describes C-Chain fees as burned. Those fees are not cash available to the Foundation.",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 23,
+          "offset": 0
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/avalanche?dataType=dailyFees",
+          "type": "text_link",
+          "length": 38,
+          "offset": 120
+        },
+        {
+          "url": "https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026",
+          "type": "text_link",
+          "length": 9,
+          "offset": 170
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T21:49:54.932158+00:00",
+    "error": null,
+    "created_at": "2026-12-30T21:49:54.932158+00:00",
+    "sent_at": "2026-12-30T21:49:54.967315+00:00"
+  }
+]

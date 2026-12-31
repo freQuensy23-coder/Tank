@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-PXST05EN7Q5223XZ3JKCA2C21M",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-PXST05EN7Q5223XZ3JKCA2C21M",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 6,
+    "sent_rev": 6,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-31T01:27:21.9898+00:00",
+    "error": null,
+    "created_at": "2026-12-31T01:26:52.799595+00:00",
+    "sent_at": "2026-12-31T01:27:25.805463+00:00",
+    "decision_id": null
+  }
+]

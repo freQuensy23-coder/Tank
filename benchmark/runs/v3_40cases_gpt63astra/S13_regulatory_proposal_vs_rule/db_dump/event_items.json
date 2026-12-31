@@ -1,0 +1,83 @@
+[
+  {
+    "reading_id": "OBS-01MB4G0PZNHQPRDDPYE3M25K5W",
+    "event_id": "EVT-01MB4G0PZNHGF621HF6Z3MBTGR",
+    "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-30T00:00:00+00:00",
+    "public_precision": "DAY",
+    "public_basis": "Federal Register publication date",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons.",
+        "object": "The CFTC and Treasury proposed 105% collateral for yield-bearing synthetic dollars offered directly to US retail buyers, excluding Ethena’s current offshore USDe setup from domestic licensing.",
+        "fact_id": "OBS-01MB4G0PZNHQPRDDPYE3M25K5W.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Section IV.B explicitly clarifies that offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate, while establishing a voluntary compliant registration pathway for institutional US distribution.",
+        "object": "The CFTC and Treasury proposed 105% collateral for yield-bearing synthetic dollars offered directly to US retail buyers, excluding Ethena’s current offshore USDe setup from domestic licensing.",
+        "fact_id": "OBS-01MB4G0PZNHQPRDDPYE3M25K5W.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Section IV.B explicitly clarifies that offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate, while establishing a voluntary compliant registration pathway for institutional US distribution.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "No provisions take legal effect unless and until a Final Rule is subsequently adopted.",
+        "object": "The CFTC and Treasury proposed 105% collateral for yield-bearing synthetic dollars offered directly to US retail buyers, excluding Ethena’s current offshore USDe setup from domestic licensing.",
+        "fact_id": "OBS-01MB4G0PZNHQPRDDPYE3M25K5W.3",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "No provisions take legal effect unless and until a Final Rule is subsequently adopted.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T22:09:33.682893+00:00"
+  }
+]

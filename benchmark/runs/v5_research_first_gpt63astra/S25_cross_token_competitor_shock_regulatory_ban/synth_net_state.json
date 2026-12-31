@@ -1,0 +1,52 @@
+{
+  "phase": 1,
+  "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:21:42Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>В очереди к агенту</b>\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.sec.gov/newsroom/press-releases/2026-248\">SEC · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.sec.gov/newsroom/press-releases/2026-248\\\">SEC · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:22:03Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.sec.gov/newsroom/press-releases/2026-248\">SEC · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает решения агента</b>\\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.sec.gov/newsroom/press-releases/2026-248\\\">SEC · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-31T01:24:04Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910112,
+      "message_id": 5002,
+      "text": "The SEC obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy synthetic dollar. It argues that blocking US users from minting isn’t enough if they can still buy through DeFi pools. Ethena also earns part of its staking yield by holding crypto and selling futures against it. The order doesn’t name Ethena, and whether the SEC will pursue it is unknown.\n\nReassess leveraged positions in Ethena (ENA) now, especially if you’re counting on buybacks. Restrictions could slow growth: Ethena reported about $5 billion of USDe in December, below the $7.5 billion 14-day average needed to start buybacks. Ethena’s ENA already fell 7.9% on Binance in the 15 minutes to 01:22 UTC on Dec 31.\n\n<a href=\"https://www.sec.gov/newsroom/press-releases/2026-248\">Source</a>",
+      "raw_body": "{\"chat_id\":-1002384910112,\"text\":\"The SEC obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy synthetic dollar. It argues that blocking US users from minting isn’t enough if they can still buy through DeFi pools. Ethena also earns part of its staking yield by holding crypto and selling futures against it. The order doesn’t name Ethena, and whether the SEC will pursue it is unknown.\\n\\nReassess leveraged positions in Ethena (ENA) now, especially if you’re counting on buybacks. Restrictions could slow growth: Ethena reported about $5 billion of USDe in December, below the $7.5 billion 14-day average needed to start buybacks. Ethena’s ENA already fell 7.9% on Binance in the 15 minutes to 01:22 UTC on Dec 31.\\n\\n<a href=\\\"https://www.sec.gov/newsroom/press-releases/2026-248\\\">Source</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-31T01:24:04Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> ожидает отправки\n<b>Причина:</b> The SEC’s Dec 31 release confirms a new injunction and asset freeze, not just the scrutiny anticipated on Dec 26 (https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/). The SEC’s theory overlaps with Ethena’s yield model, giving ENA holders reason to reassess leveraged positions and growth-dependent buybacks; Ondo’s OUSG is explicitly excluded.\n\n<a href=\"https://www.sec.gov/newsroom/press-releases/2026-248\">SEC · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> ожидает отправки\\n<b>Причина:</b> The SEC’s Dec 31 release confirms a new injunction and asset freeze, not just the scrutiny anticipated on Dec 26 (https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/). The SEC’s theory overlaps with Ethena’s yield model, giving ENA holders reason to reassess leveraged positions and growth-dependent buybacks; Ondo’s OUSG is explicitly excluded.\\n\\n<a href=\\\"https://www.sec.gov/newsroom/press-releases/2026-248\\\">SEC · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-31T01:24:09Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: отправлено в Alerts</b>\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> решение принято\n<b>Alerts:</b> доставлено\n<b>Причина:</b> The SEC’s Dec 31 release confirms a new injunction and asset freeze, not just the scrutiny anticipated on Dec 26 (https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/). The SEC’s theory overlaps with Ethena’s yield model, giving ENA holders reason to reassess leveraged positions and growth-dependent buybacks; Ondo’s OUSG is explicitly excluded.\n\n<a href=\"https://www.sec.gov/newsroom/press-releases/2026-248\">SEC · источник</a>\n<a href=\"https://t.me/c/2384910112/5002\">Сообщение в Alerts</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: отправлено в Alerts</b>\\n<b>SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)</b>\\nDecember 31, 2026 01:18 UTC FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 31, 2026: The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield toke…\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> доставлено\\n<b>Причина:</b> The SEC’s Dec 31 release confirms a new injunction and asset freeze, not just the scrutiny anticipated on Dec 26 (https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/). The SEC’s theory overlaps with Ethena’s yield model, giving ENA holders reason to reassess leveraged positions and growth-dependent buybacks; Ondo’s OUSG is explicitly excluded.\\n\\n<a href=\\\"https://www.sec.gov/newsroom/press-releases/2026-248\\\">SEC · источник</a>\\n<a href=\\\"https://t.me/c/2384910112/5002\\\">Сообщение в Alerts</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

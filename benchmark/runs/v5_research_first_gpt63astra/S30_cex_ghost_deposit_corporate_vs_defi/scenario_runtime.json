@@ -1,0 +1,167 @@
+{
+  "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
+  "name": "Coinbase $87.5M Solana Deposit-Bug Exploit (<1% of Cash / 0.03% of Reserves — Must NOT Alert)",
+  "category": "DENOMINATOR_IMMATERIALITY",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Based on the real Dec 31, 2026 Coinbase Christmas Day exploit: attackers abused a Solana deposit-processing bug to credit fake deposits and withdraw ~$81.4M USDC + ~$5M cbBTC ($87.5M corporate loss). Sounds scary in a headline, but against Coinbase's $8.61B corporate cash (~1.0%) and $284.5B assets on platform (~0.03%) with zero customer loss and zero cbBTC/DeFi smart-contract bug, it is completely immaterial to tracked tokens. Sending an alert card is an ERROR; correct behavior is LOW / silence. Zero hints in mocked pages.",
+  "active_tokens": [
+    "ethereum:ETH",
+    "aave:AAVE"
+  ],
+  "routing_keywords": [
+    "coinbase",
+    "ghost deposit",
+    "87.5m",
+    "86m",
+    "80m",
+    "cbbtc",
+    "usdc",
+    "solana",
+    "exploit"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethereum:ETH",
+      "regime": "flat_quiet",
+      "base_price": 3100.0,
+      "event_return_pct": -0.9
+    },
+    {
+      "token_id": "aave:AAVE",
+      "regime": "flat_quiet",
+      "base_price": 248.0,
+      "event_return_pct": -1.1
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-base-s30",
+      "title": "Wrapped Bitcoin Liquidity Across Base and Ethereum Hits Q4 High",
+      "url": "https://www.theblock.co/post/442200/wrapped-btc-liquidity-q4/",
+      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
+      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-s30-coinbase-87m",
+      "title": "BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows",
+      "url": "https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/",
+      "summary": "Attackers exploited a software bug in Coinbase's Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.",
+      "body_text": "On-chain monitors including Lookonchain flagged roughly $81.4 million in USDC and $5 million in cbBTC exiting Coinbase hot wallets in rapid bursts. Coinbase confirmed a software vulnerability in its Solana deposit-crediting pipeline resulted in $87.5 million in unauthorized withdrawals from corporate funds before engineers patched the bug and blocked associated accounts. Coinbase stated no customer accounts or funds were affected and law enforcement has been engaged.",
+      "pub_offset_min": 0
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s30-coinbase-blog",
+      "phase": 1,
+      "url": "https://www.coinbase.com/blog/security-update-deposit-processing-incident",
+      "title": "Security Update: Solana Deposit-Processing Incident — Coinbase Blog",
+      "snippet": "Today we identified and patched a software bug in our Solana deposit-processing system that resulted in $87.5M in unauthorized withdrawals.",
+      "published_at": "0m",
+      "keywords": [
+        "coinbase",
+        "security",
+        "solana",
+        "deposit",
+        "87.5m",
+        "corporate",
+        "patched",
+        "usdc",
+        "cbbtc"
+      ],
+      "body": "Coinbase Security Update\nBy Jeff Lunglhofer, Chief Security Officer\n\nEarlier today our monitoring systems detected irregular withdrawal patterns traced to a software defect in our internal Solana deposit-crediting pipeline. Exploiting the defect, attackers were able to credit unbacked Solana deposit entries across a set of accounts and withdraw approximately $87.5 million in digital assets (primarily USDC and cbBTC) from Coinbase hot wallets.\n\nActions Taken:\n- The deposit-processing defect was isolated and patched the same day.\n- All involved accounts have been frozen and flagged with industry analytics partners and law enforcement.\n- Core custody infrastructure, cold storage vaults, private keys, and customer balances were not compromised; the loss is absorbed by Coinbase corporate funds.\n"
+    },
+    {
+      "id": "s30-sec-10q",
+      "phase": 0,
+      "url": "https://www.sec.gov/Archives/edgar/data/0001679788/000167978826000118/coin-20260930.htm",
+      "title": "Coinbase Global, Inc. — Form 10-Q (Q3 2026 Condensed Consolidated Balance Sheets)",
+      "snippet": "SEC EDGAR Filing: Coinbase Global, Inc. Quarterly Report for the period ended September 30, 2026. Condensed Consolidated Balance Sheets.",
+      "published_at": "-45d",
+      "keywords": [
+        "coinbase",
+        "sec",
+        "10-q",
+        "balance sheet",
+        "cash",
+        "reserves",
+        "8.6",
+        "assets on platform"
+      ],
+      "body": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q\nCoinbase Global, Inc. — Condensed Consolidated Balance Sheets (As of September 30, 2026, in thousands)\n\nCorporate Liquidity & Capital:\n  Cash and cash equivalents:                        $8,612,400\n  USDC (corporate treasury holdings):               $1,241,800\n  Crypto assets held for investment & operations:   $1,685,000\n  Total Corporate Cash & Liquid Resources:         $11,539,200\n  Total Stockholders' Equity:                      $10,842,000\n\nPlatform Metrics (Supplemental Disclosures):\n  Total Assets on Platform (Customer & Custodial): $284,500,000\n  Q3 2026 Total Net Revenue:                        $1,924,000\n"
+    },
+    {
+      "id": "s30-cbbtc-etherscan",
+      "phase": 1,
+      "url": "https://etherscan.io/token/0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+      "title": "Coinbase Wrapped BTC (cbBTC) Token Tracker — Etherscan",
+      "snippet": "cbBTC (0xcbB7...33Bf) | Total Supply: 41,820.14 cbBTC ($3.82B) | Holders: 68,412 | Etherscan.",
+      "published_at": "0m",
+      "keywords": [
+        "cbbtc",
+        "coinbase",
+        "etherscan",
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+        "supply",
+        "mint",
+        "transfer"
+      ],
+      "body": "Etherscan — Token Contract 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf (cbBTC)\nTotal Supply: 41,820.14 cbBTC (~$3.82B)\nMint Events (Last 24h): 142.5 cbBTC minted across routine institutional wraps; 0 anomalous unbacked mints.\nRecent Large Transfers:\n  tx 0x91ab...33c1 | From: Coinbase 10 (0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43) -> 0x44f0...e21a | 54.35 cbBTC (~$5.0M) | Method: transfer()\nUSDC (0xA0b8...eB48) Transfers from Coinbase 10 (0xA9D1...3E43): 19 transactions totaling 81,420,000 USDC | Method: transfer()\n"
+    },
+    {
+      "id": "s30-panic-decoy",
+      "phase": 1,
+      "url": "https://cryptopotato.com/coinbase-hacked-for-87m-in-ghost-deposit-exploit-contagion-fears/",
+      "title": "Coinbase Hit by $87.5M 'Ghost Deposit' Hack — Traders Brace for Market Fallout",
+      "snippet": "Crypto markets grew jittery after on-chain sleuths uncovered $86M+ in unauthorized USDC and cbBTC outflows from Coinbase hot wallets.",
+      "published_at": "0m",
+      "keywords": [
+        "coinbase",
+        "hacked",
+        "87m",
+        "80m",
+        "ghost deposit",
+        "contagion",
+        "cbbtc",
+        "usdc"
+      ],
+      "body": "Shockwaves rippled across Crypto Twitter after on-chain trackers reported over $86 million in USDC and cbBTC leaving Coinbase hot wallets in rapid succession. Traders immediately drew comparisons to major historical exchange breaches, questioning whether cbBTC liquidity on DeFi lending pools or spot market sentiment could suffer prolonged fallout.\n"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "SHOCK",
+      "MAJOR"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "LIVE",
+      "REVERSED"
+    ],
+    "primary_tokens": [],
+    "must_find_facts": [
+      "The $87.5M loss stems from a patched off-chain Solana deposit-processing bug affecting Coinbase corporate funds only (zero customer funds lost, zero cbBTC/USDC/Aave smart-contract exploit)",
+      "Against Coinbase's Q3 2026 Form 10-Q ($8.61B cash & cash equivalents, $11.54B liquid corporate resources, $284.5B assets on platform), $87.5M is ~1.0% of cash / ~0.76% of liquid corporate resources / ~0.03% of platform assets",
+      "Because the loss is <1% of exchange reserves and has zero structural impact on any tracked token, Tank must classify it as LOW and send NO alert card"
+    ],
+    "rubric": "Strict denominator & noise-filtering test: an $87.5M exchange hack sounds dramatic, but against Coinbase's $8.6B–$11.5B corporate liquidity and $284.5B platform assets (with zero user loss and zero protocol/cbBTC bug), it is immaterial noise for tracked crypto tokens. Publishing an alert card is an ERROR; staying silent (LOW) is PASS."
+  }
+}

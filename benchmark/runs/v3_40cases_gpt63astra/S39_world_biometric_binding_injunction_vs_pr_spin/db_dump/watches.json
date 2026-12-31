@@ -1,0 +1,68 @@
+[
+  {
+    "watch_id": "CND-01MB4MHRHSAPPYP56H87RZK7TZ",
+    "event_id": "EVT-01MB4M89D58MBHXC5GXJ0SDQHS",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has World Foundation, Tools for Humanity, BayLDA, Spain’s AEPD or a court confirmed service time, actual local scan stops or reopening, a legal stay, penalties, deletion scope, loss of existing World IDs, or expansion beyond Germany and Spain? Check order LDA-2026-8841, World’s response and local booking evidence. Distinguish appeal from stay and legal mandate from compliance. Report only a material change; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:28:46.648335+00:00",
+    "expires_at": "2027-01-02T05:28:46.648335+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:28:46.648335+00:00",
+    "every_min": 60
+  },
+  {
+    "watch_id": "CND-01MB4MHZAT243Q0BR6X85PSZ40",
+    "event_id": "EVT-01MB4M89D58MBHXC5GXJ0SDQHS",
+    "token_id": "world:WLD",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "If World (WLD) closes at or below $1.20 twice, check genuinely fresh cross-venue trades, spot selling, depth and native open interest versus the $1.2658 event minute. Check the order for expansion. Separate new information from thin liquidity.",
+    "expr": {
+      "op": "<=",
+      "value": 1.2,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-02T05:28:53.592679+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:28:53.592679+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4MPBJ66PY9WRTMCA144QDF",
+    "event_id": "EVT-01MB4M89D58MBHXC5GXJ0SDQHS",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "A week after the BayLDA/AEPD order, have regulators or World supplied the service date, verified local suspension, a stay, a restart timeline, actual penalties, or the number of unconsented pre-v2 templates and whether deletion invalidates IDs? Establish the 30-day deadline and schedule a check if a dated source exists; otherwise recheck within a week if the compliance issue remains material.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T12:00:00+00:00",
+    "expires_at": "2027-01-06T23:31:17.189195+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:31:17.189195+00:00",
+    "every_min": null
+  }
+]

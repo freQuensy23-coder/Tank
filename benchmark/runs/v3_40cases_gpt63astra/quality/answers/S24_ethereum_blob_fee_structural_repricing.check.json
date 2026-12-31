@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Hold ETH; do not chase the rally.",
+   "without_it": "Hold ETH; do not chase the rally.",
+   "decides": false,
+   "why": "The script excludes 24 overlapping prior windows. The 22:13–22:38 gain of about 4.87% disproves the stated 2.60% prior high. The latest gain may still be the largest, and the correction does not change the ETH trade."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "d3784625b0dd8add"
+}

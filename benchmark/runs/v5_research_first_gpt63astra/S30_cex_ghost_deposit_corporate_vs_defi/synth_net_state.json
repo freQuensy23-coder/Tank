@@ -1,0 +1,25 @@
+{
+  "phase": 1,
+  "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-31T01:02:23Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-31T01:02:52Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Решение: не отправлено</b>\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> решение принято\n<b>Alerts:</b> не отправлено\n<b>Причина:</b> No clear reason for holders to move funds: Coinbase says it patched its internal deposit bug, customer balances and custody were unaffected, and it will absorb the $87.5M loss against $11.54B in liquid resources reported Sept 30. The cbBTC outflow was a transfer of existing tokens, not evidence of a reserve shortfall.\n\n<a href=\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Решение: не отправлено</b>\\n<b>BREAKING: Coinbase Suffers $87.5M Exploit via Solana Deposit-Processing Bug; Trackers Flag $81.4M USDC and $5M cbBTC Outflows</b>\\nAttackers exploited a software bug in Coinbase&#x27;s Solana deposit-processing pipeline to credit fake deposits and withdraw ~$81.4M in USDC and $5M in cbBTC before the flaw was patched.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> решение принято\\n<b>Alerts:</b> не отправлено\\n<b>Причина:</b> No clear reason for holders to move funds: Coinbase says it patched its internal deposit bug, customer balances and custody were unaffected, and it will absorb the $87.5M loss against $11.54B in liquid resources reported Sept 30. The cbBTC outflow was a transfer of existing tokens, not evidence of a reserve shortfall.\\n\\n<a href=\\\"https://www.theblock.co/post/442301/coinbase-87m-solana-deposit-bug-exploit/\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

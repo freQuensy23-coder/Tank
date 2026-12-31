@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S40_layerzero_oapp_pause_misreported_as_protocol_hack",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 776.1,
+  "llm_requests": 70,
+  "input_tokens": 4820247,
+  "output_tokens": 14819,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 3,
+  "sandbox_requests": 18,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-30T23:39:45.867345+00:00",
+  "warning": null,
+  "error": null
+}

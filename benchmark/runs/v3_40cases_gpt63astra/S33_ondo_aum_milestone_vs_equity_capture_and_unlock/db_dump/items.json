@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://ondo.finance/blog/q4-institutional-recap",
+    "body": null,
+    "feed": "https://ondo.finance/blog",
+    "meta": {
+      "author": "Ondo Finance",
+      "published_reason": "INCOMPLETE",
+      "monitored_accounts": [],
+      "author_organization": "Ondo Finance"
+    },
+    "route": null,
+    "title": "Ondo Global Markets Q4 Institutional Recap",
+    "status": "BASELINE",
+    "item_id": "ITM-PWRSGZDRGW3K7VSYPM4Y1DHMC8",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 1,
+    "relevance": null,
+    "scored_at": null,
+    "source_id": "S16",
+    "session_id": null,
+    "external_id": "https://ondo.finance/blog/q4-institutional-recap",
+    "observed_at": "2026-12-30T23:08:40.664262+00:00",
+    "content_hash": null,
+    "duplicate_of": null,
+    "published_at": null,
+    "scoring_calls": 0,
+    "next_attempt_at": "2026-12-30T23:08:40.69636+00:00",
+    "scoring_tokens_in": 0,
+    "scoring_tokens_out": 0,
+    "published_precision": null
+  },
+  {
+    "url": "https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum",
+    "body": "Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM December 30, 2026 23:08 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails. Product Structure & Fees: OUSG and USDY are issued and administered by Ondo Finance Inc. (Delaware) and Ondo USDY LLC. Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.",
+    "feed": "https://ondo.finance/blog",
+    "meta": {
+      "author": "Ondo Finance",
+      "monitored_accounts": [],
+      "author_organization": "Ondo Finance"
+    },
+    "route": {
+      "decision": "NEW_SESSION"
+    },
+    "title": "Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM",
+    "status": "DONE",
+    "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG",
+    "outcome": null,
+    "attempts": 0,
+    "priority": 1,
+    "relevance": 1,
+    "scored_at": null,
+    "source_id": "S16",
+    "session_id": "SES-01MB4KD0WZ9CRPS7VTF9ABCACJ",
+    "external_id": "https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum",
+    "observed_at": "2026-12-30T23:08:42.694291+00:00",
+    "content_hash": "d753489d935ffd8a69814843510b7ae65a86816f1a27bb9539f201a259cda854",
+    "duplicate_of": null,
+    "published_at": "2026-12-30T23:08:40+00:00",
+    "scoring_calls": 0,
+    "next_attempt_at": "2026-12-30T23:08:42.740789+00:00",
+    "scoring_tokens_in": 0,
+    "scoring_tokens_out": 0,
+    "published_precision": "EXACT"
+  }
+]

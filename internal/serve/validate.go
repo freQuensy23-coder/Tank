@@ -8,6 +8,10 @@ import (
 )
 
 func Validate(gen *config.Generation) error {
+	return ValidateFor(gen, false)
+}
+
+func ValidateFor(gen *config.Generation, customDelivery bool) error {
 	for _, name := range []string{"sources", "registry", "semantics", "dependency_map", "thresholds"} {
 		if _, err := gen.YAML(name); err != nil {
 			return err
@@ -15,15 +19,20 @@ func Validate(gen *config.Generation) error {
 	}
 	settings := gen.Settings()
 	var missing []string
-	for _, required := range [][2]string{
+	required := [][2]string{
 		{"database_url", settings.DatabaseURL.Reveal()},
 		{"clickhouse_url", settings.ClickHouseURL},
-		{"telegram_token", settings.TelegramToken.Reveal()},
-		{"telegram_alerts_chat", settings.TelegramAlertsChat},
-		{"telegram_ops_chat", settings.TelegramOpsChat},
-	} {
-		if required[1] == "" {
-			missing = append(missing, required[0])
+	}
+	if !customDelivery {
+		required = append(required,
+			[2]string{"telegram_token", settings.TelegramToken.Reveal()},
+			[2]string{"telegram_alerts_chat", settings.TelegramAlertsChat},
+			[2]string{"telegram_ops_chat", settings.TelegramOpsChat},
+		)
+	}
+	for _, req := range required {
+		if req[1] == "" {
+			missing = append(missing, req[0])
 		}
 	}
 	if len(missing) > 0 {

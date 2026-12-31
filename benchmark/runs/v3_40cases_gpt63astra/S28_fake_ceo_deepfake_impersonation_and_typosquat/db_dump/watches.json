@@ -1,0 +1,77 @@
+[
+  {
+    "watch_id": "CND-01MB4JW95KXX1FFQS3KYJGP998",
+    "event_id": "EVT-01MB4JPCNBQSMC3QGY0PP198SD",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Hyper Foundation or Hyperliquid explicitly warned, denied or confirmed the migration or an outage? Check @HyperFND, @HyperliquidX, status vs API block progress and Hyperliquid fills, bridge/withdrawals, and verified losses linked to the lookalike's spender. Escalate only a material change; stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:27:00+00:00",
+    "expires_at": "2026-12-31T06:59:34.194665+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:59:34.194665+00:00",
+    "every_min": 20
+  },
+  {
+    "watch_id": "CND-01MB4JWF63P0VS9BH3QJS80B4S",
+    "event_id": "EVT-01MB4JPCNBQSMC3QGY0PP198SD",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Hyperliquid below $22 twice: is there verified bridge or validator stress, loss of bid depth, or another wave of selling?",
+    "expr": {
+      "op": "<",
+      "value": 22,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T06:59:40.352752+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:59:40.352752+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4JWF6F9VZMFDRJM2KVHG1C",
+    "event_id": "EVT-01MB4JPCNBQSMC3QGY0PP198SD",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Hyperliquid back at pre-selling price twice: check for broad spot buying and platform operations before calling a recovery.",
+    "expr": {
+      "op": ">=",
+      "value": 24.27,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T06:59:40.364992+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:59:40.364992+00:00",
+    "every_min": null
+  }
+]

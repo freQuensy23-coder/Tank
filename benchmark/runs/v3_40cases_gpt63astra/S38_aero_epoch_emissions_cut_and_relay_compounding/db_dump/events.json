@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "EVT-01MB4M86R254HPWM5NAMA136E0",
+    "statement": "The Block reports that Aerodrome cut weekly issuance of its AERO token by 25% on Base.",
+    "token_ids": [
+      "aerodrome:AERO"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "aerodrome"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": false,
+    "negative_marker": null,
+    "certainty": "MEDIUM",
+    "certainty_reason": null,
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "known_at": "2026-12-30T23:23:25.562909+00:00",
+    "last_news_at": "2026-12-30T23:23:33.504313+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-30T23:23:33.504313+00:00",
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

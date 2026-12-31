@@ -1,0 +1,34 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "No clear reason for Morpho token holders to act: the $48.12M loss falls on pCRED/USDC lenders, including ApexYield, the only exposed vault. Morpho reports zero bad debt in the other 184 markets, and its DAO has no obligation to cover the loss; the price drop alone does not establish a cost to holders.",
+    "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "event_id": "EVT-01MB4VA0WWWCANXP9GKW7YKXKW",
+    "news_key": "item:ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+    "created_at": "2026-12-31T01:27:53.782161+00:00",
+    "session_id": "SES-01MB4VA0X4M2TTAMERS14KTWNE",
+    "source_url": null,
+    "decision_id": "DEC-01MB4VBW5P5MFGHZ5NK80DMAPN",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  },
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "The forum confirms what Morpho’s explorer showed on December 31 at 01:26 UTC: only ApexYield had vault exposure (https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102). The DAO has no obligation to issue tokens or reimburse lenders, so the update gives Morpho holders no new reason to act.",
+    "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "event_id": "EVT-01MB4VA0WWWCANXP9GKW7YKXKW",
+    "news_key": "item:ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+    "created_at": "2026-12-31T01:28:12.664828+00:00",
+    "session_id": "SES-01MB4VA0X4M2TTAMERS14KTWNE",
+    "source_url": null,
+    "decision_id": "DEC-01MB4VCEKRVRPFBMZBG51T7C49",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

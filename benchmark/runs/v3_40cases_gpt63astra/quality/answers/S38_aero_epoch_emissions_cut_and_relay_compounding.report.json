@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "BaseScan displays “Status: Success,” an epoch 71 rate change from 8.20M to 6.15M AERO/week"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "BaseScan attributes $7.05M of $11.42M (61.7%) to 7.50M AERO locked for four years."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "That is why I would not annualize the record week. Confidence that this changes current Aero issuance is low."
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "Neither Aero nor Dromos Labs showed an announcement in the prior 24 hours. No separate Relay confirmation surfaced. Silence is not a denial."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "At unchanged rates for 52 weeks that’s 106.6M AERO, $100.2M or 13.7% of that float, not guaranteed sales avoided."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Aerodrome’s rules send Base swap fees to veAERO voters, not liquid holders. Relay vaults use their share to buy AERO in Base pools"
+  },
+  "others": {
+   "answer": "yes",
+   "words": "If rewards fall proportionally, Aerodrome liquidity providers receive 25% fewer tokens for unchanged positions."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Buying preceded The Block’s Dec 30, 23:23:23 UTC report. No earlier report surfaced in Tank’s 90-day search."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The immediate question is which contract can mint the token investors hold. A dated Base receipt, authorization and Aero’s deployment map would resolve that"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Potentially important, but not a verified reason to buy Aero. The reported purchases would exceed the new weekly issuance by 1.35M AERO if repeated."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy the headline near $0.997 or take a leveraged position. I’d reconsider a small spot purchase only if Aero identifies"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR A 25% weekly issuance cut would materially change incentives and dilution."
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report explains the supply-flow reversal and why peak fees may not persist, but leaves readers doubting whether the executed emission cut applies to the token they hold.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "5e99535b867f5c47"
+}

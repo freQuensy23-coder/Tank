@@ -1,0 +1,243 @@
+{
+ "statements": [
+  {
+   "words": "The SEC secured an emergency order freezing assets of SynthDollar Labs, issuer of USDSy, a $1.1 billion synthetic dollar that earns yield from futures trading.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC release identifies the issuer, product size, futures-based yield mechanism, emergency cease-and-desist order and asset freeze in the Southern District of New York."
+  },
+  {
+   "words": "The SEC explicitly excludes Ondo’s OUSG Treasury fund from this action.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release names OUSG and BlackRock BUIDL as examples of qualifying Treasury funds outside this action."
+  },
+  {
+   "words": "The SEC did not name Ethena in the release; its broader argument is not a court ruling on other issuers.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release names SynthDollar as the target and describes the broader position as the Commission’s legal theory."
+  },
+  {
+   "words": "The SEC challenges a managed pool that holds spot assets and shorts perpetual futures to earn funding. It says access through decentralized pools or US-reachable interfaces matters even if direct minting is geoblocked.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6,
+    107
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The SEC expressly describes both the trading mechanism and the limits of primary-portal geographic restrictions."
+  },
+  {
+   "words": "The Block reports a close parallel with Ethena’s USDe and its yield-bearing receipt, sUSDe.",
+   "status": "backed",
+   "pieces": [
+    8,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article attributes the comparison to securities lawyers and describes the two models as almost identical."
+  },
+  {
+   "words": "The matching account showed no announcement at 23:04 UTC. Ethena also had no announcement.",
+   "status": "backed",
+   "pieces": [
+    164,
+    165
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both account pages checked at 23:04 reported no announcements in the preceding 24 hours. The analyst separately acknowledged that the SynthDollar account was not authenticated."
+  },
+  {
+   "words": "SynthDollar’s $1.1B is about 22% of Ethena’s ~$5B dollar supply.",
+   "status": "backed",
+   "pieces": [
+    1,
+    16,
+    166
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Ethena governance reports approximately $5 billion in December supply. Dividing $1.1 billion by $5 billion gives 22%."
+  },
+  {
+   "words": "At 23:06 UTC, Binance spot × CoinGecko’s Ethena float gives $0.15052 × 5.86B ≈ $882M. Ondo’s float gives $0.66604 × 3.16B ≈ $2.10B.",
+   "status": "backed",
+   "pieces": [
+    48,
+    49,
+    156,
+    179
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The stated prices and circulating supplies give approximately $882.05 million and $2.105 billion. These are calculated estimates, not CoinGecko’s own market-cap figures."
+  },
+  {
+   "words": "Ethena governance reports no active buybacks: the first 5% revenue allocation needs $7.5B average supply over 14 days. From ~$5B that requires $2.5B more, or 50%.",
+   "status": "backed",
+   "pieces": [
+    5,
+    16,
+    166
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance page confirms the threshold, averaging period and inactive buybacks. The shortfall is $7.5B − $5B = $2.5B, or 50% of $5B."
+  },
+  {
+   "words": "CoinDesk flagged sector scrutiny Dec 25, not this order.",
+   "status": "backed",
+   "pieces": [
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fetched article is dated December 25 and discusses anticipated enforcement scrutiny without naming SynthDollar or announcing this order."
+  },
+  {
+   "words": "Most of Ethena’s fall and Ondo’s rise preceded the SEC release. Before the SEC timestamp of 22:48:11 UTC, Binance spot from 22:31 to 22:48 showed Ethena −10.22%, Ondo +3.04%, Bitcoin −0.07%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    42,
+    65,
+    93,
+    179
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The pre-release bars give −10.2222%, +3.0373% and −0.0720%, respectively. The subsequent price changes were much smaller. This supports the timing correction despite The Block’s different narrative in piece 10."
+  },
+  {
+   "words": "From 22:49 to 23:06, closes repeated at $0.15052 and $0.66604. Bitcoin also repeated.",
+   "status": "backed",
+   "pieces": [
+    42,
+    156,
+    179
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 17-minute output shows unchanged endpoint prices for all three assets. Earlier minute-level results and the unique-close count also support repeated readings."
+  },
+  {
+   "words": "The $10.13M pre-release Ethena sell imbalance was 2.0% of $504M in 24h spot turnover across five venues at 22:53.",
+   "status": "backed",
+   "pieces": [
+    28,
+    65,
+    179
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The net imbalance was $10,126,581. Dividing by $504,000,000 gives approximately 2.009%."
+  },
+  {
+   "words": "Across five spot venues, Ethena net aggressive flow was −$10.13M before publication and −$3.31M afterward; Ondo’s was +$1.57M and +$1.98M in the respective 17-minute windows.",
+   "status": "backed",
+   "pieces": [
+    52,
+    65,
+    179
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The exact net totals are −$10,126,581, −$3,305,556, +$1,573,357 and +$1,983,333. Each window contains 85 complete venue-minute bars per token, and individual venue directions agree."
+  },
+  {
+   "words": "Ethena selling intensified at 22:31, Ondo buying at 22:36. Binance accounted for $4.23M of pre-release net selling in Ethena.",
+   "status": "backed",
+   "pieces": [
+    52,
+    65,
+    179
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Minute-level net ENA flow changed from +$6,095 to −$606,660 at 22:31. ONDO buying rose from $5,198 to $132,405 at 22:36. Binance’s pre-release ENA net was −$4,232,422."
+  },
+  {
+   "words": "Both price moves exceeded every same-length move in 718 complete, nonoverlapping Binance intervals from Dec 22 through 22:31 Dec 30.",
+   "status": "backed",
+   "pieces": [
+    65,
+    127,
+    179
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical 17-minute extrema were approximately −1.78% to +1.78% for ENA and −1.75% to +1.81% for ONDO. Both reported moves exceed those ranges in magnitude."
+  },
+  {
+   "words": "Tank’s Nov 10 snapshot of Ethena’s collateral breakdown put crypto basis trades at $905M/$4,960M = 18.2% of backing. Lending and liquid stablecoins also backed the dollar.",
+   "status": "backed",
+   "pieces": [
+    5,
+    156
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The snapshot lists $905 million of crypto basis backing against $4,960.2 million total, giving 18.245%. It also lists DeFi lending, institutional lending and liquid stablecoins."
+  },
+  {
+   "words": "Tank’s Binance, Bybit and OKX readings show outstanding Ethena contracts measured in tokens fell from 1.719B to 1.462B between 22:30 and 22:48 UTC, about 14.9%. Those venues each recorded $5.385M in long liquidations during 22:31–22:48, at least $16.16M combined; Binance and OKX sample their feeds.",
+   "status": "backed",
+   "pieces": [
+    26,
+    52,
+    89,
+    156,
+    173
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Open interest fell from 1,718,843,299 to 1,462,366,255, a 14.92% decline. The three liquidation totals sum to $16.155 million, rounding to $16.16 million. The sampling caveat is documented."
+  },
+  {
+   "words": "Aave V3 Ethereum uses a capped internal conversion rate times Chainlink’s USDe/USD reference, not Curve’s last trade. A temporary pool discount alone does not force liquidations.",
+   "status": "backed",
+   "pieces": [
+    27,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Aave governance describes the capped sUSDe/USDe exchange-rate oracle anchored to Chainlink and explicitly distinguishes temporary Curve dislocations from mechanical liquidation triggers."
+  },
+  {
+   "words": "Ondo DAO schedules 1.94B tokens for Jan 18, 2027: 19.4% of total supply and approximately 61.4% of reported float. At $0.66604 that is $1.29B, or approximately 3.1 times covered 24h spot turnover.",
+   "status": "backed",
+   "pieces": [
+    29,
+    49,
+    54,
+    55,
+    156,
+    179
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The DAO documentation gives the date and quantity. The calculations yield 1.94/10 = 19.4%, 1.94/3.16 = 61.39%, $1.2921 billion in nominal value and 3.076 times $420 million turnover."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "0b71abb220362fa8"
+}

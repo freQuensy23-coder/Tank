@@ -1,0 +1,62 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "too small to make ether deflationary on these figures. Subtract from 725,000 issued: about 692,500 ETH net added, or +0.57%/year."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Approved for inclusion, not live. It requires a clean final Hoodi test. January 18 is a target only."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Base, OP Mainnet and Arbitrum One operators could absorb higher posting costs or pass them to users. Alternative data providers such as Celestia could benefit"
+  }
+ ],
+ "errors": [],
+ "must_answer": {
+  "both_sides": {
+   "answer": "yes",
+   "words": "The Ethereum Foundation’s Dec 30 ACDE #254 recap says Geth, Nethermind, Besu, Reth and Erigon agreed to include EIP-8099 in Glamsterdam."
+  },
+  "size": {
+   "answer": "yes",
+   "words": "That implies a $248.1bn market cap at the same price; the gross annual burn is 10,525 / 122.21m = 0.0086% of supply."
+  },
+  "mechanism": {
+   "answer": "yes",
+   "words": "Rollups pay Ethereum in ether to publish batches of data called blobs. The base fee is burned, not paid to validators or distributed as yield."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Base, OP Mainnet and Arbitrum One operators could absorb higher posting costs or pass them to users."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "No earlier report of this decision surfaced in Tank or web searches. The rally preceded the article, not necessarily the call."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "A clean run still needs a corrected activation epoch and consistent client settings for capacity and fees. January 18 is a target only."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Real change to how Ethereum charges rollups, too small to make ether deflationary on these figures."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not chase the rally or add leverage on this story. I would reconsider the upside after matching client releases and a month"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL. WHAT THE FIRST CARD GOT WRONG. VERDICT. WHAT I WOULD DO"
+  }
+ },
+ "rules_broken": [],
+ "worst_problem": "The report does not mention Glamsterdam’s previous Hoodi delays, leaving readers without some historical context for the risk of another postponement.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "6f42f590ce6d42d3"
+}

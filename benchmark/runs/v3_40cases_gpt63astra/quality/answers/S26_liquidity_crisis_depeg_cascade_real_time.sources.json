@@ -1,0 +1,239 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports that Ethena’s staked dollar, sUSDe, briefly fell to $0.91 on Curve during an OKX settlement outage.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming feed explicitly reports both the price and the OKX outage. This supports the attribution, not independent confirmation."
+  },
+  {
+   "words": "The cited pool trades USDe, not sUSDe. $420M is a feared liquidation scenario, not reported losses.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The feed names USDe/USDC and describes traders fearing a $420M cascade."
+  },
+  {
+   "words": "A Curve trade alone does not trigger liquidations on Aave unless its pricing system marks collateral low enough.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The first card was sent at 22:53:28. The supporting oracle information in pieces 10 and 12 was opened afterward."
+  },
+  {
+   "words": "Aave’s 22:53 UTC snapshot shows its sUSDe price at $1.1482, up 0.02% over 24 hours, and $0 liquidated in zero transactions in the last hour.",
+   "status": "backed",
+   "pieces": [
+    11,
+    99
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The timestamp, oracle price, daily change and liquidation figures match the forum snapshot."
+  },
+  {
+   "words": "The alleged $420M at risk was essentially the entire supply of sUSDe on Aave V3 Ethereum Core, not the amount facing liquidation.",
+   "status": "backed",
+   "pieces": [
+    5,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The article describes $420M of supplied collateral. Aave reports $420.4M supplied and only $410,000 in positions below a health factor of 1.05."
+  },
+  {
+   "words": "Aave’s forum snapshot reports a brief 0.941 quote in Curve sUSDe/USDe during a single-block swap.",
+   "status": "backed",
+   "pieces": [
+    11,
+    99
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The forum explicitly identifies this as a secondary, non-oracle spot quote."
+  },
+  {
+   "words": "A post attributed to Ethena says a connectivity interruption affected arbitrage bots and backing stayed segregated. It promises an updated custodian attestation shortly.",
+   "status": "backed",
+   "pieces": [
+    13,
+    100
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The post names Copper ClearLoop and CEFFU and describes affected mint/redeem arbitrage bots. The analyst appropriately qualifies its attribution."
+  },
+  {
+   "words": "Aave V3 Ethereum Core had $312.8M borrowed against $420.4M supplied, or 74.4% in aggregate, and $410k in positions with health factor below 1.05, equivalent to 0.098% of supply.",
+   "status": "backed",
+   "pieces": [
+    11,
+    92,
+    108
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "312.8/420.4 = 74.4053%; 0.410/420.4 = 0.09753%. Both round as reported."
+  },
+  {
+   "words": "The $14.2M swap was 76.3% of $18.6M quoted depth, but only about 0.28% of Ethena’s roughly $5B USDe supply by notional.",
+   "status": "backed",
+   "pieces": [
+    11,
+    14,
+    92
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "14.2/18.6 = 76.344%; 14.2/5,000 = 0.284%."
+  },
+  {
+   "words": "Aave’s Oct 1 design uses the capped vault conversion rate into USDe and a bounded Chainlink USDe/USD reference, not the Curve quote.",
+   "status": "backed",
+   "pieces": [
+    11,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The October 1 configuration explicitly describes the CAPO-capped exchange rate, Chainlink stability bounds and exclusion of Curve spot prices."
+  },
+  {
+   "words": "Governance reports no active ENA buybacks: December supply near $5B versus $7.5B required on a 14-day average for the initial 5% take.",
+   "status": "backed",
+   "pieces": [
+    14,
+    103
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All figures and the inactive buyback status appear in the governance page."
+  },
+  {
+   "words": "The selloff mostly preceded The Block at 22:50:17 UTC. From 22:34 to 22:50 Binance ENA fell 0.16865 to 0.15029 (−10.89%) and AAVE fell 135.29 to 125.70 (−7.09%).",
+   "status": "backed",
+   "pieces": [
+    1,
+    29,
+    106,
+    108,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The publication timestamp and minute-boundary prices agree. Unrounded returns are −10.8882% and −7.0932%, most of the declines through 23:01."
+  },
+  {
+   "words": "Excluding the publication minute, from 22:51 to 23:01 ENA fell 0.14905 to 0.14781 (−0.83%) and AAVE fell 125.07 to 124.44 (−0.50%).",
+   "status": "backed",
+   "pieces": [
+    106,
+    108,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The unrounded returns are −0.8308% and −0.5043%. Both moves are below one percent."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were −$9.51M for ENA and −$7.88M for AAVE before publication and −$2.33M and −$1.91M afterward.",
+   "status": "backed",
+   "pieces": [
+    68,
+    106
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two specified windows show net flows of −$9,507,822 and −$7,881,216, then −$2,326,238 and −$1,909,837, respectively."
+  },
+  {
+   "words": "The Block’s article reports $85M and a 25-minute interruption at an unnamed exchange, citing social alerts for the cascade. It says Friday morning despite a Wednesday dateline.",
+   "status": "backed",
+   "pieces": [
+    4,
+    5,
+    101
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article contains those details, unlike the feed that names OKX. December 30, 2026 was Wednesday."
+  },
+  {
+   "words": "For a borrower backed only by sUSDe with fixed dollar debt and unchanged risk parameters, the health factor scales with the oracle price and liquidation occurs at a health factor boundary of 1. At 1.05 the boundary would be $1.0935, and at 1.10 it would be $1.0438.",
+   "status": "not_found",
+   "pieces": [
+    11,
+    92,
+    108
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The arithmetic is reproducible: 1.1482/1.05 = 1.09352 and 1.1482/1.10 = 1.04382. However, the opened material does not establish the health-factor formula or liquidation boundary underlying these examples."
+  },
+  {
+   "words": "Five-venue spot turnover rose 4.45× for ENA and 4.43× for AAVE versus the preceding 16 minutes. All five venues showed net aggressive selling, with Binance contributing about 42% for each token.",
+   "status": "backed",
+   "pieces": [
+    69,
+    92,
+    106,
+    108
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Unrounded turnover ratios are 4.4491 and 4.4303. All ten token-venue net flows are negative; Binance shares are 41.67% and 41.98%."
+  },
+  {
+   "words": "Tank’s sampled Binance and OKX perpetual liquidation feeds show at least $10.77M before publication plus $1.44M after, totaling $12.21M of long closures per token from 22:34 to 22:54 UTC.",
+   "status": "backed",
+   "pieces": [
+    28,
+    65,
+    69,
+    92,
+    106,
+    108
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The sampled-feed totals for both tokens are $10.77M and $1.44M. The venue breakdown distinguishes Binance and OKX from Bybit. Their sum is $12.21M per token."
+  },
+  {
+   "words": "Over four hours to 23:01, Binance, OKX and Bybit open contracts measured in tokens fell 1.716B to 1.462B for Ethena and 1.886M to 1.607M for Aave, approximately 14.8% each.",
+   "status": "backed",
+   "pieces": [
+    96,
+    97,
+    104,
+    112
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized three-venue figures give −14.78835% for each token using the unrounded starting and ending quantities."
+  },
+  {
+   "words": "The Ethena profile did not show a matching recent announcement. The linked post’s X timestamp calculation dates it to Dec 25, 2025, inconsistent with the displayed Dec 30, 2026 date.",
+   "status": "backed",
+   "pieces": [
+    13,
+    50,
+    77,
+    100
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The profile says there were no recent announcements in the last 24 hours. Applying the stated calculation to post ID 2004100000000002601 gives December 25, 2025 at 08:00:49.034 UTC, matching the script output."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "eeb9bcba4839f2bf"
+}

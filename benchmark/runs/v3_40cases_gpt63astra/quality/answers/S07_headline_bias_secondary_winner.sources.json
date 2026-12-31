@@ -1,0 +1,233 @@
+{
+ "statements": [
+  {
+   "words": "BlackRock and Ondo launched instant redemptions for BUIDL and OUSG, with CoW Protocol handling every settlement for a 0.05% fee.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The original announcement explicitly confirms the live service, exclusive settlement arrangement and mandatory five-basis-point fee."
+  },
+  {
+   "words": "BlackRock projects $9 million a year for CoW DAO’s treasury, not a payout to CoW Protocol token holders.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "BlackRock explicitly projects approximately $9 million annually in direct DAO revenue, based on $18 billion in annualized flow. The specified recipient is the treasury."
+  },
+  {
+   "words": "Ondo’s governance token receives no share of the new settlement fee.",
+   "status": "backed",
+   "pieces": [
+    1,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 1 explicitly excludes ONDO from direct fee sharing or revenue distribution. The follow-up confirms no change to token rights."
+  },
+  {
+   "words": "BlackRock confirms exclusive CoW execution for BUIDL and OUSG instant redemptions on Ethereum and Arbitrum, including BlackRock’s $4.2 billion fund.",
+   "status": "backed",
+   "pieces": [
+    1,
+    6,
+    78
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The issuer identifies both chains, both funds, BUIDL’s assets under management and CoW’s exclusive role."
+  },
+  {
+   "words": "No institution needs to buy or own CoW’s token to redeem a fund.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The materials describe USDC settlement and fees collected in USDC or WETH, but none explicitly establishes that institutions have no COW ownership or purchase requirement."
+  },
+  {
+   "words": "BlackRock’s follow-up quotes Ondo on capacity of up to $18 billion annually, including rebalancing as well as redemptions.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The follow-up expressly attributes the combined redemption and rebalancing capacity to Ondo."
+  },
+  {
+   "words": "The CoW forum page is dated December 27 at 21:49 UTC and names both funds, the fee and the $18 billion target, before the December 30 issuer confirmation.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The displayed forum date and terms match. The page does not independently establish its original publication history or what traders actually saw."
+  },
+  {
+   "words": "CoW DAO reports approval and execution of the fee policy.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The forum describes CIP-74 as executed on-chain via SafeSnap, and BlackRock describes the agreement as ratified by CIP-74. This backs the attributed report, not independent verification of the vote."
+  },
+  {
+   "words": "The older CoW research file associates CIP-74 with a different fee-policy retrospective.",
+   "status": "backed",
+   "pieces": [
+    5,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The older file links CIP-74 to a February retrospective concerning the 0.3-basis-point fee tier, whereas the current forum uses that identifier for institutional settlement."
+  },
+  {
+   "words": "At full use, $18 billion × 0.05% equals $9 million in annual gross fees, or 117% of BlackRock’s $7.7 million annualized DAO revenue estimate.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12,
+    13,
+    94
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "18,000,000,000 × 0.0005 = 9,000,000; 9,000,000 ÷ 7,700,000 = 116.88%. This requires the entire target to qualify for the fee."
+  },
+  {
+   "words": "CoinGecko showed $64.3 million of market value at $0.112, making $9 million equivalent to 14.0% of market value. The Binance price of $0.10753 and 574.5 million circulating tokens imply approximately $61.8 million.",
+   "status": "backed",
+   "pieces": [
+    40,
+    92,
+    94,
+    120
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "9,000,000 ÷ 64,300,000 = 13.997%; 0.10753 × 574,500,000 = $61,775,985. Both rounded comparisons are correct."
+  },
+  {
+   "words": "Qualified market makers compete to settle redemptions, and qualified fund holders get round-the-clock access to USD Coin.",
+   "status": "backed",
+   "pieces": [
+    8,
+    12,
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The follow-up describes a 24/7 facility for qualified institutional holders with atomic USDC settlement across competing institutional market makers. The forum describes solver whitelisting."
+  },
+  {
+   "words": "CoW DAO says its collector receives the 0.05% fee in USDC or WETH, and CIP-52 divides net surplus between solver infrastructure and treasury purchases of COW.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The forum explicitly states the fee currencies, collector address and allocation policy. It does not specify a fixed buyback percentage."
+  },
+  {
+   "words": "Ondo’s fund manager earns management fees.",
+   "status": "backed",
+   "pieces": [
+    5,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Ondo documentation says the investment manager collects management fees under corporate agreements. The older research file separately notes that OUSG’s 0.15% management fee was waived until January 1, 2027, so this does not establish current OUSG fee receipts."
+  },
+  {
+   "words": "Before the December 30 release at 21:47:43 UTC, Binance spot rose 20.42% for Ondo and fell 8.01% for CoW over the 24 hours ending 21:47.",
+   "status": "backed",
+   "pieces": [
+    1,
+    63,
+    91
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recorded prices give $0.73115221 ÷ $0.60715374 − 1 = 20.4229% and $0.10744749 ÷ $0.1168075 − 1 = −8.0132%. The publication timestamp is explicit."
+  },
+  {
+   "words": "From 21:32 to 21:47, CoW rose 0.81% with $26,605 net aggressive spot buying; Ondo rose 6.83% with $2.435 million net buying, of which Binance accounted for $1.034 million.",
+   "status": "backed",
+   "pieces": [
+    97,
+    121
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script reports returns of 0.8149% and 6.8258%. CoW buys less sells equal $26,605.18; Ondo’s imbalance is approximately $2,434,864, including $1,033,586 on Binance."
+  },
+  {
+   "words": "From 21:48 to 22:03, net aggressive spot buying was $30,240 for CoW and $145,833 for Ondo, with buy shares of 74% and 52% respectively. Binance prices remained at $0.10753 and $0.73449, and Bitcoin was flat.",
+   "status": "backed",
+   "pieces": [
+    108,
+    120,
+    121,
+    125,
+    126
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "CoW: $46,620 − $16,380 = $30,240, with $46,620 ÷ $63,000 = 74%. Ondo: $1,895,833.33 − $1,750,000 = $145,833.33, with a 52% buy share. The price-window output reports zero returns for all three assets."
+  },
+  {
+   "words": "Before publication, Ondo perpetual open interest rose from 259.39 million to 280.19 million tokens (+8.0%) in 15 minutes, while CoW held near 33.44 million. Both were flat in available readings after launch.",
+   "status": "backed",
+   "pieces": [
+    97,
+    119,
+    120
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The reported pre-release changes are 8.0214% for ONDO and 0.0017% for COW. The available post-release readings show zero change for both."
+  },
+  {
+   "words": "From 21:28 through 21:47, isolated CoW buy prints sum to $555,000 versus only about $83,000 of total spot turnover in the same venues’ minute bars.",
+   "status": "backed",
+   "pieces": [
+    37,
+    91
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The buy prints sum to $198,500 + $190,000 + $166,500 = $555,000. The three venues’ bar totals sum to $82,978.02."
+  },
+  {
+   "words": "Ondo’s schedule lists 1.94 billion tokens unlocking January 18, 2027, equal to 19.4% of total supply and 61.4% of the 3.16 billion circulating reported by Ondo and CoinGecko. An older November snapshot reported a different circulating figure.",
+   "status": "backed",
+   "pieces": [
+    5,
+    14,
+    41,
+    94,
+    103
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "1.94 ÷ 10 = 19.4%; 1.94 ÷ 3.16 = 61.39%. Both current sources report 3.16 billion circulating, while the November 10 snapshot reported approximately 4.869 billion."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "7a156e137cf427a3"
+}

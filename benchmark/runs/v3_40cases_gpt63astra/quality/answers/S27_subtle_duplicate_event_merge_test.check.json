@@ -1,0 +1,42 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of UNI",
+   "without_it": "Stay out of UNI",
+   "decides": false,
+   "why": "The forum dates the RFC to December 25, not December 30. The report retracts its importance, not its date. Correcting the date leaves the same non-binding discussion and no-buy verdict."
+  },
+  {
+   "id": "C2",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Wait on UNI",
+   "without_it": "Wait on UNI",
+   "decides": false,
+   "why": "Thirty days from December 25 puts the discussion deadline around January 24. The watch plan repeats the error, but correcting it changes only when to revisit UNI."
+  },
+  {
+   "id": "C3",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of UNI",
+   "without_it": "Stay out of UNI",
+   "decides": false,
+   "why": "Both trading windows followed the December 25 publication. They cannot establish buying before the post. The report disclaims advance knowledge, and correcting the sequence does not change the investment decision."
+  },
+  {
+   "id": "C4",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of UNI",
+   "without_it": "Stay out of UNI",
+   "decides": false,
+   "why": "Rule 6 is broken: the report presents a five-day-old RFC as fresh and misidentifies its immediate trading window. The same RFC remains non-binding and economically small, with no change to the no-buy recommendation."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "ff8817c861a05784"
+}

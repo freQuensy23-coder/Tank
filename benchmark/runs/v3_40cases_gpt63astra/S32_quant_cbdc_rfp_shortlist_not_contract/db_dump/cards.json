@@ -1,0 +1,111 @@
+[
+  {
+    "event_id": "EVT-01MB4KD56KEP3QFHR6DZ7W24F8",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MATERIAL",
+    "token_ids": [
+      "quant:QNT"
+    ],
+    "body": {
+      "text": "MATERIAL · Quant (QNT) · media report\nCoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.\nWhy it matters: A production license could require Quant (QNT) tokens to be locked up, but selection alone does not establish demand for the token.\nNot confirmed: The central banks’ selection notice, scope of work and any requirement to lock Quant (QNT) remain unverified.\nCoinDesk · 30 Dec 23:08 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://www.coindesk.com/business/2026/12/30/qnt-surges-nordic-baltic-cbdc-quant/",
+        "text": "CoinDesk"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MATERIAL",
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "quant"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:Nordic-Baltic Central Bank Consortium"
+          }
+        ],
+        "event_id": "EVT-01MB4KD56KEP3QFHR6DZ7W24F8",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": null,
+        "statement": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "known_to_us_at": "2026-12-30T23:08:38.177102Z",
+        "next_milestone": null,
+        "state_verified": false,
+        "public_at_basis": null,
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "quant:QNT"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "FACT",
+          "quote": "Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.",
+          "object": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+          "fact_id": "OBS-01MB4KD56K571C7FWS6FQCJ369.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Quant's QNT token jumped sharply after a regional central bank interoperability notice named Quant Network among selected technology participants.",
+              "item_id": "ITM-N5TNG8YMXGSQ2JHV1PACNBK5D8"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "The central banks’ selection notice, scope of work and any requirement to lock Quant (QNT) remain unverified."
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "A production license could require Quant (QNT) tokens to be locked up, but selection alone does not establish demand for the token.",
+        "lead": "Check the consortium’s selection notice for a production license requiring Quant (QNT) lockups rather than a test.",
+        "what": "CoinDesk reports that Nordic and Baltic central banks selected Quant Network as one of several firms to help their digital currencies work together for interbank payments.",
+        "carried": [],
+        "unconfirmed": "The central banks’ selection notice, scope of work and any requirement to lock Quant (QNT) remain unverified."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4KCWEB5613M21848N3X3CW",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T23:08:47.236176+00:00",
+    "reviews": []
+  }
+]

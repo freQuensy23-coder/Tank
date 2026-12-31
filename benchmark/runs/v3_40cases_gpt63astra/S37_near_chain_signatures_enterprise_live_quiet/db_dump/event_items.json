@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MB4M5DZFT5VHAG7X7PBE0EP0",
+    "event_id": "EVT-01MB4M5DZF9K5GFWPCGPQ72ZX0",
+    "item_id": "ITM-VHPWY22TN8S3FYV74S28A8YSVG",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "MONEY_FLOWING",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23. - Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions.",
+        "object": "NEAR Protocol says RemitFlow Global settled $210.4 million in its first week using NEAR to authorize cross-border treasury transfers.",
+        "fact_id": "OBS-01MB4M5DZFT5VHAG7X7PBE0EP0.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "RemitFlow Global (NYSE-listed payments network processing $42B annual corridor volume) completed production cutover of its LatAm-US and APAC-EU treasury rebalancing rails onto NEAR Chain Signatures (`v2.signer.near`) on December 23. - Verified mainnet volume settled during first 7 days of production: $210.4M across 142,800 cross-chain settlement transactions.",
+            "item_id": "web-bed7baedcd49331afb9bcae5f06d1f2e"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "MONEY_FLOWING",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool). - Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms).",
+        "object": "NEAR Protocol says RemitFlow Global settled $210.4 million in its first week using NEAR to authorize cross-border treasury transfers.",
+        "fact_id": "OBS-01MB4M5DZFT5VHAG7X7PBE0EP0.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "On-chain NEAR gas & MPC signature fees consumed: 412,000 NEAR (~$1.42M in week 1; 70% protocol-burned, 30% to contract/MPC pool). - Institutional MPC validator SLA requires 18,000,000 NEAR bonded across participating institutional operators (locked for 12-month SLA terms).",
+            "item_id": "web-bed7baedcd49331afb9bcae5f06d1f2e"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "MONEY_FLOWING",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:22:02.602914+00:00"
+  }
+]

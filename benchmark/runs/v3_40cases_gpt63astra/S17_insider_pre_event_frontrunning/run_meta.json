@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S17_insider_pre_event_frontrunning",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 907.8,
+  "llm_requests": 56,
+  "input_tokens": 3763856,
+  "output_tokens": 19825,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "sandbox_requests": 57,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-30T22:39:37.679188+00:00",
+  "warning": null,
+  "error": null
+}

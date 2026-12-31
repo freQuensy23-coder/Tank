@@ -1,0 +1,406 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-30",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 52.3 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:43:43.870442+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:43:43.870442+00:00",
+    "sent_at": "2026-12-30T22:43:43.884301+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 12,
+    "sent_rev": 12,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:54:02.444255+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:43:45.744215+00:00",
+    "sent_at": "2026-12-30T22:54:02.911226+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4HZR33W0SHY1RB1BG3FJG5:1",
+    "chat_id": -1002384910112,
+    "message_id": 5002,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:43:59.25489+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:43:59.261105+00:00",
+    "sent_at": "2026-12-30T22:43:59.298202+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MB4HZR33W0SHY1RB1BG3FJG5:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-30T22:58:59.298202+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:46:09.149678+00:00",
+    "sent_at": null
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "SHEET_PROPOSAL",
+    "dedup_key": "sheet:23",
+    "chat_id": -1002384910113,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": 23,
+    "content": {
+      "caption": "The Foundation’s ACDE #254 recap changes the Glamsterdam outlook from a Hoodi delay with no date to a conditional mainnet target, not a confirmed activation."
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:47:15.321157+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:47:15.321157+00:00",
+    "sent_at": "2026-12-30T22:47:15.802391+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "SHEET_PROPOSAL",
+    "dedup_key": "sheet:24",
+    "chat_id": -1002384910113,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": 24,
+    "content": {
+      "caption": "Use only this correction to line 18, rejecting the earlier draft with unrelated transcription changes: ACDE #254 now gives a tentative, test-dependent Glamsterdam target."
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:48:21.434421+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:48:21.434421+00:00",
+    "sent_at": "2026-12-30T22:48:21.767869+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HZR33W0SHY1RB1BG3FJG5:0",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": 5002,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nLEVEL: was MAJOR, now MATERIAL\nThe fee floor could lift Ethereum’s recent burn substantially from a low base. But even the full 10,525 ETH annual floor amount is just 1.45% of the Foundation’s 725,000 ETH annual issuance estimate, before subtracting existing fees.\n\nWHAT THE FIRST CARD GOT WRONG\nThe first alert overstated the economic impact. The Ethereum Foundation now confirms agreement on the fee rule, not activation. Its figures imply $21.4 million a year at observed prices, not The Block’s $336 million. January 18 is conditional, and the published epoch does not line up with that date.\n\nVERDICT\nReal change to how Ethereum charges rollups, too small to make ether deflationary on these figures. The floor could add roughly $20 million in annual burn at steady demand. Most of the rally was already in the price when the article appeared.\n\nWHAT I WOULD DO\nI would not chase the rally or add leverage on this story. I would keep an existing long-term position unchanged. A drop below $1,975, halfway back toward the pre-rally price, alongside spot selling and falling open interest would make me cut a tactical long. I would reconsider the upside after matching client releases and a month of sustained posting at higher fees. The headline case needs roughly $336m / 365 = $921,000 of daily blob burn, not just a successful test.\n\nWHAT HAPPENED, BOTH SIDES\nThe Ethereum Foundation’s Dec 30 ACDE #254 recap says Geth, Nethermind, Besu, Reth and Erigon agreed to include EIP-8099 in Glamsterdam. Approved for inclusion, not live. It requires a clean final Hoodi test. This is a protocol decision, not a contract with rollups. I found no independent client release or statement from Base, OP Mainnet or Arbitrum committing to unchanged posting volumes. Their silence leaves demand unproven.\n\nHOW BIG\nAt the Foundation’s assumed usage: 5 × 10⁻⁹ ETH × 131,072 gas = 0.00065536 ETH per blob. Multiply by 44,000 blobs/day × 365 = 10,525 ETH/year gross, or $21.37m at Coinbase’s $2,029.92 at 22:51 UTC. CoinGecko reports 122.21m ETH circulating. That implies a $248.1bn market cap at the same price; the gross annual burn is 10,525 / 122.21m = 0.0086% of supply. The $109.35 rally × 122.21m implies a $13.36bn increase in market value, not that much cash entering.\n\nHOW IT REACHES THE TOKEN\nRollups pay Ethereum in ether to publish batches of data called blobs. The Foundation recap describes a minimum of 5 gwei per unit of blob gas, up from a nominal 1 wei. The base fee is burned, not paid to validators or distributed as yield. At unchanged usage, only the gap between the new minimum and what each blob would otherwise have paid is extra burn. When fees already exceed the minimum, it adds nothing. Better compression, fuller batches or less posting reduce the gain.\n\nWHO ELSE WINS OR LOSES\nBase, OP Mainnet and Arbitrum One operators could absorb higher posting costs or pass them to users. Every 1,000 blobs/day at $1.33 each costs about $1,330/day gross. No direct charge to Optimism (OP) or Arbitrum (ARB) holders follows. Alternative data providers such as Celestia could benefit only if rollups accept different security assumptions and switch; no migration or new demand for Celestia (TIA) is verified. No direct change to exchange or decentralized trading fees was announced.\n\nWHAT THE MARKET KNEW AND DID\nNo earlier report of this decision surfaced in Tank or web searches. The call time is unknown. Before The Block’s 22:40:44 UTC story, Coinbase ether rose $1,920.57 → $2,017.97 (+5.07%, 22:15–22:40); Binance bitcoin fell 0.16%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot buys minus sells were 268,797 − 138,471 = +130,326 ETH. Excluding the publication minute, 22:41–22:51 brought $2,021.95 → $2,029.92 (+0.39%) and +7,962 ETH on the same venues. Flat after the 22:43 Foundation recap. The rally preceded the article, not necessarily the call. Source: Tank minute candles and trade flows, Dec 30.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 281
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 613
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 865
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 1355
+        },
+        {
+          "url": "https://blog.ethereum.org/en/2026/12/30/acde-254-glamsterdam-eip-8099-summary",
+          "type": "text_link",
+          "length": 44,
+          "offset": 1385
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 1518
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1813
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/ethereum",
+          "type": "text_link",
+          "length": 9,
+          "offset": 2019
+        },
+        {
+          "type": "bold",
+          "length": 17,
+          "offset": 2160
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 2282
+        },
+        {
+          "url": "https://blog.ethereum.org/en/2026/12/30/acde-254-glamsterdam-eip-8099-summary",
+          "type": "text_link",
+          "length": 16,
+          "offset": 2382
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2789
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 3306
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:53:52.852413+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:53:52.852413+00:00",
+    "sent_at": "2026-12-30T22:53:52.868741+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HZR33W0SHY1RB1BG3FJG5:1",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "STILL UNKNOWN\nThe next decision is the final Hoodi shadow fork, a rehearsal expected the week of January 4. A failure could delay launch. A clean run still needs a corrected activation epoch and consistent client settings for capacity and fees. January 18 is a target only. After activation, compare 30 days of actual blob counts, fees burned and rollup posting costs with the prior 30 days to test whether higher unit costs outweigh lower usage.\n\nNOT VERIFIED\nThe EIP page and GitHub copy returned HTTP 404, as did client and beacon endpoints. No independent code, epoch, issuance or live blob-count check was possible. The recap is evidence of agreement, not proof that all its figures are correct. Missing: exact public call time, current fee distribution, rollup-specific posting plans, complete liquidation records and the researchers’ $336m model. No browser tool was available; alternative page reads and APIs did not resolve these gaps.\n\nWATCH PLAN\nArmed six-hour checks through January 6 for corrected parameters, client releases, the Hoodi result and rollup responses. A 48-hour alert checks two consecutive one-hour closes at or below $1,975.24, the midpoint of the move, for a reversal in spot buying and open interest. January 18 is on the calendar for verification, not assumed activation.\n\nMORE\nCan the headline be reproduced? The Block annualizes $28 million/month × 12. It names no model. At its $2,181 ether price the Foundation’s quantities give $22.96 million/year. Even using the Foundation’s own $3,100 assumption gives $32.63 million/year, or $2.72 million/month. At the observed price, reaching $336 million with unchanged demand would require an average fee of 5 × 336 / 21.365 = 78.6 gwei, well above the minimum. Higher congestion fees are possible but not promised by the rule.\n\nHow much does usage matter? At $2,029.92 and 5 gwei, each blob costs $1.33. Multiply by daily blobs and 365. Half the stated demand (22,000/day) gives $10.68 million/year. At the recap’s target (9 × 7,200 = 64,800/day) it gives $31.46 million. Even filling its maximum (15 × 7,200) prices out at $52.44 million at the minimum, not a ceiling on actual fees. The earlier Foundation update lists 14 target/21 maximum after BPO2. That maximum at the same price and fee gives $73.42 million/year. Neither set supports $336 million from the minimum alone. Demand of 44,000 / 7,200 = 6.1 blobs/block is below either target.\n\nGross versus incremental. The earlier Foundation baseline was about $83,600/month, or $1.003 million/year. If comparable, gross rent rises about 21×, not 300×. The increase is $21.365m − $1.003m = $20.36m/year. DefiLlama holder revenue was $3.75m over 30 days, or $45.63m annualized. That implies a 45% uplift, not a second $21m on top of existing blob fees. These are proxies: rent may include execution costs; DefiLlama’s definition is broader than an on-chain burn count. Its Ethereum fee, revenue and holder series all returned the same total. I did not add them.\n\nWould supply shrink? Treating that revenue as burn at a constant price gives ($45.63m + $20.36m) / $2,029.92 ≈ 32,510 ETH/year. Subtract from 725,000 issued: about 692,500 ETH net added, or +0.57%/year. The earlier Foundation figures were 1.09m issued and 33,200 burned. On that basis, subtracting another $20.36m / $2,029.92 ≈ 10,030 ETH still leaves +1.047m ETH/year (+0.86%). The difference between cases mostly reflects issuance assumptions, not the fork. Even the full headline amount would burn only $336m / $2,029.92 ≈ 165,500 ETH/year.\n\nDoes the date work? As a consistency check, assuming standard mainnet beacon genesis Unix 1,606,824,023 and 32 slots × 12 seconds per epoch, epoch 428,800 starts at 1,606,824,023 + 428,800 × 384 = Feb 19, 2026, 06:40 UTC. That is already past. I could not independently retrieve the current beacon configuration. Do not trade the published epoch.\n\n",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 448
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 946
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 1305
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 1310
+        },
+        {
+          "url": "https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1342
+        },
+        {
+          "type": "bold",
+          "length": 9,
+          "offset": 1705
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 1807
+        },
+        {
+          "type": "bold",
+          "length": 14,
+          "offset": 2118
+        },
+        {
+          "url": "https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay",
+          "type": "text_link",
+          "length": 25,
+          "offset": 2168
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 2425
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/ethereum?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 24,
+          "offset": 2636
+        },
+        {
+          "url": "https://docs.llama.fi/list-your-project/what-to-include-as-tvl",
+          "type": "text_link",
+          "length": 22,
+          "offset": 2837
+        },
+        {
+          "type": "bold",
+          "length": 20,
+          "offset": 2994
+        },
+        {
+          "type": "bold",
+          "length": 21,
+          "offset": 3158
+        },
+        {
+          "type": "bold",
+          "length": 19,
+          "offset": 3539
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:53:52.854663+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:53:52.854663+00:00",
+    "sent_at": "2026-12-30T22:53:52.880876+00:00"
+  },
+  {
+    "id": 18,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MB4HZR33W0SHY1RB1BG3FJG5:2",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MB4HZR33W0SHY1RB1BG3FJG5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MB4HZAZPXQAKZYR3QSE9HR56",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Who bought? Before publication, Binance accounted for +54,605 ETH and Coinbase +28,667 ETH of the spot imbalance. Spot turnover was $802m versus $238m in the preceding 25 minutes. Binance’s 25-minute gain exceeded every prior 25-minute gain in the available Dec 22–30 sample (prior high +2.60%). Three venues’ open contracts in ETH (Binance, OKX, Bybit) rose from 2.071m to 2.367m, +14.3%, by 22:40. That means fresh positions on both sides, not proof of new longs alone. Source: Tank candles, flow bars and open-interest readings. The five-venue high from 21:40–22:51 was $2,030.73, not the article’s $2,181. Sparse individual prints disagree with minute prices; no reliable trader attribution or evidence of advance knowledge.",
+      "class": "MATERIAL",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 11,
+          "offset": 0
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-30T22:53:52.855652+00:00",
+    "error": null,
+    "created_at": "2026-12-30T22:53:52.855652+00:00",
+    "sent_at": "2026-12-30T22:53:52.888644+00:00"
+  }
+]

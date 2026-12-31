@@ -1,0 +1,110 @@
+[
+  {
+    "watch_id": "CND-01MB4HCQFEHD20SVNV0YF4C6XK",
+    "event_id": "EVT-01MB4GYHGEZN0EV8MJHR722P5S",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Coinbase Institutional or Aero disclosed a Prime router address, eligible pools, attributable fills, fee transfers to sAERO, a trading limit or a rollback? Verify Base/Ethereum swaps against locker reward transfers; compare new fees net of displaced Aero trades with $24,500/day. Do not equate aggregate DEX growth with Prime. Stop recurring checks once answered or withdrawn.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-31T00:33:35.981184+00:00",
+    "expires_at": "2027-01-01T22:33:35.981184+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:33:35.981184+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MB4HCWZQ38BR1A8EK9NQBCMT",
+    "event_id": "EVT-01MB4GYHGEZN0EV8MJHR722P5S",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Aerodrome has retraced the last hour of the pre-release rally ($0.66755 at 21:22 UTC). Check whether selling across spot venues or falling open interest drove the move and whether the Prime route changed.",
+    "expr": {
+      "op": "<=",
+      "value": 0.66755,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:33:41.610097+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:33:41.610097+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HD2SFYHKC1X11AWJ4K2C1",
+    "event_id": "EVT-01MB4GYHGEZN0EV8MJHR722P5S",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "One week from launch, do attributed Coinbase Prime swaps through Aero on Base and Ethereum reconcile to additional sAERO distributions of at least $171,500 over seven days ($24,500 × 7), after excluding shifted volume and incentives? Check the first weekly figures, live supply, dilution and capture per staked token. Do not infer Prime use from aggregate revenue.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2027-01-06T22:22:00+00:00",
+    "expires_at": "2027-01-06T22:33:47.567149+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:33:47.567149+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MB4HDC6JA8MHEHT39BVD7XBS",
+    "event_id": "EVT-01MB4GYHGEZN0EV8MJHR722P5S",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Aero clears roughly 5% above the announcement price with spot buying. Verify breadth, Prime usage and leverage before interpreting this as new demand.",
+    "expr": {
+      "all": [
+        {
+          "op": ">=",
+          "value": 0.73942,
+          "metric": "price.close_vs_level",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W15M",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T22:33:57.201003+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T22:33:57.201003+00:00",
+    "every_min": null
+  }
+]

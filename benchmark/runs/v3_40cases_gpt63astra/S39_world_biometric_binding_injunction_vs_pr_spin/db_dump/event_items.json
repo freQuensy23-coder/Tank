@@ -1,0 +1,115 @@
+[
+  {
+    "reading_id": "OBS-01MB4M89D5R1RFWKSHA35WWS91",
+    "event_id": "EVT-01MB4M89D58MBHXC5GXJ0SDQHS",
+    "item_id": "ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8",
+    "link": "ORIGIN",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.",
+        "object": "Bloomberg reports that German and Spanish privacy regulators ordered World to temporarily halt Orb iris scans in both countries within 48 hours.",
+        "fact_id": "OBS-01MB4M89D5R1RFWKSHA35WWS91.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "BayLDA and Spain's AEPD issued a binding interim GDPR enforcement order halting World Orb iris-scanning across Germany and Spain effective within 48 hours.",
+            "item_id": "ITM-QPZ5BH83SPMMF8BBQ9CH4KRRF8"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Neither the order nor its effective time has been verified against a regulator’s statement."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-30T23:23:36.227136+00:00"
+  },
+  {
+    "reading_id": "OBS-01MB4MZAP7CGR8CG9D88MDPMMH",
+    "event_id": "EVT-01MB4M89D58MBHXC5GXJ0SDQHS",
+    "item_id": "ITM-R8E7AQKA4Z2E73NY9D8S140MZM",
+    "link": "STATE_UPDATE",
+    "public_at": null,
+    "public_precision": "UNKNOWN",
+    "public_basis": null,
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Tools for Humanity confirmed it is temporarily pausing Orb verification sites in Germany and Spain while appealing Order LDA-2026-8841.",
+        "object": "World says Tools for Humanity is temporarily pausing Orb identity checks in Germany and Spain while appealing the joint privacy order.",
+        "fact_id": "OBS-01MB4MZAP7CGR8CG9D88MDPMMH.1",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Tools for Humanity confirmed it is temporarily pausing Orb verification sites in Germany and Spain while appealing Order LDA-2026-8841.",
+            "item_id": "web-9d343b248bcb4f49686b6e84117f99e1"
+          }
+        ],
+        "verified": true,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PAUSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Tools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.",
+        "object": "World says Tools for Humanity is temporarily pausing Orb identity checks in Germany and Spain while appealing the joint privacy order.",
+        "fact_id": "OBS-01MB4MZAP7CGR8CG9D88MDPMMH.2",
+        "subject": "",
+        "evidence": [
+          {
+            "quote": "Tools for Humanity confirmed it will temporarily shut down Orb verification centers in Germany and Spain while appealing the joint GDPR order.",
+            "item_id": "ITM-R8E7AQKA4Z2E73NY9D8S140MZM"
+          }
+        ],
+        "verified": false,
+        "predicate": "",
+        "supersedes": [],
+        "state_claim": "PAUSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No confirmation that every site has stopped scanning or that a court has suspended the order."
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "PAUSED",
+        "fact_ids": [
+          "OBS-01MB4MZAP7CGR8CG9D88MDPMMH.1"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      },
+      {
+        "text": "PAUSED",
+        "fact_ids": [
+          "OBS-01MB4MZAP7CGR8CG9D88MDPMMH.2"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-30T23:36:11.204877+00:00"
+  }
+]

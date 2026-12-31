@@ -1,0 +1,109 @@
+[
+  {
+    "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "STRUCTURAL_SHOCK",
+    "token_ids": [
+      "hyperliquid:HYPE"
+    ],
+    "body": {
+      "text": "SHOCK · Hyperliquid (HYPE) · X post\nHyperliquid launched round-the-clock US stock index and G10 currency perpetuals, directing 100% of protocol trading fees from these markets to automated HYPE buybacks.\nWhy it matters: Trading on the new markets can fund recurring purchases of Hyperliquid’s HYPE even when traders use USDC rather than HYPE as collateral.\nNot confirmed: The amount of HIP-7 fees collected and any buybacks already executed with them are unverified.\n@HyperliquidX on X · 30 Dec 21:48 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://x.com/HyperliquidX/status/2004100000000000801",
+        "text": "@HyperliquidX on X"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "SHOCK",
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "hyperliquid"
+          }
+        ],
+        "event_id": "EVT-01MB4EZ3T05TE9GEPAJZM7PYQX",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-30T21:48:00Z",
+        "statement": "Hyperliquid launched round-the-clock US stock index and G10 currency perpetuals, directing 100% of protocol trading fees from these markets to automated HYPE buybacks.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T21:51:02.057342Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": "Hyperliquid’s official launch post on X",
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "hyperliquid:HYPE"
+        ],
+        "certainty_evidence_claims": [
+          "OBS-01MB4EZ3T0NYB0SP57PR9PV1TR.1"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
+          "object": "Hyperliquid launched round-the-clock US stock index and G10 currency perpetuals, directing 100% of protocol trading fees from these markets to automated HYPE buybacks.",
+          "fact_id": "OBS-01MB4EZ3T0NYB0SP57PR9PV1TR.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
+              "item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Trading on the new markets can fund recurring purchases of Hyperliquid’s HYPE even when traders use USDC rather than HYPE as collateral.",
+        "lead": "Trace HIP-7 trading fees into Hyperliquid’s Assistance Fund and check executed HYPE purchases against pre-launch buying.",
+        "what": "Hyperliquid launched round-the-clock US stock index and G10 currency perpetuals, directing 100% of protocol trading fees from these markets to automated HYPE buybacks.",
+        "carried": [],
+        "unconfirmed": "The amount of HIP-7 fees collected and any buybacks already executed with them are unverified."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4EYSE4K03F8PV1VH2GRK4Q",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T21:51:12.739069+00:00",
+    "reviews": []
+  }
+]

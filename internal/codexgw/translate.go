@@ -7,12 +7,21 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const model = "gpt-6.1-sol"
+const defaultModel = "gpt-6.1-sol"
 
 var platformOnly = []string{"max_output_tokens", "temperature", "prompt_cache_retention", "prompt_cache_options"}
 
 func translate(body record.Object) (record.Object, error) {
-	if name, _ := body.Get("model"); name != model {
+	return translateFor(body, defaultModel)
+}
+
+func translateFor(body record.Object, allowedModel string) (record.Object, error) {
+	name, ok := body.Get("model")
+	strName, isStr := name.(string)
+	if !ok || !isStr || strName == "" {
+		return nil, errModel
+	}
+	if allowedModel != "" && strName != allowedModel {
 		return nil, errModel
 	}
 	if stream, given := body.Get("stream"); given {

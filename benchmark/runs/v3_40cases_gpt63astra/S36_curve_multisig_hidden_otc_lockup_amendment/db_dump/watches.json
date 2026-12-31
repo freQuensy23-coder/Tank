@@ -1,0 +1,49 @@
+[
+  {
+    "watch_id": "CND-01MB4M58ERYJHGB8XT0RBAN350",
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Curve, its founder, an identified OTC signatory or Binance confirmed, corrected or denied Schedule C? Check the forum for signed terms and a corrected Ethereum block. Can a canonical Curve CRV receipt now date the reported 20m transfer, or do records show any of the remaining 38m moving? Distinguish custody from sales. Report only decision-changing evidence; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-30T23:51:56.951816+00:00",
+    "expires_at": "2026-12-31T23:21:56.951816+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:21:56.951816+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MB4M5CR64AK88Q8HVYAGT7R4",
+    "event_id": "EVT-01MB4KVGA328ZP4KGFMRXR3NBQ",
+    "token_id": "curve:CRV",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Curve (CRV) at or below $0.4806 for two closes, ~2% below the Binance reference. Check five-venue spot sales, bid depth and the Ethereum receipt before attributing the break.",
+    "expr": {
+      "op": "<=",
+      "value": 0.4806,
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-31T23:22:01.348928+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-30T23:22:01.348928+00:00",
+    "every_min": null
+  }
+]

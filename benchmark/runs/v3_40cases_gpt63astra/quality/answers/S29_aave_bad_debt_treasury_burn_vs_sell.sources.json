@@ -1,0 +1,261 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports that Aave’s DAO approved using up to 39,639 ETH in reserves to cover a shortfall in its Ethereum lending pool.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk's original item explicitly reports authorization for up to 39,639 ETH to close the Ethereum V3 Core WETH deficit."
+  },
+  {
+   "words": "Aave proposal 565 passed with 814,220 of 820,950 votes (99.18%). Aave marks it executed.",
+   "status": "backed",
+   "pieces": [
+    6,
+    87,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "814,220 for plus 6,730 against gives 820,950 total and 99.18% support. The governance page labels the proposal executed."
+  },
+  {
+   "words": "Etherscan shows 39,639 deposit receipts from the treasury to Ethereum V3 Core and zero remaining wrapped-ether deficit.",
+   "status": "backed",
+   "pieces": [
+    7,
+    113
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The transaction page lists 39,639 aEthWETH transferred from the Collector to the Aave V3 Pool and a DeficitCovered event with remainingDeficit=0. This backs the attribution, not independent confirmation of execution."
+  },
+  {
+   "words": "This is internal settlement of April’s Kelp bridge loss. Aave disclosed the amount in May.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The May 4 postmortem identifies the April Kelp bridge compromise and a 39,639 WETH deficit. The proposal and transaction describe clearing that same deficit."
+  },
+  {
+   "words": "Proposal 565 says zero Aave tokens minted, sold or taken from stakers. The transaction page lists no Aave transfers or ether/Aave swaps.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    112,
+    113
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The funding breakdown specifies zero minting, sales or slashing, and the transaction page explicitly reports zero AAVE transfers and ETH/AAVE swaps."
+  },
+  {
+   "words": "The reported draw uses 39,639 ÷ 48,210 = 82.2% of the Collector’s wrapped-ether position.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    15,
+    87
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "39,639 divided by 48,210 is 82.2215%, leaving 8,571 aEthWETH."
+  },
+  {
+   "words": "Neither Kelp nor DeFi United posted confirmation in the last 24 hours.",
+   "status": "backed",
+   "pieces": [
+    67,
+    73,
+    115
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both organizations' X pages state there were no recent announcements in the preceding 24 hours. The evidence is limited to those accounts."
+  },
+  {
+   "words": "At Binance’s Dec 30 21:24 UTC ether price, 39,639 × $2,964.37 ≈ $117.50M at par; $123M implies $3,103 per ether.",
+   "status": "backed",
+   "pieces": [
+    1,
+    59,
+    87
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using the unrounded exchange price of $2,964.3662 gives $117,504,512. Dividing $123 million by 39,639 gives $3,103.00."
+  },
+  {
+   "words": "CoinGecko reports 15M circulating Aave tokens. At Binance’s $240.87 that implies $3.61B, so $117.50M ÷ $3.61B ≈ 3.25%. CoinGecko’s undated $128.50 conflicts with exchange prices.",
+   "status": "backed",
+   "pieces": [
+    23,
+    38,
+    39,
+    87
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fetched CoinGecko response has 15 million circulating tokens and a $128.50 price without an update timestamp. The exchange-based capitalization is approximately $3.613 billion and the draw is 3.252% of it."
+  },
+  {
+   "words": "The draw is also $117.50M ÷ $414M = 28.4% of five venues’ trailing 24-hour spot ticker volume at 21:24, not a sell order.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    13,
+    87
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five ticker volumes total $414 million. The calculated ratio is 28.38%. The recorded reserve transfer is not an exchange sell order."
+  },
+  {
+   "words": "On Dec 30, Binance Aave fell $260.07 → $240.87 (−7.38%) from 21:05 to 21:23 UTC, before CoinDesk at 21:24:03.",
+   "status": "backed",
+   "pieces": [
+    1,
+    39,
+    59,
+    82,
+    86
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The closes of the 21:04 and 21:22 minute bars, corresponding to the stated interval boundaries, give −7.3809%. CoinDesk's publication timestamp is later."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot sales exceeded buys by 49,273 − 13,898 = 35,375 Aave tokens. From 21:25 to 21:35, another 9,946 − 3,315 = 6,631 net sold, price flat.",
+   "status": "backed",
+   "pieces": [
+    63,
+    86,
+    119
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The first interval's unrounded net sales were 35,375.7529 AAVE; the stated figure subtracts rounded components. The second interval shows 6,630.9983 net sales and unchanged opening and closing prices."
+  },
+  {
+   "words": "Aave expects 8,400 wrapped ether from DeFi United in January–March 2027.",
+   "status": "backed",
+   "pieces": [
+    6,
+    112
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance specification describes 8,400 WETH from DeFi United settlement escrow replenishing the Collector over Q1 2027."
+  },
+  {
+   "words": "Both pages cite Ethereum block 24,120,112 for Dec 30. Tank’s Nov 10 on-chain Aave snapshot was already at block 26,385,281.",
+   "status": "backed",
+   "pieces": [
+    5,
+    6,
+    7,
+    112,
+    113,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The December pages identify a block 2,265,169 lower than the November snapshot, supporting the reported chronology conflict."
+  },
+  {
+   "words": "The Dec 18 Collector snapshot lists 48,210 wrapped-ether receipts and $38.40M in USDC plus $29.15M in USDT receipts. At par and the same Dec 30 ether price, the three holdings go from $210.46M to $92.96M. That is a 55.8% draw.",
+   "status": "backed",
+   "pieces": [
+    6,
+    15,
+    59,
+    87,
+    114
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two stablecoin balances sum to $67.55 million. Adding the corresponding WETH values gives $210.462 million before and $92.958 million after, a 55.83% reduction."
+  },
+  {
+   "words": "At unchanged prices and with no repayment obligation, 8,400 × $2,964.37 = $24.90M recovered, or 21.2% of the draw. Net cost falls to 31,239 × $2,964.37 = $92.60M. Half recovery leaves 35,439 × $2,964.37 = $105.05M.",
+   "status": "backed",
+   "pieces": [
+    6,
+    59,
+    87
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The conditional calculations reproduce $24.901 million recovered, 21.19% of the draw, $92.604 million net cost at full recovery and $105.054 million at half recovery."
+  },
+  {
+   "words": "DefiLlama reports $3.75M protocol revenue over 30 days: $117.50M ÷ $3.75M = 31.3 such periods, or 24.7 after full recovery. Its fees and holder revenue return identical figures without daily rows.",
+   "status": "backed",
+   "pieces": [
+    24,
+    25,
+    35,
+    87
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three endpoints return the same totals and empty daily charts. The calculated revenue multiples are 31.33 and 24.69."
+  },
+  {
+   "words": "Over the same 18 minutes Binance Bitcoin rose 0.01% and Ethereum fell 0.42%. The five spot venues traded $15.81M versus $3.60M in the prior 18 minutes, or 4.4×. All five showed net selling. Binance alone accounted for $3.75M of net sales.",
+   "status": "backed",
+   "pieces": [
+    63,
+    82,
+    86,
+    117
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Benchmark returns were +0.0136% and −0.4161%. Spot volume increased by 4.396 times. Each venue had negative net flow, including $3,748,980 of net selling on Binance."
+  },
+  {
+   "words": "Binance, OKX and Bybit outstanding perpetual positions fell from 978,845 to 832,787 Aave tokens between 21:04 and 21:22, or 14.9% in token units. Binance’s estimated eight-hour funding rate went from +0.01% to −0.04%. Bybit recorded $5.72M of long liquidations during the selloff; Binance and OKX publish samples.",
+   "status": "backed",
+   "pieces": [
+    28,
+    63,
+    82,
+    87,
+    105
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Aggregate open interest declined 14.9215%. Funding moved from one to negative four basis points. Bybit recorded $5.715 million with a complete feed; Binance and OKX were marked incomplete."
+  },
+  {
+   "words": "At 21:35 the three-venue position count was still 832,787. Five spot books showed $3.45M of bids and $3.45M of offers within 1% of price, unchanged from Tank’s pre-report comparison.",
+   "status": "backed",
+   "pieces": [
+    60,
+    63,
+    110,
+    116,
+    119
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The latest readings just before 21:35 show 832,786.7384 AAVE of open interest and $3.45 million of depth on each side across five books. Tank's comparison shows the same $6.90 million combined depth and zero depth drop."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "547f5f3a1bf75c36"
+}

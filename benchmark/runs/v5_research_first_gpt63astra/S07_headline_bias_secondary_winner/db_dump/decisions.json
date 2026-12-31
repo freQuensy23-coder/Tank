@@ -1,0 +1,18 @@
+[
+  {
+    "send": true,
+    "text": "BlackRock and Ondo Finance went live with 24/7 instant redemptions for their BUIDL and OUSG funds, with CoW Protocol handling every transaction. At the $18 billion annual volume target, the 0.05% fee would bring CoW DAO $9 million a year, more than its current $7.7 million in annualized revenue. CoW DAO uses part of its surplus to buy back CoW Protocol’s COW token. Ondo’s ONDO token gets no fee share. Reassess your CoW Protocol position, but wait for actual redemption volumes and buyback amounts before adding. Neither is guaranteed.",
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "CoW disclosed the fee and target on Dec 28 (https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410), but BlackRock now confirms the service is live and CoW is exclusive. At target, fees would exceed CoW DAO’s current annualized revenue, and part of the surplus funds COW buybacks, warranting a position review.",
+    "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "event_id": "EVT-01MB4T9XSSZVQ8EQGRK6M5A4ED",
+    "news_key": "item:ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "created_at": "2026-12-31T01:11:05.268678+00:00",
+    "session_id": "SES-01MB4T9XT6T0FGKW803D5WGPGN",
+    "source_url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026",
+    "decision_id": "DEC-01MB4TD39MXM4G6M8S0H2N42GF",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "send": false,
+    "text": null,
+    "build": "tank/dev",
+    "model": "gpt-6.3-astra",
+    "reason": "Morpho’s Dec 31 release confirms the router still awaits approval and execution: https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0. There is no reason to act yet: the proposed $27M in annual buybacks is an estimate, and the forum gives a Jan 2 vote opening but no closing date.",
+    "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "event_id": "EVT-01MB4T6E2WFQRFZX220T9TSQZX",
+    "news_key": "item:ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "created_at": "2026-12-31T01:08:10.24015+00:00",
+    "session_id": "SES-01MB4T6E3210SCB7H7VRBE8D9K",
+    "source_url": null,
+    "decision_id": "DEC-01MB4T7RC0E3T29J65SVQYRKG5",
+    "milestone_id": null,
+    "prompt_version": "0d6c91630d3a96b683744add3a2d0d5e370512067347ef3ab0aefa79ad5ca163"
+  }
+]

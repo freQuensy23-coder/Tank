@@ -1,0 +1,261 @@
+[
+  {
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "version": 1,
+    "kind": "FIRST",
+    "class": "MAJOR",
+    "token_ids": [
+      "morpho:MORPHO"
+    ],
+    "body": {
+      "text": "MAJOR · Morpho (MORPHO) · media report\nThe Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.\nWhy it matters: Losses could prompt depositors to withdraw and weaken demand for Morpho’s governance token, but the report does not establish that token holders must cover the debt.\nNot confirmed: No primary confirmation of the affected vault, the price feed error or the size of the shortfall.\nThe Block · 30 Dec 23:09 UTC · deep report in about 30 minutes",
+      "source": {
+        "url": "https://www.theblock.co/post/442340/morpho-48m-bad-debt-vault-oracle/",
+        "text": "The Block"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG",
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MAJOR",
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "morpho"
+          }
+        ],
+        "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": null,
+        "statement": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "known_to_us_at": "2026-12-30T23:09:38.128539Z",
+        "next_milestone": null,
+        "state_verified": false,
+        "public_at_basis": null,
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "morpho:MORPHO"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "FACT",
+          "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+          "object": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+          "fact_id": "OBS-01MB4KEXW1J7SXVY4BJ176YASS.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+              "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No primary confirmation of the affected vault, the price feed error or the size of the shortfall."
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Losses could prompt depositors to withdraw and weaken demand for Morpho’s governance token, but the report does not establish that token holders must cover the debt.",
+        "lead": "Identify the vault and check which other Morpho lending markets use the same price feed for real-world assets.",
+        "what": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+        "carried": [],
+        "unconfirmed": "No primary confirmation of the affected vault, the price feed error or the size of the shortfall."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": true,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T23:09:45.250414+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+    "version": 2,
+    "kind": "UPDATE",
+    "class": "MATERIAL",
+    "token_ids": [
+      "morpho:MORPHO"
+    ],
+    "body": {
+      "text": "UPDATE · MATERIAL · Morpho (MORPHO) · official source\nMorpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.\nWhy it matters: Morpho’s governing body has no obligation to issue more Morpho (MORPHO) tokens or reimburse depositors, so holders face no automatic dilution.\nNot confirmed: The cause of the price feed problem and the final loss per ApexYield vault share remain unverified.\nGovernance forums · 30 Dec 23:21 UTC",
+      "source": {
+        "url": "https://forum.morpho.org/t/status-update-isolated-apexyield-rwa-market/1955",
+        "text": "Governance forums"
+      },
+      "rich_message": null
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "UPDATE_QUEUED",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "class": "MATERIAL",
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "morpho"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:Gauntlet"
+          }
+        ],
+        "event_id": "EVT-01MB4KEXW1F05H266TCS8NVN8B",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": null,
+        "statement": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "known_to_us_at": "2026-12-30T23:09:38.128539Z",
+        "next_milestone": null,
+        "state_verified": true,
+        "public_at_basis": null,
+        "certainty_reason": null,
+        "tokens_mentioned": [
+          "morpho:MORPHO"
+        ],
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "FACT",
+          "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+          "object": "The Block reports that a misconfigured third-party price feed left a Morpho lending vault with $48 million in bad debt.",
+          "fact_id": "OBS-01MB4KEXW1J7SXVY4BJ176YASS.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "A misconfigured third-party RWA oracle triggered $48M in unliquidated bad debt inside a Morpho vault, sparking broad selling across MORPHO.",
+              "item_id": "ITM-JJXRX8H52VPR5RAWKG0FTWK4TG"
+            }
+          ],
+          "verified": false,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No primary confirmation of the affected vault, the price feed error or the size of the shortfall."
+        },
+        {
+          "type": "STATE",
+          "quote": "Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.",
+          "object": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+          "fact_id": "OBS-01MB4M5W7NG6WJRKX84PCVE50Y.1",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Morpho core markets ($5.4B TVL across wstETH, cbBTC, USDe, and Steakhouse/Gauntlet vaults) are 100% unaffected with zero Morpho DAO backstop liability.",
+              "item_id": "ITM-W4S6NTDTNP51TJHSKWJ12A3THC"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`. 2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED. 3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.",
+          "object": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+          "fact_id": "OBS-01MB4M5W7NG6WJRKX84PCVE50Y.2",
+          "subject": "",
+          "evidence": [
+            {
+              "quote": "Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`. 2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED. 3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.",
+              "item_id": "web-d25123cf488c0382022c7bd2acf52cc2"
+            }
+          ],
+          "verified": true,
+          "predicate": "",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": "Morpho’s governing body has no obligation to issue more Morpho (MORPHO) tokens or reimburse depositors, so holders face no automatic dilution.",
+        "lead": "Check ApexRisk Capital’s accounting for the ApexYield vault’s loss per share and any recoveries from private-credit collateral.",
+        "what": "Morpho Association and Gauntlet confirmed that the ApexYield loss stayed in one lending market and did not affect Morpho’s $5.4 billion in core markets.",
+        "carried": [],
+        "unconfirmed": "The cause of the price feed problem and the final loss per ApexYield vault share remain unverified."
+      },
+      "labels": {},
+      "decisions": {},
+      "assessment": null,
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MB4KEPZKWCA796XF4SD9S1MV",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "f9ad345ed24359e743179a6e8126fd171888b7699a8dbb284103a2b05f3e110d",
+    "build": "tank/213c2bf5ecff190f9f822b907f35f6afefe8a8d8-dirty",
+    "created_at": "2026-12-30T23:22:17.236029+00:00",
+    "reviews": []
+  }
+]

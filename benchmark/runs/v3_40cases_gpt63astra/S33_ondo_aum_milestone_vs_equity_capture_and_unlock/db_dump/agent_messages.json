@@ -1,0 +1,152 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MB4KD0WZ9CRPS7VTF9ABCACJ",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG",
+    "priority": 1,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-C7RDDXTK7PSSS7W1TJJWTZY4VG"
+      },
+      "text": "{\"brief\":{\"note\":\"Prepared by Tank when the item arrived. The project is a match of words in the text and can be wrong. Read more only when this is not enough.\",\"open_events\":[],\"possibly_about\":[{\"entity\":\"Ondo · ondo\",\"named\":\"in the title\",\"tokens\":[\"Ondo (ONDO) · ondo:ONDO\"]}],\"recent_items\":[{\"observed_at\":\"2026-12-30T23:08:40.664262Z\",\"source\":\"Ondo Finance · S16\",\"title\":\"Ondo Global Markets Q4 Institutional Recap\",\"url\":\"https://ondo.finance/blog/q4-institutional-recap\"}],\"tokens\":[{\"exchange_inventory\":null,\"exchange_inventory_reason\":\"NOT_STORED\",\"next_unlock\":null,\"next_unlock_reason\":\"NOT_STORED\",\"price\":{\"instrument\":\"binance SPOT ONDOUSDT · binance:spot:ONDOUSDT\",\"move_24h_percent\":11.83,\"observed_at\":\"2026-12-30T23:06:00Z\",\"value\":\"0.67909473\"},\"token\":\"Ondo (ONDO) · ondo:ONDO\"}]},\"item\":{\"author\":\"Ondo Finance\",\"author_organization\":\"Ondo Finance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-30T23:08:42.694291Z\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-30T23:08:42.694291Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-30T23:08:40Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Ondo Finance · S16\",\"source_class\":\"PRIMARY\",\"source_name\":\"Ondo Finance\",\"text\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM December 30, 2026 23:08 UTC Ondo Finance Official Blog Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails. Product Structure & Fees: OUSG and USDY are issued and administered by Ondo Finance Inc. (Delaware) and Ondo USDY LLC. Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-30T23:08:42.694291Z\",\"title\":\"Ondo Finance Surpasses $4.2 Billion in Tokenized Treasury AUM\",\"url\":\"https://ondo.finance/blog/ondo-surpasses-4-2b-tokenized-treasury-aum\"},\"kind\":\"NEW_ITEM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-30T23:08:42.790988+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MB4KD0WZ9CRPS7VTF9ABCACJ",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_782ec75ee53d4d2ea0a3d52dba84a0ea",
+            "name": "report_event",
+            "arguments": "{\"outcome\":\"EVENT\",\"what_happened\":\"Ondo Finance says its tokenized Treasury products reached $4.21 billion in total assets after institutions signed on through European bank custodians.\",\"why_it_matters\":\"Ondo Finance Inc. collects the fees, and the milestone gives Ondo (ONDO) holders no new claim on that revenue or additional governance rights.\",\"class\":\"LOW\",\"certainty\":\"HIGH\",\"entities\":[{\"entity_id\":\"ondo\",\"role\":\"ACTOR\"}],\"token_ids\":[\"ondo:ONDO\"],\"known_before\":false,\"stage\":\"MONEY_FLOWING\",\"public_at\":{\"value\":\"2026-12-30T23:08:40Z\",\"precision\":\"EXACT\",\"basis\":\"Ondo Finance official blog publication timestamp\"},\"sources\":[{\"verified\":true,\"quote\":\"Combined assets across Ondo Short-Term US Government Treasuries (OUSG) and Ondo US Dollar Yield (USDY) reached $4.21 billion today following onboarding of institutional treasury mandates via European bank custody rails.\"},{\"verified\":true,\"quote\":\"Annualized management fees (0.15% on OUSG; yield spread up to 0.35% on USDY) are collected by Ondo Finance Inc. to fund corporate operations, legal compliance, and institutional distribution. No changes to ONDO DAO governance parameters or token fee-accrual mechanisms accompany this milestone.\"}]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_04ae267fe3c1c91a016b358efdb48087d29ee1d0ee8431e176",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12264,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 295,
+          "total_tokens": 12559,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_04ae267fe3c1c91a016b358efc739c87d2b8fac0cdb30bcb12",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798672124,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12264,
+    "tokens_out": 295,
+    "created_at": "2026-12-30T23:08:51.439833+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MB4KD0WZ9CRPS7VTF9ABCACJ",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_782ec75ee53d4d2ea0a3d52dba84a0ea",
+    "tool": "report_event",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"certainty\":\"HIGH\",\"class\":\"LOW\",\"event_state\":\"MONEY_FLOWING\",\"explanation\":\"No card: the class is LOW.\",\"freshness\":\"FRESH\",\"published\":false,\"reason\":\"LOW_CLASS\",\"recorded\":true,\"state_verified\":true}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-30T23:08:51.486541+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MB4KD0WZ9CRPS7VTF9ABCACJ",
+    "seq": 4,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**LOW impact · High confidence.** Ondo Finance reported $4.21 billion in tokenized Treasury assets. Fees accrue to the company, not directly to Ondo (ONDO) holders. Token economics and governance remain unchanged.\n\nEvent recorded. No alert sent.",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_04ae267fe3c1c91a016b358f048e9887d2a3ae8155c3fae9ea",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 12623,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 58,
+          "total_tokens": 12681,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_04ae267fe3c1c91a016b358f03cc8887d281e91fd2a52d61de",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798672132,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 12623,
+    "tokens_out": 58,
+    "created_at": "2026-12-30T23:08:53.755654+00:00"
+  }
+]
