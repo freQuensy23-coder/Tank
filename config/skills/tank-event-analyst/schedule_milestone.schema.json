@@ -18,6 +18,20 @@
       ],
       "description": "Source that will publish the outcome, if it is registered; Tank reads it more often around due_at. Source registry key, shown after \u00ab \u00b7 \u00bb next to the name in Tank's messages and results, e.g. S14 in \u00abVenue instrument lists \u00b7 S14\u00bb."
     },
+    "token_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The token whose price is watched; only together with move_percent. Registry token key, shown after \u00ab \u00b7 \u00bb next to the name in Tank's messages and results, e.g. bitcoin:BTC in \u00abBitcoin (BTC) \u00b7 bitcoin:BTC\u00bb."
+    },
+    "move_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "How far the price has to move from now, in per cent: -5 for a fall of 5%, 10 for a rise of 10%. From 3 to 90 either way, and due_at at most 7 days ahead."
+    },
     "due_at_prec": {
       "type": [
         "string",
@@ -53,5 +67,5 @@
     "milestone",
     "due_at"
   ],
-  "description": "Name a date from the news that can bring a reason to act. The story comes back to this session at due_at. Not for looking at prices."
+  "description": "Bring this story back to this session once: at due_at, a date from the news or a time to look again. With token_id and move_percent it comes back earlier, as soon as the price of the token has moved that far from now."
 }

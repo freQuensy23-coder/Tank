@@ -148,6 +148,7 @@ func (w *world) assemble() (_ *parts, err error) {
 	}
 	p.timer, err = timer.New(timer.Deps{
 		Store: w.store, Gen: w.gen, Clock: w.clock, Log: w.log, Sessions: p.sessions, Steps: steps,
+		Moves: read.NewMoves(reads, p.truth),
 	})
 	return p, err
 }

@@ -84,7 +84,8 @@ type Decision struct {
 
 type Milestone struct {
 	MilestoneID, EventID, Text string
-	SourceID                   *string
+	SourceID, TokenID          *string
+	MovePercent                *float64
 	DueAt                      time.Time
 	Status                     MilestoneStatus
 	FiredAt                    *time.Time

@@ -47,7 +47,7 @@ func TestADatabaseAtAnotherVersionIsRefused(t *testing.T) {
 	must(t, s.CheckVersion(ctx))
 	_, err := testkit.Admin(t, s).Exec(ctx, "UPDATE tank.schema_migrations SET version = '0000_older' WHERE version = '0001_baseline'")
 	must(t, err)
-	refused(t, s.CheckVersion(ctx), fault.RuntimeError, "The database has the migrations [0000_older 0002_deep_research 0003_one_decision], this binary needs [0001_baseline 0002_deep_research 0003_one_decision]")
+	refused(t, s.CheckVersion(ctx), fault.RuntimeError, "The database has the migrations [0000_older 0002_deep_research 0003_one_decision 0004_wake_on_price], this binary needs [0001_baseline 0002_deep_research 0003_one_decision 0004_wake_on_price]")
 }
 
 func TestTheServiceRoleCannotApplyTheBaseline(t *testing.T) {

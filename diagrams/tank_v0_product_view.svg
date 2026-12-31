@@ -151,7 +151,7 @@
 <rect x="305" y="1652" width="430" height="92" rx="10" class="step"/>
 <text x="520" y="1676.5" text-anchor="middle" class="who code">КОД</text>
 <text x="520" y="1693.5" text-anchor="middle" class="b">История продолжается</text>
-<text x="520" y="1710.5" text-anchor="middle" class="">новый источник или дата из новости</text>
+<text x="520" y="1710.5" text-anchor="middle" class="">новый источник, дата или сдвиг цены</text>
 <text x="520" y="1727.5" text-anchor="middle" class="">приходят в ту же сессию</text>
 <rect x="305" y="1786" width="430" height="75" rx="10" class="step by-agent"/>
 <text x="520" y="1810.5" text-anchor="middle" class="who agent">АГЕНТ</text>

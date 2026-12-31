@@ -250,7 +250,7 @@ ORDER BY d.created_at;
 
 ## tank.milestones
 
-A named date of an event. At `due_at` the event comes back to its analyst.
+A named date of an event. At `due_at`, or earlier when its price condition is met, the event comes back to its analyst.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -258,14 +258,15 @@ A named date of an event. At `due_at` the event comes back to its analyst.
 | `event_id` | text | |
 | `text` | text | Its name |
 | `source_id` | text? | The source that publishes the outcome, if known |
+| `token_id`, `move_percent` | text?, double precision? | Price condition: the token and its move since `created_at` in per cent, negative for a fall. Both or neither |
 | `due_at` | timestamptz | |
-| `status` | text | `ARMED` waits, `FIRED` the date has come, `CANCELLED` replaced or switched off |
+| `status` | text | `ARMED` waits, `FIRED` the date has come or the price has moved, `CANCELLED` replaced or switched off |
 | `fired_at`, `created_at` | timestamptz?, timestamptz | |
 
 Dates ahead:
 
 ```sql
-SELECT m.due_at, m.text, m.source_id, e.event_id, e.statement
+SELECT m.due_at, m.text, m.source_id, m.token_id, m.move_percent, e.event_id, e.statement
 FROM tank.milestones m
 JOIN tank.events e USING (event_id)
 WHERE m.status = 'ARMED'

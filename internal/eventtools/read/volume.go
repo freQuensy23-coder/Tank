@@ -54,6 +54,14 @@ func (r registry) spots(token string) []spot {
 	return found
 }
 
+func (r registry) spotIDs(token string) []string {
+	var ids []string
+	for _, market := range r.spots(token) {
+		ids = append(ids, market.id)
+	}
+	return ids
+}
+
 func (s *Set) tickers(ctx context.Context, spots []spot, cutoff time.Time) (map[string]ticker, error) {
 	if len(spots) == 0 {
 		return nil, nil

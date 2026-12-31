@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	milestoneColumns = `milestone_id, event_id, text, source_id, due_at, status, fired_at, created_at`
+	milestoneColumns = `milestone_id, event_id, text, source_id, token_id, move_percent, due_at, status, fired_at, created_at`
 
 	milestonesOfEvent = `SELECT ` + milestoneColumns + ` FROM tank.milestones WHERE event_id = @event
 ORDER BY due_at, milestone_id COLLATE "C"`
@@ -22,7 +22,7 @@ ORDER BY due_at, milestone_id COLLATE "C"`
 ORDER BY created_at DESC, milestone_id COLLATE "C" DESC`
 
 	insertMilestone = `INSERT INTO tank.milestones (` + milestoneColumns + `)
-VALUES (@id, @event, @text, @source, @due_at::timestamptz, @status, @fired_at::timestamptz, @created_at::timestamptz)`
+VALUES (@id, @event, @text, @source, @token, @move, @due_at::timestamptz, @status, @fired_at::timestamptz, @created_at::timestamptz)`
 
 	setMilestone = `UPDATE tank.milestones SET status = @to, fired_at = CASE WHEN @to = 'FIRED' THEN @now::timestamptz END
 WHERE milestone_id = @id AND status = 'ARMED'`
@@ -30,6 +30,10 @@ WHERE milestone_id = @id AND status = 'ARMED'`
 	cancelMilestones = `UPDATE tank.milestones SET status = 'CANCELLED' WHERE milestone_id = ANY(@ids::text[])`
 
 	dueMilestones = `SELECT ` + milestoneColumns + ` FROM tank.milestones WHERE status = 'ARMED' AND due_at <= @now::timestamptz
+ORDER BY due_at, milestone_id COLLATE "C"`
+
+	pricedMilestones = `SELECT ` + milestoneColumns + ` FROM tank.milestones
+WHERE status = 'ARMED' AND move_percent IS NOT NULL AND due_at > @now::timestamptz
 ORDER BY due_at, milestone_id COLLATE "C"`
 
 	fastSources = `SELECT source_id FROM tank.milestones
@@ -48,7 +52,7 @@ func AddMilestone(ctx context.Context, tx store.Tx, m rows.Milestone) error {
 		if milestoneName(known.Text) != milestoneName(m.Text) {
 			continue
 		}
-		if known.DueAt.Equal(m.DueAt) {
+		if known.DueAt.Equal(m.DueAt) && same(known.TokenID, m.TokenID) && same(known.MovePercent, m.MovePercent) {
 			return nil
 		}
 		replaced = append(replaced, known.MilestoneID)
@@ -57,11 +61,14 @@ func AddMilestone(ctx context.Context, tx store.Tx, m rows.Milestone) error {
 		return err
 	}
 	_, err = store.Affected(ctx, tx, insertMilestone, cleaned(pgx.NamedArgs{
-		"id": m.MilestoneID, "event": m.EventID, "text": m.Text, "source": m.SourceID, "due_at": m.DueAt,
+		"id": m.MilestoneID, "event": m.EventID, "text": m.Text, "source": m.SourceID, "token": m.TokenID,
+		"move": m.MovePercent, "due_at": m.DueAt,
 		"status": string(m.Status), "fired_at": m.FiredAt, "created_at": m.CreatedAt,
 	}))
 	return err
 }
+
+func same[T comparable](a, b *T) bool { return a == b || a != nil && b != nil && *a == *b }
 
 func milestoneName(text string) string {
 	return pytext.CaseFold(pytext.CollapseSpace(store.CleanText(text)))
@@ -77,6 +84,10 @@ func SetMilestone(ctx context.Context, tx store.Tx, id string, to rows.Milestone
 
 func DueMilestones(ctx context.Context, q store.Querier, now time.Time) ([]rows.Milestone, error) {
 	return store.Collect[rows.Milestone](ctx, q, dueMilestones, pgx.NamedArgs{"now": now})
+}
+
+func PricedMilestones(ctx context.Context, q store.Querier, now time.Time) ([]rows.Milestone, error) {
+	return store.Collect[rows.Milestone](ctx, q, pricedMilestones, pgx.NamedArgs{"now": now})
 }
 
 func FastSources(ctx context.Context, q store.Querier, now time.Time) ([]string, error) {

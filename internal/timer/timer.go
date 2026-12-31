@@ -24,6 +24,7 @@ type Deps struct {
 	Clock    clock.Clock
 	Log      *slog.Logger
 	Sessions contracts.Sessions
+	Moves    PriceMoves
 	Steps    []workloop.Step
 }
 
@@ -47,7 +48,7 @@ func New(d Deps) (*Timer, error) {
 	}
 	log := d.Log.With(redact.LoggerKey, "tank.timer")
 	u := &upkeep{
-		store: d.Store, sessions: d.Sessions, log: log,
+		store: d.Store, sessions: d.Sessions, moves: d.Moves, log: log,
 		closeDays:     d.Gen.ThresholdFloat("event_close_days", defaultCloseDays),
 		settling:      settleTimeout,
 		retentionHour: d.Gen.Settings().RetentionHourUTC,
@@ -55,6 +56,7 @@ func New(d Deps) (*Timer, error) {
 	t := &Timer{clock: d.Clock, log: log}
 	for _, s := range append([]workloop.Step{
 		{Name: "milestones", Every: time.Minute, Timeout: stepTimeout, Run: u.milestones},
+		{Name: "prices", Every: time.Minute, Timeout: stepTimeout, Run: u.prices},
 		{Name: "lifecycle", Every: time.Minute, Timeout: stepTimeout, Run: u.closeEvents},
 		{Name: "retention", Every: time.Minute, Timeout: retentionTimeout, Run: u.deleteOld},
 	}, d.Steps...) {

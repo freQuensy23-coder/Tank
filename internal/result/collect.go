@@ -30,7 +30,7 @@ FROM tank.token_analyses ORDER BY created_at, analysis_id COLLATE "C"`
 FROM tank.decisions d LEFT JOIN tank.telegram_messages m ON m.decision_id = d.decision_id
 ORDER BY d.created_at, d.decision_id COLLATE "C"`
 
-	milestonesSQL = `SELECT milestone_id, event_id, text, source_id, due_at, status, fired_at, created_at
+	milestonesSQL = `SELECT milestone_id, event_id, text, source_id, token_id, move_percent, due_at, status, fired_at, created_at
 FROM tank.milestones ORDER BY due_at, milestone_id COLLATE "C"`
 
 	resultsSQL = `SELECT m.tool, m.tool_status, m.content
@@ -185,6 +185,7 @@ func (d *Document) milestones(ctx context.Context, q store.Querier) error {
 	for _, m := range found {
 		if err := add(&d.Milestones, record.Record{
 			"milestone_id": m.MilestoneID, "event": m.EventID, "text": m.Text, "source_id": m.SourceID,
+			"token_id": m.TokenID, "move_percent": m.MovePercent,
 			"due_at": moment(&m.DueAt), "status": m.Status, "fired_at": moment(m.FiredAt), "created_at": moment(&m.CreatedAt),
 		}); err != nil {
 			return err

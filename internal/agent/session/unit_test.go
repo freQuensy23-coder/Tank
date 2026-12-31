@@ -87,8 +87,9 @@ func TestAContinuationKeepsTheNewsItIsAbout(t *testing.T) {
 	if second.Kind != contracts.Continue || second.newsKind() != contracts.NewItem || second.newsKey() != "item:A:1" || second.ItemID != "A" {
 		t.Fatalf("%+v", second)
 	}
-	date := received(t, "milestone:M", rows.MilestonePayload{Kind: "MILESTONE", EventID: "E", MilestoneID: "M"})
-	if next := received(t, "continue:8", date.news()); next.MilestoneID != "M" || next.newsKind() != contracts.Milestone || next.newsKey() != "milestone:M" {
+	moved := -5.6
+	date := received(t, "milestone:M", rows.MilestonePayload{Kind: "MILESTONE", EventID: "E", MilestoneID: "M", Moved: &moved})
+	if next := received(t, "continue:8", date.news()); next.MilestoneID != "M" || next.Moved == nil || *next.Moved != moved || next.newsKind() != contracts.Milestone || next.newsKey() != "milestone:M" {
 		t.Fatalf("%+v", next)
 	}
 }

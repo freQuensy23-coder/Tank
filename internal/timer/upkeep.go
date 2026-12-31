@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"math"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -33,8 +34,13 @@ ORDER BY e.event_id COLLATE "C"`
 	closeEvent = `UPDATE tank.events SET lifecycle = 'CLOSED' WHERE event_id = @id AND lifecycle = 'OPEN'`
 )
 
+type PriceMoves interface {
+	Since(ctx context.Context, token string, since, now time.Time) (percent float64, known bool, err error)
+}
+
 type upkeep struct {
 	store         *store.Store
+	moves         PriceMoves
 	sessions      contracts.Sessions
 	log           *slog.Logger
 	closeDays     float64
@@ -71,10 +77,33 @@ func (u *upkeep) milestones(ctx context.Context, now time.Time) error {
 		return err
 	}
 	return each(ctx, u, "milestones", due, func(m rows.Milestone) string { return m.MilestoneID },
-		func(ctx context.Context, tx store.Tx, m rows.Milestone) error { return u.fire(ctx, tx, m, now) })
+		func(ctx context.Context, tx store.Tx, m rows.Milestone) error { return u.fire(ctx, tx, m, nil, now) })
 }
 
-func (u *upkeep) fire(ctx context.Context, tx store.Tx, m rows.Milestone, now time.Time) error {
+func (u *upkeep) prices(ctx context.Context, now time.Time) error {
+	waiting, err := eventsdb.PricedMilestones(ctx, u.store, now)
+	if err != nil {
+		return err
+	}
+	var failures []error
+	for _, m := range waiting {
+		percent, known, err := u.moves.Since(ctx, *m.TokenID, m.CreatedAt, now)
+		if err != nil {
+			failures = append(failures, err)
+			continue
+		}
+		moved := math.Round(percent*10) / 10
+		if !known || *m.MovePercent < 0 && moved > *m.MovePercent || *m.MovePercent > 0 && moved < *m.MovePercent {
+			continue
+		}
+		failures = append(failures, each(ctx, u, "prices", []rows.Milestone{m},
+			func(m rows.Milestone) string { return m.MilestoneID },
+			func(ctx context.Context, tx store.Tx, m rows.Milestone) error { return u.fire(ctx, tx, m, &moved, now) }))
+	}
+	return errors.Join(failures...)
+}
+
+func (u *upkeep) fire(ctx context.Context, tx store.Tx, m rows.Milestone, moved *float64, now time.Time) error {
 	event, err := eventsdb.LockSurvivor(ctx, tx, m.EventID)
 	if err != nil {
 		return err
@@ -88,7 +117,10 @@ func (u *upkeep) fire(ctx context.Context, tx store.Tx, m rows.Milestone, now ti
 	}
 	message := rows.MilestonePayload{
 		Kind: string(contracts.Milestone), EventID: event.EventID, MilestoneID: m.MilestoneID, Text: m.Text,
-		DueAt: timeprec.ISO(m.DueAt),
+		DueAt: timeprec.ISO(m.DueAt), Moved: moved,
+	}
+	if m.TokenID != nil {
+		message.TokenID = *m.TokenID
 	}
 	if m.SourceID != nil {
 		message.SourceID = *m.SourceID

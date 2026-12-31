@@ -12,6 +12,7 @@ var released = map[string]string{
 	"0001_baseline":      "66f180115f1c2ead021186681eaa617d431ece2d2e1b820d3d04754d71bfc906",
 	"0002_deep_research": "eebfc645f873b1edba580f8e2396a27070de287951a0a84f006788b393869b92",
 	"0003_one_decision":  "65e7f875f0a670b490961a3ab268afe4aca2ddc8772c67a5b78cc8266bdb5cab",
+	"0004_wake_on_price": "e266e2d2ee455ba794428708394d5d13031d463d20d1010347ad420be5883b29",
 }
 
 func TestAnAppliedMigrationIsNeverEdited(t *testing.T) {

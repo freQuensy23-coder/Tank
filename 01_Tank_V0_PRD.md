@@ -43,7 +43,7 @@ Tank V0 never places orders and gives no automatic trading signal. All decisions
 |---|---|---|
 | Item | One new piece of content from one source: a press release, an exchange announcement, an X post, a governance proposal, a new market in a venue's instrument list. | Bybit announcement "New listing: Listing of DNAUSDT on Bybit Perpetual on Oct 16, 2026, 11:45AM UTC". |
 | Story | The real-world change behind one or more items, with everything Tank received and decided about it. Every item about the same fact belongs to one story, handled in one session (D8). It is stored as an event. | "The Clearing House partners with Quant on on-chain money" (24 Sep 2026): the TCH press release, the posts on X and the news articles about it are one story. |
-| Date | A day and time that a source names and that can bring a reason to act: a vote that ends, a deadline, a court date. The agent records it, and it comes back to the session as news of its own (FR-A-05). | The Aave vote to onboard USAT ends on 18 Oct 2026. |
+| Date | A day and time at which the agent wants the story back: one that a source names, such as a vote that ends, or a time to look again. It may come earlier, when a price has moved as far as the agent asked. It comes back to the session as news of its own (FR-A-05). | The Aave vote to onboard USAT ends on 18 Oct 2026. |
 | Primary source | Where the fact itself comes from: the filing, the announcement, the post of the organization or person concerned, the contract, the chain data. An article that quotes a source is not the source. | The TCH press release, not the news article about it. |
 | Decision | What the agent concludes about one piece of news, an article or a date that has come: send an alert, or do not send, always with a reason (§6.3). | "Do not send: the buyback was announced five weeks ago." |
 | Alert | The one short Telegram message a decision to send produces (§7.1). | — |
@@ -240,7 +240,7 @@ On the list: every official account of a universe project's organizations (proje
 | 2 | Research | Up to 30 minutes: the primary source, when the fact first became public, its size in numbers, what a holder would do. Plain junk leaves in the first minutes |
 | 3 | Decide | One decision with a reason: send only when the news is new, true and a reason to act (§6.3) |
 | 4 | Tell | One alert in "Tank Alerts" (§7.1), or nothing there; the decision and its reason stand in "Tank Ops" either way |
-| 5 | Go on | A new article about the story, or a date the agent named, comes to the same session: back to stage 2 with everything already known |
+| 5 | Go on | A new article about the story, or a date the agent named, or a price it asked to watch, comes to the same session: back to stage 2 with everything already known |
 
 Stages 2–5 are one continuous session per story (D8). The agent sees there what it decided before and what the reader has received. All alerts of a story form one Telegram thread. During the research the agent can read any public site or API, query everything Tank has stored and run its own calculations. A question of the reader is answered in the same session and goes before the news.
 
@@ -307,7 +307,7 @@ Each requirement describes behavior the reader or the operator can observe or a 
 | FR-A-02 | One decision to send MUST give exactly one message (§7.1) of at most 900 characters and a link. No report follows it. A decision not to send gives nothing in "Tank Alerts". |
 | FR-A-03 | Later news of a story MUST be decided again by the same three questions, with the earlier decisions and the delivered alerts in view: what the reader already knows is not new. A later alert is a reply to the first delivered alert of the story. |
 | FR-A-04 | When an alert turns out wrong, the agent MUST send a correction at once: an alert that starts with "Correction" and says what was wrong and what to do now. |
-| FR-A-05 | The agent MAY name dates that a source gives and that can bring a reason to act, also for a story without an alert. A date comes back to the session once, when it is due, and is decided like an article. It is not a way to look at the price later. |
+| FR-A-05 | The agent MAY name dates that can bring a reason to act, also for a story without an alert: dates that a source gives, and times to look again. It MAY add a price condition: a token of the universe and a move of 3 to 90% up or down from now, for at most 7 days. A date comes back to the session once, when it is due or when the price has moved that far, whichever is first, and is decided like an article. The move of a price is not news by itself: an alert after it needs a cause that the agent found; a correction (FR-A-04) does not. |
 | FR-A-06 | Every alert and every answer MUST follow the hard rules in §8. The reviewer checks them in the daily review (V0-H). |
 | FR-A-07 | A decision MUST never be edited. It is kept with its reason, its source and its delivery status; a correction is a new decision. |
 | FR-A-08 | Every piece of news that reaches the agent MUST end with a decision. When the agent stops without one, Tank asks it once more; when the time is used up, it gets a few minutes to decide with what it knows. News that still has no decision is shown as not handled in "Tank Ops" and can be given to the agent again. (Limits: 03 §3.8.) |

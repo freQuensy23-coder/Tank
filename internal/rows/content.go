@@ -19,12 +19,14 @@ type ItemPayload struct {
 }
 
 type MilestonePayload struct {
-	Kind        string `json:"kind"`
-	EventID     string `json:"event_id"`
-	MilestoneID string `json:"milestone_id"`
-	Text        string `json:"text"`
-	DueAt       string `json:"due_at"`
-	SourceID    string `json:"source_id,omitempty"`
+	Kind        string   `json:"kind"`
+	EventID     string   `json:"event_id"`
+	MilestoneID string   `json:"milestone_id"`
+	Text        string   `json:"text"`
+	DueAt       string   `json:"due_at"`
+	SourceID    string   `json:"source_id,omitempty"`
+	TokenID     string   `json:"token_id,omitempty"`
+	Moved       *float64 `json:"moved_percent,omitempty"`
 }
 
 type ContinuePayload struct {
@@ -34,6 +36,7 @@ type ContinuePayload struct {
 	NewsKey      string   `json:"news_key"`
 	ItemID       string   `json:"item_id,omitempty"`
 	MilestoneID  string   `json:"milestone_id,omitempty"`
+	Moved        *float64 `json:"moved_percent,omitempty"`
 	SpentSeconds float64  `json:"spent_seconds"`
 	Used         []string `json:"used,omitempty"`
 }

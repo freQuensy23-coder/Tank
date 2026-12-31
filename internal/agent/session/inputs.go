@@ -19,6 +19,7 @@ type payload struct {
 	Kind         contracts.InputKind `json:"kind"`
 	ItemID       string              `json:"item_id"`
 	MilestoneID  string              `json:"milestone_id"`
+	Moved        *float64            `json:"moved_percent"`
 	QuestionID   int64               `json:"question_id"`
 	NewsKind     contracts.InputKind `json:"news_kind"`
 	NewsKey      string              `json:"news_key"`
@@ -62,7 +63,7 @@ func (in input) newsKey() string {
 func (in input) news() rows.ContinuePayload {
 	return rows.ContinuePayload{
 		Kind: string(contracts.Continue), NewsKind: string(in.newsKind()), NewsKey: in.newsKey(),
-		ItemID: in.ItemID, MilestoneID: in.MilestoneID, SpentSeconds: in.SpentSeconds, Used: in.Used,
+		ItemID: in.ItemID, MilestoneID: in.MilestoneID, Moved: in.Moved, SpentSeconds: in.SpentSeconds, Used: in.Used,
 	}
 }
 

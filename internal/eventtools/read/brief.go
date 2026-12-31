@@ -280,10 +280,7 @@ func unlocking(view record.Record, known schedule, now time.Time) error {
 
 func (b *Briefs) price(ctx, limited context.Context, view record.Record, token string, now time.Time) error {
 	view["price"] = nil
-	var instruments []string
-	for _, market := range b.set.registry.spots(token) {
-		instruments = append(instruments, market.id)
-	}
+	instruments := b.set.registry.spotIDs(token)
 	if len(instruments) == 0 {
 		view["price_reason"] = noSpotMarket
 		return nil

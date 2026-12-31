@@ -318,6 +318,7 @@ Milestone                            # tank.milestones: a named date of a story
   milestone_id, event_id
   text: str                          # its name; one name is armed at most once per story
   source_id: str?                    # the source that publishes the outcome, if known
+  token_id: str?; move_percent: num? # both or neither: the price that brings the story back before due_at
   due_at: ts
   status: ARMED | FIRED | CANCELLED; fired_at: ts?
   created_at
@@ -606,7 +607,7 @@ Messages into a session:
 |---|---|---|
 | NEW_ITEM (`item:<id>`) | The router found no story and opened one | The item: source, author, text, quoted text, URL, `observed_at`; the brief (below) |
 | ITEM_ADDED (`item:<id>`) | The router matched the item to this story, or the session of another story handed it over (§3.3) | The item |
-| MILESTONE (`milestone:<id>`) | A date the agent named is due (§6) | The name of the date and its time |
+| MILESTONE (`milestone:<id>`) | A date the agent named is due, or the price it watches has moved far enough (§6) | The name of the date and its time; for a price also the token and `moved_percent` |
 | CONTINUE (`continue:<id of the ended input>`) | A turn about news ended without a decision | The news again, and why: INTERRUPTED, NO_DECISION or TIME_LIMIT (§3.8) |
 | USER_QUESTION (`telegram:<id>`) | The reader replied in Telegram | The quoted message, the question and the attached files |
 
@@ -638,7 +639,7 @@ Tools, all executed inside Tank; writes are validated and stored with the call:
 | `fetch_page(url, timeout_s?)` | HTTPS GET (20 s total, less with `timeout_s`, ≤ 2 MB). Follows up to 5 redirects; every hop must be HTTPS and pass the evidence URL checks, and a hop to an exchange host goes through `POST /fetch` of tank-capture, which returns a redirect with its `location` instead of following it. Headers per hop, including capture hops, follow 02 §3 (browser User-Agent `evidence_user_agent`, contact User-Agent for hosts that require it); TLS is the shared source client's. The final page is stored as an item with status EVIDENCE under its final URL; an address that redirected there is kept in `meta.requested_url`. Failures are classified: `SOURCE_ACCESS_DENIED` (401/403), `SOURCE_RATE_LIMITED` (429 with `Retry-After`, also when tank-capture fails a hop as `RATE_LIMITED` with `retry_after`), `SOURCE_TIMEOUT` (the shared deadline, including a capture hop, or a capture `REQUEST_BUDGET_EXHAUSTED` or unanswered request), `SOURCE_REDIRECT` (more than 5 redirects), `SOURCE_HTTP` (other status), `SOURCE_TRANSPORT` | Readable text and final URL. Every call reads the page anew; when this session has already read the same text, the stored evidence is kept and the answer adds `checked_at`, the time of this read |
 | `decide(decision, reason, text?, source_url?, statement, token_ids?, same_story_as?)` | Records the decision about the news of this turn and ends the turn (§2.4). In one transaction: the decision, for SEND the alert in the queue, the statement and tokens of the story, the item DONE, and for a date the notice of §7.6. With `same_story_as` nothing is decided and the article goes to the other story (§3.3). In a turn about a question only SEND is allowed, and the turn goes on. What is checked is in the table below | `{"recorded": true, "alert": "QUEUED"}` or `"NONE"`; `{"recorded": false, "handed_to": "<statement of the other story>"}` |
 | `get_market_truth(token_ids, cutoff?, public_at?)` | At most 5 registry tokens per call, for every story; the tokens of the story are not a limit. The anchor is `public_at`, the time the fact became public, when the agent gives it, else the `known_at` of the story (§5.7). Orders the tokens from tank-capture (§9), waits for the history before the anchor, calculates (§5); each token's Market Truth with Data Confidence is written to `/workspace/market_truth/<token key, `:` as `_`>_<cutoff YYYYMMDDTHHMMZ>.json` in the session's sandbox before the result is returned | Per token: the file's `path` and the headline fields `token`, `move_class`, `class_confidence`, `primary_window`, `decisive_facts`, `divergence`, `flags`; the cutoff used. `repricing_band` is empty, because Tank does not know which way the news should move the price |
-| `schedule_milestone(milestone, due_at, source_id?)` | Names a date from the news (§6). A given source is polled every 15 s around it | — |
+| `schedule_milestone(milestone, due_at, source_id?, token_id?, move_percent?)` | Brings the story back at a date, or earlier when a price has moved (§6). A given source is polled every 15 s around the date | — |
 | `propose_token_context_edit(token_id, updated_markdown, reason, evidence_urls, reader_requested_expansion?)` | Proposes a new revision of a token sheet (§15) | Its status |
 | `send_telegram_file(filename, caption?)` | Sends a file from `/mnt/session/outputs` to the reader whose question is being answered | `QUEUED` |
 
@@ -1028,10 +1029,11 @@ The first condition that keeps the class from HIGH (checked in the order spot co
 
 ## 6. Dates
 
-A date is the only thing Tank waits for on behalf of the agent. `schedule_milestone(milestone, due_at, source_id?)` names a date that a source gives and that can bring a reason to act: a vote that ends, a deadline, a court date, the start of a buyback. The agent may call it any time before `decide`, also in a story that sends nothing.
+A date is the only thing Tank waits for on behalf of the agent. `schedule_milestone(milestone, due_at, source_id?, token_id?, move_percent?)` names one that can bring a reason to act: a date that a source gives, such as a vote that ends, a deadline, a court date or the start of a buyback, or a time to look again. The agent may call it any time before `decide`, also in a story that sends nothing.
 
-- It is a row of `milestones` with the status ARMED. The same name in the same story replaces the armed date (the old row becomes CANCELLED); the same name with the same time changes nothing.
-- A step of the minute timer takes the armed dates whose `due_at` has come. Under the lock of the story, one transaction sets FIRED, adds the input MILESTONE to its session and moves `last_news_at`. There is one wake-up. When the outcome is not out yet, the agent names a new date, if a source gives one.
+- It is a row of `milestones` with the status ARMED. The same name in the same story replaces the armed date (the old row becomes CANCELLED); the same name with the same time and price changes nothing.
+- A step of the minute timer takes the armed dates whose `due_at` has come. Under the lock of the story, one transaction sets FIRED, adds the input MILESTONE to its session and moves `last_news_at`. There is one wake-up. When the outcome is not out yet, the agent may name a new date.
+- With `token_id` and `move_percent` the date also waits for a price. Another step of the minute timer reads the move of the token since `created_at`, from the closes of its largest spot venue, as the brief does (§3.2), up to two minutes ago. When the move, rounded to 0.1%, has reached `move_percent`, down for a negative number, the date fires in the same way and the input carries `moved_percent`; otherwise it comes at `due_at` as a plain date. The move is 3 to 90% either way and `due_at` at most 7 days ahead. Without a price, or while ClickHouse does not answer, the date goes on waiting.
 - With `source_id`, that source is polled every ⚙15 s from 5 minutes before to 2 hours after the date (§9). An announced date often has no registered source; then nothing is polled faster.
 - Tank sets no date by itself. The end of a Snapshot vote is in the item (`end`), and the agent decides whether it matters.
 - A story with an armed date is not closed, and a merged story passes its dates on.
