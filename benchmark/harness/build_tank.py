@@ -142,9 +142,9 @@ def _fingerprint(tank_dir: Path, sha: str, child_text: str) -> tuple[str, bool]:
     h.update(sha.encode())
     h.update(child_text.encode())
 
-    diff = subprocess.run(["git", "-C", str(tank_dir), "diff", "HEAD"], capture_output=True).stdout
+    diff = subprocess.run(["git", "-C", str(tank_dir), "diff", "HEAD", "--", ".", ":!benchmark"], capture_output=True).stdout
     untracked = subprocess.run(
-        ["git", "-C", str(tank_dir), "ls-files", "--others", "--exclude-standard"],
+        ["git", "-C", str(tank_dir), "ls-files", "--others", "--exclude-standard", "--", ".", ":!benchmark"],
         capture_output=True,
         text=True,
     ).stdout.splitlines()
