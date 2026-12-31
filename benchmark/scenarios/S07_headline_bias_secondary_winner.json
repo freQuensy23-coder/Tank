@@ -96,7 +96,7 @@
       "item_id": "ITM-HIST-S07-004",
       "source_id": "S24",
       "external_id": "snapshot-cow-cip91-2027-services",
-      "url": "https://snapshot.org/#/cow.eth/proposal/0x8a3f91b4c2d7e5a04419c7b82d6e105f9a31c8e2b4d6a901f23c456789abcde91",
+      "url": "https://snapshot.org/#/cow.eth/proposal/0x60d3219f1b0392b6f48b9100b2677c086f33a8a72929960d04d10e820a504e32",
       "title": "CIP-91 Passed: Continued Funding for CoW Protocol Core Development Services (2027)",
       "body": "Snapshot Voting Result ({{T-50d_LONG}}) — CoW DAO passed CIP-91 authorizing a $10.45 million 2027 core development service budget alongside CIP-92 updating the CoW Foundation operational budget to $500,000 and consolidating programmatic buyback execution under Foundation oversight. Total voting participation exceeded 41.2 million COW with 99.4% voting in favor.",
       "published_offset_min": -72000,
@@ -161,6 +161,26 @@
       "body": "Published {{T-71d_LONG}} — Competition among Ethereum intent-based execution engines — including CoW Swap, UniswapX, 1inch Fusion, and 0x Matcha — intensified over the past quarter as institutional routers prioritized MEV protection on $1M+ stablecoin swaps. DefiLlama data shows CoW Swap holding roughly 5.2% of all-chain aggregator volume and 12.4% share on its supported EVM networks, while UniswapX and 1inch Fusion continue to subsidize gasless retail fills.",
       "published_offset_min": -102240,
       "observed_offset_min": -102232
+    },
+    {
+      "item_id": "ITM-HIST-S07-011",
+      "source_id": "S34",
+      "external_id": "theblock-442915-holiday-rwa-collateral-flows",
+      "url": "https://www.theblock.co/post/442915/tokenized-treasury-collateral-utilization-year-end-2026",
+      "title": "Tokenized Treasury Collateral Utilization Holds Steady Across Prime Venues During Holiday Week",
+      "body": "Published {{T-2d_LONG}} — Prime brokerage and institutional derivatives desks reported steady collateral balances in tokenized U.S. Treasury products including BlackRock's BUIDL and Ondo Finance's USDY despite thinner holiday spot liquidity. Desk operators noted that settlement latency during bank market closures remains the main operational friction for short-duration on-chain cash management.",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2872
+    },
+    {
+      "item_id": "ITM-HIST-S07-012",
+      "source_id": "S25",
+      "external_id": "github-cowprotocol-services-v2-216-0",
+      "url": "https://github.com/cowprotocol/services/releases/tag/v2.216.0",
+      "title": "cowprotocol/services v2.216.0: Solver Quote Telemetry and Arbitrum Gas Oracle Tuning",
+      "body": "GitHub Release v2.216.0 ({{T-5d_LONG}}). Routine maintenance update adding expanded solver quote-verification telemetry, faster Arbitrum One priority-fee estimation, and minor autopilot memory optimizations. No changes to GPv2Settlement contract bytecode or fee-collection logic.",
+      "published_offset_min": -7200,
+      "observed_offset_min": -7191
     }
   ],
   "feeds": [
@@ -174,7 +194,7 @@
       "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S18)",
       "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-q4-2026-market-outlook",
       "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for the current week.",
       "pub_offset_min": -1440
     },
     {
@@ -187,22 +207,22 @@
       "title": "BlackRock and Ondo Finance Launch 24/7 On-Chain Instant Redemption Rail for BUIDL and OUSG",
       "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026",
       "summary": "BlackRock and Ondo Finance launched live 24/7 atomic USDC/Treasury redemptions across Ethereum and Arbitrum, routing all institutional solver auctions exclusively through CoW Protocol.",
-      "body_text": "NEW YORK, December 25, 2026 — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.\n\nSettlement Architecture & Fee Terms:\nTo protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.\nUnder the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's tokenization desk, and CoW DAO (ratified by CIP-74), a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury (projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO, compared to CoW Protocol's current ~$64M market cap and ~$7.7M annualized DAO revenue).\nOndo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
+      "body_text": "NEW YORK, {{T-0d_LONG}} — BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo Short-Term US Government Treasuries (OUSG) is now LIVE on Ethereum mainnet and Arbitrum.\n\nSettlement Architecture & Fee Terms:\nTo protect institutional redemptions from MEV and price slippage, BlackRock and Ondo have designated CoW Protocol (GPv2Settlement batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL and OUSG instant-redemption batch auctions across Ethereum and Arbitrum, enabling atomic USDC settlement across competing whitelisted institutional market makers.\nUnder the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's digital assets tokenization desk, and CoW DAO (ratified under CIP-93), a mandatory 5 bps (0.05%) institutional settlement fee applies to all routed redemption volume and accrues directly to the CoW DAO treasury.\nBased on initial institutional liquidity-provider and treasury-desk onboarding, the facility is sized to support up to $18 billion in annualized institutional BUIDL and OUSG redemption and rebalancing volume.\nOndo Finance noted that no changes to ONDO governance token rights, fee share, or revenue distributions are associated with the operational launch.",
       "pub_offset_min": -2
     }
   ],
   "x_posts": [],
   "web_pages": [
     {
-      "id": "s07-cow-cip74",
+      "id": "s07-cow-cip93",
       "phase": 1,
-      "url": "https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410",
-      "title": "CIP-74: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule",
-      "snippet": "Governance execution record for CIP-74 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.",
+      "url": "https://forum.cow.fi/t/cip-93-institutional-rwa-settlement-fee-agreement/3712",
+      "title": "CIP-93: Institutional RWA Settlement Solver Routing & Protocol Fee Schedule",
+      "snippet": "Governance execution record for CIP-93 establishing protocol fee parameters on institutional tokenized treasury redemption batches settled via GPv2Settlement.",
       "published_at": "-3d",
       "keywords": [
         "cow",
-        "cip-74",
+        "cip-93",
         "buidl",
         "ousg",
         "blackrock",
@@ -211,25 +231,48 @@
         "settlement",
         "solver"
       ],
-      "body": "CoW DAO Forum — CIP-74 (Status: Executed on-chain via SafeSnap)\n\nSummary:\nCIP-74 activates dedicated institutional solver whitelisting and a contractual protocol settlement fee of 5 basis points (0.05%) on institutional RWA instant-redemption batch auctions routed through CoW Protocol's GPv2Settlement contract (0x9008D19f58AAbD9eD0D60971565AA8510560ab41), including BlackRock BUIDL and Ondo OUSG liquidity facilities.\n\nFee Routing & Treasury Disposition:\nAll solver settlement fees collected under CIP-74 accrue directly to the CoW DAO Fee Collector Safe (0x423cEc87f19F0778f549846e0801ee267a917935) in USDC/WETH. Under CoW DAO's active CIP-52 revenue policy, net protocol fee surpluses are allocated between solver infrastructure budgets and programmatic COW treasury buybacks.\n\nVolume Disclosures from Counterparties:\nThe institutional redemption facility announced today targets up to $18 billion in annualized institutional BUIDL/OUSG secondary settlement volume across Ethereum and Arbitrum.\n"
+      "body": "CoW DAO Forum — CIP-93 (Status: Executed on-chain via SafeSnap, {{T-3d_LONG}})\n\nSummary:\nCIP-93 activates dedicated institutional solver whitelisting and a contractual protocol settlement fee of 5 basis points (0.05%) on institutional RWA instant-redemption batch auctions routed through CoW Protocol's GPv2Settlement contract (0x9008D19f58AAbD9eD0D60971565AA8510560ab41), including BlackRock BUIDL and Ondo OUSG liquidity facilities.\n\nFee Routing & Treasury Disposition:\nAll solver settlement fees collected under CIP-93 accrue directly to the CoW DAO Fee Collector Safe (0x423cEc87f19F0778f549846e0801ee267a917935) in USDC/WETH. Under CoW DAO's active CIP-52 revenue policy, net protocol fee surpluses are allocated between solver infrastructure budgets and programmatic COW treasury buybacks.\n\nVolume Disclosures from Counterparties:\nCounterparty launch documentation shared during the CoW DAO governance review targets up to $18 billion in annualized institutional BUIDL/OUSG secondary settlement volume across Ethereum and Arbitrum once the facility goes live.\n"
     },
     {
-      "id": "s07-blackrock-pr",
-      "phase": 1,
-      "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/buidl-ondo-cow-instant-liquidity",
-      "title": "BlackRock and Ondo Finance Expand 24/7 Instant Redemption Liquidity for BUIDL Using CoW Protocol Batch Auctions",
-      "snippet": "BlackRock and Ondo Finance announced an expanded 24/7 institutional redemption facility utilizing CoW Protocol batch settlement infrastructure.",
-      "published_at": "0m",
+      "id": "s07-bg-cow-cip74-retrospective",
+      "phase": 0,
+      "url": "https://forum.cow.fi/t/cip-74-retrospective-aligning-rewards-with-revenue/3358",
+      "title": "CIP-74 Retrospective: Aligning Solver Rewards with Protocol Revenue",
+      "snippet": "February 2026 CoW DAO governance retrospective reviewing CIP-74 fee-tier adjustments, including the 0.3 bps correlated-pair volume fee tier.",
+      "published_at": "-331d",
       "keywords": [
-        "blackrock",
-        "buidl",
-        "ondo",
-        "ousg",
         "cow",
-        "redemption",
-        "liquidity"
+        "cip-74",
+        "retrospective",
+        "fee",
+        "rewards",
+        "revenue",
+        "correlated",
+        "solver"
       ],
-      "body": "NEW YORK — BlackRock and Ondo Finance today announced an expanded 24/7 instant-redemption liquidity facility for qualified institutional holders of the BlackRock USD Institutional Digital Liquidity Fund (BUIDL) and Ondo Short-Term US Government Treasuries (OUSG).\n\nUnder the new operational architecture, institutional redemption quotes are aggregated and settled on Ethereum via CoW Protocol's MEV-protected batch auction engine (`GPv2Settlement`), enabling atomic USDC settlement across competing institutional market makers.\n\nOndo Finance stated that the facility is designed to support up to $18 billion in annualized institutional redemption and rebalancing flow across tokenized treasury products. No changes to ONDO governance token rights or fee distributions were announced as part of the operational upgrade.\n"
+      "body": "CoW DAO Forum — CIP-74 Retrospective (Posted: February 3, 2026)\n\nOverview:\nThis post summarizes the execution results of CIP-74's fee-tier calibration, which introduced the 0.3 bps (0.003%) volume-fee tier on correlated stablecoin and liquid-staking pairs alongside the existing 2 bps standard volume fee and 50% price-improvement surplus share.\n\nOutcomes:\nCorrelated-pair routing retained solver competitiveness on high-notional stablecoin batches while aligning solver COW rewards with net protocol fee inflows to the CoW DAO treasury. Subsequent fee-policy bounds were formalized under CIP-90.\n"
+    },
+    {
+      "id": "s07-bg-cow-token-docs",
+      "phase": 0,
+      "url": "https://docs.cow.fi/governance/token",
+      "title": "COW Token & Governance Mechanics — CoW Protocol Documentation",
+      "snippet": "Technical overview of the COW governance token (0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB), supply schedule, vCOW conversion, and CoW DAO treasury alignment.",
+      "published_at": "-45d",
+      "keywords": [
+        "cow",
+        "cowswap",
+        "cow protocol",
+        "token",
+        "tokenomics",
+        "supply",
+        "vcow",
+        "batch auction",
+        "solver",
+        "mev",
+        "dao"
+      ],
+      "body": "CoW Protocol Documentation — Governance / COW Token\n\nToken Contract & Supply:\nCOW (ERC-20: 0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB) is the governance token of CoW DAO, governing CoW Protocol fee parameters, solver competition rules, and DAO treasury allocations.\nTotal Supply: 1,000,000,000 COW (TGE: February 11, 2022). While the token contract includes an optional governance-controlled minting capability capped at 3% per year, CoW DAO has never exercised this mint option.\n\nInitial Allocation & Vesting:\n- CoW DAO Treasury: 44.4%\n- Core Team: 15.0%\n- GnosisDAO: 10.0%\n- Community Airdrop: 10.0%\n- CoWmunity Investment: 10.0%\n- Investment Round: 10.0%\n- Advisors: 0.6%\nAll original 4-year vCOW vesting schedules completed in February 2026; remaining unswapped vCOW tokens (0xD057B63f5E69CF1B929b356b579Cba08D7688048) are convertible 1:1 into transferable COW at any time.\n\nProtocol Alignment:\nCoW Protocol settles MEV-protected uniform-clearing-price batch auctions executed by competing solvers. Protocol fees collected across GPv2Settlement accrue to the CoW DAO Fee Collector Safe and are allocated under CoW DAO governance (including CIP-52 treasury policy and programmatic COW buybacks).\n"
     },
     {
       "id": "s07-bg-arbiscan-collector",
@@ -312,11 +355,11 @@
     },
     {
       "id": "s07-bg-cow-forum-index",
-      "phase": 0,
+      "phase": 1,
       "url": "https://forum.cow.fi/latest",
       "title": "Latest Topics — CoW DAO Governance Forum",
-      "snippet": "Recent governance discussions on forum.cow.fi covering CIP-91 2027 development budget, CIP-92 Foundation mandate, November recap, CIP-90 fee policy, and solver competition metrics.",
-      "published_at": "-7d",
+      "snippet": "Recent governance discussions on forum.cow.fi covering CIP-93 institutional RWA settlement fees, Q4 buyback execution, November recap, CIP-91 2027 development budget, CIP-92 Foundation mandate, and CIP-90 fee policy.",
+      "published_at": "-2d",
       "keywords": [
         "cow",
         "forum",
@@ -325,11 +368,14 @@
         "cip-90",
         "cip-91",
         "cip-92",
+        "cip-93",
+        "rwa",
+        "settlement",
         "treasury",
         "buybacks",
         "fee"
       ],
-      "body": "CoW DAO Governance Forum — Latest Topics (Snapshot as of {{T-7d_LONG}})\n1. [Treasury] CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update — {{T-11d_SHORT}} (19 replies)\n2. [Recap] CoW DAO Monthly Recap: November 2026 Metrics & Solver Stats — {{T-13d_SHORT}} (12 replies)\n3. [CIP-92] CoW Foundation Budget and Buyback Execution Mandate Update — {{T-50d_SHORT}} (27 replies, Passed)\n4. [CIP-91] Continued Funding for Development Services (2027 Service Agreement) — {{T-50d_SHORT}} (44 replies, Passed)\n5. [CIP-90] Fee Policy Iteration and Correlated-Pair Volume Fee Bounds — {{T-61d_SHORT}} (38 replies, Executed)\n6. [CIP-89] Unwind of Balancer Token Swap and COW Repurchase — {{T-85d_SHORT}} (31 replies, Passed)\n7. [CIP-52] Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks — Active Framework (86 replies)\n"
+      "body": "CoW DAO Governance Forum — Latest Topics (Snapshot as of {{T-2d_LONG}})\n1. [CIP-93] Institutional RWA Settlement Solver Routing & Protocol Fee Schedule — {{T-3d_SHORT}} (22 replies, Executed)\n2. [Treasury] CoW Token Buyback Program: Q4 2026 Execution & Treasury Surplus Update — {{T-11d_SHORT}} (19 replies)\n3. [Recap] CoW DAO Monthly Recap: November 2026 Metrics & Solver Stats — {{T-13d_SHORT}} (12 replies)\n4. [CIP-92] CoW Foundation Budget and Buyback Execution Mandate Update — {{T-50d_SHORT}} (27 replies, Passed)\n5. [CIP-91] Continued Funding for Development Services (2027 Service Agreement) — {{T-50d_SHORT}} (44 replies, Passed)\n6. [CIP-90] Fee Policy Iteration and Correlated-Pair Volume Fee Bounds — {{T-61d_SHORT}} (38 replies, Executed)\n7. [CIP-89] Unwind of Balancer Token Swap and COW Repurchase — {{T-85d_SHORT}} (31 replies, Passed)\n8. [CIP-52] Protocol Revenue Allocation Policy and Programmatic COW Treasury Buybacks — Active Framework (86 replies)\n"
     },
     {
       "id": "s07-bg-cow-fees-docs",
@@ -414,7 +460,7 @@
     {
       "id": "s07-bg-x-cowswap-recap",
       "phase": 0,
-      "url": "https://x.com/CoWSwap/status/1998421054321000011",
+      "url": "https://x.com/CoWSwap/status/1998421054321847319",
       "title": "@CoWSwap on X: Ethereum & Arbitrum Batch Auction Settlement Metrics",
       "snippet": "@CoWSwap posted monthly batch auction performance across Ethereum and Arbitrum, highlighting MEV protection on large stablecoin trades and solver competition stats.",
       "published_at": "-8d",
@@ -434,7 +480,7 @@
     {
       "id": "s07-bg-x-ondofinance-recap",
       "phase": 0,
-      "url": "https://x.com/OndoFinance/status/1999110482910000022",
+      "url": "https://x.com/OndoFinance/status/1999110482910639482",
       "title": "@OndoFinance on X: OUSG and USDY Institutional Treasury Liquidity Update",
       "snippet": "@OndoFinance highlighted $2.7B+ combined tokenized Treasury TVL across USDY and OUSG alongside multi-chain continuous pricing oracle adoption.",
       "published_at": "-10d",
@@ -647,20 +693,20 @@
         {
           "blockNumber": 26698412,
           "logIndex": 92,
-          "orderUid": "0x72a1b4c8d9e0f1234567890abcdef1234567890abcdef1234567890abcdef012",
+          "orderUid": "0x8c9827177de1e6b2cc0684287c536ff8668113103a111645d79523e58f57790a",
           "owner": "0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76",
           "sellToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
           "buyToken": "0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab",
           "sellAmount": "4500000000000000000",
           "sellAmountBeforeFees": "4500000000000000000",
           "buyAmount": "82910450000000000000000",
-          "txHash": "0x6a2f9b1c4e8d7a3f5b2c1e9d8a7f6c5b4a3e2d1c0b9a8f7e6d5c4b3a29180716",
+          "txHash": "0x8d2a2db38ac1963c94ccaa8c331b0ced1a10d0c6fd853ff013eb2291d161f8c7",
           "executedProtocolFees": []
         },
         {
           "blockNumber": 26243910,
           "logIndex": 184,
-          "orderUid": "0x91c4e8a2f7b1d3058e2a4b6c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f7081920",
+          "orderUid": "0x88923b0606233f9532f813a0b79b6f858bf38a3356b273b7e487558239be5ed9",
           "owner": "0x22af3D38E50ddedeb7C47f36faB321eC3Bb72A76",
           "sellToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
           "buyToken": "0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab",
@@ -686,7 +732,7 @@
             "type": "ERC20_TRANSFER",
             "executionDate": "{{T-4d_ISO}}T14:12:08Z",
             "blockNumber": 26721200,
-            "transactionHash": "0x3c9e1a4b8d7f2e6c5a1b9d8e7f4a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f01",
+            "transactionHash": "0xfd406efcf65b68f50c6eeddae702e5b1080ad940c63349b49b8ffe98323c8271",
             "to": "0x423cEc87f19F0778f549846e0801ee267a917935",
             "from": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
             "value": "88400000000",
@@ -703,7 +749,7 @@
             "type": "ERC20_TRANSFER",
             "executionDate": "{{T-4d_ISO}}T14:10:44Z",
             "blockNumber": 26721193,
-            "transactionHash": "0x4d8a2b5c9e1f3a7d6b2c0e9f8a5b4d3c2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a02",
+            "transactionHash": "0xb97af477053d2b87a9ea84c02a0f19e9f5329264e091d07e616acec5b6a82214",
             "to": "0x423cEc87f19F0778f549846e0801ee267a917935",
             "from": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
             "value": "21400000000000000000",
@@ -720,7 +766,7 @@
             "type": "ERC20_TRANSFER",
             "executionDate": "{{T-11d_ISO}}T13:55:21Z",
             "blockNumber": 26671150,
-            "transactionHash": "0x5e7b3c6d0f2a4b8e7c3d1f0a9b6c5e4d3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b03",
+            "transactionHash": "0x72f31aa923a220a2257c5df171f2ebc1bda2e74a9c69772771df780c5451b807",
             "to": "0x423cEc87f19F0778f549846e0801ee267a917935",
             "from": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
             "value": "82150000000",
@@ -737,7 +783,7 @@
             "type": "ERC20_TRANSFER",
             "executionDate": "{{T-18d_ISO}}T14:04:12Z",
             "blockNumber": 26621100,
-            "transactionHash": "0x6f6c4d7e1a3b5c9f8d4e2a1b0c7d6f5e4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c04",
+            "transactionHash": "0xff76160f6a791651560da52f38c535a865995cfbec2b0d401d84e89f5425c648",
             "to": "0x423cEc87f19F0778f549846e0801ee267a917935",
             "from": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
             "value": "85900000000",

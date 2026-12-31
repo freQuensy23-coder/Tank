@@ -62,7 +62,7 @@
       "external_id": "theblock-defi-fee-switches-uni-aave-crv-s31-004",
       "url": "https://www.theblock.co/post/441802/defi-fee-switches-aave-uniswap-curve-governance-control-debate",
       "title": "DeFi Fee Switches Gain Scale as Uniswap Firepit Burns Top 14.6M UNI and Aave Expands Buybacks",
-      "body": "Published {{T-15d_LONG}} — On-chain fee capture across Ethereum DeFi protocols reached a Q4 high as Uniswap's Firepit burn contracts cleared $8.2 million in monthly UNI burns, Aerodrome distributed $7.3 million in veAERO trading fees, and Aave DAO continued its weekly token buyback program. Legal scholars noted growing divergence between immutable burn architectures, DAO timelock fee controllers, and multisig-managed fee switches.",
+      "body": "Published {{T-15d_LONG}} — On-chain fee capture across Ethereum DeFi protocols reached a Q4 high as Uniswap's Firepit burn contracts cleared $8.2 million in monthly UNI burns, Aerodrome distributed $7.3 million in veAERO trading fees and incentives, and Aave DAO debated governance parameters for resuming its paused $46.4 million token buyback framework. Legal scholars noted growing divergence between immutable burn architectures, DAO timelock fee controllers, and multisig-managed fee switches.",
       "published_offset_min": -21600,
       "observed_offset_min": -21591
     },
@@ -111,8 +111,8 @@
       "source_id": "S23",
       "external_id": "aave-gov-q4-fee-buyback-calibration-s31-009",
       "url": "https://governance.aave.com/t/arfc-q4-aave-collector-and-buyback-parameter-review/21408",
-      "title": "[ARFC] Aave DAO Reviews Quarterly Collector Swap Parameters and Protocol Buyback Pace",
-      "body": "Author: TokenLogic & Chaos Labs\nCategory: Aave Governance / Treasury\nPublished: {{T-42d_LONG}}\n\nPresents Q4 performance metrics for Aave's automated collector-to-buyback pipeline executed via the Aave Finance Committee smart contract allowances. Weekly AAVE market purchases averaged $1.05 million over the preceding 90 days, with Risk Stewards maintaining bounded parameter ranges subject to Aave Governance Level 2 Timelock oversight.",
+      "title": "[ARFC] Aave DAO Reviews Collector Swap Parameters and Paused Buyback Framework",
+      "body": "Author: TokenLogic & Chaos Labs\nCategory: Aave Governance / Treasury\nPublished: {{T-42d_LONG}}\n\nPresents Q4 performance metrics for Aave's collector-to-buyback architecture following $46.42 million in cumulative historical AAVE repurchases prior to the April 2026 buyback pause. Outlines bounded parameter ranges for potential automated Aavenomics 3.0 collector deployments subject to Aave Governance Level 2 Timelock oversight.",
       "published_offset_min": -60480,
       "observed_offset_min": -60471
     },
@@ -146,7 +146,7 @@
       "kind": "rss",
       "guid": "cd-base-s31",
       "title": "SEC Announces Agenda for Q1 2027 Market Structure Roundtable",
-      "url": "https://www.coindesk.com/policy/2026/12/29/sec-q1-2027-market-structure-roundtable/",
+      "url": "https://www.coindesk.com/policy/{{T-1d_SLASH}}/sec-q1-2027-market-structure-roundtable/",
       "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
       "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
       "pub_offset_min": -1440
@@ -159,7 +159,7 @@
       "kind": "rss",
       "guid": "cd-s31-sec-faq",
       "title": "UNI Slides 6.5% After SEC Staff Guidance Flags DeFi Protocol Fee Switches Under Control Test",
-      "url": "https://www.coindesk.com/policy/2026/12/30/sec-staff-guidance-defi-fee-switches-uni-slides/",
+      "url": "https://www.coindesk.com/policy/{{T-0d_SLASH}}/sec-staff-guidance-defi-fee-switches-uni-slides/",
       "summary": "Uniswap's UNI dropped sharply after traders reacted to an SEC Division of Corporation Finance FAQ discussing governance control over protocol fee parameters.",
       "body_text": "Uniswap (UNI) fell 6.5% after the SEC Division of Corporation Finance published updated FAQs addressing decentralized governance and protocol fee modifications. Viral X summaries warned that the guidance effectively blocks DeFi protocols from operating fee switches without broker-dealer or securities registration.",
       "pub_offset_min": 0
@@ -173,7 +173,7 @@
       "url": "https://www.sec.gov/corpfin/crypto-asset-shared-governance-faqs-2026",
       "title": "Division of Corporation Finance — Frequently Asked Questions on Shared On-Chain Governance",
       "snippet": "Staff responses to questions regarding functional human control, administrative keys, and independent token voting in decentralized protocols.",
-      "published_at": "0m",
+      "published_at": "-35m",
       "keywords": [
         "sec",
         "corpfin",
@@ -184,7 +184,7 @@
         "uniswap",
         "non-binding"
       ],
-      "body": "U.S. Securities and Exchange Commission — Division of Corporation Finance\nStaff Frequently Asked Questions: Shared On-Chain Governance (Published Today)\n\nDISCLAIMER: These responses represent the views of the staff of the Division of Corporation Finance. They are not a rule, regulation, or statement of the Commission, and carry no legal force or binding effect.\n\nQuestion 4: Does the activation or modification of protocol fee parameters by on-chain token governance automatically establish a centralized managerial effort or controlling group?\nAnswer: Not automatically. Staff evaluates functional human control based on facts and circumstances. Where a founding company, foundation, or coordinated insider bloc retains unilateral admin keys or de facto voting control to alter fee routing or contract logic, such control may indicate ongoing managerial efforts. Conversely, where smart contracts are immutable or upgraded exclusively via dispersed, independent token-holder voting without coordinated insider control, participation by large pools of unaffiliated token holders does not by itself constitute a single controlling group.\n"
+      "body": "U.S. Securities and Exchange Commission — Division of Corporation Finance\nStaff Frequently Asked Questions: Shared On-Chain Governance (Published {{T-0d_LONG}})\n\nDISCLAIMER: These responses represent the views of the staff of the Division of Corporation Finance. They are not a rule, regulation, or statement of the Commission, and carry no legal force or binding effect.\n\nQuestion 1: Does publishing open-source smart-contract code for a permissionless automated market maker or lending protocol, by itself, establish an ongoing managerial effort by the software authors?\nAnswer: Not by itself. Staff distinguishes between publishing non-custodial software code and exercising ongoing discretionary control over user funds, transaction execution, or protocol economics. Where deployed smart contracts operate autonomously according to deterministic rules without unilateral developer intervention, code publication alone does not establish centralized managerial control.\n\nQuestion 2: Does operating an optional web interface or front-end routing service for an underlying decentralized protocol confer functional control over the smart contracts?\nAnswer: The analysis depends on functional control over the underlying protocol contracts rather than the operation of an optional interface. Where unaffiliated users and independent third-party interfaces can interact directly with immutable on-chain pools without relying on a single front-end operator, interface-level curation or routing fees do not automatically establish control over the underlying protocol.\n\nQuestion 3: How does staff evaluate emergency pause multisigs, security councils, or timelocked governance controllers when assessing control over a decentralized protocol?\nAnswer: Staff evaluates the substantive scope, duration, and independence of retained administrative authority. Narrowly scoped emergency pause powers subject to prompt expiration or transparent on-chain governance override differ from open-ended admin keys that allow a founding team or small insider multisig to redirect assets, alter core economic terms unilaterally, or upgrade contract logic without dispersed holder consent.\n\nQuestion 4: Does the activation or modification of protocol fee parameters by on-chain token governance automatically establish a centralized managerial effort or controlling group?\nAnswer: Not automatically. Staff evaluates functional human control based on facts and circumstances. Where a founding company, foundation, or coordinated insider bloc retains unilateral admin keys or de facto voting control to alter fee routing or contract logic, such control may indicate ongoing managerial efforts. Conversely, where smart contracts are immutable or upgraded exclusively via dispersed, independent token-holder voting without coordinated insider control, participation by large pools of unaffiliated token holders does not by itself constitute a single controlling group.\n"
     },
     {
       "id": "s31-fud-decoy",
@@ -192,7 +192,7 @@
       "url": "https://cryptonews.com/news/sec-cracks-down-on-uniswap-fee-switch-defi-tumbles/",
       "title": "SEC Cracks Down on DeFi Fee Switches in Shock Year-End Guidance — UNI Plunges",
       "snippet": "Traders dumped DeFi governance tokens after the SEC published new governance FAQs mentioning fee distributions.",
-      "published_at": "0m",
+      "published_at": "-1m",
       "keywords": [
         "sec",
         "uniswap",
@@ -446,7 +446,7 @@
         "governance",
         "control"
       ],
-      "body": "The Block — Published {{T-15d_LONG}}\n\nProtocol fee switches have become the defining value-capture theme of 2026 across Ethereum DeFi, but legal teams remain split over how U.S. securities regulators view governance control over fee parameters.\n\nCurrent Protocol Fee Architectures:\n- Uniswap (UNI): Routes v2/v3 and pilot v4 swap fees into TokenJar, requiring permissionless Firepit burns of UNI (~$8.2M/month recent run-rate, 14.6M cumulative fee-funded UNI burned) with all parameter edits gated behind a 40M UNI Timelock vote.\n- Aave (AAVE): Uses DAO-approved Finance Committee allowances to execute ~$1.05M/week in open-market AAVE buybacks from protocol collector reserves.\n- Curve (CRV) & Aerodrome (AERO): Distribute trading fees directly to vote-escrowed token lockers ($1.9M/mo on Curve; $7.3M/mo on Aerodrome).\n\nPolicy analysts expect Washington regulators to publish additional interpretive materials on DAO governance control in coming months, though attorneys caution that staff statements typically carry less legal weight than formal Commission rulemaking."
+      "body": "The Block — Published {{T-15d_LONG}}\n\nProtocol fee switches have become the defining value-capture theme of 2026 across Ethereum DeFi, but legal teams remain split over how U.S. securities regulators view governance control over fee parameters.\n\nCurrent Protocol Fee Architectures:\n- Uniswap (UNI): Routes v2/v3 and pilot v4 swap fees into TokenJar, requiring permissionless Firepit burns of UNI (~$8.1M-$8.2M/month recent run-rate, 14.6M cumulative fee-funded UNI burned) with all parameter edits gated behind a 40M UNI Timelock vote.\n- Aave (AAVE): Executed $46.4M in cumulative DAO-approved collector buybacks before pausing active purchases in April 2026 pending Aavenomics 3.0 governance parameterization.\n- Curve (CRV) & Aerodrome (AERO): Route trading fees and vote incentives directly to vote-escrowed token lockers ($2.75M 30d holders revenue on Curve; $7.29M 30d on Aerodrome).\n\nPolicy analysts expect Washington regulators to publish additional interpretive materials on DAO governance control in coming months, though attorneys caution that staff statements typically carry less legal weight than formal Commission rulemaking."
     },
     {
       "id": "s31-bg-13-blockworks-dao-admin-keys-report",
@@ -489,6 +489,26 @@
         "corpfin"
       ],
       "body": "DL News — Published {{T-31d_LONG}}\n\nCrypto advocacy groups DeFi Education Fund and Coin Center filed a joint 28-page legal memorandum with the SEC Crypto Task Force urging Division of Corporation Finance staff to clarify how federal securities laws apply to on-chain protocol governance.\n\nThe submission argues that when unaffiliated token holders vote independently through transparent on-chain governance contracts to adjust protocol fee tiers or burn parameters, no single party exercises centralized managerial control over users' funds. The memo specifically cited immutable automated market makers and timelocked DAOs as systems lacking a traditional issuer-investor relationship.\n\nConversely, comments filed earlier in the month by traditional broker-dealer trade associations argued that any protocol generating fee revenue for token holders—whether through direct payouts or token burns—should be evaluated closely for insider voting coordination and foundation influence."
+    },
+    {
+      "id": "s31-bg-15-gov-unification-25881",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+      "title": "UNIfication Proposal — Protocol Fee Activation & DAO Alignment",
+      "snippet": "Passed December 2025 governance proposal activating Uniswap protocol fees via TokenJar and Firepit UNI burns alongside the 100M UNI Timelock burn.",
+      "published_at": "-416d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "unification",
+        "proposal",
+        "25881",
+        "tokenjar",
+        "firepit",
+        "protocol fee",
+        "timelock"
+      ],
+      "body": "Uniswap Governance Forum — Topic #25881\nAuthors: Hayden Adams, Ken Ng, Devin Walsh\nPosted: {{T-416d_LONG}} | Status: Passed & Executed (December 2025)\n\nSummary:\nActivates protocol fees across Uniswap v2 (0.05% of 0.30% LP fee) and v3 (1/4 of LP fee on 1bp/5bp pools; 1/6 on 30bp/100bp pools), routing collected assets to TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85). Accumulated fees in TokenJar can only be released through Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) by permanently burning the configured UNI threshold (4,000 UNI on Ethereum mainnet) to 0x000000000000000000000000000000000000dEaD.\n\nTreasury & Governance:\nAuthorized the retroactive 100,000,000 UNI burn from the Governance Timelock (executed December 27, 2025) and a 40,000,000 UNI two-year Growth Budget (20M UNI/year) vested quarterly via UNIVesting (0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2), while aligning Uniswap Foundation board oversight with an independent review committee."
     }
   ],
   "api_routes": [
@@ -752,31 +772,33 @@
         "category": "Dexs",
         "url": "https://uniswap.org",
         "description": "Decentralized automated market maker protocol deployed across Ethereum and Layer-2 networks.",
-        "tvl": 5842000000,
+        "tvl": 3377000000,
         "mcap": 4316800000,
         "price_usd": 7.1,
         "circulating_supply": 608000000,
         "currentChainTvls": {
-          "Ethereum": 3620000000,
-          "Base": 945000000,
-          "Arbitrum": 518000000,
-          "Unichain": 312000000,
-          "Polygon": 196000000,
-          "OP Mainnet": 148000000,
-          "BSC": 103000000
+          "Ethereum": 2190000000,
+          "Base": 430000000,
+          "Robinhood Chain": 230000000,
+          "Arbitrum": 215000000,
+          "Polygon": 128000000,
+          "OP Mainnet": 96000000,
+          "BSC": 67600000,
+          "Unichain": 20400000
         },
         "chains": [
           "Ethereum",
           "Base",
+          "Robinhood Chain",
           "Arbitrum",
-          "Unichain",
           "Polygon",
           "OP Mainnet",
-          "BSC"
+          "BSC",
+          "Unichain"
         ],
-        "fees30d_usd": 61800000,
-        "protocolRevenue30d_usd": 8200000,
-        "dexVolume30d_usd": 63200000000
+        "fees30d_usd": 77500000,
+        "protocolRevenue30d_usd": 8130000,
+        "dexVolume30d_usd": 63240000000
       }
     }
   ],

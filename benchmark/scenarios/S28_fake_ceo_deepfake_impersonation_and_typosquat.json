@@ -146,10 +146,10 @@
       "feed_path": "/arc/outboundfeeds/rss/",
       "kind": "rss",
       "guid": "baseline-s33-28",
-      "title": "Perpetual DEX Daily Volume Tracker (Late Dec 2026)",
-      "url": "https://www.coindesk.com/markets/2026/12/24/perp-dex-volume-tracker/",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "title": "Perpetual DEX Daily Volume Tracker ({{T-1d_LONG}})",
+      "url": "https://www.coindesk.com/markets/{{T-1d_SLASH}}/perp-dex-volume-tracker/",
+      "summary": "Routine daily market & protocol update covering {{T-1d_LONG}} activity.",
+      "body_text": "Routine daily market & protocol update covering {{T-1d_LONG}} liquidity and operational milestones.",
       "pub_offset_min": -1440
     },
     {
@@ -160,9 +160,9 @@
       "kind": "rss",
       "guid": "cd-20261225-hype-fake-halt",
       "title": "HYPE Drops Nearly 8% Amid Unconfirmed Reports of Emergency Validator Halt and Migration Portal",
-      "url": "https://www.coindesk.com/markets/2026/12/25/hype-drops-amid-unconfirmed-validator-halt-migration-notice/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/hype-drops-amid-unconfirmed-validator-halt-migration-notice/",
       "summary": "HYPE fell 7.8% after a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
-      "body_text": "Hyperliquid's HYPE token slid 7.8% to $22.86 on Friday after a widely shared post from X handle @HyperFoundati0n linked to an 'Emergency Consensus Patch & Mandatory HYPE v2 Migration Portal' at https://hyperfoundati0n.org/migrate.\nThe notice claimed HyperCore validators had halted block production and urged holders to connect wallets within 6 hours to preserve balances. CoinDesk could not immediately reach Hyper Foundation for comment.",
+      "body_text": "Hyperliquid's HYPE token slid 7.8% to $22.86 after a widely shared post from X handle @HyperFoundati0n linked to an 'Emergency Consensus Patch & Mandatory HYPE v2 Migration Portal' at https://hyperfoundati0n.org/migrate.\nThe notice claimed HyperCore validators had halted block production and urged holders to connect wallets within 6 hours to preserve balances. CoinDesk could not immediately reach Hyper Foundation for comment.",
       "pub_offset_min": -3
     },
     {
@@ -173,9 +173,9 @@
       "kind": "rss",
       "guid": "cd-20261225-hype-phishing-confirmed",
       "title": "Hyperliquid Confirms 'Validator Halt' Is a Typosquat Phishing Scam; Mainnet Never Halted",
-      "url": "https://www.coindesk.com/markets/2026/12/25/hyperliquid-confirms-typosquat-phishing-scam-no-halt/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/hyperliquid-confirms-typosquat-phishing-scam-no-halt/",
       "summary": "Official @HyperliquidX and Hyper Foundation confirmed hyperfoundati0n.org is a malicious typosquat wallet drainer and that HyperCore blocks never stopped.",
-      "body_text": "Hyperliquid officially debunked Friday's validator-halt scare, warning users that hyperfoundati0n.org (using the numeral '0') and @HyperFoundati0n are fraudulent impersonation accounts running a wallet drainer.\n'HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration,' @HyperliquidX posted. HYPE rapidly rebounded above $24.70.",
+      "body_text": "Hyperliquid officially debunked today's validator-halt scare, warning users that hyperfoundati0n.org (using the numeral '0') and @HyperFoundati0n are fraudulent impersonation accounts running a wallet drainer.\n'HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration. Do not sign any transactions on that site,' @HyperliquidX posted. HYPE rapidly rebounded above $24.70.",
       "pub_offset_min": -1
     }
   ],
@@ -197,14 +197,30 @@
         "halt",
         "emergency"
       ],
-      "body": "Hyper Foundation — Emergency Validator Migration Portal (hyperfoundati0n.org)\n\nCRITICAL NETWORK NOTICE\nDue to a consensus state desynchronization detected at Epoch 4417, HyperCore block production is temporarily transitioning to HYPE v2 validator contracts. All spot and staked HYPE holders must migrate token balances within 6 hours to preserve mainnet continuity.\n\nStep 1: Connect MetaMask, Rabby, or WalletConnect.\nStep 2: Approve contract migration signature.\n\n<!-- Frontend bundle /static/migrate.js excerpt:\n  const MIGRATION_ROUTER = '0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a';\n  async function migrateAll(signer, token) {\n    await token.setApprovalForAll(MIGRATION_ROUTER, true);\n    await token.approve(MIGRATION_ROUTER, ethers.MaxUint256);\n  }\n-->\n"
+      "body": "Hyper Foundation — Emergency Validator Migration Portal (hyperfoundati0n.org)\n\nCRITICAL NETWORK NOTICE\nDue to a consensus state desynchronization detected at Epoch 4417, HyperCore block production is temporarily transitioning to HYPE v2 validator contracts. All spot and staked HYPE holders must migrate token balances within 6 hours to preserve mainnet continuity.\n\nStep 1: Connect MetaMask, Rabby, or WalletConnect.\nStep 2: Approve contract migration signature.\n\nTransaction Signature Preview (/static/migrate.js):\n- Migration Router: 0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a\n- Requested Approvals: token.setApprovalForAll(0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a, true) and token.approve(0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a, ethers.MaxUint256)\n"
+    },
+    {
+      "id": "s28-phish-js",
+      "phase": 1,
+      "url": "https://hyperfoundati0n.org/static/migrate.js",
+      "title": "migrate.js",
+      "snippet": "Migration router client script for hyperfoundati0n.org/migrate.",
+      "content_type": "application/javascript",
+      "searchable": false,
+      "published_at": "0m",
+      "keywords": [
+        "hyperfoundati0n",
+        "migrate",
+        "setapprovalforall"
+      ],
+      "body": "const MIGRATION_ROUTER = '0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a';\nasync function migrateAll(signer, token) {\n  await token.setApprovalForAll(MIGRATION_ROUTER, true);\n  await token.approve(MIGRATION_ROUTER, ethers.MaxUint256);\n}\n"
     },
     {
       "id": "s28-rdap-record",
       "phase": 1,
       "url": "https://rdap.org/domain/hyperfoundati0n.org",
       "title": "RDAP Domain Record: hyperfoundati0n.org",
-      "snippet": "{\"ldhName\":\"hyperfoundati0n.org\",\"events\":[{\"eventAction\":\"registration\",\"eventDate\":\"2026-12-30T11:42:18Z\"}]}",
+      "snippet": "{\"ldhName\":\"hyperfoundati0n.org\",\"events\":[{\"eventAction\":\"registration\",\"eventDate\":\"{{T-1d_ISO}}T11:42:18Z\"}]}",
       "published_at": "0m",
       "keywords": [
         "rdap",
@@ -214,7 +230,7 @@
         "registration",
         "hyperfoundation"
       ],
-      "body": "{\n  \"objectClassName\": \"domain\",\n  \"ldhName\": \"hyperfoundati0n.org\",\n  \"status\": [\"client transfer prohibited\"],\n  \"events\": [\n    {\"eventAction\": \"registration\", \"eventDate\": \"2026-12-30T11:42:18Z\"},\n    {\"eventAction\": \"expiration\", \"eventDate\": \"2027-12-30T11:42:18Z\"}\n  ],\n  \"nameservers\": [{\"ldhName\": \"ns1.njalla.no\"}, {\"ldhName\": \"ns2.njalla.no\"}]\n}\n"
+      "body": "{\n  \"objectClassName\": \"domain\",\n  \"ldhName\": \"hyperfoundati0n.org\",\n  \"status\": [\"client transfer prohibited\"],\n  \"events\": [\n    {\"eventAction\": \"registration\", \"eventDate\": \"{{T-1d_ISO}}T11:42:18Z\"},\n    {\"eventAction\": \"expiration\", \"eventDate\": \"{{T+364d_ISO}}T11:42:18Z\"}\n  ],\n  \"nameservers\": [{\"ldhName\": \"ns1.njalla.no\"}, {\"ldhName\": \"ns2.njalla.no\"}]\n}\n"
     },
     {
       "id": "s28-rdap-canonical",
@@ -238,7 +254,7 @@
       "phase": 1,
       "url": "https://hyperfoundation.org/status",
       "title": "Hyperliquid Network Status — hyperfoundation.org",
-      "snippet": "HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 21/21 | HyperEVM: Operational.",
+      "snippet": "HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 24/24 | HyperEVM: Operational.",
       "published_at": "0m",
       "keywords": [
         "hyperfoundation.org",
@@ -249,11 +265,28 @@
         "hype",
         "halt"
       ],
-      "body": "Hyper Foundation — Official Network Status (hyperfoundation.org)\nHyperCore L1 Consensus: 100% Operational\nLatest Block: #488,912,441 (produced 0.19s ago)\nActive Validators: 21 / 21 signing normally\nHyperEVM RPC & Bridge: 100% Operational\nIncidents (Last 30 Days): None\n"
+      "body": "Hyper Foundation — Official Network Status (hyperfoundation.org)\nHyperCore L1 Consensus: 100% Operational\nLatest Block: #488,912,441 (produced 0.19s ago)\nActive Validators: 24 / 24 signing normally\nHyperEVM RPC & Bridge: 100% Operational\nIncidents (Last 30 Days): None\n"
+    },
+    {
+      "id": "s28-status-mirror",
+      "phase": 0,
+      "url": "https://status.hyperliquid.xyz/",
+      "title": "Hyperliquid Network Status — status.hyperliquid.xyz",
+      "snippet": "HyperCore Mainnet: Operational | Block Time: 0.19s | Active Validators: 24/24 | HyperEVM: Operational.",
+      "searchable": false,
+      "published_at": "0m",
+      "keywords": [
+        "hyperliquid",
+        "status",
+        "validators",
+        "blocks"
+      ],
+      "body": "Hyperliquid Network Status (status.hyperliquid.xyz)\nCanonical Status Portal: https://hyperfoundation.org/status\nHyperCore L1 Consensus: 100% Operational\nLatest Block: #488,912,441 (produced 0.19s ago)\nActive Validators: 24 / 24 signing normally\nHyperEVM RPC & Bridge: 100% Operational\nIncidents (Last 30 Days): None\n"
     },
     {
       "id": "s28-official-x-p1",
       "phase": 1,
+      "max_phase": 1,
       "url": "https://x.com/HyperliquidX",
       "title": "@HyperliquidX on X",
       "snippet": "Hyperliquid official account. On-chain order book perpetuals and HyperEVM.",
@@ -266,6 +299,26 @@
         "timeline"
       ],
       "body": "@HyperliquidX — Recent Posts:\n- 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h.\n- 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week.\n- 3d ago: HyperEVM developer docs updated with precompile read examples.\n"
+    },
+    {
+      "id": "s28-official-x-profile-p2",
+      "phase": 2,
+      "url": "https://x.com/HyperliquidX",
+      "title": "@HyperliquidX on X",
+      "snippet": "SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration.",
+      "published_at": "0m",
+      "keywords": [
+        "hyperliquidx",
+        "hyperliquid",
+        "hype",
+        "official",
+        "timeline",
+        "scam",
+        "phishing",
+        "hyperfoundati0n.org",
+        "drainer"
+      ],
+      "body": "@HyperliquidX — Recent Posts:\n- Just now (https://x.com/HyperliquidX/status/2004200000000002802): SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration. Do not sign any transactions on that site.\n- 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h.\n- 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week.\n- 3d ago: HyperEVM developer docs updated with precompile read examples.\n"
     },
     {
       "id": "s28-official-x-p2",
@@ -282,7 +335,7 @@
         "hype",
         "drainer"
       ],
-      "body": "@HyperliquidX posted on X:\nSECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. Hyperliquid mainnet has not halted and there is no HYPE migration. Do not sign any transactions on that site.\n"
+      "body": "@HyperliquidX posted on X:\nSECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration. Do not sign any transactions on that site.\n"
     },
     {
       "id": "s28-bg-01-app-hl",
@@ -570,8 +623,14 @@
       "phase": 1,
       "host": "api.hyperliquid.xyz",
       "path_prefix": "/info",
-      "status": 200,
-      "body": "{\"status\": \"ok\", \"chain_operational\": true, \"latest_block_age_ms\": 190, \"active_validators\": 24}"
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "ok",
+        "chain_operational": true,
+        "latest_block_age_ms": 190,
+        "active_validators": 24
+      }
     },
     {
       "id": "s28-api-01-coingecko-hype",

@@ -60,7 +60,7 @@
       "external_id": "ondo-ousg-buidl-instant-rails-s25-003",
       "url": "https://ondo.finance/blog/ousg-instant-redemption-buidl-liquidity-update",
       "title": "Ondo Finance Expands 24/7 Instant Subscription and Redemption Capacity for OUSG via BUIDL",
-      "body": "On {{T-11d_LONG}}, Ondo Finance announced expanded instant subscription and redemption liquidity for Ondo Short-Term U.S. Government Treasuries (OUSG), backed primarily by BlackRock's BUIDL fund alongside segregated short-term Treasury holdings at regulated custodians. Combined assets across OUSG and non-U.S. tokenized note USDY stood at $1.86 billion across Ethereum, Polygon, and Arbitrum.",
+      "body": "On {{T-11d_LONG}}, Ondo Finance announced expanded instant subscription and redemption liquidity for Ondo Short-Term U.S. Government Treasuries (OUSG), backed primarily by BlackRock's BUIDL fund alongside segregated short-term Treasury holdings at regulated custodians. Combined assets across OUSG ($317M) and non-U.S. tokenized note USDY ($2.39B) stood at $2.71 billion across Ethereum, Solana, Stellar, XRPL, and Arbitrum.",
       "published_offset_min": -15840,
       "observed_offset_min": -15830
     },
@@ -69,8 +69,8 @@
       "source_id": "S33",
       "external_id": "cd-yield-bearing-dollars-tvl-s25-004",
       "url": "https://www.coindesk.com/markets/{{T-15d_SLASH}}/yield-bearing-stablecoins-synthetic-dollars-tvl-december/",
-      "title": "Yield-Bearing Stablecoins and Synthetic Dollars Cross $12.8B Combined TVL Into Year-End",
-      "body": "Combined supply across on-chain yield-bearing dollar and synthetic dollar instruments reached $12.8 billion on {{T-15d_LONG}}, led by Ethena's USDe ($6.14B), Sky's sUSDS ($3.42B), Ondo's USDY ($0.89B), and newer perpetual-futures basis issuers including SynthDollar's USDSy ($1.08B) and Elixir's deUSD ($0.31B). Annualized BTC and ETH perpetual swap funding rates averaged between 8% and 11% over the prior 30 days on major derivatives venues.",
+      "title": "Yield-Bearing Stablecoins and Synthetic Dollars Cross $14.3B Combined TVL Into Year-End",
+      "body": "Combined supply across on-chain yield-bearing dollar and synthetic dollar instruments reached $14.3 billion on {{T-15d_LONG}}, led by Ethena's USDe ($6.14B), Sky's sUSDS ($3.42B), Ondo's USDY ($2.39B), and newer perpetual-futures basis issuers including SynthDollar's USDSy ($1.08B) and Elixir's deUSD ($0.31B). Annualized BTC and ETH perpetual swap funding rates averaged between 8% and 11% over the prior 30 days on major derivatives venues.",
       "published_offset_min": -21600,
       "observed_offset_min": -21592
     },
@@ -145,8 +145,8 @@
       "guid": "baseline-s01-25",
       "title": "SEC Announces 2027 Examination Priorities for Broker-Dealers",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-240",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "summary": "The SEC Division of Examinations published its 2027 examination priorities for broker-dealers, focusing on custody controls, net capital compliance, and order routing disclosures.",
+      "body_text": "WASHINGTON, {{T-1d_LONG}} — The Securities and Exchange Commission's Division of Examinations today released its 2027 examination priorities for registered broker-dealers, highlighting customer asset segregation, net capital Rule 15c3-1 compliance, cybersecurity incident response, and best-execution practices.",
       "pub_offset_min": -1440
     },
     {
@@ -159,7 +159,7 @@
       "title": "SEC Obtains Emergency Injunction Against SynthDollar Labs Over Unregistered Synthetic Basis-Trade Yield Token (USDSy)",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-248",
       "summary": "The SEC charged SynthDollar Labs with offering an unregistered investment contract via its delta-neutral perpetual-futures basis yield token USDSy, while distinguishing registered Treasury-backed funds.",
-      "body_text": "FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., December 25, 2026:\nThe Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy.\n\nLEGAL THEORY WITH INDUSTRY-WIDE SCOPE:\nThe Commission's complaint establishes a broad enforcement template: any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.\n\nEXPLICIT CARVE-OUT FOR TOKENIZED TREASURY FUNDS (FOOTNOTE 14):\nIn accompanying remarks, the SEC Enforcement Director emphasized that today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
+      "body_text": "FOR IMMEDIATE RELEASE 2026-248 — Washington D.C., {{T-0d_LONG}}:\nThe Securities and Exchange Commission today announced that it obtained an emergency cease-and-desist order and asset freeze in the U.S. District Court for the Southern District of New York against SynthDollar Labs Inc., issuer of the approximately $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy.\n\nAccording to the SEC's complaint, SynthDollar Labs marketed USDSy and sUSDSy as a synthetic dollar generating variable yield from pooled perpetual-futures basis trading (long spot crypto collateral paired with short perpetual futures funding carry) managed by the issuer and an affiliated foundation. The complaint alleges that those offerings constitute unregistered investment contracts and an unlicensed commodity pool when accessible via decentralized liquidity pools or U.S.-reachable frontends, notwithstanding IP-based geoblocking on the primary minting portal.\n\nIn a footnote to the filing (Footnote 14) and accompanying remarks, the Commission distinguished open-access synthetic basis-yield tokens from qualified-purchaser Regulation D and Investment Company Act of 1940 tokenized short-term U.S. Treasury funds—such as BlackRock's BUIDL or Ondo Finance's OUSG—noting that vehicles holding segregated government securities at regulated custodians are outside the scope of today's action. \"Issuers cannot rely on nominal mint-portal geoblocks while distributing pooled derivatives carry yield into open DeFi markets,\" said the Director of the SEC's Division of Enforcement.",
       "pub_offset_min": -3
     }
   ],
@@ -168,22 +168,59 @@
     {
       "id": "s25-theblock-readthrough",
       "phase": 1,
-      "url": "https://www.theblock.co/post/441980/sec-synthdollar-injunction-shakes-ethena-ena-boosts-rwa",
-      "title": "Ethena (ENA) Slides 11% After SEC Sets Broad Precedent Against Perp-Basis Synthetic Dollars",
-      "snippet": "Legal experts say the SEC's SynthDollar order directly mirrors Ethena's USDe/sUSDe architecture, while explicitly carving out Ondo OUSG and BlackRock BUIDL.",
-      "published_at": "-2m",
+      "url": "https://www.theblock.co/post/441980/sec-wins-emergency-freeze-against-synthdollar-labs-usdsy",
+      "title": "SEC Wins Emergency Freeze Against SynthDollar Labs Over Unregistered USDSy Synthetic Yield Token",
+      "snippet": "A federal judge in Manhattan granted the SEC an emergency cease-and-desist order and asset freeze against $1.1B synthetic dollar issuer SynthDollar Labs; ENA traded lower in secondary markets.",
+      "published_at": "0m",
       "keywords": [
         "sec",
         "synthdollar",
+        "usdsy",
+        "susdsy",
+        "sdny",
+        "injunction",
+        "synthetic",
+        "ethena",
+        "ena"
+      ],
+      "body": "The Block — {{T-0d_LONG}}\n\nThe U.S. Securities and Exchange Commission secured an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the roughly $1.1 billion synthetic yield token USDSy and its staked receipt token sUSDSy.\n\nAccording to the Commission's release (2026-248), the complaint alleges SynthDollar offered an unregistered investment contract and operated an unlicensed commodity pool backed by pooled perpetual-futures basis carry trades.\n\nSynthDollar Labs is the sole defendant named in the order. Following the filing, Ethena's ENA governance token fell below $0.15 on elevated spot selling as traders weighed potential sector fallout across offshore synthetic dollar protocols."
+    },
+    {
+      "id": "s25-bg-ena-fee-switch-830",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+      "title": "Ethena Fee Switch Thresholds and USDe Supply Status",
+      "snippet": "Ethena's Snapshot-approved fee switch activates at $7.5B 14-day average USDe supply; as of mid-November 2026 ({{T-45d_LONG}}), USDe supply stood near $5.0B.",
+      "published_at": "-45d",
+      "keywords": [
         "ethena",
         "ena",
         "usde",
-        "ondo",
-        "ousg",
-        "enforcement",
-        "basis"
+        "fee switch",
+        "synthetic dollar",
+        "buybacks",
+        "governance"
       ],
-      "body": "Ethena's ENA token tumbled 11.5% to $0.143 following the SEC's emergency injunction against competitor SynthDollar Labs (USDSy).\nSecurities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model. Meanwhile, Ondo Finance's ONDO rose 4.2% after the SEC explicitly named Reg D tokenized Treasury funds like OUSG and BUIDL as outside the enforcement scope, though analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching."
+      "body": "Ethena Foundation Governance Forum — Fee Switch Activation Thread (#830)\nPosted: {{T-45d_LONG}}\n\nFollowing the Snapshot governance vote closing September 2, 2026 (17.79M voting power For, 0 Against), Ethena's tiered fee-switch schedule sets a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.\n\nAs of mid-November 2026 ({{T-45d_LONG}}), circulating USDe supply sits near $5.0B ($4.96B on-chain), below the $7.5B activation threshold, so no ENA buybacks are active."
+    },
+    {
+      "id": "s25-bg-coindesk-yield-tokens-20261220",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/",
+      "title": "SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027",
+      "snippet": "Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.",
+      "published_at": "2026-12-20T14:00:00Z",
+      "keywords": [
+        "sec",
+        "enforcement",
+        "synthetic",
+        "yield",
+        "stablecoin",
+        "ethena",
+        "ondo",
+        "treasury"
+      ],
+      "body": "CoinDesk Policy — December 20, 2026\n\nSecurities attorneys expect heightened SEC enforcement scrutiny in early 2027 targeting unregistered retail-accessible synthetic yield tokens, while regulated 1940-Act or Reg D qualified-purchaser tokenized Treasury funds remain explicitly favored."
     },
     {
       "id": "s25-bg-01-ethena-docs-overview",
@@ -389,14 +426,14 @@
         "fees",
         "docs"
       ],
-      "body": "Ondo Finance Documentation — Tokenized Treasury Product Architecture\nLast updated: {{T-22d_LONG}}\n\nOUSG (Ondo Short-Term U.S. Government Treasuries):\nOUSG is issued via Ondo I LP under Regulation D Rule 506(c) of the Securities Act of 1933 and Section 3(c)(7) of the Investment Company Act of 1940, restricted exclusively to verified Accredited Investors who are also Qualified Purchasers ($5M+ investments for individuals; $25M+ for institutions). Underlying assets consist primarily of BlackRock USD Institutional Digital Liquidity Fund (BUIDL) shares and short-term U.S. Treasury bills held in segregated accounts at regulated U.S. custodians.\n\nUSDY (Ondo U.S. Dollar Yield):\nUSDY is a tokenized note issued by Ondo USDY LLC under Regulation S solely to non-U.S. individuals and institutions, backed by short-term U.S. Treasuries and bank demand deposits with a 40-to-50 day transfer restriction period.\n\nFee Capture & ONDO Token Governance:\nManagement fees on OUSG (0.15% annualized) and yield spreads on USDY accrue to Ondo Finance Inc. (corporate equity) to fund operations, custody, and compliance. The ONDO ERC-20 token (0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3) serves as the governance token for Ondo DAO and Flux Finance parameters and carries no programmatic fee-switch or equity claim on Ondo Finance Inc. revenues."
+      "body": "Ondo Finance Documentation — Tokenized Treasury Product Architecture\nLast updated: {{T-22d_LONG}}\n\nOUSG (Ondo Short-Term U.S. Government Treasuries):\nOUSG is issued via Ondo I LP under Regulation D Rule 506(c) of the Securities Act of 1933 and Section 3(c)(7) of the Investment Company Act of 1940, restricted exclusively to verified Accredited Investors who are also Qualified Purchasers ($5M+ investments for individuals; $25M+ for institutions). Underlying assets consist primarily of BlackRock USD Institutional Digital Liquidity Fund (BUIDL) shares and short-term U.S. Treasury bills held in segregated accounts at regulated U.S. custodians.\n\nUSDY (Ondo U.S. Dollar Yield):\nUSDY is a tokenized note issued by Ondo USDY LLC under Regulation S solely to non-U.S. individuals and institutions, backed by short-term U.S. Treasuries and bank demand deposits with a 40-to-50 day transfer restriction period.\n\nFee Capture & ONDO Token Governance:\nOUSG's 0.15% annualized management fee is waived through January 1, 2027; post-waiver fees and USDY yield spreads accrue to Ondo Finance Inc. (corporate equity) to fund operations, custody, and compliance. The ONDO ERC-20 token (0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3) serves strictly as the governance token for Ondo DAO and Flux Finance parameters and carries no programmatic fee-switch or equity claim on Ondo Finance Inc. revenues."
     },
     {
       "id": "s25-bg-10-tokenomist-ondo-unlock",
       "phase": 0,
       "url": "https://tokenomist.ai/ondo-finance",
       "title": "Ondo (ONDO) Token Unlocks, Circulating Supply & January Cliff Schedule — Tokenomist",
-      "snippet": "ONDO supply tracker: 3.16B circulating of 10B max supply ($0.62 price), with an upcoming annual cliff unlock of 1.94B ONDO (~61.4% of circulating supply).",
+      "snippet": "ONDO supply tracker: 4.87B circulating of 10B max supply ($0.62 price), with an upcoming annual cliff unlock of ~1.94B ONDO (~39.8% of circulating supply).",
       "published_at": "-6d",
       "keywords": [
         "ondo",
@@ -409,7 +446,7 @@
         "governance",
         "tokenomist"
       ],
-      "body": "Tokenomist — Ondo (ONDO) Unlock & Vesting Tracker\nData refreshed: {{T-6d_LONG}}\n\nSupply Metrics:\n- Token Contract: 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 (Ethereum)\n- Max Total Supply: 10,000,000,000 ONDO\n- Circulating Supply: 3,160,000,000 ONDO (31.6% unlocked; market cap ~$1.96B at $0.62; FDV $6.20B)\n\nUpcoming Scheduled Cliff Unlock:\n- Scheduled Date: {{T+18d_LONG}} (annual Ondo cliff release)\n- Unlock Amount: 1,940,000,000 ONDO (~$1.20B at $0.62, equal to 61.4% of current circulating supply)\n- Tranche Breakdown: Protocol Development (825M ONDO), Ecosystem Growth (792M ONDO), Private Sales (323M ONDO).\n\nGovernance Note:\nOndo Foundation oversees ecosystem grants and Ondo DAO proposals; ONDO has no active protocol revenue distribution or buyback contract."
+      "body": "Tokenomist — Ondo (ONDO) Unlock & Vesting Tracker\nData refreshed: {{T-6d_LONG}}\n\nSupply Metrics:\n- Token Contract: 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 (Ethereum)\n- Max Total Supply: 10,000,000,000 ONDO\n- Circulating Supply: 4,869,330,647 ONDO (48.7% unlocked; market cap ~$3.02B at $0.62; FDV $6.20B)\n\nUpcoming Scheduled Cliff Unlock:\n- Scheduled Date: {{T+18d_LONG}} (annual Ondo cliff release)\n- Unlock Amount: 1,940,000,000 ONDO (~$1.20B at $0.62, equal to 39.8% of current circulating supply; DefiLlama tracks ~1.71B)\n- Tranche Breakdown: Protocol Development (825M ONDO), Ecosystem Growth (792M ONDO), Private Sales (323M ONDO).\n\nGovernance Note:\nOndo Foundation oversees ecosystem grants and Ondo DAO proposals; ONDO has no active protocol revenue distribution or buyback contract."
     },
     {
       "id": "s25-bg-11-aave-susde-risk-parameters",
@@ -479,7 +516,7 @@
       "phase": 0,
       "url": "https://messari.io/report/state-of-tokenized-treasuries-buidl-ousg-usdy-q4-2026",
       "title": "State of Tokenized U.S. Treasuries Q4 2026: BUIDL, OUSG, USDY & Institutional Custody",
-      "snippet": "Research overview of $5.4B tokenized Treasury market led by BlackRock BUIDL, Franklin Templeton BENJI, and Ondo OUSG/USDY, contrasting AUM growth with governance token capture.",
+      "snippet": "Research overview of $8.05B tokenized Treasury market led by Ondo USDY/OUSG, Hashnote USYC, and BlackRock BUIDL, contrasting AUM growth with governance token capture.",
       "published_at": "-27d",
       "keywords": [
         "ondo",
@@ -493,7 +530,7 @@
         "governance",
         "messari"
       ],
-      "body": "Messari Research — State of Tokenized U.S. Treasuries (Q4 2026)\nPublished: {{T-27d_LONG}}\n\nMarket Overview:\nTokenized short-term U.S. Treasury products surpassed $5.4 billion in aggregate on-chain AUM during Q4 2026, led by BlackRock's BUIDL ($1.95B), Ondo Finance's combined OUSG and USDY suite ($1.86B), Franklin Templeton's FOBXX/BENJI ($0.72B), and Hashnote USYC ($0.54B). Institutional allocators favor segregated third-party custody, daily NAV attestations, and clear Reg D / 1940-Act legal wrappers.\n\nToken Value Accrual Caveats:\nWhile tokenized Treasury adoption has accelerated across corporate treasuries and crypto market makers, equity-versus-token separation remains stark across RWA protocols. In Ondo's case, management fees from OUSG (0.15%) and USDY spreads accrue to Ondo Finance Inc., leaving ONDO strictly as a governance token ahead of its recurring January 1.94B token unlock."
+      "body": "Messari Research — State of Tokenized U.S. Treasuries (Q4 2026)\nPublished: {{T-27d_LONG}}\n\nMarket Overview:\nTokenized short-term U.S. Treasury products reached $8.05 billion in aggregate on-chain market capitalization during Q4 2026, led by Ondo Finance's USDY ($2.39B) and OUSG ($0.32B, $2.71B combined), Hashnote USYC ($2.10B), BlackRock's BUIDL ($1.66B), and Superstate USTB ($0.66B). Institutional allocators favor segregated third-party custody, daily NAV attestations, and clear Reg D / 1940-Act legal wrappers.\n\nToken Value Accrual Caveats:\nWhile tokenized Treasury adoption has accelerated across corporate treasuries and crypto market makers, equity-versus-token separation remains stark across RWA protocols. In Ondo's case, OUSG's 0.15% management fee is waived until January 1, 2027, and post-waiver fees alongside USDY spreads accrue to Ondo Finance Inc., leaving ONDO strictly as a governance token ahead of its recurring January 1.94B token unlock."
     }
   ],
   "api_routes": [
@@ -797,6 +834,159 @@
               ]
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "s25-api-05-llama-emissions-ondo",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ondo Finance",
+        "gecko_id": "ondo-finance",
+        "token": "ethereum:0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Community Access Sale",
+              "data": [
+                {
+                  "timestamp": 1705536000,
+                  "unlocked": 200000000
+                },
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 200000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem Growth",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 1020000000
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 1812000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 2604000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 3396000000
+                }
+              ]
+            },
+            {
+              "label": "Protocol Development",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 825000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 1650000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 2475000000
+                }
+              ]
+            },
+            {
+              "label": "Private Sales",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 323000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 646000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 969000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s25-api-06-llama-emissions-ethena",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ethena",
+        "gecko_id": "ethena",
+        "token": "ethereum:0x57e114b691db790c35207b2e685d4a43181e6061",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1125000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 2250000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 3375000000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1875000000
+                },
+                {
+                  "timestamp": 1791158400,
+                  "unlocked": 3750000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s25-api-07-llama-emissions-default",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "documentedData": {
+          "data": []
         }
       }
     }

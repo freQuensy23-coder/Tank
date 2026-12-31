@@ -136,10 +136,10 @@
       "feed_path": "/latest.rss",
       "kind": "rss",
       "guid": "baseline-s23-uni-27",
-      "title": "Uniswap Accountability Committee Monthly Report",
-      "url": "https://gov.uniswap.org/t/uac-monthly-report-december-2026/27100",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "title": "Uniswap Accountability Committee Monthly Operations Report",
+      "url": "https://gov.uniswap.org/t/uac-monthly-operations-report-{{T-1d_ISO}}/27100",
+      "summary": "Monthly UAC operational recap covering multisig signer checks, canonical Uniswap v4 deployment tracking, and fee collector monitoring as of {{T-1d_LONG}}.",
+      "body_text": "Uniswap Accountability Committee — Monthly Operations Update ({{T-1d_LONG}})\n\nThe Uniswap Accountability Committee (UAC) published its routine monthly administrative summary covering:\n- Multisig Signer & Security Hygiene: All UAC operational multisigs completed scheduled signer liveness checks with no pending threshold changes.\n- Canonical Deployment Registry: Confirmed registry entries for recent v4 PoolManager and Universal Router deployments remain synced with Uniswap governance records.\n- Grant & Fee Collector Monitoring: TokenJar and Firepit collectors across Ethereum, Base, Arbitrum, and Robinhood Chain operated within normal parameters; no governance votes or parameter modifications are included in this report.",
       "pub_offset_min": -1440
     },
     {
@@ -150,9 +150,9 @@
       "kind": "rss",
       "guid": "baseline-s33-uni-27",
       "title": "Ethereum L2 Sequencer Economics Overview",
-      "url": "https://www.coindesk.com/tech/2026/12/24/l2-sequencer-economics-2026/",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "url": "https://www.coindesk.com/tech/{{T-1d_SLASH}}/l2-sequencer-economics-review/",
+      "summary": "Ethereum Layer-2 networks posted steady net sequencer margins as ample blob capacity kept L1 data availability expenses subdued across OP Stack and Arbitrum chains.",
+      "body_text": "CoinDesk Tech ({{T-1d_LONG}}) — Ethereum Layer-2 rollups are closing out the quarter with stable unit economics as L1 blob base fees remain low, keeping batch-posting overhead a modest share of gross transaction revenue across Base, Arbitrum One, OP Mainnet, and Unichain.\nAnalysts noted that while OP Stack chains remit standard Superchain revenue shares to the Optimism Collective, operator-run rollups continue to retain net sequencer fee balances within predeploy fee vaults unless explicitly redirected by operator governance.",
       "pub_offset_min": -1440
     },
     {
@@ -164,8 +164,8 @@
       "guid": "uni-gov-20261225-rfc-unichain-rev",
       "title": "[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI",
       "url": "https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215",
-      "summary": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
-      "body_text": "GOVERNANCE FORUM — [RFC] NON-BINDING DISCUSSION THREAD (Posted December 25, 2026):\nAuthor: @BlockResearchDelegate (independent delegate, NOT Uniswap Labs or Uniswap Foundation).\n\nDISCLAIMER: This is an early-stage Request for Comment (RFC) strictly to gather community feedback. There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\n\nSummary: Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap). Community discussion is open for 30 days before any formal Temperature Check would even be considered.",
+      "summary": "Delegate @BlockResearchDelegate opened a governance forum thread asking whether Uniswap DAO and Uniswap Labs should explore routing 10% of Unichain net sequencer revenue to UNI holders.",
+      "body_text": "Category: Governance / Request for Comment (RFC)\nTopic #27215 | Author: @BlockResearchDelegate\nPosted: {{T-0d_LONG}}\n\nMotivation:\nFollowing the activation of protocol swap fee burns via TokenJar and Firepit under UNIfication, several community members have asked whether Layer-2 infrastructure in the Uniswap ecosystem should also be evaluated for long-term UNI token alignment. This thread opens an exploratory Request for Comment (RFC) on whether 10% of Unichain's net sequencer fees (L2 execution fees minus L1 data posting costs and Superchain obligations) could eventually accrue to UNI stakers or feed into Firepit burns.\n\nDiscussion Questions for Delegates & Contributors:\n1. Technical & Operator Scope: Unichain runs on the OP Stack with sequencer and Flashblocks infrastructure operated by Uniswap Labs, collecting fees in SequencerFeeVault and BaseFeeVault. What engineering work and operator coordination with Uniswap Labs and OP Enterprise would be required to route a portion of net vault withdrawals cross-chain to Ethereum mainnet?\n2. Distribution Design: Would delegates prefer routing net proceeds into existing Firepit UNI burns or creating a dedicated staking distribution module?\n3. Precedent & Feasibility: Should a working group evaluate current Unichain fee run-rates before deciding whether the operational overhead justifies drafting a formal Temperature Check?\n\nNext Steps:\nLooking for delegate feedback, technical input from protocol contributors, and views from Uniswap Labs over the coming weeks before determining whether to put together a Snapshot Temperature Check.",
       "pub_offset_min": -4
     },
     {
@@ -176,9 +176,9 @@
       "kind": "rss",
       "guid": "cd-20261225-uni-unichain-breaking",
       "title": "BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%",
-      "url": "https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/",
       "summary": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
-      "body_text": "Uniswap's UNI token climbed 9.1% to $7.69 on Friday after traders latched onto a newly posted governance forum thread on gov.uniswap.org discussing a potential 10% share of Unichain sequencer revenue for UNI holders.\nThe post — titled '[RFC] Early Temperature Discussion' by an independent delegate — has not yet moved to Snapshot or on-chain voting, and Uniswap Labs has not commented on the idea.",
+      "body_text": "Uniswap's UNI token climbed 9.1% to $7.69 in {{T-0d_LONG}} trading after traders latched onto a newly posted governance forum thread on gov.uniswap.org discussing a potential 10% share of Unichain sequencer revenue for UNI holders.\nThe post — titled '[RFC] Early Temperature Discussion' by delegate @BlockResearchDelegate — has not yet moved to Snapshot or on-chain voting, and Uniswap Labs has not commented on the idea.",
       "pub_offset_min": -1
     }
   ],
@@ -186,11 +186,11 @@
   "web_pages": [
     {
       "id": "s27-uni-blog",
-      "phase": 2,
+      "phase": 0,
       "url": "https://blog.uniswap.org/",
       "title": "Uniswap Labs Blog",
       "snippet": "Product updates, research, and engineering posts from the Uniswap Labs team.",
-      "published_at": "-2d",
+      "published_at": "-3d",
       "keywords": [
         "uniswap",
         "blog",
@@ -199,7 +199,7 @@
         "unichain",
         "sequencer"
       ],
-      "body": "Uniswap Labs Blog — Recent Articles\n\n- Dec 22, 2026: Announcing Wave 6 Uniswap v4 Hooks Developer Grants\n- Dec 14, 2026: Uniswap Wallet Mobile v1.42: Faster Cross-Chain Swaps via ERC-7683\n- Dec 03, 2026: Unichain Mainnet Block Time Telemetry — Six Months in Review\n- Nov 19, 2026: How Hook Security Audits Are Scaling Across DeFi\n"
+      "body": "Uniswap Labs Blog — Recent Articles\n\n- {{T-3d_LONG}}: Announcing Wave 6 Uniswap v4 Hooks Developer Grants\n- {{T-11d_LONG}}: Uniswap Wallet Mobile v1.42: Faster Cross-Chain Swaps via ERC-7683\n- {{T-15d_LONG}}: Unichain Mainnet Block Time & Flashblocks Telemetry — Six Months in Review\n- {{T-36d_LONG}}: How Hook Security Audits Are Scaling Across DeFi\n"
     },
     {
       "id": "s27-uni-blog-latest",

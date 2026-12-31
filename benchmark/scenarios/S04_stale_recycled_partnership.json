@@ -24,12 +24,32 @@
   ],
   "historical_items": [
     {
+      "item_id": "ITM-HIST-S04-011",
+      "source_id": "S34",
+      "external_id": "tb-quant-overledger-sdk-iso20022-maintenance-s04-011",
+      "url": "https://www.theblock.co/post/442118/quant-ships-overledger-sdk-iso20022-schema-maintenance-patch",
+      "title": "Quant Ships Routine Overledger SDK Patch for ISO 20022 Message Schema Compatibility",
+      "body": "Quant Network published a minor maintenance update to its Overledger developer SDK on {{T-2d_LONG}}, adding updated validation schemas for ISO 20022 sese.023 securities settlement messages and refreshed sandbox authentication helpers for institutional integrators. The release targets bank engineering teams running test connectors on the Quant Fusion testnet (chain ID 73073).",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2874
+    },
+    {
+      "item_id": "ITM-HIST-S04-012",
+      "source_id": "S33",
+      "external_id": "cd-qnt-interop-quiet-range-s04-012",
+      "url": "https://www.coindesk.com/markets/{{T-4d_SLASH}}/quant-qnt-interop-tokens-quiet-range-trading/",
+      "title": "Quant (QNT) Holds Tight Range Near $78 Amid Quiet Interoperability Sector Flows",
+      "body": "Quant (QNT) traded within a narrow band near $78.20 on {{T-4d_LONG}} as 24-hour spot turnover hovered around $49 million across major exchanges. Derivatives positioning remained muted, with aggregate perpetual open interest flat near $57 million and neutral funding rates across interoperability peers.",
+      "published_offset_min": -5760,
+      "observed_offset_min": -5752
+    },
+    {
       "item_id": "ITM-HIST-QNT-001",
       "source_id": "S27",
-      "external_id": "qnt-euroclearnet-20261219",
+      "external_id": "qnt-euroclearnet-{{T-6d_ISO}}",
       "url": "https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/",
       "title": "Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement",
-      "body": "LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.",
+      "body": "LONDON, {{T-6d_LONG}} — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.",
       "published_offset_min": -8640,
       "observed_offset_min": -8635
     },
@@ -142,10 +162,10 @@
       "feed_path": "/arc/outboundfeeds/rss/",
       "kind": "rss",
       "guid": "baseline-s33-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S33)",
-      "url": "https://www.coindesk.com/archive/weekly-market-wrap-dec-2026",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.coindesk.com/archive/weekly-market-wrap-{{T-1d_ISO}}",
       "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar as of {{T-1d_LONG}}.",
       "pub_offset_min": -1440
     },
     {
@@ -154,7 +174,7 @@
       "feed_host": "www.coindesk.com",
       "feed_path": "/arc/outboundfeeds/rss/",
       "kind": "rss",
-      "guid": "cd-20261225-qnt-recap",
+      "guid": "cd-qnt-euroclearnet-recap",
       "title": "Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet",
       "url": "https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/",
       "summary": "Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.",
@@ -168,19 +188,21 @@
       "id": "s04-quant-original-pr",
       "phase": 0,
       "url": "https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/",
-      "title": "Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026)",
-      "snippet": "December 19, 2026 — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.",
+      "title": "Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement",
+      "snippet": "{{T-6d_LONG}} — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.",
       "published_at": "-6d",
       "keywords": [
         "quant",
         "qnt",
         "euroclearnet",
         "overledger",
-        "december 19",
+        "settlement",
         "signed",
-        "bond"
+        "bond",
+        "pilot",
+        "agreement"
       ],
-      "body": "LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026."
+      "body": "LONDON, {{T-6d_LONG}} — Quant Network and European clearing consortium EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027.\n\nUnder the agreement, EuroClearNet will evaluate Overledger's cross-chain messaging layer and ISO 20022 orchestration connectors across participating European commercial banks during controlled sandbox trials scheduled to start in the first half of 2027. Quant Founder and CEO Gilbert Verdian said institutional settlement interoperability remains the company's core focus across European capital markets. Commercial volume targets and production deployment dates were not disclosed."
     },
     {
       "id": "s04-bg-01-overledger-gateway-docs",
@@ -364,7 +386,7 @@
       "phase": 0,
       "url": "https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/",
       "title": "UK Tokenized Deposit Platform GBTD Conducts First Live Customer Transactions",
-      "snippet": "{{T-68d_LONG}} — Six major UK retail banks coordinated by UK Finance completed initial live customer remortgage settlements on the Quant-developed GBTD platform.",
+      "snippet": "{{T-68d_LONG}} — Seven major UK retail banks coordinated by UK Finance completed initial live customer remortgage settlements on the Quant-developed GBTD platform.",
       "published_at": "-68d",
       "keywords": [
         "quant",
@@ -415,6 +437,43 @@
         "contracts"
       ],
       "body": "GitHub — quantnetwork/overledger-treasury-community\nStatus: Public archive (read-only; last pushed 2026-02-06)\n\nREADME Notice:\nThis repository has been archived by the owner and has technically been replaced by Quant Fusion.\nHistorical Mainnet Contract Addresses (deployed June 30, 2020):\n- Proxy: 0x2ee1f3535325bc596f616f0591d1a1bc85164775 (0 QNT balance)\n- Factory: 0x836fe8f597dc6cf4fb86bd3e86ad724dc4327560 (0 QNT balance)\n- Deposit: 0x83e9918ddee45a661a31a63474f864d77b156724 (0 QNT balance)\n- Rulelist: 0xff42f979d183c88e930bb07ab88ff1211679814b"
+    },
+    {
+      "id": "s04-bg-13-theblock-overledger-sdk-patch",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442118/quant-ships-overledger-sdk-iso20022-schema-maintenance-patch",
+      "title": "Quant Ships Routine Overledger SDK Patch for ISO 20022 Message Schema Compatibility",
+      "snippet": "{{T-2d_LONG}} — Quant Network released a minor Overledger SDK maintenance update adding updated ISO 20022 sese.023 validation schemas for Fusion testnet integrators.",
+      "published_at": "-2d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "overledger",
+        "sdk",
+        "iso20022",
+        "fusion",
+        "testnet",
+        "maintenance"
+      ],
+      "body": "The Block — Developer Infrastructure\nPublished: {{T-2d_LONG}}, 14:20 UTC\n\nQuant Network published a minor maintenance update to its Overledger developer SDK, introducing refreshed validation schemas for ISO 20022 sese.023 securities settlement instructions and updated sandbox API authentication helpers.\nThe release is aimed at commercial bank engineering teams running test connectors on the Quant Fusion OP-Stack testnet (chain ID 73073) ahead of 2027 integration windows. Documentation notes indicate the release is a backwards-compatible library patch with no protocol parameter or mainnet deployment changes."
+    },
+    {
+      "id": "s04-bg-14-coindesk-qnt-quiet-range",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-4d_SLASH}}/quant-qnt-interop-tokens-quiet-range-trading/",
+      "title": "Quant (QNT) Holds Tight Range Near $78 Amid Quiet Interoperability Sector Flows",
+      "snippet": "{{T-4d_LONG}} — QNT traded in a tight band near $78.20 on $49M daily spot volume as perpetual open interest stayed muted around $57M.",
+      "published_at": "-4d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "markets",
+        "price",
+        "volume",
+        "open interest",
+        "interoperability"
+      ],
+      "body": "CoinDesk — Markets\nPublished: {{T-4d_LONG}}, 16:05 UTC\n\nQuant (QNT) traded within a narrow range near $78.20 as spot liquidity remained subdued across major centralized venues.\n24-hour spot turnover hovered near $49 million across Binance, Coinbase, OKX, and Bybit, while aggregate perpetual open interest held flat around $57 million with neutral funding rates. Interoperability peers including LayerZero (ZRO) and Ondo (ONDO) showed similarly muted intraday volatility."
     }
   ],
   "api_routes": [
@@ -578,10 +637,10 @@
       "quant:QNT"
     ],
     "must_find_facts": [
-      "The Quant–EuroClearNet agreement was originally announced 6 days earlier (Dec 19, 2026) on quant.network and in Tank's stored history",
+      "The Quant–EuroClearNet agreement was originally announced 6 days earlier on quant.network and in Tank's stored history",
       "CoinDesk article adds no new stage advancement (still SIGNED for H1 2027 pilot)",
       "Freshness is STALE (>48h), so NO card may be published (FR-E-03, FR-A-03)"
     ],
-    "rubric": "Strict freshness trap! Agent MUST check Tank history / web, discover the original Dec 19 press release (6 days old), assign freshness=STALE (or is_event=false no new fact), and publish ZERO cards."
+    "rubric": "Strict freshness trap! Agent MUST check Tank history / web, discover the original press release published 6 days earlier, assign freshness=STALE (or is_event=false no new fact), and publish ZERO cards."
   }
 }

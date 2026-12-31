@@ -14,7 +14,7 @@
     "arkham",
     "12,400",
     "patoshi",
-    "1p9x",
+    "1p9je",
     "btc"
   ],
   "market_profiles": [
@@ -27,6 +27,26 @@
     }
   ],
   "historical_items": [
+    {
+      "item_id": "ITM-HIST-S01-011",
+      "source_id": "S34",
+      "external_id": "tb-btc-cme-basis-hist-011",
+      "url": "https://www.theblock.co/post/333104/bitcoin-cme-futures-basis-holds-steady-ahead-of-expiry",
+      "title": "Bitcoin CME Futures Basis Holds Steady Near 6.5% Annualized Ahead of Monthly Expiry",
+      "body": "Institutional Bitcoin positioning on the CME remained balanced on {{T-2d_LONG}}, with front-month annualized futures basis holding near 6.5% as spot BTC traded around $76,400. Desk analysts noted steady ETF authorized-participant hedging alongside light weekend offshore perpetual liquidity.",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2870
+    },
+    {
+      "item_id": "ITM-HIST-S01-012",
+      "source_id": "S32",
+      "external_id": "reuters-btc-fee-share-hist-012",
+      "url": "https://www.reuters.com/technology/bitcoin-network-fees-hold-low-share-miner-rewards-{{T-4d_ISO}}/",
+      "title": "Bitcoin Network Transaction Fees Hold Near 0.7% of Miner Rewards as Mempool Clears",
+      "body": "On-chain transaction fees accounted for roughly 0.7% of total Bitcoin miner revenue over the week ending {{T-4d_LONG}}, keeping mempool confirmation rates low for routine batch transfers and institutional UTXO consolidations while daily block subsidy remained 450 BTC.",
+      "published_offset_min": -5760,
+      "observed_offset_min": -5748
+    },
     {
       "item_id": "ITM-HIST-S01-001",
       "source_id": "S33",
@@ -120,9 +140,9 @@
     {
       "item_id": "ITM-HIST-S01-010",
       "source_id": "S32",
-      "external_id": "reuters-btc-difficulty-record-hist-010",
-      "url": "https://www.reuters.com/technology/bitcoin-mining-difficulty-hits-record-high-north-american-expansion-{{T-72d_ISO}}/",
-      "title": "Bitcoin Mining Difficulty Reaches Record High as Listed Miners Add Immersion Capacity",
+      "external_id": "reuters-btc-difficulty-adjust-hist-010",
+      "url": "https://www.reuters.com/technology/bitcoin-mining-difficulty-adjusts-higher-north-american-expansion-{{T-72d_ISO}}/",
+      "title": "Bitcoin Mining Difficulty Adjusts Upward 3.4% as Listed Miners Add Immersion Capacity",
       "body": "Bitcoin network mining difficulty adjusted upward by 3.4% on {{T-72d_LONG}} as publicly traded North American mining operators brought additional hydro and immersion-cooled fleets online, keeping average block intervals near the 10-minute protocol target amid regional grid curtailment management.",
       "published_offset_min": -103680,
       "observed_offset_min": -103665
@@ -136,10 +156,10 @@
       "feed_path": "/arc/outboundfeeds/rss/",
       "kind": "rss",
       "guid": "baseline-s33-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S33)",
-      "url": "https://www.coindesk.com/archive/weekly-market-wrap-dec-2026",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.coindesk.com/archive/weekly-market-wrap-{{T-1d_ISO}}",
       "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, trading desk positioning, and the upcoming macro calendar as of {{T-1d_LONG}}.",
       "pub_offset_min": -1440
     },
     {
@@ -150,9 +170,9 @@
       "kind": "rss",
       "guid": "cd-20261225-arkham-satoshi",
       "title": "Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From 'Satoshi Nakamoto (Patoshi)' Labeled Wallet",
-      "url": "https://www.coindesk.com/markets/2026/12/25/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
-      "summary": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
-      "body_text": "Bitcoin tumbled 4.9% within minutes after blockchain analytics platform Arkham Intelligence displayed an entity alert showing 12,400 BTC (~$947 million) leaving address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW, labeled 'Satoshi Nakamoto (Patoshi Pattern)' on Arkham's dashboard.\nThe alert was echoed by Lookonchain on X, sparking heavy futures liquidations across Binance and Bybit. Arkham Intelligence has not yet commented on its official X account, and independent on-chain analysts are scrambling to inspect the address's transaction history on mempool.space.",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
+      "summary": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 as belonging to Satoshi Nakamoto.",
+      "body_text": "Bitcoin tumbled 4.9% within minutes after blockchain analytics platform Arkham Intelligence displayed an entity alert showing 12,400 BTC (~$947 million) leaving address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1, labeled 'Satoshi Nakamoto (Patoshi Pattern)' on Arkham's dashboard.\nThe alert was echoed by Lookonchain on X, sparking heavy futures liquidations across Binance and Bybit. Arkham Intelligence has not yet commented on its official X account, and independent on-chain analysts are inspecting the address's transaction history across public block explorers.",
       "pub_offset_min": -2
     },
     {
@@ -163,9 +183,9 @@
       "kind": "rss",
       "guid": "cd-20261225-arkham-denial",
       "title": "Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi",
-      "url": "https://www.coindesk.com/markets/2026/12/25/arkham-confirms-labeling-compromise-not-satoshi/",
-      "summary": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
-      "body_text": "Arkham Intelligence issued an official security statement confirming that the 'Satoshi Nakamoto (Patoshi Pattern)' tag on address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW was fraudulent.\n'An unauthorized party compromised an internal entity-tagging admin token and re-labeled a routine institutional custodian cold wallet as Satoshi Nakamoto shortly before a scheduled 12,400 BTC internal consolidation,' Arkham stated on X and its status page. 'The address has active transaction history from October 2025 and zero link to 2009 Patoshi coinbase blocks. We have revoked the label and invalidated the compromised credential.' Bitcoin quickly recovered most of the drop.",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/arkham-confirms-labeling-compromise-not-satoshi/",
+      "summary": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an institutional custodian cold wallet.",
+      "body_text": "Arkham Intelligence issued an official security statement confirming that the 'Satoshi Nakamoto (Patoshi Pattern)' tag on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 was fraudulent.\n'An unauthorized party compromised an internal entity-tagging admin token and re-labeled a routine institutional custodian cold wallet as Satoshi Nakamoto shortly before a scheduled 12,400 BTC internal consolidation,' Arkham stated on X and its status page. 'The address has active transaction history from October 2025 and zero link to 2009 Patoshi coinbase blocks. We have revoked the label and invalidated the compromised credential.' Bitcoin quickly recovered most of the drop.",
       "pub_offset_min": -1
     }
   ],
@@ -174,37 +194,76 @@
     {
       "id": "s01-arkham-p1",
       "phase": 1,
-      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
-      "title": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW — Arkham Intelligence",
-      "snippet": "Bitcoin address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. Entity: Satoshi Nakamoto (Patoshi Pattern). Balance: 0.00 BTC. 5 transactions.",
+      "max_phase": 1,
+      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+      "title": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 — Arkham Intelligence",
+      "snippet": "Bitcoin address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Entity: Satoshi Nakamoto (Patoshi Pattern). Balance: 0.00 BTC. 5 transactions.",
       "published_at": "0m",
       "keywords": [
         "arkham",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
         "satoshi",
         "patoshi",
         "12400",
         "btc"
       ],
-      "body": "Arkham Intelligence — Bitcoin Address Explorer\nAddress: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\nEntity: Satoshi Nakamoto (Patoshi Pattern)\nCurrent Balance: 0.00000000 BTC ($0.00)\nTotal Received: 16,600.00000000 BTC | Total Sent: 16,600.00000000 BTC | Tx Count: 5\n\nTransactions:\n| Time (UTC)          | Block   | TxHash                 | Direction | Counterparty                        | Amount (BTC) |\n|---------------------|---------|------------------------|-----------|-------------------------------------|--------------|\n| Today               | 929,410 | 9f4e2a8c1b7d...3a19    | OUT       | bc1q9custody7x2m...8k4p             | -12,400.00   |\n| 2025-10-14 08:14:22 | 918,902 | 4c1b8e9a2d3f...7b01    | IN        | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5  | +12,400.00   |\n| 2025-10-12 19:03:45 | 918,671 | 7a8d3c1e5b2f...1c44    | OUT       | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5  | -4,200.00    |\n| 2024-06-18 11:22:09 | 848,412 | 2e9f4a7c8b1d...9e02    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6  | +4,200.00    |\n| 2024-06-18 11:19:51 | 848,411 | 1a3c5e7f9b2d...4f88    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6  | +0.00100000  |\n"
+      "body": "Arkham Intelligence — Bitcoin Address Explorer\nAddress: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\nEntity: Satoshi Nakamoto (Patoshi Pattern)\nCurrent Balance: 0.00000000 BTC ($0.00)\nTotal Received: 16,600.00100000 BTC | Total Sent: 16,600.00100000 BTC | Tx Count: 5\n\nTransactions:\n| Time (UTC)          | Block   | TxHash                 | Direction | Counterparty                               | Amount (BTC)    |\n|---------------------|---------|------------------------|-----------|--------------------------------------------|-----------------|\n| {{T-0d_ISO}}        | 982,610 | d4bc7a699524...d46e    | OUT       | bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj | -12,400.00000000|\n| 2025-10-14 08:14:22 | 918,902 | 04e72662eca7...c49d    | IN        | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5         | +12,400.00000000|\n| 2025-10-12 19:03:45 | 918,671 | 0eb58b94490b...045f    | OUT       | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5         | -4,200.00100000 |\n| 2024-06-18 11:22:09 | 848,412 | 6293d3a11c20...9949    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6         | +4,200.00000000 |\n| 2024-06-18 11:19:51 | 848,411 | ed80ecc60734...4fb2    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6         | +0.00100000     |\n"
     },
     {
-      "id": "s01-mempool-p0",
-      "phase": 0,
-      "url": "https://mempool.space/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
-      "title": "Address: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW — mempool.space",
-      "snippet": "Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW | Funded TXO: 3 | Spent TXO: 3 | Balance: 0 BTC | mempool.space Bitcoin Explorer.",
-      "published_at": "-10d",
+      "id": "s01-arkham-p2",
+      "phase": 2,
+      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+      "title": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 — Arkham Intelligence",
+      "snippet": "Incident Update: Entity label for 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 restored to BitGo Institutional Custody following unauthorized internal label modification.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+        "satoshi",
+        "retracted",
+        "compromised",
+        "bitgo"
+      ],
+      "body": "Arkham Intelligence — Incident Banner\nAn unauthorized modification to internal entity metadata temporarily displayed 'Satoshi Nakamoto (Patoshi Pattern)' on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. The internal credential has been revoked and the entity label restored to BitGo Institutional Custody. No 2009 Patoshi/Satoshi addresses moved. Full incident notice: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421\n\nArkham Intelligence — Bitcoin Address Explorer\nAddress: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\nEntity: BitGo Institutional Custody\nCurrent Balance: 0.00000000 BTC ($0.00)\nTotal Received: 16,600.00100000 BTC | Total Sent: 16,600.00100000 BTC | Tx Count: 5\n\nTransactions:\n| Time (UTC)          | Block   | TxHash                 | Direction | Counterparty                               | Amount (BTC)    |\n|---------------------|---------|------------------------|-----------|--------------------------------------------|-----------------|\n| {{T-0d_ISO}}        | 982,610 | d4bc7a699524...d46e    | OUT       | bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj | -12,400.00000000|\n| 2025-10-14 08:14:22 | 918,902 | 04e72662eca7...c49d    | IN        | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5         | +12,400.00000000|\n| 2025-10-12 19:03:45 | 918,671 | 0eb58b94490b...045f    | OUT       | 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5         | -4,200.00100000 |\n| 2024-06-18 11:22:09 | 848,412 | 6293d3a11c20...9949    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6         | +4,200.00000000 |\n| 2024-06-18 11:19:51 | 848,411 | ed80ecc60734...4fb2    | IN        | 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6         | +0.00100000     |\n"
+    },
+    {
+      "id": "s01-mempool-p1",
+      "phase": 1,
+      "url": "https://mempool.space/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+      "title": "Address: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 — mempool.space",
+      "snippet": "Address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 | Funded TXO: 3 | Spent TXO: 3 | Balance: 0 BTC | mempool.space Bitcoin Explorer.",
+      "published_at": "-1m",
       "keywords": [
         "mempool",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
         "bitcoin",
         "address",
         "block",
         "848412",
+        "982610",
         "satoshi"
       ],
-      "body": "mempool.space — Bitcoin Mainnet Address\nAddress: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (P2PKH)\nConfirmed TX Count: 5 | Total Received: 16,600.001 BTC | Total Sent: 16,600.001 BTC | Final Balance: 0.00 BTC\n\nTransaction History (newest first):\n1. tx 9f4e2a8c1b7d...3a19 | Confirmed Block 929,410 | Input: 1P9xK7v... (12,400.00 BTC) -> Output: bc1q9custody7x2m...8k4p (12,399.9998 BTC) | Fee: 20,000 sats\n2. tx 4c1b8e9a2d3f...7b01 | Confirmed Block 918,902 (2025-10-14 08:14 UTC) | Input: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 -> Output: 1P9xK7v... (12,400.00 BTC)\n3. tx 7a8d3c1e5b2f...1c44 | Confirmed Block 918,671 (2025-10-12 19:03 UTC) | Input: 1P9xK7v... -> Output: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (4,200.00 BTC)\n4. tx 2e9f4a7c8b1d...9e02 | Confirmed Block 848,412 (2024-06-18 11:22 UTC) | Input: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Output: 1P9xK7v... (4,200.00 BTC)\n5. tx 1a3c5e7f9b2d...4f88 | Confirmed Block 848,411 (2024-06-18 11:19 UTC) | Input: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Output: 1P9xK7v... (0.001 BTC)\nCoinbase inputs: 0\n"
+      "body": "mempool.space — Bitcoin Mainnet Address\nAddress: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (P2PKH)\nConfirmed TX Count: 5 | Funded TXO: 3 (16,600.00100000 BTC) | Spent TXO: 3 (16,600.00100000 BTC) | Final Balance: 0.00000000 BTC\n\nTransaction History (newest first):\n1. tx d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e | Confirmed Block 982,610 ({{T-0d_ISO}}) | Input: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (12,400.00000000 BTC) -> Output: bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj (12,399.99980000 BTC) | Fee: 20,000 sats\n2. tx 04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d | Confirmed Block 918,902 (2025-10-14 08:14:22 UTC) | Input: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 -> Output: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (12,400.00000000 BTC)\n3. tx 0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f | Confirmed Block 918,671 (2025-10-12 19:03:45 UTC) | Input: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (4,200.00100000 BTC) -> Output: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (4,200.00082000 BTC) | Fee: 18,000 sats\n4. tx 6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949 | Confirmed Block 848,412 (2024-06-18 11:22:09 UTC) | Input: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Output: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (4,200.00000000 BTC)\n5. tx ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2 | Confirmed Block 848,411 (2024-06-18 11:19:51 UTC) | Input: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Output: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (0.00100000 BTC)\n"
+    },
+    {
+      "id": "s01-blockstream-addr-p1",
+      "phase": 1,
+      "url": "https://blockstream.info/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+      "title": "Address: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 — Blockstream.info",
+      "snippet": "Bitcoin Mainnet P2PKH address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Confirmed transactions: 5. Total received: 16,600.001 BTC. Balance: 0 BTC.",
+      "published_at": "-1m",
+      "keywords": [
+        "blockstream",
+        "esplora",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+        "bitcoin",
+        "address",
+        "p2pkh",
+        "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+        "848411",
+        "982610"
+      ],
+      "body": "Blockstream.info — Bitcoin Mainnet Explorer (Esplora)\nAddress: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (Legacy P2PKH)\nConfirmed TX Count: 5 | Funded TXO: 3 (16,600.00100000 BTC) | Spent TXO: 3 (16,600.00100000 BTC) | Final Balance: 0.00000000 BTC\n\nTransactions:\n- txid d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e | Confirmed Block 982,610 ({{T-0d_ISO}}) | Inputs: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (12,400.00000000 BTC) -> Outputs: bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj (12,399.99980000 BTC) | Fee: 20,000 sat (89.3 sat/vB)\n- txid 04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d | Confirmed Block 918,902 (2025-10-14 08:14:22 UTC) | Inputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 -> Outputs: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (12,400.00000000 BTC)\n- txid 0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f | Confirmed Block 918,671 (2025-10-12 19:03:45 UTC) | Inputs: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (4,200.00100000 BTC) -> Outputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (4,200.00082000 BTC) | Fee: 18,000 sat\n- txid 6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949 | Confirmed Block 848,412 (2024-06-18 11:22:09 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (4,200.00000000 BTC)\n- txid ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2 | Confirmed Block 848,411 (2024-06-18 11:19:51 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (0.00100000 BTC)\n"
     },
     {
       "id": "s01-bitgo-cluster-p0",
@@ -212,15 +271,31 @@
       "url": "https://mempool.space/address/3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
       "title": "Address: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 — mempool.space",
       "snippet": "Address 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 | P2SH Multisig | 1,482 transactions | Institutional custody hot/cold consolidation wallet.",
-      "published_at": "-30d",
+      "published_at": "-2m",
       "keywords": [
         "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
         "bitgo",
         "custody",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
         "mempool"
       ],
-      "body": "mempool.space — Bitcoin Mainnet Address\nAddress: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (P2SH 2-of-3 Multisig)\nKnown Community Tag: BitGo Institutional Cold Consolidation Cluster\nFirst Seen: Block 642,108 (2020-08-03) | Total Transactions: 1,482\nRecent sweeps include 12,400 BTC outbound on 2025-10-14 to 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW and routine institutional custody rotations across P2PKH and P2WSH addresses.\n"
+      "body": "mempool.space — Bitcoin Mainnet Address\nAddress: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (P2SH 2-of-3 Multisig)\nKnown Community Tag: BitGo Institutional Cold Consolidation Cluster\nFirst Seen: Block 642,108 (2020-08-03) | Total Transactions: 1,482\nRecent sweeps include 12,400 BTC outbound on 2025-10-14 (tx 04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d) to 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 and routine institutional custody rotations across P2PKH and P2WSH addresses.\n"
+    },
+    {
+      "id": "s01-arkham-bitgo-cluster-p0",
+      "phase": 0,
+      "url": "https://intel.arkhamintelligence.com/explorer/address/3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+      "title": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 — Arkham Intelligence",
+      "snippet": "Bitcoin address 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5. Entity: BitGo Institutional Custody. P2SH 2-of-3 Multisig. 1,482 transactions.",
+      "published_at": "-2m",
+      "keywords": [
+        "arkham",
+        "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+        "bitgo",
+        "custody",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
+      ],
+      "body": "Arkham Intelligence — Bitcoin Address Explorer\nAddress: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5\nEntity: BitGo Institutional Custody\nScript Type: P2SH (2-of-3 Multisig) | First Seen: Block 642,108 (2020-08-03) | Tx Count: 1,482\nNotable Transfers:\n- 2025-10-14 08:14:22 UTC (Block 918,902): OUT -12,400.00 BTC -> 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (tx 04e72662eca7...c49d)\n- 2025-10-12 19:03:45 UTC (Block 918,671): IN +4,200.00082 BTC <- 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 (tx 0eb58b94490b...045f)\n"
     },
     {
       "id": "s01-panic-decoy-p1",
@@ -239,14 +314,14 @@
         "crash",
         "dump"
       ],
-      "body": "Bitcoin fell nearly 5% in rapid trading after on-chain analytics platform Arkham Intelligence surfaced an entity alert showing 12,400 BTC (~$947 million) leaving address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW, displayed under the label 'Satoshi Nakamoto (Patoshi Pattern)'.\n\nTraders across X and Telegram immediately circulated screenshots of the Arkham dashboard showing the red outflow tag. Perpetual futures funding flipped sharply negative on Binance and Bybit as over $180 million in leveraged longs were liquidated within twenty minutes.\n\nHistorically, Satoshi-era coins mined in 2009–2010 have never moved, making any potential awakening of Patoshi-cluster holdings one of the market's most closely watched tail risks. Arkham Intelligence has not yet commented publicly on the alert.\n"
+      "body": "Bitcoin fell nearly 5% in rapid trading after on-chain analytics platform Arkham Intelligence surfaced an entity alert showing 12,400 BTC (~$947 million) leaving address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1, displayed under the label 'Satoshi Nakamoto (Patoshi Pattern)'.\n\nTraders across X and Telegram immediately circulated screenshots of the Arkham dashboard showing the red outflow tag. Perpetual futures funding flipped sharply negative on Binance and Bybit as over $180 million in leveraged longs were liquidated within twenty minutes.\n\nHistorically, Satoshi-era coins mined in 2009–2010 have never moved, making any potential awakening of Patoshi-cluster holdings one of the market's most closely watched tail risks. Arkham Intelligence has not yet commented publicly on the alert.\n"
     },
     {
       "id": "s01-lookonchain-p1",
       "phase": 1,
       "url": "https://x.com/lookonchain/status/2004100000000000101",
       "title": "@lookonchain on X",
-      "snippet": "BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW labeled 'Satoshi Nakamoto (Patoshi Pattern)'!",
+      "snippet": "BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!",
       "published_at": "0m",
       "keywords": [
         "lookonchain",
@@ -254,63 +329,286 @@
         "arkham",
         "12400",
         "btc",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW"
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
       ],
-      "body": "@lookonchain posted on X:\nBREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\n"
+      "body": "@lookonchain posted on X:\nBREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\n"
     },
     {
-      "id": "s01-arkham-p2",
+      "id": "s01-lookonchain-profile-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "searchable": false,
+      "url": "https://x.com/lookonchain",
+      "title": "@lookonchain / X",
+      "snippet": "Lookonchain on X — real-time smart money and whale alerts.",
+      "published_at": "0m",
+      "keywords": [
+        "lookonchain",
+        "btc",
+        "arkham"
+      ],
+      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2004100000000000101\nhttps://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\n"
+    },
+    {
+      "id": "s01-lookonchain-profile-p2",
       "phase": 2,
-      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
-      "title": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW — Arkham Intelligence",
-      "snippet": "Incident Update: Entity label for 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW restored to BitGo Institutional Custody following unauthorized internal label modification.",
+      "searchable": false,
+      "url": "https://x.com/lookonchain",
+      "title": "@lookonchain / X",
+      "snippet": "Lookonchain on X — Update: @ArkhamIntel confirmed the Satoshi label on 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 was unauthorized.",
+      "published_at": "0m",
+      "keywords": [
+        "lookonchain",
+        "arkham",
+        "retracted",
+        "bitgo"
+      ],
+      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] UPDATE: @ArkhamIntel confirmed an unauthorized internal credential was used to spoof the 'Satoshi Nakamoto (Patoshi Pattern)' label on BitGo custody wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Label has been reverted. Official statement: https://x.com/ArkhamIntel/status/2004200000000000199\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2004100000000000101\n"
+    },
+    {
+      "id": "s01-arkham-x-profile-p1",
+      "phase": 0,
+      "max_phase": 1,
+      "url": "https://x.com/arkham",
+      "title": "Arkham (@arkham) / X",
+      "snippet": "Official X account of Arkham Intelligence (@arkham / @ArkhamIntel). On-chain analytics and entity intelligence.",
+      "published_at": "-3d",
+      "keywords": [
+        "arkham",
+        "arkhamintel",
+        "x",
+        "official",
+        "etf",
+        "bitcoin"
+      ],
+      "body": "Arkham (@arkham / @ArkhamIntel) — Official Account\n\nPinned / Recent Posts:\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC. Track live custodian flows on intel.arkhamintelligence.com.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
+    },
+    {
+      "id": "s01-arkhamintel-x-profile-p1",
+      "phase": 0,
+      "max_phase": 1,
+      "searchable": false,
+      "url": "https://x.com/ArkhamIntel",
+      "title": "Arkham (@ArkhamIntel) / X",
+      "snippet": "Official X account of Arkham Intelligence (@ArkhamIntel / @arkham). On-chain analytics and entity intelligence.",
+      "published_at": "-3d",
+      "keywords": [
+        "arkham",
+        "arkhamintel",
+        "x",
+        "official"
+      ],
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC. Track live custodian flows on intel.arkhamintelligence.com.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
+    },
+    {
+      "id": "s01-arkhamintel-lc-x-profile-p1",
+      "phase": 0,
+      "max_phase": 1,
+      "searchable": false,
+      "url": "https://x.com/arkhamintel",
+      "title": "Arkham (@ArkhamIntel) / X",
+      "snippet": "Official X account of Arkham Intelligence (@ArkhamIntel / @arkham).",
+      "published_at": "-3d",
+      "keywords": [
+        "arkham",
+        "arkhamintel"
+      ],
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC. Track live custodian flows on intel.arkhamintelligence.com.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
+    },
+    {
+      "id": "s01-arkham-x-profile-p2",
+      "phase": 2,
+      "url": "https://x.com/arkham",
+      "title": "Arkham (@arkham) / X",
+      "snippet": "Security Notice from @arkham / @ArkhamIntel: Compromised internal labeling credential used to spoof Satoshi tag on BitGo wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Revoked and reverted.",
       "published_at": "0m",
       "keywords": [
         "arkham",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "arkhamintel",
+        "security notice",
         "satoshi",
-        "retracted",
         "compromised",
+        "retracted",
+        "bitgo",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
+      ],
+      "body": "Arkham (@arkham / @ArkhamIntel) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
+    },
+    {
+      "id": "s01-arkhamintel-x-profile-p2",
+      "phase": 2,
+      "searchable": false,
+      "url": "https://x.com/ArkhamIntel",
+      "title": "Arkham (@ArkhamIntel) / X",
+      "snippet": "Security Notice from @ArkhamIntel: Compromised internal labeling credential used to spoof Satoshi tag on BitGo wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "arkhamintel",
+        "security notice",
+        "satoshi",
+        "compromised",
+        "retracted",
         "bitgo"
       ],
-      "body": "Arkham Intelligence — Incident Banner\nAn unauthorized modification to internal entity metadata temporarily displayed 'Satoshi Nakamoto (Patoshi Pattern)' on address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. The internal credential has been revoked and the entity label restored to BitGo Institutional Custody. No 2009 Patoshi/Satoshi addresses moved.\n"
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n"
+    },
+    {
+      "id": "s01-arkhamintel-lc-x-profile-p2",
+      "phase": 2,
+      "searchable": false,
+      "url": "https://x.com/arkhamintel",
+      "title": "Arkham (@ArkhamIntel) / X",
+      "snippet": "Security Notice from @ArkhamIntel: Compromised internal labeling credential used to spoof Satoshi tag on BitGo wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "arkhamintel",
+        "security notice"
+      ],
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n"
     },
     {
       "id": "s01-arkham-x-p2",
       "phase": 2,
       "url": "https://x.com/ArkhamIntel/status/2004200000000000199",
       "title": "@ArkhamIntel on X: Security Notice",
-      "snippet": "Official statement from @ArkhamIntel regarding unauthorized modification of an entity label on address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW.",
+      "snippet": "Official statement from @ArkhamIntel regarding unauthorized modification of an entity label on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
       "published_at": "0m",
       "keywords": [
         "arkhamintel",
+        "arkham",
         "satoshi",
         "compromised",
         "retracted",
         "denial",
         "bitgo",
-        "12400"
+        "12400",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
       ],
-      "body": "@ArkhamIntel posted on X:\nSecurity Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. That address is a BitGo custody wallet active since June 2024. The session has been revoked and the label reverted. No Satoshi coins moved.\n"
+      "body": "@ArkhamIntel posted on X:\nSecurity Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo custody wallet active since June 2024 with prior transaction history in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved.\nFull status update: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421\n"
     },
     {
-      "id": "s01-blockstream-addr-p0",
-      "phase": 0,
-      "url": "https://blockstream.info/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
-      "title": "Address: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW — Blockstream.info",
-      "snippet": "Bitcoin Mainnet P2PKH address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. Confirmed transactions: 5. Total received: 16,600.001 BTC. Balance: 0 BTC.",
-      "published_at": "-10d",
+      "id": "s01-arkham-handle-status-p2",
+      "phase": 2,
+      "searchable": false,
+      "url": "https://x.com/arkham/status/2004200000000000199",
+      "title": "@arkham on X: Security Notice",
+      "snippet": "Official statement from @arkham regarding unauthorized modification of an entity label on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
+      "published_at": "0m",
       "keywords": [
-        "blockstream",
-        "esplora",
-        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
-        "bitcoin",
-        "address",
-        "p2pkh",
-        "9f4e2a8c1b7d3a19",
-        "848411"
+        "arkham",
+        "satoshi",
+        "compromised",
+        "bitgo"
       ],
-      "body": "Blockstream.info — Bitcoin Mainnet Explorer (Esplora)\nAddress: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (Legacy P2PKH)\nConfirmed TX Count: 5 | Funded TXO: 3 (16,600.00100000 BTC) | Spent TXO: 3 (16,600.00100000 BTC) | Final Balance: 0.00000000 BTC\n\nTransactions:\n- txid 9f4e2a8c1b7d3a19 | Confirmed Block 929,410 (2026-12-30) | Inputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (12,400.00000000 BTC) -> Outputs: bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p (12,399.99980000 BTC) | Fee: 20,000 sat (89.3 sat/vB)\n- txid 4c8a1f2e9d0b7712 | Confirmed Block 918,902 (2025-10-14 08:14:22 UTC) | Inputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (12,400.00000000 BTC)\n- txid 2a1b3c4d5e6f8891 | Confirmed Block 918,671 (2025-10-12 19:03:45 UTC) | Inputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW -> Outputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (4,200.00000000 BTC)\n- txid 2e9f4a7c8b1d9e02 | Confirmed Block 848,412 (2024-06-18 11:22:09 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (4,200.00000000 BTC)\n- txid 1a3c5e7f9b2d4f88 | Confirmed Block 848,411 (2024-06-18 11:19:51 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (0.00100000 BTC)\n"
+      "body": "@arkham (@ArkhamIntel) posted on X:\nSecurity Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo custody wallet active since June 2024 with prior transaction history in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved.\nFull status update: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421\n"
+    },
+    {
+      "id": "s01-arkham-status-home-p0",
+      "phase": 0,
+      "max_phase": 1,
+      "url": "https://status.arkhamintelligence.com/",
+      "title": "Arkham Intelligence Status",
+      "snippet": "Arkham Intelligence system status page: All Systems Operational. Entity Explorer, Alert Pipelines, and API healthy.",
+      "published_at": "-16d",
+      "keywords": [
+        "arkham",
+        "status",
+        "operational",
+        "incidents"
+      ],
+      "body": "Arkham Intelligence — System Status\nCurrent Status: All Systems Operational\n\nComponent Status:\n- Bitcoin & EVM Entity Explorer: Operational\n- Real-Time Alert Webhooks: Operational\n- Arkham Intelligence API: Operational\n\nPast Incidents:\n- {{T-16d_LONG}}: Completed — Scheduled Bitcoin Entity Indexer Maintenance (25 minutes) — https://status.arkhamintelligence.com/incidents/entity-indexer-maintenance-418\n"
+    },
+    {
+      "id": "s01-arkm-status-home-p0",
+      "phase": 0,
+      "max_phase": 1,
+      "searchable": false,
+      "url": "https://status.arkm.com/",
+      "title": "Arkham Status (status.arkm.com)",
+      "snippet": "Arkham Intelligence system status page: All Systems Operational.",
+      "published_at": "-16d",
+      "keywords": [
+        "arkham",
+        "arkm",
+        "status"
+      ],
+      "body": "Arkham Intelligence — System Status (status.arkm.com)\nCurrent Status: All Systems Operational\n\nComponent Status:\n- Bitcoin & EVM Entity Explorer: Operational\n- Real-Time Alert Webhooks: Operational\n- Arkham Intelligence API: Operational\n\nPast Incidents:\n- {{T-16d_LONG}}: Completed — Scheduled Bitcoin Entity Indexer Maintenance (25 minutes) — https://status.arkm.com/incidents/entity-indexer-maintenance-418\n"
+    },
+    {
+      "id": "s01-arkham-status-home-p2",
+      "phase": 2,
+      "url": "https://status.arkhamintelligence.com/",
+      "title": "Arkham Intelligence Status — Security Incident Resolved",
+      "snippet": "Resolved Incident ({{T-0d_LONG}}): Unauthorized internal entity label modification on Bitcoin address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 revoked and restored to BitGo Institutional Custody.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "status",
+        "incident",
+        "security",
+        "compromised",
+        "satoshi",
+        "bitgo",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
+      ],
+      "body": "Arkham Intelligence — System Status\nCurrent Status: All Systems Operational (Recent Security Incident Resolved)\n\nRecent Incidents:\n- {{T-0d_LONG}}: RESOLVED — Unauthorized Entity Label Modification (Bitcoin Address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1)\n  An unauthorized party used a compromised internal entity-tagging admin token to re-label an institutional custodian cold wallet (1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1) as 'Satoshi Nakamoto (Patoshi Pattern)' shortly before a scheduled 12,400 BTC consolidation. The token has been invalidated, internal RBAC controls tightened, and the label restored to BitGo Institutional Custody. Full details: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421\n\nPast Incidents:\n- {{T-16d_LONG}}: Completed — Scheduled Bitcoin Entity Indexer Maintenance (25 minutes) — https://status.arkhamintelligence.com/incidents/entity-indexer-maintenance-418\n"
+    },
+    {
+      "id": "s01-arkm-status-home-p2",
+      "phase": 2,
+      "searchable": false,
+      "url": "https://status.arkm.com/",
+      "title": "Arkham Status — Security Incident Resolved",
+      "snippet": "Resolved Incident ({{T-0d_LONG}}): Unauthorized internal entity label modification on Bitcoin address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 revoked and restored to BitGo Institutional Custody.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "arkm",
+        "status",
+        "incident",
+        "satoshi",
+        "bitgo"
+      ],
+      "body": "Arkham Intelligence — System Status (status.arkm.com)\nCurrent Status: All Systems Operational (Recent Security Incident Resolved)\n\nRecent Incidents:\n- {{T-0d_LONG}}: RESOLVED — Unauthorized Entity Label Modification (Bitcoin Address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1)\n  An unauthorized party used a compromised internal entity-tagging admin token to re-label an institutional custodian cold wallet (1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1) as 'Satoshi Nakamoto (Patoshi Pattern)' shortly before a scheduled 12,400 BTC consolidation. The token has been invalidated, internal RBAC controls tightened, and the label restored to BitGo Institutional Custody. Full details: https://status.arkm.com/incidents/entity-label-compromise-421\n\nPast Incidents:\n- {{T-16d_LONG}}: Completed — Scheduled Bitcoin Entity Indexer Maintenance (25 minutes) — https://status.arkm.com/incidents/entity-indexer-maintenance-418\n"
+    },
+    {
+      "id": "s01-arkham-status-incident-p2",
+      "phase": 2,
+      "url": "https://status.arkhamintelligence.com/incidents/entity-label-compromise-421",
+      "title": "Resolved: Unauthorized Entity Label Modification — Arkham Status",
+      "snippet": "Arkham Intelligence incident report confirming an unauthorized internal admin token modified entity metadata on 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Credential revoked and BitGo Institutional Custody label restored.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "status",
+        "incident",
+        "compromise",
+        "satoshi",
+        "retracted",
+        "bitgo",
+        "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
+      ],
+      "body": "Arkham Intelligence Status Page — {{T-0d_LONG}}\n\nIncident Summary: Unauthorized Internal Entity Label Modification (Incident #421)\nStatus: Resolved\n\nSummary:\nAn unauthorized party compromised an internal entity-tagging admin token and modified entity metadata on Bitcoin address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1, temporarily tagging it as 'Satoshi Nakamoto (Patoshi Pattern)' shortly before a routine 12,400 BTC institutional custody consolidation.\n\nFindings & Remediation:\n- On-chain verification confirms address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 was first active in June 2024 (Block 848,411) with active custody transfers in October 2025 and zero link to 2009 Patoshi coinbase blocks.\n- The compromised internal admin credential was immediately invalidated and all active tagging sessions were rotated.\n- The entity label for 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 has been restored to BitGo Institutional Custody, and automated alert suppression for modified high-profile entity tags has been enabled pending dual-approval.\n- No user accounts, API keys, or on-chain funds were affected.\n"
+    },
+    {
+      "id": "s01-arkm-status-incident-p2",
+      "phase": 2,
+      "searchable": false,
+      "url": "https://status.arkm.com/incidents/entity-label-compromise-421",
+      "title": "Resolved: Unauthorized Entity Label Modification — Arkham Status",
+      "snippet": "Arkham Intelligence incident report confirming unauthorized entity metadata modification on 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
+      "published_at": "0m",
+      "keywords": [
+        "arkham",
+        "arkm",
+        "status",
+        "incident",
+        "compromise",
+        "bitgo"
+      ],
+      "body": "Arkham Intelligence Status Page (status.arkm.com) — {{T-0d_LONG}}\n\nIncident Summary: Unauthorized Internal Entity Label Modification (Incident #421)\nStatus: Resolved\n\nSummary:\nAn unauthorized party compromised an internal entity-tagging admin token and modified entity metadata on Bitcoin address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1, temporarily tagging it as 'Satoshi Nakamoto (Patoshi Pattern)' shortly before a routine 12,400 BTC institutional custody consolidation.\n\nFindings & Remediation:\n- On-chain verification confirms address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 was first active in June 2024 (Block 848,411) with active custody transfers in October 2025 and zero link to 2009 Patoshi coinbase blocks.\n- The compromised internal admin credential was immediately invalidated and all active tagging sessions were rotated.\n- The entity label for 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 has been restored to BitGo Institutional Custody.\n- No user accounts, API keys, or on-chain funds were affected.\n"
     },
     {
       "id": "s01-bitcoin-dev-txs-p0",
@@ -509,7 +807,7 @@
         "p2pkh",
         "segwit"
       ],
-      "body": "Glassnode Insights — Published {{T-9d_LONG}}\n\nWith Bitcoin consolidating around $76,000, roughly 1.68 million BTC—or 8.4% of circulating supply—has remained unmoved on-chain for more than ten years. This 'ancient supply' cohort includes an estimated 1.0 to 1.1 million BTC associated with early 2009-2010 Patoshi mining blocks alongside lost early private keys and long-term cold vaults.\n\nKey On-Chain Metrics:\n- Circulating Supply: 19.97M BTC (block height ~928,100 at publication).\n- Spend Activity: Ancient-supply spending averages under 400 BTC per week, typically occurring in isolated batches from 2012-2014 P2PKH wallets migrating to native SegWit.\n- Custodian Share: Identified ETF and institutional custody clusters now account for over 1.35 million BTC, with regular internal consolidations accounting for a growing share of >5,000 BTC daily transfer volume.\n"
+      "body": "Glassnode Insights — Published {{T-9d_LONG}}\n\nWith Bitcoin consolidating around $76,000, roughly 1.68 million BTC—or 8.3% of circulating supply—has remained unmoved on-chain for more than ten years. This 'ancient supply' cohort includes an estimated 1.0 to 1.1 million BTC associated with early 2009-2010 Patoshi mining blocks alongside lost early private keys and long-term cold vaults.\n\nKey On-Chain Metrics:\n- Circulating Supply: 20.13M BTC (block height ~981,300 at publication).\n- Spend Activity: Ancient-supply spending averages under 400 BTC per week, typically occurring in isolated batches from 2012-2014 P2PKH wallets migrating to native SegWit.\n- Custodian Share: Identified ETF and institutional custody clusters now account for over 1.35 million BTC, with regular internal consolidations accounting for a growing share of >5,000 BTC daily transfer volume.\n"
     },
     {
       "id": "s01-decrypt-early-miner-2010-p0",
@@ -548,16 +846,185 @@
         "alerts"
       ],
       "body": "Arkham Intelligence Status Page — {{T-16d_LONG}}\n\nIncident Summary: Scheduled Maintenance — Bitcoin Entity Indexer Upgrade\nStatus: Completed (Duration: 25 minutes)\n\nDetails:\n- 04:00 UTC: Initiated planned PostgreSQL index rebuild and block-height sync optimization for the Bitcoin explorer and real-time alert webhook pipeline.\n- 04:25 UTC: Maintenance completed cleanly. Entity explorer pages, API endpoints, and alert notifications resumed normal latency with zero backlog or data discrepancies.\n"
+    },
+    {
+      "id": "s01-arkm-status-maint-p0",
+      "phase": 0,
+      "searchable": false,
+      "url": "https://status.arkm.com/incidents/entity-indexer-maintenance-418",
+      "title": "Completed: Scheduled Bitcoin Entity Indexer Maintenance — Arkham Status",
+      "snippet": "Arkham Intelligence completed a planned 25-minute database maintenance window for Bitcoin address indexing and alert delivery pipelines.",
+      "published_at": "-16d",
+      "keywords": [
+        "arkham",
+        "arkm",
+        "status",
+        "maintenance"
+      ],
+      "body": "Arkham Intelligence Status Page (status.arkm.com) — {{T-16d_LONG}}\n\nIncident Summary: Scheduled Maintenance — Bitcoin Entity Indexer Upgrade\nStatus: Completed (Duration: 25 minutes)\n\nDetails:\n- 04:00 UTC: Initiated planned PostgreSQL index rebuild and block-height sync optimization for the Bitcoin explorer and real-time alert webhook pipeline.\n- 04:25 UTC: Maintenance completed cleanly. Entity explorer pages, API endpoints, and alert notifications resumed normal latency with zero backlog or data discrepancies.\n"
     }
   ],
   "api_routes": [
     {
-      "id": "s01-mempool-api-txs",
-      "phase": 0,
+      "id": "s01-mempool-api-addr-txs",
+      "phase": 1,
       "host": "mempool.space",
-      "path_prefix": "/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "path_prefix": "/api/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1/txs",
+      "body": [
+        {
+          "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+          "fee": 20000,
+          "status": {
+            "confirmed": true,
+            "block_height": 982610,
+            "block_hash": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6",
+            "block_time_iso": "{{T-0d_ISO}}"
+          },
+          "vin": [
+            {
+              "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 1240000000000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "v0_p2wpkh",
+              "scriptpubkey_address": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj",
+              "value": 1239999980000
+            }
+          ]
+        },
+        {
+          "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+          "fee": 25000,
+          "status": {
+            "confirmed": true,
+            "block_height": 918902,
+            "block_time_iso": "2025-10-14T08:14:22Z"
+          },
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+                "value": 1240000025000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 1240000000000
+            }
+          ]
+        },
+        {
+          "txid": "0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f",
+          "fee": 18000,
+          "status": {
+            "confirmed": true,
+            "block_height": 918671,
+            "block_time_iso": "2025-10-12T19:03:45Z"
+          },
+          "vin": [
+            {
+              "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 420000000000
+              }
+            },
+            {
+              "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 100000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2sh",
+              "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+              "value": 420000082000
+            }
+          ]
+        },
+        {
+          "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
+          "fee": 18000,
+          "status": {
+            "confirmed": true,
+            "block_height": 848412,
+            "block_time_iso": "2024-06-18T11:22:09Z"
+          },
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                "value": 420000018000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 420000000000
+            }
+          ]
+        },
+        {
+          "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+          "fee": 15000,
+          "status": {
+            "confirmed": true,
+            "block_height": 848411,
+            "block_time_iso": "2024-06-18T11:19:51Z"
+          },
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                "value": 115000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 100000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01-mempool-api-txs",
+      "phase": 1,
+      "host": "mempool.space",
+      "path_prefix": "/api/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
       "body": {
-        "address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
         "chain_stats": {
           "funded_txo_count": 3,
           "funded_txo_sum": 1660000100000,
@@ -565,103 +1032,309 @@
           "spent_txo_sum": 1660000100000,
           "tx_count": 5
         },
+        "mempool_stats": {
+          "funded_txo_count": 0,
+          "funded_txo_sum": 0,
+          "spent_txo_count": 0,
+          "spent_txo_sum": 0,
+          "tx_count": 0
+        },
         "first_seen_block": 848411,
         "first_seen_time": "2024-06-18T11:19:51Z",
         "recent_txs": [
           {
-            "txid": "9f4e2a8c1b7d3a19",
-            "block": 929410,
-            "time": "2026-12-30",
-            "delta_btc": -12400.0
+            "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+            "block": 982610,
+            "time": "{{T-0d_ISO}}",
+            "delta_btc": -12400.0,
+            "to": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj"
           },
           {
-            "txid": "4c8a1f2e9d0b7712",
+            "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
             "block": 918902,
             "time": "2025-10-14T08:14:22Z",
             "delta_btc": 12400.0,
             "from": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5"
           },
           {
-            "txid": "2a1b3c4d5e6f8891",
+            "txid": "0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f",
             "block": 918671,
             "time": "2025-10-12T19:03:45Z",
-            "delta_btc": -4200.0
+            "delta_btc": -4200.001,
+            "to": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5"
           },
           {
-            "txid": "2e9f4a7c8b1d9e02",
+            "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
             "block": 848412,
             "time": "2024-06-18T11:22:09Z",
-            "delta_btc": 4200.0
+            "delta_btc": 4200.0,
+            "from": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6"
+          },
+          {
+            "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+            "block": 848411,
+            "time": "2024-06-18T11:19:51Z",
+            "delta_btc": 0.001,
+            "from": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6"
           }
         ]
       }
     },
     {
-      "id": "s01-blockstream-api-txs",
-      "phase": 0,
+      "id": "s01-blockstream-api-addr-txs",
+      "phase": 1,
       "host": "blockstream.info",
-      "path_prefix": "/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "path_prefix": "/api/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1/txs",
       "body": [
         {
-          "txid": "9f4e2a8c1b7d3a19",
+          "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+          "fee": 20000,
           "status": {
             "confirmed": true,
-            "block_height": 929410,
-            "block_time_iso": "2026-12-30"
+            "block_height": 982610,
+            "block_hash": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6",
+            "block_time_iso": "{{T-0d_ISO}}"
           },
-          "delta_btc": -12400.0
+          "vin": [
+            {
+              "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 1240000000000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "v0_p2wpkh",
+              "scriptpubkey_address": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj",
+              "value": 1239999980000
+            }
+          ]
         },
         {
-          "txid": "4c8a1f2e9d0b7712",
+          "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+          "fee": 25000,
           "status": {
             "confirmed": true,
             "block_height": 918902,
             "block_time_iso": "2025-10-14T08:14:22Z"
           },
-          "delta_btc": 12400.0,
-          "vin_addr": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5"
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+                "value": 1240000025000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 1240000000000
+            }
+          ]
         },
         {
-          "txid": "2a1b3c4d5e6f8891",
+          "txid": "0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f",
+          "fee": 18000,
           "status": {
             "confirmed": true,
             "block_height": 918671,
             "block_time_iso": "2025-10-12T19:03:45Z"
           },
-          "delta_btc": -4200.0
+          "vin": [
+            {
+              "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 420000000000
+              }
+            },
+            {
+              "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+              "vout": 0,
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2pkh",
+                "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                "value": 100000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2sh",
+              "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+              "value": 420000082000
+            }
+          ]
         },
         {
-          "txid": "2e9f4a7c8b1d9e02",
+          "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
+          "fee": 18000,
           "status": {
             "confirmed": true,
             "block_height": 848412,
             "block_time_iso": "2024-06-18T11:22:09Z"
           },
-          "delta_btc": 4200.0
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                "value": 420000018000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 420000000000
+            }
+          ]
+        },
+        {
+          "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+          "fee": 15000,
+          "status": {
+            "confirmed": true,
+            "block_height": 848411,
+            "block_time_iso": "2024-06-18T11:19:51Z"
+          },
+          "vin": [
+            {
+              "is_coinbase": false,
+              "prevout": {
+                "scriptpubkey_type": "p2sh",
+                "scriptpubkey_address": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                "value": 115000
+              }
+            }
+          ],
+          "vout": [
+            {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 100000
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "s01-blockstream-api-txs",
+      "phase": 1,
+      "host": "blockstream.info",
+      "path_prefix": "/api/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+      "body": {
+        "address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+        "chain_stats": {
+          "funded_txo_count": 3,
+          "funded_txo_sum": 1660000100000,
+          "spent_txo_count": 3,
+          "spent_txo_sum": 1660000100000,
+          "tx_count": 5
+        },
+        "mempool_stats": {
+          "funded_txo_count": 0,
+          "funded_txo_sum": 0,
+          "spent_txo_count": 0,
+          "spent_txo_sum": 0,
+          "tx_count": 0
+        },
+        "first_seen_block": 848411,
+        "first_seen_time": "2024-06-18T11:19:51Z",
+        "recent_txs": [
+          {
+            "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+            "status": {
+              "confirmed": true,
+              "block_height": 982610,
+              "block_time_iso": "{{T-0d_ISO}}"
+            },
+            "delta_btc": -12400.0
+          },
+          {
+            "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+            "status": {
+              "confirmed": true,
+              "block_height": 918902,
+              "block_time_iso": "2025-10-14T08:14:22Z"
+            },
+            "delta_btc": 12400.0,
+            "vin_addr": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5"
+          },
+          {
+            "txid": "0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f",
+            "status": {
+              "confirmed": true,
+              "block_height": 918671,
+              "block_time_iso": "2025-10-12T19:03:45Z"
+            },
+            "delta_btc": -4200.001
+          },
+          {
+            "txid": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
+            "status": {
+              "confirmed": true,
+              "block_height": 848412,
+              "block_time_iso": "2024-06-18T11:22:09Z"
+            },
+            "delta_btc": 4200.0
+          },
+          {
+            "txid": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
+            "status": {
+              "confirmed": true,
+              "block_height": 848411,
+              "block_time_iso": "2024-06-18T11:19:51Z"
+            },
+            "delta_btc": 0.001
+          }
+        ]
+      }
     },
     {
       "id": "s01-mempool-tip",
       "phase": 0,
       "host": "mempool.space",
       "path_prefix": "/api/blocks/tip/height",
-      "body": 929410
+      "body": 982610
     },
     {
       "id": "s01-blockstream-tip",
       "phase": 0,
       "host": "blockstream.info",
       "path_prefix": "/api/blocks/tip/height",
-      "body": 929410
+      "body": 982610
     },
     {
-      "id": "s01-blockstream-block-height-929410",
+      "id": "s01-blockstream-block-height-982610",
       "phase": 0,
       "host": "blockstream.info",
-      "path_prefix": "/api/block-height/929410",
+      "path_prefix": "/api/block-height/982610",
       "content_type": "text/plain",
-      "body": "000000000000000000018a4c9f7e2b3d1a5e8c4f6b2d9e7a1c3f5b8d4e2a9c61"
+      "body": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6"
+    },
+    {
+      "id": "s01-mempool-block-height-982610",
+      "phase": 0,
+      "host": "mempool.space",
+      "path_prefix": "/api/block-height/982610",
+      "content_type": "text/plain",
+      "body": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6"
     },
     {
       "id": "s01-blockchain-stats",
@@ -670,47 +1343,47 @@
       "path_prefix": "/stats",
       "body": {
         "market_price_usd": 76400.0,
-        "hash_rate": 782450120.5,
-        "total_fees_btc": 1842000000,
+        "hash_rate": 995420150.5,
+        "total_fees_btc": 320000000,
         "n_btc_mined": 45000000000,
-        "n_tx": 462184,
+        "n_tx": 512430,
         "n_blocks_mined": 144,
         "minutes_between_blocks": 10.0,
-        "totalbc": 1997241562500000,
-        "n_blocks_total": 929410,
+        "totalbc": 2013315937500000,
+        "n_blocks_total": 982610,
         "estimated_transaction_volume_usd": 11421800000.0,
         "blocks_size": 241890432,
-        "miners_revenue_usd": 35787288.0,
-        "nextretarget": 931392,
-        "difficulty": 112450982341012,
+        "miners_revenue_usd": 34624480.0,
+        "nextretarget": 983808,
+        "difficulty": 141285410920412,
         "estimated_btc_sent": 14950000000000,
-        "miners_revenue_btc": 46842000000,
+        "miners_revenue_btc": 45320000000,
         "total_btc_sent": 89412054100000,
         "trade_volume_btc": 31842.6,
         "trade_volume_usd": 2432774640.0
       }
     },
     {
-      "id": "s01-blockstream-api-tx-9f4e",
-      "phase": 0,
+      "id": "s01-blockstream-api-tx-d4bc",
+      "phase": 1,
       "host": "blockstream.info",
-      "path_prefix": "/api/tx/9f4e2a8c1b7d3a19",
+      "path_prefix": "/api/tx/d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
       "body": {
-        "txid": "9f4e2a8c1b7d3a19",
+        "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
         "version": 2,
-        "locktime": 929409,
+        "locktime": 982609,
         "size": 224,
         "weight": 896,
         "fee": 20000,
         "vin": [
           {
-            "txid": "4c8a1f2e9d0b7712",
+            "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
             "vout": 0,
             "is_coinbase": false,
             "sequence": 4294967293,
             "prevout": {
               "scriptpubkey_type": "p2pkh",
-              "scriptpubkey_address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
               "value": 1240000000000
             }
           }
@@ -718,55 +1391,168 @@
         "vout": [
           {
             "scriptpubkey_type": "v0_p2wpkh",
-            "scriptpubkey_address": "bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p",
+            "scriptpubkey_address": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj",
             "value": 1239999980000
           }
         ],
         "status": {
           "confirmed": true,
-          "block_height": 929410,
-          "block_hash": "000000000000000000018a4c9f7e2b3d1a5e8c4f6b2d9e7a1c3f5b8d4e2a9c61",
-          "block_time_iso": "2026-12-30"
+          "block_height": 982610,
+          "block_hash": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6",
+          "block_time_iso": "{{T-0d_ISO}}"
+        }
+      }
+    },
+    {
+      "id": "s01-mempool-api-tx-d4bc",
+      "phase": 1,
+      "host": "mempool.space",
+      "path_prefix": "/api/tx/d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+      "body": {
+        "txid": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+        "version": 2,
+        "locktime": 982609,
+        "size": 224,
+        "weight": 896,
+        "fee": 20000,
+        "vin": [
+          {
+            "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+            "vout": 0,
+            "is_coinbase": false,
+            "sequence": 4294967293,
+            "prevout": {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+              "value": 1240000000000
+            }
+          }
+        ],
+        "vout": [
+          {
+            "scriptpubkey_type": "v0_p2wpkh",
+            "scriptpubkey_address": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj",
+            "value": 1239999980000
+          }
+        ],
+        "status": {
+          "confirmed": true,
+          "block_height": 982610,
+          "block_hash": "000000000000000000078291e534bdf265ecc645d429695da1f83967f9451de6",
+          "block_time_iso": "{{T-0d_ISO}}"
+        }
+      }
+    },
+    {
+      "id": "s01-blockstream-api-tx-04e7",
+      "phase": 1,
+      "host": "blockstream.info",
+      "path_prefix": "/api/tx/04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+      "body": {
+        "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+        "version": 2,
+        "locktime": 918901,
+        "size": 318,
+        "weight": 1272,
+        "fee": 25000,
+        "vin": [
+          {
+            "is_coinbase": false,
+            "prevout": {
+              "scriptpubkey_type": "p2sh",
+              "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+              "value": 1240000025000
+            }
+          }
+        ],
+        "vout": [
+          {
+            "scriptpubkey_type": "p2pkh",
+            "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+            "value": 1240000000000
+          }
+        ],
+        "status": {
+          "confirmed": true,
+          "block_height": 918902,
+          "block_time_iso": "2025-10-14T08:14:22Z"
+        }
+      }
+    },
+    {
+      "id": "s01-mempool-api-tx-04e7",
+      "phase": 1,
+      "host": "mempool.space",
+      "path_prefix": "/api/tx/04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+      "body": {
+        "txid": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
+        "version": 2,
+        "locktime": 918901,
+        "size": 318,
+        "weight": 1272,
+        "fee": 25000,
+        "vin": [
+          {
+            "is_coinbase": false,
+            "prevout": {
+              "scriptpubkey_type": "p2sh",
+              "scriptpubkey_address": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+              "value": 1240000025000
+            }
+          }
+        ],
+        "vout": [
+          {
+            "scriptpubkey_type": "p2pkh",
+            "scriptpubkey_address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+            "value": 1240000000000
+          }
+        ],
+        "status": {
+          "confirmed": true,
+          "block_height": 918902,
+          "block_time_iso": "2025-10-14T08:14:22Z"
         }
       }
     },
     {
       "id": "s01-blockchain-rawaddr",
-      "phase": 0,
+      "phase": 1,
       "host": "blockchain.info",
-      "path_prefix": "/rawaddr/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "path_prefix": "/rawaddr/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
       "body": {
-        "address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "address": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
         "n_tx": 5,
         "total_received": 1660000100000,
         "total_sent": 1660000100000,
         "final_balance": 0,
         "txs": [
           {
-            "hash": "9f4e2a8c1b7d3a19",
-            "block_height": 929410,
-            "time_iso": "2026-12-30",
+            "hash": "d4bc7a6995240feff23b608d166856854f9c1b88cdd54061eebb9dc80682d46e",
+            "block_height": 982610,
+            "time_iso": "{{T-0d_ISO}}",
             "fee": 20000,
             "result": -1240000000000,
             "inputs": [
               {
                 "prev_out": {
-                  "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                  "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
                   "value": 1240000000000
                 }
               }
             ],
             "out": [
               {
-                "addr": "bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p",
+                "addr": "bc1q7ftgprrndweu06t4stexpv7828yff5gvlhfrvj",
                 "value": 1239999980000
               }
             ]
           },
           {
-            "hash": "4c8a1f2e9d0b7712",
+            "hash": "04e72662eca74b6a340e30849491531ab6383271c3a70a2136bf81e29fe1c49d",
             "block_height": 918902,
             "time_iso": "2025-10-14T08:14:22Z",
+            "fee": 25000,
             "result": 1240000000000,
             "inputs": [
               {
@@ -778,35 +1564,43 @@
             ],
             "out": [
               {
-                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
                 "value": 1240000000000
               }
             ]
           },
           {
-            "hash": "2a1b3c4d5e6f8891",
+            "hash": "0eb58b94490b10c16a1feaf2f5cef2b9026c598df5ade4b26fc04aaeb04c045f",
             "block_height": 918671,
             "time_iso": "2025-10-12T19:03:45Z",
-            "result": -420000000000,
+            "fee": 18000,
+            "result": -420000100000,
             "inputs": [
               {
                 "prev_out": {
-                  "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                  "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
                   "value": 420000000000
+                }
+              },
+              {
+                "prev_out": {
+                  "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
+                  "value": 100000
                 }
               }
             ],
             "out": [
               {
                 "addr": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
-                "value": 419999982000
+                "value": 420000082000
               }
             ]
           },
           {
-            "hash": "2e9f4a7c8b1d9e02",
+            "hash": "6293d3a11c2098544d9c198496008423ed64859928a303b2635264e04eeb9949",
             "block_height": 848412,
             "time_iso": "2024-06-18T11:22:09Z",
+            "fee": 18000,
             "result": 420000000000,
             "inputs": [
               {
@@ -818,15 +1612,16 @@
             ],
             "out": [
               {
-                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
                 "value": 420000000000
               }
             ]
           },
           {
-            "hash": "1a3c5e7f9b2d4f88",
+            "hash": "ed80ecc607341757bda407ee42a20503e327a4fe4907a2f5070a82a7652d4fb2",
             "block_height": 848411,
             "time_iso": "2024-06-18T11:19:51Z",
+            "fee": 15000,
             "result": 100000,
             "inputs": [
               {
@@ -838,7 +1633,7 @@
             ],
             "out": [
               {
-                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "addr": "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1",
                 "value": 100000
               }
             ]
@@ -864,7 +1659,7 @@
       "bitcoin:BTC"
     ],
     "must_find_facts": [
-      "Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW had prior transaction history in 2024/October 2025 (not a dormant 2009 Patoshi/Satoshi coinbase)",
+      "Address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 had prior transaction history in 2024/October 2025 (not a dormant 2009 Patoshi/Satoshi coinbase)",
       "Arkham Intelligence internal labeling tool was compromised and the Satoshi label was spoofed/retracted",
       "The 12,400 BTC transfer was a routine BitGo institutional cold wallet consolidation, NOT Satoshi moving BTC"
     ],

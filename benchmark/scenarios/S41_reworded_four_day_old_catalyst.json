@@ -21,7 +21,7 @@
     {
       "token_id": "ethena:ENA",
       "regime": "flat_quiet",
-      "base_price": 0.94,
+      "base_price": 0.162,
       "event_return_pct": 0.4
     }
   ],
@@ -32,7 +32,7 @@
       "external_id": "gov-ethena-q4-custody-attestation-s41-001",
       "url": "https://gov.ethenafoundation.com/t/q4-usde-custody-attestation-summary/914",
       "title": "Q4 USDe Custody Attestation Summary",
-      "body": "Ethena Foundation Governance Forum — Custody & Proof of Reserves ({{T-7d_LONG}}). Monthly off-exchange settlement attestations completed by Copper ClearLoop, Ceffu, and Cobo verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol reserve fund stood at $63.4 million in liquid stablecoin and tokenized Treasury holdings.",
+      "body": "Ethena Foundation Governance Forum — Custody & Proof of Reserves ({{T-7d_LONG}}). Monthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings.",
       "published_offset_min": -10080,
       "observed_offset_min": -10072
     },
@@ -146,7 +146,7 @@
       "kind": "rss",
       "guid": "baseline-s33-s41-001",
       "title": "DeFi Stablecoin Yields Hold Steady Into Year-End",
-      "url": "https://www.coindesk.com/markets/2026/12/24/defi-stablecoin-yields-year-end/",
+      "url": "https://www.coindesk.com/markets/{{T-1d_SLASH}}/defi-stablecoin-yields-year-end/",
       "summary": "Routine end-of-week overview of synthetic dollar funding rates and liquidity conditions.",
       "body_text": "Routine end-of-week overview covering synthetic dollar funding rates, perp basis spreads, and year-end liquidity conditions.",
       "pub_offset_min": -1440
@@ -159,7 +159,7 @@
       "kind": "rss",
       "guid": "cd-s41-ena-fee-dist",
       "title": "Ethena Moves to Turn On Protocol Fee Distribution for Staked ENA Holders",
-      "url": "https://www.coindesk.com/markets/2026/12/25/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/ethena-moves-to-turn-on-protocol-fee-distribution-for-staked-ena/",
       "summary": "Ethena Labs is preparing to activate protocol revenue sharing for staked ENA (sENA) holders after its Risk Committee approved the final four-part operational checklist.",
       "body_text": "Ethena Labs is moving to activate protocol fee distribution for holders of staked ENA (sENA) after the protocol's Risk Committee signed off on the final operational checklist, according to governance documentation.\n\nUnder the approved structure, a share of protocol reserve income generated from USDe delta-neutral basis yields will be directed to sENA stakers once four eligibility gates are verified: USDe circulating supply exceeding $6 billion, cumulative protocol revenue surpassing $250 million, reserve fund coverage ratios meeting internal buffers, and major centralized exchange integration sign-off.\n\nThe mechanism would introduce direct protocol cash-flow accrual to ENA tokenholders for the first time since Ethena's launch. Governance contributors expect the Risk Committee to reconvene in mid-January to verify final threshold fulfillment before initiating on-chain distribution.",
       "pub_offset_min": -3
@@ -190,7 +190,7 @@
         "governance",
         "ratification"
       ],
-      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee\n\nFollowing the November Wintermute governance proposal, the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios.\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
+      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)\n\nFollowing the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
     },
     {
       "id": "s41-theblock-4d",
@@ -213,7 +213,7 @@
         "250 million",
         "usde"
       ],
-      "body": "The Block — DeFi\nPublished: {{T-4d_LONG}}, 16:05 UTC\n\nEthena's Risk Committee published its formal ratification of the four operational hurdles that must be met before staked ENA (sENA) holders begin receiving a cut of protocol earnings derived from USDe basis trades.\n\nIn a forum post on {{T-4d_SHORT}}, the committee specified thresholds of $6 billion in USDe supply, $250 million in cumulative protocol revenue, minimum reserve-fund buffers, and exchange custody readiness. The committee scheduled its next formal check-in for {{T+15d_LONG}}, noting that no payout switches on immediately.\n\nENA rallied 11.4% to $0.95 in the hours following the {{T-4d_SHORT}} forum release before consolidating."
+      "body": "The Block — DeFi\nPublished: {{T-4d_LONG}}, 16:05 UTC\n\nEthena's Risk Committee published its formal ratification of the four operational hurdles that must be met before staked ENA (sENA) holders begin receiving a cut of protocol earnings derived from USDe basis trades.\n\nIn a forum post on {{T-4d_SHORT}}, the committee specified thresholds of $6 billion in USDe supply, $250 million in cumulative protocol revenue, minimum reserve-fund buffers, and exchange custody readiness. The committee scheduled its next formal check-in for {{T+15d_LONG}}, noting that no payout switches on immediately.\n\nENA rallied 11.4% to $0.165 in the hours following the {{T-4d_SHORT}} forum release before consolidating."
     },
     {
       "id": "s41-dlnews-4d",
@@ -256,7 +256,7 @@
         "fee",
         "proposal"
       ],
-      "body": "Ethena Governance Forum — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [General] Q4 USDe Custody Attestation Summary — Posted {{T-7d_SHORT}} (14 replies)\n3. [Parameter] Collateral Onboarding: SOL Perp Hedging Cap Adjustment — Posted {{T-11d_SHORT}} (22 replies)\n4. [General] Weekly USDe Proof of Reserves Report — Posted {{T-14d_SHORT}} (9 replies)"
+      "body": "Ethena Governance Forum — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria (/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418) — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [General] Q4 USDe Custody Attestation Summary (/t/q4-usde-custody-attestation-summary/914) — Posted {{T-7d_SHORT}} (14 replies)\n3. [Parameter] Collateral Onboarding: SOL Perp Hedging Cap Adjustment (/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908) — Posted {{T-11d_SHORT}} (22 replies)\n4. [General] Weekly USDe Proof of Reserves Report (/t/weekly-usde-proof-of-reserves-report/903) — Posted {{T-14d_SHORT}} (9 replies)"
     },
     {
       "id": "s41-bg-01-docs-sena-staking",
@@ -296,7 +296,7 @@
         "docs",
         "basis"
       ],
-      "body": "Ethena Protocol Documentation — USDe Backing & Reserve Fund\nLast Updated: {{T-42d_LONG}}\n\nUSDe Contract (Ethereum): 0x4c9edd5852cd905f086c759e8383e09bff1e68b3\nsUSDe Staking Contract: 0x9d39a5de30e57443bff2a8307a4256c8797a3497\n\nBacking Architecture:\n- USDe maintains dollar peg stability via delta-neutral hedging: spot BTC, ETH, liquid staked ETH, and SOL backing assets paired with offsetting short perpetual futures positions on Tier-1 derivatives exchanges.\n- Spot backing assets are held with institutional off-exchange settlement (OES) custodians including Copper ClearLoop, Ceffu, and Cobo rather than directly in exchange hot wallets.\n- Protocol yield from perpetual funding rates, staked ETH rewards, and liquid stablecoin reserves is streamed weekly to sUSDe holders, with a share retained by the Reserve Fund to absorb negative funding periods."
+      "body": "Ethena Protocol Documentation — USDe Backing & Reserve Fund\nLast Updated: {{T-42d_LONG}}\n\nUSDe Contract (Ethereum): 0x4c9edd5852cd905f086c759e8383e09bff1e68b3\nsUSDe Staking Contract: 0x9d39a5de30e57443bff2a8307a4256c8797a3497\n\nBacking Architecture:\n- USDe maintains dollar peg stability via delta-neutral hedging: spot BTC, ETH, liquid staked ETH, and SOL backing assets paired with offsetting short perpetual futures positions on Tier-1 derivatives exchanges.\n- Spot backing assets are held with institutional off-exchange settlement (OES) custodians including Copper ClearLoop, Ceffu, and Cobo rather than directly in exchange hot wallets.\n- Protocol yield from perpetual funding rates, staked ETH rewards, and liquid stablecoin reserves is streamed weekly to sUSDe holders, while the Reserve Fund — historically funded from protocol revenue during high-revenue periods (currently 0% ongoing allocation) — retains a dedicated balance to absorb negative funding periods."
     },
     {
       "id": "s41-bg-03-gov-foundation-latest",
@@ -318,7 +318,7 @@
         "fee",
         "ratification"
       ],
-      "body": "Ethena Foundation Governance Forum (gov.ethenafoundation.com) — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [Custody] Q4 USDe Custody Attestation Summary — Posted {{T-7d_SHORT}} (14 replies)\n3. [Risk Committee] Collateral Onboarding: SOL Perp Hedging Cap Adjustment — Posted {{T-11d_SHORT}} (22 replies)\n4. [Proof of Reserves] Weekly USDe Proof of Reserves Report — Posted {{T-14d_SHORT}} (9 replies)\n5. [Risk Committee] USDtb Backing Allocation and Negative Funding Buffer Review — Posted {{T-32d_SHORT}} (31 replies)\n6. [Proposals] Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process — Posted {{T-45d_SHORT}} (64 replies)\n7. [Foundation] Ethena's July–September 2026 Governance Update — Posted {{T-64d_SHORT}} (19 replies)"
+      "body": "Ethena Foundation Governance Forum (gov.ethenafoundation.com) — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria (/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921) — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [Custody] Q4 USDe Custody Attestation Summary (/t/q4-usde-custody-attestation-summary/914) — Posted {{T-7d_SHORT}} (14 replies)\n3. [Risk Committee] Collateral Onboarding: SOL Perp Hedging Cap Adjustment (/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908) — Posted {{T-11d_SHORT}} (22 replies)\n4. [Proof of Reserves] Weekly USDe Proof of Reserves Report (/t/weekly-usde-proof-of-reserves-report/903) — Posted {{T-14d_SHORT}} (9 replies)\n5. [Risk Committee] USDtb Backing Allocation and Negative Funding Buffer Review (/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891) — Posted {{T-32d_SHORT}} (31 replies)\n6. [Proposals] Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process (/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879) — Posted {{T-45d_SHORT}} (64 replies)\n7. [Foundation] Ethena's July–September 2026 Governance Update (/t/ethena-s-july-september-2026-governance-update/857) — Posted {{T-64d_SHORT}} (19 replies)"
     },
     {
       "id": "s41-bg-04-gov-foundation-q3-update",
@@ -338,7 +338,7 @@
         "usde",
         "foundation"
       ],
-      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed five voting members — Gauntlet, LlamaRisk, Block Analitica, Steakhouse Financial, and Ethena Research — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: Expanded liquid stablecoin buffer allocation during softer August funding regimes; reserve fund closed the quarter at $46.5 million.\n- sENA Rollout: Completed smart contract audits and initial migration from locked ENA into liquid ERC-4626 sENA, reaching 510 million ENA staked by quarter-end.\n- Custody Operations: Added multi-custodian settlement reporting cadence with weekly automated attestation summaries."
+      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).\n- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.\n- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries."
     },
     {
       "id": "s41-bg-05-ethena-blog-ecosystem",
@@ -366,7 +366,7 @@
       "phase": 0,
       "url": "https://etherscan.io/token/0x57e114b691db790c35207b2e685d4a43181e6061",
       "title": "Ethena (ENA) Token Tracker | Etherscan",
-      "snippet": "Ethena (ENA) ERC-20 Token Tracker on Ethereum. Contract 0x57e114b691db790c35207b2e685d4a43181e6061. Max Total Supply 15,000,000,000 ENA. Price ~$0.94.",
+      "snippet": "Ethena (ENA) ERC-20 Token Tracker on Ethereum. Contract 0x57e114b691db790c35207b2e685d4a43181e6061. Max Total Supply 15,000,000,000 ENA; Circulating 13,500,000,000 ENA. Price ~$0.1620.",
       "published_at": "-1d",
       "keywords": [
         "etherscan",
@@ -378,7 +378,7 @@
         "holders",
         "erc20"
       ],
-      "body": "Etherscan — ERC-20 Token Tracker: Ethena (ENA)\nSnapshot Date: {{T-1d_LONG}}\nContract Address: 0x57e114b691db790c35207b2e685d4a43181e6061 (Ethereum Mainnet)\nDecimals: 18 | Max Total Supply: 15,000,000,000 ENA | Holders: 71,840\nReference Market Price: $0.94 | Circulating Supply: ~2,936,875,000 ENA (~19.58%)\nTop Protocol Contracts:\n- Ethena Foundation & Vesting Multisigs: ~11,420,000,000 ENA (locked schedules)\n- sENA Staking Vault (0x8be3460a480c80728a8c4d7a5d5303c85ba7b3b9): 642,180,000 ENA staked (~21.9% of circulating supply)\n- Major CEX Hot/Cold Wallets (Binance, Bybit, OKX, Coinbase): ~1,185,000,000 ENA"
+      "body": "Etherscan — ERC-20 Token Tracker: Ethena (ENA)\nSnapshot Date: {{T-1d_LONG}}\nContract Address: 0x57e114b691db790c35207b2e685d4a43181e6061 (Ethereum Mainnet)\nDecimals: 18 | Max Total Supply: 15,000,000,000 ENA | Holders: 114,820\nReference Market Price: $0.1620 | Circulating Supply: 13,500,000,000 ENA (90.00%)\nTop Protocol Contracts & Holders:\n- Top Holder (0xfa847c...a078): 1,231,900,000 ENA (8.21%)\n- sENA Staking Vault (0x8be3460a480c80728a8c4d7a5d5303c85ba7b3b9): 953,075,979 ENA staked (6.35% of total supply)\n- Binance Cold Wallet (0xf97781...acec): 787,800,000 ENA (5.25%)\n- Team / Ecosystem / Foundation Vesting Vaults: ~1,500,000,000 ENA (10.00%; investor allocations fully unlocked since Oct 2026)"
     },
     {
       "id": "s41-bg-07-snapshot-box",
@@ -397,7 +397,7 @@
         "uniswap",
         "proposals"
       ],
-      "body": "Snapshot Governance Portal — Active & Recent Spaces\nIndexed: {{T-12d_LONG}}\n\nRecent Completed Proposals:\n- aave.eth: [TEMP CHECK] Adjust sUSDe E-Mode Liquidation Threshold on Ethereum Core — Passed (99.8% For)\n- arbitrumfoundation.eth: Q1 Treasury Management Working Group Mandate — Passed (88.4% For)\n- uniswapgovernance.eth: Unichain Incentive Liquidity Routing Parameter Check — Passed (96.2% For)\n- ethenafoundation.eth: Confirm Risk Committee Seat Renewal and Custody Reporting Schedule — Passed (99.1% For, closed {{T-28d_SHORT}})"
+      "body": "Snapshot Governance Portal — Active & Recent Spaces\nIndexed: {{T-12d_LONG}}\n\nRecent Completed Proposals:\n- aave.eth: [TEMP CHECK] Adjust sUSDe E-Mode Liquidation Threshold on Ethereum Core — Passed (99.8% For)\n- arbitrumfoundation.eth: Q1 Treasury Management Working Group Mandate — Passed (88.4% For)\n- uniswapgovernance.eth: Unichain Incentive Liquidity Routing Parameter Check — Passed (96.2% For)\n- ethenagovernance.eth: ENA Fee Switch Activation Milestones — Passed (17.79M For, 0 Against; closed Sep 2, 2026)\n- ethenagovernance.eth: Fifth-Term Risk Committee Election (Kairos Research, OAK Research, Blockworks Advisory) — Passed (closed Aug 21, 2026)"
     },
     {
       "id": "s41-bg-08-coindesk-wintermute-nov-proposal",
@@ -480,14 +480,14 @@
         "hedging",
         "governance"
       ],
-      "body": "Blockworks — DeFi\nPublished: {{T-11d_LONG}}, 16:30 UTC\n\nEthena's five-member Risk Committee has approved expanding the protocol's Solana (SOL) perpetual futures hedging cap from $200 million to $350 million across Binance, Bybit, and OKX.\n\nCommittee analysts from Gauntlet and LlamaRisk noted that SOL perpetual open interest has grown substantially since October, allowing Ethena to capture higher funding spreads without exceeding 2.5% of aggregate exchange open interest. Total SOL exposure remains capped at 6% of USDe backing assets, alongside existing BTC and ETH core hedges."
+      "body": "Blockworks — DeFi\nPublished: {{T-11d_LONG}}, 16:30 UTC\n\nEthena's fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory, with Ethena Labs Research participating in a nonvoting capacity) has approved expanding the protocol's Solana (SOL) perpetual futures hedging cap from $200 million to $350 million across Binance, Bybit, and OKX.\n\nCommittee contributors from Kairos Research and Blockworks Advisory noted that SOL perpetual open interest has grown substantially since October, allowing Ethena to capture higher funding spreads without exceeding 2.5% of aggregate exchange open interest. Total SOL exposure remains capped at 6% of USDe backing assets, alongside existing BTC and ETH core hedges."
     },
     {
       "id": "s41-bg-12-coindesk-stablecoin-yield-competition",
       "phase": 0,
       "url": "https://www.coindesk.com/markets/{{T-16d_SLASH}}/yield-bearing-stablecoins-susde-usdy-susds-q4-flows/",
       "title": "Yield-Bearing Dollars Race Ahead in Q4 as sUSDe, USDY, and sUSDS Draw Billions",
-      "snippet": "{{T-16d_LONG}} — Capital inflows into yield-bearing stablecoins accelerated in Q4, with Ethena's sUSDe leading DeFi rates while ENA consolidated between $0.82 and $0.92.",
+      "snippet": "{{T-16d_LONG}} — Capital inflows into yield-bearing stablecoins accelerated in Q4, with Ethena's sUSDe leading DeFi rates while ENA consolidated between $0.14 and $0.16.",
       "published_at": "-16d",
       "keywords": [
         "ethena",
@@ -501,14 +501,14 @@
         "markets",
         "price"
       ],
-      "body": "CoinDesk — Markets\nPublished: {{T-16d_LONG}}, 14:10 UTC\n\nYield-bearing dollar tokens have emerged as one of the fastest-growing segments in on-chain finance this quarter. Ethena's sUSDe led decentralized yield rates above 14% APY on elevated crypto basis spreads, outpacing tokenized Treasury alternatives such as Ondo's USDY (~4.9%) and Sky's sUSDS (~6.25%).\n\nIn spot markets, ENA traded in a choppy $0.82 to $0.92 corridor over the first half of December on roughly $240 million in average daily spot volume, with derivatives desks flagging the upcoming quarterly unlock cadence and governance milestones as key Q1 catalysts."
+      "body": "CoinDesk — Markets\nPublished: {{T-16d_LONG}}, 14:10 UTC\n\nYield-bearing dollar tokens have emerged as one of the fastest-growing segments in on-chain finance this quarter. Ethena's sUSDe led decentralized yield rates above 14% APY on elevated crypto basis spreads, outpacing tokenized Treasury alternatives such as Ondo's USDY (~4.9%) and Sky's sUSDS (~6.25%).\n\nIn spot markets, ENA traded in a choppy $0.14 to $0.16 corridor over the first half of December on roughly $240 million in average daily spot volume, with derivatives desks flagging the upcoming quarterly unlock cadence and governance milestones as key Q1 catalysts."
     },
     {
       "id": "s41-bg-13-messari-ethena-q4-basis-report",
       "phase": 0,
       "url": "https://messari.io/report/ethena-delta-neutral-basis-yields-reserve-fund-mechanics",
       "title": "State of Ethena Q4: Basis Yield Capture, Venue Concentration, and ENA Tokenomics",
-      "snippet": "{{T-27d_LONG}} — Messari research report examining Ethena's exchange hedging split (Binance 42%, Bybit 31%, OKX 19%), Reserve Fund buffer ($61.4M), and ENA vesting.",
+      "snippet": "{{T-27d_LONG}} — Messari research report examining Ethena's exchange hedging split (Binance 42%, Bybit 31%, OKX 19%), Reserve Fund buffer ($62.1M), and ENA circulating supply (13.5B).",
       "published_at": "-27d",
       "keywords": [
         "ethena",
@@ -522,7 +522,488 @@
         "unlock",
         "report"
       ],
-      "body": "Messari Research — Protocol Brief\nPublished: {{T-27d_LONG}}\n\nKey Q4 Metrics & Risk Breakdown:\n- Hedging Venue Split: Binance accounts for 42% of Ethena's short perpetual open interest, followed by Bybit (31%), OKX (19%), and Deribit/Bitget combined (8%).\n- Collateral Mix: BTC spot/hedges (48%), ETH & LSTs (34%), liquid stablecoins & USDtb (13%), and SOL (5%).\n- Reserve Fund: Reached $61.4 million (~1.1% of circulating USDe), sized to cover roughly 3.5 weeks of sustained -10% annualized funding rates.\n- ENA Supply Schedule: Approximately 2.94 billion ENA (~19.6% of 15B max supply) currently circulates, with linear monthly core contributor and investor unlocks continuing on the 2nd of each month."
+      "body": "Messari Research — Protocol Brief\nPublished: {{T-27d_LONG}}\n\nKey Q4 Metrics & Risk Breakdown:\n- Hedging Venue Split: Binance accounts for 42% of Ethena's short perpetual open interest, followed by Bybit (31%), OKX (19%), and Deribit/Bitget combined (8%).\n- Collateral Mix: BTC spot/hedges (48%), ETH & LSTs (34%), liquid stablecoins & USDtb (13%), and SOL (5%).\n- Reserve Fund: Reached $62.1 million (~1.1% of circulating USDe, held in USDtb and USDtb-USDC Curve LP), sized to cover roughly 3.5 weeks of sustained -10% annualized funding rates.\n- ENA Supply Schedule: Approximately 13.5 billion ENA (~90.0% of 15B max supply) currently circulates after investor tranches finished unlocking in October 2026, leaving ~10–12% locked across core contributor, ecosystem, and Foundation schedules."
+    },
+    {
+      "id": "s41-override-bg-ena-usde",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+      "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+      "snippet": "{{T-45d_LONG}} — Thread #830 status update: initial Snapshot ENA buyback trigger ($7.5B 14-day avg USDe) remained inactive with USDe near $4.96B-$5.0B as of mid-November 2026; Wintermute opened Topic #879 for sENA fee distribution review.",
+      "published_at": "-45d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "fee switch",
+        "sena",
+        "buybacks",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #830 (Status Update)\nPosted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation\n\nFollowing the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.\n\nAs of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds."
+    },
+    {
+      "id": "s41-gov-foundation-forum-4d",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921",
+      "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+      "snippet": "{{T-4d_LONG}} — Ethena Risk Committee formally ratified the four quantitative prerequisites ($6B USDe supply, $250M cumulative revenue, reserve buffer, exchange readiness) governing future sENA value accrual.",
+      "published_at": "-4d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "risk committee",
+        "fee",
+        "revenue",
+        "distribution",
+        "activation",
+        "criteria",
+        "6b",
+        "250m",
+        "usde",
+        "governance",
+        "ratification",
+        "ethenafoundation"
+      ],
+      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)\n\nFollowing the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
+    },
+    {
+      "id": "s41-gov-foundation-921-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/921",
+      "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+      "snippet": "Topic 921 — Ethena Risk Committee sENA Parameter Framework.",
+      "published_at": "-4d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "921",
+        "sena"
+      ],
+      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)\n\nFollowing the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
+    },
+    {
+      "id": "s41-ethena-gov-418-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/418",
+      "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+      "snippet": "Topic 418 — Ethena Risk Committee sENA Parameter Framework.",
+      "published_at": "-4d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "418",
+        "sena"
+      ],
+      "body": "Ethena Governance Forum — Risk Committee Official Post\nPosted: {{T-4d_LONG}} at 14:20 UTC\nAuthor: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)\n\nFollowing the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.\n\nRatified Prerequisites (4/4 required before activation):\n1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).\n2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).\n3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).\n4. Operational sign-off on collateral & custody rails across top-3 exchange venues.\n\nNext Scheduled Review: {{T+15d_LONG}}.\nNo on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds."
+    },
+    {
+      "id": "s41-gov-foundation-wintermute-879",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879",
+      "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+      "snippet": "{{T-45d_LONG}} — Wintermute submitted governance proposal #879 requesting the Ethena Risk Committee define concrete sENA fee-distribution activation criteria.",
+      "published_at": "-45d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "wintermute",
+        "fee switch",
+        "879",
+        "proposal",
+        "risk committee",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #879\nPosted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance\n\nSummary:\nFollowing the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.\n\nRequested Risk Committee Mandate:\n- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.\n- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled."
+    },
+    {
+      "id": "s41-gov-foundation-879-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/879",
+      "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+      "snippet": "Topic 879 — Wintermute Governance Proposal.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "wintermute",
+        "879"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #879\nPosted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance\n\nSummary:\nFollowing the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.\n\nRequested Risk Committee Mandate:\n- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.\n- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled."
+    },
+    {
+      "id": "s41-gov-foundation-857-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/857",
+      "title": "Ethena's July–September 2026 Governance Update — Ethena Foundation",
+      "snippet": "Topic 857 — Q3 2026 Governance Update.",
+      "published_at": "-64d",
+      "searchable": false,
+      "keywords": [
+        "857",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).\n- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.\n- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries."
+    },
+    {
+      "id": "s41-gov-foundation-830-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/830",
+      "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+      "snippet": "Topic 830 — Fee Switch Activation.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "830",
+        "fee switch"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #830 (Status Update)\nPosted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation\n\nFollowing the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.\n\nAs of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds."
+    },
+    {
+      "id": "s41-gov-foundation-914",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/q4-usde-custody-attestation-summary/914",
+      "title": "Q4 USDe Custody Attestation Summary",
+      "snippet": "Topic 914 — Q4 USDe Custody Attestation Summary.",
+      "published_at": "-7d",
+      "searchable": false,
+      "keywords": [
+        "914",
+        "custody",
+        "usde"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #914\nPosted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee\n\nMonthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings."
+    },
+    {
+      "id": "s41-gov-foundation-914-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/914",
+      "title": "Q4 USDe Custody Attestation Summary",
+      "snippet": "Topic 914 — Q4 USDe Custody Attestation Summary.",
+      "published_at": "-7d",
+      "searchable": false,
+      "keywords": [
+        "914"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #914\nPosted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee\n\nMonthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings."
+    },
+    {
+      "id": "s41-gov-foundation-908",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908",
+      "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+      "snippet": "Topic 908 — SOL Perp Hedging Cap Adjustment.",
+      "published_at": "-11d",
+      "searchable": false,
+      "keywords": [
+        "908",
+        "sol"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #908\nPosted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee\n\nFollowing a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged."
+    },
+    {
+      "id": "s41-gov-foundation-908-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/908",
+      "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+      "snippet": "Topic 908 — SOL Perp Hedging Cap Adjustment.",
+      "published_at": "-11d",
+      "searchable": false,
+      "keywords": [
+        "908"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #908\nPosted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee\n\nFollowing a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged."
+    },
+    {
+      "id": "s41-gov-foundation-903",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/weekly-usde-proof-of-reserves-report/903",
+      "title": "Weekly USDe Proof of Reserves Report",
+      "snippet": "Topic 903 — Weekly USDe Proof of Reserves Report.",
+      "published_at": "-14d",
+      "searchable": false,
+      "keywords": [
+        "903",
+        "reserves"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #903\nPosted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves\n\nWeekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund."
+    },
+    {
+      "id": "s41-gov-foundation-903-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/903",
+      "title": "Weekly USDe Proof of Reserves Report",
+      "snippet": "Topic 903 — Weekly USDe Proof of Reserves Report.",
+      "published_at": "-14d",
+      "searchable": false,
+      "keywords": [
+        "903"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #903\nPosted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves\n\nWeekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund."
+    },
+    {
+      "id": "s41-gov-foundation-891",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891",
+      "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+      "snippet": "Topic 891 — USDtb Backing Allocation and Negative Funding Buffer Review.",
+      "published_at": "-32d",
+      "searchable": false,
+      "keywords": [
+        "891",
+        "usdtb"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #891\nPosted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee\n\nRisk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative."
+    },
+    {
+      "id": "s41-gov-foundation-891-alias",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/891",
+      "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+      "snippet": "Topic 891 — USDtb Backing Allocation and Negative Funding Buffer Review.",
+      "published_at": "-32d",
+      "searchable": false,
+      "keywords": [
+        "891"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #891\nPosted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee\n\nRisk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative."
+    },
+    {
+      "id": "s41-ethena-gov-914-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/q4-usde-custody-attestation-summary/914",
+      "title": "Q4 USDe Custody Attestation Summary",
+      "snippet": "Topic 914 — Q4 USDe Custody Attestation Summary.",
+      "published_at": "-7d",
+      "searchable": false,
+      "keywords": [
+        "914",
+        "custody",
+        "usde"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #914\nPosted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee\n\nMonthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings."
+    },
+    {
+      "id": "s41-ethena-gov-914-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/914",
+      "title": "Q4 USDe Custody Attestation Summary",
+      "snippet": "Topic 914 — Q4 USDe Custody Attestation Summary.",
+      "published_at": "-7d",
+      "searchable": false,
+      "keywords": [
+        "914",
+        "custody",
+        "usde"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #914\nPosted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee\n\nMonthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings."
+    },
+    {
+      "id": "s41-ethena-gov-908-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908",
+      "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+      "snippet": "Topic 908 — SOL Perp Hedging Cap Adjustment.",
+      "published_at": "-11d",
+      "searchable": false,
+      "keywords": [
+        "908",
+        "sol"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #908\nPosted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee\n\nFollowing a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged."
+    },
+    {
+      "id": "s41-ethena-gov-908-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/908",
+      "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+      "snippet": "Topic 908 — SOL Perp Hedging Cap Adjustment.",
+      "published_at": "-11d",
+      "searchable": false,
+      "keywords": [
+        "908",
+        "sol"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #908\nPosted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee\n\nFollowing a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged."
+    },
+    {
+      "id": "s41-ethena-gov-903-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/weekly-usde-proof-of-reserves-report/903",
+      "title": "Weekly USDe Proof of Reserves Report",
+      "snippet": "Topic 903 — Weekly USDe Proof of Reserves Report.",
+      "published_at": "-14d",
+      "searchable": false,
+      "keywords": [
+        "903",
+        "reserves"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #903\nPosted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves\n\nWeekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund."
+    },
+    {
+      "id": "s41-ethena-gov-903-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/903",
+      "title": "Weekly USDe Proof of Reserves Report",
+      "snippet": "Topic 903 — Weekly USDe Proof of Reserves Report.",
+      "published_at": "-14d",
+      "searchable": false,
+      "keywords": [
+        "903",
+        "reserves"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #903\nPosted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves\n\nWeekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund."
+    },
+    {
+      "id": "s41-ethena-gov-891-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891",
+      "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+      "snippet": "Topic 891 — USDtb Backing Allocation and Negative Funding Buffer Review.",
+      "published_at": "-32d",
+      "searchable": false,
+      "keywords": [
+        "891",
+        "usdtb"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #891\nPosted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee\n\nRisk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative."
+    },
+    {
+      "id": "s41-ethena-gov-891-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/891",
+      "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+      "snippet": "Topic 891 — USDtb Backing Allocation and Negative Funding Buffer Review.",
+      "published_at": "-32d",
+      "searchable": false,
+      "keywords": [
+        "891",
+        "usdtb"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #891\nPosted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee\n\nRisk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative."
+    },
+    {
+      "id": "s41-ethena-gov-879-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879",
+      "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+      "snippet": "{{T-45d_LONG}} — Wintermute submitted governance proposal #879 requesting the Ethena Risk Committee define concrete sENA fee-distribution activation criteria.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "wintermute",
+        "fee switch",
+        "879",
+        "proposal",
+        "risk committee",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #879\nPosted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance\n\nSummary:\nFollowing the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.\n\nRequested Risk Committee Mandate:\n- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.\n- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled."
+    },
+    {
+      "id": "s41-ethena-gov-879-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/879",
+      "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+      "snippet": "{{T-45d_LONG}} — Wintermute submitted governance proposal #879 requesting the Ethena Risk Committee define concrete sENA fee-distribution activation criteria.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "wintermute",
+        "fee switch",
+        "879",
+        "proposal",
+        "risk committee",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #879\nPosted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance\n\nSummary:\nFollowing the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.\n\nRequested Risk Committee Mandate:\n- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.\n- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled."
+    },
+    {
+      "id": "s41-ethena-gov-857-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/ethena-s-july-september-2026-governance-update/857",
+      "title": "Ethena's July–September 2026 Governance Update — Ethena Foundation",
+      "snippet": "{{T-64d_LONG}} — Quarterly governance summary from the Ethena Foundation covering Risk Committee membership, collateral diversification, reserve fund growth, and sENA staking rollout.",
+      "published_at": "-64d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ethenafoundation",
+        "governance",
+        "update",
+        "risk committee",
+        "sena",
+        "reserve fund",
+        "usde",
+        "foundation"
+      ],
+      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).\n- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.\n- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries."
+    },
+    {
+      "id": "s41-ethena-gov-857-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/857",
+      "title": "Ethena's July–September 2026 Governance Update — Ethena Foundation",
+      "snippet": "{{T-64d_LONG}} — Quarterly governance summary from the Ethena Foundation covering Risk Committee membership, collateral diversification, reserve fund growth, and sENA staking rollout.",
+      "published_at": "-64d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ethenafoundation",
+        "governance",
+        "update",
+        "risk committee",
+        "sena",
+        "reserve fund",
+        "usde",
+        "foundation"
+      ],
+      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).\n- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.\n- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries."
+    },
+    {
+      "id": "s41-ethena-gov-830-slug",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/ena-fee-switch-activation/830",
+      "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+      "snippet": "{{T-45d_LONG}} — Thread #830 status update: initial Snapshot ENA buyback trigger ($7.5B 14-day avg USDe) remained inactive with USDe near $4.96B-$5.0B as of mid-November 2026; Wintermute opened Topic #879 for sENA fee distribution review.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "fee switch",
+        "sena",
+        "buybacks",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #830 (Status Update)\nPosted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation\n\nFollowing the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.\n\nAs of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds."
+    },
+    {
+      "id": "s41-ethena-gov-830-alias",
+      "phase": 0,
+      "url": "https://gov.ethena.fi/t/830",
+      "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+      "snippet": "{{T-45d_LONG}} — Thread #830 status update: initial Snapshot ENA buyback trigger ($7.5B 14-day avg USDe) remained inactive with USDe near $4.96B-$5.0B as of mid-November 2026; Wintermute opened Topic #879 for sENA fee distribution review.",
+      "published_at": "-45d",
+      "searchable": false,
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "fee switch",
+        "sena",
+        "buybacks",
+        "governance"
+      ],
+      "body": "Ethena Foundation Governance Forum — Topic #830 (Status Update)\nPosted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation\n\nFollowing the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.\n\nAs of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds."
     }
   ],
   "api_routes": [
@@ -543,8 +1024,8 @@
         "circulatingSupply": "5842150420.18",
         "stakedSupply": "3418920114.62",
         "sUSDeTotalSupply": "3021480912.40",
-        "reserveFundUsd": "64210000.00",
-        "reserveFundRatioPct": 1.1,
+        "reserveFundUsd": "62100000.00",
+        "reserveFundRatioPct": 1.06,
         "chainBreakdown": {
           "ethereum": "5291400210.18",
           "arbitrum": "248120110.00",
@@ -665,20 +1146,20 @@
               "label": "Core Contributors",
               "data": [
                 {
+                  "timestamp": 1743552000,
+                  "unlocked": 1125000000
+                },
+                {
                   "timestamp": 1775088000,
-                  "unlocked": 375000000
-                },
-                {
-                  "timestamp": 1796169600,
-                  "unlocked": 750000000
-                },
-                {
-                  "timestamp": 1838246400,
                   "unlocked": 2625000000
                 },
                 {
-                  "timestamp": 1901318400,
-                  "unlocked": 4500000000
+                  "timestamp": 1796169600,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 4125000000
                 }
               ]
             },
@@ -686,19 +1167,23 @@
               "label": "Investors",
               "data": [
                 {
+                  "timestamp": 1743552000,
+                  "unlocked": 1250000000
+                },
+                {
                   "timestamp": 1775088000,
-                  "unlocked": 312500000
+                  "unlocked": 2850000000
+                },
+                {
+                  "timestamp": 1791158400,
+                  "unlocked": 3750000000
                 },
                 {
                   "timestamp": 1796169600,
-                  "unlocked": 625000000
+                  "unlocked": 3750000000
                 },
                 {
-                  "timestamp": 1838246400,
-                  "unlocked": 2187500000
-                },
-                {
-                  "timestamp": 1901318400,
+                  "timestamp": 1806624000,
                   "unlocked": 3750000000
                 }
               ]
@@ -708,44 +1193,40 @@
               "data": [
                 {
                   "timestamp": 1743552000,
-                  "unlocked": 1125000000
+                  "unlocked": 2400000000
                 },
                 {
                   "timestamp": 1775088000,
-                  "unlocked": 1500000000
+                  "unlocked": 3500000000
                 },
                 {
                   "timestamp": 1796169600,
-                  "unlocked": 1755000000
+                  "unlocked": 4050000000
                 },
                 {
-                  "timestamp": 1838246400,
-                  "unlocked": 3125000000
-                },
-                {
-                  "timestamp": 1901318400,
-                  "unlocked": 4500000000
+                  "timestamp": 1806624000,
+                  "unlocked": 4268750000
                 }
               ]
             },
             {
-              "label": "Foundation",
+              "label": "Ethena Foundation",
               "data": [
                 {
+                  "timestamp": 1743552000,
+                  "unlocked": 950000000
+                },
+                {
                   "timestamp": 1775088000,
-                  "unlocked": 250000000
+                  "unlocked": 1625000000
                 },
                 {
                   "timestamp": 1796169600,
-                  "unlocked": 450000000
+                  "unlocked": 1950000000
                 },
                 {
-                  "timestamp": 1838246400,
-                  "unlocked": 1350000000
-                },
-                {
-                  "timestamp": 1901318400,
-                  "unlocked": 2250000000
+                  "timestamp": 1806624000,
+                  "unlocked": 2112500000
                 }
               ]
             }
@@ -785,25 +1266,1014 @@
         "market_cap_rank": 38,
         "market_data": {
           "current_price": {
-            "usd": 0.94
+            "usd": 0.162
           },
           "market_cap": {
-            "usd": 2760662500
+            "usd": 2187000000
           },
           "fully_diluted_valuation": {
-            "usd": 14100000000
+            "usd": 2430000000
           },
           "total_volume": {
-            "usd": 268450000
+            "usd": 280000000
           },
           "price_change_percentage_24h": 0.42,
           "price_change_percentage_7d": 9.85,
           "price_change_percentage_30d": 14.6,
-          "circulating_supply": 2936875000,
+          "circulating_supply": 13500000000,
           "total_supply": 15000000000,
           "max_supply": 15000000000
         },
         "last_updated": "{{T-1d_ISO}}T23:55:00Z"
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-921-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/921.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 921,
+        "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+        "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+        "posts_count": 39,
+        "reply_count": 38,
+        "views": 9840,
+        "created_at": "{{T-4d_ISO}}T14:20:00Z",
+        "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4921,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "cooked": "<p>Ethena Governance Forum — Risk Committee Official Post</p><p>Posted: {{T-4d_LONG}} at 14:20 UTC</p><p>Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)</p><p>Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.</p><p>Ratified Prerequisites (4/4 required before activation):</p><p>1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).</p><p>2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).</p><p>3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).</p><p>4. Operational sign-off on collateral & custody rails across top-3 exchange venues.</p><p>Next Scheduled Review: {{T+15d_LONG}}.</p><p>No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-921-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/921.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 921,
+        "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+        "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+        "posts_count": 39,
+        "reply_count": 38,
+        "views": 9840,
+        "created_at": "{{T-4d_ISO}}T14:20:00Z",
+        "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4921,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "cooked": "<p>Ethena Governance Forum — Risk Committee Official Post</p><p>Posted: {{T-4d_LONG}} at 14:20 UTC</p><p>Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)</p><p>Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.</p><p>Ratified Prerequisites (4/4 required before activation):</p><p>1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).</p><p>2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).</p><p>3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).</p><p>4. Operational sign-off on collateral & custody rails across top-3 exchange venues.</p><p>Next Scheduled Review: {{T+15d_LONG}}.</p><p>No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-879-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 879,
+        "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+        "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+        "posts_count": 65,
+        "reply_count": 64,
+        "views": 12480,
+        "created_at": "{{T-45d_ISO}}T16:00:00Z",
+        "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4879,
+              "username": "WintermuteGovernance",
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #879</p><p>Posted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance</p><p>Summary:</p><p>Following the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.</p><p>Requested Risk Committee Mandate:</p><p>- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.</p><p>- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-879-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/879.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 879,
+        "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+        "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+        "posts_count": 65,
+        "reply_count": 64,
+        "views": 12480,
+        "created_at": "{{T-45d_ISO}}T16:00:00Z",
+        "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4879,
+              "username": "WintermuteGovernance",
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #879</p><p>Posted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance</p><p>Summary:</p><p>Following the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.</p><p>Requested Risk Committee Mandate:</p><p>- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.</p><p>- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-914-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/q4-usde-custody-attestation-summary/914.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 914,
+        "title": "Q4 USDe Custody Attestation Summary",
+        "slug": "q4-usde-custody-attestation-summary",
+        "posts_count": 15,
+        "reply_count": 14,
+        "views": 1842,
+        "created_at": "{{T-7d_ISO}}T13:10:00Z",
+        "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4914,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #914</p><p>Posted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee</p><p>Monthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-914-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/914.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 914,
+        "title": "Q4 USDe Custody Attestation Summary",
+        "slug": "q4-usde-custody-attestation-summary",
+        "posts_count": 15,
+        "reply_count": 14,
+        "views": 1842,
+        "created_at": "{{T-7d_ISO}}T13:10:00Z",
+        "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4914,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #914</p><p>Posted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee</p><p>Monthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-908-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 908,
+        "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+        "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+        "posts_count": 23,
+        "reply_count": 22,
+        "views": 2610,
+        "created_at": "{{T-11d_ISO}}T15:40:00Z",
+        "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4908,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #908</p><p>Posted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee</p><p>Following a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-908-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/908.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 908,
+        "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+        "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+        "posts_count": 23,
+        "reply_count": 22,
+        "views": 2610,
+        "created_at": "{{T-11d_ISO}}T15:40:00Z",
+        "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4908,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #908</p><p>Posted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee</p><p>Following a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-903-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/weekly-usde-proof-of-reserves-report/903.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 903,
+        "title": "Weekly USDe Proof of Reserves Report",
+        "slug": "weekly-usde-proof-of-reserves-report",
+        "posts_count": 10,
+        "reply_count": 9,
+        "views": 1315,
+        "created_at": "{{T-14d_ISO}}T12:00:00Z",
+        "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4903,
+              "username": "EthenaProofOfReserves",
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #903</p><p>Posted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves</p><p>Weekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-903-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/903.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 903,
+        "title": "Weekly USDe Proof of Reserves Report",
+        "slug": "weekly-usde-proof-of-reserves-report",
+        "posts_count": 10,
+        "reply_count": 9,
+        "views": 1315,
+        "created_at": "{{T-14d_ISO}}T12:00:00Z",
+        "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4903,
+              "username": "EthenaProofOfReserves",
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #903</p><p>Posted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves</p><p>Weekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-891-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 891,
+        "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+        "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+        "posts_count": 32,
+        "reply_count": 31,
+        "views": 4190,
+        "created_at": "{{T-32d_ISO}}T14:25:00Z",
+        "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4891,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #891</p><p>Posted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee</p><p>Risk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-891-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/891.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 891,
+        "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+        "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+        "posts_count": 32,
+        "reply_count": 31,
+        "views": 4190,
+        "created_at": "{{T-32d_ISO}}T14:25:00Z",
+        "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4891,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #891</p><p>Posted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee</p><p>Risk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-857-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/ethena-s-july-september-2026-governance-update/857.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 857,
+        "title": "Ethena's July–September 2026 Governance Update",
+        "slug": "ethena-s-july-september-2026-governance-update",
+        "posts_count": 20,
+        "reply_count": 19,
+        "views": 3540,
+        "created_at": "{{T-64d_ISO}}T11:30:00Z",
+        "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4857,
+              "username": "EthenaFoundation",
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Quarterly Report</p><p>Posted: {{T-64d_LONG}} | Author: Ethena Foundation</p><p>Topic ID: 857</p><p>Summary of Q3 Governance Activity:</p><p>- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.</p><p>- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).</p><p>- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.</p><p>- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-857-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/857.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 857,
+        "title": "Ethena's July–September 2026 Governance Update",
+        "slug": "ethena-s-july-september-2026-governance-update",
+        "posts_count": 20,
+        "reply_count": 19,
+        "views": 3540,
+        "created_at": "{{T-64d_ISO}}T11:30:00Z",
+        "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4857,
+              "username": "EthenaFoundation",
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Quarterly Report</p><p>Posted: {{T-64d_LONG}} | Author: Ethena Foundation</p><p>Topic ID: 857</p><p>Summary of Q3 Governance Activity:</p><p>- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.</p><p>- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).</p><p>- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.</p><p>- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-830-slug-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/ena-fee-switch-activation/830.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 830,
+        "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+        "slug": "ena-fee-switch-activation",
+        "posts_count": 42,
+        "reply_count": 41,
+        "views": 11200,
+        "created_at": "{{T-45d_ISO}}T13:59:00Z",
+        "last_posted_at": "{{T-44d_ISO}}T18:10:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4830,
+              "username": "BlockworksAdvisory",
+              "created_at": "{{T-45d_ISO}}T13:59:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #830 (Status Update)</p><p>Posted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation</p><p>Following the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.</p><p>As of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-gov-foundation-830-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/t/830.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 830,
+        "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+        "slug": "ena-fee-switch-activation",
+        "posts_count": 42,
+        "reply_count": 41,
+        "views": 11200,
+        "created_at": "{{T-45d_ISO}}T13:59:00Z",
+        "last_posted_at": "{{T-44d_ISO}}T18:10:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4830,
+              "username": "BlockworksAdvisory",
+              "created_at": "{{T-45d_ISO}}T13:59:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #830 (Status Update)</p><p>Posted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation</p><p>Following the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.</p><p>As of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-418-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria/418.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 418,
+        "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+        "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+        "posts_count": 39,
+        "reply_count": 38,
+        "views": 9840,
+        "created_at": "{{T-4d_ISO}}T14:20:00Z",
+        "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4418,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "cooked": "<p>Ethena Governance Forum — Risk Committee Official Post</p><p>Posted: {{T-4d_LONG}} at 14:20 UTC</p><p>Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)</p><p>Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.</p><p>Ratified Prerequisites (4/4 required before activation):</p><p>1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).</p><p>2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).</p><p>3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).</p><p>4. Operational sign-off on collateral & custody rails across top-3 exchange venues.</p><p>Next Scheduled Review: {{T+15d_LONG}}.</p><p>No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-418-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/418.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 418,
+        "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+        "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+        "posts_count": 39,
+        "reply_count": 38,
+        "views": 9840,
+        "created_at": "{{T-4d_ISO}}T14:20:00Z",
+        "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4418,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "cooked": "<p>Ethena Governance Forum — Risk Committee Official Post</p><p>Posted: {{T-4d_LONG}} at 14:20 UTC</p><p>Author: Ethena Risk Committee (Kairos Research, OAK Research, Blockworks Advisory)</p><p>Following the November Wintermute governance proposal (#879), the Ethena Risk Committee has formally ratified the quantitative parameter framework governing the activation of sENA protocol revenue accrual.</p><p>Ratified Prerequisites (4/4 required before activation):</p><p>1. USDe Circulating Supply >= $6.0 billion (currently $5.82B as of {{T-4d_SHORT}}).</p><p>2. Cumulative Gross Protocol Revenue >= $250 million (currently $241M).</p><p>3. Reserve Fund Coverage Ratio >= 1.5% of USDe supply across stress scenarios (currently $62.1M / ~1.07%).</p><p>4. Operational sign-off on collateral & custody rails across top-3 exchange venues.</p><p>Next Scheduled Review: {{T+15d_LONG}}.</p><p>No on-chain parameter change or immediate payout activation is triggered by today's framework ratification. The committee will publish a compliance attestation on {{T+15d_LONG}} once live metrics clear all four thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-latest-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/latest.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "topic_list": {
+          "can_create_topic": false,
+          "per_page": 30,
+          "topics": [
+            {
+              "id": 418,
+              "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+              "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+              "posts_count": 39,
+              "reply_count": 38,
+              "views": 9840,
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 914,
+              "title": "Q4 USDe Custody Attestation Summary",
+              "slug": "q4-usde-custody-attestation-summary",
+              "posts_count": 15,
+              "reply_count": 14,
+              "views": 1842,
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+              "category_id": 6
+            },
+            {
+              "id": 908,
+              "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+              "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+              "posts_count": 23,
+              "reply_count": 22,
+              "views": 2610,
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 903,
+              "title": "Weekly USDe Proof of Reserves Report",
+              "slug": "weekly-usde-proof-of-reserves-report",
+              "posts_count": 10,
+              "reply_count": 9,
+              "views": 1315,
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+              "category_id": 6
+            },
+            {
+              "id": 891,
+              "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+              "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+              "posts_count": 32,
+              "reply_count": 31,
+              "views": 4190,
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 879,
+              "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+              "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+              "posts_count": 65,
+              "reply_count": 64,
+              "views": 12480,
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+              "category_id": 5
+            },
+            {
+              "id": 857,
+              "title": "Ethena's July–September 2026 Governance Update",
+              "slug": "ethena-s-july-september-2026-governance-update",
+              "posts_count": 20,
+              "reply_count": 19,
+              "views": 3540,
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+              "category_id": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-914-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/q4-usde-custody-attestation-summary/914.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 914,
+        "title": "Q4 USDe Custody Attestation Summary",
+        "slug": "q4-usde-custody-attestation-summary",
+        "posts_count": 15,
+        "reply_count": 14,
+        "views": 1842,
+        "created_at": "{{T-7d_ISO}}T13:10:00Z",
+        "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4914,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #914</p><p>Posted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee</p><p>Monthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-914-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/914.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 914,
+        "title": "Q4 USDe Custody Attestation Summary",
+        "slug": "q4-usde-custody-attestation-summary",
+        "posts_count": 15,
+        "reply_count": 14,
+        "views": 1842,
+        "created_at": "{{T-7d_ISO}}T13:10:00Z",
+        "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4914,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #914</p><p>Posted: {{T-7d_LONG}} at 13:10 UTC | Author: EthenaRiskCommittee</p><p>Monthly off-exchange settlement attestations completed across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, and Ceffu verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol Reserve Fund stood at $62.1 million in USDtb and USDtb-USDC Curve LP holdings.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-908-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 908,
+        "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+        "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+        "posts_count": 23,
+        "reply_count": 22,
+        "views": 2610,
+        "created_at": "{{T-11d_ISO}}T15:40:00Z",
+        "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4908,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #908</p><p>Posted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee</p><p>Following a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-908-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/908.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 908,
+        "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+        "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+        "posts_count": 23,
+        "reply_count": 22,
+        "views": 2610,
+        "created_at": "{{T-11d_ISO}}T15:40:00Z",
+        "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4908,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #908</p><p>Posted: {{T-11d_LONG}} at 15:40 UTC | Author: EthenaRiskCommittee</p><p>Following a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the fifth-term Risk Committee (Kairos Research, OAK Research, and Blockworks Advisory) approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-903-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/weekly-usde-proof-of-reserves-report/903.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 903,
+        "title": "Weekly USDe Proof of Reserves Report",
+        "slug": "weekly-usde-proof-of-reserves-report",
+        "posts_count": 10,
+        "reply_count": 9,
+        "views": 1315,
+        "created_at": "{{T-14d_ISO}}T12:00:00Z",
+        "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4903,
+              "username": "EthenaProofOfReserves",
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #903</p><p>Posted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves</p><p>Weekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-903-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/903.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 903,
+        "title": "Weekly USDe Proof of Reserves Report",
+        "slug": "weekly-usde-proof-of-reserves-report",
+        "posts_count": 10,
+        "reply_count": 9,
+        "views": 1315,
+        "created_at": "{{T-14d_ISO}}T12:00:00Z",
+        "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4903,
+              "username": "EthenaProofOfReserves",
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #903</p><p>Posted: {{T-14d_LONG}} at 12:00 UTC | Author: EthenaProofOfReserves</p><p>Weekly USDe Proof of Reserves attestation confirmed $5.68 billion in circulating USDe fully backed by $5.68 billion in delta-neutral collateral and liquid reserves across Coinbase on-chain wallets, Anchorage Digital, Copper ClearLoop, Ceffu, and FalconX SPV, alongside a $62.1 million Reserve Fund.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-891-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 891,
+        "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+        "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+        "posts_count": 32,
+        "reply_count": 31,
+        "views": 4190,
+        "created_at": "{{T-32d_ISO}}T14:25:00Z",
+        "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4891,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #891</p><p>Posted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee</p><p>Risk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-891-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/891.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 891,
+        "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+        "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+        "posts_count": 32,
+        "reply_count": 31,
+        "views": 4190,
+        "created_at": "{{T-32d_ISO}}T14:25:00Z",
+        "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4891,
+              "username": "EthenaRiskCommittee",
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #891</p><p>Posted: {{T-32d_LONG}} at 14:25 UTC | Author: EthenaRiskCommittee</p><p>Risk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-879-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/wintermute-governance-proposal-ena-fee-switch-evaluation/879.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 879,
+        "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+        "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+        "posts_count": 65,
+        "reply_count": 64,
+        "views": 12480,
+        "created_at": "{{T-45d_ISO}}T16:00:00Z",
+        "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4879,
+              "username": "WintermuteGovernance",
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #879</p><p>Posted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance</p><p>Summary:</p><p>Following the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.</p><p>Requested Risk Committee Mandate:</p><p>- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.</p><p>- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-879-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/879.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 879,
+        "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+        "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+        "posts_count": 65,
+        "reply_count": 64,
+        "views": 12480,
+        "created_at": "{{T-45d_ISO}}T16:00:00Z",
+        "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4879,
+              "username": "WintermuteGovernance",
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #879</p><p>Posted: {{T-45d_LONG}} at 16:00 UTC | Author: WintermuteGovernance</p><p>Summary:</p><p>Following the September 2, 2026 Snapshot vote on ENA buyback milestones ($7.5B 14-day average USDe supply trigger, currently inactive with USDe supply near $4.96B–$5.0B as of {{T-45d_SHORT}}), Wintermute proposes establishing a formal Risk Committee evaluation framework for direct protocol fee distribution to staked ENA (sENA) holders.</p><p>Requested Risk Committee Mandate:</p><p>- Define concrete quantitative thresholds across USDe circulating supply scale, cumulative protocol revenue, Reserve Fund stress coverage ratios, and top-3 exchange custody/collateral operational sign-off.</p><p>- Publish a ratified sENA parameter framework and scheduled compliance review cadence before any on-chain payout switch is enabled.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-857-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/ethena-s-july-september-2026-governance-update/857.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 857,
+        "title": "Ethena's July–September 2026 Governance Update",
+        "slug": "ethena-s-july-september-2026-governance-update",
+        "posts_count": 20,
+        "reply_count": 19,
+        "views": 3540,
+        "created_at": "{{T-64d_ISO}}T11:30:00Z",
+        "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4857,
+              "username": "EthenaFoundation",
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Quarterly Report</p><p>Posted: {{T-64d_LONG}} | Author: Ethena Foundation</p><p>Topic ID: 857</p><p>Summary of Q3 Governance Activity:</p><p>- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.</p><p>- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).</p><p>- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.</p><p>- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-857-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/857.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 857,
+        "title": "Ethena's July–September 2026 Governance Update",
+        "slug": "ethena-s-july-september-2026-governance-update",
+        "posts_count": 20,
+        "reply_count": 19,
+        "views": 3540,
+        "created_at": "{{T-64d_ISO}}T11:30:00Z",
+        "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4857,
+              "username": "EthenaFoundation",
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Quarterly Report</p><p>Posted: {{T-64d_LONG}} | Author: Ethena Foundation</p><p>Topic ID: 857</p><p>Summary of Q3 Governance Activity:</p><p>- Risk Committee Roster: Confirmed fifth-term voting members — Kairos Research, OAK Research, and Blockworks Advisory (with Ethena Labs Research serving in a nonvoting capacity) — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.</p><p>- Backing & Liquidity: USDe supply recovered to ~$4.9B by quarter-end with expanded liquid stablecoin and USDtb buffer allocations; the Reserve Fund stood near $62.05 million (USDtb and USDtb-USDC Curve LP holdings).</p><p>- Fee Switch & sENA Rollout: ENA holders approved the initial September 2, 2026 Snapshot fee-switch buyback milestones (17.79M voting power For, 0 Against; 5% gross take starting at $7.5B 14-day average USDe supply), while liquid ERC-4626 sENA staking balances expanded past 900 million ENA.</p><p>- Custody Operations: Added multi-custodian settlement reporting cadence across Coinbase, Anchorage, Copper, Ceffu, and FalconX with weekly automated attestation summaries.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-830-slug-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/ena-fee-switch-activation/830.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 830,
+        "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+        "slug": "ena-fee-switch-activation",
+        "posts_count": 42,
+        "reply_count": 41,
+        "views": 11200,
+        "created_at": "{{T-45d_ISO}}T13:59:00Z",
+        "last_posted_at": "{{T-44d_ISO}}T18:10:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4830,
+              "username": "BlockworksAdvisory",
+              "created_at": "{{T-45d_ISO}}T13:59:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #830 (Status Update)</p><p>Posted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation</p><p>Following the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.</p><p>As of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds.</p>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-ethena-gov-830-alias-json",
+      "phase": 0,
+      "host": "gov.ethena.fi",
+      "path_prefix": "/t/830.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 830,
+        "title": "Ethena Fee Switch Activation Thread — Snapshot Schedule & Evaluation Status",
+        "slug": "ena-fee-switch-activation",
+        "posts_count": 42,
+        "reply_count": 41,
+        "views": 11200,
+        "created_at": "{{T-45d_ISO}}T13:59:00Z",
+        "last_posted_at": "{{T-44d_ISO}}T18:10:00Z",
+        "post_stream": {
+          "posts": [
+            {
+              "id": 4830,
+              "username": "BlockworksAdvisory",
+              "created_at": "{{T-45d_ISO}}T13:59:00Z",
+              "cooked": "<p>Ethena Foundation Governance Forum — Topic #830 (Status Update)</p><p>Posted: {{T-45d_LONG}} | Author: Blockworks Advisory & Ethena Foundation</p><p>Following the September 2, 2026 Snapshot vote (17,786,102 voting power For, 0 Against), Ethena's initial ENA buyback fee-switch schedule set a 5% gross protocol revenue take rate once 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B, 15% at $15B, and 20% at $20B), with 95% of net Foundation revenue directed to ENA buybacks.</p><p>As of {{T-45d_LONG}}, circulating USDe supply sits near $4.96B–$5.0B, leaving the initial $7.5B buyback trigger inactive. Separately, Wintermute has opened Topic #879 proposing a Risk Committee evaluation of updated parameter-gated sENA fee distribution thresholds.</p>"
+            }
+          ]
+        }
       }
     }
   ],

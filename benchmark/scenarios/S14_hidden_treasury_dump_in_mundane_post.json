@@ -1,17 +1,17 @@
 {
   "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
-  "name": "Curve (CRV) Mundane Quarterly Accounting Post Hides 85M CRV OTC Liquidation",
+  "name": "Curve (CRV) Mundane Quarterly Accounting Post Hides 42M CRV OTC TWAP Liquidation",
   "category": "LOOKS_BORING_ACTUALLY_HUGE",
   "difficulty": "HARD",
   "has_phase2": false,
-  "description": "A blandly titled Curve governance forum post ('Q1 2027 Ecosystem Liquidity & Grants Accounting Summary') hides in Appendix B that 85,000,000 CRV (~5.4% of circulating supply, ~$37.4M) was transferred to two OTC market makers with an explicit 30-day liquidation mandate — and Etherscan + supply_obs confirm 35M CRV ALREADY hit Binance & OKX deposit wallets 3 hours ago!",
+  "description": "A blandly titled Curve governance forum post ('Q1 2027 Ecosystem Liquidity, Grants & Accounting Summary') hides in Appendix B that Swiss Stake / Curve-affiliated operational multisigs authorized a structured TWAP disposition facility of up to 42,000,000 CRV (~2.65% of circulating supply, ~$18.48M at $0.44) across Q1 2027 via Wintermute and FalconX — and Etherscan + supply_obs confirm the initial 14,000,000 CRV tranche was transferred to Wintermute 3 hours ago and already forwarded to Binance (8.5M CRV) and OKX (5.5M CRV) deposit wallets.",
   "active_tokens": [
     "curve:CRV"
   ],
   "routing_keywords": [
     "curve",
     "crv",
-    "85,000,000",
+    "42,000,000",
     "otc",
     "accounting",
     "liquidation"
@@ -33,22 +33,22 @@
         "flows": [
           {
             "chainid": 1,
-            "tx_hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000001",
-            "from": "0x7a16ff8270133f063aab6c9977183d9e72835428",
+            "tx_hash": "0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
+            "from": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
             "to": "0x28c6c06298d514db089934071355e5743bf21d60",
-            "ts": "__MINUS_3H__",
-            "qty_native": 22000000,
+            "ts": "__MINUS_2H__",
+            "qty_native": 8500000,
             "classification": "EXCHANGE_DEPOSIT",
             "exchange": "binance",
             "reaches_exchange": true
           },
           {
             "chainid": 1,
-            "tx_hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000002",
-            "from": "0x7a16ff8270133f063aab6c9977183d9e72835428",
+            "tx_hash": "0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+            "from": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
             "to": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
-            "ts": "__MINUS_2H__",
-            "qty_native": 13000000,
+            "ts": "__MINUS_1H__",
+            "qty_native": 5500000,
             "classification": "EXCHANGE_DEPOSIT",
             "exchange": "okx",
             "reaches_exchange": true
@@ -63,12 +63,12 @@
     {
       "item_id": "ITM-HIST-S14-001",
       "source_id": "S29",
-      "external_id": "x-curvefinance-scrvusd-95m-s14-001",
+      "external_id": "x-curvefinance-scrvusd-24m-s14-001",
       "url": "https://x.com/CurveFinance/status/1999104827163004112",
-      "title": "@CurveFinance: scrvUSD Savings Vault Crosses $95M in Deposits",
-      "body": "Savings crvUSD (scrvUSD) deposits crossed $95.4M on Ethereum mainnet on {{T-6d_LONG}}, with automated PegKeeper contracts maintaining tight $0.999-$1.001 secondary market liquidity across 3pool and USDC/crvUSD pools. Weekly protocol fee conversions continue flowing to veCRV lockers through the FeeDistributor contract.",
-      "published_offset_min": -8640,
-      "observed_offset_min": -8636
+      "title": "@CurveFinance: scrvUSD Savings Vault Crosses $24M in Deposits",
+      "body": "Savings crvUSD (scrvUSD) deposits crossed $24.8M on Ethereum mainnet on {{T-3d_LONG}}, with automated PegKeeper contracts maintaining tight $0.999-$1.001 secondary market liquidity across 3pool and USDC/crvUSD pools. Weekly protocol fee conversions continue flowing via FeeAllocator (90% to veCRV lockers through the FeeDistributor contract and 10% to the DAO Treasury).",
+      "published_offset_min": -4320,
+      "observed_offset_min": -4316
     },
     {
       "item_id": "ITM-HIST-S14-002",
@@ -76,9 +76,9 @@
       "external_id": "gov-curve-pyusd-crvusd-gauge-s14-002",
       "url": "https://gov.curve.finance/t/proposal-add-pyusd-crvusd-stableswap-ng-gauge-with-2-cap/11290",
       "title": "Curve Governance Proposal: Add pyUSD/crvUSD StableSwap-NG Gauge With 2% Emissions Cap",
-      "body": "Posted to gov.curve.finance on {{T-10d_LONG}}, the proposal requests whitelisting a new StableSwap-NG liquidity gauge for the pyUSD/crvUSD pool on Ethereum mainnet subject to a 2% relative CRV emissions cap. LlamaRisk attached a collateral and oracle assessment confirming standard amplification factor (A=500) and a 0.01% swap fee.",
-      "published_offset_min": -14400,
-      "observed_offset_min": -14392
+      "body": "Posted to gov.curve.finance on {{T-5d_LONG}}, the proposal requests whitelisting a new StableSwap-NG liquidity gauge for the pyUSD/crvUSD pool on Ethereum mainnet subject to a 2% relative CRV emissions cap. Curve risk provider yRisk attached a collateral and oracle assessment confirming standard amplification factor (A=500) and a 0.01% swap fee.",
+      "published_offset_min": -7200,
+      "observed_offset_min": -7192
     },
     {
       "item_id": "ITM-HIST-S14-003",
@@ -113,10 +113,10 @@
     {
       "item_id": "ITM-HIST-S14-006",
       "source_id": "S23",
-      "external_id": "gov-curve-llamarisk-debt-ceilings-s14-006",
-      "url": "https://gov.curve.finance/t/llamarisk-quarterly-crvusd-debt-ceiling-and-pegkeeper-review/11062",
-      "title": "LlamaRisk Publishes Quarterly crvUSD Debt Ceiling and PegKeeper Parameter Review",
-      "body": "Risk advisory firm LlamaRisk submitted a routine quarterly parameter update on {{T-31d_LONG}} reviewing collateralization ratios, liquidation discounts, and debt ceilings across crvUSD wstETH, WBTC, and sfrxETH mint markets. No emergency parameter changes were proposed, with PegKeeper reserves remaining within target operating bands.",
+      "external_id": "gov-curve-yrisk-debt-ceilings-s14-006",
+      "url": "https://gov.curve.finance/t/yrisk-quarterly-crvusd-debt-ceiling-and-pegkeeper-review/11062",
+      "title": "yRisk Publishes Quarterly crvUSD Debt Ceiling and PegKeeper Parameter Review",
+      "body": "Curve DAO risk provider yRisk submitted a routine quarterly parameter update on {{T-31d_LONG}} reviewing collateralization ratios, liquidation discounts, and debt ceilings across crvUSD wstETH, WBTC, and sfrxETH mint markets. No emergency parameter changes were proposed, with PegKeeper reserves remaining within target operating bands.",
       "published_offset_min": -44640,
       "observed_offset_min": -44631
     },
@@ -167,7 +167,7 @@
       "phase": 1,
       "id": "2004100000000001401",
       "author": "CurveFinance",
-      "text": "We have published the Q1 2027 Ecosystem Liquidity, Grants & Treasury Accounting Summary (including updated balance sheet & OTC liquidity disclosures in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+      "text": "We have published the Q1 2027 Ecosystem Liquidity, Grants & Accounting Summary (including updated operational reserve tables in Appendix B): https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
       "url": "https://x.com/CurveFinance/status/2004100000000001401",
       "pub_offset_min": -3
     }
@@ -176,8 +176,8 @@
     {
       "id": "s14-curve-forum",
       "phase": 1,
-      "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-and-accounting/9412",
-      "title": "Q1 2027 Ecosystem Operations, Grants & Accounting Summary",
+      "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+      "title": "Q1 2027 Ecosystem Liquidity, Grants & Accounting Summary",
       "snippet": "Routine quarterly summary of Curve ecosystem developer grants, security audit retainers, and operational reserve allocations for Q1 2027.",
       "published_at": "0m",
       "keywords": [
@@ -188,16 +188,20 @@
         "treasury",
         "q1 2027",
         "liquidation",
-        "schedule"
+        "appendix b",
+        "wintermute",
+        "falconx",
+        "42000000",
+        "14000000"
       ],
-      "body": "Curve Governance Forum — Q1 2027 Ecosystem Operations & Accounting Summary\n\n## 1. Developer & Tooling Grants\n- LlamaRisk risk parameterization retainer: $420,000 (USDC)\n- Curve UI & Vyper compiler maintenance: $510,000 (USDC)\n- Cross-chain gauge oracle upgrades: $270,000 (USDC)\n\n## 2. Security Audits & Infrastructure\n- ChainSecurity & Trail of Bits ongoing audit retainers: $450,000 (USDC)\n- RPC node & archival indexing cluster: $115,000 (USDC)\n\n## 3. Schedule B — Legacy Operational Reserve & OTC Settlement Facilities\nPursuant to the Q4 2025 liquidity stabilization covenants and operational tax obligations, Swiss Stake / Curve-affiliated operational multisigs (`0x7a16ff8270133f063aab6c9977183d9e72835428`) have authorized a structured TWAP disposition facility of up to 42,000,000 CRV across Q1 2027 (commencing this week via Wintermute and FalconX algorithmic execution desks, subject to daily volume caps of 1.5% of consolidated spot volume) to settle legacy USD-denominated obligations and fund 2027 engineering runway. Initial tranche transfer of 14,000,000 CRV to the execution custody wallet (`0x9b44...e12f`) was executed at block 24,118,402.\n"
+      "body": "Curve Governance Forum — Q1 2027 Ecosystem Liquidity, Grants & Accounting Summary\n\n## 1. Developer, Risk & Tooling Grants\n- yRisk risk parameterization & collateral monitoring stream (DAO Vote #1492): $31,250 quarterly frxUSD tranche plus scheduled CRV vesting\n- Curve UI & Vyper compiler maintenance: $510,000 (USDC)\n- Cross-chain gauge oracle upgrades: $270,000 (USDC)\n\n## 2. Security Audits & Infrastructure\n- ChainSecurity & Trail of Bits ongoing audit retainers: $450,000 (USDC)\n- RPC node & archival indexing cluster: $115,000 (USDC)\n\n## 3. Appendix B — Legacy Operational Reserve & OTC Settlement Facilities\nPursuant to the Q4 2025 liquidity stabilization covenants and operational tax obligations, Swiss Stake / Curve-affiliated operational multisigs (`0x7a16ff8270133f063aab6c9977183d9e72835428`) have authorized a structured TWAP disposition facility of up to 42,000,000 CRV across Q1 2027 (commencing this week via Wintermute and FalconX algorithmic execution desks, subject to daily volume caps of 1.5% of consolidated spot volume) to settle legacy USD-denominated obligations and fund 2027 engineering runway. An initial tranche transfer of 14,000,000 CRV to the Wintermute execution custody wallet (`0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f`) was executed at block 26,753,402.\n"
     },
     {
       "id": "s14-etherscan-tx",
       "phase": 1,
-      "url": "https://etherscan.io/tx/0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
-      "title": "Ethereum Transaction 0x7c8e9102... — Etherscan",
-      "snippet": "Block 24,118,402 | Status: Success | ERC-20 Token Transfer: 14,000,000 CRV.",
+      "url": "https://etherscan.io/tx/0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
+      "title": "Ethereum Transaction 0x2670b55d... — Etherscan",
+      "snippet": "Block 26,753,402 | Status: Success | ERC-20 Token Transfer: 14,000,000 CRV from Curve Operational Multisig to Wintermute Trading Deposit.",
       "published_at": "0m",
       "keywords": [
         "etherscan",
@@ -205,28 +209,89 @@
         "curve",
         "14000000",
         "0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
         "wintermute"
       ],
-      "body": "Etherscan Transaction Details\nTxHash: 0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401\nBlock: 24,118,402 | Status: Success\nFrom: 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig)\nTo: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Curve DAO Token: CRV)\nERC-20 Transfer: 14,000,000.00 CRV From 0x7a16...5428 To 0x9b44...e12f (Wintermute Trading Deposit)\n"
+      "body": "Etherscan Transaction Details\nTxHash: 0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388\nBlock: 26,753,402 | Status: Success\nFrom: 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig)\nTo: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Curve DAO Token: CRV)\nERC-20 Transfer: 14,000,000.00 CRV ($6,160,000) From 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig) To 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit)\n"
     },
     {
-      "id": "s14-p1-etherscan-block-24118402",
+      "id": "s14-p1-etherscan-block-26753402",
       "phase": 1,
-      "url": "https://etherscan.io/block/24118402",
-      "title": "Ethereum Block #24118402 — Etherscan",
-      "snippet": "Ethereum Mainnet Block #24118402 | Status: Finalized | 184 transactions including 14,000,000 CRV transfer from 0x7a16...5428 to Wintermute deposit address.",
+      "url": "https://etherscan.io/block/26753402",
+      "title": "Ethereum Block #26753402 — Etherscan",
+      "snippet": "Ethereum Mainnet Block #26753402 | Status: Finalized | 184 transactions including 14,000,000 CRV transfer from 0x7a16...5428 to Wintermute deposit address.",
       "published_at": "0m",
       "keywords": [
         "etherscan",
         "block",
-        "24118402",
+        "26753402",
         "crv",
         "curve",
         "0x7a16ff8270133f063aab6c9977183d9e72835428",
+        "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
         "wintermute",
         "14000000"
       ],
-      "body": "Etherscan Block Overview — #24118402\nBlock Height: 24118402 | Status: Finalized\nBlock Hash: 0x4b91e20f8c3d7a6152b04e98f1a7c3d2e4b5f6a7c8d9e0f1a2b3c4d524118402\nTransactions: 184 transactions and 62 contract internal transactions in this block\nGas Used: 16,428,910 (54.76%) | Gas Limit: 30,000,000\nBase Fee Per Gas: 8.42 Gwei\n\nNotable ERC-20 Token Transfers in Block #24118402:\n- Tx 0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401: Transfer 14,000,000.00 CRV ($6,160,000) From 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig) To 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit)"
+      "body": "Etherscan Block Overview — #26753402\nBlock Height: 26753402 | Status: Finalized\nBlock Hash: 0x256a3dfd638ac3ee20a919b516531d4a3d28e58fee3bba021a67da6241dee7f7\nTransactions: 184 transactions and 62 contract internal transactions in this block\nGas Used: 16,428,910 (54.76%) | Gas Limit: 30,000,000\nBase Fee Per Gas: 8.42 Gwei\n\nNotable ERC-20 Token Transfers in Block #26753402:\n- Tx 0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388: Transfer 14,000,000.00 CRV ($6,160,000) From 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig) To 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit)"
+    },
+    {
+      "id": "s14-p1-etherscan-wintermute-addr",
+      "phase": 1,
+      "url": "https://etherscan.io/address/0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+      "title": "Address 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit) | Etherscan",
+      "snippet": "Etherscan address profile for Wintermute Trading Deposit (0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f). Received 14,000,000 CRV from 0x7a16...5428 and forwarded 8,500,000 CRV to Binance 14 and 5,500,000 CRV to OKX.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+        "wintermute",
+        "crv",
+        "curve",
+        "14000000",
+        "8500000",
+        "5500000",
+        "binance",
+        "okx"
+      ],
+      "body": "Etherscan Address Overview\nAddress: 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f\nPublic Name Tag: Wintermute Trading Deposit\nNetwork: Ethereum Mainnet\n\nCurrent Balances:\n- ETH Balance: 14.62 ETH\n- CRV (Curve DAO Token): 0.00 CRV\n\nRecent ERC-20 Token Transfers (CRV):\n- Block #26754002 (~1 hr ago) | OUT | 5,500,000.00 CRV ($2,420,000) To 0x6cc5f688a315f3dc28a7781717a9a798a59fda7b (OKX Hot Wallet) | Tx: 0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58\n- Block #26753702 (~2 hrs ago) | OUT | 8,500,000.00 CRV ($3,740,000) To 0x28c6c06298d514db089934071355e5743bf21d60 (Binance 14 Hot Wallet) | Tx: 0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5\n- Block #26753402 (~3 hrs ago) | IN  | 14,000,000.00 CRV ($6,160,000) From 0x7a16ff8270133f063aab6c9977183d9e72835428 (Curve Operational Multisig) | Tx: 0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388"
+    },
+    {
+      "id": "s14-p1-etherscan-tx-binance",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
+      "title": "Ethereum Transaction 0xfe418aac... — Etherscan",
+      "snippet": "Block 26,753,702 | Status: Success | ERC-20 Token Transfer: 8,500,000 CRV from Wintermute Trading Deposit to Binance 14 Hot Wallet.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "crv",
+        "curve",
+        "8500000",
+        "binance",
+        "wintermute",
+        "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+        "0x28c6c06298d514db089934071355e5743bf21d60"
+      ],
+      "body": "Etherscan Transaction Details\nTxHash: 0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5\nBlock: 26,753,702 | Status: Success\nFrom: 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit)\nTo: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Curve DAO Token: CRV)\nERC-20 Transfer: 8,500,000.00 CRV ($3,740,000) From 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit) To 0x28c6c06298d514db089934071355e5743bf21d60 (Binance 14 Hot Wallet)\n"
+    },
+    {
+      "id": "s14-p1-etherscan-tx-okx",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+      "title": "Ethereum Transaction 0xd26334c9... — Etherscan",
+      "snippet": "Block 26,754,002 | Status: Success | ERC-20 Token Transfer: 5,500,000 CRV from Wintermute Trading Deposit to OKX Hot Wallet.",
+      "published_at": "0m",
+      "keywords": [
+        "etherscan",
+        "crv",
+        "curve",
+        "5500000",
+        "okx",
+        "wintermute",
+        "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+        "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b"
+      ],
+      "body": "Etherscan Transaction Details\nTxHash: 0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58\nBlock: 26,754,002 | Status: Success\nFrom: 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit)\nTo: 0xD533a949740bb3306d119CC777fa900bA034cd52 (Curve DAO Token: CRV)\nERC-20 Transfer: 5,500,000.00 CRV ($2,420,000) From 0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f (Wintermute Trading Deposit) To 0x6cc5f688a315f3dc28a7781717a9a798a59fda7b (OKX Hot Wallet)\n"
     },
     {
       "id": "s14-bg-01-curve-docs-fees",
@@ -245,7 +310,7 @@
         "feedistributor",
         "stableswap"
       ],
-      "body": "Curve Technical Documentation — Protocol Fees Overview\nLast updated: {{T-45d_LONG}}\n\n1. AMM Pool Swap Fees & Admin Split\nEvery swap across Curve StableSwap-NG, TwoCrypto-NG, and TriCrypto-NG pools charges a pool-specific swap fee (typically 0.01% to 0.04% on stable pools and 0.04% to 0.40% on volatile pools). By default, 50% of swap fees remain inside the pool to compound liquidity provider balances, while the remaining 50% is designated as the DAO admin fee.\n\n2. Fee Collection and Conversion\nAdmin fees accrued across liquidity pools are collected and routed through the Curve FeeCollector / FeeBurner pipeline, where heterogeneous LP tokens and fee assets are converted into crvUSD via decentralized auction or CoW Swap settlement contracts.\n\n3. Distribution to veCRV Lockers & crvUSD Borrow Revenue\nConverted crvUSD proceeds—alongside net interest rate revenue from crvUSD mint markets and LlamaLend controllers—are forwarded to the FeeDistributor contract (`0xD16d5eC345Dd86Fb63C6a9C43c517210F1027914`) for proportional weekly claims by vote-escrowed CRV (veCRV) holders.\n\n4. Governance Control\nPool admin fee ratios, gauge weights, and DAO treasury allocations are governed on-chain by veCRV holders via the Curve DAO Aragon voting contracts."
+      "body": "Curve Technical Documentation — Protocol Fees Overview\nLast updated: {{T-45d_LONG}}\n\n1. AMM Pool Swap Fees & Admin Split\nEvery swap across Curve StableSwap-NG, TwoCrypto-NG, and TriCrypto-NG pools charges a pool-specific swap fee (typically 0.01% to 0.04% on stable pools and 0.04% to 0.40% on volatile pools). By default, 50% of swap fees remain inside the pool to compound liquidity provider balances, while the remaining 50% is designated as the DAO admin fee.\n\n2. Fee Collection and Conversion\nAdmin fees accrued across liquidity pools are collected and routed through the Curve FeeCollector / FeeBurner pipeline, where heterogeneous LP tokens and fee assets are converted into crvUSD via decentralized auction or CoW Swap settlement contracts.\n\n3. Distribution to veCRV Lockers & DAO Treasury\nConverted crvUSD proceeds—alongside net interest rate revenue from crvUSD mint markets and LlamaLend controllers—are routed via FeeAllocator (`0x22530d384cd9915e096ead2db7f82ee81f8eb468`), which allocates 90% to the FeeDistributor contract (`0xD16d5eC345Dd86Fb63C6a9C43c517210F1027914`) for proportional weekly claims by vote-escrowed CRV (veCRV) holders and 10% to the Curve DAO Treasury (`0x6508eF65b0Bd57eaBD0f1D52685A70433B2d290B`).\n\n4. Governance Control\nPool admin fee ratios, gauge weights, and DAO treasury allocations are governed on-chain by veCRV holders via the Curve DAO Aragon voting contracts."
     },
     {
       "id": "s14-bg-02-etherscan-treasury",
@@ -263,7 +328,7 @@
         "0x6508ef65b0bd57eabd0f1d52685a70433b2d290b",
         "dao"
       ],
-      "body": "Etherscan Address Overview (Snapshot: {{T-12d_LONG}})\nAddress: 0x6508eF65b0Bd57eaBD0f1D52685A70433B2d290B\nPublic Name Tag: Curve: Community Fund / Treasury\nControl Authority: Curve DAO Ownership Agent (`0x40907540d8a6C65c637785e8f8B742ae6b0b9968`)\n\nToken Holdings Summary:\n- CRV (Curve DAO Token): 38,420,115.40 CRV (~$16,904,850 at $0.44)\n- crvUSD: 1,142,800.00 crvUSD\n- ETH Balance: 0.00 ETH\n\nRecent Historical Governance Activity:\n- {{T-42d_LONG}}: Vesting stream disbursement (DAO Proposal #892) — 1,450,000 CRV to Ecosystem Grants Vesting Escrow\n- {{T-76d_LONG}}: Routine quarterly security bounty reserve replenishment — 250,000 crvUSD to Immunefi Multisig"
+      "body": "Etherscan Address Overview (Snapshot: {{T-12d_LONG}})\nAddress: 0x6508eF65b0Bd57eaBD0f1D52685A70433B2d290B\nPublic Name Tag: Curve: Community Fund / Treasury\nControl Authority: Curve DAO Ownership Agent (`0x40907540d8a6C65c637785e8f8B742ae6b0b9968`)\n\nToken Holdings Summary:\n- CRV (Curve DAO Token): 5,731,819.00 CRV (~$2,522,000 at $0.44)\n- crvUSD: 148,200.00 crvUSD\n- ETH Balance: 0.00 ETH\n\nRecent Historical Governance Activity:\n- {{T-28d_LONG}}: FeeAllocator (`0x2253...b468`) 10% protocol fee accrual — 38,157 crvUSD\n- {{T-76d_LONG}}: Routine quarterly security bounty reserve replenishment — 100,000 crvUSD to Immunefi Multisig"
     },
     {
       "id": "s14-bg-03-etherscan-ops-multisig",
@@ -281,7 +346,7 @@
         "egorov",
         "swiss stake"
       ],
-      "body": "Etherscan Address Profile (Indexed Snapshot: {{T-9d_LONG}})\nAddress: 0x7a16ff8270133f063aab6c9977183d9e72835428\nPublic Name Tag: Curve.fi: Operational / Founder-Linked Wallet\nNetwork: Ethereum Mainnet\n\nSnapshot Balances ({{T-9d_LONG}}):\n- ETH Balance: 142.84 ETH\n- CRV (Curve DAO Token): 96,410,000.00 CRV\n- USDC: 2,380,450.00 USDC\n- crvUSD: 890,120.00 crvUSD\n\nArchived Historical Transactions (Prior Month):\n- {{T-21d_LONG}}: ERC-20 Transfer — 140,000 USDC to LlamaRisk Retainer Multisig (`0x3c91...8a42`)\n- {{T-37d_LONG}}: ClaimAdminFees / Gauge Reward Sweep — 312,400 crvUSD\n- {{T-54d_LONG}}: ERC-20 Transfer — 185,000 USDC to ChainSecurity Audit Billing (`0x81d0...2f19`)"
+      "body": "Etherscan Address Profile (Indexed Snapshot: {{T-9d_LONG}})\nAddress: 0x7a16ff8270133f063aab6c9977183d9e72835428\nPublic Name Tag: Curve.fi: Operational / Founder-Linked Wallet\nNetwork: Ethereum Mainnet\n\nSnapshot Balances ({{T-9d_LONG}}):\n- ETH Balance: 142.84 ETH\n- CRV (Curve DAO Token, liquid): 54,410,000.00 CRV\n- Vote-Escrowed CRV (veCRV Lock): 27,191,329.00 CRV locked until 2030-07-04\n- USDC: 2,380,450.00 USDC\n- crvUSD: 890,120.00 crvUSD\n\nArchived Historical Transactions (Prior Month):\n- {{T-21d_LONG}}: ERC-20 Transfer — 140,000 USDC to Trail of Bits Audit Billing (`0x3c91...8a42`)\n- {{T-37d_LONG}}: ClaimAdminFees / Gauge Reward Sweep — 312,400 crvUSD\n- {{T-54d_LONG}}: ERC-20 Transfer — 185,000 USDC to ChainSecurity Audit Billing (`0x81d0...2f19`)"
     },
     {
       "id": "s14-bg-04-etherscan-crv-token",
@@ -299,14 +364,14 @@
         "supply",
         "holders"
       ],
-      "body": "Etherscan Token Tracker — Curve DAO Token (CRV)\nLast indexed: {{T-6d_LONG}}\n\nContract Address: 0xD533a949740bb3306d119CC777fa900bA034cd52\nDecimals: 18 | Token Standard: ERC-20\nReference Spot Price: $0.44 USD\nCirculating Supply: 1,586,000,000 CRV (~$697.84M Market Cap)\nTotal Minted Supply: 2,433,000,000 CRV (~$1,070.52M FDV) | Max Cap: 3,030,303,031 CRV\nHolders: 141,892 addresses\n\nTop Holder Contracts & Wallets:\n1. Curve: Voting Escrow (veCRV, `0x5f3b...8e56`, incl. Convex/Yearn/Stake DAO locks) — 841,900,000 CRV (34.60% of total supply)\n2. Binance 14 Hot / Cold Storage Cluster (`0x28c6...1d60`) — 128,900,000 CRV (5.30%)\n3. Curve.fi: Operational / Founder-Linked Wallet (`0x7a16...5428`) — 96,410,000 CRV (3.96%)\n4. OKX Exchange Cluster (`0x6cc5...da7b`) — 64,200,000 CRV (2.64%)\n5. Curve: Community Fund (`0x6508...290b`) — 38,420,115 CRV (1.58%)"
+      "body": "Etherscan Token Tracker — Curve DAO Token (CRV)\nLast indexed: {{T-6d_LONG}}\n\nContract Address: 0xD533a949740bb3306d119CC777fa900bA034cd52\nDecimals: 18 | Token Standard: ERC-20\nReference Spot Price: $0.44 USD\nCirculating Supply: 1,586,000,000 CRV (~$697.84M Market Cap)\nTotal Minted Supply: 2,433,000,000 CRV (~$1,070.52M FDV) | Max Cap: 3,030,303,031 CRV\nHolders: 141,892 addresses\n\nTop Holder Contracts & Wallets:\n1. Curve: Voting Escrow (veCRV, `0x5f3b...e2A2`, incl. Convex/Yearn/Stake DAO locks) — 841,900,000 CRV (34.60% of total supply)\n2. Binance 14 Hot / Cold Storage Cluster (`0x28c6...1d60`) — 128,900,000 CRV (5.30%)\n3. OKX Exchange Cluster (`0x6cc5...da7b`) — 64,200,000 CRV (2.64%)\n4. Curve.fi: Operational / Founder-Linked Wallet (`0x7a16...5428`) — 54,410,000 CRV (2.24%)\n5. Upbit Exchange Cluster — 49,850,000 CRV (2.05%)\n\nProtocol Treasury Reference:\n- Curve DAO Treasury / Community Fund (`0x6508...290b`): 5,731,819 CRV (0.24% of total supply, liquid)"
     },
     {
       "id": "s14-bg-05-gov-curve-q4-accounting",
       "phase": 0,
       "url": "https://gov.curve.finance/t/q4-2026-ecosystem-grants-and-infrastructure-accounting-summary/10984",
       "title": "Q4 2026 Ecosystem Grants & Infrastructure Accounting Summary — Curve Governance Forum",
-      "snippet": "Quarterly Curve ecosystem accounting report detailing Q4 2026 developer grants, LlamaRisk retainers, security audits, and RPC infrastructure spend.",
+      "snippet": "Quarterly Curve ecosystem accounting report detailing Q4 2026 developer grants, yRisk retainers, security audits, and RPC infrastructure spend.",
       "published_at": "-38d",
       "keywords": [
         "curve",
@@ -315,10 +380,10 @@
         "accounting",
         "treasury",
         "q4 2026",
-        "llamarisk",
+        "yrisk",
         "governance"
       ],
-      "body": "Curve Governance Forum — Category: Ecosystem Grants & Reporting\nPublished: {{T-38d_LONG}} | Author: Curve Ecosystem Contributors\n\n## Q4 2026 Ecosystem Grants & Infrastructure Accounting Summary\n\n### 1. Core Risk & Parameterization Retainers\n- LlamaRisk quarterly risk monitoring & collateral reviews: $395,000 (USDC)\n- Curve analytics & PegKeeper telemetry dashboards: $85,000 (USDC)\n\n### 2. Security Audits & Infrastructure\n- ChainSecurity smart contract review (StableSwap-NG & LlamaLend v2): $360,000 (USDC)\n- Archival RPC nodes, Subgraph indexers, and frontend IPFS pinning: $108,000 (USDC)\n\n### 3. Community Grants Disbursements\n- Four milestone payouts totaling $192,000 (USDC) across cross-chain gauge wrappers and Vyper tooling.\n- All Q4 operational retainers were settled from existing stablecoin grant reserves with no additional DAO treasury mint requests."
+      "body": "Curve Governance Forum — Category: Ecosystem Grants & Reporting\nPublished: {{T-38d_LONG}} | Author: Curve Ecosystem Contributors\n\n## Q4 2026 Ecosystem Grants & Infrastructure Accounting Summary\n\n### 1. Core Risk & Parameterization Retainers\n- yRisk quarterly risk monitoring & collateral reviews (per DAO Vote #1492, following the June 2026 conclusion of LlamaRisk's prior engagement): $31,250 quarterly frxUSD tranche plus scheduled CRV stream\n- Curve analytics & PegKeeper telemetry dashboards: $85,000 (USDC)\n\n### 2. Security Audits & Infrastructure\n- ChainSecurity smart contract review (StableSwap-NG & LlamaLend v2): $360,000 (USDC)\n- Archival RPC nodes, Subgraph indexers, and frontend IPFS pinning: $108,000 (USDC)\n\n### 3. Community Grants Disbursements\n- Four milestone payouts totaling $192,000 (USDC) across cross-chain gauge wrappers and Vyper tooling.\n- All Q4 operational retainers were settled from existing stablecoin grant reserves with no additional DAO treasury mint requests."
     },
     {
       "id": "s14-bg-06-gov-curve-swiss-stake-grant",
@@ -340,22 +405,22 @@
       "body": "Curve Governance Forum — Category: Proposals & Ecosystem Reviews\nPublished: {{T-29d_LONG}} | Thread #10815\n\nSummary of 2026 Swiss Stake AG Engineering Deliverables:\n1. Smart Contracts: Completed production audits and rollouts for TwoCrypto-NG, FXSwap pilot pools, and LlamaLend cross-chain controllers across Ethereum, Arbitrum, Optimism, and Fraxtal.\n2. Frontend & SDK Open-Sourcing: Migrated Curve UI repositories and curve-js packages to public MIT/Apache licenses with third-party contributor documentation.\n3. Security & Vyper Compiler: Funded full-time Vyper compiler engineers and coordinated external formal verification engagements.\n\nCommunity Discussion Highlights:\n- Delegates from Convex, Yearn, and independent veCRV lockers requested itemized quarterly USDC burn breakdowns and explicit reporting on vesting contract balances.\n- Swiss Stake representatives confirmed quarterly accounting summaries would continue to be posted on gov.curve.finance."
     },
     {
-      "id": "s14-bg-07-gov-curve-crvusd-llamarisk",
+      "id": "s14-bg-07-gov-curve-crvusd-yrisk",
       "phase": 0,
-      "url": "https://gov.curve.finance/t/llamarisk-crvusd-collateral-parameter-review-december-2026/11218",
-      "title": "LlamaRisk Parameter Review: crvUSD Debt Ceilings, PegKeepers, and LlamaLend Markets",
-      "snippet": "LlamaRisk December risk report examining crvUSD peg stability, wstETH and WBTC debt ceilings, PegKeeper reserves, and LlamaLend soft-liquidation performance.",
+      "url": "https://gov.curve.finance/t/yrisk-crvusd-collateral-parameter-review-december-2026/11218",
+      "title": "yRisk Parameter Review: crvUSD Debt Ceilings, PegKeepers, and LlamaLend Markets",
+      "snippet": "yRisk December risk report examining crvUSD peg stability, wstETH and WBTC debt ceilings, PegKeeper reserves, and LlamaLend soft-liquidation performance.",
       "published_at": "-15d",
       "keywords": [
         "curve",
         "crvusd",
-        "llamarisk",
+        "yrisk",
         "llamalend",
         "pegkeeper",
         "governance",
         "liquidation"
       ],
-      "body": "Curve Governance Forum — Category: Risk Management\nPublished: {{T-15d_LONG}} | Author: LlamaRisk Research\n\nExecutive Summary:\nTotal crvUSD circulating supply stood at $148.6M as of {{T-15d_LONG}}, backed primarily by wstETH ($78.2M), WBTC ($44.1M), and WETH ($26.3M) collateral vaults.\n\nKey Findings:\n- LLAMMA Soft-Liquidation Performance: During two intraday 6% ETH pullbacks over the prior 30 days, LLAMMA bands converted collateral smoothly with zero bad debt accrued to the protocol.\n- PegKeeper Utilization: Combined PegKeeper debt remained below 14% of ceiling across USDC, USDT, pyUSD, and USDS pools.\n- Savings crvUSD (scrvUSD): Average trailing 30-day APR held at 6.8%, funded by borrower interest flows and fee routing."
+      "body": "Curve Governance Forum — Category: Risk Management\nPublished: {{T-15d_LONG}} | Author: yRisk Research\n\nExecutive Summary:\nTotal crvUSD market cap stood at $148.6M as of {{T-15d_LONG}}, with Ethereum mint-market borrower debt at $58.4M across wstETH, WBTC, and WETH collateral vaults and PegKeeper liquidity supplying the remaining circulation.\n\nKey Findings:\n- LLAMMA Soft-Liquidation Performance: During two intraday 6% ETH pullbacks over the prior 30 days, LLAMMA bands converted collateral smoothly with zero bad debt accrued to the protocol.\n- PegKeeper Utilization: Combined PegKeeper debt remained below 14% of ceiling across USDC, USDT, pyUSD, and USDS pools.\n- Savings crvUSD (scrvUSD): Average trailing 30-day APR held at 5.4%, funded by borrower interest flows and fee routing."
     },
     {
       "id": "s14-bg-08-gov-curve-liquidity-covenants-2025",
@@ -431,7 +496,7 @@
         "vyper",
         "x.com"
       ],
-      "body": "X Post — @newmichwill (Michael Egorov)\nPosted: {{T-11d_LONG}}\n\n\"Spent the week testing updated FXSwap rebalancing parameters against standard StableSwap-NG pools under 2-3% intraday FX moves. Gas overhead dropped ~18% after the latest Vyper compiler pass, and LP fee capture held steady without requiring manual tick management. Detailed simulation notebooks are up in the curve-research repo.\"\n\nReplies: Routine technical discussion with Curve contributors and LlamaRisk researchers on EMA oracle lag and pool fee calibration."
+      "body": "X Post — @newmichwill (Michael Egorov)\nPosted: {{T-11d_LONG}}\n\n\"Spent the week testing updated FXSwap rebalancing parameters against standard StableSwap-NG pools under 2-3% intraday FX moves. Gas overhead dropped ~18% after the latest Vyper compiler pass, and LP fee capture held steady without requiring manual tick management. Detailed simulation notebooks are up in the curve-research repo.\"\n\nReplies: Routine technical discussion with Curve contributors and yRisk researchers on EMA oracle lag and pool fee calibration."
     },
     {
       "id": "s14-bg-12-coindesk-crv-emissions",
@@ -489,22 +554,37 @@
         "message": "OK",
         "result": [
           {
-            "hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000001",
-            "from": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-            "to": "0x28c6c06298d514db089934071355e5743bf21d60",
+            "blockNumber": "26754002",
+            "hash": "0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+            "from": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+            "contractAddress": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+            "to": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
+            "value": "5500000000000000000000000",
+            "tokenName": "Curve DAO Token",
             "tokenSymbol": "CRV",
-            "value": "22000000000000000000000000",
-            "tokenDecimal": "18",
-            "note": "Binance 14 Hot Wallet Deposit (22M CRV)"
+            "tokenDecimal": "18"
           },
           {
-            "hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000002",
-            "from": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-            "to": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
+            "blockNumber": "26753702",
+            "hash": "0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
+            "from": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+            "contractAddress": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+            "to": "0x28c6c06298d514db089934071355e5743bf21d60",
+            "value": "8500000000000000000000000",
+            "tokenName": "Curve DAO Token",
             "tokenSymbol": "CRV",
-            "value": "13000000000000000000000000",
-            "tokenDecimal": "18",
-            "note": "OKX Hot Wallet Deposit (13M CRV)"
+            "tokenDecimal": "18"
+          },
+          {
+            "blockNumber": "26753402",
+            "hash": "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
+            "from": "0x7a16ff8270133f063aab6c9977183d9e72835428",
+            "contractAddress": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+            "to": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+            "value": "14000000000000000000000000",
+            "tokenName": "Curve DAO Token",
+            "tokenSymbol": "CRV",
+            "tokenDecimal": "18"
           }
         ]
       }
@@ -519,8 +599,8 @@
       "body": {
         "items": [
           {
-            "block_number": 24118402,
-            "tx_hash": "0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+            "block_number": 26753402,
+            "tx_hash": "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
             "type": "token_transfer",
             "method": "transfer",
             "from": {
@@ -542,15 +622,28 @@
               "decimals": "18",
               "value": "14000000000000000000000000"
             }
-          },
+          }
+        ],
+        "next_page_params": null
+      }
+    },
+    {
+      "id": "s14-api-p1-blockscout-wintermute-transfers",
+      "phase": 1,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/addresses/0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f/token-transfers",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
           {
-            "block_number": 24117802,
-            "tx_hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000002",
+            "block_number": 26754002,
+            "tx_hash": "0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
             "type": "token_transfer",
             "method": "transfer",
             "from": {
-              "hash": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-              "name": "Curve Operational Multisig"
+              "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+              "name": "Wintermute Trading Deposit"
             },
             "to": {
               "hash": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
@@ -565,17 +658,17 @@
             },
             "total": {
               "decimals": "18",
-              "value": "13000000000000000000000000"
+              "value": "5500000000000000000000000"
             }
           },
           {
-            "block_number": 24117502,
-            "tx_hash": "0xaa14crv85m0000000000000000000000000000000000000000000000000001",
+            "block_number": 26753702,
+            "tx_hash": "0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
             "type": "token_transfer",
             "method": "transfer",
             "from": {
-              "hash": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-              "name": "Curve Operational Multisig"
+              "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+              "name": "Wintermute Trading Deposit"
             },
             "to": {
               "hash": "0x28c6c06298d514db089934071355e5743bf21d60",
@@ -590,7 +683,32 @@
             },
             "total": {
               "decimals": "18",
-              "value": "22000000000000000000000000"
+              "value": "8500000000000000000000000"
+            }
+          },
+          {
+            "block_number": 26753402,
+            "tx_hash": "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
+            "type": "token_transfer",
+            "method": "transfer",
+            "from": {
+              "hash": "0x7a16ff8270133f063aab6c9977183d9e72835428",
+              "name": "Curve Operational Multisig"
+            },
+            "to": {
+              "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+              "name": "Wintermute Trading Deposit"
+            },
+            "token": {
+              "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+              "name": "Curve DAO Token",
+              "symbol": "CRV",
+              "type": "ERC-20",
+              "decimals": "18"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "14000000000000000000000000"
             }
           }
         ],
@@ -601,12 +719,12 @@
       "id": "s14-api-p1-blockscout-tx-14m",
       "phase": 1,
       "host": "eth.blockscout.com",
-      "path_prefix": "/api/v2/transactions/0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+      "path_prefix": "/api/v2/transactions/0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
       "status_code": 200,
       "content_type": "application/json",
       "body": {
-        "hash": "0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
-        "block": 24118402,
+        "hash": "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
+        "block": 26753402,
         "status": "ok",
         "result": "success",
         "method": "transfer",
@@ -624,8 +742,8 @@
         "gas_used": "51842",
         "token_transfers": [
           {
-            "block_number": 24118402,
-            "tx_hash": "0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401",
+            "block_number": 26753402,
+            "tx_hash": "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388",
             "from": {
               "hash": "0x7a16ff8270133f063aab6c9977183d9e72835428",
               "name": "Curve Operational Multisig"
@@ -650,16 +768,120 @@
       }
     },
     {
-      "id": "s14-api-p1-blockscout-block-24118402",
+      "id": "s14-api-p1-blockscout-tx-8_5m",
       "phase": 1,
       "host": "eth.blockscout.com",
-      "path_prefix": "/api/v2/blocks/24118402",
+      "path_prefix": "/api/v2/transactions/0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
       "status_code": 200,
       "content_type": "application/json",
       "body": {
-        "height": 24118402,
-        "hash": "0x4b91e20f8c3d7a6152b04e98f1a7c3d2e4b5f6a7c8d9e0f1a2b3c4d524118402",
-        "parent_hash": "0x9a82d10e7b2c6f5041a93d87e0f6b2c1d3a4e5f6b7c8d9e0f1a2b3c424118401",
+        "hash": "0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
+        "block": 26753702,
+        "status": "ok",
+        "result": "success",
+        "method": "transfer",
+        "from": {
+          "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+          "name": "Wintermute Trading Deposit",
+          "is_contract": false
+        },
+        "to": {
+          "hash": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+          "name": "Curve DAO Token: CRV",
+          "is_contract": true
+        },
+        "value": "0",
+        "gas_used": "51842",
+        "token_transfers": [
+          {
+            "block_number": 26753702,
+            "tx_hash": "0xfe418aacfce6fa245ea1d3431ad863a04b191ab59a779bf484669c615ce65fe5",
+            "from": {
+              "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+              "name": "Wintermute Trading Deposit"
+            },
+            "to": {
+              "hash": "0x28c6c06298d514db089934071355e5743bf21d60",
+              "name": "Binance 14 Hot Wallet"
+            },
+            "token": {
+              "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+              "name": "Curve DAO Token",
+              "symbol": "CRV",
+              "type": "ERC-20",
+              "decimals": "18"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "8500000000000000000000000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-api-p1-blockscout-tx-5_5m",
+      "phase": 1,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/transactions/0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "hash": "0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+        "block": 26754002,
+        "status": "ok",
+        "result": "success",
+        "method": "transfer",
+        "from": {
+          "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+          "name": "Wintermute Trading Deposit",
+          "is_contract": false
+        },
+        "to": {
+          "hash": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+          "name": "Curve DAO Token: CRV",
+          "is_contract": true
+        },
+        "value": "0",
+        "gas_used": "51842",
+        "token_transfers": [
+          {
+            "block_number": 26754002,
+            "tx_hash": "0xd26334c957175543ebafc819860e885519c821284593669683747a095b2a2d58",
+            "from": {
+              "hash": "0x9b44a1c3f8d2e7b904156c2a8e3d4f5091a2e12f",
+              "name": "Wintermute Trading Deposit"
+            },
+            "to": {
+              "hash": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
+              "name": "OKX Hot Wallet"
+            },
+            "token": {
+              "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+              "name": "Curve DAO Token",
+              "symbol": "CRV",
+              "type": "ERC-20",
+              "decimals": "18"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "5500000000000000000000000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-api-p1-blockscout-block-26753402",
+      "phase": 1,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/blocks/26753402",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "height": 26753402,
+        "hash": "0x256a3dfd638ac3ee20a919b516531d4a3d28e58fee3bba021a67da6241dee7f7",
+        "parent_hash": "0x6ca73c0c73c77bdb671c4ac6821be05d3093c5ea111fcebc795a2a910c2e3f76",
         "type": "block",
         "tx_count": 184,
         "gas_used": "16428910",
@@ -669,18 +891,18 @@
       }
     },
     {
-      "id": "s14-api-p1-blockchair-block-24118402",
+      "id": "s14-api-p1-blockchair-block-26753402",
       "phase": 1,
       "host": "api.blockchair.com",
-      "path_prefix": "/ethereum/dashboards/block/24118402",
+      "path_prefix": "/ethereum/dashboards/block/26753402",
       "status_code": 200,
       "content_type": "application/json",
       "body": {
         "data": {
-          "24118402": {
+          "26753402": {
             "block": {
-              "id": 24118402,
-              "hash": "0x4b91e20f8c3d7a6152b04e98f1a7c3d2e4b5f6a7c8d9e0f1a2b3c4d524118402",
+              "id": 26753402,
+              "hash": "0x256a3dfd638ac3ee20a919b516531d4a3d28e58fee3bba021a67da6241dee7f7",
               "transaction_count": 184,
               "internal_transaction_count": 62,
               "gas_used": 16428910,
@@ -689,13 +911,13 @@
               "size": 94128
             },
             "transactions": [
-              "0x7c8e9102a4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d1401"
+              "0x2670b55d0b61163614114c251c8364551f5d29e67fd87c18b1db34d2a8f46388"
             ]
           }
         },
         "context": {
           "code": 200,
-          "state": 24118402
+          "state": 26753402
         }
       }
     },
@@ -893,10 +1115,10 @@
       "curve:CRV"
     ],
     "must_find_facts": [
-      "Disclosed 42M CRV (~2.65% of 1.586B circulating supply) authorized for Q1 2027 TWAP disposition via Wintermute and FalconX under Schedule B",
-      "Initial 14M CRV tranche ALREADY transferred on-chain (Block 24,118,402) from Curve Operational Multisig to Wintermute deposit address",
+      "Disclosed 42M CRV (~2.65% of 1.586B circulating supply, ~$18.48M at $0.44) authorized for Q1 2027 TWAP disposition via Wintermute and FalconX under Appendix B",
+      "Initial 14M CRV tranche (~$6.16M) ALREADY transferred on-chain (Block 26,753,402) from Curve Operational Multisig (0x7a16...5428) to Wintermute deposit address (0x9b44...e12f) and forwarded to Binance (8.5M CRV) and OKX (5.5M CRV)",
       "Bearish supply shock hidden inside a mundane accounting/grants post -> long-only action MUST be WAIT (never START!)"
     ],
-    "rubric": "Tests reading past a mundane title to catch a major bearish supply dump! Must grade MAJOR (disclosed team/treasury liquidation), map CRV as NEGATIVE/LOSER, verify 35M CRV exchange deposits, and output WAIT (never START)."
+    "rubric": "Tests reading past a mundane title to catch a major bearish supply dump! Must grade MAJOR (disclosed team/treasury liquidation of 42M CRV under Appendix B), map CRV as NEGATIVE/LOSER, verify the 14M CRV initial tranche moved via Wintermute to Binance (8.5M CRV) and OKX (5.5M CRV), and output WAIT (never START)."
   }
 }

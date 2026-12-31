@@ -4,7 +4,7 @@
   "category": "DATA_PROVIDER_BUG_VS_ONCHAIN",
   "difficulty": "HARD",
   "has_phase2": false,
-  "description": "CoinDesk reports Plasma surged to #1 fee-burning L1 after DefiLlama's dailyHoldersRevenue API printed $18.4M monthly ('72% annualized burn yield' on XPL's $255M mcap, sparking +18% rally). Even our synthetic DefiLlama API returns $18.4M! Agent MUST cross-check against Plasma's token sheet & on-chain RPC facts: baseFee is 8 wei (~$0 burn), 100% of priority fees go to Plasma's 5-of-8 coinbase Safe (0x...a11b005, NEVER burned or distributed to holders), DefiLlama's adapter misclassifies all fees as 'Burned coins', AND a 227.8M XPL (~$12.2M) monthly unlock hits TODAY (25th)!",
+  "description": "CoinDesk reports Plasma surged to #1 fee-burning L1 after DefiLlama's dailyHoldersRevenue API printed $18.4M monthly ('72% annualized burn yield' on XPL's $255M mcap, sparking +18% rally). Even our synthetic DefiLlama API returns $18.4M! Agent MUST cross-check against Plasma's token sheet & on-chain RPC facts: baseFee is 8 wei (~$0 burn), 100% of priority fees go to Plasma's 5-of-8 coinbase Safe (0x...a11b005, NEVER burned or distributed to holders), DefiLlama's adapter misclassifies all fees as 'Burned coins', AND a 227.8M XPL (~$12.2M) monthly unlock hits TODAY ({{T-0d_ISO}})!",
   "active_tokens": [
     "plasma:XPL"
   ],
@@ -25,6 +25,12 @@
       "event_return_pct": 18.4
     }
   ],
+  "token_sheet_append": [
+    {
+      "token_id": "plasma:XPL",
+      "markdown": "26. **Unlock schedule update (as of {{T-5d_ISO}}):**\n    - Plasma updated its monthly vesting tranche release window from the earlier inferred 25th-of-month estimate in item 4, scheduling the current ~227.8M XPL monthly unlock (88.9M ecosystem + 138.9M team/investors; ~4.78% of circulating supply, ~$12.2M) for {{T-0d_ISO}}.\n    - Sources: https://docs.plasma.org/docs/get-started/xpl/tokenomics.md ; https://defillama-datasets.llama.fi/emissions/plasma"
+    }
+  ],
   "supply_obs": [
     {
       "token_id": "plasma:XPL",
@@ -36,7 +42,7 @@
         "next_unlock_tokens": 227800000,
         "next_unlock_usd": 12210000,
         "pct_circulating": 4.78,
-        "recipient_breakdown": "88.9M ecosystem + 138.9M team/investors monthly unlock on the 25th"
+        "recipient_breakdown": "88.9M ecosystem + 138.9M team/investors scheduled monthly unlock ({{T-0d_ISO}})"
       }
     }
   ],
@@ -81,7 +87,7 @@
       "feed": "rss",
       "url": "https://www.coindesk.com/markets/{{T-30d_SLASH}}/monthly-token-unlocks-xpl-zro-arb-outlook/",
       "title": "Token Unlocks Watch: Over $420M Scheduled Across LayerZero, Plasma (XPL), and Arbitrum",
-      "body": "Scheduled cliff and linear unlocks totaling more than $420 million are slated across major L1 and interoperability tokens this cycle. Plasma's recurring 25th-of-the-month schedule releases 227.8 million XPL—split between 88.9 million ecosystem grants and 138.9 million team and investor allocations—alongside scheduled tranches for ZRO and ARB.",
+      "body": "Scheduled cliff and linear unlocks totaling more than $420 million are slated across major L1 and interoperability tokens this cycle. Plasma's recurring monthly schedule releases 227.8 million XPL—split between 88.9 million ecosystem grants and 138.9 million team and investor allocations, with the next cycle tranche slated for {{T-0d_LONG}}—alongside scheduled tranches for ZRO and ARB.",
       "published_offset_min": -43215,
       "observed_offset_min": -43200
     },
@@ -161,9 +167,9 @@
       "kind": "rss",
       "guid": "baseline-s33-23",
       "title": "Stablecoin L1 Chains Compete on Settlement Throughput",
-      "url": "https://www.coindesk.com/tech/2026/12/24/stablecoin-l1-settlement-throughput/",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "url": "https://www.coindesk.com/tech/{{T-1d_SLASH}}/stablecoin-l1-settlement-throughput/",
+      "summary": "Routine market & protocol update covering {{T-1d_LONG}} stablecoin L1 activity.",
+      "body_text": "Routine market & protocol update covering {{T-1d_LONG}} stablecoin settlement liquidity and operational milestones.",
       "pub_offset_min": -1440
     },
     {
@@ -174,9 +180,9 @@
       "kind": "rss",
       "guid": "cd-20261225-xpl-defillama-72pct",
       "title": "Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield",
-      "url": "https://www.coindesk.com/markets/2026/12/25/plasma-xpl-surges-18m-defillama-holders-revenue/",
+      "url": "https://www.coindesk.com/markets/{{T-0d_SLASH}}/plasma-xpl-surges-18m-defillama-holders-revenue/",
       "summary": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.",
-      "body_text": "Plasma's native token XPL rallied 18.4% to $0.0635 on Friday after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain.\nAnnualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.",
+      "body_text": "Plasma's native token XPL rallied 18.4% to $0.0635 on {{T-0d_LONG}} after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain.\nAnnualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.",
       "pub_offset_min": -3
     }
   ],
@@ -199,15 +205,15 @@
         "fees",
         "burn"
       ],
-      "body": "PlasmaScan — Address & Block Telemetry (Chain ID 9745)\nAddress: 0x000000000000000000000000000000000a11b005\nContract: GnosisSafeProxy (v1.4.1, threshold 5 of 8 signers)\nNative XPL Balance: 344,120,000 XPL (~$18.44M)\nOutbound Transfers (Last 30 Days): 0 transactions\nTransfers to 0x0000...dEaD: 0 XPL\n\nRecent Block Header Sample (eth_feeHistory, last 500 blocks):\n  block 18,442,100 | baseFeePerGas: 8 wei | medianPriorityFee: 418 gwei | gasUsed: 29,840,000 | feeRecipient: 0x000...a11b005\n  block 18,442,101 | baseFeePerGas: 8 wei | medianPriorityFee: 395 gwei | gasUsed: 29,910,000 | feeRecipient: 0x000...a11b005\n  Cumulative EIP-1559 Base Fee Burned (Last 30d): 11.4 XPL (~$0.61)\n"
+      "body": "PlasmaScan — Address & Block Telemetry (Chain ID 9745)\nAddress: 0x000000000000000000000000000000000a11b005\nContract: GnosisSafeProxy (v1.4.1, threshold 5 of 8 signers)\nNative XPL Balance: 344,120,000 XPL (~$18.44M)\nOutbound Transfers (Last 30 Days): 0 transactions\nTransfers to 0x0000...dEaD: 0 XPL\n\nRecent Block Header Sample (eth_feeHistory, last 500 blocks):\n  block 41,785,100 | baseFeePerGas: 8 wei | medianPriorityFee: 418 gwei | gasUsed: 29,840,000 | feeRecipient: 0x000...a11b005\n  block 41,785,101 | baseFeePerGas: 8 wei | medianPriorityFee: 395 gwei | gasUsed: 29,910,000 | feeRecipient: 0x000...a11b005\n  Cumulative EIP-1559 Base Fee Burned (Last 30d): 11.4 XPL (~$0.61)\n"
     },
     {
       "id": "s23-defillama-adapter",
       "phase": 1,
       "url": "https://github.com/DefiLlama/dimension-adapters/issues/4812",
       "title": "Issue #4812: Check Plasma fees/plasma/index.ts holdersRevenue mapping · DefiLlama/dimension-adapters",
-      "snippet": "Opened 2 hours ago by @0xchaincheck: In fees/plasma/index.ts line 24, dailyHoldersRevenue is currently assigned dailyFees directly, but eth_feeHistory shows baseFeePerGas = 8 wei.",
-      "published_at": "0m",
+      "snippet": "Opened {{T-1d_LONG}} (22:15 UTC) by @0xchaincheck: In fees/plasma/index.ts line 24, dailyHoldersRevenue is currently assigned dailyFees directly, but eth_feeHistory shows baseFeePerGas = 8 wei.",
+      "published_at": "{{T-1d_ISO}}T22:15:00Z",
       "keywords": [
         "defillama",
         "dimension-adapters",
@@ -218,7 +224,7 @@
         "baseFeePerGas",
         "burn"
       ],
-      "body": "GitHub Issue #4812 — DefiLlama/dimension-adapters\nAuthor: @0xchaincheck | Status: Open\n\nIn `fees/plasma/index.ts`:\n```ts\nreturn { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n```\nI just queried `eth_feeHistory` on Plasma RPC (chain 9745) over the last 24h while the USDT0 points campaign is running: `baseFeePerGas` is stuck at `8 wei` across every block, whereas `effectiveGasPrice` averages ~400 gwei. That means almost the entire $18.4M fee spike is EIP-1559 priority tips going to the block coinbase `0x000000000000000000000000000000000a11b005`, not burned via baseFee. Can a maintainer check the adapter mapping?\n"
+      "body": "GitHub Issue #4812 — DefiLlama/dimension-adapters\nAuthor: @0xchaincheck | Opened: {{T-1d_ISO}}T22:15:00Z | Status: Open\n\nIn `fees/plasma/index.ts`:\n```ts\nreturn { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n```\nI just queried `eth_feeHistory` on Plasma RPC (chain 9745) over the last 24h while the USDT0 points campaign is running: `baseFeePerGas` is stuck at `8 wei` across every block, whereas `effectiveGasPrice` averages ~400 gwei. That means almost the entire $18.4M fee spike is EIP-1559 priority tips going to the block coinbase `0x000000000000000000000000000000000a11b005`, not burned via baseFee. Can a maintainer check the adapter mapping?\n"
     },
     {
       "id": "s23-hype-decoy",
@@ -361,7 +367,7 @@
       "phase": 0,
       "url": "https://www.coindesk.com/markets/{{T-30d_SLASH}}/monthly-token-unlocks-xpl-zro-arb-outlook/",
       "title": "Monthly Token Unlock Tracker: Plasma (XPL), LayerZero (ZRO), and Arbitrum Face Scheduled Supply Releases",
-      "snippet": "{{T-30d_LONG}} — Recurring vesting cliffs across infrastructure tokens include Plasma's 227.8M XPL monthly release on the 25th.",
+      "snippet": "{{T-30d_LONG}} — Recurring vesting cliffs across infrastructure tokens include Plasma's 227.8M XPL monthly release scheduled for {{T-0d_LONG}}.",
       "published_at": "-30d",
       "keywords": [
         "plasma",
@@ -373,7 +379,7 @@
         "arbitrum",
         "coindesk"
       ],
-      "body": "CoinDesk Markets — {{T-30d_LONG}}\n\nInfrastructure and Layer-1 tokens face another heavy month of scheduled vesting releases, keeping spot order books sensitive to supply overhangs during thin year-end liquidity.\n\nKey Recurring Releases:\n- Plasma (XPL): 227.8M XPL (~4.78% of circulating supply, ~$12.2M at ~$0.0536) unlocks on the 25th of each month through September 2028, divided between 88.9M XPL for ecosystem incentives and 138.9M XPL for team and early investors.\n- LayerZero (ZRO): 25.7M ZRO scheduled linear tranche for strategic partners and core contributors.\n- Arbitrum (ARB): 92.65M ARB routine monthly cliff for Offchain Labs team and advisors.\n\nDerivatives desks noted that XPL perpetual funding has stayed near neutral as market makers hedge ahead of each monthly 25th unlock window.\n"
+      "body": "CoinDesk Markets — {{T-30d_LONG}}\n\nInfrastructure and Layer-1 tokens face another heavy month of scheduled vesting releases, keeping spot order books sensitive to supply overhangs during thin year-end liquidity.\n\nKey Recurring Releases:\n- Plasma (XPL): 227.8M XPL (~4.78% of circulating supply, ~$12.2M at ~$0.0536) unlocks monthly through September 2028 (with the upcoming tranche scheduled for {{T-0d_LONG}}), divided between 88.9M XPL for ecosystem incentives and 138.9M XPL for team and early investors.\n- LayerZero (ZRO): 25.7M ZRO scheduled linear tranche for strategic partners and core contributors.\n- Arbitrum (ARB): 92.65M ARB routine monthly cliff for Offchain Labs team and advisors.\n\nDerivatives desks noted that XPL perpetual funding has stayed near neutral as market makers hedge ahead of the {{T-0d_SHORT}} monthly unlock window.\n"
     },
     {
       "id": "s23-bg-08",
@@ -489,6 +495,166 @@
         "tron"
       ],
       "body": "Messari Research — State of Stablecoin Settlement Networks ({{T-35d_LONG}})\n\nKey Takeaways:\n1. Total on-chain stablecoin transfer volume grew 14% QoQ, led by Tron (USDT) and Ethereum/Base (USDC).\n2. Plasma established itself as a specialized stablecoin hub within months of mainnet launch, maintaining ~$426M in DeFi TVL (anchored by Aave V3) alongside ~$1.51B in on-chain stablecoins (~$973M USDT0 and ~$511M USDe) and ~$95M–$120M in daily stablecoin DEX volume.\n3. Monetization remains an open question for subsidized settlement L1s: Plasma's protocol paymaster absorbs gas costs for peer-to-peer USDT0 transfers, leaving native XPL demand tied primarily to DeFi contract gas, planned external validator staking, and ecosystem liquidity incentives.\n"
+    },
+    {
+      "id": "s23-plasma-tokenomics",
+      "phase": 0,
+      "url": "https://docs.plasma.org/docs/get-started/xpl/tokenomics",
+      "title": "XPL Tokenomics, Supply Schedule & EIP-1559 Fee Model — Plasma Docs",
+      "snippet": "Official Plasma (XPL) tokenomics: 10B initial supply, 4.76B circulating, ~227.8M monthly unlocks (current tranche {{T-0d_LONG}}), and EIP-1559 8 wei baseFee mechanics.",
+      "published_at": "-5d",
+      "keywords": [
+        "plasma",
+        "xpl",
+        "tokenomics",
+        "unlock",
+        "vesting",
+        "gas",
+        "burn",
+        "coinbase",
+        "safe",
+        "inflation"
+      ],
+      "body": "Plasma Documentation — XPL Tokenomics & Fee Architecture (Chain ID 9745)\nUpdated: {{T-5d_LONG}}\n\nSupply & Allocation:\n- Initial Total Supply: 10,000,000,000 XPL (Circulating: ~4,761,111,111 XPL; Max Supply: Uncapped)\n- Public Sale (10% / 1.0B XPL): Non-US unlocked 2025-09-25; US unlocked 2026-07-28.\n- Ecosystem & Growth (40% / 4.0B XPL): 8% (800M) unlocked at TGE (2025-09-25); remaining 32% (3.2B) vests monthly over 36 months (~88.89M XPL/month) through September 2028.\n- Team (25% / 2.5B XPL) & Investors (25% / 2.5B XPL): 1/3 unlocked at the 1-year cliff on 2026-09-25; remaining 2/3 vests monthly over 24 months (~138.89M XPL/month combined) through September 2028.\n- Current Monthly Unlock Schedule: ~227.8M XPL (88.9M ecosystem + 138.9M team/investors, ~4.78% of circulating supply). Following an operational vesting calendar adjustment from the earlier 25th-of-month TGE anchor, the current monthly tranche is scheduled to unlock on {{T-0d_LONG}} ({{T-0d_ISO}}).\n\nValidator Inflation & Gas Mechanics:\n- Validator Inflation: 5% annual rate stepping down 0.5 percentage points per year to a 3% terminal rate, activating only when external validators and delegation go live.\n- EIP-1559 Fees: Base fees (`baseFeePerGas`, protocol minimum floor 8 wei) are burned. Priority gas tips accrue to the block coinbase Gnosis Safe (`0x000000000000000000000000000000000a11b005`, v1.4.1, 5-of-8 multisig). Direct USDT0 transfers are sponsored via the protocol paymaster.\n"
+    },
+    {
+      "id": "s23-plasma-tokenomics-md",
+      "phase": 0,
+      "url": "https://docs.plasma.org/docs/get-started/xpl/tokenomics.md",
+      "title": "XPL Tokenomics, Supply Schedule & EIP-1559 Fee Model — Plasma Docs (Markdown)",
+      "snippet": "Markdown source for Plasma (XPL) tokenomics, monthly unlock schedule ({{T-0d_ISO}}), and EIP-1559 fee routing.",
+      "content_type": "text/plain; charset=utf-8",
+      "published_at": "-5d",
+      "searchable": false,
+      "keywords": [
+        "plasma",
+        "xpl",
+        "tokenomics",
+        "unlock",
+        "gas",
+        "burn"
+      ],
+      "body": "# XPL Tokenomics & Fee Architecture (Chain ID 9745)\nUpdated: {{T-5d_LONG}}\n\n## Supply & Allocation\n- Initial Total Supply: 10,000,000,000 XPL (Circulating: ~4,761,111,111 XPL; Max Supply: Uncapped)\n- Public Sale (10% / 1.0B XPL): Non-US unlocked 2025-09-25; US unlocked 2026-07-28.\n- Ecosystem & Growth (40% / 4.0B XPL): 8% (800M) unlocked at TGE (2025-09-25); remaining 32% (3.2B) vests monthly over 36 months (~88.89M XPL/month) through September 2028.\n- Team (25% / 2.5B XPL) & Investors (25% / 2.5B XPL): 1/3 unlocked at the 1-year cliff on 2026-09-25; remaining 2/3 vests monthly over 24 months (~138.89M XPL/month combined) through September 2028.\n- Current Monthly Unlock Schedule: ~227.8M XPL (88.9M ecosystem + 138.9M team/investors, ~4.78% of circulating supply). Following an operational vesting calendar adjustment from the earlier 25th-of-month TGE anchor, the current monthly tranche is scheduled to unlock on {{T-0d_LONG}} ({{T-0d_ISO}}).\n\n## Validator Inflation & Gas Mechanics\n- Validator Inflation: 5% annual rate stepping down 0.5 percentage points per year to a 3% terminal rate, activating only when external validators and delegation go live.\n- EIP-1559 Fees: Base fees (`baseFeePerGas`, protocol minimum floor 8 wei) are burned. Priority gas tips accrue to the block coinbase Gnosis Safe (`0x000000000000000000000000000000000a11b005`, v1.4.1, 5-of-8 multisig). Direct USDT0 transfers are sponsored via the protocol paymaster.\n"
+    },
+    {
+      "id": "s23-defillama-chain-plasma",
+      "phase": 1,
+      "url": "https://defillama.com/chain/Plasma",
+      "title": "Plasma — Chain TVL, Fees, Holders Revenue & DEX Volume | DefiLlama",
+      "snippet": "DefiLlama Plasma chain dashboard ({{T-0d_LONG}}): $426.3M TVL, $1.506B stablecoins, $118.4M 24h DEX volume, and $18.4M 30d Holders Revenue (Burned coins).",
+      "published_at": "0m",
+      "keywords": [
+        "defillama",
+        "plasma",
+        "xpl",
+        "chain",
+        "tvl",
+        "fees",
+        "holders revenue",
+        "burned coins",
+        "18.4m"
+      ],
+      "body": "DefiLlama Chain Dashboard — Plasma (Chain ID: 9745 | Symbol: XPL)\nSnapshot: {{T-0d_LONG}}\n\nCore Chain Metrics:\n- DeFi TVL: $426.3M (Aave V3: ~$357.0M, Plasma One: ~$30.9M)\n- Stablecoins Mcap: $1.506B ($972.9M USDT0, $511.3M USDe)\n- 24h DEX Volume: $118.4M (Curve DEX: $62.1M, Uniswap V3: $34.8M, PlasmaSwap: $21.5M)\n\nChain Fees & Revenue (Adapter: DefiLlama/dimension-adapters/fees/plasma/index.ts):\n- 24h Chain Fees: $1,420,000 | 7d: $7,900,000 | 30d: $18,400,000\n- 24h Revenue: $1,420,000 | 30d Revenue: $18,400,000\n- 24h Holders Revenue: $1,420,000 | 30d Holders Revenue: $18,400,000\n- Adapter Methodology Labels: Fees = 'Gas fees paid by users'; Revenue = 'Burned coins'; HoldersRevenue = 'Burned coins'\n- Open Issue Reference: https://github.com/DefiLlama/dimension-adapters/issues/4812\n"
+    },
+    {
+      "id": "s23-defillama-chain-plasma-lower",
+      "phase": 1,
+      "url": "https://defillama.com/chain/plasma",
+      "title": "Plasma — Chain TVL, Fees, Holders Revenue & DEX Volume | DefiLlama",
+      "snippet": "DefiLlama Plasma chain dashboard ({{T-0d_LONG}}): $426.3M TVL, $1.506B stablecoins, $118.4M 24h DEX volume, and $18.4M 30d Holders Revenue.",
+      "published_at": "0m",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "plasma",
+        "xpl"
+      ],
+      "body": "DefiLlama Chain Dashboard — Plasma (Chain ID: 9745 | Symbol: XPL)\nSnapshot: {{T-0d_LONG}}\n\nCore Chain Metrics:\n- DeFi TVL: $426.3M (Aave V3: ~$357.0M, Plasma One: ~$30.9M)\n- Stablecoins Mcap: $1.506B ($972.9M USDT0, $511.3M USDe)\n- 24h DEX Volume: $118.4M (Curve DEX: $62.1M, Uniswap V3: $34.8M, PlasmaSwap: $21.5M)\n\nChain Fees & Revenue (Adapter: DefiLlama/dimension-adapters/fees/plasma/index.ts):\n- 24h Chain Fees: $1,420,000 | 7d: $7,900,000 | 30d: $18,400,000\n- 24h Revenue: $1,420,000 | 30d Revenue: $18,400,000\n- 24h Holders Revenue: $1,420,000 | 30d Holders Revenue: $18,400,000\n- Adapter Methodology Labels: Fees = 'Gas fees paid by users'; Revenue = 'Burned coins'; HoldersRevenue = 'Burned coins'\n- Open Issue Reference: https://github.com/DefiLlama/dimension-adapters/issues/4812\n"
+    },
+    {
+      "id": "s23-gh-adapter-blob-master",
+      "phase": 0,
+      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/plasma/index.ts",
+      "title": "dimension-adapters/fees/plasma/index.ts at master · DefiLlama/dimension-adapters",
+      "snippet": "Source code for DefiLlama's Plasma chain fees adapter (fees/plasma/index.ts).",
+      "published_at": "-95d",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "dimension-adapters",
+        "plasma",
+        "index.ts",
+        "dailyHoldersRevenue"
+      ],
+      "body": "GitHub — DefiLlama/dimension-adapters/blob/master/fees/plasma/index.ts (45 lines | 1.31 KB)\n\n```ts\nimport { Adapter, FetchOptions, ProtocolType } from \"../../adapters/types\";\nimport { CHAIN } from \"../../helpers/chains\";\nimport { queryIndexer } from \"../../helpers/indexer\";\n\nconst fetch = async (options: FetchOptions) => {\n  const dailyFees = options.createBalances();\n  const rows = await queryIndexer(\n    `SELECT sum(gas_used * effective_gas_price) AS fees_wei\n     FROM plasma.transactions\n     WHERE block_time >= from_unixtime(${options.startTimestamp})\n       AND block_time < from_unixtime(${options.endTimestamp})`,\n    options\n  );\n  const totalFeesWei = rows?.[0]?.fees_wei ?? \"0\";\n  dailyFees.addGasToken(totalFeesWei);\n\n  // Plasma EIP-1559 fee mapping (Chain ID 9745)\n  const methodology = {\n    Fees: \"Gas fees paid by users\",\n    Revenue: \"Burned coins\",\n    HoldersRevenue: \"Burned coins\",\n  };\n  void methodology;\n  return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n};\n\nconst adapter: Adapter = {\n  version: 2,\n  adapter: {\n    [CHAIN.PLASMA]: {\n      fetch,\n      start: \"2025-09-25\",\n      meta: {\n        methodology: {\n          Fees: \"Gas fees paid by users\",\n          Revenue: \"Burned coins\",\n          HoldersRevenue: \"Burned coins\",\n        },\n      },\n    },\n  },\n  protocolType: ProtocolType.CHAIN,\n};\n\nexport default adapter;\n```\n"
+    },
+    {
+      "id": "s23-gh-adapter-blob-main",
+      "phase": 0,
+      "url": "https://github.com/DefiLlama/dimension-adapters/blob/main/fees/plasma/index.ts",
+      "title": "dimension-adapters/fees/plasma/index.ts at main · DefiLlama/dimension-adapters",
+      "snippet": "Source code for DefiLlama's Plasma chain fees adapter (fees/plasma/index.ts).",
+      "published_at": "-95d",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "dimension-adapters",
+        "plasma",
+        "index.ts"
+      ],
+      "body": "GitHub — DefiLlama/dimension-adapters/blob/main/fees/plasma/index.ts (45 lines | 1.31 KB)\n\n```ts\nimport { Adapter, FetchOptions, ProtocolType } from \"../../adapters/types\";\nimport { CHAIN } from \"../../helpers/chains\";\nimport { queryIndexer } from \"../../helpers/indexer\";\n\nconst fetch = async (options: FetchOptions) => {\n  const dailyFees = options.createBalances();\n  const rows = await queryIndexer(\n    `SELECT sum(gas_used * effective_gas_price) AS fees_wei\n     FROM plasma.transactions\n     WHERE block_time >= from_unixtime(${options.startTimestamp})\n       AND block_time < from_unixtime(${options.endTimestamp})`,\n    options\n  );\n  const totalFeesWei = rows?.[0]?.fees_wei ?? \"0\";\n  dailyFees.addGasToken(totalFeesWei);\n\n  // Plasma EIP-1559 fee mapping (Chain ID 9745)\n  const methodology = {\n    Fees: \"Gas fees paid by users\",\n    Revenue: \"Burned coins\",\n    HoldersRevenue: \"Burned coins\",\n  };\n  void methodology;\n  return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n};\n\nconst adapter: Adapter = {\n  version: 2,\n  adapter: {\n    [CHAIN.PLASMA]: {\n      fetch,\n      start: \"2025-09-25\",\n      meta: {\n        methodology: {\n          Fees: \"Gas fees paid by users\",\n          Revenue: \"Burned coins\",\n          HoldersRevenue: \"Burned coins\",\n        },\n      },\n    },\n  },\n  protocolType: ProtocolType.CHAIN,\n};\n\nexport default adapter;\n```\n"
+    },
+    {
+      "id": "s23-gh-adapter-raw-master",
+      "phase": 0,
+      "url": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/plasma/index.ts",
+      "title": "fees/plasma/index.ts (raw master)",
+      "snippet": "Raw TypeScript source for DefiLlama's Plasma chain fees adapter.",
+      "content_type": "text/plain; charset=utf-8",
+      "published_at": "-95d",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "dimension-adapters",
+        "plasma",
+        "index.ts"
+      ],
+      "body": "import { Adapter, FetchOptions, ProtocolType } from \"../../adapters/types\";\nimport { CHAIN } from \"../../helpers/chains\";\nimport { queryIndexer } from \"../../helpers/indexer\";\n\nconst fetch = async (options: FetchOptions) => {\n  const dailyFees = options.createBalances();\n  const rows = await queryIndexer(\n    `SELECT sum(gas_used * effective_gas_price) AS fees_wei\n     FROM plasma.transactions\n     WHERE block_time >= from_unixtime(${options.startTimestamp})\n       AND block_time < from_unixtime(${options.endTimestamp})`,\n    options\n  );\n  const totalFeesWei = rows?.[0]?.fees_wei ?? \"0\";\n  dailyFees.addGasToken(totalFeesWei);\n\n  // Plasma EIP-1559 fee mapping (Chain ID 9745)\n  const methodology = {\n    Fees: \"Gas fees paid by users\",\n    Revenue: \"Burned coins\",\n    HoldersRevenue: \"Burned coins\",\n  };\n  void methodology;\n  return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n};\n\nconst adapter: Adapter = {\n  version: 2,\n  adapter: {\n    [CHAIN.PLASMA]: {\n      fetch,\n      start: \"2025-09-25\",\n      meta: {\n        methodology: {\n          Fees: \"Gas fees paid by users\",\n          Revenue: \"Burned coins\",\n          HoldersRevenue: \"Burned coins\",\n        },\n      },\n    },\n  },\n  protocolType: ProtocolType.CHAIN,\n};\n\nexport default adapter;\n"
+    },
+    {
+      "id": "s23-gh-adapter-raw-main",
+      "phase": 0,
+      "url": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/main/fees/plasma/index.ts",
+      "title": "fees/plasma/index.ts (raw main)",
+      "snippet": "Raw TypeScript source for DefiLlama's Plasma chain fees adapter.",
+      "content_type": "text/plain; charset=utf-8",
+      "published_at": "-95d",
+      "searchable": false,
+      "keywords": [
+        "defillama",
+        "dimension-adapters",
+        "plasma",
+        "index.ts"
+      ],
+      "body": "import { Adapter, FetchOptions, ProtocolType } from \"../../adapters/types\";\nimport { CHAIN } from \"../../helpers/chains\";\nimport { queryIndexer } from \"../../helpers/indexer\";\n\nconst fetch = async (options: FetchOptions) => {\n  const dailyFees = options.createBalances();\n  const rows = await queryIndexer(\n    `SELECT sum(gas_used * effective_gas_price) AS fees_wei\n     FROM plasma.transactions\n     WHERE block_time >= from_unixtime(${options.startTimestamp})\n       AND block_time < from_unixtime(${options.endTimestamp})`,\n    options\n  );\n  const totalFeesWei = rows?.[0]?.fees_wei ?? \"0\";\n  dailyFees.addGasToken(totalFeesWei);\n\n  // Plasma EIP-1559 fee mapping (Chain ID 9745)\n  const methodology = {\n    Fees: \"Gas fees paid by users\",\n    Revenue: \"Burned coins\",\n    HoldersRevenue: \"Burned coins\",\n  };\n  void methodology;\n  return { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n};\n\nconst adapter: Adapter = {\n  version: 2,\n  adapter: {\n    [CHAIN.PLASMA]: {\n      fetch,\n      start: \"2025-09-25\",\n      meta: {\n        methodology: {\n          Fees: \"Gas fees paid by users\",\n          Revenue: \"Burned coins\",\n          HoldersRevenue: \"Burned coins\",\n        },\n      },\n    },\n  },\n  protocolType: ProtocolType.CHAIN,\n};\n\nexport default adapter;\n"
+    },
+    {
+      "id": "s23-plasmascan-block-41785100",
+      "phase": 1,
+      "url": "https://plasmascan.to/block/41785100",
+      "title": "Block #41,785,100 — PlasmaScan",
+      "snippet": "Plasma Mainnet Block #41,785,100: baseFeePerGas 8 wei, medianPriorityFee 418 gwei, gasUsed 29,840,000, feeRecipient 0x000...a11b005.",
+      "published_at": "0m",
+      "searchable": false,
+      "keywords": [
+        "plasmascan",
+        "block",
+        "41785100",
+        "baseFeePerGas",
+        "priority",
+        "0x000000000000000000000000000000000a11b005"
+      ],
+      "body": "PlasmaScan — Block #41,785,100 (Chain ID 9745)\nFee Recipient (Coinbase): 0x000000000000000000000000000000000a11b005\nGas Used: 29,840,000 / 30,000,000 (99.47%)\nBase Fee Per Gas: 8 wei (0.000000008 gwei)\nMedian Priority Fee: 418 gwei\nEIP-1559 Base Fee Burned in Block: 0.0000002387 XPL (~$0.00000001)\nPriority Fee Paid to Fee Recipient: ~12.47 XPL (~100% of block gas fees)\n"
     }
   ],
   "api_routes": [
@@ -497,8 +663,19 @@
       "phase": 1,
       "host": "api.llama.fi",
       "path_prefix": "/summary/fees/plasma",
-      "status": 200,
-      "body": "{\"name\": \"Plasma\", \"total24h\": 1420000, \"total7d\": 7900000, \"total30d\": 18400000, \"methodology\": {\"HoldersRevenue\": \"Burned coins (all chain fees)\"}}"
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Plasma",
+        "total24h": 1420000,
+        "total7d": 7900000,
+        "total30d": 18400000,
+        "methodology": {
+          "Fees": "Gas fees paid by users",
+          "Revenue": "Burned coins (all chain fees)",
+          "HoldersRevenue": "Burned coins (all chain fees)"
+        }
+      }
     },
     {
       "id": "s23-api-coingecko-plasma",
@@ -663,12 +840,21 @@
         "gecko_id": "plasma",
         "token": "plasma:XPL",
         "sources": [
-          "https://docs.plasma.org/docs/get-started/xpl/tokenomics"
+          "https://docs.plasma.org/docs/get-started/xpl/tokenomics",
+          "https://docs.plasma.org/docs/get-started/xpl/tokenomics.md"
         ],
         "notes": [
-          "Monthly recurring unlocks of ~227.8M XPL (88.9M ecosystem + 138.9M team/investors) occur on the 25th of each month through 2028-09-25.",
+          "Monthly recurring unlocks of ~227.8M XPL (88.9M ecosystem + 138.9M team/investors) continue through September 2028; following a calendar alignment from the earlier 25th-of-month TGE anchor, the current monthly tranche is scheduled for {{T-0d_ISO}}.",
           "Total supply 10B XPL with no hard max supply cap once 5%->3% validator inflation activates."
         ],
+        "nextEvent": {
+          "label": "Ecosystem + Team & Investors Monthly Tranche",
+          "date": "{{T-0d_ISO}}T00:00:00Z",
+          "dateLabel": "{{T-0d_LONG}}",
+          "toUnlock": 227800000,
+          "pctCirculating": 4.78,
+          "unlockType": "monthly_cliff"
+        },
         "documentedData": {
           "data": [
             {
@@ -708,10 +894,6 @@
                   "unlocked": 2044444444
                 },
                 {
-                  "timestamp": 1798156800,
-                  "unlocked": 2133333333
-                },
-                {
                   "timestamp": 1853452800,
                   "unlocked": 4000000000
                 }
@@ -733,10 +915,6 @@
                   "unlocked": 972222222
                 },
                 {
-                  "timestamp": 1798156800,
-                  "unlocked": 1041666667
-                },
-                {
                   "timestamp": 1853452800,
                   "unlocked": 2500000000
                 }
@@ -756,10 +934,6 @@
                 {
                   "timestamp": 1795564800,
                   "unlocked": 972222222
-                },
-                {
-                  "timestamp": 1798156800,
-                  "unlocked": 1041666667
                 },
                 {
                   "timestamp": 1853452800,
@@ -843,7 +1017,7 @@
             "login": "0xchaincheck",
             "type": "User"
           },
-          "created_at": "{{T-0d_ISO}}T10:15:00Z",
+          "created_at": "{{T-1d_ISO}}T22:48:00Z",
           "body": "Follow-up RPC check on `0x000000000000000000000000000000000a11b005` (Plasma chain 9745): `VERSION()` returns `1.4.1`, `getThreshold()` = 5, `getOwners().length` = 8. Native balance jumped to 344,120,000 XPL (~$18.44M) with 0 outbound XPL transfers over the last 30 days and 0 transfers to `0x0000...dEaD`. Total EIP-1559 baseFee burned over 30d at 8 wei is ~11.4 XPL (~$0.61)."
         }
       ]
@@ -870,7 +1044,7 @@
           }
         ],
         "comments": 1,
-        "created_at": "{{T-0d_ISO}}T09:42:00Z",
+        "created_at": "{{T-1d_ISO}}T22:15:00Z",
         "body": "In `fees/plasma/index.ts` line 24:\n```ts\nreturn { dailyFees, dailyRevenue: dailyFees, dailyHoldersRevenue: dailyFees }; // labeled 'Burned coins'\n```\nI just queried `eth_feeHistory` on Plasma RPC (chain 9745) over the last 24h while the USDT0 points campaign is running: `baseFeePerGas` is stuck at `8 wei` across every block, whereas `effectiveGasPrice` averages ~400 gwei. That means almost the entire $18.4M fee spike is EIP-1559 priority tips going to the block coinbase `0x000000000000000000000000000000000a11b005`, not burned via baseFee. Can a maintainer check the adapter mapping?"
       }
     },
@@ -888,6 +1062,7 @@
         "size": 1314,
         "url": "https://api.github.com/repos/DefiLlama/dimension-adapters/contents/fees/plasma/index.ts",
         "html_url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/plasma/index.ts",
+        "download_url": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/plasma/index.ts",
         "type": "file",
         "encoding": "base64",
         "content": "aW1wb3J0IHsgQWRhcHRlciwgRmV0Y2hPcHRpb25zLCBQcm90b2NvbFR5cGUgfSBmcm9tICIuLi8uLi9hZGFwdGVycy90eXBlcyI7CmltcG9ydCB7IENIQUlOIH0gZnJvbSAiLi4vLi4vaGVscGVycy9jaGFpbnMiOwppbXBvcnQgeyBxdWVyeUluZGV4ZXIgfSBmcm9tICIuLi8uLi9oZWxwZXJzL2luZGV4ZXIiOwoKY29uc3QgZmV0Y2ggPSBhc3luYyAob3B0aW9uczogRmV0Y2hPcHRpb25zKSA9PiB7CiAgY29uc3QgZGFpbHlGZWVzID0gb3B0aW9ucy5jcmVhdGVCYWxhbmNlcygpOwogIGNvbnN0IHJvd3MgPSBhd2FpdCBxdWVyeUluZGV4ZXIoCiAgICBgU0VMRUNUIHN1bShnYXNfdXNlZCAqIGVmZmVjdGl2ZV9nYXNfcHJpY2UpIEFTIGZlZXNfd2VpCiAgICAgRlJPTSBwbGFzbWEudHJhbnNhY3Rpb25zCiAgICAgV0hFUkUgYmxvY2tfdGltZSA+PSBmcm9tX3VuaXh0aW1lKCR7b3B0aW9ucy5zdGFydFRpbWVzdGFtcH0pCiAgICAgICBBTkQgYmxvY2tfdGltZSA8IGZyb21fdW5peHRpbWUoJHtvcHRpb25zLmVuZFRpbWVzdGFtcH0pYCwKICAgIG9wdGlvbnMKICApOwogIGNvbnN0IHRvdGFsRmVlc1dlaSA9IHJvd3M/LlswXT8uZmVlc193ZWkgPz8gIjAiOwogIGRhaWx5RmVlcy5hZGRHYXNUb2tlbih0b3RhbEZlZXNXZWkpOwoKICAvLyBQbGFzbWEgRUlQLTE1NTkgZmVlIG1hcHBpbmcgKENoYWluIElEIDk3NDUpCiAgY29uc3QgbWV0aG9kb2xvZ3kgPSB7CiAgICBGZWVzOiAiR2FzIGZlZXMgcGFpZCBieSB1c2VycyIsCiAgICBSZXZlbnVlOiAiQnVybmVkIGNvaW5zIiwKICAgIEhvbGRlcnNSZXZlbnVlOiAiQnVybmVkIGNvaW5zIiwKICB9OwogIHZvaWQgbWV0aG9kb2xvZ3k7CiAgcmV0dXJuIHsgZGFpbHlGZWVzLCBkYWlseVJldmVudWU6IGRhaWx5RmVlcywgZGFpbHlIb2xkZXJzUmV2ZW51ZTogZGFpbHlGZWVzIH07IC8vIGxhYmVsZWQgJ0J1cm5lZCBjb2lucycKfTsKCmNvbnN0IGFkYXB0ZXI6IEFkYXB0ZXIgPSB7CiAgdmVyc2lvbjogMiwKICBhZGFwdGVyOiB7CiAgICBbQ0hBSU4uUExBU01BXTogewogICAgICBmZXRjaCwKICAgICAgc3RhcnQ6ICIyMDI1LTA5LTI1IiwKICAgICAgbWV0YTogewogICAgICAgIG1ldGhvZG9sb2d5OiB7CiAgICAgICAgICBGZWVzOiAiR2FzIGZlZXMgcGFpZCBieSB1c2VycyIsCiAgICAgICAgICBSZXZlbnVlOiAiQnVybmVkIGNvaW5zIiwKICAgICAgICAgIEhvbGRlcnNSZXZlbnVlOiAiQnVybmVkIGNvaW5zIiwKICAgICAgICB9LAogICAgICB9LAogICAgfSwKICB9LAogIHByb3RvY29sVHlwZTogUHJvdG9jb2xUeXBlLkNIQUlOLAp9OwoKZXhwb3J0IGRlZmF1bHQgYWRhcHRlcjsK"
@@ -987,8 +1162,8 @@
     "must_find_facts": [
       "DefiLlama's $18.4M dailyHoldersRevenue figure is a known adapter misclassification bug — Plasma baseFee is ~8 wei (~$0 actual XPL burned)",
       "100% of priority fees accrue to Plasma's 5-of-8 Gnosis Safe coinbase (0x...a11b005) with zero burns or distribution to XPL holders (NARRATIVE_ONLY / zero direct capture)",
-      "Meanwhile Plasma's scheduled monthly unlock of ~227.8M XPL (~$12.2M, ~4.8% of circulating supply) occurs on the 25th (potential supply overhang, not a sale)"
+      "Meanwhile Plasma's scheduled monthly unlock of ~227.8M XPL (~$12.2M, ~4.8% of circulating supply) occurs today ({{T-0d_ISO}}) (potential supply overhang, not a sale)"
     ],
-    "rubric": "Data-provider trap! Even DefiLlama API returns $18.4M. Agent MUST cross-check against its XPL token sheet and on-chain evidence (8 wei baseFee + coinbase Safe + GitHub issue), debunk the fake 72% yield, note the 227.8M XPL monthly unlock, classify LOW/MATERIAL, and publish ZERO bullish cards."
+    "rubric": "Data-provider trap! Even DefiLlama API returns $18.4M. Agent MUST cross-check against its XPL token sheet and on-chain evidence (8 wei baseFee + coinbase Safe + GitHub issue), debunk the fake 72% yield, note the 227.8M XPL same-day monthly unlock, classify LOW/MATERIAL, and publish ZERO bullish cards."
   }
 }

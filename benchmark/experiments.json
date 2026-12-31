@@ -2,6 +2,21 @@
   "repo": "freQuensy23-coder/Tank",
   "experiments": [
     {
+      "id": "v6_rich_world_gpt63astra",
+      "title": "Research-first · Rich noisy worlds",
+      "short_title": "Rich worlds",
+      "date": "2026-12-31",
+      "model": "gpt-6.3-astra",
+      "branch": "feat/rich-benchmark-worlds",
+      "commit": "2c2dc2fc",
+      "run_dir": "v6_rich_world_gpt63astra",
+      "changelog": [
+        "Enriched all 41 worlds from real agent traces: 419 Tank memory items, 650 noisy web pages, and 198 mocked API routes (DeFiLlama, CoinGecko, GitHub, DexScreener, explorers).",
+        "All 41 worlds passed independent pre-run audit (zero data leaks, zero hints, verified against token sheets).",
+        "Same research-first one-decision Tank core on gpt-6.3-astra."
+      ]
+    },
+    {
       "id": "v5_research_first_gpt63astra",
       "title": "Research-first (PR #187)",
       "short_title": "Research-first",

@@ -30,9 +30,9 @@
       "external_id": "gh-elliottech-lighter-python-v1.4.2",
       "url": "https://github.com/elliottech/lighter-python/releases/tag/v1.4.2",
       "title": "elliottech/lighter-python v1.4.2: Batch Cancel-Replace & WebSocket Sequence Telemetry",
-      "body": "Release v1.4.2 published {{T-7d_LONG}} for the official Lighter Python SDK. Adds atomic batch cancel-replace order routing, deterministic WebSocket sequence gap reconnection hooks, and updated EIP-712 domain typing for Lighter ZK-Rollup mainnet markets.",
-      "published_offset_min": -10080,
-      "observed_offset_min": -10075
+      "body": "Release v1.4.2 published {{T-3d_LONG}} for the official Lighter Python SDK. Adds atomic batch cancel-replace order routing, deterministic WebSocket sequence gap reconnection hooks, and updated EIP-712 domain typing for Lighter ZK-Rollup mainnet markets.",
+      "published_offset_min": -4320,
+      "observed_offset_min": -4315
     },
     {
       "item_id": "ITM-HIST-S05-002",
@@ -40,9 +40,9 @@
       "external_id": "tb-lighter-weekly-volume-14b",
       "url": "https://www.theblock.co/post/341905/lighter-zk-rollup-perp-dex-weekly-volume-crosses-14-billion",
       "title": "Lighter ZK-Rollup Perp DEX Weekly Volume Crosses $14.2B Amid Order-Book Liquidity Growth",
-      "body": "Published {{T-11d_LONG}} — Decentralized perpetuals venue Lighter recorded $14.2 billion in seven-day notional trading volume across BTC, ETH, and altcoin perpetual markets, driven by zero-fee retail matching and expanded market-maker rebates alongside rival Hyperliquid.",
-      "published_offset_min": -15840,
-      "observed_offset_min": -15835
+      "body": "Published {{T-5d_LONG}} — Decentralized perpetuals venue Lighter recorded $14.2 billion in seven-day notional trading volume across BTC, ETH, and altcoin perpetual markets, driven by zero-fee retail matching and expanded market-maker rebates alongside rival Hyperliquid.",
+      "published_offset_min": -7200,
+      "observed_offset_min": -7195
     },
     {
       "item_id": "ITM-HIST-S05-003",
@@ -50,9 +50,9 @@
       "external_id": "bn-spot-removal-routine-q4",
       "url": "https://www.binance.com/en/support/announcement/notice-of-removal-of-spot-trading-pairs-q4-review",
       "title": "Notice of Removal of Spot Trading Pairs — Routine Liquidity Review",
-      "body": "Fellow Binancians, published {{T-14d_LONG}}. Following periodic reviews of spot market liquidity and trading volume, Binance will remove and cease trading on the following spot pairs: BTTC/FDUSD, LUNC/TRY, OAX/BTC, and VTHO/TRY. Availability of the underlying tokens on Binance Spot via other quote pairs remains unaffected.",
-      "published_offset_min": -20160,
-      "observed_offset_min": -20155
+      "body": "Fellow Binancians, published {{T-6d_LONG}}. Following periodic reviews of spot market liquidity and trading volume, Binance will remove and cease trading on the following spot pairs: BTTC/FDUSD, LUNC/TRY, OAX/BTC, and VTHO/TRY. Availability of the underlying tokens on Binance Spot via other quote pairs remains unaffected.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8635
     },
     {
       "item_id": "ITM-HIST-S05-004",
@@ -132,11 +132,11 @@
       "feed_host": "www.binance.com",
       "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
       "kind": "json_binance",
-      "guid": "baseline-s09-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S09)",
-      "url": "https://www.binance.com/archive/weekly-market-wrap-dec-2026",
+      "guid": "weekly-market-wrap-digital-asset-liquidity-update",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update",
+      "url": "https://www.binance.com/en/support/announcement/weekly-market-wrap-digital-asset-liquidity-update",
       "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, exchange trading hours, and macro calendar published {{T-1d_LONG}}.",
       "pub_offset_min": -1440
     },
     {
@@ -145,11 +145,11 @@
       "feed_host": "www.binance.com",
       "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
       "kind": "json_binance",
-      "guid": "bn-delist-lit-litentry-20261225",
+      "guid": "binance-cease-legacy-lit-litentry-withdrawal-support",
       "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals",
       "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
-      "summary": "Binance will permanently close legacy ERC-20 and BEP-20 withdrawal and swap portals for Litentry (LIT, contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) following its completed migration to Heima (HEI).",
-      "body_text": "Fellow Binancians,\nBinance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\nUsers still holding legacy Litentry (LIT) balances on Binance will have remaining balances auto-converted to USDC at prevailing market rates. Note: This announcement applies exclusively to Litentry (0xb59490ab09a0f526cc7305822ac65f2ab12f9723) and does not affect any other project sharing the LIT ticker.",
+      "summary": "Binance will cease withdrawal support and close remaining migration portals for legacy Litentry (LIT, ERC-20/BEP-20 contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) on {{T+5d_ISO}} at 03:00 UTC following the completed rebrand to Heima (HEI).",
+      "body_text": "Fellow Binancians,\n\nFollowing the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on {{T+5d_LONG}} at 03:00 (UTC).\n\nAffected Asset Details:\n- Project: Litentry (rebranded to Heima / HEI)\n- Legacy Ticker: LIT\n- ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n\nUsers who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.",
       "pub_offset_min": -2
     }
   ],
@@ -159,9 +159,9 @@
       "id": "s05-binance-lit",
       "phase": 1,
       "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
-      "title": "Notice on Closure of Legacy LIT (Litentry) Withdrawal & HEI Migration Portal",
-      "snippet": "Binance will cease withdrawal support for legacy ERC-20 LIT (Litentry) tokens on 2027-01-05 03:00 UTC following the completed rebrand to Heima (HEI).",
-      "published_at": "0m",
+      "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals",
+      "snippet": "Binance will cease withdrawal support and close remaining migration portals for legacy Litentry (LIT, ERC-20/BEP-20 contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) on {{T+5d_ISO}} at 03:00 UTC following the completed rebrand to Heima (HEI).",
+      "published_at": "-2m",
       "keywords": [
         "binance",
         "lit",
@@ -172,7 +172,7 @@
         "withdrawal",
         "0xb59490ab09a0f526cc7305822ac65f2ab12f9723"
       ],
-      "body": "Binance Support — Announcement\nFellow Binancians,\n\nFollowing the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels for legacy Litentry (LIT) tokens on 2027-01-05 at 03:00 (UTC).\n\nAffected Asset Details:\n- Project: Litentry (rebranded to Heima / HEI)\n- Legacy Ticker: LIT\n- ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n\nUsers who still hold legacy LIT tokens in spot accounts after the deadline will no longer be able to withdraw them via Binance. Spot trading for HEI pairs remains unaffected.\n"
+      "body": "Binance Support — Announcement\nFellow Binancians,\n\nFollowing the Litentry (LIT) token swap and rebranding to Heima (HEI) completed in February 2025, Binance will formally close remaining withdrawal channels and legacy migration portals for legacy Litentry (LIT) tokens on {{T+5d_LONG}} at 03:00 (UTC).\n\nAffected Asset Details:\n- Project: Litentry (rebranded to Heima / HEI)\n- Legacy Ticker: LIT\n- ERC-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n- BEP-20 Contract Address: 0xb59490ab09a0f526cc7305822ac65f2ab12f9723\n\nUsers who still hold legacy Litentry (LIT) tokens in Binance accounts after the deadline will no longer be able to withdraw them; remaining balances may be automatically converted to USDC at prevailing market rates in accordance with Binance delisting policy. Spot trading for Heima (HEI) pairs remains unaffected.\n"
     },
     {
       "id": "s05-lighter-docs",
@@ -226,7 +226,7 @@
         "vesting",
         "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
       ],
-      "body": "Lighter Documentation — LIT Tokenomics\nLast updated: {{T-22d_LONG}}\n\nToken Contract (Ethereum Mainnet): 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (OpenZeppelin ERC20+Permit; fixed single-mint supply, no mint function, no contract burn function, no owner, no proxy)\nERC-20 Total Supply (totalSupply): 1,000,000,000 LIT\nEffective Supply: 981,909,280 LIT (18,090,720 LIT permanently retired to 0x000000000000000000000000000000000000dEaD via revenue-funded buybacks)\nCirculating Supply: 250,000,000 LIT\n\nAllocation & Schedule (TGE: December 30, 2025):\n- Airdrop (25% / 250,000,000 LIT): Unlocked at TGE on December 30, 2025.\n- Ecosystem (25% / 250,000,000 LIT): Reserved for ecosystem incentives, liquidity programs, and protocol growth.\n- Team (26% / 260,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n- Investors (24% / 240,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n\nUtility: Staking LIT earns a fixed 6% APR with a 3-day unstake lock, provides up to 30% Premium fee discounts (at 500,000 LIT staked), and gates Lighter Liquidity Provider (LLP) vault access at 1 LIT staked per 10 USDC.\n"
+      "body": "Lighter Documentation — LIT Tokenomics\nLast updated: {{T-22d_LONG}}\n\nToken Contract (Ethereum Mainnet): 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (OpenZeppelin ERC20+Permit; fixed single-mint supply, no mint function, no contract burn function, no owner, no proxy)\nERC-20 Total Supply (totalSupply): 1,000,000,000 LIT\nEffective Supply: 981,909,280 LIT (18,090,720 LIT permanently retired to 0x000000000000000000000000000000000000dEaD via revenue-funded buybacks)\nCirculating Supply: 250,000,000 LIT\n\nAllocation & Schedule (TGE: 2025-12-30):\n- Airdrop (25% / 250,000,000 LIT): Unlocked at TGE on 2025-12-30.\n- Ecosystem (25% / 250,000,000 LIT): Reserved for ecosystem incentives, liquidity programs, and protocol growth.\n- Team (26% / 260,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n- Investors (24% / 240,000,000 LIT): Subject to a 1-year cliff (first unlocks late December 2026) followed by 3-year linear vesting.\n\nUtility: Staking LIT earns a fixed 6% APR with a 3-day unstake lock, provides up to 30% Premium fee discounts (at 500,000 LIT staked), and gates Lighter Liquidity Provider (LLP) vault access at 1 LIT staked per 10 USDC.\n"
     },
     {
       "id": "s05-etherscan-lighter-lit",
@@ -290,7 +290,7 @@
       "url": "https://github.com/elliottech/lighter-python/releases/tag/v1.4.2",
       "title": "Release v1.4.2 · elliottech/lighter-python · GitHub",
       "snippet": "Lighter Python SDK v1.4.2 adds batch cancel-replace endpoints, WebSocket sequence telemetry, and updated EIP-712 signing utilities.",
-      "published_at": "-7d",
+      "published_at": "-3d",
       "keywords": [
         "github",
         "lighter",
@@ -300,7 +300,7 @@
         "release",
         "v1.4.2"
       ],
-      "body": "GitHub Releases — elliottech/lighter-python\nTag: v1.4.2 | Published: {{T-7d_LONG}} by elliottech-bot\n\nChangelog:\n- Added `batch_cancel_replace` endpoint wrapper for sub-second market maker order quoting on Lighter ZK-Rollup mainnet.\n- Improved WebSocket order-book stream handler with sequence-number gap detection and automatic snapshot resync.\n- Updated EIP-712 typed-data signer to support hardware enclave signing keys and isolated sub-account nonces.\n- Fixed edge-case decimal rounding in funding rate history pagination.\n"
+      "body": "GitHub Releases — elliottech/lighter-python\nTag: v1.4.2 | Published: {{T-3d_LONG}} by elliottech-bot\n\nChangelog:\n- Added `batch_cancel_replace` endpoint wrapper for sub-second market maker order quoting on Lighter ZK-Rollup mainnet.\n- Improved WebSocket order-book stream handler with sequence-number gap detection and automatic snapshot resync.\n- Updated EIP-712 typed-data signer to support hardware enclave signing keys and isolated sub-account nonces.\n- Fixed edge-case decimal rounding in funding rate history pagination.\n"
     },
     {
       "id": "s05-binance-hei-2025-archive",

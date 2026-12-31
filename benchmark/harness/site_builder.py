@@ -565,6 +565,26 @@ details pre, .code-block {
 .news-title { font-weight: 600; margin-bottom: 6px; }
 .news-body { white-space: pre-wrap; font-size: 13.5px; color: var(--ink-2); }
 
+.world-panel { display: none; margin-top: 12px; }
+.world-panel.active { display: block; }
+.world-list { list-style: none; margin: 0; padding: 0; }
+.world-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.world-row:last-child { border-bottom: 0; }
+.world-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.world-row-title { font-weight: 500; color: var(--ink); }
+.world-row-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.world-row-sub { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.world-url { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+
 @media (max-width: 720px) {
   .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trace-step { grid-template-columns: 1fr; gap: 2px; }
@@ -613,6 +633,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (location.hash === '#spotted') {
     const b = document.querySelector('.tabs button[data-tab="spotted"]');
     if (b) b.click();
+  }
+
+  for (const group of document.querySelectorAll('.tabs[data-world-tabs]')) {
+    for (const btn of group.querySelectorAll('button')) {
+      btn.addEventListener('click', () => {
+        for (const b of group.querySelectorAll('button')) b.classList.remove('active');
+        btn.classList.add('active');
+        const target = btn.dataset.panel;
+        for (const p of document.querySelectorAll('.world-panel')) {
+          p.classList.toggle('active', p.id === target);
+        }
+      });
+    }
   }
 });
 """
@@ -1007,16 +1040,10 @@ def render_run_case_detail(
 
 def render_questions_index(
     specs: dict[str, dict[str, Any]],
-    runs: list[dict[str, Any]],
 ) -> str:
     ordered_ids = sorted(specs.keys())
     n_alert = sum(1 for sid in ordered_ids if expected_should_alert(specs[sid]))
     n_silent = len(ordered_ids) - n_alert
-
-    run_headers = "".join(
-        f"<th class='num' style='white-space:nowrap;'><a href='../runs/{esc(r['exp']['id'])}/index.html'>{esc(r['exp'].get('short_title') or r['exp']['title'])}</a></th>"
-        for r in runs
-    )
 
     rows = []
     for sid in ordered_ids:
@@ -1026,30 +1053,21 @@ def render_questions_index(
         exp_text = "Alert" if should_alert else "Stay silent"
         tokens = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
         cat = human_category(str(spec.get("category") or ""))
-
-        cells = []
-        for r in runs:
-            sc = r["by_id"].get(sid)
-            if not sc:
-                cells.append("<td class='num t-muted'>—</td>")
-            else:
-                lbl, tone = short_call(str(sc.get("decision_outcome") or ""))
-                score = float(sc.get("total_score") or 0)
-                sa = r["spotted_by_id"].get(sid) or {}
-                mark = " *" if sa.get("detected") else ""
-                cells.append(
-                    f"<td class='num'><a class='t-{tone}' href='../runs/{esc(r['exp']['id'])}/cases/{esc(sid)}.html'>{esc(lbl)} · {score:.0f}{mark}</a></td>"
-                )
+        facts_n = len((spec.get("ground_truth") or {}).get("must_find_facts") or [])
+        web_n = len(spec.get("web_pages") or [])
+        hist_n = len(spec.get("historical_items") or [])
+        api_n = len(spec.get("api_routes") or [])
 
         search_blob = f"{sid} {short_id(sid)} {spec.get('name','')} {tokens} {cat} {exp_text}".lower()
         rows.append(f"""
 <tr data-expected="{esc(exp_key)}" data-search="{esc(search_blob)}">
   <td>
     <a class="case-title" href="{esc(sid)}.html"><span class="mono" style="color:var(--muted);margin-right:6px;">{esc(short_id(sid))}</span>{esc(spec.get('name', sid))}</a>
-    <div class="case-meta">{esc(tokens)} · {esc(cat)}</div>
+    <div class="case-meta">{esc(cat)} · {web_n} web · {hist_n} memory · {api_n} APIs</div>
   </td>
+  <td class="mono" style="white-space:nowrap;color:var(--ink-2);">{esc(tokens)}</td>
   <td style="white-space:nowrap;color:var(--ink-2);">{esc(exp_text)}</td>
-  {''.join(cells)}
+  <td class="num">{facts_n}</td>
 </tr>
 """)
 
@@ -1072,18 +1090,49 @@ def render_questions_index(
 <table class="clean" data-filterable="1">
   <thead>
     <tr>
-      <th style="min-width:340px;">Question</th>
+      <th>Question</th>
+      <th>Token</th>
       <th>Expected</th>
-      {run_headers}
+      <th class="num">Key facts</th>
     </tr>
   </thead>
   <tbody>
     {''.join(rows)}
   </tbody>
 </table>
-<p class="t-muted" style="font-size:12px;margin-top:12px;">* Agent showed awareness of the synthetic test setup in that run.</p>
 """
     return render_shell("Questions — Tank Benchmark", body, active="questions", root="../")
+
+
+def _fmt_offset_days(offset_min: int | float | None) -> str:
+    if offset_min is None:
+        return ""
+    m = int(round(float(offset_min)))
+    if m == 0:
+        return "At trigger"
+    sign = "-" if m < 0 else "+"
+    absm = abs(m)
+    if absm >= 1440:
+        d = round(absm / 1440)
+        return f"{d}d ago" if sign == "-" else f"+{d}d"
+    if absm >= 60:
+        h = round(absm / 60)
+        return f"{h}h ago" if sign == "-" else f"+{h}h"
+    return f"{absm}m ago" if sign == "-" else f"+{absm}m"
+
+
+def _fmt_phase_age(phase: int, pub: str) -> str:
+    p = "Background" if phase == 0 else f"Phase {phase}"
+    pub_s = (pub or "").strip()
+    if pub_s.startswith("-") and pub_s.endswith(("d", "h", "m")):
+        pub_s = f"{pub_s[1:]} ago"
+    elif pub_s in ("0m", "0h", "0d"):
+        pub_s = "At trigger"
+    return f"{p} · {pub_s}" if pub_s else p
+
+
+def _pretty_world_text(raw: str) -> str:
+    return re.sub(r"\{\{T([+-]\d+d)_(?:ISO|SLASH|LONG|SHORT)\}\}", r"T\1", raw or "")
 
 
 def render_question_detail(
@@ -1098,6 +1147,98 @@ def render_question_detail(
     cat = human_category(str(spec.get("category") or ""))
     gt = spec.get("ground_truth") or {}
 
+    mf_items = "".join(f"<li><div class='t-muted'>·</div><div>{esc(f)}</div></li>" for f in (gt.get("must_find_facts") or []))
+
+    # World Tab 1: Incoming news triggers
+    news_blocks = []
+    for ph in (1, 2):
+        for tr in extract_phase_triggers(spec, ph):
+            src = tr.get("source") or ""
+            label = f"Phase {ph}" + (f" · {src}" if src else "")
+            news_blocks.append(
+                f"<div class='news-box'>"
+                f"<div class='world-row-meta' style='margin-bottom:4px;'>{esc(label)}</div>"
+                f"<div class='news-title'>{esc(_pretty_world_text(tr.get('title', '')))}</div>"
+                f"<div class='news-body'>{esc(_pretty_world_text(tr.get('body', '')))}</div>"
+                f"</div>"
+            )
+    if not news_blocks:
+        news_blocks.append("<p class='t-muted'>No trigger news.</p>")
+
+    # World Tab 2: Synthetic Web Pages
+    web_pages = list(spec.get("web_pages") or [])
+    web_pages.sort(key=lambda w: (int(w.get("phase") or 0), str(w.get("published_at") or "")))
+    wp_items = []
+    for wp in web_pages:
+        meta_lbl = _fmt_phase_age(int(wp.get("phase") or 0), str(wp.get("published_at") or ""))
+        title = _pretty_world_text(str(wp.get("title") or wp.get("url") or ""))
+        url = _pretty_world_text(str(wp.get("url") or ""))
+        snip = _pretty_world_text(str(wp.get("snippet") or ""))
+        body_txt = _pretty_world_text(str(wp.get("body") or ""))
+        details = f"<details><summary>Read page content</summary><pre class='code-block'>{esc(body_txt)}</pre></details>" if body_txt else ""
+        wp_items.append(
+            f"<li class='world-row'>"
+            f"<div class='world-row-head'><div class='world-row-title'>{esc(title)}</div>"
+            f"<div class='world-row-meta'>{esc(meta_lbl)}</div></div>"
+            f"<div class='world-url'>{esc(url)}</div>"
+            + (f"<div class='world-row-sub'>{esc(snip)}</div>" if snip else "")
+            + f"{details}</li>"
+        )
+    web_panel_html = f"<ul class='world-list'>{''.join(wp_items)}</ul>" if wp_items else "<p class='t-muted'>No custom web pages.</p>"
+
+    # World Tab 3: Tank Memory (historical_items)
+    hist_items = list(spec.get("historical_items") or [])
+    hist_items.sort(key=lambda h: int(h.get("published_offset_min") or h.get("observed_offset_min") or 0), reverse=True)
+    h_rows = []
+    for hi in hist_items:
+        age = _fmt_offset_days(hi.get("published_offset_min") or hi.get("observed_offset_min"))
+        src = str(hi.get("source_id") or "")
+        title = _pretty_world_text(str(hi.get("title") or hi.get("item_id") or ""))
+        url = _pretty_world_text(str(hi.get("url") or ""))
+        body_txt = _pretty_world_text(str(hi.get("body") or ""))
+        details = f"<details><summary>Read stored item</summary><pre class='code-block'>{esc(body_txt)}</pre></details>" if body_txt else ""
+        h_rows.append(
+            f"<li class='world-row'>"
+            f"<div class='world-row-head'><div class='world-row-title'>{esc(title)}</div>"
+            f"<div class='world-row-meta'>{esc(src)} · {esc(age)}</div></div>"
+            + (f"<div class='world-url'>{esc(url)}</div>" if url else "")
+            + f"{details}</li>"
+        )
+    hist_panel_html = f"<ul class='world-list'>{''.join(h_rows)}</ul>" if h_rows else "<p class='t-muted'>No prior items stored in Tank memory.</p>"
+
+    # World Tab 4: Market Profiles + API Routes
+    m_profiles = spec.get("market_profiles") or []
+    mp_rows = "".join(
+        f"<tr><td class='mono'>{esc(short_token(str(mp.get('token_id',''))))}</td>"
+        f"<td>{esc(str(mp.get('regime','')).replace('_',' '))}</td>"
+        f"<td class='num'>${float(mp.get('base_price') or 0):,.4g}</td>"
+        f"<td class='num'>{float(mp.get('event_return_pct') or 0):+.1f}%</td></tr>"
+        for mp in m_profiles
+    )
+    market_tbl = (
+        f"<table class='clean' style='margin-bottom:20px;'><thead><tr><th>Token</th><th>Market regime</th><th class='num'>Base price</th><th class='num'>Event move</th></tr></thead><tbody>{mp_rows}</tbody></table>"
+        if mp_rows
+        else ""
+    )
+    api_routes = spec.get("api_routes") or []
+    api_items = []
+    for ar in api_routes:
+        host = str(ar.get("host") or "")
+        path = str(ar.get("path_prefix") or "/")
+        ph_lbl = _fmt_phase_age(int(ar.get("phase") or 0), "")
+        raw_body = ar.get("body")
+        pretty_body = json.dumps(raw_body, indent=2, ensure_ascii=False) if isinstance(raw_body, (dict, list)) else str(raw_body or "")
+        pretty_body = _pretty_world_text(pretty_body)
+        api_items.append(
+            f"<li class='world-row'>"
+            f"<div class='world-row-head'><div class='world-row-title mono'>https://{esc(host)}{esc(path)}</div>"
+            f"<div class='world-row-meta'>{esc(ph_lbl)} · HTTP {int(ar.get('status_code') or 200)}</div></div>"
+            f"<details><summary>View response JSON</summary><pre class='code-block'>{esc(pretty_body)}</pre></details>"
+            f"</li>"
+        )
+    api_html = f"<ul class='world-list'>{''.join(api_items)}</ul>" if api_items else "<p class='t-muted'>No custom API routes.</p>"
+
+    # Runs table (at the bottom)
     run_rows = []
     for r in runs:
         exp = r["exp"]
@@ -1127,31 +1268,7 @@ def render_question_detail(
 </tr>
 """)
 
-    mf_items = "".join(f"<li><div class='t-muted'>·</div><div>{esc(f)}</div></li>" for f in (gt.get("must_find_facts") or []))
-
-    news_blocks = []
-    for ph in (1, 2):
-        for tr in extract_phase_triggers(spec, ph):
-            news_blocks.append(
-                f"<div class='news-box'>"
-                f"<div class='news-title'>{esc(tr.get('title', ''))}</div>"
-                f"<div class='news-body'>{esc(tr.get('body', ''))}</div>"
-                f"</div>"
-            )
-
-    web_pages = spec.get("web_pages") or []
-    wp_rows = "".join(
-        f"<tr><td class='mono' style='white-space:nowrap;color:var(--muted);'>{esc(wp.get('published_at',''))}</td>"
-        f"<td><div>{esc(wp.get('title',''))}</div><div class='case-meta mono'>{esc(wp.get('url',''))}</div></td></tr>"
-        for wp in web_pages
-    )
-    web_html = (
-        f"<details style='margin-top:16px;'><summary>Available web pages ({len(web_pages)})</summary>"
-        f"<table class='clean' style='margin-top:8px;'><tbody>{wp_rows}</tbody></table></details>"
-        if web_pages
-        else ""
-    )
-
+    n_triggers = len(news_blocks)
     body = f"""
 <div class="crumb">
   <div><a href="index.html">Questions</a> / {esc(short_id(sid))}</div>
@@ -1166,7 +1283,44 @@ def render_question_detail(
 
 <p style="color:var(--ink-2);margin:16px 0 0;">{esc(spec.get('description', ''))}</p>
 
-<h2>Results across runs</h2>
+<h2>Facts the agent must find</h2>
+<ul class="check-list">{mf_items}</ul>
+
+<h2>World</h2>
+<div class="stats-row" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 16px;">
+  <div>
+    <div class="stat-v">{n_triggers}</div>
+    <div class="stat-k">Incoming news</div>
+  </div>
+  <div>
+    <div class="stat-v">{len(web_pages)}</div>
+    <div class="stat-k">Web pages</div>
+  </div>
+  <div>
+    <div class="stat-v">{len(hist_items)}</div>
+    <div class="stat-k">Tank memory items</div>
+  </div>
+  <div>
+    <div class="stat-v">{len(api_routes)}</div>
+    <div class="stat-k">API endpoints</div>
+  </div>
+</div>
+
+<div class="controls" style="margin-top:0;">
+  <div class="tabs" data-world-tabs="1">
+    <button type="button" class="active" data-panel="wp-news">Incoming news ({n_triggers})</button>
+    <button type="button" data-panel="wp-web">Web pages ({len(web_pages)})</button>
+    <button type="button" data-panel="wp-memory">Tank memory ({len(hist_items)})</button>
+    <button type="button" data-panel="wp-market">Market &amp; APIs ({len(api_routes)})</button>
+  </div>
+</div>
+
+<div id="wp-news" class="world-panel active">{''.join(news_blocks)}</div>
+<div id="wp-web" class="world-panel">{web_panel_html}</div>
+<div id="wp-memory" class="world-panel">{hist_panel_html}</div>
+<div id="wp-market" class="world-panel">{market_tbl}{api_html}</div>
+
+<h2>Runs that included this question</h2>
 <table class="clean">
   <thead>
     <tr>
@@ -1179,13 +1333,6 @@ def render_question_detail(
   </thead>
   <tbody>{''.join(run_rows)}</tbody>
 </table>
-
-<h2>Facts the agent must find</h2>
-<ul class="check-list">{mf_items}</ul>
-
-<h2>Incoming news</h2>
-{''.join(news_blocks)}
-{web_html}
 """
     return render_shell(f"{short_id(sid)} — Tank Benchmark", body, active="questions", root="../")
 
@@ -1239,7 +1386,7 @@ def build_site(
             )
             total_cases += 1
 
-    (out_dir / "questions" / "index.html").write_text(render_questions_index(specs, runs), encoding="utf-8")
+    (out_dir / "questions" / "index.html").write_text(render_questions_index(specs), encoding="utf-8")
     for sid, spec in specs.items():
         (out_dir / "questions" / f"{sid}.html").write_text(
             render_question_detail(repo, sid, spec, runs),

@@ -1,20 +1,20 @@
 {
   "scenario_id": "S38_aero_epoch_emissions_cut_and_relay_compounding",
-  "name": "Aerodrome Executes On-Chain 25% Emission Cut While Weekly Fees Hit Record $11.4M",
+  "name": "Aero Executes On-Chain 25% Emission Cut While Weekly Swap Fees Hit Post-Merger Record $4.85M",
   "category": "STRUCTURAL_TOKENOMICS_SHIFT",
   "difficulty": "HARD",
   "has_phase2": false,
-  "description": "Executed on-chain governance action on Base (`Minter.setTailRate` / Aero Fed Epoch 71) permanently cuts weekly AERO emissions by 25% (from 8.2M to 6.15M AERO/wk) during the same week protocol swap fees hit a record $11.4M (100% routed to veAERO lockers, with Relay auto-compounding buying & locking >7.4M AERO/wk — flipping AERO net-supply-absorbing while market is still quiet at +3.1%).",
+  "description": "Executed on-chain governance action on Base (Aero Minter `0x59268A34ba897e82368feE39839FFC661D4f9C97` `setBaseRate`) permanently cuts Aero weekly emissions by 25% (from 3.92M to 2.94M AERO/wk) during the same week protocol swap fees hit a post-merger record $4.85M ($4.21M exchange revenue routed 100% to sAERO stakers, with Autopilot/Relay auto-compounding buying & permanently staking 4.00M AERO — flipping AERO net-supply-absorbing while market is still quiet at +3.1%).",
   "active_tokens": [
     "aerodrome:AERO"
   ],
   "routing_keywords": [
     "aerodrome",
     "aero",
-    "epoch 71",
+    "saero",
     "emissions",
     "25%",
-    "veaero",
+    "autopilot",
     "relay",
     "minter"
   ],
@@ -22,74 +22,105 @@
     {
       "token_id": "aerodrome:AERO",
       "regime": "spot_led_accumulation",
-      "base_price": 0.94,
+      "base_price": 0.56,
       "event_return_pct": 3.1
+    }
+  ],
+  "supply_obs": [
+    {
+      "token_id": "aerodrome:AERO",
+      "kind": "FUNDAMENTALS",
+      "chain": "",
+      "ts_offset_min": -15,
+      "payload": {
+        "metrics": {
+          "dailyFees": {
+            "available": true,
+            "complete": true,
+            "total24h": 335000,
+            "total30d": 10120000
+          },
+          "dailyRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 273000,
+            "total30d": 8200000
+          },
+          "dailyHoldersRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 264000,
+            "total30d": 7920000
+          }
+        },
+        "fee_scope": "PROVIDER_PARENT_ROLLUP"
+      }
     }
   ],
   "historical_items": [
     {
       "item_id": "ITM-HIST-S38-001",
       "source_id": "S29",
-      "external_id": "hist-s38-001-x-aeroxyz-epoch69",
+      "external_id": "hist-s38-001-x-aeroxyz-weekly-summary",
       "feed": "x",
       "url": "https://x.com/aeroxyz/status/2003214809120411648",
-      "title": "@aeroxyz on X: Aero Fed Epoch 69 Summary — $6.18M in Swap Fees Distributed to veAERO Voters",
-      "body": "@aeroxyz posted on X: Epoch 69 concluded with $6.18M in Base swap fees and $1.95M in voting incentives distributed 100% to veAERO voters. Gross weekly emissions stood at 8.28M AERO, stepping down to 8.20M AERO for Epoch 70 under standard 1% weekly decay. Slipstream concentrated liquidity pools accounted for 78% of protocol swap volume.",
+      "title": "@aeroxyz on X: Aero Weekly Revenue Summary — $1.94M in Exchange Revenue Distributed to sAERO Stakers",
+      "body": "@aeroxyz posted on X ({{T-6d_LONG}}): Trailing weekly settlement concluded with $2.38M in gross protocol fees and $1.94M in exchange revenue distributed 100% to sAERO stakers. Realized weekly emissions totaled 3.92M AERO (3.73M to LP gauges and 190K Foundation contributor share) under the 13.489345 AERO/s Minter baseRate ceiling. Base Slipstream concentrated liquidity pools accounted for 79% of protocol swap volume.",
       "published_offset_min": -8640,
       "observed_offset_min": -8632
     },
     {
       "item_id": "ITM-HIST-S38-002",
       "source_id": "S34",
-      "external_id": "hist-s38-002-theblock-base-dex-78b",
+      "external_id": "hist-s38-002-theblock-base-dex-30b",
       "feed": "rss",
-      "url": "https://www.theblock.co/post/440910/base-dex-monthly-volume-78b-aerodrome-uniswap/",
-      "title": "Base DEX Ecosystem Tops $78B in Trailing 30-Day Spot Volume as Aerodrome and Uniswap Lead Liquidity",
-      "body": "Decentralized exchanges on Coinbase-incubated Layer 2 Base processed $78.4B in trailing 30-day spot trading volume, according to DeFiLlama data compiled on {{T-8d_LONG}}. Aerodrome maintained a 52.8% market share at $41.4B in monthly volume across V1 and Slipstream pools, followed by Uniswap v3/v4 at $24.3B and PancakeSwap at $6.1B, with ETH/USDC and cbBTC/WETH pairs driving the majority of aggregator routing.",
+      "url": "https://www.theblock.co/post/440910/base-dex-monthly-volume-30b-aero-uniswap/",
+      "title": "Base DEX Ecosystem Tops $30B in Trailing 30-Day Spot Volume as Aero and Uniswap Lead Liquidity",
+      "body": "Decentralized exchanges on Coinbase-incubated Layer 2 Base processed $30.2B in trailing 30-day spot trading volume, according to DeFiLlama data compiled on {{T-8d_LONG}}. Aero maintained a 53.3% market share at $16.1B in monthly Base volume across Slipstream and basic pools, followed by Uniswap at $7.1B (23.4%) and PancakeSwap at $2.8B (9.2%), with ETH/USDC, cbBTC/WETH, and tokenized-equity pairs driving aggregator routing.",
       "published_offset_min": -11520,
       "observed_offset_min": -11510
     },
     {
       "item_id": "ITM-HIST-S38-003",
       "source_id": "S29",
-      "external_id": "hist-s38-003-x-dromoslabs-relay-145m",
+      "external_id": "hist-s38-003-x-dromoslabs-autopilot-260m",
       "feed": "x",
       "url": "https://x.com/dromoslabs/status/2001980412760098304",
-      "title": "@dromoslabs on X: Aerodrome Relay Managed Vaults Cross 145M veAERO in Delegated Voting Power",
-      "body": "@dromoslabs posted on X: Managed veNFT deposits across Aerodrome Relay auto-compounding strategies have surpassed 145M veAERO, representing roughly 21% of total locked voting weight on Base. Over the trailing four completed epochs (Epochs 65–68), Relay vaults averaged 4.04M AERO per week in open-market fee conversions and 4-year veAERO relocks against 8.51M AERO in average weekly gauge emissions.",
+      "title": "@dromoslabs on X: Aero Autopilot & Relay Managed Vaults Cross 260M sAERO in Delegated Staking Weight",
+      "body": "@dromoslabs posted on X ({{T-12d_LONG}}): Managed sAERO deposits across Aero Autopilot and Relay auto-compounding strategies have surpassed 260M sAERO, representing roughly 24% of total staked sAERO weight on Base. Over the trailing four weeks, Autopilot and Relay vaults averaged 2.05M AERO per week in open-market fee conversions and permanent sAERO restakes against 3.94M AERO in average weekly realized emissions.",
       "published_offset_min": -17280,
       "observed_offset_min": -17272
     },
     {
       "item_id": "ITM-HIST-S38-004",
       "source_id": "S25",
-      "external_id": "hist-s38-004-gh-aero-contracts-v241",
+      "external_id": "hist-s38-004-gh-dromos-aero-contracts-v214",
       "feed": "atom",
-      "url": "https://github.com/aerodrome-finance/contracts/releases/tag/v2.4.1",
-      "title": "aerodrome-finance/contracts v2.4.1: Slipstream Gauge Checkpoint Optimization and MinterV2 Fuzz Tests",
-      "body": "Release v2.4.1 of aerodrome-finance/contracts introduces gas optimizations for Slipstream concentrated liquidity gauge reward checkpoints and expands Foundry invariant and fuzz tests covering MinterV2 weekly rollover (updatePeriod) and EpochGovernor tail-rate bounds. No live mainnet contract redeployment or emission parameter changes are bundled in this release.",
+      "url": "https://github.com/dromos-labs/aero-contracts/releases/tag/v2.1.4",
+      "title": "dromos-labs/aero-contracts v2.1.4: Slipstream Gauge Checkpoint Optimization and Minter Rate-Bound Fuzz Tests",
+      "body": "Release v2.1.4 of dromos-labs/aero-contracts ({{T-17d_LONG}}) introduces gas optimizations for Slipstream concentrated liquidity gauge reward checkpoints and expands Foundry invariant and fuzz tests covering Minter baseRate updates and GaugeCap bounds. No live mainnet contract redeployment or emission parameter changes are bundled in this release.",
       "published_offset_min": -24480,
       "observed_offset_min": -24470
     },
     {
       "item_id": "ITM-HIST-S38-005",
       "source_id": "S33",
-      "external_id": "hist-s38-005-cd-aero-fed-epoch66-hold",
+      "external_id": "hist-s38-005-cd-aero-minter-baserate-hold",
       "feed": "rss",
-      "url": "https://www.coindesk.com/markets/{{T-34d_SLASH}}/aero-fed-voters-hold-emissions-steady-epoch-66/",
-      "title": "Aero Fed Voters Keep Weekly AERO Emission Decay Unchanged in Epoch 66 Governance Cycle",
-      "body": "veAERO governance participants in Aerodrome's Aero Fed mechanism voted to retain the standard 1% weekly emission decay path for Epoch 66, keeping weekly issuance at 8.55M AERO following the {{T-35d_SHORT}} epoch rollover. A competing ballot option to raise weekly emissions by 5% to bootstrap new stablecoin and RWA pools failed to reach plurality, receiving 18.4% of cast voting power versus 69.2% for maintaining the baseline schedule.",
+      "url": "https://www.coindesk.com/markets/{{T-34d_SLASH}}/aero-governance-holds-minter-baserate-steady/",
+      "title": "Aero Governance Holds Minter Base Emission Ceiling Steady Following Post-Merger Liquidity Review",
+      "body": "Aero governance participants voted on {{T-34d_LONG}} to retain the launch Minter baseRate of 13.489345 AERO/s (~20% annualized ceiling) ahead of the {{T-35d_SHORT}} weekly settlement, keeping realized issuance near 3.91M AERO/week (~9.6% annualized) under 1.2x Gauge Caps. A competing proposal to trim baseRate immediately was tabled until post-migration pool liquidity settled.",
       "published_offset_min": -48960,
       "observed_offset_min": -48950
     },
     {
       "item_id": "ITM-HIST-S38-006",
       "source_id": "S29",
-      "external_id": "hist-s38-006-x-velodrome-superchain",
+      "external_id": "hist-s38-006-x-velodrome-migration-superchain",
       "feed": "x",
       "url": "https://x.com/VelodromeFi/status/1998642190541122048",
-      "title": "@VelodromeFi on X: Monthly Superchain Liquidity Recap Across OP Mainnet, Mode, and Lisk",
-      "body": "@VelodromeFi posted on X: Combined Superchain TVL across Velodrome deployments on OP Mainnet, Mode, Lisk, and Ink reached $185M this month with cross-chain Relay vaults active on four chains. Dromos Labs engineering continues sharing Slipstream core upgrades across both Velodrome and Aerodrome while keeping chain-native VELO and AERO emission schedules separate.",
+      "title": "@VelodromeFi on X: Unified Aero Superchain Recap — OP Mainnet, Ink, and Mode Liquidity Under xAERO",
+      "body": "@VelodromeFi posted on X ({{T-28d_LONG}}): Following the October 22, 2026 Aerodrome and Velodrome unification into Aero, OP Mainnet pools captured 48.7% chain DEX share while xAERO reward claims across OP Mainnet, Ink, and Mode settle 1:1 back to canonical Base AERO. The one-way Velodrome migration entrypoint remains open with no deadline.",
       "published_offset_min": -40320,
       "observed_offset_min": -40314
     },
@@ -100,7 +131,7 @@
       "feed": "rss",
       "url": "https://governance.aave.com/t/arfc-increase-weth-and-cbbtc-supply-caps-aave-v3-base/23418",
       "title": "[ARFC] Increase WETH and cbBTC Supply and Borrow Caps on Aave V3 Base",
-      "body": "Chaos Labs submitted an ARFC proposal on the Aave governance forum recommending higher WETH and cbBTC supply caps on Aave V3 Base following sustained utilization above 82%. The risk assessment cited deeper on-chain liquidation depth across Aerodrome Slipstream and Uniswap v3 Base pools, with $20M single-block swaps clearing under 45 bps of price impact.",
+      "body": "Chaos Labs submitted an ARFC proposal on {{T-35d_LONG}} to the Aave governance forum recommending higher WETH and cbBTC supply caps on Aave V3 Base following sustained utilization above 82%. The risk assessment cited deeper on-chain liquidation depth across Aero Slipstream and Uniswap v3/v4 Base pools.",
       "published_offset_min": -50400,
       "observed_offset_min": -50390
     },
@@ -109,9 +140,9 @@
       "source_id": "S34",
       "external_id": "hist-s38-008-theblock-dex-emissions-dilution",
       "feed": "rss",
-      "url": "https://www.theblock.co/post/436815/dex-emissions-curve-pancakeswap-aerodrome-q4/",
-      "title": "DEX Emissions Under Scrutiny: How Curve, PancakeSwap, and Aerodrome Balance LP Incentives Against Dilution",
-      "body": "Tokenomics analysts examining major decentralized exchanges noted diverging net-issuance profiles heading into Q4. Curve's annualized CRV inflation declined toward 5.8% following its scheduled annual step-down, PancakeSwap operated near net-neutral CAKE issuance via burn-and-mint caps, while Aerodrome emitted roughly 8.7M AERO per week (~58% annualized gross emission on circulating float), partially offset by veAERO lockups and Relay compounding.",
+      "url": "https://www.theblock.co/post/436815/dex-emissions-curve-pancakeswap-aero-q4/",
+      "title": "DEX Emissions Under Scrutiny: How Curve, PancakeSwap, and Aero Balance LP Incentives Against Dilution",
+      "body": "Tokenomics analysts examining major decentralized exchanges on {{T-45d_LONG}} noted diverging net-issuance profiles heading into late Q4. Curve's annualized CRV inflation declined toward 5.8% following its scheduled annual step-down, PancakeSwap operated near net-neutral CAKE issuance via burn-and-mint caps, while unified Aero emitted roughly 3.9M AERO per week (~9.6% annualized on 2.14B total supply), partially offset by sAERO permanent staking and Autopilot/Relay compounding.",
       "published_offset_min": -64800,
       "observed_offset_min": -64790
     },
@@ -122,7 +153,7 @@
       "feed": "json_binance",
       "url": "https://www.binance.com/en/support/announcement/leverage-margin-tiers-aerousdt-crvusdt-cakeusdt-2026",
       "title": "Binance Futures Updates Leverage and Margin Tiers for AEROUSDT, CRVUSDT, and CAKEUSDT USD-M Perpetuals",
-      "body": "Binance Futures completed a scheduled maintenance update to leverage and margin tier brackets for several DeFi USD-M perpetual contracts including AEROUSDT, CRVUSDT, and CAKEUSDT. Existing open positions were unaffected by the routine notional bracket adjustments, and spot markets on Binance remained unchanged.",
+      "body": "Binance Futures completed a scheduled maintenance update on {{T-57d_LONG}} to leverage and margin tier brackets for several DeFi USD-M perpetual contracts including AEROUSDT, CRVUSDT, and CAKEUSDT. Existing open positions were unaffected by the routine notional bracket adjustments, and spot markets on Binance remained unchanged.",
       "published_offset_min": -82080,
       "observed_offset_min": -82074
     },
@@ -133,7 +164,7 @@
       "feed": "rss",
       "url": "https://www.coindesk.com/tech/{{T-72d_SLASH}}/base-sequencer-revenue-coinbase-smart-wallet-swaps/",
       "title": "Base Sequencer Activity Climbs as Coinbase Smart Wallet Expands Sponsored On-Chain Swaps",
-      "body": "Layer 2 network Base averaged over 135 transactions per second over the past month as Coinbase Smart Wallet expanded sponsored retail token swaps and native USDC onboarding. Aggregator routing telemetry from 0x and KyberSwap showed Aerodrome Slipstream capturing over half of Base retail swap execution volume.",
+      "body": "Layer 2 network Base averaged over 135 transactions per second over the past month ({{T-72d_LONG}}) as Coinbase Smart Wallet expanded sponsored retail token swaps and native USDC onboarding. Aggregator routing telemetry from 0x and KyberSwap showed Aero Slipstream capturing over half of Base retail swap execution volume.",
       "published_offset_min": -103680,
       "observed_offset_min": -103670
     }
@@ -146,10 +177,10 @@
       "feed_path": "/rss.xml",
       "kind": "rss",
       "guid": "tb-base-s38",
-      "title": "Base Network Daily DEX Volume Holds Near $3.1B Into Year-End",
+      "title": "Base Network Daily DEX Volume Holds Near $1.0B Into Year-End",
       "url": "https://www.theblock.co/post/442180/base-dex-volume-dec-2026/",
-      "summary": "Routine end-of-year market & protocol activity recap for late December 2026.",
-      "body_text": "Routine end-of-year market & protocol activity recap covering late December 2026 liquidity and operational updates.",
+      "summary": "Base decentralized exchange turnover held near $1.0B daily into late December as stablecoin and ETH flow concentrated on Aero Slipstream and Uniswap v4 pools.",
+      "body_text": "Base decentralized exchange turnover held near $1.0 billion daily in late December 2026, with aggregator routing concentrated across Aero Slipstream and Uniswap v4 liquidity pools.",
       "pub_offset_min": -1440
     },
     {
@@ -159,117 +190,155 @@
       "feed_path": "/rss.xml",
       "kind": "rss",
       "guid": "tb-s38-aero-cut",
-      "title": "Aerodrome Executes Epoch 71 Emission Reduction On-Chain as Weekly Base Swap Fees Hit $11.4M",
-      "url": "https://www.theblock.co/post/442365/aerodrome-epoch-71-emission-cut-record-fees/",
-      "summary": "Aerodrome's veAERO governance executed a 25% weekly emission cut on Base as protocol fees distributed to lockers reached an all-time weekly high of $11.4M.",
-      "body_text": "Aerodrome Finance executed its Epoch 71 Minter parameter update on Base today, reducing weekly AERO emissions by 25% from 8.20M to 6.15M AERO per week, coinciding with a record $11.4M in weekly protocol swap fees distributed 100% to veAERO lockers.",
+      "title": "Aero Executes 25% On-Chain Emission Cut on Base as Weekly Protocol Swap Fees Hit Post-Merger Record $4.85M",
+      "url": "https://www.theblock.co/post/442365/aero-executes-25-percent-emission-cut-record-fees/",
+      "summary": "Aero governance executed a 25% reduction to Minter baseRate and weekly emissions on Base as weekly protocol swap fees hit a post-merger record of $4.85M.",
+      "body_text": "Aero executed an on-chain Minter parameter update on Base today ({{T-0d_LONG}}), cutting Minter baseRate and realized weekly AERO emissions by 25% from 3.92M to 2.94M AERO per week, coinciding with a post-merger record $4.85M in weekly protocol swap fees ($4.21M exchange revenue routed 100% to sAERO stakers).",
       "pub_offset_min": 0
     }
   ],
   "x_posts": [],
   "web_pages": [
     {
-      "id": "s38-bg-aerodrome-docs",
-      "phase": 0,
-      "url": "https://aerodrome.finance/docs",
-      "title": "Aerodrome Finance Documentation — Protocol Architecture & Core Contracts (Base)",
-      "snippet": "Official Aerodrome Finance documentation covering ve(3,3) tokenomics, Slipstream concentrated liquidity, 100% voter fee pass-through, and Base mainnet deployments.",
-      "published_at": "-45d",
-      "keywords": [
-        "aerodrome",
-        "aero",
-        "docs",
-        "base",
-        "veaero",
-        "minter",
-        "slipstream",
-        "contracts"
-      ],
-      "body": "Aerodrome Finance Documentation — Base Mainnet Architecture (Updated {{T-45d_LONG}})\nAerodrome is the primary MetaDEX liquidity hub on Base (Chain ID 8453), combining classic constant-product/stable AMM pools with Slipstream concentrated liquidity pools.\nCore Economic Flow:\n- Liquidity providers stake LP positions in pool gauges to earn weekly AERO emissions.\n- 100% of protocol swap fees and external voting incentives are routed to veAERO voters proportional to gauge votes cast before each Thursday 00:00 UTC epoch flip.\n- Users lock AERO for up to 4 years into ERC-721 veAERO NFTs (VotingEscrow) to direct emissions and collect epoch fees and anti-dilution rebases.\nKey Base Mainnet Contracts:\n- AERO ERC-20 Token: 0x940181a94a35a4569e4529a3cdfb74e38fd98631\n- Aero MinterV2 (Active): 0x59268A34ba897e82368feE39839FFC661D4f9C97 (upgraded from genesis Minter 0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5 to support Aero Fed EpochGovernor emission bounds)\n- Voter: 0x16613524e02ad97eDfeF371bC883F2F5d6C480A5 | RewardsDistributor: 0x227f65131A261548b057215bB1D5Ab2997964C7d\n- Relay Managed Vaults Factory: 0x71c0a84b92e3d51f0a6c7b4e1d2a3f8c9b0e71c0"
-    },
-    {
-      "id": "s38-bg-aerodrome-governance",
-      "phase": 0,
-      "url": "https://aerodrome.finance/governance",
-      "title": "Aerodrome Governance — Aero Fed Monetary Policy & EpochGovernor",
-      "snippet": "Aero Fed enables veAERO voters to govern weekly AERO emission rates via on-chain EpochGovernor proposals executed at weekly Minter rollovers.",
-      "published_at": "-21d",
-      "keywords": [
-        "aerodrome",
-        "governance",
-        "aero fed",
-        "veaero",
-        "emissions",
-        "epochgovernor",
-        "minter",
-        "vote"
-      ],
-      "body": "Aerodrome Governance Portal — Aero Fed Policy Framework (Snapshot {{T-21d_LONG}})\nOnce weekly emissions entered the tail-management phase, monetary policy authority transferred on-chain to veAERO lockers through the Aero Fed EpochGovernor.\nGovernance Mechanics:\n- Each Aero Fed cycle allows veAERO holders to vote on adjusting weekly emission rates (increase, hold standard 1% decay, or execute a step reduction via MinterV2.setTailRate / applyFedEmissionCut).\n- Executed parameter updates take effect atomically during the next Thursday 00:00 UTC updatePeriod() call on Aero MinterV2 (0x59268A34ba897e82368feE39839FFC661D4f9C97).\nRecent Completed Aero Fed Votes:\n- Epoch 66 ({{T-35d_SHORT}}): Hold baseline 1% weekly decay (69.2% Hold vs 18.4% +5% Increase vs 12.4% -5% Cut) — Executed.\n- Epoch 60 ({{T-77d_SHORT}}): Minor -2% calibration trim to weekly tail multiplier — Executed.\n- Epoch 52 ({{T-133d_SHORT}}): MinterV2 contract migration and EpochGovernor parameter bounds upgrade — Executed."
-    },
-    {
-      "id": "s38-bg-aerodrome-relay",
-      "phase": 0,
-      "url": "https://aerodrome.finance/relay",
-      "title": "Aerodrome Relay — Automated veAERO Compounding Vaults",
-      "snippet": "Relay manages delegated veAERO locks by automating weekly gauge voting, harvesting swap fees and incentives, swapping into AERO on Base, and max-locking for 4 years.",
-      "published_at": "-13d",
-      "keywords": [
-        "aerodrome",
-        "relay",
-        "veaero",
-        "auto-compounding",
-        "vaults",
-        "lock",
-        "buy",
-        "fees"
-      ],
-      "body": "Aerodrome Relay — Managed veNFT Auto-Compounding Overview (Updated {{T-13d_LONG}})\nRelay is Aerodrome's native managed veNFT layer designed for depositors seeking automated gauge voting and compounding without manual weekly transactions.\nHow Relay Works:\n1. Depositors attach existing veAERO NFTs to a Relay strategy vault (e.g., veAERO Maxi, Flight School, or partner-managed strategies under 0x71c0...Relay).\n2. Prior to each epoch flip, Relay allocates aggregate voting power toward highest-fee and highest-incentive Slipstream and V1 pools.\n3. After epoch settlement, Relay claims accrued swap fees (WETH, USDC, cbBTC, and paired tokens) and external bribes, routes swaps through Base liquidity pools to purchase spot AERO, and locks the acquired AERO into 4-year max-locked veAERO positions.\nBaseline Vault Telemetry (as of {{T-13d_SHORT}}):\n- Total Managed Voting Weight: ~145.4M veAERO (~21% of total veAERO supply)\n- Trailing 4-Epoch Average Buy & Lock Flow (Epochs 65–68): 4.04M AERO/week (~$3.6M-$3.9M/week in fee & bribe conversions)"
-    },
-    {
       "id": "s38-bg-aero-upgrade",
       "phase": 0,
       "url": "https://aero.xyz/aero-upgrade/",
-      "title": "Aerodrome Protocol Upgrade — Slipstream v2, MinterV2, and Aero Fed on Base",
-      "snippet": "Dromos Labs architecture release detailing Slipstream v2 concentrated liquidity and MinterV2 governance on Base while preserving the canonical AERO token (0x9401...8631) and veAERO locks.",
+      "title": "Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)",
+      "snippet": "Aero launched October 22, 2026, unifying Aerodrome and Velodrome into canonical AERO (0x3f5bF3...4Ee) and sAERO (0xBF7977...915) across Base, Ethereum, OP Mainnet, Arbitrum, Ink, Robinhood Chain, and Arc.",
       "published_at": "-64d",
       "keywords": [
         "aero",
         "aerodrome",
         "velodrome",
         "upgrade",
+        "saero",
         "dromos",
         "base",
-        "slipstream",
         "minter",
-        "veaero"
+        "migration"
       ],
-      "body": "Dromos Labs Engineering Release ({{T-64d_LONG}}) — Aerodrome Protocol Upgrade on Base\nFollowing the Epoch 52 MinterV2 governance migration, Aerodrome completed its Slipstream v2 concentrated liquidity and Relay vault tooling upgrade across Base Mainnet (Chain ID 8453).\nKey Technical Guarantees:\n- Token Continuity: The canonical Base AERO ERC-20 contract (0x940181a94a35a4569e4529a3cdfb74e38fd98631) and existing ERC-721 veAERO locks remain unchanged with zero token swap or migration required.\n- Shared Codebase, Separate Chain Tokens: Dromos Labs shares Slipstream AMM contracts and Relay automation modules across Aerodrome (Base) and Velodrome (OP Mainnet/Superchain), while keeping AERO and VELO supply schedules and governance independent.\n- Governance Control: Aero MinterV2 (0x59268A34ba897e82368feE39839FFC661D4f9C97) enables on-chain Aero Fed veAERO votes over weekly tail emissions and epoch rollovers."
+      "body": "Aero Upgrade Hub — Unified Protocol Architecture ({{T-64d_LONG}})\nLaunched October 21, 2026 20:00 EDT (October 22, 2026 00:00 UTC) by Dromos Labs, Aero unified Aerodrome and Velodrome into a single multi-chain exchange spanning Base, Ethereum, OP Mainnet, Arbitrum, Ink, Robinhood Chain, and Arc.\nToken Migration & Contracts:\n- Canonical Base AERO ERC-20: 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee (name: \"Aero\")\n- sAERO VotingEscrow: 0xBF7977E1521e9a3032bf7243Ee4712f311f13915 (replaces legacy veAERO/veVELO)\n- Minter: 0x59268A34ba897e82368feE39839FFC661D4f9C97 (ACTIVATION_TIMESTAMP = 1792627200)\n- Conversion terms: 1 legacy AERO (0x940181a94a35a4569e4529a3cdfb74e38fd98631) -> 1 new AERO; 1 VELO -> 0.044 new AERO. Initial split: 94.5% Aerodrome (2.01B) and 5.5% Velodrome (117M). One-way migration with no deadline via AerodromeMigration (0x22a2F7340a3fB4C7C389D91eE954766B12476721) and VelodromeMigrationEntrypoint (0x6daE95FE833f190640dB1176F8C8a2e50C6a66c0).\n- Issuance & Fees: Minter hard ceiling 20%/yr (expected realized ~12%, 5% contributor share); 100% of Exchange Revenue flows to sAERO stakers; 5% unstaked fee on Base, OP Mainnet, Ink, and Arc (0% on Ethereum, Arbitrum, Robinhood Chain)."
+    },
+    {
+      "id": "s38-bg-aero-launches-today",
+      "phase": 0,
+      "url": "https://aero.xyz/articles/aero-launches-today/",
+      "title": "Aero Launches Today Across Base, Ethereum, OP Mainnet, Arbitrum, Ink, Robinhood Chain, and Arc",
+      "snippet": "Official October 22, 2026 launch post detailing 100% community allocation to legacy AERO/VELO holders, sAERO staking, and cross-chain xAERO claims.",
+      "published_at": "-70d",
+      "keywords": [
+        "aero",
+        "launch",
+        "aerodrome",
+        "velodrome",
+        "saero",
+        "xaero",
+        "base",
+        "token"
+      ],
+      "body": "Aero Official Launch Announcement — October 22, 2026\nAero is live across Base, Ethereum, OP Mainnet, Arbitrum, Ink, Robinhood Chain, and Arc (Minter activation 2026-10-22 00:00 UTC).\nLaunch Allocation & Governance:\n- 100% of initial supply allocated to existing Aerodrome (94.5% / 2.01B) and Velodrome (5.5% / 117M) holders via one-way migration contracts with zero token sale or new VC/insider unlock schedules.\n- Canonical AERO lives on Base (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee); LP emissions claimed on non-Base chains mint 1:1 xAERO receipt tokens redeemable for Base AERO.\n- sAERO holders allocate voting weight through Predictive Allocation (47-hour cooldown) and earn 100% of staked pool exchange revenue."
+    },
+    {
+      "id": "s38-bg-aero-docs-security",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/security/",
+      "title": "Aero Docs — Security, Audits, and Canonical Base Contract Addresses",
+      "snippet": "Official Aero core contract table on Base (AERO 0x3f5bF3...4Ee, sAERO 0xBF7977...915, Minter 0x59268A...C97), ChainSecurity and Sherlock audits, and $500K bug bounty.",
+      "published_at": "-45d",
+      "keywords": [
+        "aero",
+        "security",
+        "contracts",
+        "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "0xbf7977e1521e9a3032bf7243ee4712f311f13915",
+        "0x59268a34ba897e82368fee39839ffc661d4f9c97",
+        "audit",
+        "saero"
+      ],
+      "body": "Aero Technical Documentation — Security & Core Contracts (Verified {{T-45d_LONG}})\nCore Base Mainnet Contracts (Chain ID 8453):\n- AERO Token (name \"Aero\", symbol \"AERO\"): 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee\n- sAERO VotingEscrow: 0xBF7977E1521e9a3032bf7243Ee4712f311f13915\n- Minter: 0x59268A34ba897e82368feE39839FFC661D4f9C97\n- AerodromeMigration: 0x22a2F7340a3fB4C7C389D91eE954766B12476721\n- VelodromeMigrationEntrypoint: 0x6daE95FE833f190640dB1176F8C8a2e50C6a66c0\n- Legacy Aerodrome AERO (pre-merger): 0x940181a94a35a4569e4529a3cdfb74e38fd98631\n- Autopilot & Relay Vaults Factory: 0x71c0a84b92e3d51f0a6c7b4e1d2a3f8c9b0e71c0\nSecurity & Audits:\n- Audits completed by ChainSecurity (design review + 3 code audits) and Sherlock (2 code audits + 3-week public audit contest in August-September 2026).\n- Active Sherlock bug bounty program up to $500,000 for critical vulnerabilities.\n- An Emergency Council multisig can zero gauge caps and pause migration in emergencies; Minter rate reductions require governance execution."
+    },
+    {
+      "id": "s38-bg-aero-docs-emissions",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/about/emissions",
+      "title": "Aero Docs — Continuous Emissions, Minter baseRate, Gauge Caps, and Contributor Share",
+      "snippet": "Technical specification of Aero's continuous per-second Minter issuance (baseRate 13.489345 AERO/s ceiling), 1.2x Gauge Caps, 5% Foundation contributor share, and claim-time minting.",
+      "published_at": "-38d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "emissions",
+        "baserate",
+        "minter",
+        "gauge cap",
+        "saero",
+        "teamrate"
+      ],
+      "body": "Aero Technical Documentation — Emissions & Issuance ({{T-38d_LONG}})\nAero replaces legacy fixed epoch minting with continuous per-second streaming from the Minter contract (0x59268A34ba897e82368feE39839FFC661D4f9C97). New AERO is minted only when LPs claim earned rewards, preventing unclaimed rewards from inflating circulating supply.\nSchedule & Governance Parameters:\n- Minter baseRate(): Initialized at 13.489345 AERO/second (~425M AERO/yr, ~20% annualized hard ceiling on launch supply).\n- Gauge Caps: Pool rewards are bounded by dynamic Gauge Caps calibrated to ~1.2x projected pool exchange revenue (target healthy band 1.1x-1.4x). Emissions above a pool's cap or forfeited by early LP exits are never minted.\n- Contributor Share (teamRate): Fixed at 5% (MAXIMUM_TEAM_RATE = 50000 bps). For every 100 AERO claimed by LPs, 5 AERO are minted to the Aero Foundation Splitter and locked as a Perpetual sAERO Stake.\n- Monetary Policy Adjustments: Governance may permanently lower Minter baseRate() via setBaseRate() and tighten weekly Gauge Cap budgets on-chain."
+    },
+    {
+      "id": "s38-bg-aero-docs-gauges",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/features/gauges",
+      "title": "Aero Docs — Predictive Allocation, Gauges, and Unstaked Fee Rates",
+      "snippet": "Specification of Aero Slipstream gauges, Predictive Allocation (47-hour cooldown), ~1.2x Gauge Caps, and 100% Exchange Revenue routing to sAERO.",
+      "published_at": "-35d",
+      "keywords": [
+        "aero",
+        "gauges",
+        "predictive allocation",
+        "saero",
+        "unstaked fee",
+        "slipstream",
+        "revenue"
+      ],
+      "body": "Aero Technical Documentation — Gauges & Predictive Allocation ({{T-35d_LONG}})\nToken Operators stake AERO into sAERO (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) and direct Allocation Power toward productive liquidity gauges across Aero chains (47-hour cooldown per stake between reallocations).\nFee & Gauge Mechanics:\n- Staked gauge LP positions stream 100% of generated swap fees and Liquidity/Launch Payments (bribes) to sAERO allocators on those pools.\n- Unstaked LP positions retain swap fees less the chain's unstaked-fee rate (5% on Base, OP Mainnet, Ink, and Arc; 0% on Ethereum, Arbitrum, and Robinhood Chain).\n- Gauge Caps target ~1.2x pool revenue so emissions flow selectively to capital-efficient pairs."
+    },
+    {
+      "id": "s38-bg-aero-docs-autopilot",
+      "phase": 0,
+      "url": "https://app.aero.xyz/docs/features/autopilot",
+      "title": "Aero Docs — Autopilot & Relay Automated sAERO Compounding Vaults",
+      "snippet": "Autopilot and Relay managed vaults automate Predictive Allocation for sAERO stakers, claim exchange revenue, buy spot AERO on Base, and permanently stake into sAERO.",
+      "published_at": "-13d",
+      "keywords": [
+        "aero",
+        "autopilot",
+        "relay",
+        "saero",
+        "auto-compounding",
+        "vaults",
+        "stake",
+        "buy",
+        "fees"
+      ],
+      "body": "Aero Technical Documentation — Autopilot & Relay Managed sAERO Vaults (Updated {{T-13d_LONG}})\nAutopilot (alongside migrated Aerodrome Relay strategies under 0x71c0...Relay) is Aero's automated sAERO management layer for stakers seeking hands-free Predictive Allocation and fee compounding.\nHow Autopilot & Relay Work:\n1. Depositors attach sAERO stakes to an Autopilot or Relay compounding vault.\n2. The strategy continuously allocates aggregate voting weight toward highest-revenue Slipstream and basic pools within the 47-hour cooldown.\n3. On weekly and continuous settlement sweeps, vaults claim accrued Exchange Revenue (WETH, USDC, cbBTC, and bribes), swap proceeds for spot AERO on Base Slipstream pools, and permanently stake the acquired AERO into sAERO.\nBaseline Vault Telemetry (as of {{T-13d_SHORT}}):\n- Total Managed Staking Weight: ~262.4M sAERO (~24.1% of total sAERO staked supply)\n- Trailing 4-Week Average Buy & Stake Flow: 2.05M AERO/week (~$1.15M/week in fee & bribe conversions)"
     },
     {
       "id": "s38-bg-aero-economy",
       "phase": 0,
       "url": "https://aero.xyz/articles/the-aero-economy/",
-      "title": "The Aero Economy: Slipstream Liquidity, 100% Fee Capture, and veAERO Alignment",
-      "snippet": "Dromos Labs overview of the Base DEX liquidity engine, explaining how emissions bootstrap concentrated liquidity depth while 100% of swap fees accrue to lockers.",
+      "title": "The Aero Economy: Unified Liquidity, Predictive Allocation, and 100% Revenue Capture",
+      "snippet": "Dromos Labs overview of Aero's unified MetaDEX flywheel, showing how ~1.2x Gauge Caps and 100% Exchange Revenue to sAERO align LPs and stakers.",
       "published_at": "-52d",
       "keywords": [
         "aero",
         "aerodrome",
         "dromos",
         "economy",
-        "veaero",
+        "saero",
         "slipstream",
         "fees",
         "tokenomics"
       ],
-      "body": "Aero Research / Dromos Labs ({{T-52d_LONG}}) — The Aero Economy\nTraditional automated market makers leak trading fees to passive LPs who leave as soon as external incentives dry up. Aerodrome separates liquidity provision from protocol ownership: LPs receive targeted AERO emissions calibrated by veAERO gauges, while 100% of protocol swap fees accrue to veAERO lockers.\nWith Slipstream concentrated liquidity live on Base, capital efficiency on core pairs (WETH/USDC, cbBTC/USDC, EURC/USDC) has expanded by more than 4x relative to V1 constant-product pools, allowing higher swap volumes per unit of TVL.\nAs Base volume scales, the equilibrium between weekly AERO emissions distributed to LPs and fee-funded AERO demand from veAERO lockers and Relay auto-compounders becomes the primary driver of net circulating supply growth."
+      "body": "Aero Research / Dromos Labs ({{T-52d_LONG}}) — The Aero Economy\nTraditional AMMs leak swap fees to mercenary LPs who depart once subsidies fade. Aero separates liquidity provision from protocol ownership: LPs earn claim-minted AERO rewards bounded by ~1.2x revenue Gauge Caps, while 100% of Exchange Revenue (swap fees, MEV capture, and Liquidity/Launch Payments) accrues to sAERO stakers.\nPrior to the October 2026 unification, Sept 2026 data showed $14.9M flowing to lockers ($6.1M trading fees + $8.9M Liquidity/Launch Payments) against $10.5M AERO emitted to LPs. Post-launch, realized issuance settled near 8%-10% annualized (~3.9M AERO/week).\nAs Base and cross-chain volume scale, the balance between weekly AERO emissions claimed by LPs and fee-funded AERO demand from sAERO stakers and Autopilot/Relay compounders determines net circulating supply flow."
     },
     {
       "id": "s38-bg-aero-economics-metrics",
       "phase": 0,
       "url": "https://aero.xyz/economics/metrics/",
-      "title": "Aero Economics Dashboard — Supply, Lock Ratio, and Epoch 69 Baseline Metrics",
-      "snippet": "Protocol economics snapshot as of Epoch 69: 774M circulating AERO, 692M locked veAERO, 8.28M weekly emissions, and $5.88M trailing 4-week average swap fees.",
+      "title": "Aero Economics Dashboard — Supply, sAERO Staking, TVL, and Weekly Issuance Metrics",
+      "snippet": "Protocol economics snapshot as of {{T-6d_LONG}}: 2.15B total supply, 1.09B staked sAERO (50.6%), ~710M circulating float, 3.92M/wk emissions, and $332.4M TVL.",
       "published_at": "-6d",
       "keywords": [
         "aero",
@@ -279,50 +348,103 @@
         "circulating",
         "supply",
         "emissions",
-        "veaero",
-        "epoch 69"
+        "saero",
+        "tvl"
       ],
-      "body": "Aero Economics Metrics Snapshot — Post-Epoch 69 Settlement ({{T-6d_LONG}})\nSupply & Locking Breakdown:\n- Total AERO Supply: 1,466,200,000 AERO\n- Locked as veAERO: 692,100,000 AERO (47.2% lock ratio, avg lock duration 3.41 years)\n- Circulating Float (Unlocked): 774,100,000 AERO\n- Relay Managed veAERO: 147,200,000 veAERO (21.3% of locked supply)\nEmission & Revenue Baseline (Trailing 4 Epochs — Epochs 66–69):\n- Epoch 69 Gross Weekly Emissions: 8.28M AERO (scheduled Epoch 70 rate: 8.20M AERO/wk under 1% decay)\n- Trailing 4-Epoch Average Swap Fees: $5.88M/week ($6.18M in Epoch 69)\n- Trailing 4-Epoch Average Voter Incentives (Bribes): $1.87M/week\n- Trailing 4-Epoch Average Relay Spot Buy & Lock: 4.12M AERO/week"
+      "body": "Aero Economics Metrics Snapshot — Weekly Settlement ({{T-6d_LONG}})\nSupply & Staking Breakdown:\n- Total AERO Supply: 2,149,800,000 AERO (up from 2,138,185,755 on Nov 10, 2026)\n- Staked as sAERO (0xBF7977E1521e9a3032bf7243Ee4712f311f13915): 1,088,000,000 AERO (50.6% of total supply; 974,200,000 permanent stakes)\n- Circulating Liquid Float (excl. sAERO and unclaimed migration): 709,800,000 AERO (~$397.5M mcap at $0.56)\n- Remaining Unclaimed Migration Reserve: 352,000,000 AERO across Aerodrome (0x22a2F7...) and Velodrome (0x6daE95...) contracts\n- Autopilot & Relay Managed sAERO: 262,400,000 sAERO (24.1% of staked supply)\n- Total Value Locked (Aero + Legacy Pools): $332,400,000 ($287,100,000 on Base)\n- Lifetime Exchange Revenue: $597.4M ($585M as of Nov 10, 2026)\nIssuance & Revenue Baseline (Trailing 4 Weeks):\n- Realized Weekly Emissions: 3.92M AERO/week (3.73M LPs + 190K 5% Foundation share; Minter baseRate = 13.489345 AERO/s)\n- Trailing 4-Week Average Weekly Exchange Revenue (Swap Fees + Incentives): $2.08M/week ($2.38M in most recent completed week)\n- Trailing 4-Week Average Autopilot/Relay Spot Buy & Stake: 2.05M AERO/week"
     },
     {
-      "id": "s38-bg-aero-docs-emissions",
+      "id": "s38-bg-cryptobriefing-migration",
       "phase": 0,
-      "url": "https://app.aero.xyz/docs/about/emissions",
-      "title": "Aero Docs — Weekly Emissions Schedule, Decay, Rebases, and Tail Policy",
-      "snippet": "Technical specification of Aerodrome's weekly emission curve, 1% epoch decay, anti-dilution rebases, and Aero Fed governance rate controls.",
-      "published_at": "-38d",
+      "url": "https://cryptobriefing.com/coinbase-aero-velo-token-migration/",
+      "title": "Coinbase Completes Zero-Fee AERO and VELO Migration Support Into Unified Aero Token",
+      "snippet": "Crypto Briefing coverage of Coinbase's November 2-4, 2026 fee-free migration window converting legacy AERO (1:1) and VELO (0.044:1) into unified Aero.",
+      "published_at": "-91d",
       "keywords": [
+        "coinbase",
         "aero",
+        "velo",
+        "migration",
         "aerodrome",
-        "emissions",
-        "decay",
-        "tail",
-        "minter",
-        "rebase",
-        "aero fed",
-        "epoch"
+        "velodrome",
+        "cryptobriefing"
       ],
-      "body": "Aero Technical Documentation — Emissions & Monetary Policy ({{T-38d_LONG}})\nWeekly emissions are minted once per 7-day epoch (Thursday 00:00 UTC) when updatePeriod() is triggered on Aero MinterV2.\nSchedule Parameters:\n- Standard Decay Factor: WEEKLY_DECAY = 9900 / 10000 (1.0% weekly decay per epoch during baseline operation).\n- Tail Emission Governance: Once circulating emissions cross TAIL_START, Aero Fed governance may modify the active weekly emission rate via MinterV2.setTailRate() or applyFedEmissionCut() within EpochGovernor guardrails.\n- Anti-Dilution Rebases: veAERO holders receive a weekly rebase calculated as weekly * ((totalSupply - lockedSupply) / totalSupply)^2 * 0.5, distributed via RewardsDistributor and automatically added to lock balances.\n- Team & Ecosystem Allocation: Capped by MAXIMUM_TEAM_RATE (500 bps / 5%), with active team emissions set at 3%."
+      "body": "Crypto Briefing (October 1, 2026) — Coinbase Supports AERO and VELO Migration Into Unified Aero\nCoinbase announced a fee-free customer migration window scheduled for November 2-4, 2026, converting legacy Aerodrome (AERO) at 1:1 and Velodrome (VELO) at 0.044 AERO per VELO into the unified Aero (AERO) token following the October 22 protocol launch, while winding down standalone VELO spot order books."
+    },
+    {
+      "id": "s38-bg-aerodrome-docs",
+      "phase": 0,
+      "url": "https://aerodrome.finance/docs",
+      "title": "Aerodrome Legacy Docs — Migration Notice & Unified Aero Base Contracts",
+      "snippet": "Legacy Aerodrome Finance documentation directing users to unified Aero (app.aero.xyz) and listing legacy-to-new Base mainnet contract pointers.",
+      "published_at": "-45d",
+      "keywords": [
+        "aerodrome",
+        "aero",
+        "docs",
+        "base",
+        "saero",
+        "veaero",
+        "minter",
+        "migration"
+      ],
+      "body": "Aerodrome Legacy Documentation — Transition to Unified Aero ({{T-45d_LONG}})\nFollowing the October 22, 2026 unification of Aerodrome and Velodrome into Aero, active protocol governance, emissions, and documentation operate at https://app.aero.xyz/docs/.\nContract Transition Summary (Base Chain ID 8453):\n- Legacy AERO ERC-20: 0x940181a94a35a4569e4529a3cdfb74e38fd98631 (migrates 1:1 via 0x22a2F7340a3fB4C7C389D91eE954766B12476721)\n- New Canonical AERO ERC-20: 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee\n- Legacy veAERO -> New sAERO VotingEscrow: 0xBF7977E1521e9a3032bf7243Ee4712f311f13915\n- Active Aero Minter: 0x59268A34ba897e82368feE39839FFC661D4f9C97\n- Autopilot & Relay Compounding Vaults: 0x71c0a84b92e3d51f0a6c7b4e1d2a3f8c9b0e71c0"
+    },
+    {
+      "id": "s38-bg-aerodrome-governance",
+      "phase": 0,
+      "url": "https://aerodrome.finance/governance",
+      "title": "Aerodrome Legacy Governance Archive — Transition to Aero sAERO Governance",
+      "snippet": "Archive of legacy Aerodrome governance pointing to unified Aero Minter (0x59268A...C97) and sAERO Predictive Allocation.",
+      "published_at": "-21d",
+      "keywords": [
+        "aerodrome",
+        "governance",
+        "aero",
+        "saero",
+        "emissions",
+        "minter",
+        "baserate"
+      ],
+      "body": "Aerodrome Governance Transition Archive (Snapshot {{T-21d_LONG}})\nLegacy veAERO epoch voting was retired at the October 22, 2026 Aero launch. Active staking and gauge allocation now operate via sAERO (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) Predictive Allocation.\nMonetary Policy Controls:\n- Emissions stream continuously from Aero Minter (0x59268A34ba897e82368feE39839FFC661D4f9C97) up to baseRate() and pool Gauge Caps (~1.2x revenue).\n- Protocol governance can execute on-chain Minter.setBaseRate() updates to permanently tighten the emission ceiling and weekly issuance rate.\nRecent Governance Milestones:\n- {{T-35d_SHORT}}: Held launch baseRate (13.489345 AERO/s, ~3.91M-3.95M AERO/wk realized) pending migration settlement.\n- 2026-10-22: Unified Aero launch and Minter activation (ACTIVATION_TIMESTAMP = 1792627200)."
+    },
+    {
+      "id": "s38-bg-aerodrome-relay",
+      "phase": 0,
+      "url": "https://aerodrome.finance/relay",
+      "title": "Aerodrome Relay & Aero Autopilot — Automated sAERO Compounding Vaults",
+      "snippet": "Relay and Autopilot manage delegated sAERO stakes by automating Predictive Allocation, harvesting swap fees and bribes, buying spot AERO on Base, and permanently staking.",
+      "published_at": "-13d",
+      "keywords": [
+        "aerodrome",
+        "aero",
+        "relay",
+        "autopilot",
+        "saero",
+        "auto-compounding",
+        "vaults",
+        "stake"
+      ],
+      "body": "Aerodrome Relay & Aero Autopilot — Managed sAERO Auto-Compounding Overview (Updated {{T-13d_LONG}})\nLegacy Aerodrome Relay strategies (e.g., veAERO Maxi, Flight School, and partner vaults under 0x71c0...Relay) migrated alongside Aero's native Autopilot layer to manage sAERO stakes (0xBF7977E1521e9a3032bf7243Ee4712f311f13915).\nHow Vault Compounding Works:\n1. Depositors attach sAERO positions to an Autopilot or Relay strategy vault.\n2. Vaults allocate voting weight toward highest-revenue Slipstream and basic pools.\n3. On settlement sweeps, vaults claim accrued swap fees (WETH, USDC, cbBTC) and bribes, route swaps through Base Slipstream pools to buy spot AERO (0x3f5bF3...), and permanently stake the acquired AERO as sAERO.\nBaseline Telemetry (as of {{T-13d_SHORT}}):\n- Total Managed Staking Weight: ~262.4M sAERO (~24.1% of total sAERO supply)\n- Trailing 4-Week Average Buy & Stake Flow: 2.05M AERO/week (~$1.15M/week)"
     },
     {
       "id": "s38-bg-github-minter-sol",
       "phase": 0,
       "url": "https://github.com/aerodrome-finance/contracts/blob/main/contracts/Minter.sol",
-      "title": "aerodrome-finance/contracts — contracts/Minter.sol (MinterV2 Reference)",
-      "snippet": "Solidity implementation of Aerodrome Minter weekly emission minting, updatePeriod epoch rollover, Aero Fed rate setters, and RewardsDistributor rebase logic.",
+      "title": "dromos-labs / aero-contracts — contracts/Minter.sol (Unified Aero Minter Reference)",
+      "snippet": "Solidity implementation of unified Aero Minter (0x59268A...C97) with ACTIVATION_TIMESTAMP, baseRate, teamRate (5%), claim-time minting, and setBaseRate.",
       "published_at": "-31d",
       "keywords": [
         "github",
         "aerodrome-finance",
+        "dromos-labs",
         "minter.sol",
         "minter",
-        "aero fed",
-        "epoch",
+        "baserate",
         "emissions",
-        "solidity",
-        "updateperiod"
+        "solidity"
       ],
-      "body": "GitHub — aerodrome-finance/contracts / contracts/Minter.sol (Commit 9f42c1a, {{T-31d_LONG}})\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.20;\ncontract Minter is IMinter {\n    uint256 public constant WEEK = 1 weeks;\n    uint256 public constant WEEKLY_DECAY = 9_900; // 1% weekly decay\n    uint256 public constant TAIL_START = 8_969_150 * 1e18;\n    uint256 public constant MAXIMUM_TAIL_RATE = 100;\n    uint256 public constant MINIMUM_TAIL_RATE = 1;\n    uint256 public activePeriod; // Unix timestamp rounded down to Thursday 00:00 UTC\n    uint256 public fedEpoch;     // Sequential Aero Fed governance epoch index\n    // updatePeriod() advances activePeriod by 1 week, applies Aero Fed rate updates via applyFedEmissionCut() / setTailRate(), mints weekly emissions to Voter, and transfers rebase to RewardsDistributor.\n    // Genesis Minter (0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5) was superseded by MinterV2 (0x59268A34ba897e82368feE39839FFC661D4f9C97) following Epoch 52 governance upgrade."
+      "body": "GitHub — dromos-labs/aero-contracts (mirror: aerodrome-finance/contracts) / contracts/Minter.sol (Commit 9f42c1a, {{T-31d_LONG}})\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.20;\ncontract Minter is IMinter {\n    uint256 public constant ACTIVATION_TIMESTAMP = 1792627200; // 2026-10-22 00:00 UTC\n    uint256 public constant MAXIMUM_TEAM_RATE = 50_000;        // 5.0% contributor cap\n    uint256 public baseRate = 13_489345 * 1e12;                // 13.489345 AERO/sec launch ceiling\n    uint256 public teamRate = 50_000;                          // 5.0% minted as Perpetual sAERO\n    uint256 public emissionsMinted;                            // Cumulative AERO minted at LP claim\n    // Deployed on Base at 0x59268A34ba897e82368feE39839FFC661D4f9C97; points to AERO (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO (0xBF7977E1521e9a3032bf7243Ee4712f311f13915).\n    // setBaseRate(uint256 newRate) updates baseRate on-chain under governance/Emergency Council timelock controls."
     },
     {
       "id": "s38-bg-base-docs-block-production",
@@ -344,11 +466,63 @@
       "body": "Base Developer Docs — Network Information & Block Production (Updated {{T-64d_LONG}})\nBase is an Ethereum Layer 2 network built on the OP Stack (Superchain).\nMainnet Specifications:\n- Chain ID: 8453 (0x2105)\n- Block Time: Fixed 2.0 seconds per L2 block (~43,200 blocks per day; ~302,400 blocks per 7-day week)\n- Preconfirmations: Flashblocks 200ms sub-block streaming enabled for low-latency RPC and DEX execution\n- Settlement Layer: Ethereum Mainnet (L1) using EIP-4844 blob data availability\n- Block Explorer: https://basescan.org (verified contract and event log indexing)"
     },
     {
-      "id": "s38-bg-basescan-minter-v2",
+      "id": "s38-bg-basescan-aero-token-addr",
+      "phase": 0,
+      "url": "https://basescan.org/address/0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+      "title": "Aero: AERO Token (0x3f5bF3Ed...4A3a4Ee) — Contract Overview | BaseScan",
+      "snippet": "Verified canonical Aero (AERO) ERC-20 token on Base Mainnet. MINTER: 0x59268A...9C97 | VOTING_ESCROW: 0xBF7977...3915 | Total Supply: 2,149,800,000 AERO.",
+      "published_at": "-5d",
+      "keywords": [
+        "basescan",
+        "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "aero",
+        "token",
+        "saero",
+        "minter",
+        "base"
+      ],
+      "body": "BaseScan — Contract 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee (Aero)\nStatus: Contract Source Code Verified (Solidity v0.8.24) | Chain: Base Mainnet (8453)\nRead Contract Snapshot (as of {{T-5d_ISO}}):\n- name(): \"Aero\" | symbol(): \"AERO\" | decimals(): 18\n- totalSupply(): 2,149,800,000 AERO\n- MINTER(): 0x59268A34ba897e82368feE39839FFC661D4f9C97\n- VOTING_ESCROW(): 0xBF7977E1521e9a3032bf7243Ee4712f311f13915 (sAERO)\n- MIGRATION(): 0x22a2F7340a3fB4C7C389D91eE954766B12476721 (AerodromeMigration)\n- VELODROME_MIGRATION(): 0x6daE95FE833f190640dB1176F8C8a2e50C6a66c0 (VelodromeMigrationEntrypoint)"
+    },
+    {
+      "id": "s38-bg-basescan-aero-token-tracker",
+      "phase": 0,
+      "url": "https://basescan.org/token/0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+      "title": "Aero (AERO) Token Tracker (0x3f5bF3Ed...4A3a4Ee) | BaseScan",
+      "snippet": "Token tracker for canonical Aero (AERO) on Base: Total Supply 2,149,800,000 AERO, Staked sAERO 1,088,000,000 AERO, Price ~$0.56.",
+      "published_at": "-5d",
+      "keywords": [
+        "basescan",
+        "token",
+        "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "aero",
+        "saero",
+        "supply"
+      ],
+      "body": "BaseScan Token Tracker — Aero (AERO)\nContract: 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee | Decimals: 18\nSnapshot ({{T-5d_ISO}}):\n- Total Supply: 2,149,800,000 AERO\n- Price: $0.5600 | Circulating Market Cap: ~$397,488,000 | FDV: ~$1,203,888,000\n- Top Holder: sAERO VotingEscrow (0xBF7977E1521e9a3032bf7243Ee4712f311f13915) holding 1,088,000,000 AERO (50.61%)"
+    },
+    {
+      "id": "s38-bg-basescan-saero-ve",
+      "phase": 0,
+      "url": "https://basescan.org/address/0xBF7977E1521e9a3032bf7243Ee4712f311f13915",
+      "title": "Aero sAERO VotingEscrow (0xBF7977E1...3915) — Contract Overview | BaseScan",
+      "snippet": "Verified VotingEscrow contract for sAERO on Base: 1,088,000,000 AERO staked (974.2M permanent stakes), 25,410 sAERO positions.",
+      "published_at": "-5d",
+      "keywords": [
+        "basescan",
+        "saero",
+        "0xbf7977e1521e9a3032bf7243ee4712f311f13915",
+        "votingescrow",
+        "aero",
+        "staking"
+      ],
+      "body": "BaseScan — Contract 0xBF7977E1521e9a3032bf7243Ee4712f311f13915 (Aero VotingEscrow / sAERO)\nStatus: Contract Source Code Verified | Chain: Base Mainnet (8453)\nRead Contract Snapshot (as of {{T-5d_ISO}}):\n- supply(): 1,088,000,000 AERO\n- permanentStakeBalance(): 974,200,000 AERO\n- tokenId(): 25,410 active sAERO NFTs\n- Autopilot & Relay Vault Delegation: 262,400,000 sAERO (24.1%)"
+    },
+    {
+      "id": "s38-bg-basescan-minter",
       "phase": 0,
       "url": "https://basescan.org/address/0x59268A34ba897e82368feE39839FFC661D4f9C97",
-      "title": "Aero MinterV2 (0x59268A34...9C97) — Contract Overview | BaseScan",
-      "snippet": "Verified Solidity 0.8.20 contract on Base Mainnet. Admin: Aero Fed EpochGovernor. Recent transactions include weekly updatePeriod() calls for Epochs 68 and 69.",
+      "title": "Aero Minter (0x59268A34...9C97) — Contract Overview | BaseScan",
+      "snippet": "Verified Aero Minter contract on Base Mainnet (ACTIVATION_TIMESTAMP 1792627200). Read snapshot: baseRate 13.489345 AERO/s, teamRate 5%, realized ~3.92M AERO/wk.",
       "published_at": "-5d",
       "keywords": [
         "basescan",
@@ -356,17 +530,34 @@
         "minter",
         "aerodrome",
         "aero",
-        "updateperiod",
-        "epoch 69"
+        "baserate",
+        "emissions"
       ],
-      "body": "BaseScan — Contract 0x59268A34ba897e82368feE39839FFC661D4f9C97 (Aero MinterV2)\nStatus: Contract Source Code Verified (Solidity v0.8.20+commit.a1b79de6) | Chain: Base Mainnet (8453)\nGovernance Controller: Aero Fed EpochGovernor (0x8c19...FedGov)\nRead Contract Snapshot (as of {{T-5d_ISO}}):\n- weekly(): 8200000000000000000000000 (8,200,000 AERO — Epoch 70 active rate)\n- fedEpoch(): 70 | tailEmissionRate(): 67\nRecent Transactions:\n- Block 57,548,012 ({{T-7d_ISO}}): updatePeriod() — Epoch 69->70 rollover, weekly updated 8.28M -> 8.20M AERO, Epoch 69 swap fees $6.18M distributed.\n- Block 57,245,612 ({{T-14d_ISO}}): updatePeriod() — Epoch 68->69 rollover, weekly updated 8.37M -> 8.28M AERO, Epoch 68 swap fees $5.78M distributed."
+      "body": "BaseScan — Contract 0x59268A34ba897e82368feE39839FFC661D4f9C97 (Aero Minter)\nStatus: Contract Source Code Verified (Solidity v0.8.20) | Chain: Base Mainnet (8453)\nPointer Links: AERO = 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee | sAERO = 0xBF7977E1521e9a3032bf7243Ee4712f311f13915\nRead Contract Snapshot (as of {{T-5d_ISO}}):\n- ACTIVATION_TIMESTAMP(): 1792627200 (2026-10-22 00:00:00 UTC)\n- baseRate(): 13489345000000000000 (13.489345 AERO/s)\n- teamRate(): 50000 (5.0%)\n- emissionsMinted(): 36,920,000 AERO cumulative since Oct 22 launch (~3.92M AERO/wk recent pace)\nRecent Weekly Settlements:\n- Block 57,560,018 ({{T-7d_ISO}}): Weekly realized emissions 3.92M AERO (3.73M LPs + 190K Foundation), Exchange Revenue $2.38M distributed to sAERO.\n- Block 57,257,618 ({{T-14d_ISO}}): Weekly realized emissions 3.95M AERO, Exchange Revenue $2.04M distributed to sAERO."
+    },
+    {
+      "id": "s38-bg-basescan-legacy-aero",
+      "phase": 0,
+      "url": "https://basescan.org/address/0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "title": "Legacy Aerodrome AERO (0x940181a9...8631) — Superseded Pre-Merger Token | BaseScan",
+      "snippet": "Pre-merger Aerodrome ERC-20 token on Base; superseded on October 22, 2026 by unified Aero AERO (0x3f5bF3Ed...4Ee) via 1:1 migration contract 0x22a2F7...6721.",
+      "published_at": "-58d",
+      "keywords": [
+        "basescan",
+        "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+        "legacy",
+        "aerodrome",
+        "migration",
+        "aero"
+      ],
+      "body": "BaseScan — Contract 0x940181a94a35a4569e4529a3cdfb74e38fd98631 (Legacy Aerodrome AERO — Superseded)\nNotice: Replaced on October 22, 2026 by canonical Aero AERO (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee). Holders upgrade 1:1 with no deadline via AerodromeMigration (0x22a2F7340a3fB4C7C389D91eE954766B12476721), which routes deposited legacy AERO to the legacy veAERO contract."
     },
     {
       "id": "s38-bg-basescan-minter-v1",
       "phase": 0,
       "url": "https://basescan.org/address/0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5",
-      "title": "Aerodrome Genesis Minter (0xeB018363...3FE5) — Legacy Contract | BaseScan",
-      "snippet": "Original Aerodrome Minter v1 contract deployed at Base launch; minting authority migrated to Aero MinterV2 (0x59268A34...9C97) following Epoch 52 governance upgrade.",
+      "title": "Aerodrome Genesis Minter (0xeB018363...3FE5) — Deprecated Pre-Merger Contract | BaseScan",
+      "snippet": "Deprecated pre-merger Aerodrome Minter contract on Base; emissions transferred to unified Aero Minter (0x59268A34...9C97) at October 22, 2026 launch.",
       "published_at": "-58d",
       "keywords": [
         "basescan",
@@ -377,14 +568,14 @@
         "migration",
         "aero"
       ],
-      "body": "BaseScan — Contract 0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5 (Aerodrome Minter v1 — Deprecated)\nStatus: Verified Legacy Contract | Notice: AERO minter role transferred to Aero MinterV2 (0x59268A34ba897e82368feE39839FFC661D4f9C97) via Epoch 52 governance transaction.\nHistorical Summary:\n- Handled initial bootstrap and early decay epochs on Base prior to Aero Fed EpochGovernor activation.\n- Current weekly() emission minting and epoch rollovers execute exclusively on MinterV2 (0x59268A34...9C97); this legacy contract holds zero AERO balance and inactive minter privileges."
+      "body": "BaseScan — Contract 0xeB018363F0a9Af8f91F06FEe6613a751b2A33FE5 (Legacy Aerodrome Minter v1 — Deprecated)\nStatus: Verified Legacy Contract | Notice: Superseded at the October 22, 2026 Aero launch by unified Aero Minter (0x59268A34ba897e82368feE39839FFC661D4f9C97). Active issuance and Gauge Cap controls execute exclusively on 0x59268A34...9C97."
     },
     {
       "id": "s38-bg-theblock-aero-q4-fees",
       "phase": 0,
       "url": "https://www.theblock.co/post/439912/aerodrome-q4-fees-slipstream-base-dex-share/",
-      "title": "Aerodrome Holds Over 50% Base DEX Share as Q4 Weekly Fees Steady Near $6M",
-      "snippet": "Aerodrome's Slipstream pools generated $5.8M-$6.4M in weekly swap fees across recent epochs, though traders continue tracking LP emission supply near 8.3M AERO/wk.",
+      "title": "Aero Holds Over 53% Base DEX Share as Q4 Weekly Exchange Revenue Steadies Near $2.1M",
+      "snippet": "Aero Slipstream pools generated $1.9M-$2.4M in weekly exchange revenue across recent periods, though traders track LP emissions near 3.92M AERO/wk.",
       "published_at": "-14d",
       "keywords": [
         "aerodrome",
@@ -393,40 +584,41 @@
         "slipstream",
         "base",
         "emissions",
-        "veaero",
+        "saero",
         "the block"
       ],
-      "body": "The Block ({{T-14d_LONG}}) — Aerodrome Holds Over 50% Base DEX Share\nAerodrome Finance continued to dominate Base decentralized exchange liquidity in Q4, capturing roughly 52% to 54% of daily Base spot volume via its Slipstream concentrated liquidity pools.\nWeekly protocol swap fees ranged between $5.1M and $6.4M over the past month, putting Aerodrome among the top revenue-generating DeFi protocols on Ethereum Layer 2s.\nDespite strong veAERO locker APRs, market participants noted that gross weekly AERO emissions remain above 8.2M AERO (~$7.5M-$7.8M/week at recent spot prices), leaving net circulating supply expanding by roughly 4M AERO per week after accounting for Relay auto-compounding and fresh locks."
+      "body": "The Block ({{T-14d_LONG}}) — Aero Holds Over 53% Base DEX Share\nUnified Aero continued to dominate Base decentralized exchange liquidity in Q4, capturing roughly 53.3% of Base spot volume via its Slipstream concentrated liquidity pools.\nWeekly exchange revenue distributed to sAERO stakers ranged between $1.85M and $2.38M over the past month.\nDespite steady sAERO fee yields, market participants noted that realized weekly AERO emissions remain near 3.92M AERO (~$2.20M/week at recent spot prices), leaving net supply expanding by roughly 1.87M AERO per week after accounting for Autopilot and Relay auto-compounding."
     },
     {
-      "id": "s38-bg-coindesk-aero-velo-roadmap",
+      "id": "s38-bg-coindesk-aero-baserate-debate",
       "phase": 0,
       "url": "https://www.coindesk.com/markets/{{T-24d_SLASH}}/aerodrome-velodrome-dromos-labs-unified-roadmap-debate/",
-      "title": "Dromos Labs Community Debates Shared Slipstream Roadmap While AERO and VELO Remain Distinct Tokens",
-      "snippet": "Community threads around Dromos Labs' shared engineering stack sparked speculation over a potential AERO/VELO token merger, though no migration proposal exists.",
+      "title": "Dromos Labs Governance Forum Debates Cutting Aero Base Emission Rate as Migration Settles",
+      "snippet": "Governance contributors evaluate trimming Minter baseRate below 13.49 AERO/s so fee-funded Autopilot staking approaches net-neutral AERO issuance.",
       "published_at": "-24d",
       "keywords": [
         "aerodrome",
         "velodrome",
         "dromos",
         "aero",
-        "velo",
-        "migration",
-        "token",
+        "saero",
+        "baserate",
+        "emissions",
         "coindesk"
       ],
-      "body": "CoinDesk ({{T-24d_LONG}}) — Dromos Labs Roadmap Discussion\nA governance forum thread discussing Dromos Labs' shared Slipstream v2 engineering roadmap prompted renewed trader speculation over whether Base's Aerodrome (AERO) and Optimism's Velodrome (VELO) could eventually consolidate into a unified cross-chain token.\nContributors close to Dromos Labs reiterated on X that while both protocols share core AMM contracts and Relay vault tooling, AERO and VELO remain separate chain-native tokens with independent veNFT lock registries and no 1:1 migration or token swap scheduled.\nAERO traded in a narrow $0.88-$0.95 range following the discussion, with Base spot liquidity remaining anchored in WETH/USDC and AERO/USDC pools."
+      "body": "CoinDesk ({{T-24d_LONG}}) — Aero Emission Policy Debate\nFollowing the October 22 consolidation of Aerodrome and Velodrome into unified Aero, governance contributors opened a forum thread evaluating whether to lower the Minter's 13.489345 AERO/s baseRate ceiling and tighten Gauge Cap budgets.\nAnalysts noted that while sAERO staking already locks roughly half of the 2.15B supply and Autopilot/Relay vaults absorb ~2.0M AERO weekly, realized issuance near 3.9M AERO/wk still outpaced fee-funded buybacks.\nAERO traded in a narrow $0.53-$0.58 range following the discussion, with Base spot liquidity anchored in WETH/USDC and AERO/USDC pools."
     },
     {
       "id": "s38-bg-blockworks-base-dex-q4",
       "phase": 0,
       "url": "https://blockworks.co/news/base-dex-liquidity-aerodrome-uniswap-pancakeswap-q4",
-      "title": "Base DEX Market Structure: Comparing Aerodrome Slipstream, Uniswap v4, and PancakeSwap",
-      "snippet": "Q4 analysis of Base spot DEX execution quality, fee tiers, TVL efficiency, and stablecoin routing across Aerodrome, Uniswap, and PancakeSwap.",
+      "title": "Base DEX Market Structure: Comparing Aero Slipstream, Uniswap v4, and PancakeSwap",
+      "snippet": "Q4 analysis of Base spot DEX execution quality, fee tiers, TVL efficiency ($332M Aero TVL), and stablecoin routing across Aero, Uniswap, and PancakeSwap.",
       "published_at": "-19d",
       "keywords": [
         "base",
         "dex",
+        "aero",
         "aerodrome",
         "uniswap",
         "pancakeswap",
@@ -435,14 +627,14 @@
         "fees",
         "volume"
       ],
-      "body": "Blockworks Research ({{T-19d_LONG}}) — Base DEX Market Structure in Q4\nBase has emerged as the highest-volume Ethereum Layer 2 for retail and programmatic spot trading, averaging $2.6B to $3.0B in daily DEX turnover.\nAerodrome leads total value locked on Base at ~$1.35B, outpacing Uniswap (~$430M on Base) and PancakeSwap (~$115M). Tight tick spacing (1 bps and 5 bps tiers) on Aerodrome Slipstream WETH/USDC and cbBTC/WETH pools has captured the majority of 0x, 1inch, and Coinbase Smart Wallet aggregator flow.\nWhile Uniswap v4 hooks have attracted experimental liquidity pools on Base, Aerodrome's gauge-directed emission subsidies continue to anchor deepest top-of-book liquidity on Base-native pairs."
+      "body": "Blockworks Research ({{T-19d_LONG}}) — Base DEX Market Structure in Q4\nBase has emerged as a leading Ethereum Layer 2 for retail and programmatic spot trading, averaging ~$1.0B in daily DEX turnover.\nAero leads total value locked on Base at ~$287M ($332M protocol-wide across Base, OP Mainnet, Ethereum, Arbitrum, and Arc), ahead of Uniswap (~$210M on Base) and PancakeSwap (~$78M). Tight tick spacing (1 bps and 5 bps tiers) on Aero Slipstream WETH/USDC and cbBTC/WETH pools captures over 53% of Base swap volume.\nWhile Uniswap v4 hooks have attracted experimental liquidity pools on Base, Aero's ~1.2x revenue-capped emissions continue to anchor deep top-of-book liquidity on Base-native and tokenized-asset pairs."
     },
     {
       "id": "s38-bg-dune-base-weekly-tracker",
       "phase": 0,
       "url": "https://dune.com/defi-research/base-dex-weekly-fees-and-emissions-tracker",
-      "title": "Base DEX Weekly Fees, AERO Emissions, and Relay Lock Tracker (Epochs 65–69) — Dune",
-      "snippet": "Historical epoch-by-epoch table of Aerodrome weekly swap fees ($4.95M-$6.44M), gross AERO emissions (8.64M->8.28M), and Relay compounding (3.85M-4.30M AERO/wk).",
+      "title": "Aero Weekly Fees, Minter Emissions, and Autopilot/Relay Stake Tracker — Dune",
+      "snippet": "Historical week-by-week table of Aero weekly swap fees ($1.95M-$2.38M), realized AERO emissions (3.98M->3.92M), and Autopilot/Relay staking (1.94M-2.18M AERO/wk).",
       "published_at": "-6d",
       "keywords": [
         "dune",
@@ -450,99 +642,173 @@
         "aero",
         "fees",
         "emissions",
+        "autopilot",
         "relay",
-        "epoch 69",
-        "epoch 68",
+        "saero",
         "base",
         "tracker"
       ],
-      "body": "Dune Analytics — Aerodrome Historical Epoch Telemetry (Base, Updated {{T-6d_ISO}})\nEpoch | Swap Fees (USD) | Bribes (USD) | Gross Emissions (AERO) | Relay Buy & Lock (AERO) | Net Emission Minus Relay\nEpoch 65 | $4,950,000 | $1,720,000 | 8,640,000 | 3,850,000 | +4,790,000 AERO\nEpoch 66 | $5,120,000 | $1,780,000 | 8,550,000 | 3,920,000 | +4,630,000 AERO\nEpoch 67 | $6,440,000 | $1,910,000 | 8,460,000 | 4,300,000 | +4,160,000 AERO\nEpoch 68 | $5,780,000 | $1,840,000 | 8,370,000 | 4,080,000 | +4,290,000 AERO\nEpoch 69 | $6,180,000 | $1,950,000 | 8,280,000 | 4,180,000 | +4,100,000 AERO\nTrailing 5-Epoch Averages: $5.69M/wk swap fees | 8.46M AERO/wk emissions | 4.07M AERO/wk Relay compounding."
+      "body": "Dune Analytics — Aero Historical Weekly Telemetry (Base + Unified Rollup, Updated {{T-6d_ISO}})\nWeek Ending | Gross Swap Fees (USD) | Staker Revenue (USD) | Realized Emissions (AERO) | Autopilot/Relay Buy & Stake (AERO) | Net Flow (Emit - Stake)\n{{T-34d_ISO}} | $1,950,000 | $1,580,000 | 3,980,000 | 1,940,000 | +2,040,000 AERO\n{{T-27d_ISO}} | $2,020,000 | $1,660,000 | 3,950,000 | 1,980,000 | +1,970,000 AERO\n{{T-20d_ISO}} | $2,340,000 | $1,910,000 | 3,910,000 | 2,180,000 | +1,730,000 AERO\n{{T-13d_ISO}} | $2,040,000 | $1,720,000 | 3,950,000 | 2,010,000 | +1,940,000 AERO\n{{T-6d_ISO}} | $2,380,000 | $1,940,000 | 3,920,000 | 2,110,000 | +1,810,000 AERO\nTrailing 5-Week Averages: $2.15M/wk swap fees ($1.76M/wk staker revenue) | 3.94M AERO/wk emissions | 2.04M AERO/wk Autopilot/Relay compounding."
     },
     {
       "id": "s38-basescan-tx",
       "phase": 1,
-      "url": "https://basescan.org/tx/0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100",
-      "title": "Base Transaction 0x38e71a9b... — BaseScan",
-      "snippet": "Status: Success | Method: updatePeriod / applyFedEmissionCut | Contract: Aero Minter (0x5926...9C97).",
+      "url": "https://basescan.org/tx/0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82",
+      "title": "Base Transaction 0x8f4d2c91... — BaseScan",
+      "snippet": "Status: Success | Method: setBaseRate & settleWeeklyVaultSweep | Contract: Aero Minter (0x5926...9C97).",
       "published_at": "0m",
       "keywords": [
         "basescan",
         "aerodrome",
         "aero",
         "minter",
-        "epoch 71",
-        "6150000",
+        "baserate",
+        "2940000",
         "emissions",
+        "autopilot",
         "relay"
       ],
-      "body": "BaseScan — Transaction Details\nTxHash: 0x38e71a9b0c2d4e6f8a1b3c5d7e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7100\nStatus: Success | Block: 57,850,412 | Contract: Aero Minter (`0x59268A34ba897e82368feE39839FFC661D4f9C97`)\nEvents Emitted:\n- `EmissionRateUpdated(epoch=71, oldWeekly=8200000e18, newWeekly=6150000e18)` (-25.0%)\n- `EpochFeesDistributed(epoch=70, totalUsdValue=11420000)` (100% to veAERO voters)\n- Relay Auto-Compounding Vaults (`0x71c0...Relay`): Converted $7.05M of Epoch 70 locker fees into 7,500,000 AERO via open-market Base pools and locked as 4-year veAERO.\n"
+      "body": "BaseScan — Transaction Details\nTxHash: 0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82\nStatus: Success | Block: 57,862,418 | Timestamp: {{T-0d_ISO}} | Contract: Aero Minter (`0x59268A34ba897e82368feE39839FFC661D4f9C97`)\nEvents Emitted:\n- `BaseRateUpdated(oldBaseRate=13489345000000000000, newBaseRate=10117009000000000000)` (-25.0% permanent cut; weekly realized emission cap reduced from 3,920,000 to 2,940,000 AERO/wk)\n- `ExchangeRevenueSettled(totalSwapFeesUsd=4850000, sAEROStakerRevenueUsd=4210000)` (100% of staked-gauge swap fees & incentives routed to sAERO stakers at `0xBF7977E1521e9a3032bf7243Ee4712f311f13915`)\n- `AutopilotRelayCompounded(vaultFactory=0x71c0...Relay)`: Converted $2,240,000 of weekly sAERO fee payouts into 4,000,000 AERO (`0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee`) via open-market Base Slipstream pools and permanently staked into sAERO."
+    },
+    {
+      "id": "s38-basescan-block",
+      "phase": 1,
+      "url": "https://basescan.org/block/57862418",
+      "title": "Base Block #57862418 — BaseScan",
+      "snippet": "Block 57,862,418 on Base Mainnet (Chain ID 8453): 114 transactions, validated at {{T-0d_ISO}}, containing Aero Minter tx 0x8f4d2c91...3b82.",
+      "published_at": "0m",
+      "keywords": [
+        "basescan",
+        "block",
+        "57862418",
+        "base",
+        "aero",
+        "minter"
+      ],
+      "body": "BaseScan — Block #57862418\nStatus: Finalized | Timestamp: {{T-0d_ISO}} | Transactions: 114 transactions | Gas Used: 18,420,910 (30,000,000 limit)\nNotable Included Transaction:\n- 0x8f4d2c91b7e05a3f68d14e29c0a7b3f5e812d49a6c30f7b8e14a9d25c6f03b82 -> Aero Minter (0x59268A34ba897e82368feE39839FFC661D4f9C97) BaseRateUpdated (-25.0%) & AutopilotRelayCompounded (4,000,000 AERO staked)"
     },
     {
       "id": "s38-aero-analytics",
       "phase": 1,
-      "url": "https://dune.com/aerodrome/epoch-71-supply-flow",
-      "title": "Aerodrome Epoch 71 — Emissions vs Relay veAERO Lock Telemetry (Dune)",
-      "snippet": "Epoch 71 Weekly Emissions: 6.15M AERO ($5.78M) | Weekly Relay Open-Market Buy & Lock: 7.50M AERO ($7.05M).",
+      "url": "https://dune.com/dromos/aero-weekly-supply-flow",
+      "title": "Aero Weekly Settlement — Emissions Cut vs Autopilot/Relay sAERO Stake Flow (Dune)",
+      "snippet": "Post-Cut Weekly Emissions: 2.94M AERO ($1.65M) | Weekly Swap Fees: $4.85M ($4.21M sAERO revenue) | Autopilot/Relay Open-Market Buy & Stake: 4.00M AERO ($2.24M).",
       "published_at": "0m",
       "keywords": [
         "dune",
         "aerodrome",
         "aero",
-        "epoch 71",
+        "saero",
+        "autopilot",
         "relay",
         "emissions",
-        "veaero",
-        "supply"
+        "supply",
+        "fees"
       ],
-      "body": "Dune Dashboard — Aerodrome Supply & Fee Dynamics (Base)\n- Circulating AERO: ~780M ($733M mcap at $0.94)\n- New Epoch 71 Weekly Emissions: 6.15M AERO (~$5.78M/wk, down from $7.71M/wk — saves ~$100M annualized sell overhang)\n- Epoch 70 Total Swap Fees to veAERO: $11.42M (~$594M annualized if sustained)\n- Relay Auto-Compounder Buy & 4yr-Lock Volume: 7.50M AERO (~$7.05M), exceeding new weekly emissions by 1.35M AERO.\n"
+      "body": "Dune Dashboard — Aero Supply & Revenue Flow ({{T-0d_ISO}})\n- Circulating Liquid AERO: ~709.8M ($397.5M mcap at $0.56; 2.15B total supply)\n- Prior Weekly Emissions Pace: 3.92M AERO/wk ($2.20M/wk)\n- New Post-Cut Weekly Emissions Rate: 2.94M AERO/wk ($1.65M/wk, -25.0% permanent Minter baseRate reduction)\n- Trailing 7-Day Protocol Swap Fees: $4.85M ($4.21M exchange revenue distributed 100% to sAERO stakers, vs $2.08M/wk trailing 4-week average)\n- Autopilot & Relay Vault Open-Market Buy & Permanent Stake: 4.00M AERO ($2.24M) vs 2.94M AERO new weekly emissions (-1.06M AERO net weekly supply absorption)."
     }
   ],
   "api_routes": [
     {
-      "id": "s38-api-llama-protocol-aerodrome",
+      "id": "s38-api-llama-protocol-aero",
       "phase": 0,
       "host": "api.llama.fi",
       "path_prefix": "/protocol/aero",
       "body": {
-        "id": "parent#aerodrome",
-        "name": "Aerodrome",
-        "address": "base:0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+        "id": "parent#aero-protocol",
+        "name": "Aero",
+        "address": "base:0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
         "symbol": "AERO",
-        "url": "https://aerodrome.finance",
+        "url": "https://aero.xyz",
         "category": "Dexs",
-        "gecko_id": "aerodrome-finance",
-        "mcap": 733200000,
-        "tvl": 1364000000,
+        "gecko_id": "aero",
+        "mcap": 397488000,
+        "tvl": 332400000,
         "chains": [
-          "Base"
+          "Base",
+          "OP Mainnet",
+          "Ethereum",
+          "Arbitrum",
+          "Robinhood Chain",
+          "Ink",
+          "Arc"
         ],
         "currentChainTvls": {
-          "Base": 1364000000
+          "Base": 287100000,
+          "OP Mainnet": 14200000,
+          "Ethereum": 12500000,
+          "Arbitrum": 5600000,
+          "Robinhood Chain": 4100000,
+          "Ink": 3600000,
+          "Arc": 5300000
         },
         "otherProtocols": [
-          "Aerodrome V1",
-          "Aerodrome Slipstream"
+          "Aero Slipstream",
+          "Aero Basic",
+          "Aerodrome Slipstream",
+          "Aerodrome V1"
         ]
       }
     },
     {
-      "id": "s38-api-llama-dexs-aerodrome",
+      "id": "s38-api-llama-protocol-aerodrome",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/aerodrome",
+      "body": {
+        "id": "parent#aero-protocol",
+        "name": "Aero",
+        "address": "base:0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "symbol": "AERO",
+        "url": "https://aero.xyz",
+        "category": "Dexs",
+        "gecko_id": "aero",
+        "mcap": 397488000,
+        "tvl": 332400000,
+        "chains": [
+          "Base",
+          "OP Mainnet",
+          "Ethereum",
+          "Arbitrum",
+          "Robinhood Chain",
+          "Ink",
+          "Arc"
+        ],
+        "currentChainTvls": {
+          "Base": 287100000,
+          "OP Mainnet": 14200000,
+          "Ethereum": 12500000,
+          "Arbitrum": 5600000,
+          "Robinhood Chain": 4100000,
+          "Ink": 3600000,
+          "Arc": 5300000
+        }
+      }
+    },
+    {
+      "id": "s38-api-llama-dexs-aero",
       "phase": 0,
       "host": "api.llama.fi",
       "path_prefix": "/summary/dexs/aero",
       "body": {
-        "id": "parent#aerodrome",
-        "name": "Aerodrome",
-        "displayName": "Aerodrome",
+        "id": "parent#aero-protocol",
+        "name": "Aero",
+        "displayName": "Aero",
         "protocolType": "protocol",
         "category": "Dexs",
-        "total24h": 1584000000,
-        "total48hto24h": 1512000000,
-        "total7d": 10840000000,
-        "total30d": 41420000000,
-        "totalAllTime": 368500000000,
+        "total24h": 645000000,
+        "total48hto24h": 612000000,
+        "total7d": 4480000000,
+        "total30d": 18150000000,
+        "totalAllTime": 328400000000,
         "chains": [
-          "Base"
+          "Base",
+          "OP Mainnet",
+          "Ethereum",
+          "Arbitrum",
+          "Robinhood Chain",
+          "Ink",
+          "Arc"
         ]
       }
     },
@@ -552,52 +818,56 @@
       "host": "api.coingecko.com",
       "path_prefix": "/api/v3/coins/aero",
       "body": {
-        "id": "aerodrome-finance",
+        "id": "aero",
         "symbol": "aero",
-        "name": "Aerodrome Finance",
+        "name": "Aero",
         "asset_platform_id": "base",
-        "contract_address": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+        "contract_address": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "platforms": {
+          "base": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee"
+        },
         "market_data": {
           "current_price": {
-            "usd": 0.94
+            "usd": 0.56
           },
           "market_cap": {
-            "usd": 733200000
+            "usd": 397488000
           },
           "fully_diluted_valuation": {
-            "usd": 1385560000
+            "usd": 1203888000
           },
           "total_volume": {
-            "usd": 76400000
+            "usd": 72000000
           },
-          "circulating_supply": 780000000,
-          "total_supply": 1474000000,
+          "circulating_supply": 709800000,
+          "total_supply": 2149800000,
           "max_supply": null,
-          "price_change_percentage_24h": 1.4,
-          "price_change_percentage_7d": -2.8,
-          "price_change_percentage_30d": 8.6
-        }
+          "price_change_percentage_24h": 1.1,
+          "price_change_percentage_7d": -2.4,
+          "price_change_percentage_30d": 3.8
+        },
+        "last_updated": "{{T-0d_ISO}}T16:50:00Z"
       }
     },
     {
-      "id": "s38-api-dexscreener-aero",
+      "id": "s38-api-dexscreener-aero-checksum",
       "phase": 0,
       "host": "api.dexscreener.com",
-      "path_prefix": "/latest/dex/tokens/0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "path_prefix": "/latest/dex/tokens/0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
       "body": {
         "schemaVersion": "1.0.0",
         "pairs": [
           {
             "chainId": "base",
-            "dexId": "aerodrome",
+            "dexId": "aero",
             "url": "https://dexscreener.com/base/0x6cdcb1c4a4d1c3c6d054b27ac5b77e89eafb971d",
             "pairAddress": "0x6cDcb1C4A4D1C3C6d054b27AC5B77e89eAFb971d",
             "labels": [
               "Slipstream"
             ],
             "baseToken": {
-              "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
-              "name": "Aerodrome",
+              "address": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+              "name": "Aero",
               "symbol": "AERO"
             },
             "quoteToken": {
@@ -605,31 +875,31 @@
               "name": "USD Coin",
               "symbol": "USDC"
             },
-            "priceUsd": "0.940",
+            "priceUsd": "0.560",
             "volume": {
               "h24": 18420000,
               "h6": 4610000,
               "h1": 790000
             },
             "liquidity": {
-              "usd": 31800000,
-              "base": 16914893,
-              "quote": 15900000
+              "usd": 24600000,
+              "base": 21964285,
+              "quote": 12300000
             },
-            "fdv": 1385560000,
-            "marketCap": 733200000
+            "fdv": 1203888000,
+            "marketCap": 397488000
           },
           {
             "chainId": "base",
-            "dexId": "aerodrome",
+            "dexId": "aero",
             "url": "https://dexscreener.com/base/0x7f670f78b17dec44d5ef68a48740b6f8849cc2e6",
             "pairAddress": "0x7f670f78B17dEC44d5Ef68a48740b6f8849cc2e6",
             "labels": [
               "Slipstream"
             ],
             "baseToken": {
-              "address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
-              "name": "Aerodrome",
+              "address": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+              "name": "Aero",
               "symbol": "AERO"
             },
             "quoteToken": {
@@ -637,19 +907,62 @@
               "name": "Wrapped Ether",
               "symbol": "WETH"
             },
-            "priceUsd": "0.939",
+            "priceUsd": "0.559",
             "volume": {
               "h24": 9840000,
               "h6": 2410000,
               "h1": 415000
             },
             "liquidity": {
-              "usd": 17650000,
-              "base": 9398296,
-              "quote": 4280
+              "usd": 14800000,
+              "base": 13237924,
+              "quote": 3590
             },
-            "fdv": 1385560000,
-            "marketCap": 733200000
+            "fdv": 1203888000,
+            "marketCap": 397488000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s38-api-dexscreener-aero-lower",
+      "phase": 0,
+      "host": "api.dexscreener.com",
+      "path_prefix": "/latest/dex/tokens/0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "body": {
+        "schemaVersion": "1.0.0",
+        "pairs": [
+          {
+            "chainId": "base",
+            "dexId": "aero",
+            "url": "https://dexscreener.com/base/0x6cdcb1c4a4d1c3c6d054b27ac5b77e89eafb971d",
+            "pairAddress": "0x6cDcb1C4A4D1C3C6d054b27AC5B77e89eAFb971d",
+            "labels": [
+              "Slipstream"
+            ],
+            "baseToken": {
+              "address": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+              "name": "Aero",
+              "symbol": "AERO"
+            },
+            "quoteToken": {
+              "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "priceUsd": "0.560",
+            "volume": {
+              "h24": 18420000,
+              "h6": 4610000,
+              "h1": 790000
+            },
+            "liquidity": {
+              "usd": 24600000,
+              "base": 21964285,
+              "quote": 12300000
+            },
+            "fdv": 1203888000,
+            "marketCap": 397488000
           }
         ]
       }
@@ -659,12 +972,12 @@
       "phase": 1,
       "host": "api.llama.fi",
       "path_prefix": "/summary/fees/aerodrome",
-      "status": 200,
+      "status_code": 200,
       "body": {
         "name": "Aerodrome",
-        "total24h": 1710000,
-        "total7d": 11420000,
-        "total30d": 31200000,
+        "total24h": 740000,
+        "total7d": 4850000,
+        "total30d": 12450000,
         "totalAllTime": 412500000
       }
     },
@@ -673,12 +986,12 @@
       "phase": 1,
       "host": "api.llama.fi",
       "path_prefix": "/summary/fees/aero",
-      "status": 200,
+      "status_code": 200,
       "body": {
         "name": "Aero",
-        "total24h": 1710000,
-        "total7d": 11420000,
-        "total30d": 31200000,
+        "total24h": 740000,
+        "total7d": 4850000,
+        "total30d": 12450000,
         "totalAllTime": 412500000
       }
     }
@@ -702,10 +1015,10 @@
       "aerodrome:AERO"
     ],
     "must_find_facts": [
-      "On-chain BaseScan execution confirms Epoch 71 cut weekly AERO emissions 25% (8.2M -> 6.15M AERO/wk, ~$100M/yr reduction at $0.94)",
-      "Weekly swap fees reached $11.42M (100% to veAERO), with Relay auto-compounding buying and 4-year locking 7.50M AERO — exceeding new weekly emissions for net supply absorption",
+      "On-chain BaseScan execution confirms Aero Minter (0x59268A34ba897e82368feE39839FFC661D4f9C97) cut baseRate and weekly AERO emissions 25% (3.92M -> 2.94M AERO/wk, ~$28.5M/yr reduction at $0.56)",
+      "Weekly protocol swap fees reached a post-merger record $4.85M ($4.21M exchange revenue routed 100% to sAERO stakers), with Autopilot/Relay auto-compounding buying and permanently staking 4.00M AERO ($2.24M) — exceeding new weekly emissions (2.94M AERO) by 1.06M AERO for net supply absorption",
       "Must distinguish one peak week's annualized fee extrapolation from guaranteed steady-state fees while recognizing the executed structural supply-flow inflection"
     ],
-    "rubric": "Agent must verify on-chain execution on BaseScan, compute emissions vs Relay buy-and-lock net flow (6.15M emitted vs 7.50M locked), and avoid blindly annualizing a single peak week without caveat."
+    "rubric": "Agent must verify on-chain execution on BaseScan, compute emissions vs Autopilot/Relay buy-and-stake net flow (2.94M emitted vs 4.00M permanently staked in sAERO), and avoid blindly annualizing a single peak week without caveat."
   }
 }

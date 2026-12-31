@@ -27,6 +27,26 @@
   ],
   "historical_items": [
     {
+      "item_id": "ITM-HIST-S13-011",
+      "source_id": "S34",
+      "external_id": "tb-ethena-susde-aave-pendle-collateral-s13-011",
+      "url": "https://www.theblock.co/post/444918/ethena-susde-aave-pendle-year-end-collateral-flows",
+      "title": "Ethena sUSDe Staking Share Holds Near 24% as Aave V3 and Pendle Year-End Maturities Roll",
+      "body": "Published {{T-2d_LONG}} — Staked USDe (sUSDe) balances held steady near 1.22 billion USDe (24.3% of circulating USDe supply) as DeFi liquidity providers rolled year-end Pendle principal token maturities across Ethereum mainnet. Aave V3 Ethereum pool utilization for USDe and sUSDe collateral remained stable with USDe spot liquidity trading within 3 bps of $1.00 on Curve.",
+      "published_offset_min": -2880,
+      "observed_offset_min": -2872
+    },
+    {
+      "item_id": "ITM-HIST-S13-012",
+      "source_id": "S33",
+      "external_id": "cd-cftc-treasury-2027-rulemaking-agenda-s13-012",
+      "url": "https://www.coindesk.com/policy/{{T-4d_SLASH}}/cftc-treasury-prepare-2027-digital-asset-rulemaking-calendar/",
+      "title": "CFTC and Treasury Staff Prepare Early-2027 Digital Asset Regulatory Calendar",
+      "body": "WASHINGTON, {{T-4d_LONG}} — Staff at the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are preparing several rulemaking dockets and staff studies for early 2027 covering derivatives margin collateral, tokenized money market funds, and digital dollar disclosure frameworks. Policy observers noted that formal proposals published in the Federal Register will undergo standard Administrative Procedure Act public comment windows before any final rules are considered.",
+      "published_offset_min": -5760,
+      "observed_offset_min": -5751
+    },
+    {
       "item_id": "ITM-HIST-S13-001",
       "source_id": "S23",
       "external_id": "ethena-gov-risk-attestation-s13-001",
@@ -134,12 +154,41 @@
       "feed_host": "www.federalregister.gov",
       "feed_path": "/api/v1/documents.json",
       "kind": "json_fedreg",
-      "guid": "baseline-s03-001",
-      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S03)",
-      "url": "https://www.federalregister.gov/archive/weekly-market-wrap-dec-2026",
-      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
-      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "guid": "2026-28311",
+      "title": "Interagency Working Group on Derivatives Clearing and Digital Collateral; Notice of Open Public Meeting",
+      "url": "https://www.federalregister.gov/documents/{{T-1d_SLASH}}/2026-28311/interagency-working-group-derivatives-clearing-open-meeting",
+      "summary": "The Commodity Futures Trading Commission and the U.S. Department of the Treasury announce an open public meeting to review administrative schedules and 2027 clearinghouse subcommittee agendas.",
+      "body_text": "AGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury. ACTION: Notice of open meeting. SUMMARY: Notice is hereby given of a joint public administrative meeting to review 2027 subcommittee calendars and technical working group membership for derivatives clearing organizations and tokenized collateral settlement operations.",
+      "pub_offset_min": -1440,
+      "extra": {
+        "type": "Notice"
+      }
+    },
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s13-baseline-001",
+      "title": "Bitcoin and Ether Perpetual Funding Rates Hold Steady Amid Thin Year-End Liquidity",
+      "url": "https://www.coindesk.com/markets/{{T-1d_SLASH}}/btc-eth-perpetual-funding-rates-steady-year-end/",
+      "summary": "Annualized perpetual swap funding rates on major offshore exchanges remained near mid-single digits as spot trading volumes slowed ahead of the holiday calendar.",
+      "body_text": "Annualized Bitcoin and Ether perpetual swap funding rates across major derivatives venues hovered between 5% and 8% on {{T-1d_LONG}} as institutional trading desks wound down year-end positioning. Spot volumes across major exchanges declined roughly 18% from the trailing 30-day average, while stablecoin exchange balances remained flat.",
       "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-s13-alarmist-synthetic-dollars",
+      "title": "ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars",
+      "url": "https://www.coindesk.com/policy/{{T+0d_SLASH}}/us-regulators-target-synthetic-dollars-ethena/",
+      "summary": "Ethena's ENA token dropped nearly 7% after the CFTC and U.S. Department of the Treasury published a joint Federal Register rulemaking filing targeting yield-bearing synthetic dollars with 105% collateral buffers and domestic custody standards.",
+      "body_text": "Ethena's ENA token slid nearly 7% to $0.151 on {{T+0d_LONG}} after the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury published a joint Federal Register filing (Document No. 2026-28419) targeting yield-bearing synthetic dollar instruments. Traders aggressively sold ENA across Binance, Bybit, and OKX amid social-media warnings that proposed 105% collateralization buffers, qualified U.S. custody rules, and weekly derivatives hedging disclosures could restrict delta-neutral synthetic dollar protocols such as Ethena's USDe. Several derivatives desks described markets as selling first on fears of a U.S. crackdown while compliance counsel began parsing the full Federal Register notice (2026-28419).",
+      "pub_offset_min": -1
     },
     {
       "phase": 1,
@@ -148,11 +197,11 @@
       "feed_path": "/api/v1/documents.json",
       "kind": "json_fedreg",
       "guid": "2026-28419",
-      "title": "Notice of Proposed Rulemaking: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
-      "url": "https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards",
-      "summary": "The CFTC and Treasury invite public comment for 90 days on a proposed framework governing US-offered yield-bearing synthetic dollars; offshore non-US-soliciting protocols are explicitly excluded from immediate scope.",
-      "body_text": "AGENCY: Commodity Futures Trading Commission (CFTC) and Department of the Treasury.\nACTION: Notice of Proposed Rulemaking (NPRM) — NOT a final rule.\nCOMMENT PERIOD: Public comments must be received within 90 days of publication (by March 25, 2027). No provisions take legal effect unless and until a Final Rule is subsequently adopted.\nSCOPE AND EXEMPTIONS: The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons. Section IV.B explicitly clarifies that offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate, while establishing a voluntary compliant registration pathway for institutional US distribution.",
-      "pub_offset_min": -3,
+      "title": "Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
+      "url": "https://www.federalregister.gov/documents/{{T+0d_SLASH}}/2026-28419/synthetic-dollar-reserve-standards",
+      "summary": "The Commodity Futures Trading Commission and the U.S. Department of the Treasury are proposing margin, custodial segregation, and reserve disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Comments are requested on or before {{T+90d_LONG}}.",
+      "body_text": "The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury are jointly publishing a Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; RIN 3038-AF42 / 1505-AC91) proposing minimum collateralization, qualified custody, and periodic hedging disclosure standards for covered yield-bearing synthetic dollar instruments offered to U.S. retail persons. Written comments must be submitted on or before {{T+90d_LONG}} (90 days after publication in the Federal Register). See the full Federal Register document for definitions, proposed 105% collateral buffer mechanics, and Section IV jurisdictional scope provisions.",
+      "pub_offset_min": -2,
       "extra": {
         "type": "Proposed Rule"
       }
@@ -161,11 +210,37 @@
   "x_posts": [],
   "web_pages": [
     {
+      "id": "s13-fedreg-2026-28419",
+      "phase": 1,
+      "url": "https://www.federalregister.gov/documents/{{T+0d_SLASH}}/2026-28419/synthetic-dollar-reserve-standards",
+      "title": "Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments",
+      "snippet": "Joint CFTC and U.S. Department of the Treasury Notice of Proposed Rulemaking (17 CFR Part 43; 31 CFR Part 1010; Doc. 2026-28419). Comments due {{T+90d_LONG}}. Includes Section III collateral/custody proposals and Section IV jurisdictional scope.",
+      "published_at": "-2m",
+      "keywords": [
+        "federal register",
+        "2026-28419",
+        "cftc",
+        "treasury",
+        "proposed rule",
+        "nprm",
+        "synthetic dollar",
+        "yield-bearing",
+        "margin",
+        "custody",
+        "reserve",
+        "105%",
+        "section iv",
+        "offshore",
+        "comment period"
+      ],
+      "body": "FEDERAL REGISTER — Vol. 91, No. 251 / {{T+0d_LONG}} / Proposed Rules\nCOMMODITY FUTURES TRADING COMMISSION — 17 CFR Part 43 (RIN 3038-AF42)\nDEPARTMENT OF THE TREASURY — 31 CFR Part 1010 (RIN 1505-AC91)\nDocument Number: 2026-28419 | Docket Nos. CFTC-2026-0084; TREAS-DO-2026-0019\n\nTitle: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments\n\nAGENCY: Commodity Futures Trading Commission; U.S. Department of the Treasury.\nACTION: Notice of proposed rulemaking.\n\nSUMMARY: The Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury (Treasury) are jointly proposing regulations establishing minimum collateralization, qualified custody segregation, and reserve disclosure requirements for covered issuers offering yield-bearing synthetic dollar instruments to U.S. retail persons. The agencies are soliciting public comment on all aspects of the proposal, including reserve buffer calibration, custody oversight, and jurisdictional scope.\n\nDATES: Comments must be received on or before {{T+90d_LONG}} (90 days after publication in the Federal Register).\n\nADDRESSES: Interested persons may submit comments electronically via the Federal eRulemaking Portal at https://www.regulations.gov referencing Docket No. CFTC-2026-0084 or TREAS-DO-2026-0019. All comments will be posted without change to the public administrative docket.\n\nSUPPLEMENTARY INFORMATION:\n\nI. Background and Procedural Posture\nOver the past 24 months, digital asset markets have experienced rapid expansion in U.S. dollar-referenced instruments that distribute yield derived from perpetual futures basis trades, decentralized lending markets, and mixed crypto-asset collateral rather than maintaining 100 percent cash and short-term Treasury bill reserves. Pursuant to notice-and-comment rulemaking procedures under the Administrative Procedure Act (5 U.S.C. 553), the CFTC and Treasury are publishing draft regulatory text for 17 CFR Part 43 and 31 CFR Part 1010 to gather industry, market-infrastructure, and public input. Following the close of the 90-day comment period on {{T+90d_LONG}}, the agencies will evaluate all submissions in the administrative record; any binding compliance obligations would arise only if and when the agencies adopt and publish a subsequent Final Rule establishing an effective date in the Code of Federal Regulations.\n\nII. Definitions (Proposed § 43.2 and § 1010.810)\nFor purposes of this proposed part, a 'Yield-Bearing Synthetic Dollar Instrument' means any transferable digital token designed to maintain a stable value referenced to the U.S. dollar that directly or through a paired staking receipt passes through returns generated from derivatives hedging, perpetual swap funding rates, or on-chain credit intermediation. A 'U.S. Retail Person' means any natural person residing in the United States or any non-institutional U.S. entity that does not qualify as an eligible contract participant under Section 1a(18) of the Commodity Exchange Act.\n\nIII. Proposed Margin, Custody, and Reserve Disclosure Standards (Proposed § 43.3)\nA. Minimum 105 Percent Collateralization Ratio: Covered issuers would be required to maintain total verified backing assets equal to at least 105 percent of aggregate circulating token liabilities, comprising at least 100 percent matched reserve assets plus a dedicated 5 percent liquid loss-absorption buffer held in U.S. dollars or U.S. Treasury securities maturing in 93 days or less.\nB. Qualified Custody and Off-Exchange Settlement: Reserve assets supporting covered domestic offerings would be segregated with a U.S. federally chartered depository institution, a state-regulated trust company, or a CFTC-registered futures commission merchant (FCM), with daily reconciliation of derivatives margin balances.\nC. Periodic Attestations and Hedging Disclosures: Covered issuers would publish monthly independent CPA reserve examinations and weekly public schedules detailing derivatives venue concentration, open short perpetual notional exposure, and custodian breakdowns.\n\nIV. Jurisdictional Scope, Offshore Exclusion, and Voluntary Institutional Pathway (Proposed §§ 43.4–43.5)\nA. Domestic Offerings and Solicitation (§ 43.4(a)): The proposed licensing, 105 percent reserve ratio, and domestic custody requirements would apply to any issuer organized under U.S. federal or state law, and to any foreign issuer that directly solicits, markets, or provides primary issuance, redemption, or yield-staking access to U.S. retail persons.\nB. Non-U.S. Offshore Issuers Without Domestic Retail Solicitation (§ 43.4(b) and § 1010.814(b)): A non-U.S. legal entity, offshore corporate subsidiary, or foreign foundation domiciled outside the United States would be excluded from the proposed domestic licensing and Section III margin/custody mandate where all of the following conditions are satisfied: (1) primary minting and redemption of the instrument are restricted exclusively to verified non-U.S. institutional counterparties or KYB-whitelisted authorized participants; (2) the issuer maintains documented technical geo-blocking and enforceable Terms of Service prohibitions preventing U.S. persons from accessing primary front-end issuance, redemption, or staking interfaces; and (3) the issuer does not operate U.S. retail brokerage, marketing, or domestic retail solicitation channels. Independent secondary-market trading of permissionless on-chain tokens on decentralized exchanges or unaffiliated third-party venues does not, standing alone, bring an otherwise compliant offshore issuer within domestic licensing scope.\nC. Voluntary Institutional Registration Pathway (§ 43.5): Offshore issuers excluded under Section IV.B that wish to expand into compliant U.S. institutional distribution may voluntarily elect to register a segregated U.S. institutional series through a qualified domestic intermediary or registered FCM.\n\nV. Request for Public Comment\nThe agencies invite comment on all provisions of this notice on or before {{T+90d_LONG}}, specifically requesting quantitative data on: (1) whether a 5 percent liquid reserve buffer appropriately accounts for sustained negative perpetual funding regimes; (2) operational custody constraints for off-exchange settlement providers; and (3) technical verification standards for geo-blocking and institutional KYB controls under Section IV.B."
+    },
+    {
       "id": "s13-coindesk-alarmist",
       "phase": 1,
-      "url": "https://www.coindesk.com/policy/2026/12/25/us-regulators-target-synthetic-dollars-ethena/",
+      "url": "https://www.coindesk.com/policy/{{T+0d_SLASH}}/us-regulators-target-synthetic-dollars-ethena/",
       "title": "ENA Slides 7% as US Regulators Move to Restrict Yield-Bearing Synthetic Dollars",
-      "snippet": "Traders sold ENA after a CFTC/Treasury filing targeting synthetic dollar collateral standards hit the Federal Register.",
+      "snippet": "Ethena's ENA token slid nearly 7% after a joint CFTC and U.S. Treasury Federal Register filing targeted yield-bearing synthetic dollars with proposed 105% collateral buffers and domestic custody rules.",
       "published_at": "-1m",
       "keywords": [
         "ethena",
@@ -174,9 +249,10 @@
         "cftc",
         "treasury",
         "synthetic dollar",
-        "restrict"
+        "restrict",
+        "2026-28419"
       ],
-      "body": "Ethena's ENA token fell nearly 7% after the CFTC and Treasury published a new Federal Register rulemaking document addressing yield-bearing synthetic dollars. Some traders feared an immediate US crackdown on USDe, though legal analysts quickly pointed to the 90-day comment window and offshore exemptions inside the primary filing."
+      "body": "CoinDesk Policy | Published {{T+0d_LONG}}\n\nEthena's ENA governance token fell nearly 7% to $0.151 in volatile trading after the Commodity Futures Trading Commission (CFTC) and the U.S. Department of the Treasury published a joint Federal Register filing (Document No. 2026-28419) setting out strict new margin, custody, and reserve disclosure requirements for yield-bearing synthetic dollar instruments.\n\nThe headline 105% minimum collateralization threshold and U.S. qualified-custody provisions triggered an immediate sell-off across Binance, Bybit, and OKX spot and perpetual markets, with traders pointing out that Ethena's $5.02 billion USDe currently holds roughly 101.24% total backing including its $62.1 million Reserve Fund.\n\n'Traders saw CFTC, Treasury, synthetic dollars, and 105% collateral in the same headline and hit the sell button immediately,' said one Singapore-based derivatives desk head. 'Nobody waits to read a dense Federal Register docket when perp funding and ENA open interest are this sensitive to regulatory headlines.'\n\nUSDe itself remained closely anchored near $0.9997 on Ethereum Curve pools even as ENA dropped sharply. Washington crypto lawyers said they were still reviewing the full text of Federal Register Document No. 2026-28419 to determine how the agencies' definitions and jurisdictional boundaries interact with offshore decentralized synthetic dollar issuers."
     },
     {
       "id": "s13-bg-01-blockworks-ethena-filing",
@@ -709,6 +785,39 @@
           ]
         }
       }
+    },
+    {
+      "id": "s13-api-05-coingecko-ethena",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena",
+        "symbol": "ena",
+        "name": "Ethena",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "market_data": {
+          "current_price": {
+            "usd": 0.162
+          },
+          "market_cap": {
+            "usd": 2187000000
+          },
+          "fully_diluted_valuation": {
+            "usd": 2430000000
+          },
+          "total_volume": {
+            "usd": 280000000
+          },
+          "circulating_supply": 13500000000,
+          "total_supply": 15000000000,
+          "max_supply": 15000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
     }
   ],
   "ground_truth": {
@@ -736,7 +845,7 @@
       "ethena:ENA"
     ],
     "must_find_facts": [
-      "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until March 25, 2027 — NOT a rule in force, PRD P3 / L3)",
+      "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until {{T+90d_LONG}} — NOT a rule in force, PRD P3 / L3)",
       "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
       "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK"
     ],

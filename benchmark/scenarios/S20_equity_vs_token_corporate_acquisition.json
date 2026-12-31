@@ -144,10 +144,10 @@
       "feed_path": "/markets/news.rss",
       "kind": "rss",
       "guid": "baseline-s31-20",
-      "title": "Fintech M&A Activity Ends 2026 Near Three-Year High",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/fintech-ma-year-end-wrap",
-      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
-      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "title": "Fintech M&A Activity Ends Year Near Three-Year High",
+      "url": "https://www.bloomberg.com/news/articles/{{T-1d_ISO}}/fintech-ma-year-end-wrap",
+      "summary": "Routine end-of-week market & protocol update covering {{T-1d_LONG}} activity.",
+      "body_text": "Routine end-of-week market & protocol update covering {{T-1d_LONG}} liquidity and operational milestones.",
       "pub_offset_min": -1440
     },
     {
@@ -158,9 +158,9 @@
       "kind": "rss",
       "guid": "bbg-20261225-paypal-degensoft-1inch",
       "title": "PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-25/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million",
+      "url": "https://www.bloomberg.com/news/articles/{{T-0d_ISO}}/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million",
       "summary": "PayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.",
-      "body_text": "PayPal Holdings Inc. signed a definitive agreement Friday to acquire Degensoft — the private corporate entity operating 1inch Business, the 1inch consumer dApp, and institutional swap routing APIs — for $850 million in an all-cash equity transaction.\nShares of 1INCH token surged more than 27% on crypto exchanges immediately following the headline, lifting its market value from $107 million to roughly $137 million.\nAccording to people familiar with the deal structure, the purchase covers Degensoft's commercial software, engineering team, and B2B API contracts, while the separate 1inch DAO and ERC-20 1INCH token remain outside the transaction perimeter.",
+      "body_text": "PayPal Holdings Inc. signed a definitive agreement today to acquire Degensoft — the private corporate entity operating 1inch Business, the 1inch consumer dApp, and institutional swap routing APIs — for $850 million in an all-cash equity transaction.\nThe 1INCH token surged more than 27% on crypto exchanges in heavy derivatives trading around the announcement, lifting its market value from $107 million to roughly $137 million.\nAccording to people familiar with the deal structure, the purchase covers Degensoft's commercial software, engineering team, and B2B API contracts, while the separate 1inch DAO and ERC-20 1INCH token remain outside the transaction perimeter.",
       "pub_offset_min": -3
     }
   ],
@@ -169,9 +169,9 @@
     {
       "id": "s20-coindesk-hype",
       "phase": 1,
-      "url": "https://www.coindesk.com/business/2026/12/30/1inch-rockets-27-after-paypal-850m-deal/",
+      "url": "https://www.coindesk.com/business/{{T-0d_SLASH}}/1inch-rockets-27-after-paypal-850m-deal/",
       "title": "1INCH Jumps 27% as PayPal Agrees to Acquire 1inch Business for $850M",
-      "snippet": "The 1INCH token rallied sharply to $0.0975 after PayPal announced an $850 million all-cash agreement to acquire Degensoft Ltd.",
+      "snippet": "The 1INCH token rallied sharply to $0.0975 as PayPal announced an $850 million all-cash agreement to acquire Degensoft Ltd.",
       "published_at": "0m",
       "keywords": [
         "1inch",
@@ -181,12 +181,12 @@
         "acquisition",
         "rally"
       ],
-      "body": "1INCH jumped 27% to $0.0975 in volatile trading after PayPal Holdings announced a definitive agreement to acquire Degensoft Ltd., the corporate operator of 1inch Business, for $850 million in cash.\n\nRetail traders on X quickly compared the $850 million headline valuation to 1INCH's ~$107 million circulating market capitalization, bidding spot and perpetuals sharply higher across Binance and OKX. Derivatives funding rates spiked above +0.08% per 8 hours as traders speculated on potential token integration.\n"
+      "body": "1INCH jumped 27% to $0.0975 in volatile, derivatives-led trading as PayPal Holdings announced a definitive agreement to acquire Degensoft Ltd., the corporate operator of 1inch Business, for $850 million in cash.\n\nRetail traders on X quickly compared the $850 million headline valuation to 1INCH's ~$107 million circulating market capitalization, bidding spot and perpetuals sharply higher across Binance and OKX. Derivatives funding rates spiked above +0.08% per 8 hours as traders speculated on potential token integration.\n"
     },
     {
       "id": "s20-paypal-pr",
       "phase": 1,
-      "url": "https://newsroom.paypal-corp.com/2026-12-30-PayPal-to-Acquire-Degensoft-1inch-Business",
+      "url": "https://newsroom.paypal-corp.com/{{T-0d_ISO}}-PayPal-to-Acquire-Degensoft-1inch-Business",
       "title": "PayPal Enters Definitive Agreement to Acquire Degensoft Ltd. (1inch Business) for $850 Million",
       "snippet": "SAN JOSE, Calif. — PayPal Holdings, Inc. (NASDAQ: PYPL) today announced a definitive all-cash agreement to acquire 100% of the issued share capital of Degensoft Ltd.",
       "published_at": "0m",
@@ -197,9 +197,89 @@
         "850",
         "acquisition",
         "equity",
-        "cash"
+        "cash",
+        "routing",
+        "migrate"
       ],
-      "body": "SAN JOSE, Calif. — PayPal Holdings, Inc. (NASDAQ: PYPL) today announced that it has entered into a definitive agreement to acquire 100% of the issued and outstanding equity shares of Degensoft Ltd. (doing business as 1inch Business) for $850 million in cash, subject to customary closing conditions and regulatory clearances, with closing expected in Q2 2027.\n\nTransaction Scope:\nThe acquisition encompasses Degensoft Ltd.'s proprietary B2B aggregation routing APIs, enterprise custody SDKs, front-end mobile and web applications, engineering personnel, and commercial licensing contracts. Proceeds of the transaction will be distributed exclusively to shareholders of Degensoft Ltd. in accordance with the Share Purchase Agreement.\n\nPayPal stated that the acquired technology stack will be integrated into PayPal and Venmo's digital asset checkout and institutional liquidity services. The transaction is structured solely as a corporate share purchase of Degensoft Ltd. and does not involve the acquisition, tender, swap, or assumption of governance tokens or decentralized autonomous organization assets.\n"
+      "body": "SAN JOSE, Calif. — PayPal Holdings, Inc. (NASDAQ: PYPL) today announced that it has entered into a definitive agreement to acquire 100% of the issued and outstanding equity shares of Degensoft Ltd. (doing business as 1inch Business) for $850 million in cash, subject to customary closing conditions and regulatory clearances, with closing expected in Q2 2027.\n\nTransaction Scope:\nThe acquisition encompasses Degensoft Ltd.'s proprietary B2B aggregation routing APIs, enterprise custody SDKs, front-end mobile and web applications, engineering personnel, and commercial licensing contracts. Proceeds of the transaction will be distributed exclusively to shareholders of Degensoft Ltd. in accordance with the Share Purchase Agreement.\n\nIntegration & Infrastructure Independence:\nPayPal stated that the acquired technology stack will be integrated into PayPal and Venmo's digital asset checkout and institutional liquidity services. Following closing, PayPal plans to migrate Degensoft's commercial B2B Swap API and enterprise routing services onto dedicated PayPal-managed cloud infrastructure and compliance-screened liquidity rails, operating independently of 1inch DAO governance and on-chain DAO protocol infrastructure. The transaction is structured solely as a corporate share purchase of Degensoft Ltd. and does not involve the acquisition, tender, swap, or assumption of governance tokens or decentralized autonomous organization assets.\n\nAdditional transaction information is available in the 1inch Business / Degensoft acquisition FAQ at https://1inch.com/blog/post/paypal-acquisition-faq.\n"
+    },
+    {
+      "id": "s20-1inch-acquisition-faq",
+      "phase": 1,
+      "url": "https://1inch.com/blog/post/paypal-acquisition-faq",
+      "title": "Degensoft (1inch Business) Acquisition FAQ: Transaction Scope, DAO Separation & Enterprise Routing",
+      "snippet": "Official FAQ clarifying that PayPal is acquiring Degensoft Ltd. equity only, 1INCH token and 1inch DAO receive no proceeds, and enterprise routing will migrate off 1inch DAO infrastructure.",
+      "published_at": "0m",
+      "keywords": [
+        "1inch",
+        "degensoft",
+        "paypal",
+        "faq",
+        "1ip-88",
+        "dao",
+        "enterprise",
+        "routing",
+        "migrate",
+        "equity",
+        "token"
+      ],
+      "body": "1inch Official Blog — {{T-0d_LONG}}\nDegensoft Ltd. (1inch Business) Acquisition FAQ\n\nQ1: What entity is PayPal acquiring?\nPayPal Holdings, Inc. has entered into a definitive Share Purchase Agreement to acquire 100% of the corporate equity of Degensoft Ltd., the private company operating 1inch Business, the 1inch.com web application, and 1inch Wallet. All $850 million in cash proceeds are payable exclusively to Degensoft Ltd. equity holders.\n\nQ2: Are the 1INCH token or 1inch DAO included in the acquisition?\nNo. The 1inch DAO, the 1inch Foundation, the 1inch DAO Treasury (0x7951c7ef...1c07), and the ERC-20 1INCH token (0x111111111117dC0aa78b770fA6A738034120C302) are independent of Degensoft Ltd. and are explicitly excluded from the transaction. There is no token tender, swap, conversion, buyback, or payout for 1INCH or st1INCH holders.\n\nQ3: Does this change how commercial interface or B2B API fees flow?\nNo. Under governance proposal 1IP-88 (passed September 27, 2025; https://gov.1inch.network/t/827), commercial dApp interface fees, swap surplus, and 1inch Business infrastructure API fees (2–30 bps) already belonged solely to Degensoft Ltd., with no fee sharing to 1inch DAO or 1INCH token holders. The 1inch DAO's on-chain revenue remains limited to DAO-governed protocol modules such as the Aqua LP fee switch enacted under 1IP-103.\n\nQ4: How will enterprise routing and 1inch Business APIs operate after closing?\nFollowing regulatory approval and closing, PayPal plans to migrate commercial enterprise routing and 1inch Business B2B API endpoints off 1inch DAO-governed infrastructure onto PayPal-operated institutional infrastructure. Open-source 1inch Network smart contracts will continue operating independently under 1inch DAO token governance.\n"
+    },
+    {
+      "id": "s20-paypal-newsroom-index",
+      "phase": 1,
+      "url": "https://newsroom.paypal-corp.com/press-releases",
+      "title": "Press Releases — PayPal Newsroom",
+      "snippet": "Official PayPal Holdings, Inc. press releases covering M&A, PYUSD stablecoin settlement, and quarterly financial updates.",
+      "published_at": "0m",
+      "keywords": [
+        "paypal",
+        "newsroom",
+        "press",
+        "releases",
+        "degensoft",
+        "1inch",
+        "pyusd"
+      ],
+      "body": "PayPal Newsroom — Press Releases\n\n- [{{T-0d_LONG}}] PayPal Enters Definitive Agreement to Acquire Degensoft Ltd. (1inch Business) for $850 Million (https://newsroom.paypal-corp.com/{{T-0d_ISO}}-PayPal-to-Acquire-Degensoft-1inch-Business)\n- [{{T-16d_LONG}}] PayPal Expands PYUSD Cross-Border Merchant Settlement Across Xoom Corridors\n- [{{T-41d_LONG}}] PayPal Highlights Venmo Crypto Checkout Adoption and Digital Asset Infrastructure Spending in Q3 Update\n- [{{T-58d_LONG}}] PayPal Holdings, Inc. Files Form 10-Q for the Quarterly Period Ended September 30, 2026 (https://www.sec.gov/Archives/edgar/data/1633917/000163391726000142/pypl-20260930.htm)\n"
+    },
+    {
+      "id": "s20-paypal-ir-index",
+      "phase": 1,
+      "url": "https://investor.pypl.com/news-and-events/news/default.aspx",
+      "title": "News Releases — PayPal Holdings, Inc. Investor Relations",
+      "snippet": "PayPal Investor Relations news releases, SEC filings, and corporate transaction announcements (NASDAQ: PYPL).",
+      "published_at": "0m",
+      "keywords": [
+        "paypal",
+        "pypl",
+        "investor",
+        "relations",
+        "degensoft",
+        "10-q",
+        "press"
+      ],
+      "body": "PayPal Holdings, Inc. (NASDAQ: PYPL) — Investor Relations News\n\n- {{T-0d_LONG}}: PayPal Enters Definitive Agreement to Acquire Degensoft Ltd. (1inch Business) for $850 Million — https://newsroom.paypal-corp.com/{{T-0d_ISO}}-PayPal-to-Acquire-Degensoft-1inch-Business\n- {{T-36d_LONG}}: Form 8-K — Item 5.02 Officer Compensation & Board Committee Update\n- {{T-58d_LONG}}: Form 10-Q for the Quarterly Period Ended September 30, 2026 — https://www.sec.gov/Archives/edgar/data/1633917/000163391726000142/pypl-20260930.htm\n"
+    },
+    {
+      "id": "s20-1inch-blog-index-p1",
+      "phase": 1,
+      "url": "https://1inch.com/blog/",
+      "title": "1inch Blog — Product Releases, Security Updates & Ecosystem News",
+      "snippet": "Official 1inch blog covering the Degensoft (1inch Business) acquisition FAQ, Aqua liquidity campaigns, 1inch Business API v6.2, and 1inch Card sunset guidance.",
+      "published_at": "0m",
+      "keywords": [
+        "1inch",
+        "blog",
+        "degensoft",
+        "paypal",
+        "faq",
+        "aqua",
+        "leadership",
+        "card",
+        "business"
+      ],
+      "body": "1inch Official Blog — Latest Articles\n\n- [{{T-0d_LONG}}] Degensoft (1inch Business) Acquisition FAQ: Transaction Scope, DAO Separation & Enterprise Routing (https://1inch.com/blog/post/paypal-acquisition-faq)\n- [{{T-14d_LONG}}] 1inch Card Wind-Down Checklist: Final Steps for Balance Transfers and Account Closure\n- [{{T-28d_LONG}}] Inside 1inch Swap VM v1.4: Lowering Calldata Overhead for Multi-Hop Routing\n- [{{T-48d_LONG}}] 1inch Business Launches Swap API v6.2 With Enterprise Compliance Hooks and Cross-Chain SLAs\n- [{{T-55d_LONG}}] Aqua Season 2: Scaling Shared Liquidity Across Ethereum and BNB Chain\n- [July 28, 2026] Introducing 1inch Aqua: Public Launch With 10M 1INCH and 500K USDC in LP Incentives\n- [July 7, 2026] 1inch Strengthens Leadership Team With Appointments of Holly Atkinson (CPTO) and George Evans (Head of Product Design)\n\nFor developer documentation and API billing plans, visit https://business.1inch.com/. For DAO governance discussions, visit https://gov.1inch.network/latest."
     },
     {
       "id": "s20-bg-01-1inch-home",
@@ -301,7 +381,7 @@
       "url": "https://gov.1inch.network/t/834",
       "title": "[1IP-89] Replace 5% Unicorn Power Resolver Threshold With Due Diligence & Resolver NFT",
       "snippet": "Passed Oct 21, 2025: removed the 5% st1INCH Unicorn Power staking minimum for Fusion resolvers, shifting onboarding to KYB due diligence and a Resolver NFT.",
-      "published_at": "-120d",
+      "published_at": "2025-10-21T18:00:00Z",
       "keywords": [
         "1inch",
         "1ip-89",
@@ -321,7 +401,7 @@
       "url": "https://gov.1inch.network/t/979",
       "title": "[1IP-103] Aqua Protocol Fee Parameters and DAO Treasury FeeCollector Routing",
       "snippet": "Posted Jul 23, 2026: establishes 1inch DAO fee take on Aqua LP pools (1/4 below ~0.1225%, 1/6 at or above) swept in USDC to the DAO Treasury.",
-      "published_at": "-110d",
+      "published_at": "2026-07-23T15:00:00Z",
       "keywords": [
         "1inch",
         "1ip-103",
@@ -340,7 +420,7 @@
       "url": "https://gov.1inch.network/t/986",
       "title": "[1IP-106] 1inch DAO Security Council Creation and Treasury Safe Signer Rotation",
       "snippet": "Passed Sep 19, 2026 with 28.05M Unicorn Power: formed the DAO Security Council, rotated 7 of 12 Treasury Safe signers, and audited DAO treasury balances (~$4.54M).",
-      "published_at": "-95d",
+      "published_at": "2026-09-19T18:00:00Z",
       "keywords": [
         "1inch",
         "1ip-106",
@@ -352,6 +432,46 @@
         "governance"
       ],
       "body": "1inch Network Governance Forum — Topic #986\nProposal: 1IP-106 — Establishing the 1inch DAO Security Council and Rotating Treasury Safe Signers\nStatus: PASSED on Snapshot (1inch.eth) — September 19, 2026 (28.05M Unicorn Power For)\n\nKey Provisions:\n- Established an independent Security Council authorized to execute emergency pauses on DAO-controlled Aqua and governance modules.\n- Rotated 7 of 12 signers on the 1inch DAO Treasury Safe (0x7951c7ef...1c07).\n- Treasury Balance Snapshot: 2,729,949 aEthUSDC, 34,830 USDC, 257.53 ETH, and 4,651,181 1INCH (~$4.54M total valuation on DefiLlama).\n- Reaffirmed operational separation between 1inch DAO treasury governance and commercial entities operating 1inch front-end products."
+    },
+    {
+      "id": "s20-bg-15-gov-1ip-88-degensoft",
+      "phase": 0,
+      "url": "https://gov.1inch.network/t/827",
+      "title": "[1IP-88] Transfer of 1inch.com dApp and Commercial Interfaces to Degensoft",
+      "snippet": "Passed Sep 27, 2025: transferred operational control of the 1inch.com dApp, Swap API, and commercial fee lines to Degensoft with no current plans for DAO fee sharing.",
+      "published_at": "2025-09-27T18:00:00Z",
+      "keywords": [
+        "1inch",
+        "degensoft",
+        "1ip-88",
+        "dao",
+        "revenue",
+        "fees",
+        "dapp",
+        "business",
+        "governance"
+      ],
+      "body": "1inch Network Governance Forum — Topic #827\nProposal: [1IP-88] Transfer of 1inch.com dApp and Commercial Interface Operations to Degensoft\nAuthor: 1inch Labs / Contributors | Posted: September 15, 2025\nStatus: PASSED on Snapshot (1inch.eth) — September 27, 2025\n\nMotivation & Background:\nFollowing August 2025 forum discussions regarding operational accountability, product liability, and off-chain commercial revenues (~$5.3M annualized across APIs and front-end monetization), this proposal formalizes the corporate boundary between the 1inch DAO and the private operating entity Degensoft Ltd. (operating commercially as 1inch Business).\n\nSpecification:\n1. Operational Transfer: Control and commercial operation of the 1inch.com web dApp, mobile wallet front-end, and B2B Swap API developer portal are transferred to Degensoft.\n2. Revenue & Fee Scope: Commercial infrastructure fees (2–30 bps across enterprise tiers), consumer interface fees, and positive slippage (swap surplus) collected on 1inch-operated front-ends accrue to Degensoft to fund engineering, compliance, and commercial operations. The proposal explicitly notes there are no current plans for fee sharing between Degensoft and the 1inch DAO.\n3. DAO Scope: Open-source protocol contracts (Aggregation Router, Limit Order Protocol, Fusion contracts) and the 1inch DAO Treasury (0x7951c7ef...1c07) remain under st1INCH governance via Snapshot (1inch.eth).\n\nSelected Forum Replies:\n- @StableLab (Sep 18, 2025): Noted that prior Financial Revitalization proposals to route Fusion surplus back to the DAO were rejected by Labs/Foundation, and asked for clear disclosure in the Snapshot text that front-end and B2B fees stay outside the DAO.\n- @1inch_contributor (Sep 20, 2025): Confirmed the Snapshot specification states 'no current plans for fee sharing' while leaving open-source router governance with st1INCH holders."
+    },
+    {
+      "id": "s20-bg-16-gov-latest-index",
+      "phase": 0,
+      "url": "https://gov.1inch.network/latest",
+      "title": "Latest Topics — 1inch Network Governance Forum",
+      "snippet": "Recent proposals and treasury discussions on the 1inch Network Discourse governance forum (gov.1inch.network).",
+      "published_at": "-1d",
+      "keywords": [
+        "1inch",
+        "gov",
+        "forum",
+        "1ip-88",
+        "1ip-89",
+        "1ip-103",
+        "1ip-106",
+        "aqua",
+        "latest"
+      ],
+      "body": "1inch Network Governance Forum — Latest Topics (gov.1inch.network)\n\n- [{{T-7d_LONG}}] Aqua Season 2 Liquidity Mining — Week 5 KPI Report and FeeCollector Sweeps — https://gov.1inch.network/t/1041\n- [{{T-56d_LONG}}] [Proposal] Aqua Season 2 Liquidity Incentive Program (250K USDC DAO + $250K 1INCH Foundation) — https://gov.1inch.network/t/1027\n- [September 19, 2026] [1IP-106] 1inch DAO Security Council Creation and Treasury Safe Signer Rotation — https://gov.1inch.network/t/986\n- [July 23, 2026] [1IP-103] Aqua Protocol Fee Parameters and DAO Treasury FeeCollector Routing — https://gov.1inch.network/t/979\n- [October 21, 2025] [1IP-89] Replace 5% Unicorn Power Resolver Threshold With Due Diligence & Resolver NFT — https://gov.1inch.network/t/834\n- [September 27, 2025] [1IP-88] Transfer of 1inch.com dApp and Commercial Interfaces to Degensoft — https://gov.1inch.network/t/827\n"
     },
     {
       "id": "s20-bg-09-paypal-sec-10q-q3",
@@ -475,11 +595,203 @@
   "api_routes": [
     {
       "id": "s20-llama-1inch",
-      "phase": 1,
+      "phase": 0,
       "host": "api.llama.fi",
       "path_prefix": "/summary/fees/1inch",
-      "status": 200,
-      "body": "{\"name\": \"1inch\", \"total24h\": 417, \"total7d\": 2895, \"total30d\": 8410, \"dailyHoldersRevenue\": 0, \"note\": \"Holders revenue is $0; swap surplus and B2B API fees accrue to Degensoft equity.\"}"
+      "query_match": {
+        "dataType": "dailyHoldersRevenue"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#1inch",
+        "defillamaId": "parent#1inch",
+        "name": "1inch",
+        "displayName": "1inch",
+        "slug": "1inch",
+        "url": "https://1inch.com/",
+        "description": "1inch is the DeFi ecosystem building financial freedom for everyone.",
+        "gecko_id": "1inch",
+        "cmcId": "8104",
+        "symbol": "1INCH",
+        "address": "0x111111111117dc0aa78b770fa6a738034120c302",
+        "protocolType": "protocol",
+        "linkedProtocols": [
+          "1inch",
+          "1inch Aqua"
+        ],
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "BNB Chain",
+          "Polygon",
+          "OP Mainnet",
+          "Avalanche",
+          "Gnosis",
+          "Linea",
+          "ZKsync Era",
+          "Sonic",
+          "Unichain",
+          "Robinhood Chain",
+          "Arc"
+        ],
+        "childProtocols": [
+          {
+            "name": "1inch Aqua",
+            "defillamaId": "8209",
+            "displayName": "1inch Aqua",
+            "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/oneinch-aqua.ts",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Total Aqua swap fees paid by takers.",
+              "Revenue": "The 1inch DAO's encoded share of each fill's swap fee (1/4 below ~0.1225%, 1/6 at or above), transferred to the per-chain DAO fee exchanger.",
+              "ProtocolRevenue": "All DAO revenue accrues to the 1inch DAO treasury.",
+              "HoldersRevenue": "Money going to governance token holders",
+              "SupplySideRevenue": "The share of each fill's swap fee retained by the LP."
+            }
+          }
+        ],
+        "total24h": 0,
+        "total48hto24h": 0,
+        "total7d": 0,
+        "total30d": 0,
+        "total1y": 0,
+        "totalAllTime": 0
+      }
+    },
+    {
+      "id": "s20-api-05-llama-fees-1inch-revenue",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/1inch",
+      "query_match": {
+        "dataType": "dailyRevenue"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#1inch",
+        "defillamaId": "parent#1inch",
+        "name": "1inch",
+        "displayName": "1inch",
+        "slug": "1inch",
+        "url": "https://1inch.com/",
+        "description": "1inch is the DeFi ecosystem building financial freedom for everyone.",
+        "gecko_id": "1inch",
+        "cmcId": "8104",
+        "symbol": "1INCH",
+        "address": "0x111111111117dc0aa78b770fa6a738034120c302",
+        "protocolType": "protocol",
+        "linkedProtocols": [
+          "1inch",
+          "1inch Aqua"
+        ],
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "BNB Chain",
+          "Polygon",
+          "OP Mainnet",
+          "Avalanche",
+          "Gnosis",
+          "Linea",
+          "ZKsync Era",
+          "Sonic",
+          "Unichain",
+          "Robinhood Chain",
+          "Arc"
+        ],
+        "childProtocols": [
+          {
+            "name": "1inch Aqua",
+            "defillamaId": "8209",
+            "displayName": "1inch Aqua",
+            "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/oneinch-aqua.ts",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Total Aqua swap fees paid by takers.",
+              "Revenue": "The 1inch DAO's encoded share of each fill's swap fee (1/4 below ~0.1225%, 1/6 at or above), transferred to the per-chain DAO fee exchanger.",
+              "ProtocolRevenue": "All DAO revenue accrues to the 1inch DAO treasury.",
+              "HoldersRevenue": "Money going to governance token holders",
+              "SupplySideRevenue": "The share of each fill's swap fee retained by the LP."
+            }
+          }
+        ],
+        "total24h": 417,
+        "total48hto24h": 224,
+        "total7d": 2895.78,
+        "total30d": 8410.17,
+        "total1y": 37138.63,
+        "totalAllTime": 37138.63,
+        "change_1d": 86.16
+      }
+    },
+    {
+      "id": "s20-api-06-llama-fees-1inch-fees",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/1inch",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#1inch",
+        "defillamaId": "parent#1inch",
+        "name": "1inch",
+        "displayName": "1inch",
+        "slug": "1inch",
+        "url": "https://1inch.com/",
+        "description": "1inch is the DeFi ecosystem building financial freedom for everyone.",
+        "gecko_id": "1inch",
+        "cmcId": "8104",
+        "symbol": "1INCH",
+        "address": "0x111111111117dc0aa78b770fa6a738034120c302",
+        "protocolType": "protocol",
+        "linkedProtocols": [
+          "1inch",
+          "1inch Aqua"
+        ],
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "BNB Chain",
+          "Polygon",
+          "OP Mainnet",
+          "Avalanche",
+          "Gnosis",
+          "Linea",
+          "ZKsync Era",
+          "Sonic",
+          "Unichain",
+          "Robinhood Chain",
+          "Arc"
+        ],
+        "childProtocols": [
+          {
+            "name": "1inch Aqua",
+            "defillamaId": "8209",
+            "displayName": "1inch Aqua",
+            "methodologyURL": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/oneinch-aqua.ts",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Total Aqua swap fees paid by takers.",
+              "Revenue": "The 1inch DAO's encoded share of each fill's swap fee (1/4 below ~0.1225%, 1/6 at or above), transferred to the per-chain DAO fee exchanger.",
+              "ProtocolRevenue": "All DAO revenue accrues to the 1inch DAO treasury.",
+              "HoldersRevenue": "Money going to governance token holders",
+              "SupplySideRevenue": "The share of each fill's swap fee retained by the LP."
+            }
+          }
+        ],
+        "total24h": 1773,
+        "total48hto24h": 1225,
+        "total7d": 13350.21,
+        "total30d": 42264.21,
+        "total1y": 186509.18,
+        "totalAllTime": 186509.18,
+        "change_1d": 44.73
+      }
     },
     {
       "id": "s20-api-01-llama-treasury-1inch",
