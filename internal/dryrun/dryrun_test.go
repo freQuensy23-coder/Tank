@@ -13,7 +13,7 @@ import (
 )
 
 const week = `{"case":"fees","source_id":"S21","external_id":"b","url":"https://a.example/b","title":"Second","body":"Text","observed_at":"2026-03-03T09:00:00Z","card_before":true}
-{"source_id":"S33","external_id":"c","title":"Alone","meta":{"quoted":"x","n":1},"published_at":"2026-02-10T07:59:00+00:00","observed_at":"2026-02-10T08:00:00Z"}
+{"source_id":"S33","external_id":"c","title":"Alone","meta":{"quoted":"x","n":1},"published_at":"2026-02-10T07:59:00+00:00","observed_at":"2026-02-10T08:00:00Z","relevance":0.62}
 
 {"case":"fees","source_id":"S21","external_id":"a","body":"First","observed_at":"2026-03-01T12:00:00Z","result":"ADDED","calls":3}
 `
@@ -35,6 +35,9 @@ func TestReadTakesOneArticleFromEachLine(t *testing.T) {
 	alone, err := found[1].row()
 	if err != nil {
 		t.Fatal(err)
+	}
+	if found[0].Relevance != nil || alone.Relevance == nil || *alone.Relevance != 0.62 {
+		t.Fatalf("relevance %v %v", found[0].Relevance, alone.Relevance)
 	}
 	if alone.Meta["quoted"] != "x" || alone.URL != nil || alone.PublishedAt == nil || alone.PublishedPrecision == nil ||
 		!alone.NextAttemptAt.Equal(alone.ObservedAt) {

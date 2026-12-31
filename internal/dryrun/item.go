@@ -28,6 +28,7 @@ type Item struct {
 	PublishedAt *time.Time    `json:"published_at"`
 	ObservedAt  time.Time     `json:"observed_at"`
 	CardBefore  bool          `json:"card_before"`
+	Relevance   *float64      `json:"relevance,omitempty"`
 }
 
 func Read(r io.Reader) ([]Item, error) {
@@ -66,6 +67,9 @@ func readItem(line []byte) (Item, error) {
 		URL: record.Str(row, "url"), Title: record.Str(row, "title"), Body: record.Str(row, "body"),
 		Meta: record.Map(row, "meta"), CardBefore: before,
 	}
+	if score, known := record.Float(row, "relevance"); known {
+		item.Relevance = &score
+	}
 	if item.SourceID == "" || item.ExternalID == "" {
 		return Item{}, fault.Value("source_id and external_id are needed")
 	}
@@ -101,7 +105,7 @@ func (i Item) row() (rows.Item, error) {
 	row := rows.Item{
 		ItemID: items.ID(i.SourceID, external), SourceID: i.SourceID, ExternalID: external, Title: &i.Title, Body: &i.Body,
 		ContentHash: &hash, Meta: i.Meta, PublishedAt: i.PublishedAt, ObservedAt: i.ObservedAt, Status: rows.ItemNew,
-		NextAttemptAt: i.ObservedAt,
+		NextAttemptAt: i.ObservedAt, Relevance: i.Relevance,
 	}
 	if i.URL != "" {
 		row.URL = &i.URL

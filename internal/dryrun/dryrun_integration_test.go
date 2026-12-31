@@ -123,7 +123,7 @@ func TestEveryCaseHasItsOwnDatabaseAndTime(t *testing.T) {
 			t.Errorf("outcome %+v", o)
 		}
 	}
-	if want := []string{"fees a article 1 as tank, relevance 1", "fees b article 2 as tank, relevance 1", "article-2 c article 1 as tank, relevance none"}; !slices.Equal(got, want) {
+	if want := []string{"fees a article 1 as tank, relevance 1", "fees b article 2 as tank, relevance 1", "article-2 c article 1 as tank, relevance 0.62"}; !slices.Equal(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 	if made := databases(); len(made) != 2 || made[0] == made[1] || left(t, d.ServerURL, made) != 0 {
