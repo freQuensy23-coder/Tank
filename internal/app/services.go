@@ -73,7 +73,13 @@ func (a *App) Sandbox() (*sandbox.Sandbox, error) {
 }
 
 func (a *App) Gateway() (*codexgw.Gateway, error) {
-	return codexgw.New(codexgw.Deps{Gen: a.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport})
+	agentSettings, err := a.AgentSettings()
+	if err != nil {
+		return nil, err
+	}
+	return codexgw.New(codexgw.Deps{
+		Gen: a.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport, AllowedModel: agentSettings.ModelID,
+	})
 }
 
 func (a *App) sensor() (*xsensor.Sensor, error) {
@@ -171,21 +177,19 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 	if err != nil {
 		return nil, err
 	}
+	agentSettings, err := a.AgentSettings()
+	if err != nil {
+		return nil, err
+	}
 	if caps.Model == nil {
 		if caps.ModelGateway != nil {
 			s.Gateway = caps.ModelGateway
-		} else {
-			agentSettings, err := a.Gen.Agent()
+		} else if agentSettings.UsesCodexGateway() {
+			gw, err := a.Gateway()
 			if err != nil {
 				return nil, err
 			}
-			if agentSettings.UsesCodexGateway() {
-				gw, err := a.Gateway()
-				if err != nil {
-					return nil, err
-				}
-				s.Gateway = gw
-			}
+			s.Gateway = gw
 		}
 	}
 	if caps.Sandbox != nil {
@@ -220,7 +224,7 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 		}
 	}
 	w := &world{
-		gen: a.Gen, store: a.Store, clickhouse: a.ClickHouse, clock: a.Clock, ids: a.IDs, log: a.Log, secrets: a.Secrets,
+		gen: a.Gen, agentCfg: &agentSettings, store: a.Store, clickhouse: a.ClickHouse, clock: a.Clock, ids: a.IDs, log: a.Log, secrets: a.Secrets,
 		lost: lost, chats: chats, capture: capture, classifier: classifier, searcher: search, pages: pages, telegram: client,
 		opsCards: cards, notices: notices, outbox: box, answers: letters, files: letters,
 		sandbox: s.Sandbox, gateway: s.Gateway, transport: a.Transport, env: a.Environment, model: caps.Model, prompts: caps.Prompts, note: caps.PromptNote,

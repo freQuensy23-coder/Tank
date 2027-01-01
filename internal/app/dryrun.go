@@ -45,7 +45,7 @@ func (a *App) DryRunDecide(ctx context.Context, o DryRunOptions, items []dryrun.
 	if err != nil {
 		return nil, err
 	}
-	agentSettings, err := a.Gen.Agent()
+	agentSettings, err := a.AgentSettings()
 	if err != nil {
 		return nil, err
 	}
@@ -179,7 +179,7 @@ func (r *rehearsal) world(gen *config.Generation, on *dryrun.World) (*world, err
 		}
 	}
 	return &world{
-		gen: gen, store: on.Store, clickhouse: a.ClickHouse, clock: on.Clock, ids: on.IDs, log: a.Log, secrets: a.Secrets,
+		gen: gen, agentCfg: a.Capabilities.Agent, store: on.Store, clickhouse: a.ClickHouse, clock: on.Clock, ids: on.IDs, log: a.Log, secrets: a.Secrets,
 		chats: Chats{Alerts: fakeAlertsChat, Ops: fakeOpsChat}, capture: dryrun.NoCapture{}, classifier: classifier,
 		searcher: on.Searcher(r.searcher), pages: on.Pages(r.pages), telegram: client, opsCards: cards, notices: notices,
 		outbox: box, answers: letters, files: letters, gateway: r.gateway, transport: a.Transport, env: a.Environment, note: on.Note,

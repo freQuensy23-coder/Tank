@@ -7,6 +7,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/sandbox"
 	"github.com/freQuensy23-coder/Tank/internal/codexgw"
+	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/replay"
@@ -72,12 +73,21 @@ type replayAgent struct {
 }
 
 func (g *replayAgent) start(ctx context.Context, a *App, r *replay.World, w *world) (err error) {
-	agentSettings, err := r.Gen.Agent()
-	if err != nil {
-		return err
+	var agentSettings config.AgentSettings
+	if a.Capabilities.Agent != nil {
+		agentSettings = *a.Capabilities.Agent
+	} else {
+		var err error
+		agentSettings, err = r.Gen.Agent()
+		if err != nil {
+			return err
+		}
 	}
+	w.agentCfg = &agentSettings
 	if agentSettings.UsesCodexGateway() {
-		gw, err := codexgw.New(codexgw.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport})
+		gw, err := codexgw.New(codexgw.Deps{
+			Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport, AllowedModel: agentSettings.ModelID,
+		})
 		if err != nil {
 			return err
 		}

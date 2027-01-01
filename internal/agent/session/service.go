@@ -34,6 +34,7 @@ const (
 type Deps struct {
 	Store       *store.Store
 	Gen         *config.Generation
+	Agent       *config.AgentSettings
 	Clock       clock.Clock
 	IDs         clock.IDGen
 	Log         *slog.Logger
@@ -73,9 +74,18 @@ var (
 )
 
 func New(d Deps) (*Service, error) {
-	agent, err := d.Gen.Agent()
-	if err != nil {
-		return nil, err
+	var agent config.AgentSettings
+	if d.Agent != nil {
+		agent = *d.Agent
+	} else {
+		var err error
+		agent, err = d.Gen.Agent()
+		if err != nil {
+			return nil, err
+		}
+	}
+	if agent.MaxRunning < 1 {
+		agent.MaxRunning = config.DefaultMaxRunning
 	}
 	if d.Log == nil {
 		d.Log = slog.New(slog.DiscardHandler)

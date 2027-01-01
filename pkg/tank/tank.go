@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/agent/prompt"
 	"github.com/freQuensy23-coder/Tank/internal/app"
 	"github.com/freQuensy23-coder/Tank/internal/captureclient"
@@ -25,27 +26,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
-	"gopkg.in/yaml.v3"
 )
-
-const (
-	ProtocolResponses       = config.ProtocolResponses
-	ProtocolChatCompletions = config.ProtocolChatCompletions
-)
-
-type ModelSpec struct {
-	ID              string
-	Protocol        string
-	BaseURL         string
-	APIKey          string
-	APIKeyEnv       string
-	APIKeyFile      string
-	ReasoningEffort string
-	ResearchEffort  string
-	SessionHeader   string
-	Headers         map[string]string
-	MaxOutputTokens int
-}
 
 type Spec struct {
 	Environment map[string]string
@@ -53,17 +34,15 @@ type Spec struct {
 	ConfigFiles map[string][]byte
 	Overrides   map[string][]byte
 
-	Model           string
-	ReasoningEffort string
-	ModelConfig     *ModelSpec
-	Prompt          string
-	PromptNote      string
-	Domain          *DomainSpec
-	DatabaseURL     string
-	ClickHouseURL   string
-	MarketDatabase  string
-	DataDir         string
-	SandboxName     string
+	Model          string
+	Prompt         string
+	PromptNote     string
+	Domain         *DomainSpec
+	DatabaseURL    string
+	ClickHouseURL  string
+	MarketDatabase string
+	DataDir        string
+	SandboxName    string
 
 	LLM            LLM
 	WebSearch      Searcher
@@ -163,7 +142,7 @@ func (e *Engine) Run(ctx context.Context) error {
 }
 
 func (e *Engine) ModelID() (string, error) {
-	ag, err := e.app.Gen.Agent()
+	ag, err := e.app.AgentSettings()
 	if err != nil {
 		return "", err
 	}
@@ -171,6 +150,10 @@ func (e *Engine) ModelID() (string, error) {
 }
 
 func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
+	ag, err := e.app.AgentSettings()
+	if err != nil {
+		return PromptPreview{}, err
+	}
 	names, err := identity.New(identity.Deps{Gen: e.app.Gen})
 	if err != nil {
 		return PromptPreview{}, err
@@ -190,6 +173,7 @@ func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
 	}
 	pb, err := prompt.New(prompt.Deps{
 		Gen:          e.app.Gen,
+		Agent:        &ag,
 		ToolContract: contract,
 		Sandbox:      sb,
 		Note:         e.app.Capabilities.PromptNote,
@@ -344,9 +328,8 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		overrides[k] = v
 	}
 
-	needsAgentPatch := spec.Model != "" || spec.ReasoningEffort != "" || spec.ModelConfig != nil
 	var gen *config.Generation
-	if spec.ConfigFiles != nil || len(overrides) > 0 || needsAgentPatch {
+	if spec.ConfigFiles != nil || len(overrides) > 0 {
 		settings, err := config.Load(envSrc, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 		if err != nil {
 			return app.Options{}, err
@@ -368,13 +351,6 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 				return app.Options{}, err
 			}
 		}
-		if needsAgentPatch {
-			patchedAgent, err := patchAgentYAML(base, overrides, spec)
-			if err != nil {
-				return app.Options{}, err
-			}
-			overrides["agent.yaml"] = patchedAgent
-		}
 		if len(overrides) > 0 {
 			gen, err = base.WithOverrides(settings, overrides)
 			if err != nil {
@@ -393,7 +369,52 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		DisableTelegramPolling: standalone,
 	}
 	if spec.LLM != nil {
-		caps.Model = &llmAdapter{inner: spec.LLM}
+		if provider, ok := spec.LLM.(*configuredLLM); ok {
+			ag := provider.agent
+			caps.Agent = &ag
+			if !ag.UsesCodexGateway() && provider.transport != nil {
+				clientClk := clk
+				if provider.clock != nil {
+					clientClk = provider.clock
+				}
+				nativeClient, err := llm.New(context.Background(), llm.Deps{
+					Config: llm.Config{
+						Model:           ag.ModelID,
+						Protocol:        ag.Protocol,
+						BaseURL:         ag.BaseURL,
+						APIKey:          ag.APIKey,
+						ReasoningEffort: ag.ReasoningEffort,
+						SessionHeader:   ag.SessionHeader,
+						Headers:         ag.Headers,
+						MaxOutputTokens: ag.MaxOutputTokens,
+					},
+					Transport: provider.transport,
+					Clock:     clientClk,
+				})
+				if err != nil {
+					return app.Options{}, err
+				}
+				caps.Model = nativeClient
+			}
+		} else {
+			caps.Model = &llmAdapter{inner: spec.LLM}
+			modelID := strings.TrimSpace(spec.Model)
+			if modelID == "" {
+				modelID = "custom"
+			}
+			caps.Agent = &config.AgentSettings{
+				ModelID:          modelID,
+				MaxRunning:       config.DefaultMaxRunning,
+				CompactionTokens: config.DefaultCompactionTokens,
+			}
+		}
+	} else if modelID := strings.TrimSpace(spec.Model); modelID != "" {
+		caps.Agent = &config.AgentSettings{
+			ModelID:          modelID,
+			Protocol:         config.ProtocolResponses,
+			MaxRunning:       config.DefaultMaxRunning,
+			CompactionTokens: config.DefaultCompactionTokens,
+		}
 	}
 	if spec.WebSearch != nil {
 		caps.Searcher = &searcherAdapter{inner: spec.WebSearch}
@@ -440,65 +461,4 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		FixedChats:     chats,
 		Capabilities:   caps,
 	}, nil
-}
-
-func patchAgentYAML(base *config.Generation, overrides map[string][]byte, spec Spec) ([]byte, error) {
-	raw, ok := overrides["agent.yaml"]
-	if !ok {
-		var err error
-		raw, err = base.Bytes("agent.yaml")
-		if err != nil {
-			raw = []byte("prompt_version: baseline-5.0-one-decision\nmodel_id: gpt-6.1-sol\nreasoning_effort: medium\n")
-		}
-	}
-	doc := map[string]any{}
-	if err := yaml.Unmarshal(raw, &doc); err != nil {
-		return nil, err
-	}
-	if m := strings.TrimSpace(spec.Model); m != "" {
-		doc["model_id"] = m
-	}
-	if e := strings.TrimSpace(spec.ReasoningEffort); e != "" {
-		doc["reasoning_effort"] = e
-		doc["research_reasoning_effort"] = e
-	}
-	if mc := spec.ModelConfig; mc != nil {
-		if m := strings.TrimSpace(mc.ID); m != "" {
-			doc["model_id"] = m
-		}
-		if p := strings.TrimSpace(mc.Protocol); p != "" {
-			doc["protocol"] = p
-		}
-		if u := strings.TrimSpace(mc.BaseURL); u != "" {
-			doc["base_url"] = u
-		}
-		if k := strings.TrimSpace(mc.APIKey); k != "" {
-			doc["api_key"] = k
-		}
-		if ke := strings.TrimSpace(mc.APIKeyEnv); ke != "" {
-			doc["api_key_env"] = ke
-		}
-		if kf := strings.TrimSpace(mc.APIKeyFile); kf != "" {
-			doc["api_key_file"] = kf
-		}
-		if sh := strings.TrimSpace(mc.SessionHeader); sh != "" {
-			doc["session_header"] = sh
-		}
-		if len(mc.Headers) > 0 {
-			doc["headers"] = mc.Headers
-		}
-		if mc.MaxOutputTokens > 0 {
-			doc["max_output_tokens"] = mc.MaxOutputTokens
-		}
-		if e := strings.TrimSpace(mc.ReasoningEffort); e != "" {
-			doc["reasoning_effort"] = e
-			if strings.TrimSpace(mc.ResearchEffort) == "" {
-				doc["research_reasoning_effort"] = e
-			}
-		}
-		if re := strings.TrimSpace(mc.ResearchEffort); re != "" {
-			doc["research_reasoning_effort"] = re
-		}
-	}
-	return yaml.Marshal(doc)
 }

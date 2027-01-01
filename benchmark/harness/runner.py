@@ -936,16 +936,16 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         total_in = sum((c.get("usage") or {}).get("input_tokens", 0) for c in llm_calls)
         total_out = sum((c.get("usage") or {}).get("output_tokens", 0) for c in llm_calls)
 
-        # Detect 429 usage_limit_reached so we never record a 429-interrupted run as clean and stop wasting queue
+        # Detect real upstream quota exhaustion (usage_limit_reached) or unrecovered 429s,
+        # without aborting on transient 429 responses that Tank retried and recovered from.
         run_error: str | None = None
-        if serve_log.exists():
-            log_tail = serve_log.read_text(encoding="utf-8", errors="ignore")
-            if "status=429" in log_tail or "usage_limit_reached" in log_tail:
-                run_error = f"upstream 429 usage_limit_reached (after {len(llm_calls)} LLM calls)"
-                STOP.set()
-
         decisions_rows = db_dumps.get("decisions") or []
         milestones_rows = db_dumps.get("milestones") or []
+        if serve_log.exists():
+            log_tail = serve_log.read_text(encoding="utf-8", errors="ignore")
+            if "usage_limit_reached" in log_tail or ("status=429" in log_tail and not decisions_rows):
+                run_error = f"upstream 429 usage_limit_reached (after {len(llm_calls)} LLM calls)"
+                STOP.set()
         meta = {
             "scenario_id": sid,
             "model": model,
@@ -1023,7 +1023,7 @@ def main() -> None:
     ap.add_argument("--pack", choices=(*PACKS, "all"), default="synthetic", help="synthetic: invented news in an invented internet; real: news of the past on the real internet")
     ap.add_argument("--model", default="gpt-6.3-astra", help="Model ID")
     ap.add_argument("--reasoning-effort", default="", help="Override reasoning effort (e.g. low, medium, high, xhigh, max)")
-    ap.add_argument("--llm-protocol", choices=("responses", "chat_completions"), default="responses", help="LLM wire protocol")
+    ap.add_argument("--llm-protocol", choices=("responses", "responses_direct", "chat_completions"), default="responses", help="LLM wire protocol")
     ap.add_argument("--llm-url", default=DEFAULT_LLM_URL, help="LLM endpoint URL (Codex responses URL or OpenAI-compatible base URL)")
     ap.add_argument("--llm-key-env", default="", help="Environment variable name holding the LLM API key")
     ap.add_argument("--llm-key-file", default="", help="Path to file holding the LLM API key")

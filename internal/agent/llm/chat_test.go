@@ -3,7 +3,6 @@ package llm_test
 import (
 	"context"
 	"encoding/json"
-	"io"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -13,23 +12,16 @@ import (
 	"github.com/cloudwego/eino/schema"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
-	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-func chatClient(t *testing.T, agentYAML string, apiKey string, replies ...reply) (*llm.Client, *script, *patient) {
+func chatClient(t *testing.T, cfg llm.Config, replies ...reply) (*llm.Client, *script, *patient) {
 	t.Helper()
 	s, waiting := &script{replies: replies}, &patient{Fake: testkit.Clock()}
-	base := testkit.Generation(t)
-	gen, err := base.WithOverrides(base.Settings(), map[string][]byte{"agent.yaml": []byte(agentYAML)})
-	if err != nil {
-		t.Fatal(err)
-	}
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen:       gen,
+		Config:    cfg,
 		Transport: s,
-		APIKey:    apiKey,
 		Clock:     waiting,
 		Log:       slog.New(slog.DiscardHandler),
 	})
@@ -40,17 +32,16 @@ func chatClient(t *testing.T, agentYAML string, apiKey string, replies ...reply)
 }
 
 func TestChatCompletionsMultiTurnAndEffort(t *testing.T) {
-	const cfg = `prompt_version: baseline-5.0-one-decision
-model_id: mistral-5-flash
-protocol: chat_completions
-base_url: http://127.0.0.1:19005/v1
-session_header: X-Session-ID
-headers:
-  X-Custom: tank-test
-reasoning_effort: low
-research_reasoning_effort: max
-max_output_tokens: 4096
-`
+	cfg := llm.Config{
+		Model:           "mistral-5-flash",
+		Protocol:        llm.ProtocolChatCompletions,
+		BaseURL:         "http://127.0.0.1:19005/v1",
+		APIKey:          "tok_secret_123",
+		SessionHeader:   "X-Session-ID",
+		Headers:         map[string]string{"X-Custom": "tank-test"},
+		ReasoningEffort: "low",
+		MaxOutputTokens: 65536,
+	}
 	const replyBody = `{
 		"id": "chatcmpl-1",
 		"object": "chat.completion",
@@ -72,7 +63,7 @@ max_output_tokens: 4096
 		"usage": {"prompt_tokens": 310, "completion_tokens": 42, "total_tokens": 352}
 	}`
 
-	c, s, _ := chatClient(t, cfg, "tok_secret_123", reply{status: 200, body: replyBody})
+	c, s, _ := chatClient(t, cfg, reply{status: 200, body: replyBody})
 	tools, err := llm.Tools([]contracts.ToolSchema{{
 		Name:        "fetch_page",
 		Description: "Read a page",
@@ -135,8 +126,8 @@ max_output_tokens: 4096
 	if body["model"] != "mistral-5-flash" || body["reasoning_effort"] != "max" || body["stream"] != false {
 		t.Fatalf("unexpected request body: model=%v effort=%v stream=%v", body["model"], body["reasoning_effort"], body["stream"])
 	}
-	if int(body["max_tokens"].(float64)) != 4096 {
-		t.Fatalf("max_tokens = %v", body["max_tokens"])
+	if int(body["max_tokens"].(float64)) != 65536 {
+		t.Fatalf("max_tokens = %v, want unclamped 65536", body["max_tokens"])
 	}
 	msgs, _ := body["messages"].([]any)
 	if len(msgs) != 4 {
@@ -172,16 +163,36 @@ max_output_tokens: 4096
 	}
 }
 
+func TestChatCompletionsOmitsUnsetFields(t *testing.T) {
+	const okBody = `{"id":"c1","model":"mistral-5-flash","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"ok"}}],"usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}`
+	c, s, _ := chatClient(t, llm.Config{
+		Model:    "mistral-5-flash",
+		Protocol: llm.ProtocolChatCompletions,
+		BaseURL:  "http://127.0.0.1:19005/v1",
+	}, reply{status: 200, body: okBody})
+
+	if _, err := c.Generate(testkit.Context(t), hello()); err != nil {
+		t.Fatal(err)
+	}
+	if _, hasMax := s.bodies[0]["max_tokens"]; hasMax {
+		t.Fatalf("max_tokens should be omitted when unset, got %v", s.bodies[0]["max_tokens"])
+	}
+	if _, hasEffort := s.bodies[0]["reasoning_effort"]; hasEffort {
+		t.Fatalf("reasoning_effort should be omitted when unset, got %v", s.bodies[0]["reasoning_effort"])
+	}
+}
+
 func TestChatCompletionsRetriesAndErrors(t *testing.T) {
-	const cfg = `prompt_version: baseline-5.0-one-decision
-model_id: deepseek-v4.1-flash
-protocol: chat_completions
-base_url: https://opencode.ai/zen/go/v1
-reasoning_effort: high
-`
+	cfg := llm.Config{
+		Model:           "deepseek-v4.1-flash",
+		Protocol:        llm.ProtocolChatCompletions,
+		BaseURL:         "https://opencode.ai/zen/go/v1",
+		APIKey:          "k",
+		ReasoningEffort: "high",
+	}
 	const okBody = `{"id":"c1","model":"deepseek-v4.1-flash","choices":[{"index":0,"finish_reason":"length","message":{"role":"assistant","content":"partial"}}],"usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}`
 
-	c, _, waiting := chatClient(t, cfg, "k",
+	c, _, waiting := chatClient(t, cfg,
 		reply{status: 429, body: `{"error":{"type":"rate_limit_exceeded","message":"slow down"}}`, header: http.Header{"Retry-After": {"3"}}},
 		reply{status: 200, body: okBody},
 	)
@@ -196,7 +207,7 @@ reasoning_effort: high
 		t.Fatalf("expected 3s retry wait, got %v", waiting.waits)
 	}
 
-	c2, _, _ := chatClient(t, cfg, "k",
+	c2, _, _ := chatClient(t, cfg,
 		reply{status: 400, body: `{"error":{"code":"context_length_exceeded","message":"maximum context length exceeded"}}`},
 	)
 	_, err = c2.Generate(testkit.Context(t), hello())
@@ -206,27 +217,18 @@ reasoning_effort: high
 }
 
 func TestDirectResponsesBaseURL(t *testing.T) {
-	const cfg = `prompt_version: baseline-5.0-one-decision
-model_id: gpt-6.3-astra
-protocol: responses
-base_url: http://127.0.0.1:18899/custom/v1
-session_header: X-Session-ID
-reasoning_effort: xhigh
-`
 	s := &script{replies: []reply{{status: 200, body: answered}}}
-	base := testkit.Generation(t)
-	gen, err := base.WithOverrides(base.Settings(), map[string][]byte{"agent.yaml": []byte(cfg)})
-	if err != nil {
-		t.Fatal(err)
-	}
-	ag, err := gen.Agent()
-	if err != nil || ag.Protocol != config.ProtocolResponses || ag.UsesCodexGateway() {
-		t.Fatalf("unexpected agent settings: %+v, err=%v", ag, err)
-	}
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen:       gen,
+		Config: llm.Config{
+			Model:           "gpt-6.3-astra",
+			Protocol:        llm.ProtocolResponses,
+			BaseURL:         "http://127.0.0.1:18899/custom/v1",
+			APIKey:          "direct_key",
+			SessionHeader:   "X-Session-ID",
+			ReasoningEffort: "xhigh",
+			MaxOutputTokens: 32768,
+		},
 		Transport: s,
-		APIKey:    "direct_key",
 		Clock:     testkit.Clock(),
 		Log:       slog.New(slog.DiscardHandler),
 	})
@@ -248,5 +250,7 @@ reasoning_effort: xhigh
 	if rsn["effort"] != "xhigh" {
 		t.Fatalf("reasoning = %v", rsn)
 	}
-	_ = io.Discard
+	if int(s.bodies[0]["max_output_tokens"].(float64)) != 32768 {
+		t.Fatalf("max_output_tokens = %v", s.bodies[0]["max_output_tokens"])
+	}
 }

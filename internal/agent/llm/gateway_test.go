@@ -59,7 +59,10 @@ func TestThroughTheCodexGateway(t *testing.T) {
 		t.Fatal(err)
 	}
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen: gen, Transport: gateway.RoundTripper(), Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler),
+		Config:    llm.Config{Model: "gpt-6.1-sol", ReasoningEffort: "medium"},
+		Transport: gateway.RoundTripper(),
+		Clock:     testkit.Clock(),
+		Log:       slog.New(slog.DiscardHandler),
 	})
 	if err != nil {
 		t.Fatal(err)

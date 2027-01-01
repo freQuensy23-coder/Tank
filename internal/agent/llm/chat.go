@@ -10,8 +10,6 @@ import (
 	"sync/atomic"
 
 	"github.com/cloudwego/eino/schema"
-
-	"github.com/freQuensy23-coder/Tank/internal/config"
 )
 
 type httpError struct {
@@ -31,8 +29,7 @@ func (e *httpError) Error() string {
 type chatBackend struct {
 	client   *http.Client
 	endpoint string
-	settings config.AgentSettings
-	apiKey   string
+	cfg      Config
 	callSeq  atomic.Uint64
 }
 
@@ -103,16 +100,15 @@ type chatUsage struct {
 	TotalTokens      int32 `json:"total_tokens"`
 }
 
-func newChatBackend(settings config.AgentSettings, transport http.RoundTripper, apiKey string) *chatBackend {
-	endpoint := strings.TrimRight(settings.BaseURL, "/")
+func newChatBackend(cfg Config, transport http.RoundTripper) *chatBackend {
+	endpoint := strings.TrimRight(cfg.BaseURL, "/")
 	if !strings.HasSuffix(endpoint, "/chat/completions") {
 		endpoint += "/chat/completions"
 	}
 	return &chatBackend{
 		client:   &http.Client{Transport: transport},
 		endpoint: endpoint,
-		settings: settings,
-		apiKey:   apiKey,
+		cfg:      cfg,
 	}
 }
 
@@ -122,21 +118,17 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 
 	effort := strings.TrimSpace(r.Effort)
 	if effort == "" {
-		effort = strings.TrimSpace(b.settings.ReasoningEffort)
-	}
-	maxTokens := b.settings.MaxOutputTokens
-	if maxTokens <= 0 || maxTokens > 16384 {
-		maxTokens = 16384
+		effort = b.cfg.ReasoningEffort
 	}
 	tools, err := convertChatTools(r.Tools)
 	if err != nil {
 		return nil, err
 	}
 	payload := chatRequest{
-		Model:           b.settings.ModelID,
-		Messages:        convertChatMessages(r.Messages, b.settings.ModelID),
+		Model:           b.cfg.Model,
+		Messages:        convertChatMessages(r.Messages, b.cfg.Model),
 		Stream:          false,
-		MaxTokens:       maxTokens,
+		MaxTokens:       b.cfg.MaxOutputTokens,
 		ReasoningEffort: effort,
 	}
 	if len(tools) > 0 {
@@ -153,13 +145,13 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	if b.apiKey != "" {
-		req.Header.Set("Authorization", "Bearer "+b.apiKey)
+	if b.cfg.APIKey != "" {
+		req.Header.Set("Authorization", "Bearer "+b.cfg.APIKey)
 	}
-	if b.settings.SessionHeader != "" && r.CacheKey != "" {
-		req.Header.Set(b.settings.SessionHeader, r.CacheKey)
+	if b.cfg.SessionHeader != "" && strings.TrimSpace(r.CacheKey) != "" {
+		req.Header.Set(b.cfg.SessionHeader, strings.TrimSpace(r.CacheKey))
 	}
-	for k, v := range b.settings.Headers {
+	for k, v := range b.cfg.Headers {
 		req.Header.Set(k, v)
 	}
 
@@ -230,7 +222,7 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 }
 
 func convertChatMessages(in []Message, modelID string) []chatMessage {
-	keepReasoning := strings.HasPrefix(strings.ToLower(modelID), "deepseek")
+	keepReasoning := strings.Contains(strings.ToLower(modelID), "deepseek")
 	out := make([]chatMessage, 0, len(in))
 	for _, m := range in {
 		if m == nil {

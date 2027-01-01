@@ -45,18 +45,41 @@ func main() {
 		}
 	}
 
-	modelCfg := &tank.ModelSpec{
-		ID:              modelID,
-		ReasoningEffort: effort,
-		SessionHeader:   sessionHeader,
-		Headers:         headers,
-	}
-	directLLMURL := ""
-	if protocol == tank.ProtocolChatCompletions {
-		modelCfg.Protocol = tank.ProtocolChatCompletions
-		modelCfg.BaseURL = llmURL
-		modelCfg.APIKey = llmKey
+	var (
+		model        tank.LLM
+		directLLMURL string
+		err          error
+	)
+	switch {
+	case protocol == "chat_completions":
 		directLLMURL = llmURL
+		model, err = tank.NewChatLLM(tank.ChatLLMConfig{
+			Model:           modelID,
+			BaseURL:         llmURL,
+			APIKey:          llmKey,
+			ReasoningEffort: effort,
+			SessionHeader:   sessionHeader,
+			Headers:         headers,
+		})
+	case protocol == "responses_direct":
+		directLLMURL = llmURL
+		model, err = tank.NewResponsesLLM(tank.ResponsesLLMConfig{
+			Model:           modelID,
+			BaseURL:         llmURL,
+			APIKey:          llmKey,
+			ReasoningEffort: effort,
+			SessionHeader:   sessionHeader,
+			Headers:         headers,
+		})
+	case modelID != "":
+		model, err = tank.NewCodexLLM(tank.CodexLLMConfig{
+			Model:           modelID,
+			ReasoningEffort: effort,
+		})
+	}
+	if err != nil {
+		_, _ = os.Stderr.WriteString("tank-bench LLM config error: " + err.Error() + "\n")
+		os.Exit(2)
 	}
 
 	transport := newWorldTransport(worldTransportConfig{
@@ -75,8 +98,7 @@ func main() {
 			Transport:      transport,
 			MarketDatabase: os.Getenv("TANK_BENCH_MARKET"),
 			SandboxName:    sandboxName,
-			Model:          modelID,
-			ModelConfig:    modelCfg,
+			LLM:            model,
 			DisableBrowser: os.Getenv("TANK_SANDBOX_NO_BROWSER") == "1",
 		},
 		StubCaptureResolver: true,

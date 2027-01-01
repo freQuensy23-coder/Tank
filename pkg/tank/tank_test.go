@@ -3,6 +3,8 @@ package tank_test
 import (
 	"context"
 	"encoding/json"
+	"io"
+	"net/http"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -210,21 +212,60 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 	}
 }
 
-func TestSpecModelConfigAndReasoningEffort(t *testing.T) {
-	eng, err := tank.New(tank.Spec{
-		ConfigDir: repoConfigDir(t),
-		ModelConfig: &tank.ModelSpec{
-			ID:              "mistral-5-flash",
-			Protocol:        tank.ProtocolChatCompletions,
-			BaseURL:         "http://127.0.0.1:19005/v1",
-			APIKey:          "tok_123",
-			ReasoningEffort: "max",
-			SessionHeader:   "X-Session-ID",
-			Headers:         map[string]string{"User-Agent": "tank-test"},
-		},
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestLLMConstructorsAndNoProdConfigLeakage(t *testing.T) {
+	var seenBody map[string]any
+	rt := roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		raw, err := io.ReadAll(req.Body)
+		if err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(raw, &seenBody); err != nil {
+			return nil, err
+		}
+		body := `{"id":"c1","model":"mistral-5-flash","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"done"}}],"usage":{"prompt_tokens":12,"completion_tokens":4,"total_tokens":16}}`
+		return &http.Response{
+			StatusCode: http.StatusOK,
+			Header:     http.Header{"Content-Type": {"application/json"}},
+			Body:       io.NopCloser(strings.NewReader(body)),
+			Request:    req,
+		}, nil
+	})
+
+	chatModel, err := tank.NewChatLLM(tank.ChatLLMConfig{
+		Model:         "mistral-5-flash",
+		BaseURL:       "http://127.0.0.1:19005/v1",
+		APIKey:        "tok_123",
+		SessionHeader: "X-Session-ID",
+		Headers:       map[string]string{"User-Agent": "tank-test"},
+		Transport:     rt,
 	})
 	if err != nil {
-		t.Fatalf("tank.New(ModelConfig) failed: %v", err)
+		t.Fatalf("NewChatLLM failed: %v", err)
+	}
+	resp, err := chatModel.Generate(context.Background(), tank.TurnRequest{
+		System:   "Be concise.",
+		Messages: []tank.Message{{Role: "user", Text: "ping"}},
+	})
+	if err != nil || resp.Text != "done" {
+		t.Fatalf("chatModel.Generate = %+v, %v", resp, err)
+	}
+	if _, hasMax := seenBody["max_tokens"]; hasMax {
+		t.Fatalf("max_tokens leaked when unset: %v", seenBody["max_tokens"])
+	}
+	if _, hasEffort := seenBody["reasoning_effort"]; hasEffort {
+		t.Fatalf("reasoning_effort leaked when unset: %v", seenBody["reasoning_effort"])
+	}
+
+	eng, err := tank.New(tank.Spec{
+		ConfigDir: repoConfigDir(t),
+		LLM:       chatModel,
+	})
+	if err != nil {
+		t.Fatalf("tank.New(NewChatLLM) failed: %v", err)
 	}
 	defer eng.Close()
 
@@ -232,19 +273,63 @@ func TestSpecModelConfigAndReasoningEffort(t *testing.T) {
 	if err != nil || gotModel != "mistral-5-flash" {
 		t.Fatalf("ModelID() = %q, %v; want mistral-5-flash", gotModel, err)
 	}
+	p1, err := eng.PreviewPrompt(context.Background())
+	if err != nil {
+		t.Fatalf("PreviewPrompt failed: %v", err)
+	}
 
-	eng2, err := tank.New(tank.Spec{
-		ConfigDir:       repoConfigDir(t),
+	chatWithEffort, err := tank.NewChatLLM(tank.ChatLLMConfig{
+		Model:           "mistral-5-flash",
+		BaseURL:         "http://127.0.0.1:19005/v1",
+		ReasoningEffort: "max",
+	})
+	if err != nil {
+		t.Fatalf("NewChatLLM(max) failed: %v", err)
+	}
+	engMax, err := tank.New(tank.Spec{ConfigDir: repoConfigDir(t), LLM: chatWithEffort})
+	if err != nil {
+		t.Fatalf("tank.New(NewChatLLM max) failed: %v", err)
+	}
+	defer engMax.Close()
+	p2, err := engMax.PreviewPrompt(context.Background())
+	if err != nil {
+		t.Fatalf("PreviewPrompt(max) failed: %v", err)
+	}
+	if p1.Version == p2.Version {
+		t.Fatalf("prompt version should reflect explicit ReasoningEffort difference")
+	}
+
+	codexModel, err := tank.NewCodexLLM(tank.CodexLLMConfig{
 		Model:           "gpt-6.3-astra",
 		ReasoningEffort: "xhigh",
 	})
 	if err != nil {
-		t.Fatalf("tank.New(ReasoningEffort) failed: %v", err)
+		t.Fatalf("NewCodexLLM failed: %v", err)
 	}
-	defer eng2.Close()
+	engCodex, err := tank.New(tank.Spec{ConfigDir: repoConfigDir(t), LLM: codexModel})
+	if err != nil {
+		t.Fatalf("tank.New(NewCodexLLM) failed: %v", err)
+	}
+	defer engCodex.Close()
+	if id, err := engCodex.ModelID(); err != nil || id != "gpt-6.3-astra" {
+		t.Fatalf("ModelID() = %q, %v; want gpt-6.3-astra", id, err)
+	}
 
-	gotModel2, err := eng2.ModelID()
-	if err != nil || gotModel2 != "gpt-6.3-astra" {
-		t.Fatalf("ModelID() = %q, %v; want gpt-6.3-astra", gotModel2, err)
+	respModel, err := tank.NewResponsesLLM(tank.ResponsesLLMConfig{
+		Model:           "gpt-6.3-astra",
+		BaseURL:         "https://api.openai.com/v1",
+		APIKey:          "sk-test",
+		ReasoningEffort: "low",
+	})
+	if err != nil {
+		t.Fatalf("NewResponsesLLM failed: %v", err)
+	}
+	engResp, err := tank.New(tank.Spec{ConfigDir: repoConfigDir(t), LLM: respModel})
+	if err != nil {
+		t.Fatalf("tank.New(NewResponsesLLM) failed: %v", err)
+	}
+	defer engResp.Close()
+	if id, err := engResp.ModelID(); err != nil || id != "gpt-6.3-astra" {
+		t.Fatalf("ModelID() = %q, %v; want gpt-6.3-astra", id, err)
 	}
 }

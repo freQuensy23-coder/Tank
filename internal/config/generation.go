@@ -19,6 +19,12 @@ import (
 const (
 	ProtocolResponses       = "responses"
 	ProtocolChatCompletions = "chat_completions"
+
+	DefaultMaxRunning       = 2
+	DefaultContextWindow    = 256000
+	DefaultMaxOutputReserve = 32768
+	DefaultCompactionBuffer = 4096
+	DefaultCompactionTokens = DefaultContextWindow - DefaultMaxOutputReserve - DefaultCompactionBuffer
 )
 
 type Generation struct {
@@ -324,21 +330,27 @@ func (g *Generation) Agent() (AgentSettings, error) {
 	if err != nil {
 		return AgentSettings{}, err
 	}
-	const contextWindow, maxOutput, reserve = 256000, 32768, 4096
-	configuredMaxOut := integerOr(raw, "max_output_tokens", maxOutput)
+	compactionMaxOut := integerOr(raw, "max_output_tokens", DefaultMaxOutputReserve)
+	var explicitMaxOut int
+	if rawMaxOut, ok := raw["max_output_tokens"]; ok && rawMaxOut != nil {
+		explicitMaxOut = integerOr(raw, "max_output_tokens", -1)
+		if explicitMaxOut < 1 {
+			return AgentSettings{}, fault.Config("agent.yaml max_output_tokens must be a positive integer")
+		}
+	}
 	agent := AgentSettings{
 		ModelID:          record.Str(raw, "model_id"),
 		ReasoningEffort:  "medium",
 		PromptVersion:    record.Str(raw, "prompt_version"),
-		MaxRunning:       integerOr(raw, "max_running_sessions", 2),
-		CompactionTokens: integerOr(raw, "context_window", contextWindow) - configuredMaxOut - reserve,
+		MaxRunning:       integerOr(raw, "max_running_sessions", DefaultMaxRunning),
+		CompactionTokens: integerOr(raw, "context_window", DefaultContextWindow) - compactionMaxOut - DefaultCompactionBuffer,
 		Protocol:         ProtocolResponses,
 		BaseURL:          strings.TrimRight(strings.TrimSpace(record.Str(raw, "base_url")), "/"),
 		APIKey:           strings.TrimSpace(record.Str(raw, "api_key")),
 		APIKeyEnv:        strings.TrimSpace(record.Str(raw, "api_key_env")),
 		APIKeyFile:       strings.TrimSpace(record.Str(raw, "api_key_file")),
 		SessionHeader:    strings.TrimSpace(record.Str(raw, "session_header")),
-		MaxOutputTokens:  configuredMaxOut,
+		MaxOutputTokens:  explicitMaxOut,
 	}
 	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
 		switch protocol {

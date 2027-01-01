@@ -86,7 +86,10 @@ func client(t *testing.T, replies ...reply) (*llm.Client, *script, *patient) {
 	t.Helper()
 	s, waiting := &script{replies: replies}, &patient{Fake: testkit.Clock()}
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen: testkit.Generation(t), Transport: s, Clock: waiting, Log: slog.New(slog.DiscardHandler),
+		Config:    llm.Config{Model: "gpt-6.1-sol", ReasoningEffort: "medium"},
+		Transport: s,
+		Clock:     waiting,
+		Log:       slog.New(slog.DiscardHandler),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -337,7 +340,7 @@ func TestAnUnavailableModel(t *testing.T) {
 func TestASilentModelIsReportedAfterOneTry(t *testing.T) {
 	waiting, requests := &patient{Fake: testkit.Clock()}, 0
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen: testkit.Generation(t), Clock: waiting, Log: slog.New(slog.DiscardHandler),
+		Config: llm.Config{Model: "gpt-6.1-sol"}, Clock: waiting, Log: slog.New(slog.DiscardHandler),
 		Transport: testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
 			requests++
 			waiting.Advance(2 * time.Minute)
@@ -357,7 +360,7 @@ func TestASilentModelIsReportedAfterOneTry(t *testing.T) {
 func TestCancelledRequestIsNotAFailure(t *testing.T) {
 	ctx, cancel := context.WithCancel(testkit.Context(t))
 	c, err := llm.New(context.Background(), llm.Deps{
-		Gen: testkit.Generation(t), Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler),
+		Config: llm.Config{Model: "gpt-6.1-sol"}, Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler),
 		Transport: testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
 			cancel()
 			<-req.Context().Done()
