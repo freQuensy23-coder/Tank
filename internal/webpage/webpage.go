@@ -47,6 +47,7 @@ type Fetcher struct {
 	contactHosts []string
 	contactAgent string
 	browserAgent string
+	firecrawlKey string
 }
 
 var _ contracts.PageFetcher = (*Fetcher)(nil)
@@ -70,6 +71,7 @@ func New(d Deps) (*Fetcher, error) {
 			Transport: d.Transport,
 		}).Transport,
 		contactAgent: d.Gen.Settings().UserAgent, browserAgent: agent,
+		firecrawlKey: pytext.Strip(d.Gen.Settings().FirecrawlAPIKey.Reveal()),
 	}
 	for _, value := range record.List(sources, "sources") {
 		source, _ := value.(record.Record)
@@ -95,7 +97,7 @@ func (f *Fetcher) Fetch(ctx context.Context, address string, limit time.Duration
 	limit = min(limit, longestFetch)
 	bounded, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
-	page, err := f.follow(bounded, address, target)
+	page, err := f.fetchWithFallback(bounded, address, address, target, true)
 	if err == nil {
 		return page, nil
 	}
@@ -107,6 +109,49 @@ func (f *Fetcher) Fetch(ctx context.Context, address string, limit time.Duration
 			strconv.FormatFloat(limit.Seconds(), 'g', 6, 64))
 	}
 	return contracts.Page{}, httpx.Classify(err)
+}
+
+func (f *Fetcher) fetchWithFallback(ctx context.Context, originalAddress, startAddress string, target *url.URL, allowGoogleNews bool) (contracts.Page, error) {
+	if handle, statusID, ok := xStatusTarget(target); ok {
+		if page, found, err := f.fetchXStatus(ctx, originalAddress, handle, statusID); err != nil {
+			return contracts.Page{}, err
+		} else if found {
+			return page, nil
+		}
+		if page, found, err := f.scrapeFirecrawl(ctx, originalAddress, startAddress); err != nil {
+			return contracts.Page{}, err
+		} else if found {
+			return page, nil
+		}
+	}
+	page, lastURL, err := f.follow(ctx, originalAddress, startAddress, target)
+	if err == nil {
+		if allowGoogleNews && needsGoogleNewsResolve(target, page.FinalURL, page.Body) {
+			if dest, ok := f.resolveGoogleNews(ctx, target, page.Body); ok {
+				if destTarget, checkErr := f.checker.fetchable(dest); checkErr == nil {
+					if resolved, resErr := f.fetchWithFallback(ctx, originalAddress, dest, destTarget, false); resErr == nil {
+						return resolved, nil
+					}
+				}
+			}
+		}
+		if f.firecrawlKey != "" && isSoftBlock(page.FinalURL, page.Body, page.Text) {
+			if scraped, found, scrapeErr := f.scrapeFirecrawl(ctx, originalAddress, page.FinalURL); scrapeErr != nil {
+				return contracts.Page{}, scrapeErr
+			} else if found {
+				return scraped, nil
+			}
+		}
+		return page, nil
+	}
+	if f.firecrawlKey != "" && isBlockedStatus(err) && ctx.Err() == nil {
+		if scraped, found, scrapeErr := f.scrapeFirecrawl(ctx, originalAddress, lastURL); scrapeErr != nil {
+			return contracts.Page{}, scrapeErr
+		} else if found {
+			return scraped, nil
+		}
+	}
+	return contracts.Page{}, err
 }
 
 func answered(err error) bool {
@@ -121,15 +166,24 @@ type answer struct {
 	body        []byte
 }
 
-func (f *Fetcher) follow(ctx context.Context, address string, target *url.URL) (contracts.Page, error) {
+func (f *Fetcher) follow(ctx context.Context, originalAddress, startAddress string, target *url.URL) (contracts.Page, string, error) {
 	jar, err := cookiejar.New(nil)
 	if err != nil {
-		return contracts.Page{}, err
+		return contracts.Page{}, startAddress, err
 	}
-	final := address
-	for range maxRedirects + 1 {
+	final := startAddress
+	for hop := range maxRedirects + 1 {
 		if err := ctx.Err(); err != nil {
-			return contracts.Page{}, err
+			return contracts.Page{}, final, err
+		}
+		if hop > 0 {
+			if handle, statusID, ok := xStatusTarget(target); ok {
+				if page, found, xErr := f.fetchXStatus(ctx, originalAddress, handle, statusID); xErr != nil {
+					return contracts.Page{}, final, xErr
+				} else if found {
+					return page, page.FinalURL, nil
+				}
+			}
 		}
 		var got answer
 		if httpx.IsExchangeHost(target.Hostname()) {
@@ -138,17 +192,18 @@ func (f *Fetcher) follow(ctx context.Context, address string, target *url.URL) (
 			got, err = f.direct(ctx, jar, target, final)
 		}
 		if err != nil {
-			return contracts.Page{}, err
+			return contracts.Page{}, final, err
 		}
 		if got.next == "" {
-			return f.page(address, final, got)
+			page, pageErr := f.page(originalAddress, final, got)
+			return page, final, pageErr
 		}
 		final = got.next
 		if target, err = f.checker.fetchable(final); err != nil {
-			return contracts.Page{}, err
+			return contracts.Page{}, final, err
 		}
 	}
-	return contracts.Page{}, fault.Wrap(fault.TooManyRedirects, nil, "Page redirected more than %d times", maxRedirects)
+	return contracts.Page{}, final, fault.Wrap(fault.TooManyRedirects, nil, "Page redirected more than %d times", maxRedirects)
 }
 
 func (f *Fetcher) page(address, final string, got answer) (contracts.Page, error) {
