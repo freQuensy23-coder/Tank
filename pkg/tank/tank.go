@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"maps"
 	"net/http"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/agent/prompt"
 	"github.com/freQuensy23-coder/Tank/internal/app"
 	"github.com/freQuensy23-coder/Tank/internal/captureclient"
@@ -18,6 +18,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -28,6 +29,24 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
 )
 
+const (
+	ProtocolResponses       = config.ProtocolResponses
+	ProtocolChatCompletions = config.ProtocolChatCompletions
+)
+
+type ModelConfig struct {
+	Model             string
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	ReasoningEffort   string
+	ResearchEffort    string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+}
+
 type Spec struct {
 	Environment map[string]string
 	ConfigDir   string
@@ -35,6 +54,7 @@ type Spec struct {
 	Overrides   map[string][]byte
 
 	Model          string
+	ModelConfig    *ModelConfig
 	Prompt         string
 	PromptNote     string
 	Domain         *DomainSpec
@@ -142,7 +162,7 @@ func (e *Engine) Run(ctx context.Context) error {
 }
 
 func (e *Engine) ModelID() (string, error) {
-	ag, err := e.app.AgentSettings()
+	ag, err := e.app.Gen.Agent()
 	if err != nil {
 		return "", err
 	}
@@ -150,10 +170,6 @@ func (e *Engine) ModelID() (string, error) {
 }
 
 func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
-	ag, err := e.app.AgentSettings()
-	if err != nil {
-		return PromptPreview{}, err
-	}
 	names, err := identity.New(identity.Deps{Gen: e.app.Gen})
 	if err != nil {
 		return PromptPreview{}, err
@@ -173,7 +189,6 @@ func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
 	}
 	pb, err := prompt.New(prompt.Deps{
 		Gen:          e.app.Gen,
-		Agent:        &ag,
 		ToolContract: contract,
 		Sandbox:      sb,
 		Note:         e.app.Capabilities.PromptNote,
@@ -287,7 +302,84 @@ func (e *Engine) Close() {
 	}
 }
 
+func resolveAgent(spec Spec) (*config.AgentSettings, error) {
+	if spec.LLM != nil && spec.ModelConfig != nil {
+		return nil, fault.Config("tank.Spec cannot set both LLM and ModelConfig")
+	}
+	if spec.LLM != nil {
+		modelID := strings.TrimSpace(spec.Model)
+		if modelID == "" {
+			modelID = "custom"
+		}
+		return &config.AgentSettings{
+			ModelID:          modelID,
+			MaxRunning:       config.DefaultMaxRunning,
+			CompactionTokens: config.DefaultCompactionTokens,
+		}, nil
+	}
+	if mc := spec.ModelConfig; mc != nil {
+		modelID := strings.TrimSpace(mc.Model)
+		if legacy := strings.TrimSpace(spec.Model); legacy != "" {
+			if modelID == "" {
+				modelID = legacy
+			} else if modelID != legacy {
+				return nil, fault.Config("tank.Spec.Model (%s) conflicts with ModelConfig.Model (%s)", legacy, modelID)
+			}
+		}
+		if modelID == "" {
+			return nil, fault.Config("tank.ModelConfig.Model is required")
+		}
+		protocol := strings.TrimSpace(mc.Protocol)
+		if protocol == "" {
+			protocol = ProtocolResponses
+		}
+		if protocol != ProtocolResponses && protocol != ProtocolChatCompletions {
+			return nil, fault.Config("tank.ModelConfig.Protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+		}
+		baseURL := strings.TrimRight(strings.TrimSpace(mc.BaseURL), "/")
+		if protocol == ProtocolChatCompletions && baseURL == "" {
+			return nil, fault.Config("tank.ModelConfig.BaseURL is required when Protocol is %s", ProtocolChatCompletions)
+		}
+		if mc.MaxOutputTokens < 0 {
+			return nil, fault.Config("tank.ModelConfig.MaxOutputTokens must not be negative")
+		}
+		effort := strings.TrimSpace(mc.ReasoningEffort)
+		research := strings.TrimSpace(mc.ResearchEffort)
+		if research == "" {
+			research = effort
+		}
+		return &config.AgentSettings{
+			ModelID:           modelID,
+			Protocol:          protocol,
+			BaseURL:           baseURL,
+			APIKey:            strings.TrimSpace(mc.APIKey),
+			ReasoningEffort:   effort,
+			ResearchEffort:    research,
+			SessionHeader:     strings.TrimSpace(mc.SessionHeader),
+			Headers:           maps.Clone(mc.Headers),
+			MaxOutputTokens:   mc.MaxOutputTokens,
+			PreserveReasoning: mc.PreserveReasoning,
+			MaxRunning:        config.DefaultMaxRunning,
+			CompactionTokens:  config.DefaultCompactionTokens,
+		}, nil
+	}
+	if modelID := strings.TrimSpace(spec.Model); modelID != "" {
+		return &config.AgentSettings{
+			ModelID:          modelID,
+			Protocol:         ProtocolResponses,
+			MaxRunning:       config.DefaultMaxRunning,
+			CompactionTokens: config.DefaultCompactionTokens,
+		}, nil
+	}
+	return nil, nil
+}
+
 func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnabled bool) (app.Options, error) {
+	agentOverride, err := resolveAgent(spec)
+	if err != nil {
+		return app.Options{}, err
+	}
+
 	envOverlay := map[string]string{}
 	for k, v := range spec.Environment {
 		envOverlay[k] = v
@@ -329,7 +421,7 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 	}
 
 	var gen *config.Generation
-	if spec.ConfigFiles != nil || len(overrides) > 0 {
+	if spec.ConfigFiles != nil || len(overrides) > 0 || agentOverride != nil {
 		settings, err := config.Load(envSrc, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 		if err != nil {
 			return app.Options{}, err
@@ -359,6 +451,9 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		} else {
 			gen = base
 		}
+		if agentOverride != nil {
+			gen = gen.WithAgent(*agentOverride)
+		}
 	}
 
 	caps := app.Capabilities{
@@ -369,53 +464,7 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		DisableTelegramPolling: standalone,
 	}
 	if spec.LLM != nil {
-		if provider, ok := spec.LLM.(*configuredLLM); ok {
-			ag := provider.agent
-			caps.Agent = &ag
-			if !ag.UsesCodexGateway() && provider.transport != nil {
-				clientClk := clk
-				if provider.clock != nil {
-					clientClk = provider.clock
-				}
-				nativeClient, err := llm.New(context.Background(), llm.Deps{
-					Config: llm.Config{
-						Model:             ag.ModelID,
-						Protocol:          ag.Protocol,
-						BaseURL:           ag.BaseURL,
-						APIKey:            ag.APIKey,
-						ReasoningEffort:   ag.ReasoningEffort,
-						SessionHeader:     ag.SessionHeader,
-						Headers:           ag.Headers,
-						MaxOutputTokens:   ag.MaxOutputTokens,
-						PreserveReasoning: ag.PreserveReasoning,
-					},
-					Transport: provider.transport,
-					Clock:     clientClk,
-				})
-				if err != nil {
-					return app.Options{}, err
-				}
-				caps.Model = nativeClient
-			}
-		} else {
-			caps.Model = &llmAdapter{inner: spec.LLM}
-			modelID := strings.TrimSpace(spec.Model)
-			if modelID == "" {
-				modelID = "custom"
-			}
-			caps.Agent = &config.AgentSettings{
-				ModelID:          modelID,
-				MaxRunning:       config.DefaultMaxRunning,
-				CompactionTokens: config.DefaultCompactionTokens,
-			}
-		}
-	} else if modelID := strings.TrimSpace(spec.Model); modelID != "" {
-		caps.Agent = &config.AgentSettings{
-			ModelID:          modelID,
-			Protocol:         config.ProtocolResponses,
-			MaxRunning:       config.DefaultMaxRunning,
-			CompactionTokens: config.DefaultCompactionTokens,
-		}
+		caps.Model = &llmAdapter{inner: spec.LLM}
 	}
 	if spec.WebSearch != nil {
 		caps.Searcher = &searcherAdapter{inner: spec.WebSearch}

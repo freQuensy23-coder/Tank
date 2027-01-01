@@ -35,7 +35,6 @@ import (
 
 type world struct {
 	gen        *config.Generation
-	agentCfg   *config.AgentSettings
 	store      *store.Store
 	clickhouse *clickhouse.Client
 	clock      clock.Clock
@@ -118,7 +117,7 @@ func (w *world) assemble() (_ *parts, err error) {
 		return nil, err
 	}
 	agent := session.Deps{
-		Store: w.store, Gen: w.gen, Agent: w.agentCfg, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, TokenSheets: p.sheets,
+		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, TokenSheets: p.sheets,
 		Answers: w.answers, Files: w.files, OpsCards: w.opsCards, Notices: w.notices,
 	}
 	turns, err := w.agent(&agent, contract, brief)
@@ -172,22 +171,16 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 	prompts := w.prompts
 	if prompts == nil {
 		var err error
-		prompts, err = prompt.New(prompt.Deps{Gen: w.gen, Agent: w.agentCfg, ToolContract: contract, Sandbox: w.sandbox, Brief: brief, Note: w.note})
+		prompts, err = prompt.New(prompt.Deps{Gen: w.gen, ToolContract: contract, Sandbox: w.sandbox, Brief: brief, Note: w.note})
 		if err != nil {
 			return nil, err
 		}
 	}
 	model := w.model
 	if model == nil {
-		var agentSettings config.AgentSettings
-		if w.agentCfg != nil {
-			agentSettings = *w.agentCfg
-		} else {
-			var err error
-			agentSettings, err = w.gen.Agent()
-			if err != nil {
-				return nil, err
-			}
+		agentSettings, err := w.gen.Agent()
+		if err != nil {
+			return nil, err
 		}
 		var rt http.RoundTripper
 		var apiKey string
@@ -195,7 +188,6 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 			rt = w.gateway.RoundTripper()
 		} else {
 			rt = w.transport
-			var err error
 			apiKey, err = agentSettings.ResolveAPIKey(w.env)
 			if err != nil {
 				return nil, err
@@ -204,7 +196,6 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 				w.secrets.Add(apiKey)
 			}
 		}
-		var err error
 		model, err = llm.New(context.Background(), llm.Deps{
 			Config: llm.Config{
 				Model:             agentSettings.ModelID,
@@ -227,7 +218,7 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 		}
 	}
 	turns, err := loop.New(loop.Deps{
-		Store: w.store, Gen: w.gen, Agent: w.agentCfg, Clock: w.clock, Log: w.log, Secrets: w.secrets, Model: model, Builtins: w.sandbox.Builtins(),
+		Store: w.store, Gen: w.gen, Clock: w.clock, Log: w.log, Secrets: w.secrets, Model: model, Builtins: w.sandbox.Builtins(),
 	})
 	if err != nil {
 		return nil, err

@@ -28,7 +28,6 @@ type BuiltinsPort interface {
 
 type Deps struct {
 	Gen          *config.Generation
-	Agent        *config.AgentSettings
 	ToolContract modelctx.ContractPort
 	Sandbox      BuiltinsPort
 	Brief        modelctx.BriefPort
@@ -63,7 +62,7 @@ func New(d Deps) (*Prompts, error) {
 		parts = append(parts, d.Note)
 	}
 	bundle.System = strings.Join(parts, "\n\n")
-	if bundle.Version, err = version(d.Gen, d.Agent, bundle); err != nil {
+	if bundle.Version, err = version(d.Gen, bundle); err != nil {
 		return nil, err
 	}
 	return &Prompts{bundle: bundle, messages: messages}, nil
@@ -128,16 +127,10 @@ func checkTools(tools []contracts.ToolSchema) error {
 	return nil
 }
 
-func version(gen *config.Generation, override *config.AgentSettings, bundle contracts.PromptBundle) (string, error) {
-	var agent config.AgentSettings
-	if override != nil {
-		agent = *override
-	} else {
-		var err error
-		agent, err = gen.Agent()
-		if err != nil {
-			return "", err
-		}
+func version(gen *config.Generation, bundle contracts.PromptBundle) (string, error) {
+	agent, err := gen.Agent()
+	if err != nil {
+		return "", err
 	}
 	known := record.Record{
 		"system": bundle.System,

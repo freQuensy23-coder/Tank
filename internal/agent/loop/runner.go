@@ -31,7 +31,6 @@ type Model interface {
 type Deps struct {
 	Store    *store.Store
 	Gen      *config.Generation
-	Agent    *config.AgentSettings
 	Clock    clock.Clock
 	Log      *slog.Logger
 	Secrets  *redact.Set
@@ -49,25 +48,15 @@ type Runner struct {
 var _ contracts.TurnRunner = (*Runner)(nil)
 
 func New(d Deps) (*Runner, error) {
-	var settings config.AgentSettings
-	if d.Agent != nil {
-		settings = *d.Agent
-	} else {
-		var err error
-		settings, err = d.Gen.Agent()
-		if err != nil {
-			return nil, err
-		}
-	}
-	limit := settings.CompactionTokens
-	if limit <= 0 {
-		limit = config.DefaultCompactionTokens
+	settings, err := d.Gen.Agent()
+	if err != nil {
+		return nil, err
 	}
 	builtins := make(map[string]contracts.BuiltinTool, len(d.Builtins))
 	for _, tool := range d.Builtins {
 		builtins[tool.Schema.Name] = tool
 	}
-	return &Runner{Deps: d, limit: limit, builtins: builtins}, nil
+	return &Runner{Deps: d, limit: settings.CompactionTokens, builtins: builtins}, nil
 }
 
 func (r *Runner) SetDispatcher(d contracts.ToolDispatcher) { r.dispatcher = d }

@@ -32,6 +32,7 @@ type Generation struct {
 	codeVersion   string
 	captured      map[string][]byte
 	parsed        map[string]configtree.Mapping
+	agent         *AgentSettings
 }
 
 type AgentSettings struct {
@@ -87,6 +88,22 @@ func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeV
 	return NewGeneration(s, files, configVersion, codeVersion)
 }
 
+func (g *Generation) WithAgent(agent AgentSettings) *Generation {
+	clone := *g
+	if len(agent.Headers) > 0 {
+		agent.Headers = maps.Clone(agent.Headers)
+	}
+	clone.agent = &agent
+	return &clone
+}
+
+func (g *Generation) AgentOverride() (AgentSettings, bool) {
+	if g.agent == nil {
+		return AgentSettings{}, false
+	}
+	return *g.agent, true
+}
+
 func (g *Generation) WithOverrides(s Settings, overrides map[string][]byte) (*Generation, error) {
 	files := make(map[string][]byte, len(g.captured)+len(overrides))
 	for name, content := range g.captured {
@@ -103,7 +120,14 @@ func (g *Generation) WithOverrides(s Settings, overrides map[string][]byte) (*Ge
 			files[clean] = slices.Clone(content)
 		}
 	}
-	return newGeneration(s, files, "", g.codeVersion)
+	next, err := newGeneration(s, files, "", g.codeVersion)
+	if err != nil {
+		return nil, err
+	}
+	if g.agent != nil {
+		return next.WithAgent(*g.agent), nil
+	}
+	return next, nil
 }
 
 func newGeneration(s Settings, captured map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
@@ -315,6 +339,9 @@ func integerOr(values record.Record, name string, fallback int) int {
 }
 
 func (g *Generation) Agent() (AgentSettings, error) {
+	if g.agent != nil {
+		return *g.agent, nil
+	}
 	raw, err := g.YAML("agent")
 	if err != nil {
 		return AgentSettings{}, err

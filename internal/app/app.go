@@ -25,7 +25,6 @@ const (
 )
 
 type Capabilities struct {
-	Agent                  *config.AgentSettings
 	Model                  loop.Model
 	ModelGateway           contracts.ModelGateway
 	Sandbox                contracts.Sandbox
@@ -80,13 +79,13 @@ func Load(o Options) (*App, error) {
 		o.Stderr = io.Discard
 	}
 	a := &App{Options: o, Secrets: redact.NewSet(), IDs: clock.SystemIDs{Clock: o.Clock}}
-	if o.Capabilities.Agent != nil && o.Capabilities.Agent.APIKey != "" {
-		a.Secrets.Add(o.Capabilities.Agent.APIKey)
-	}
 	a.Log = slog.New(redact.NewHandler(o.Stderr, a.Secrets, slog.LevelInfo))
 	if o.Generation != nil {
 		a.Gen = o.Generation
 		a.Secrets.Add(o.Generation.Settings().Secrets()...)
+		if ag, err := a.Gen.Agent(); err == nil && ag.APIKey != "" {
+			a.Secrets.Add(ag.APIKey)
+		}
 		return a, nil
 	}
 	var dotenv config.Source
@@ -105,13 +104,6 @@ func Load(o Options) (*App, error) {
 		return nil, err
 	}
 	return a, nil
-}
-
-func (a *App) AgentSettings() (config.AgentSettings, error) {
-	if a.Capabilities.Agent != nil {
-		return *a.Capabilities.Agent, nil
-	}
-	return a.Gen.Agent()
 }
 
 func (a *App) OpenStore(ctx context.Context) (err error) {

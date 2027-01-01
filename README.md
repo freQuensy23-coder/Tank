@@ -92,7 +92,7 @@ decisions, _ := agent.Decisions(ctx)
 alerts := sink.Alerts()
 ```
 
-- `LLM`: pass `tank.NewChatLLM(...)` (OpenAI-compatible `/chat/completions`), `tank.NewResponsesLLM(...)` (direct `/responses`), `tank.NewCodexLLM(...)` (Codex OAuth gateway), `tank.NewScriptedLLM(...)`, or a custom `tank.LLM`; leave `nil` to read the production `config/agent.yaml`.
+- Model provider: pass `Spec.ModelConfig` (`ProtocolResponses` / `ProtocolChatCompletions`, custom `BaseURL`, `APIKey`, `ReasoningEffort`), `Spec.LLM` (`tank.NewScriptedLLM(...)` or a custom `tank.LLM`), or leave both `nil` to read `config/agent.yaml`.
 - `Sandbox: nil` uses Docker session containers; pass `tank.NewMemorySandbox(...)` or a custom `tank.Sandbox` to run in memory.
 - Add domain-specific tools via `Spec.Tools`.
 - Full 41-case crypto benchmark suite: [benchmark/README.md](benchmark/README.md).
