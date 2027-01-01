@@ -186,7 +186,7 @@
         "0x62d9",
         "endpointv2"
       ],
-      "body": "Arbiscan — Transaction Details\nTxHash: 0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96\nStatus: Success | From: 0x91e4...BridgeFlowAdmin | To: BridgeFlowOApp (`0x6d95...0987`)\nMethod: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)`\nToken Outflows in tx: 0 ($0.00)\n"
+      "body": "Arbiscan — Transaction Details\nTxHash: 0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96\nStatus: Success | From: 0x2283...392D (BridgeFlow Admin) | To: BridgeFlowOApp (`0x6d95...0987`)\nMethod: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)`\nToken Outflows in tx: 0 ($0.00)\n"
     },
     {
       "id": "s40-lzscan-live",

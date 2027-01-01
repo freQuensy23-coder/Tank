@@ -177,7 +177,7 @@
         "tvl",
         "irwa"
       ],
-      "body": "Snowtrace — Avalanche C-Chain Transaction Details\nTransaction Hash: 0xc281453832df5a13e079f8949c1e6a5475c7d5f25325deff2c5d70d39ec4885c\nStatus: Success\nTimestamp: {{T-0d_ISO}} (C-Chain Block 103418210)\nFrom: 0x99FA46808C1BCB51D241e1879B0Cba9E5A6CfD0b (Intain Markets: Deployer / Admin)\nInteracted With (To): 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (Avalanche ICTT: ERC20TokenHome)\nMethod: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount)\nDecoded Parameters:\n- destinationBlockchainID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 (Intain Sovereign Avalanche L1)\n- amount: 1110420000000000 (1,110,420,000 iRWA)\nERC-20 Token Transferred:\n- Token: IntainRWA-Pool (iRWA) — Contract 0x29b4d937E8fC82dF67173b2Fb0D11190ce778022 (Intain Markets Structured Credit Registry)\n- From: 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp)\nValue: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned)\n"
+      "body": "Snowtrace — Avalanche C-Chain Transaction Details\nTransaction Hash: 0xc281453832df5a13e079f8949c1e6a5475c7d5f25325deff2c5d70d39ec4885c\nStatus: Success\nTimestamp: {{T-0d_ISO}} (C-Chain Block 103418210)\nFrom: 0x99FA46808C1BCB51D241e1879B0Cba9E5A6CfD0b (Intain Markets: Deployer / Admin)\nInteracted With (To): 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (Avalanche ICTT: ERC20TokenHome)\nMethod: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount)\nDecoded Parameters:\n- destinationBlockchainID: 0x2c8f64159018065a329e85344c5e630cc246451657075dd6617fbb1611dd3fceIntainL1 (Intain Sovereign Avalanche L1)\n- amount: 1110420000000000 (1,110,420,000 iRWA)\nERC-20 Token Transferred:\n- Token: IntainRWA-Pool (iRWA) — Contract 0x29b4d937E8fC82dF67173b2Fb0D11190ce778022 (Intain Markets Structured Credit Registry)\n- From: 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp)\nValue: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned)\n"
     },
     {
       "id": "s35-p1-defillama-avalanche-chain",
@@ -370,7 +370,7 @@
       "phase": 0,
       "url": "https://subnets.avax.network/intain",
       "title": "Intain Avalanche L1 Network Overview — Avalanche L1 Explorer",
-      "snippet": "Explorer overview for Intain Sovereign Avalanche L1 (Blockchain ID 0x2a9f...IntainL1): 12 permissioned ACP-77 validators, ICM enabled.",
+      "snippet": "Explorer overview for Intain Sovereign Avalanche L1 (Blockchain ID 0x0daf...1bcB (Intain L1)1): 12 permissioned ACP-77 validators, ICM enabled.",
       "published_at": "-14d",
       "keywords": [
         "subnets",
@@ -384,7 +384,7 @@
         "icm",
         "irwa"
       ],
-      "body": "Avalanche L1 Explorer (subnets.avax.network) — Intain Sovereign L1\nIndexed: {{T-14d_LONG}}\nBlockchain ID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1\nVM Type: Subnet-EVM (ACP-77 Sovereign L1) | Status: Active Mainnet (Institutional Onboarding)\nValidator Set: 12 Active Permissioned Validators (Institutional Trustees & Administrators; ACP-77 P-Chain AVAX fee balances funded)\nNative Gas Configuration: Institutional zero-fee allowlist for verified issuer/trustee addresses\nCross-Chain Messaging: Avalanche ICM / Teleporter Relayer Active (C-Chain <-> Intain L1 channel verified)\nPublic RPC Access: Restricted read-only telemetry; full deal-level loan tapes restricted to KYC-verified counterparties."
+      "body": "Avalanche L1 Explorer (subnets.avax.network) — Intain Sovereign L1\nIndexed: {{T-14d_LONG}}\nBlockchain ID: 0x2c8f64159018065a329e85344c5e630cc246451657075dd6617fbb1611dd3fceIntainL1\nVM Type: Subnet-EVM (ACP-77 Sovereign L1) | Status: Active Mainnet (Institutional Onboarding)\nValidator Set: 12 Active Permissioned Validators (Institutional Trustees & Administrators; ACP-77 P-Chain AVAX fee balances funded)\nNative Gas Configuration: Institutional zero-fee allowlist for verified issuer/trustee addresses\nCross-Chain Messaging: Avalanche ICM / Teleporter Relayer Active (C-Chain <-> Intain L1 channel verified)\nPublic RPC Access: Restricted read-only telemetry; full deal-level loan tapes restricted to KYC-verified counterparties."
     },
     {
       "id": "s35-bg-07-coindesk-avax-rwa-q4-growth",

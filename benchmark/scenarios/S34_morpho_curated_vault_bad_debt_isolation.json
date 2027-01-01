@@ -185,7 +185,7 @@
     {
       "id": "s34-morpho-explorer",
       "phase": 1,
-      "url": "https://app.morpho.org/market?id=0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+      "url": "https://app.morpho.org/market?id=0x8eDaaDa876EC9524a06Ea103d96d78D588E406bA",
       "title": "Morpho Market 0x99a4...c102 (pCRED / USDC) — Morpho Explorer",
       "snippet": "Isolated Market pCRED/USDC | Bad Debt: $48.1M | Sole Vault Allocator: ApexYield Curated USDC Vault (0x77b1...a902).",
       "published_at": "0m",
@@ -362,7 +362,7 @@
         "0x99a4",
         "0x61c0"
       ],
-      "body": "Morpho Governance Forum — Ecosystem & Curators ({{T-38d_LONG}})\nAuthor: ApexRisk Capital Team\n\nApexRisk Capital is pleased to introduce the **ApexYield Curated USDC Vault** (`0x77b1...a902`), a permissionlessly deployed MetaMorpho V1.1 ERC-4626 vault on Ethereum mainnet designed for depositors seeking private-credit RWA lending yields.\n\nInitial Configuration:\n- Target Market: `pCRED / USDC` (`0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102`), LLTV 86.0%, AdaptiveCurveIRM.\n- Collateral Asset: PrivateCreditToken (`pCRED`), representing tokenized short-duration SME trade-finance receivables.\n- Oracle Contract: Custom `ApexOracleAdapter` (`0x61c0...88e1`) publishing administrator-attested NAV updates from off-chain fund accounting.\n- Vault Parameters: 10% performance fee, 72-hour timelock, $15M initial seed deposit from institutional credit partners, scaling cap schedule up to $75M subject to borrower demand."
+      "body": "Morpho Governance Forum — Ecosystem & Curators ({{T-38d_LONG}})\nAuthor: ApexRisk Capital Team\n\nApexRisk Capital is pleased to introduce the **ApexYield Curated USDC Vault** (`0x77b1...a902`), a permissionlessly deployed MetaMorpho V1.1 ERC-4626 vault on Ethereum mainnet designed for depositors seeking private-credit RWA lending yields.\n\nInitial Configuration:\n- Target Market: `pCRED / USDC` (`0x8eDaaDa876EC9524a06Ea103d96d78D588E406bA`), LLTV 86.0%, AdaptiveCurveIRM.\n- Collateral Asset: PrivateCreditToken (`pCRED`), representing tokenized short-duration SME trade-finance receivables.\n- Oracle Contract: Custom `ApexOracleAdapter` (`0x61c0...88e1`) publishing administrator-attested NAV updates from off-chain fund accounting.\n- Vault Parameters: 10% performance fee, 72-hour timelock, $15M initial seed deposit from institutional credit partners, scaling cap schedule up to $75M subject to borrower demand."
     },
     {
       "id": "s34-bg-defillama-morpho-overview",
@@ -727,7 +727,7 @@
                 }
               },
               {
-                "uniqueKey": "0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+                "uniqueKey": "0x8eDaaDa876EC9524a06Ea103d96d78D588E406bA",
                 "oracleAddress": "0x61c09f4e2a7d8b3c1e5a4f609d2b7c3e8a1488e1",
                 "collateralAsset": {
                   "symbol": "pCRED"
@@ -867,7 +867,7 @@
                 }
               },
               {
-                "uniqueKey": "0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+                "uniqueKey": "0x8eDaaDa876EC9524a06Ea103d96d78D588E406bA",
                 "oracleAddress": "0x61c09f4e2a7d8b3c1e5a4f609d2b7c3e8a1488e1",
                 "collateralAsset": {
                   "symbol": "pCRED"
