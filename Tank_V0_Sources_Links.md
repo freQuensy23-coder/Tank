@@ -14,7 +14,7 @@ Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Link
 | S04 | CFTC | [press releases RSS](https://www.cftc.gov/RSS/RSSGP/rssgp.xml) · [enforcement RSS](https://www.cftc.gov/RSS/RSSENF/rssenf.xml) | 120 s · 300 s |
 | S05 | Federal Reserve | [press RSS](https://www.federalreserve.gov/feeds/press_all.xml) | 120 s |
 | S06 | OCC | [news RSS](https://www.occ.gov/rss/occ_news.xml) | 300 s |
-| S07 | US Treasury + OFAC | [Treasury press releases](https://home.treasury.gov/news/press-releases) · [OFAC RSS](https://ofac.treasury.gov/rss.xml) | 300 s |
+| S07 | US Treasury + OFAC | [Treasury press releases](https://home.treasury.gov/news/press-releases) · [OFAC RSS](https://ofac.treasury.gov/recent-actions/index.xml) | 300 s |
 | S08 | DTCC | [press releases](https://www.dtcc.com/press-releases) (the HLD page `dtcc.com/news` now redirects to Insights) | 300 s |
 
 ## Exchanges and brokers

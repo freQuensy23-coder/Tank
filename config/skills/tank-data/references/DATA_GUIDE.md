@@ -861,7 +861,7 @@ HTML page sources: Tank collects every link on the page that matches the source'
 | S04 | `https://www.cftc.gov/RSS/RSSGP/rssgp.xml` · `https://www.cftc.gov/RSS/RSSENF/rssenf.xml` | RSS | `guid` | title, link, pubDate | 120 s · 300 s |
 | S05 | `https://www.federalreserve.gov/feeds/press_all.xml` | RSS | `guid` | title, link, pubDate, description | 120 s |
 | S06 | `https://www.occ.gov/rss/occ_news.xml` | RSS | `guid` | title, link, pubDate | 300 s |
-| S07 | `https://home.treasury.gov/news/press-releases` (response ≈ 8 s) · `https://ofac.treasury.gov/rss.xml` (≈ 11 s) | HTML page · RSS | article URL · `guid` | Article pattern `^/news/press-releases/[a-z]{2}\d{4}/?$` (e.g. `/news/press-releases/sb0661`) · title, link, pubDate, description | 300 s |
+| S07 | `https://home.treasury.gov/news/press-releases` (response ≈ 8 s) · `https://ofac.treasury.gov/recent-actions/index.xml` | HTML page · RSS | article URL · `guid` | Article pattern `^/news/press-releases/[a-z]{2}\d{4}/?$` (e.g. `/news/press-releases/sb0661`) · title, link, pubDate, description | 300 s |
 | S08 | `https://www.dtcc.com/press-releases` (`/news` now redirects to Insights; checked 19 Oct 2026) | HTML page | article URL | Article pattern `https://www.dtcc.com/press-releases/\d{4}/[a-z0-9-]+` (e.g. `/press-releases/2026/dtcc-turns-tokenization-into-reality`) | 300 s |
 
 ### 3.2 Exchanges and brokers (CORE)
@@ -1085,7 +1085,7 @@ This manifest is generated from current `sources.yaml` and takes precedence for 
 | S05 | Federal Reserve | 120 | rss | GET https://www.federalreserve.gov/feeds/press_all.xml |
 | S06 | OCC | 300 | rss | GET https://www.occ.gov/rss/occ_news.xml |
 | S07 | US Treasury + OFAC | 300 | html | GET https://home.treasury.gov/news/press-releases |
-| S07 | US Treasury + OFAC | 300 | rss | GET https://ofac.treasury.gov/rss.xml |
+| S07 | US Treasury + OFAC | 300 | rss | GET https://ofac.treasury.gov/recent-actions/index.xml |
 | S08 | DTCC | 300 | dtcc_search | POST https://depositorytrustclearingcorporationproductionbw3fbrqw.org.coveo.com/rest/search/v2 |
 | S09 | Binance | 30 | json | GET https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48&pageNo=1&pageSize=20 |
 | S09 | Binance | 30 | json | GET https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161&pageNo=1&pageSize=20 |
