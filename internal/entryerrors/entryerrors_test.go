@@ -174,3 +174,23 @@ func TestNoticeKeyDependsOnTheErrorsAndTheTime(t *testing.T) {
 		t.Errorf("keys = %q and %q, want %q", key, other, want)
 	}
 }
+
+func TestXListRunErrorKeyAndReset(t *testing.T) {
+	first := contracts.EntryError{Reason: XListFailure, Error: "X_LIST_HTTP_401"}
+	second := contracts.EntryError{Reason: XListFailure, Error: "X_LIST_HTTP_403"}
+	k1, err := Key("S29", "https://api.apify.com/v2/actors/a/run-sync", first)
+	if err != nil {
+		t.Fatal(err)
+	}
+	k2, err := Key("S29", "https://api.apify.com/v2/actors/a/run-sync", second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if k1 != "xlist:X_LIST_HTTP_#" || k1 != k2 {
+		t.Fatalf("keys = %q, %q", k1, k2)
+	}
+	next, changed := Remember(map[string]string{k1: "2026-10-24"}, nil, true, seenAt)
+	if !changed || len(next) != 0 {
+		t.Fatalf("after recovery: next=%v changed=%v", next, changed)
+	}
+}

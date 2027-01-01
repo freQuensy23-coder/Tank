@@ -89,7 +89,16 @@ func (a *App) sensor() (*xsensor.Sensor, error) {
 	}
 	settings := a.Gen.Settings()
 	return xsensor.New(xsensor.Deps{
-		Token: settings.ApifyAPIToken.Reveal(), UserAgent: settings.UserAgent, Accounts: accounts, Transport: a.Transport,
+		Token: settings.ApifyAPIToken.Reveal(),
+		List: xsensor.ListConfig{
+			ListID:    settings.XListID,
+			QueryID:   settings.XListQueryID,
+			AuthToken: settings.XAuthToken.Reveal(),
+			CSRFToken: settings.XCSRFToken.Reveal(),
+		},
+		UserAgent: settings.UserAgent,
+		Accounts:  accounts,
+		Transport: a.Transport,
 	})
 }
 

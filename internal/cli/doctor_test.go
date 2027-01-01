@@ -50,3 +50,53 @@ func TestDoctorChecksTheSignInThatTheGatewayUses(t *testing.T) {
 		})
 	}
 }
+
+func TestDoctorChecksXListOrApifyCredentials(t *testing.T) {
+	for name, tc := range map[string]struct {
+		settings config.Settings
+		want     map[string]bool
+		absent   []string
+	}{
+		"x list configured": {
+			settings: config.Settings{XListID: "12345", XAuthToken: "FAKE-auth", XCSRFToken: "FAKE-ct0"},
+			want:     map[string]bool{"x_list_id": true, "x_auth_token": true, "x_ct0": true},
+			absent:   []string{"apify_api_token"},
+		},
+		"x list missing ct0": {
+			settings: config.Settings{XListID: "12345", XAuthToken: "FAKE-auth"},
+			want:     map[string]bool{"x_list_id": true, "x_auth_token": true, "x_ct0": false},
+			absent:   []string{"apify_api_token"},
+		},
+		"apify fallback": {
+			settings: config.Settings{ApifyAPIToken: "FAKE-apify"},
+			want:     map[string]bool{"apify_api_token": true},
+			absent:   []string{"x_list_id", "x_auth_token", "x_ct0"},
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			gen, err := config.NewTestGeneration(tc.settings, nil, "test", "test")
+			if err != nil {
+				t.Fatal(err)
+			}
+			d := &diagnosis{ready: true}
+			d.settings(&app.App{Gen: gen})
+			seen := map[string]bool{}
+			for _, one := range d.checks {
+				row := one.(record.Object)
+				check, _ := row.Get("check")
+				ok, _ := row.Get("ok")
+				seen[check.(string)] = ok.(bool)
+			}
+			for key, wantOK := range tc.want {
+				if gotOK, found := seen[key]; !found || gotOK != wantOK {
+					t.Errorf("%s: found %t, ok %t, want %t", key, found, gotOK, wantOK)
+				}
+			}
+			for _, key := range tc.absent {
+				if _, found := seen[key]; found {
+					t.Errorf("%s should not be checked", key)
+				}
+			}
+		})
+	}
+}
