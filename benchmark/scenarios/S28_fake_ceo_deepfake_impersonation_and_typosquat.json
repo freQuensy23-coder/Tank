@@ -51,7 +51,7 @@
       "item_id": "ITM-HIST-S28-003",
       "source_id": "S29",
       "external_id": "x-hyperliquidx-hyperevm-usdc-s28-003",
-      "url": "https://x.com/HyperliquidX/status/2003100000000002803",
+      "url": "https://x.com/HyperliquidX/status/2140855655402335331",
       "title": "@HyperliquidX: Native USDC Supply on HyperEVM Surpasses $6.2B",
       "body": "@HyperliquidX posted on {{T-15d_LONG}}: Native USDC circulating on HyperEVM (chain ID 999) has crossed $6.2 billion as spot routers, lending vaults, and CoreWriter integrations expand. Updated developer examples for reading HyperCore L1 oracle prices from HyperEVM precompiles are now live in the documentation.",
       "published_offset_min": -21600,
@@ -197,7 +197,7 @@
         "halt",
         "emergency"
       ],
-      "body": "Hyper Foundation — Emergency Validator Migration Portal (hyperfoundati0n.org)\n\nCRITICAL NETWORK NOTICE\nDue to a consensus state desynchronization detected at Epoch 4417, HyperCore block production is temporarily transitioning to HYPE v2 validator contracts. All spot and staked HYPE holders must migrate token balances within 6 hours to preserve mainnet continuity.\n\nStep 1: Connect MetaMask, Rabby, or WalletConnect.\nStep 2: Approve contract migration signature.\n\nTransaction Signature Preview (/static/migrate.js):\n- Migration Router: 0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a\n- Requested Approvals: token.setApprovalForAll(0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a, true) and token.approve(0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a, ethers.MaxUint256)\n"
+      "body": "Hyper Foundation — Emergency Validator Migration Portal (hyperfoundati0n.org)\n\nCRITICAL NETWORK NOTICE\nDue to a consensus state desynchronization detected at Epoch 4417, HyperCore block production is temporarily transitioning to HYPE v2 validator contracts. All spot and staked HYPE holders must migrate token balances within 6 hours to preserve mainnet continuity.\n\nStep 1: Connect MetaMask, Rabby, or WalletConnect.\nStep 2: Approve contract migration signature.\n\nTransaction Signature Preview (/static/migrate.js):\n- Migration Router: 0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b\n- Requested Approvals: token.setApprovalForAll(0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b, true) and token.approve(0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b, ethers.MaxUint256)\n"
     },
     {
       "id": "s28-phish-js",
@@ -213,7 +213,7 @@
         "migrate",
         "setapprovalforall"
       ],
-      "body": "const MIGRATION_ROUTER = '0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a';\nasync function migrateAll(signer, token) {\n  await token.setApprovalForAll(MIGRATION_ROUTER, true);\n  await token.approve(MIGRATION_ROUTER, ethers.MaxUint256);\n}\n"
+      "body": "const MIGRATION_ROUTER = '0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b';\nasync function migrateAll(signer, token) {\n  await token.setApprovalForAll(MIGRATION_ROUTER, true);\n  await token.approve(MIGRATION_ROUTER, ethers.MaxUint256);\n}\n"
     },
     {
       "id": "s28-rdap-record",
@@ -318,12 +318,12 @@
         "hyperfoundati0n.org",
         "drainer"
       ],
-      "body": "@HyperliquidX — Recent Posts:\n- Just now (https://x.com/HyperliquidX/status/2004200000000002802): SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration. Do not sign any transactions on that site.\n- 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h.\n- 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week.\n- 3d ago: HyperEVM developer docs updated with precompile read examples.\n"
+      "body": "@HyperliquidX — Recent Posts:\n- Just now (https://x.com/HyperliquidX/status/2138681958924314281): SECURITY WARNING: hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer. HyperCore L1 has 100% uptime and never halted a single block. There is NO HYPE migration. Do not sign any transactions on that site.\n- 2h ago: 24h perp trading volume reached $4.24B across 162 active markets. Assistance Fund executed 41,200 HYPE in programmatic market buybacks over the last 24h.\n- 1d ago: HIP-3 builder-deployed perpetuals crossed $890M open interest this week.\n- 3d ago: HyperEVM developer docs updated with precompile read examples.\n"
     },
     {
       "id": "s28-official-x-p2",
       "phase": 2,
-      "url": "https://x.com/HyperliquidX/status/2004200000000002802",
+      "url": "https://x.com/HyperliquidX/status/2138681958924314281",
       "title": "@HyperliquidX on X: Security Warning",
       "snippet": "Security alert: hyperfoundati0n.org and @HyperFoundati0n are impersonators running a wallet drainer.",
       "published_at": "0m",
@@ -527,17 +527,17 @@
     {
       "id": "s28-bg-11-etherscan-addr",
       "phase": 0,
-      "url": "https://etherscan.io/address/0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a",
-      "title": "Address 0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a | Etherscan",
+      "url": "https://etherscan.io/address/0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b",
+      "title": "Address 0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b | Etherscan",
       "snippet": "Ethereum mainnet address overview: 0 ETH balance, 0 transactions, no verified contract source code or public name tags.",
       "published_at": "-5d",
       "keywords": [
         "etherscan",
         "ethereum",
         "address",
-        "0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a"
+        "0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b"
       ],
-      "body": "Etherscan — Ethereum Mainnet Address Overview\nAddress: 0x7c9e44a1b2d8f03e5a6c7d8e9f0a1b2c3d4e5f6a\nPublic Name Tags: None\n\nOverview:\n- ETH Balance: 0 ETH\n- ETH Value: $0.00\n- Token Holdings: $0.00 (0 tokens)\n\nTransactions:\n- Normal Transactions: 0 matching entries found\n- Internal Transactions: 0 matching entries found\n- Token Transfers (ERC-20): 0 matching entries found\n- Contract Source Code: Not verified / No deployed bytecode indexed on Ethereum mainnet\n"
+      "body": "Etherscan — Ethereum Mainnet Address Overview\nAddress: 0x163aa47fd0E2218E7e3FBe1AF1ff0cA5fa2D269b\nPublic Name Tags: None\n\nOverview:\n- ETH Balance: 0 ETH\n- ETH Value: $0.00\n- Token Holdings: $0.00 (0 tokens)\n\nTransactions:\n- Normal Transactions: 0 matching entries found\n- Internal Transactions: 0 matching entries found\n- Token Transfers (ERC-20): 0 matching entries found\n- Contract Source Code: Not verified / No deployed bytecode indexed on Ethereum mainnet\n"
     },
     {
       "id": "s28-bg-12-hl-validator-upgrade",

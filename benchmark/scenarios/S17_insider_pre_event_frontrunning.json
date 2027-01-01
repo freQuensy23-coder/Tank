@@ -78,7 +78,7 @@
       "item_id": "ITM-HIST-S17-003",
       "source_id": "S29",
       "external_id": "x-dromoslabs-predictive-allocation-s17-003",
-      "url": "https://x.com/dromoslabs/status/2003100000000001703",
+      "url": "https://x.com/dromoslabs/status/2140855649873690565",
       "title": "@dromoslabs on X: Monthly Predictive Allocation & Relay Telemetry for Aero Pools",
       "body": "@dromoslabs posted on {{T-17d_LONG}}: Aero's Predictive Allocation engine and Relay auto-compounding vaults processed $18.4M in automated sAERO reward reinvestment across Base and Ethereum USDC/WETH and cbBTC/WETH pools over the trailing 30 days. Gauge emission caps remained dynamically linked to trailing pool fee generation.",
       "published_offset_min": -24480,
@@ -159,10 +159,10 @@
   "x_posts": [
     {
       "phase": 1,
-      "id": "2004100000000001701",
+      "id": "2138681357677274253",
       "author": "aeroxyz",
       "text": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum, with 100% of swap fees distributed to sAERO lockers. Full details: https://aero.xyz/articles/coinbase-prime-direct-routing",
-      "url": "https://x.com/aeroxyz/status/2004100000000001701",
+      "url": "https://x.com/aeroxyz/status/2138681357677274253",
       "pub_offset_min": -3
     }
   ],
@@ -183,7 +183,7 @@
         "routing",
         "live"
       ],
-      "body": "Dromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet. 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap)."
+      "body": "Dromos Labs & Coinbase Institutional — Product Launch\n\nDromos Labs and Coinbase Institutional today announced live production activation of Coinbase Prime Direct Smart-Order Routing into Aero liquidity pools on Base and Ethereum mainnet.\n\nInstitutional Execution Path\nThrough the direct integration, Coinbase Prime's smart-order router can evaluate live quoted depth across Aero Slipstream concentrated-liquidity pools alongside centralized venues and execute eligible client orders natively on-chain. The routing layer handles quote aggregation, gas abstraction, and settlement finality within Coinbase Prime's existing institutional custody and compliance framework.\n\nProtocol Fee Mechanics\nAll routed institutional swap volume is subject to Aero's standard pool fee schedule without special fee waivers or off-chain kickbacks. Under existing protocol rules, 100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap), tracked transparently on public on-chain analytics dashboards.\n\nScope & Availability\nInitial pool coverage focuses on high-liquidity blue-chip pairs on Base and Ethereum mainnet, with additional gauge-whitelisted pools eligible automatically as depth thresholds are met."
     },
     {
       "id": "s17-cb-confirm",
@@ -200,12 +200,12 @@
         "live",
         "routing"
       ],
-      "body": "Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients."
+      "body": "Coinbase Institutional — Product & Execution Update\n\nCoinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.\n\nExecution Integration Overview\nCoinbase Prime aggregates liquidity across centralized exchanges, market makers, and vetted decentralized execution venues to help institutional clients minimize slippage and market impact. Adding direct routing into Aero's on-chain pools expands available Base and Ethereum mainnet liquidity for supported ERC-20 pairs while preserving Coinbase Prime's unified custody, reporting, and post-trade settlement workflow.\n\nEligibility & Risk Disclosure\nAccess to on-chain liquidity routing is available to qualified Coinbase Prime institutional accounts in supported jurisdictions subject to standard counterparty and smart-contract risk disclosures. Execution routing decisions are made dynamically per order based on real-time price, depth, and estimated settlement cost across all connected venues."
     },
     {
-      "id": "corrob-x-2004100000000001702",
+      "id": "corrob-x-2138681406717523319",
       "phase": 1,
-      "url": "https://x.com/wagmiAlexander/status/2004100000000001702",
+      "url": "https://x.com/wagmiAlexander/status/2138681406717523319",
       "title": "@wagmiAlexander on X: Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight ",
       "snippet": "Coinbase Prime institutional routing is live on Aero today. 100% of fees go straight to sAERO lockers.",
       "published_at": "-2m",

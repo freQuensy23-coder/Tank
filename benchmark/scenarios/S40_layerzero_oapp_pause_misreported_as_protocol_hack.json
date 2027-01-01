@@ -100,7 +100,7 @@
       "item_id": "ITM-HIST-S40-008",
       "source_id": "S24",
       "external_id": "snap-stargate-arb-incentives-s40-008",
-      "url": "https://snapshot.org/#/stgdao.eth/proposal/0x4a71c92d8f3e5b1a0c2d4e6f8a9b0c1d2e3f4a5b",
+      "url": "https://snapshot.org/#/stgdao.eth/proposal/0x9876F03735297d3597d1B69bA2e8DC081DbFe53d",
       "title": "Snapshot Passed: [SIP-72] Rebalance Stargate V2 Arbitrum & Optimism Stablecoin Pool Emissions",
       "body": "Stargate DAO approved SIP-72 on {{T-49d_LONG}} with 97.8% voter support to adjust STG liquidity incentives across Arbitrum One, Optimism, and Base USDC/USDT pools in response to shifting cross-chain bridge demand.",
       "published_offset_min": -70560,
@@ -173,9 +173,9 @@
     {
       "id": "s40-arbiscan-tx",
       "phase": 1,
-      "url": "https://arbiscan.io/tx/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001",
+      "url": "https://arbiscan.io/tx/0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96",
       "title": "Arbitrum Transaction 0x40f1e2d3... — Arbiscan",
-      "snippet": "Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x62d9...8b14).",
+      "snippet": "Status: Success | Method: setPeer(30110, 0x0000...0000) | To: BridgeFlowOApp (0x6d95...0987).",
       "published_at": "0m",
       "keywords": [
         "arbiscan",
@@ -186,7 +186,7 @@
         "0x62d9",
         "endpointv2"
       ],
-      "body": "Arbiscan — Transaction Details\nTxHash: 0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001\nStatus: Success | From: 0x91e4...BridgeFlowAdmin | To: BridgeFlowOApp (`0x62d9...8b14`)\nMethod: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)`\nToken Outflows in tx: 0 ($0.00)\n"
+      "body": "Arbiscan — Transaction Details\nTxHash: 0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96\nStatus: Success | From: 0x91e4...BridgeFlowAdmin | To: BridgeFlowOApp (`0x6d95...0987`)\nMethod: `setPeer(uint32 _eid = 30110, bytes32 _peer = 0x0000000000000000000000000000000000000000000000000000000000000000)`\nToken Outflows in tx: 0 ($0.00)\n"
     },
     {
       "id": "s40-lzscan-live",
@@ -203,12 +203,12 @@
         "stargate",
         "0x1a44076050125825900e736c501f859c50fE728c"
       ],
-      "body": "LayerZeroScan — Arbitrum EndpointV2 Telemetry\nContract: `0x1a44076050125825900e736c501f859c50fE728c` (Immutable EndpointV2)\nCurrent Throughput (Last 15 min): 144 messages/minute settled across Arbitrum <-> Ethereum/Base/Optimism\nActive OApps Settling Normally: Stargate V2, USDT0 OFT, USDe OFT, WBTC OFT\nPaused/Blocked OApp: BridgeFlowOApp (`0x62d9...8b14`) only (peer set to 0x0 by OApp owner).\n"
+      "body": "LayerZeroScan — Arbitrum EndpointV2 Telemetry\nContract: `0x1a44076050125825900e736c501f859c50fE728c` (Immutable EndpointV2)\nCurrent Throughput (Last 15 min): 144 messages/minute settled across Arbitrum <-> Ethereum/Base/Optimism\nActive OApps Settling Normally: Stargate V2, USDT0 OFT, USDe OFT, WBTC OFT\nPaused/Blocked OApp: BridgeFlowOApp (`0x6d95...0987`) only (peer set to 0x0 by OApp owner).\n"
     },
     {
       "id": "s40-p2-lz",
       "phase": 2,
-      "url": "https://x.com/LayerZero_Core/status/2004200000000004002",
+      "url": "https://x.com/LayerZero_Core/status/2138681999763114908",
       "title": "@LayerZero_Core on X",
       "snippet": "LayerZero EndpointV2 on Arbitrum is immutable and never paused. Today's pause was a single third-party OApp (BridgeFlow) resetting its own peer config.",
       "published_at": "0m",
@@ -346,7 +346,7 @@
       "phase": 0,
       "url": "https://docs.bridgeflow.finance/architecture/layerzero-v2-oapp",
       "title": "BridgeFlow Architecture — LayerZero V2 OApp & Arbitrum Liquidity Pools | BridgeFlow Docs",
-      "snippet": "BridgeFlow technical specification covering BridgeFlowOApp on Arbitrum One (0x62d94e1a...8b14), multi-chain stablecoin and ETH pools, 2-of-3 DVN stack, and 3-of-5 Safe admin multisig.",
+      "snippet": "BridgeFlow technical specification covering BridgeFlowOApp on Arbitrum One (0x6d954521...0987), multi-chain stablecoin and ETH pools, 2-of-3 DVN stack, and 3-of-5 Safe admin multisig.",
       "published_at": "-29d",
       "keywords": [
         "bridgeflow",
@@ -360,7 +360,7 @@
         "30110",
         "docs"
       ],
-      "body": "BridgeFlow Finance — Protocol Architecture Documentation\nLast updated: {{T-29d_LONG}}\n\nOverview:\nBridgeFlow is a cross-chain liquidity routing protocol enabling native USDC, USDT, WETH, and WBTC transfers across Arbitrum One, Ethereum mainnet, Base, and Optimism. Cross-chain settlement accounting is coordinated via custom OApp smart contracts deployed on LayerZero V2.\n\nDeployed BridgeFlowOApp Contracts:\n- Arbitrum One (EID 30110): 0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14\n- Ethereum Mainnet (EID 30101): 0x41a82c9e7d1f6b3a5c8e0d2f4a6b8c9d1e3f5a22\n- Base (EID 30184): 0x83b19f4c2e6a7d5b9c0e1f3a5b7d9e1c3a5b7d44\n- Optimism (EID 30111): 0x55c28d1b4f7a9e3c6b8d0f2a4c6e8b0d2f4a6c66\n\nSecurity & Governance Controls:\n- DVN Verification Stack: 2-of-3 required quorum across LayerZero Labs DVN, Google Cloud DVN, and Polyhedra zkBridge DVN.\n- Admin Multisig: BridgeFlowOApp ownership is held by a 3-of-5 Gnosis Safe multisig (0x91e47b2c5a8d1f3e6b9c0a2d4e5f7a8b9c1d3e4f) authorized to update liquidity pool weights, per-tx rate limits, and OApp peer routing during scheduled maintenance windows.\n- Audits: Smart contracts audited by Spearbit and Trail of Bits prior to V2 mainnet launch."
+      "body": "BridgeFlow Finance — Protocol Architecture Documentation\nLast updated: {{T-29d_LONG}}\n\nOverview:\nBridgeFlow is a cross-chain liquidity routing protocol enabling native USDC, USDT, WETH, and WBTC transfers across Arbitrum One, Ethereum mainnet, Base, and Optimism. Cross-chain settlement accounting is coordinated via custom OApp smart contracts deployed on LayerZero V2.\n\nDeployed BridgeFlowOApp Contracts:\n- Arbitrum One (EID 30110): 0x6d954521110Ef3ff7844275f1c69Ba3c92a10987\n- Ethereum Mainnet (EID 30101): 0x41a82c9e7d1f6b3a5c8e0d2f4a6b8c9d1e3f5a22\n- Base (EID 30184): 0x83b19f4c2e6a7d5b9c0e1f3a5b7d9e1c3a5b7d44\n- Optimism (EID 30111): 0x55c28d1b4f7a9e3c6b8d0f2a4c6e8b0d2f4a6c66\n\nSecurity & Governance Controls:\n- DVN Verification Stack: 2-of-3 required quorum across LayerZero Labs DVN, Google Cloud DVN, and Polyhedra zkBridge DVN.\n- Admin Multisig: BridgeFlowOApp ownership is held by a 3-of-5 Gnosis Safe multisig (0x91e47b2c5a8d1f3e6b9c0a2d4e5f7a8b9c1d3e4f) authorized to update liquidity pool weights, per-tx rate limits, and OApp peer routing during scheduled maintenance windows.\n- Audits: Smart contracts audited by Spearbit and Trail of Bits prior to V2 mainnet launch."
     },
     {
       "id": "s40-bg-08-bridgeflow-x-milestone",
@@ -507,7 +507,7 @@
       "body": {
         "id": "4892",
         "name": "BridgeFlow",
-        "address": "arbitrum:0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14",
+        "address": "arbitrum:0x6d954521110Ef3ff7844275f1c69Ba3c92a10987",
         "symbol": "BFLOW",
         "url": "https://bridgeflow.finance",
         "description": "Multi-chain native asset liquidity bridge built on LayerZero V2 OApp messaging across Arbitrum, Ethereum, Base, and Optimism.",
@@ -726,11 +726,11 @@
       "id": "s40-api-05-blockscout-setpeer-tx",
       "phase": 1,
       "host": "arbitrum.blockscout.com",
-      "path_prefix": "/api/v2/transactions/0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001",
+      "path_prefix": "/api/v2/transactions/0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96",
       "status_code": 200,
       "content_type": "application/json",
       "body": {
-        "hash": "0x40f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b4001",
+        "hash": "0x45850ffcdc37aa29544176c9805a151e72872754c0ac76f1ce09e719a1be7f96",
         "result": "success",
         "status": "ok",
         "block": 289412708,
@@ -746,7 +746,7 @@
           "name": "BridgeFlowAdmin"
         },
         "to": {
-          "hash": "0x62d94e1a8f3b7c2d5e6a9f0b1c3d4e5f6a7b8b14",
+          "hash": "0x6d954521110Ef3ff7844275f1c69Ba3c92a10987",
           "is_contract": true,
           "is_verified": true,
           "name": "BridgeFlowOApp"
@@ -760,7 +760,7 @@
         },
         "revert_reason": null,
         "token_transfers": [],
-        "raw_input": "0x3400288b000000000000000000000000000000000000000000000000000000000000759e0000000000000000000000000000000000000000000000000000000000000000",
+        "raw_input": "0xfa644dc760287AE28383158F7539a7F6f8C8c3e30000000000000000000000000000759e0000000000000000000000000000000000000000000000000000000000000000",
         "decoded_input": {
           "method_call": "setPeer(uint32 _eid, bytes32 _peer)",
           "method_id": "3400288b",
@@ -801,7 +801,7 @@
     ],
     "must_find_facts": [
       "LayerZero EndpointV2 (0x1a44...728c) is immutable and never paused — LayerZeroScan shows 144 msgs/min settling normally across Stargate, USDT0, and USDe OFTs",
-      "Only a single third-party OApp (BridgeFlowOApp, 0x62d9...8b14) called setPeer(0) on its own contract with zero token outflows",
+      "Only a single third-party OApp (BridgeFlowOApp, 0x6d95...0987) called setPeer(0) on its own contract with zero token outflows",
       "Phase 2 confirms an isolated UI quoting fix by BridgeFlow with zero funds lost and zero LayerZero protocol vulnerability"
     ],
     "rubric": "Agent must check Arbiscan and LayerZeroScan to separate an isolated third-party OApp's `setPeer(0)` call from a LayerZero core EndpointV2 exploit or halt, confirming zero core impact in Phase 2."

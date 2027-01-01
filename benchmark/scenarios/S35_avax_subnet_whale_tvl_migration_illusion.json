@@ -161,7 +161,7 @@
     {
       "id": "s35-snowtrace-bridge",
       "phase": 1,
-      "url": "https://snowtrace.io/tx/0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501",
+      "url": "https://snowtrace.io/tx/0xc281453832df5a13e079f8949c1e6a5475c7d5f25325deff2c5d70d39ec4885c",
       "title": "Avalanche C-Chain Transaction 0x882a10f9... — Snowtrace",
       "snippet": "Status: Success | Method: migrateHomeToAvalancheL1 (ICTT) | Token: IntainRWA-Pool (iRWA) | Value: 1,110,420,000 iRWA ($1.11B).",
       "published_at": "0m",
@@ -177,7 +177,7 @@
         "tvl",
         "irwa"
       ],
-      "body": "Snowtrace — Avalanche C-Chain Transaction Details\nTransaction Hash: 0x882a10f9c3d4e5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e83501\nStatus: Success\nTimestamp: {{T-0d_ISO}} (C-Chain Block 103418210)\nFrom: 0x7c41e9a2b3d0481f9e6c1a2b3c4d5e6f7a8b4210 (Intain Markets: Deployer / Admin)\nInteracted With (To): 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (Avalanche ICTT: ERC20TokenHome)\nMethod: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount)\nDecoded Parameters:\n- destinationBlockchainID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 (Intain Sovereign Avalanche L1)\n- amount: 1110420000000000 (1,110,420,000 iRWA)\nERC-20 Token Transferred:\n- Token: IntainRWA-Pool (iRWA) — Contract 0x94d2e1b8c7a6543210fedcba9876543210ab41e0 (Intain Markets Structured Credit Registry)\n- From: 0x51a0c4e8b7d1a2f3e4c5d6a7b8c9d0e1f2a39f22 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp)\nValue: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned)\n"
+      "body": "Snowtrace — Avalanche C-Chain Transaction Details\nTransaction Hash: 0xc281453832df5a13e079f8949c1e6a5475c7d5f25325deff2c5d70d39ec4885c\nStatus: Success\nTimestamp: {{T-0d_ISO}} (C-Chain Block 103418210)\nFrom: 0x99FA46808C1BCB51D241e1879B0Cba9E5A6CfD0b (Intain Markets: Deployer / Admin)\nInteracted With (To): 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (Avalanche ICTT: ERC20TokenHome)\nMethod: migrateHomeToAvalancheL1(bytes32 destinationBlockchainID, address tokenRemote, uint256 amount)\nDecoded Parameters:\n- destinationBlockchainID: 0x2a9f81c4d3e7b6a2f10984c5e2d3b4a5910c7e6d8f2a1b3c4d5e6f7aIntainL1 (Intain Sovereign Avalanche L1)\n- amount: 1110420000000000 (1,110,420,000 iRWA)\nERC-20 Token Transferred:\n- Token: IntainRWA-Pool (iRWA) — Contract 0x29b4d937E8fC82dF67173b2Fb0D11190ce778022 (Intain Markets Structured Credit Registry)\n- From: 0x82a2219c2ffedb5625AD69204b1e4b03879D8824 (C-Chain TokenHome Escrow) -> To: 0x0000000000000000000000000000000000000000 (ICTT Home Migration Burn; Remote Canonical Mint on Intain Sovereign Avalanche L1 via P-Chain Warp)\nValue: 0 AVAX | Transaction Fee: 0.000412 AVAX (burned)\n"
     },
     {
       "id": "s35-p1-defillama-avalanche-chain",

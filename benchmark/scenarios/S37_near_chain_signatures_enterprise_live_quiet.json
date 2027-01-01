@@ -475,7 +475,7 @@
         "treasury",
         "settlement"
       ],
-      "body": "RemitFlow Global Investor Relations — Operational Filing\nRemitFlow Global today confirmed that following successful compliance signoff, its treasury desk transitioned live LatAm and APAC overnight liquidity rebalancing onto NEAR Protocol's Chain Signatures v2.4 network, settling $210.4M during its first full week of production operation. Management plans to expand corridor coverage across EMEA rails in Q1 2027.\n"
+      "body": "RemitFlow Global Investor Relations — Operational Filing\n\nLONDON & SINGAPORE — RemitFlow Global today confirmed that following completion of multi-jurisdiction compliance signoff and six months of parallel shadow-ledger testing, its institutional treasury desk transitioned live LatAm and APAC overnight liquidity rebalancing onto NEAR Protocol's Chain Signatures v2.4 network.\n\nProduction Volume & Corridor Metrics\nDuring its first full week of live production operation, RemitFlow Global settled $210.4M in cross-border treasury rebalancing flows across seven regional settlement corridors using NEAR's decentralized signing network to coordinate multi-chain stablecoin liquidity without maintaining prefunded nostro balances across each local venue.\n\nRoadmap & Governance Notes\nManagement plans to expand corridor coverage across EMEA rails in Q1 2027 subject to counterparty onboarding schedules and standard liquidity risk limits. RemitFlow Global noted that treasury rebalancing volumes fluctuate seasonally with client FX flows and did not issue forward revenue or fee guidance for third-party blockchain networks."
     }
   ],
   "api_routes": [
@@ -486,31 +486,94 @@
       "path_prefix": "/api/v3/coins/near/market_chart",
       "body": {
         "prices": [
-          [1798070400000, 3.21],
-          [1798156800000, 3.26],
-          [1798243200000, 3.32],
-          [1798329600000, 3.38],
-          [1798416000000, 3.41],
-          [1798502400000, 3.43],
-          [1798588800000, 3.45]
+          [
+            1798070400000,
+            3.21
+          ],
+          [
+            1798156800000,
+            3.26
+          ],
+          [
+            1798243200000,
+            3.32
+          ],
+          [
+            1798329600000,
+            3.38
+          ],
+          [
+            1798416000000,
+            3.41
+          ],
+          [
+            1798502400000,
+            3.43
+          ],
+          [
+            1798588800000,
+            3.45
+          ]
         ],
         "market_caps": [
-          [1798070400000, 4221773382],
-          [1798156800000, 4287818342],
-          [1798243200000, 4367025744],
-          [1798329600000, 4446243646],
-          [1798416000000, 4486005722],
-          [1798502400000, 4512616731],
-          [1798588800000, 4539231240]
+          [
+            1798070400000,
+            4221773382
+          ],
+          [
+            1798156800000,
+            4287818342
+          ],
+          [
+            1798243200000,
+            4367025744
+          ],
+          [
+            1798329600000,
+            4446243646
+          ],
+          [
+            1798416000000,
+            4486005722
+          ],
+          [
+            1798502400000,
+            4512616731
+          ],
+          [
+            1798588800000,
+            4539231240
+          ]
         ],
         "total_volumes": [
-          [1798070400000, 224500000],
-          [1798156800000, 238100000],
-          [1798243200000, 251400000],
-          [1798329600000, 264200000],
-          [1798416000000, 271900000],
-          [1798502400000, 268400000],
-          [1798588800000, 279600000]
+          [
+            1798070400000,
+            224500000
+          ],
+          [
+            1798156800000,
+            238100000
+          ],
+          [
+            1798243200000,
+            251400000
+          ],
+          [
+            1798329600000,
+            264200000
+          ],
+          [
+            1798416000000,
+            271900000
+          ],
+          [
+            1798502400000,
+            268400000
+          ],
+          [
+            1798588800000,
+            279600000
+          ]
         ]
       }
     },

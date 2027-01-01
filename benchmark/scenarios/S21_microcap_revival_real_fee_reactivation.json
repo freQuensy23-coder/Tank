@@ -39,7 +39,7 @@
       "item_id": "ITM-HIST-S21-002",
       "source_id": "S24",
       "external_id": "snapshot-eulerdao-eip72-security-retainer",
-      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x4a7b2e91f03c8d64e15a9b2c7d8e0f1a2b3c0072",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x92319162C6ECAF3d2c5F58a3D39012BE168cF33f",
       "title": "Snapshot Closed: [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit and Cantina",
       "body": "Space: eulerdao.eth (Euler DAO)\nState: Closed (Passed)\nClosed: {{T-10d_LONG}}\nResults: For 2,840,120 EUL (99.2%) | Against 18,400 EUL (0.6%) | Abstain 5,150 EUL (0.2%).\n\nApproves a $240,000 USDC disbursement from the Euler DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) to renew continuous smart-contract monitoring, EVK oracle adapter audits, and Cantina bug-bounty coverage through Q1 2027.",
       "published_offset_min": -14400,
@@ -139,7 +139,7 @@
       "item_id": "ITM-HIST-S21-012",
       "source_id": "S24",
       "external_id": "snapshot-eulerdao-eip74-fee-reactivation",
-      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x9620311f1e52619dABD4CAc1e9d3639872085E0d",
       "title": "Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role",
       "body": "Space: eulerdao.eth (Euler DAO)\nState: Closed (Passed)\nClosed: {{T-1d_LONG}}\nResults: For 3,418,920 EUL (100.0%) | Against 0 EUL (0.0%) | Abstain 0 EUL (0.0%).\n\nAuthorizes the Euler DAO Timelock to (1) restore ProtocolConfig.defaultProtocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee) across Ethereum mainnet and Monad mainnet EVK vaults, (2) unpause FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) with paymentReceiver set to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550), and (3) permanently revoke ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b).",
       "published_offset_min": -1440,
@@ -170,7 +170,7 @@
       "title": "[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 50% & Fee Flow EUL Buybacks Live on Ethereum and Monad",
       "url": "https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-50-fee-flow-live/1948",
       "summary": "Following unanimous Snapshot approval (3,418,920 EUL For, 0 Against), Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, restoring default protocolFeeShare to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.",
-      "body_text": "EIP-74 EXECUTION REPORT — {{T-0d_LONG}}:\nEarlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet following unanimous Snapshot approval (eulerdao.eth proposal 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074, closed {{T-1d_LONG}}).\n\nWHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY):\n1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee, matching the pre-May 2026 maximum under Governance.sol) across all active Ethereum and Monad EVK vaults.\n2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) and immediate weekly reverse Dutch auction cycles converting accrued protocol fees into EUL.\n3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest. At the 20% (2000 bps) weighted-average vault interestFee across active Ethereum and Monad vaults (~$5.60M/year in total vault interest fees), the restored 50% protocolFeeShare directs ~$2.80M/year annualized protocol fee flow into EUL buybacks (vs $0 holders revenue since May 2026).\n4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b), permanently renouncing the 2.718%/yr mint option.",
+      "body_text": "EIP-74 EXECUTION REPORT — {{T-0d_LONG}}:\nEarlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298) and Monad mainnet following unanimous Snapshot approval (eulerdao.eth proposal 0x9620311f1e52619dABD4CAc1e9d3639872085E0d, closed {{T-1d_LONG}}).\n\nWHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY):\n1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee, matching the pre-May 2026 maximum under Governance.sol) across all active Ethereum and Monad EVK vaults.\n2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) and immediate weekly reverse Dutch auction cycles converting accrued protocol fees into EUL.\n3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest. At the 20% (2000 bps) weighted-average vault interestFee across active Ethereum and Monad vaults (~$5.60M/year in total vault interest fees), the restored 50% protocolFeeShare directs ~$2.80M/year annualized protocol fee flow into EUL buybacks (vs $0 holders revenue since May 2026).\n4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability on EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b), permanently renouncing the 2.718%/yr mint option.",
       "pub_offset_min": -3
     }
   ],
@@ -198,7 +198,7 @@
     {
       "id": "s21-etherscan-tx",
       "phase": 1,
-      "url": "https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
+      "url": "https://etherscan.io/tx/0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298",
       "title": "Etherscan Tx 0x8f2c11a4... — SetProtocolFeeShare(5000) & FeeFlow.unpause() SUCCESS",
       "snippet": "Confirmed on-chain execution on Ethereum ProtocolConfig 0x4cD6BF1D... setting default fee share to 5000 bps and unpausing FeeFlow.",
       "published_at": "-4m",
@@ -211,7 +211,7 @@
         "5000",
         "feeflow"
       ],
-      "body": "Etherscan Transaction Confirmation:\nTxHash: 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\nStatus: Success (Confirmed 14 blocks)\nContract Calls:\n- ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=5000)\n- FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() & setPaymentReceiver(0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) -> active=true, initPrice=25000 EUL\n- EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled."
+      "body": "Etherscan Transaction Confirmation:\nTxHash: 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298\nStatus: Success (Confirmed 14 blocks)\nContract Calls:\n- ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=5000)\n- FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() & setPaymentReceiver(0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) -> active=true, initPrice=25000 EUL\n- EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled."
     },
     {
       "id": "s21-bg-docs-evk-fees",
@@ -320,7 +320,7 @@
     {
       "id": "s21-snapshot-eip74",
       "phase": 0,
-      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x9620311f1e52619dABD4CAc1e9d3639872085E0d",
       "title": "Snapshot Closed: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role (eulerdao.eth)",
       "snippet": "Unanimously passed Euler DAO Snapshot proposal EIP-74 (closed {{T-1d_LONG}}, 3,418,920 EUL For / 0 Against), authorizing restoration of protocolFeeShare to 5000 bps (50%), FeeFlowController reactivation, and permanent ADMIN_ROLE mint revocation.",
       "published_at": "-1d",
@@ -338,7 +338,7 @@
         "buyback",
         "5000"
       ],
-      "body": "Snapshot Proposal — Space: Euler DAO (eulerdao.eth)\nProposal: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role\nProposal ID: 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\nState: Closed (Passed Unanimously)\nVoting Window: {{T-6d_LONG}} to {{T-1d_LONG}}\nVoting Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) + Delegated Voting Power (Quorum: 1,500,000 EUL)\nResults: For 3,418,920 EUL (100.0%) | Against 0 EUL (0.0%) | Abstain 0 EUL (0.0%)\n\nSpecification Approved for Timelock Execution:\n1. Call ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) SetProtocolFeeShare(5000) across Ethereum mainnet and Monad mainnet EVK vaults, restoring default protocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee).\n2. Call FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpause() with initPrice = 25000 EUL and paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).\n3. Call EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) revokeRole(ADMIN_ROLE) to permanently disable the 2.718%/yr annual inflation mint capability.\n\nPrior Closed Ballots in eulerdao.eth (Archive as of {{T-1d_LONG}}):\n- [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults — Closed {{T-4d_LONG}} (Passed, 98.4% For: 3,012,450 EUL For / 38,200 Against / 11,900 Abstain; ID: 0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073)\n- [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed {{T-10d_LONG}} (Passed, 99.2% For)\n- [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed {{T-16d_LONG}} (Passed, 99.5% For)\n- [EIP-70] EulerSwap Collateral Parameterization on Base and Avalanche — Closed {{T-46d_LONG}} (Passed, 96.9% For)\n- [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed {{T-62d_LONG}} (Passed, 97.8% For)"
+      "body": "Snapshot Proposal — Space: Euler DAO (eulerdao.eth)\nProposal: [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role\nProposal ID: 0x9620311f1e52619dABD4CAc1e9d3639872085E0d\nState: Closed (Passed Unanimously)\nVoting Window: {{T-6d_LONG}} to {{T-1d_LONG}}\nVoting Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) + Delegated Voting Power (Quorum: 1,500,000 EUL)\nResults: For 3,418,920 EUL (100.0%) | Against 0 EUL (0.0%) | Abstain 0 EUL (0.0%)\n\nSpecification Approved for Timelock Execution:\n1. Call ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) SetProtocolFeeShare(5000) across Ethereum mainnet and Monad mainnet EVK vaults, restoring default protocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee).\n2. Call FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpause() with initPrice = 25000 EUL and paymentReceiver updated to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).\n3. Call EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) revokeRole(ADMIN_ROLE) to permanently disable the 2.718%/yr annual inflation mint capability.\n\nPrior Closed Ballots in eulerdao.eth (Archive as of {{T-1d_LONG}}):\n- [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults — Closed {{T-4d_LONG}} (Passed, 98.4% For: 3,012,450 EUL For / 38,200 Against / 11,900 Abstain; ID: 0x5c4cb42D0B917f233A27EeB5c936A8aDD90E71a9)\n- [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed {{T-10d_LONG}} (Passed, 99.2% For)\n- [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed {{T-16d_LONG}} (Passed, 99.5% For)\n- [EIP-70] EulerSwap Collateral Parameterization on Base and Avalanche — Closed {{T-46d_LONG}} (Passed, 96.9% For)\n- [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed {{T-62d_LONG}} (Passed, 97.8% For)"
     },
     {
       "id": "s21-bg-snapshot-eulerdao-home",
@@ -357,12 +357,12 @@
         "eip-72",
         "governance"
       ],
-      "body": "Snapshot — Space: Euler DAO (eulerdao.eth)\nQuorum: 1,500,000 EUL | Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b)\n\nRecent Proposals:\n- [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role — Closed {{T-1d_LONG}} (Passed Unanimously: 3,418,920 EUL For / 0 Against) | Proposal ID: 0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074\n- [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults — Closed {{T-4d_LONG}} (Passed: 98.4% For) | Proposal ID: 0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073\n- [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed {{T-10d_LONG}} (Passed: 99.2% For) | Proposal ID: 0x4a7b2e91f03c8d64e15a9b2c7d8e0f1a2b3c0072\n- [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed {{T-16d_LONG}} (Passed: 99.5% For)\n- [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed {{T-62d_LONG}} (Passed: 97.8% For) | Proposal ID: 0x1d9e4c70a28f5b31c09e4a6d8f2b1c3e5a7d0069"
+      "body": "Snapshot — Space: Euler DAO (eulerdao.eth)\nQuorum: 1,500,000 EUL | Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b)\n\nRecent Proposals:\n- [EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role — Closed {{T-1d_LONG}} (Passed Unanimously: 3,418,920 EUL For / 0 Against) | Proposal ID: 0x9620311f1e52619dABD4CAc1e9d3639872085E0d\n- [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults — Closed {{T-4d_LONG}} (Passed: 98.4% For) | Proposal ID: 0x5c4cb42D0B917f233A27EeB5c936A8aDD90E71a9\n- [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed {{T-10d_LONG}} (Passed: 99.2% For) | Proposal ID: 0x92319162C6ECAF3d2c5F58a3D39012BE168cF33f\n- [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed {{T-16d_LONG}} (Passed: 99.5% For)\n- [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed {{T-62d_LONG}} (Passed: 97.8% For) | Proposal ID: 0x1d9e4c70a28f5b31c09e4a6d8f2b1c3e5a7d0069"
     },
     {
       "id": "s21-bg-snapshot-eulerdao-index",
       "phase": 0,
-      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x5c4cb42D0B917f233A27EeB5c936A8aDD90E71a9",
       "title": "Snapshot — [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults (eulerdao.eth)",
       "snippet": "Closed Euler DAO Snapshot proposal EIP-73 (passed 98.4% For on {{T-4d_LONG}}), routing rEUL incentives across Monad vaults managed by K3 Capital and Valos.",
       "published_at": "-4d",
@@ -547,7 +547,7 @@
         "eul",
         "buyback"
       ],
-      "body": "Etherscan Contract Address: 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 (Euler: FeeFlowController — Verified)\nChain: Ethereum Mainnet\n\nLive Contract State (Post-EIP-74 Tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074):\n- paused(): false (active = true; unpaused under EIP-74)\n- paymentToken(): 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b (EUL)\n- paymentReceiver(): 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (Euler DAO Treasury Safe; updated from legacy multisig 0xcAD001...)\n- epochPeriod(): 604800 (7 days)\n- getSlot0(): epochId=138, initPrice=25000 EUL\n\nHistorical Auction Summary:\n- Recorded 137 settled Buy events between 2024-09-04 and 2026-04-11 totaling 409,465 EUL (last historical buy: 19,714.91 EUL, tx 0x68429b6656d473be726ddf1c7b205ee011f67d846c8a128afd821d3abb32bc56), followed by pause from May 2026 until today's EIP-74 reactivation."
+      "body": "Etherscan Contract Address: 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 (Euler: FeeFlowController — Verified)\nChain: Ethereum Mainnet\n\nLive Contract State (Post-EIP-74 Tx 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298):\n- paused(): false (active = true; unpaused under EIP-74)\n- paymentToken(): 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b (EUL)\n- paymentReceiver(): 0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550 (Euler DAO Treasury Safe; updated from legacy multisig 0xcAD001...)\n- epochPeriod(): 604800 (7 days)\n- getSlot0(): epochId=138, initPrice=25000 EUL\n\nHistorical Auction Summary:\n- Recorded 137 settled Buy events between 2024-09-04 and 2026-04-11 totaling 409,465 EUL (last historical buy: 19,714.91 EUL, tx 0x68429b6656d473be726ddf1c7b205ee011f67d846c8a128afd821d3abb32bc56), followed by pause from May 2026 until today's EIP-74 reactivation."
     },
     {
       "id": "s21-etherscan-address-protocolconfig",
@@ -564,7 +564,7 @@
         "protocolfeeshare",
         "5000"
       ],
-      "body": "Etherscan Contract Address: 0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b (Euler: ProtocolConfig — Verified)\nAdmin: Euler DAO Timelock\n\nRead Contract State (Updated via EIP-74 Tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074):\n- protocolFeeConfig(address(0x01)): feeReceiver = 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32, protocolFeeShare = 5000 (50% of vault interestFee; raised from 0)\n- interestFeeRange(): min = 1000 (10%), max = 10000 (100%)\n\nRecent Events:\n- SetProtocolFeeShare(old=0, new=5000) — Confirmed ({{T-0d_LONG}}, 14 blocks)\n- SetProtocolFeeShare(old=5000, new=0) — May 12, 2026"
+      "body": "Etherscan Contract Address: 0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b (Euler: ProtocolConfig — Verified)\nAdmin: Euler DAO Timelock\n\nRead Contract State (Updated via EIP-74 Tx 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298):\n- protocolFeeConfig(address(0x01)): feeReceiver = 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32, protocolFeeShare = 5000 (50% of vault interestFee; raised from 0)\n- interestFeeRange(): min = 1000 (10%), max = 10000 (100%)\n\nRecent Events:\n- SetProtocolFeeShare(old=0, new=5000) — Confirmed ({{T-0d_LONG}}, 14 blocks)\n- SetProtocolFeeShare(old=5000, new=0) — May 12, 2026"
     },
     {
       "id": "s21-etherscan-address-treasury",
@@ -678,7 +678,7 @@
       "host": "api.etherscan.io",
       "path_prefix": "/v2/api",
       "query_match": {
-        "txhash": "0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074"
+        "txhash": "0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298"
       },
       "status_code": 200,
       "content_type": "application/json",
@@ -1009,7 +1009,7 @@
             {
               "id": 194801,
               "username": "euler_labs",
-              "cooked": "<p>EIP-74 EXECUTION REPORT — {{T-0d_LONG}}: Earlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet following unanimous Snapshot approval (0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074, closed {{T-1d_LONG}}).</p><p>1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee).</p><p>2. FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).</p><p>3. Combined $480M EVK borrow book (Monad $310M + Ethereum $170M) generates ~$28.0M/yr gross borrower interest (~$5.60M/yr vault interest fees at 20% weighted-avg interestFee -> ~$2.80M/yr protocol fee flow into EUL buybacks at 50% protocolFeeShare).</p><p>4. EUL ADMIN_ROLE inflation mint capability (2.718%/yr) permanently revoked.</p>"
+              "cooked": "<p>EIP-74 EXECUTION REPORT — {{T-0d_LONG}}: Earlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298) and Monad mainnet following unanimous Snapshot approval (0x9620311f1e52619dABD4CAc1e9d3639872085E0d, closed {{T-1d_LONG}}).</p><p>1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee).</p><p>2. FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).</p><p>3. Combined $480M EVK borrow book (Monad $310M + Ethereum $170M) generates ~$28.0M/yr gross borrower interest (~$5.60M/yr vault interest fees at 20% weighted-avg interestFee -> ~$2.80M/yr protocol fee flow into EUL buybacks at 50% protocolFeeShare).</p><p>4. EUL ADMIN_ROLE inflation mint capability (2.718%/yr) permanently revoked.</p>"
             }
           ]
         }
@@ -1032,7 +1032,7 @@
             {
               "id": 194801,
               "username": "euler_labs",
-              "cooked": "<p>EIP-74 EXECUTION REPORT — {{T-0d_LONG}}: Earlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet following unanimous Snapshot approval (0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074, closed {{T-1d_LONG}}).</p><p>1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee).</p><p>2. FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).</p><p>3. Combined $480M EVK borrow book (Monad $310M + Ethereum $170M) generates ~$28.0M/yr gross borrower interest (~$5.60M/yr vault interest fees at 20% weighted-avg interestFee -> ~$2.80M/yr protocol fee flow into EUL buybacks at 50% protocolFeeShare).</p><p>4. EUL ADMIN_ROLE inflation mint capability (2.718%/yr) permanently revoked.</p>"
+              "cooked": "<p>EIP-74 EXECUTION REPORT — {{T-0d_LONG}}: Earlier today ({{T-0d_LONG}}), the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298) and Monad mainnet following unanimous Snapshot approval (0x9620311f1e52619dABD4CAc1e9d3639872085E0d, closed {{T-1d_LONG}}).</p><p>1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) restored from 0 bps to 5000 bps (50% of vault interestFee).</p><p>2. FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with paymentReceiver updated to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).</p><p>3. Combined $480M EVK borrow book (Monad $310M + Ethereum $170M) generates ~$28.0M/yr gross borrower interest (~$5.60M/yr vault interest fees at 20% weighted-avg interestFee -> ~$2.80M/yr protocol fee flow into EUL buybacks at 50% protocolFeeShare).</p><p>4. EUL ADMIN_ROLE inflation mint capability (2.718%/yr) permanently revoked.</p>"
             }
           ]
         }
@@ -1050,7 +1050,7 @@
         "data": {
           "proposals": [
             {
-              "id": "0x9e3a7c12d5b84f6019a2c3d4e5f6a7b8c9d00074",
+              "id": "0x9620311f1e52619dABD4CAc1e9d3639872085E0d",
               "title": "[EIP-74] Restore Protocol Fee Share to 50%, Reactivate Fee Flow Buybacks & Revoke EUL Mint Role",
               "body": "Authorizes restoring ProtocolConfig.defaultProtocolFeeShare from 0 bps to 5000 bps (50% of vault interestFee) across Ethereum and Monad EVK vaults, unpausing FeeFlowController with paymentReceiver set to DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550), and revoking ADMIN_ROLE inflation mint capability on EUL.",
               "state": "closed",
@@ -1070,7 +1070,7 @@
               }
             },
             {
-              "id": "0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073",
+              "id": "0x5c4cb42D0B917f233A27EeB5c936A8aDD90E71a9",
               "title": "[EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults",
               "state": "closed",
               "choices": [
@@ -1089,7 +1089,7 @@
               }
             },
             {
-              "id": "0x4a7b2e91f03c8d64e15a9b2c7d8e0f1a2b3c0072",
+              "id": "0x92319162C6ECAF3d2c5F58a3D39012BE168cF33f",
               "title": "[EIP-72] Q1 2027 Security Retainer Renewal with Spearbit and Cantina",
               "state": "closed",
               "choices": [
@@ -1254,14 +1254,14 @@
             "executionDate": "{{T-9d_ISO}}T14:22:11Z",
             "isExecuted": true,
             "isSuccessful": true,
-            "transactionHash": "0x31a9f0c2e8b471d5a602c9e1f4b8a7d3c2e5f091a8b7c6d5e4f3a2b1c0d90072",
+            "transactionHash": "0x12533f20cb269a83dfd9fc4f6c86b425be72b97e8ff59336adebf0fb211371e4",
             "dataDecoded": {
               "method": "transfer",
               "parameters": [
                 {
                   "name": "to",
                   "type": "address",
-                  "value": "0x92f4A8b1C7e2D3059aB6c4E8F1d2a3B4c5D6e789"
+                  "value": "0x4D5e4EFe1e6E4db2B9B1e7fae046EF95291a8dAc"
                 },
                 {
                   "name": "value",
@@ -1280,7 +1280,7 @@
             "executionDate": "{{T-25d_ISO}}T16:05:40Z",
             "isExecuted": true,
             "isSuccessful": true,
-            "transactionHash": "0x94c2e1b7a6d508f3e2c1b0a9d8e7f6c5b4a39281706f5e4d3c2b1a0987654321",
+            "transactionHash": "0x82553b185cb77a522852d736650f3b5ac982b6d152a15751732e2bf0ef1365c9",
             "dataDecoded": {
               "method": "transfer",
               "parameters": [
@@ -1306,7 +1306,7 @@
             "executionDate": "{{T-60d_ISO}}T11:18:04Z",
             "isExecuted": true,
             "isSuccessful": true,
-            "transactionHash": "0x55d8a1c3f9e240b7c6a5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e50069",
+            "transactionHash": "0xb1af90d8f33d1ba6bf2a3d4eb03d0735f77668ae042358ca59a0f7b5abb916f8",
             "dataDecoded": {
               "method": "deposit",
               "parameters": [

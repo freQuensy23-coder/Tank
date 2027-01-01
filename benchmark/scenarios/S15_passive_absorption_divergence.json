@@ -151,10 +151,10 @@
   "x_posts": [
     {
       "phase": 1,
-      "id": "2004100000000001501",
+      "id": "2138681560790961144",
       "author": "NEARProtocol",
       "text": "Official: CoreWeave has integrated NEAR Intents & Chain Signatures live in production for autonomous GPU compute settlement across its AI cloud clusters — settling compute metering natively on NEAR mainnet with NEAR gas fees. https://near.org/blog/coreweave-near-intents-live",
-      "url": "https://x.com/NEARProtocol/status/2004100000000001501",
+      "url": "https://x.com/NEARProtocol/status/2138681560790961144",
       "pub_offset_min": -3
     }
   ],
@@ -175,7 +175,7 @@
         "live",
         "settlement"
       ],
-      "body": "Joint Announcement — CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters. Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures, paying NEAR protocol gas (70% burned) and routing solver settlement fees on NEAR mainnet. CoreWeave confirmed the integration on its developer portal simultaneously."
+      "body": "Joint Announcement — CoreWeave & NEAR Foundation\n\nCoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters, enabling autonomous software agents and enterprise workloads to settle metered GPU compute usage directly on-chain without traditional prepaid card or wire billing overhead.\n\nHow Agent Settlement Works\nEnterprise AI agents and developer pipelines calling CoreWeave's inference endpoints can authorize cross-chain settlement requests through NEAR Intents and NEAR Chain Signatures. Metering receipts issued by CoreWeave's billing layer are verified and settled on NEAR mainnet, where transactions pay standard NEAR protocol gas (70% burned, 30% allocated to contract fee rebates) and route solver settlement fees across liquidity providers.\n\nProduction Rollout\nCoreWeave confirmed the integration simultaneously on its developer portal and engineering blog, making the NEAR Intents payment rail available as an optional settlement method for eligible API tenants alongside existing USD invoicing. Documentation covering intent schemas, solver verification endpoints, and metering reconciliation is published in both the NEAR Chain Abstraction docs and CoreWeave's billing reference."
     },
     {
       "id": "s15-coreweave-confirm",
@@ -192,12 +192,12 @@
         "live",
         "billing"
       ],
-      "body": "CoreWeave Engineering Blog: Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures."
+      "body": "CoreWeave Engineering Blog — Infrastructure & Billing\n\nStarting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.\n\nMotivation & Architecture\nAs autonomous AI workloads increasingly invoke bursty inference APIs across distributed runtimes, engineering teams have requested programmatic, usage-metered payment rails that do not rely on manual invoice reconciliation or static corporate credit cards. Our new billing adapter integrates with NEAR Intents so qualified API clients can attach signed settlement payloads to metered token-usage batches.\n\nAvailability & Operations\nThe option is live in production today across supported CoreWeave inference clusters and operates alongside existing enterprise USD billing contracts. Customers continue to receive standard usage telemetry and per-request latency SLAs through the CoreWeave developer console, with settlement telemetry logged in the billing dashboard. Full configuration guides and webhook payload schemas are available in our Inference Metering documentation."
     },
     {
-      "id": "corrob-x-2004100000000001502",
+      "id": "corrob-x-2138681456556380473",
       "phase": 1,
-      "url": "https://x.com/ilblackdragon/status/2004100000000001502",
+      "url": "https://x.com/ilblackdragon/status/2138681456556380473",
       "title": "@ilblackdragon on X: CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and set",
       "snippet": "CoreWeave x NEAR Intents is LIVE today. Autonomous AI workloads can now meter and settle GPU cluster usage directly via NEAR Chain Signatures.",
       "published_at": "-2m",

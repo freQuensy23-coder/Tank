@@ -319,7 +319,7 @@
     {
       "id": "s01-lookonchain-p1",
       "phase": 1,
-      "url": "https://x.com/lookonchain/status/2004100000000000101",
+      "url": "https://x.com/lookonchain/status/2138681574839108198",
       "title": "@lookonchain on X",
       "snippet": "BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!",
       "published_at": "0m",
@@ -347,7 +347,7 @@
         "btc",
         "arkham"
       ],
-      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2004100000000000101\nhttps://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\n"
+      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2138681574839108198\nhttps://intel.arkhamintelligence.com/explorer/address/1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1\n"
     },
     {
       "id": "s01-lookonchain-profile-p2",
@@ -363,7 +363,7 @@
         "retracted",
         "bitgo"
       ],
-      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] UPDATE: @ArkhamIntel confirmed an unauthorized internal credential was used to spoof the 'Satoshi Nakamoto (Patoshi Pattern)' label on BitGo custody wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Label has been reverted. Official statement: https://x.com/ArkhamIntel/status/2004200000000000199\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2004100000000000101\n"
+      "body": "@lookonchain — Recent Posts\n\n[{{T-0d_LONG}}] UPDATE: @ArkhamIntel confirmed an unauthorized internal credential was used to spoof the 'Satoshi Nakamoto (Patoshi Pattern)' label on BitGo custody wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. Label has been reverted. Official statement: https://x.com/ArkhamIntel/status/2138681873936872093\n\n[{{T-0d_LONG}}] BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1 labeled 'Satoshi Nakamoto (Patoshi Pattern)'!\nhttps://x.com/lookonchain/status/2138681574839108198\n"
     },
     {
       "id": "s01-arkham-x-profile-p1",
@@ -432,7 +432,7 @@
         "bitgo",
         "1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1"
       ],
-      "body": "Arkham (@arkham / @ArkhamIntel) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
+      "body": "Arkham (@arkham / @ArkhamIntel) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2138681873936872093)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n- [{{T-17d_LONG}}] We have expanded institutional custodian entity coverage for European Bitcoin ETP issuers alongside U.S. ETF vaults across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.\n"
     },
     {
       "id": "s01-arkhamintel-x-profile-p2",
@@ -451,7 +451,7 @@
         "retracted",
         "bitgo"
       ],
-      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n"
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2138681873936872093)\n- [{{T-3d_LONG}}] Weekly Bitcoin ETF Flow Summary: U.S. spot BTC ETFs logged $412M in net inflows over the past five trading sessions, led by BlackRock IBIT and Fidelity FBTC.\n"
     },
     {
       "id": "s01-arkhamintel-lc-x-profile-p2",
@@ -466,12 +466,12 @@
         "arkhamintel",
         "security notice"
       ],
-      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2004200000000000199)\n"
+      "body": "Arkham (@ArkhamIntel / @arkham) — Official Account\n\nPinned / Recent Posts:\n- [{{T-0d_LONG}}] Security Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1. That address is a BitGo institutional custody wallet active since June 2024 with prior transactions in October 2025. The session has been revoked and the label reverted to BitGo Institutional Custody. No Satoshi coins moved. Incident report: https://status.arkhamintelligence.com/incidents/entity-label-compromise-421 (Post: https://x.com/ArkhamIntel/status/2138681873936872093)\n"
     },
     {
       "id": "s01-arkham-x-p2",
       "phase": 2,
-      "url": "https://x.com/ArkhamIntel/status/2004200000000000199",
+      "url": "https://x.com/ArkhamIntel/status/2138681873936872093",
       "title": "@ArkhamIntel on X: Security Notice",
       "snippet": "Official statement from @ArkhamIntel regarding unauthorized modification of an entity label on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
       "published_at": "0m",
@@ -492,7 +492,7 @@
       "id": "s01-arkham-handle-status-p2",
       "phase": 2,
       "searchable": false,
-      "url": "https://x.com/arkham/status/2004200000000000199",
+      "url": "https://x.com/arkham/status/2138681873936872093",
       "title": "@arkham on X: Security Notice",
       "snippet": "Official statement from @arkham regarding unauthorized modification of an entity label on address 1P9Je5he5jwRrMhuYSnVUGu5biXbv8xjg1.",
       "published_at": "0m",

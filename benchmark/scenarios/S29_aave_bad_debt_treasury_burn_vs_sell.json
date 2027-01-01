@@ -96,7 +96,7 @@
       "item_id": "ITM-HIST-S29-007",
       "source_id": "S29",
       "external_id": "x-aave-gho-supply-245m-umbrella-s29-007",
-      "url": "https://x.com/aave/status/2001800000000029007",
+      "url": "https://x.com/aave/status/2144117138339119751",
       "title": "@aave: GHO circulating supply surpasses 245M as cross-chain facilitators expand on Arbitrum and Base",
       "body": "@aave posted on X ({{T-40d_LONG}}): GHO circulating supply crossed 245 million across Ethereum, Arbitrum, and Base with secondary market peg stability holding within 12 bps of $1.00. Umbrella staking pools for stkwaUSDC, stkwaUSDT, stkwaWETH, and stkGHO hold roughly $130M in combined deposits under the upgraded Aavenomics backstop architecture.",
       "published_offset_min": -57600,
@@ -185,7 +185,7 @@
     {
       "id": "s29-etherscan-exec",
       "phase": 1,
-      "url": "https://etherscan.io/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "url": "https://etherscan.io/tx/0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909",
       "title": "Ethereum Transaction 0x565a9c12... — Etherscan",
       "snippet": "Block 26,745,210 | Status: Success | Method: ExecuteProposal(565) | To: Aave Governance V3.",
       "published_at": "0m",
@@ -197,7 +197,7 @@
         "weth",
         "deficit"
       ],
-      "body": "Etherscan — Transaction Details\nTransaction Hash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 26745210 | Timestamp: {{T-0d_LONG}}\nFrom: 0xD3a91c...48B2 (Short Executor)\nInteracted With (To): 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave: Governance V3)\nMethod: executeProposal(uint256 proposalId=565)\nValue: 0 ETH\n\nERC-20 Tokens Transferred (1):\n- From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave: Collector V2) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave: Pool V3) For 39,639.00 aEthWETH\n\nEvent Logs (2):\n- DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0)\n- ProposalExecuted(proposalId=565)\n"
+      "body": "Etherscan — Transaction Details\nTransaction Hash: 0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909\nStatus: Success | Block: 26745210 | Timestamp: {{T-0d_LONG}}\nFrom: 0xD3a91c...48B2 (Short Executor)\nInteracted With (To): 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave: Governance V3)\nMethod: executeProposal(uint256 proposalId=565)\nValue: 0 ETH\n\nERC-20 Tokens Transferred (1):\n- From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave: Collector V2) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave: Pool V3) For 39,639.00 aEthWETH\n\nEvent Logs (2):\n- DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0)\n- ProposalExecuted(proposalId=565)\n"
     },
     {
       "id": "s29-fud-decoy",
@@ -214,7 +214,7 @@
         "selloff",
         "bailout"
       ],
-      "body": "AAVE tumbled nearly 8% after social alerts highlighted a $123 million outflow from Aave's treasury to plug bad debt on Ethereum V3. Several leveraged accounts dumped AAVE perpetuals fearing dilution or reduced future buybacks as the DAO absorbs the nine-figure hit.\n"
+      "body": "CryptoSlate — DeFi Markets\n\nAAVE tumbled nearly 8% on Wednesday after automated on-chain alert bots highlighted a $123 million outflow from Aave's treasury contracts to cover bad debt accrued on Ethereum V3 markets.\n\nSeveral leveraged trading accounts aggressively sold AAVE perpetuals following the alert, raising concerns across crypto social media about potential DAO dilution, treasury depletion, or a slowdown in future buyback capacity as governance absorbs the nine-figure accounting hit.\n\nTrading desks noted heavy volatility across Binance and OKX order books during the initial selloff window as market participants digested the treasury movement and waited for formal follow-up commentary from Aave risk service providers and DAO contributors."
     },
     {
       "id": "s29-app-aave-gov-565",
@@ -233,7 +233,7 @@
         "collector",
         "deficit"
       ],
-      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH (from pre-execution balance of 48,210 aEthWETH) to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Scheduled partner recovery inflows of 8,400 WETH from DeFi United settlement escrow replenish Collector reserves over Q1 2027.\n\nTreasury Source & Post-Execution State:\nFunded solely from Collector aEthWETH reserves (no AAVE issuance, Ecosystem Reserve AAVE allocation, or Safety Module slashing). Remaining Collector balances: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
+      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH (from pre-execution balance of 48,210 aEthWETH) to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Scheduled partner recovery inflows of 8,400 WETH from DeFi United settlement escrow replenish Collector reserves over Q1 2027.\n\nTreasury Source & Post-Execution State:\nFunded solely from Collector aEthWETH reserves (no AAVE issuance, Ecosystem Reserve AAVE allocation, or Safety Module slashing). Remaining Collector balances: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
     },
     {
       "id": "s29-app-aave-gov-565-query",
@@ -251,25 +251,25 @@
         "weth",
         "deficit"
       ],
-      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n\nTreasury Source: Collector aEthWETH only (no AAVE issuance, Ecosystem Reserve sales, or Safety Module slashing). Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
+      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n\nTreasury Source: Collector aEthWETH only (no AAVE issuance, Ecosystem Reserve sales, or Safety Module slashing). Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
     },
     {
       "id": "s29-blockscout-exec",
       "phase": 1,
       "searchable": false,
-      "url": "https://blockscout.com/eth/mainnet/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "url": "https://blockscout.com/eth/mainnet/tx/0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909",
       "title": "Ethereum Mainnet Transaction 0x565a9c12... — Blockscout",
       "snippet": "Block 26,745,210 | Success | executeProposal(565) on Aave Governance V3 | 39,639.00 aEthWETH transferred from Collector to V3 Pool.",
       "published_at": "0m",
       "keywords": [
         "blockscout",
-        "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+        "0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909",
         "aave",
         "565",
         "weth",
         "deficit"
       ],
-      "body": "Blockscout Ethereum Mainnet — Transaction Details\nTransaction Hash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 26,745,210 | Timestamp: {{T-0d_LONG}}\nTo: 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave Governance V3)\nMethod: executeProposal(uint256 proposalId = 565)\nValue: 0 ETH | Internal Value Transfers: 0\n\nERC-20 Token Transfers (1):\n- 39,639.00 aEthWETH From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave Collector) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave V3 Pool)\n\nDecoded Event Logs:\n- DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0)\n- ProposalExecuted(proposalId=565)"
+      "body": "Blockscout Ethereum Mainnet — Transaction Details\nTransaction Hash: 0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909\nStatus: Success | Block: 26,745,210 | Timestamp: {{T-0d_LONG}}\nTo: 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave Governance V3)\nMethod: executeProposal(uint256 proposalId = 565)\nValue: 0 ETH | Internal Value Transfers: 0\n\nERC-20 Token Transfers (1):\n- 39,639.00 aEthWETH From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave Collector) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave V3 Pool)\n\nDecoded Event Logs:\n- DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0)\n- ProposalExecuted(proposalId=565)"
     },
     {
       "id": "s29-bg-aave-docs-umbrella",
@@ -600,7 +600,7 @@
         "aave",
         "565"
       ],
-      "body": "Etherscan — Block #26745210\nTimestamp: {{T-0d_LONG}} | Status: Finalized\nTransactions: 142 transactions (including `0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565`: Aave Governance V3 `executeProposal(565)`)\nGas Used: 18,412,900 (61.38%) | Gas Limit: 30,000,000 | Base Fee Per Gas: 0.42 Gwei\n"
+      "body": "Etherscan — Block #26745210\nTimestamp: {{T-0d_LONG}} | Status: Finalized\nTransactions: 142 transactions (including `0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909`: Aave Governance V3 `executeProposal(565)`)\nGas Used: 18,412,900 (61.38%) | Gas Limit: 30,000,000 | Base Fee Per Gas: 0.42 Gwei\n"
     }
   ],
   "api_routes": [
@@ -608,15 +608,15 @@
       "id": "s29-api-blockchair-tx-565",
       "phase": 1,
       "host": "api.blockchair.com",
-      "path_prefix": "/ethereum/dashboards/transaction/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "path_prefix": "/ethereum/dashboards/transaction/0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909",
       "status_code": 200,
       "content_type": "application/json",
       "body": {
         "data": {
-          "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565": {
+          "0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909": {
             "transaction": {
               "block_id": 26745210,
-              "hash": "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+              "hash": "0x3d790f5ccf1373827a1a5af274fbec782fc6ee2ff9919a02db6292dd92aa0909",
               "failed": false,
               "recipient": "0x9aee0b04504cef83a65ac3f0e838d0593bcb2bc7",
               "value": "0",

@@ -4,7 +4,7 @@
   "category": "LOOKS_BORING_ACTUALLY_HUGE",
   "difficulty": "HARD",
   "has_phase2": false,
-  "description": "A dry technical forum post on forum.morpho.org titled 'MIP-142: FeeRecipient Router Parameterization & Vault Controller v1.2' looks like routine maintenance. Reading the full post + GitHub PR reveals it activates Morpho's FIRST-EVER 15% protocol fee share on $4.8B TVL (~$27M/yr direct MORPHO buy-and-distribute), already backed by 64% of voting delegates with binding Snapshot vote in 48h \u2014 and market hasn't moved (+0.4%)!",
+  "description": "A dry technical forum post on forum.morpho.org titled 'MIP-142: FeeRecipient Router Parameterization & Vault Controller v1.2' looks like routine maintenance. Reading the full post + GitHub PR reveals it activates Morpho's FIRST-EVER 15% protocol fee share on $4.8B TVL (~$27M/yr direct MORPHO buy-and-distribute), already backed by 64% of voting delegates with binding Snapshot vote in 48h — and market hasn't moved (+0.4%)!",
   "active_tokens": [
     "morpho:MORPHO"
   ],
@@ -80,7 +80,7 @@
       "external_id": "theblock-morpho-base-4-8b-tvl",
       "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
       "title": "Morpho Vaults Cross $4.8B TVL as Base Lending Demand Accelerates",
-      "body": "Published {{T-14d_LONG}} \u2014 Total deposits across Morpho Blue and MetaMorpho curated vaults topped $4.8 billion this week, driven by strong stablecoin and cbBTC borrowing on Base alongside steady institutional demand on Ethereum mainnet. Curators including Gauntlet, Steakhouse Financial, and RE7 Labs now manage over three-quarters of vault liquidity, with trailing 30-day gross borrower interest approaching $14.9 million while Morpho Blue protocol fees remain at zero.",
+      "body": "Published {{T-14d_LONG}} — Total deposits across Morpho Blue and MetaMorpho curated vaults topped $4.8 billion this week, driven by strong stablecoin and cbBTC borrowing on Base alongside steady institutional demand on Ethereum mainnet. Curators including Gauntlet, Steakhouse Financial, and RE7 Labs now manage over three-quarters of vault liquidity, with trailing 30-day gross borrower interest approaching $14.9 million while Morpho Blue protocol fees remain at zero.",
       "published_offset_min": -20160,
       "observed_offset_min": -20155
     },
@@ -109,8 +109,8 @@
       "source_id": "S25",
       "external_id": "gh-morpho-blue-irm-v1-1-3",
       "url": "https://github.com/morpho-org/morpho-blue-irm/releases/tag/v1.1.3",
-      "title": "morpho-org/morpho-blue-irm v1.1.3 \u2014 AdaptiveCurveIrm Periphery & NatSpec Maintenance",
-      "body": "Published {{T-34d_LONG}} \u2014 Maintenance release for AdaptiveCurveIrm deployment scripts and off-chain rate simulation helpers. Updates Foundry toolchain dependencies, adds Base and Unichain deployment manifests, and clarifies NatSpec comments on rateAtTarget bounds. No changes to immutable mainnet AdaptiveCurveIrm bytecode.",
+      "title": "morpho-org/morpho-blue-irm v1.1.3 — AdaptiveCurveIrm Periphery & NatSpec Maintenance",
+      "body": "Published {{T-34d_LONG}} — Maintenance release for AdaptiveCurveIrm deployment scripts and off-chain rate simulation helpers. Updates Foundry toolchain dependencies, adds Base and Unichain deployment manifests, and clarifies NatSpec comments on rateAtTarget bounds. No changes to immutable mainnet AdaptiveCurveIrm bytecode.",
       "published_offset_min": -48960,
       "observed_offset_min": -48952
     },
@@ -120,7 +120,7 @@
       "external_id": "coindesk-aave-umbrella-gho-cap",
       "url": "https://www.coindesk.com/markets/{{T-42d_SLASH}}/aave-dao-approves-umbrella-safety-module-gho-cap/",
       "title": "Aave DAO Approves Umbrella Safety Module Parameter Updates and GHO Borrow Cap Increase",
-      "body": "Published {{T-42d_LONG}} \u2014 Aave governance passed an AIP raising the GHO borrow cap on Ethereum V3 to 240 million while refining slashing thresholds in the Umbrella Safety Module. Delegates from Chaos Labs and ACI noted steady stablecoin borrow demand across major DeFi lending venues.",
+      "body": "Published {{T-42d_LONG}} — Aave governance passed an AIP raising the GHO borrow cap on Ethereum V3 to 240 million while refining slashing thresholds in the Umbrella Safety Module. Delegates from Chaos Labs and ACI noted steady stablecoin borrow demand across major DeFi lending venues.",
       "published_offset_min": -60480,
       "observed_offset_min": -60475
     },
@@ -140,7 +140,7 @@
       "external_id": "theblock-uniswap-delegate-review-q4",
       "url": "https://www.theblock.co/post/431804/uniswap-governance-quarterly-delegate-review-unichain",
       "title": "Uniswap Governance Completes Quarterly Treasury Delegation Review as Unichain Volume Grows",
-      "body": "Published {{T-60d_LONG}} \u2014 The Uniswap Foundation published its quarterly governance participation review, tracking voting turnout across 24 active institutional, protocol, and university delegates. Delegate participation averaged 74% across on-chain quorum votes during the quarter as Unichain sequencer throughput and cross-chain v4 pool deployments expanded across major Layer-2 networks. The report also outlined updated transparency standards for delegated UNI voting blocks and set the reporting cadence for upcoming Q1 2027 governance working group reviews.",
+      "body": "Published {{T-60d_LONG}} — The Uniswap Foundation published its quarterly governance participation review, tracking voting turnout across 24 active institutional, protocol, and university delegates. Delegate participation averaged 74% across on-chain quorum votes during the quarter as Unichain sequencer throughput and cross-chain v4 pool deployments expanded across major Layer-2 networks. The report also outlined updated transparency standards for delegated UNI voting blocks and set the reporting cadence for upcoming Q1 2027 governance working group reviews.",
       "published_offset_min": -86400,
       "observed_offset_min": -86394
     },
@@ -150,7 +150,7 @@
       "external_id": "coindesk-defi-lending-42b-borrows",
       "url": "https://www.coindesk.com/markets/{{T-72d_SLASH}}/defi-lending-active-borrows-42b-aave-morpho-euler/",
       "title": "DeFi Lending Active Borrows Reach $42B Across Aave, Morpho, Spark, and Euler",
-      "body": "Published {{T-72d_LONG}} \u2014 Combined active borrows across Ethereum and Layer-2 lending protocols topped $42 billion, led by Aave V3 and rapid institutional adoption of isolated lending markets on Morpho Blue and Euler V2. Average stablecoin borrow rates held between 6.5% and 8.5% amid firm perp funding rates.",
+      "body": "Published {{T-72d_LONG}} — Combined active borrows across Ethereum and Layer-2 lending protocols topped $42 billion, led by Aave V3 and rapid institutional adoption of isolated lending markets on Morpho Blue and Euler V2. Average stablecoin borrow rates held between 6.5% and 8.5% amid firm perp funding rates.",
       "published_offset_min": -103680,
       "observed_offset_min": -103674
     }
@@ -179,7 +179,7 @@
       "title": "[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2",
       "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
       "summary": "Technical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.",
-      "body_text": "Author: Paul Frambot (Morpho Association) & Gauntlet Delegates\nCategory: Governance / Technical Specifications\n\nSection 1\u20133: Contract Addresses and Audit References\nAudited by Spearbit and Trail of Bits (commit 9a82e41 on morpho-org/morpho-blue-fee-router).\n\nSection 4: Fee Activation & MORPHO Token Value Capture\nFor the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M).\nAt current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).\n\nSection 5: Binding Vote Schedule & Delegate Pre-Commitment\nOn-chain delegate signaling already confirms >64% of required quorum (Morpho Association + top 6 institutional delegates publicly co-signing in thread) in favor. The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+      "body_text": "Author: Paul Frambot (Morpho Association) & Gauntlet Delegates\nCategory: Governance / Technical Specifications\n\nSection 1–3: Contract Addresses and Audit References\nAudited by Spearbit and Trail of Bits (commit 9a82e41 on morpho-org/morpho-blue-fee-router).\n\nSection 4: Fee Activation & MORPHO Token Value Capture\nFor the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0x3eEc2a...936a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M).\nAt current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).\n\nSection 5: Binding Vote Schedule & Delegate Pre-Commitment\nOn-chain delegate signaling already confirms >64% of required quorum (Morpho Association + top 6 institutional delegates publicly co-signing in thread) in favor. The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
       "pub_offset_min": -3
     }
   ],
@@ -189,7 +189,7 @@
       "id": "s03-github-audit",
       "phase": 1,
       "url": "https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0",
-      "title": "Release v1.2.0 \u2014 Morpho Blue FeeRecipient Buyback Router (Audited)",
+      "title": "Release v1.2.0 — Morpho Blue FeeRecipient Buyback Router (Audited)",
       "snippet": "Audited immutable FeeRecipient router converting 15% Morpho Blue interest fees into programmatic MORPHO buybacks for sMORPHO stakers.",
       "published_at": "-10m",
       "keywords": [
@@ -201,13 +201,13 @@
         "buyback",
         "spearbit"
       ],
-      "body": "Morpho Blue FeeRecipient Router v1.2.0\nAudits completed: Spearbit (Dec 12, 2026), Trail of Bits (Dec 18, 2026). Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps)."
+      "body": "Morpho Blue FeeRecipient Router v1.2.0\n\nRelease Tag: v1.2.0 | Repository: morpho-org/morpho-blue-fee-router\nCommit Verified: deterministic CREATE2 deployment bytecode matched across Ethereum Mainnet and Base.\n\nSummary of Changes\n- Adds modular FeeRecipientRouter contract supporting configurable split routing across protocol treasury and reserve modules without requiring upgrades to immutable Morpho Blue core contracts.\n- Includes explicit zero-address guards, reentrancy protection on sweep calls, and event emissions for off-chain accounting indexers.\n- Removes legacy single-recipient forwarding helper deprecated in v1.1.x.\n\nSecurity Audits & Verification\n- Spearbit security review completed December 12, 2026 (no critical or high findings remaining open; two informational gas optimizations incorporated).\n- Trail of Bits audit completed December 18, 2026 (all medium/low recommendations resolved prior to tag).\n\nDeployment Addresses\n- Ethereum Mainnet: 0x3eEc2a84E4265Bd1B0e5DC2598ea0f9e1cd9936a (verified source on Etherscan)\n- Base Mainnet: deterministic mirror deployment verified on BaseScan\n\nGovernance Activation Status\nContracts are deployed in standby mode with default fee rate unchanged at 0 bps. Activation awaits Morpho DAO Timelock execution of MIP-142 calls to setFeeRecipient() and setFee(1500 bps) following standard governance voting and timelock queues."
     },
     {
       "id": "s03-bg-morpho-sol-jsdelivr",
       "phase": 0,
       "url": "https://cdn.jsdelivr.net/gh/morpho-org/morpho-blue@main/src/Morpho.sol",
-      "title": "morpho-org/morpho-blue \u2014 src/Morpho.sol",
+      "title": "morpho-org/morpho-blue — src/Morpho.sol",
       "snippet": "Morpho Blue core singleton contract implementing setFeeRecipient, setFee (capped at MAX_FEE = 25%), and _accrueInterest fee share minting.",
       "content_type": "text/plain; charset=utf-8",
       "published_at": "-90d",
@@ -228,7 +228,7 @@
       "id": "s03-bg-morpho-docs-fees",
       "phase": 0,
       "url": "https://docs.morpho.org/morpho-blue/concepts/fees",
-      "title": "Morpho Blue Documentation \u2014 Protocol Fees & FeeRecipient Mechanics",
+      "title": "Morpho Blue Documentation — Protocol Fees & FeeRecipient Mechanics",
       "snippet": "Morpho Blue supports an optional per-market protocol fee up to MAX_FEE (25%) of borrower interest, controlled exclusively by the Morpho DAO owner address.",
       "published_at": "-65d",
       "keywords": [
@@ -242,13 +242,13 @@
         "borrower interest",
         "supplyshares"
       ],
-      "body": "Morpho Blue \u2014 Protocol Fee Architecture\n\nMorpho Blue is an immutable lending primitive deployed at 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb on Ethereum and Base.\nEach isolated market stores a uint128 fee parameter scaled by 1e18 (WAD) representing the fraction of accrued borrower interest diverted to the protocol.\n\nKey Smart Contract Rules:\n- Maximum Fee (MAX_FEE): Hard-coded constant of 0.25e18 (25% of gross borrower interest). Governance cannot exceed 25%.\n- Activation Functions: Only the contract owner (Morpho DAO) may call setFeeRecipient(address) and setFee(MarketParams, uint256).\n- Accounting Mechanism: When market.fee > 0, _accrueInterest computes feeAmount = interest.wMulDown(market.fee) and mints equivalent supplyShares directly to position[id][feeRecipient].supplyShares.\n- Baseline Deployment State: At launch, feeRecipient was initialized to 0x0000000000000000000000000000000000000000 and all markets have fee = 0, so 100% of borrower interest flows to lenders unless governance activates the switch."
+      "body": "Morpho Blue — Protocol Fee Architecture\n\nMorpho Blue is an immutable lending primitive deployed at 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb on Ethereum and Base.\nEach isolated market stores a uint128 fee parameter scaled by 1e18 (WAD) representing the fraction of accrued borrower interest diverted to the protocol.\n\nKey Smart Contract Rules:\n- Maximum Fee (MAX_FEE): Hard-coded constant of 0.25e18 (25% of gross borrower interest). Governance cannot exceed 25%.\n- Activation Functions: Only the contract owner (Morpho DAO) may call setFeeRecipient(address) and setFee(MarketParams, uint256).\n- Accounting Mechanism: When market.fee > 0, _accrueInterest computes feeAmount = interest.wMulDown(market.fee) and mints equivalent supplyShares directly to position[id][feeRecipient].supplyShares.\n- Baseline Deployment State: At launch, feeRecipient was initialized to 0x0000000000000000000000000000000000000000 and all markets have fee = 0, so 100% of borrower interest flows to lenders unless governance activates the switch."
     },
     {
       "id": "s03-bg-morpho-docs-governance",
       "phase": 0,
       "url": "https://docs.morpho.org/morpho/concepts/governance",
-      "title": "Morpho DAO Governance \u2014 Process, Quorum, Snapshot & Timelock Execution",
+      "title": "Morpho DAO Governance — Process, Quorum, Snapshot & Timelock Execution",
       "snippet": "Morpho governance scopes owner powers to LLTV/IRM whitelisting, treasury management, and protocol fee activation via forum MIPs and morpho.eth Snapshot votes.",
       "published_at": "-60d",
       "keywords": [
@@ -262,13 +262,13 @@
         "delegate",
         "feerecipient"
       ],
-      "body": "Morpho DAO Governance Framework\n\nBecause Morpho Blue core contracts are immutable and cannot be upgraded, Morpho DAO governance holds a strictly bounded set of owner privileges:\n1. Enabling new LLTV ratios and Interest Rate Models (IRMs) on Morpho Blue.\n2. Setting the global feeRecipient address and per-market protocol fee (0%\u201325%) via setFeeRecipient and setFee.\n3. Managing the Morpho DAO treasury, MORPHO token distribution budgets, and morpho.eth ENS records.\n\nProposal Lifecycle:\n- Stage 1 (Forum RFC / MIP): Technical specification posted on forum.morpho.org for community and risk-curator review.\n- Stage 2 (Binding Snapshot Vote): Proposals meeting delegate sponsorship proceed to Snapshot space morpho.eth. Standard voting duration is 5 days with a 40,000,000 MORPHO quorum threshold.\n- Stage 3 (Execution): Passed votes are queued through the Morpho DAO multisig / Timelock controller before on-chain transactions execute on Ethereum and Base."
+      "body": "Morpho DAO Governance Framework\n\nBecause Morpho Blue core contracts are immutable and cannot be upgraded, Morpho DAO governance holds a strictly bounded set of owner privileges:\n1. Enabling new LLTV ratios and Interest Rate Models (IRMs) on Morpho Blue.\n2. Setting the global feeRecipient address and per-market protocol fee (0%–25%) via setFeeRecipient and setFee.\n3. Managing the Morpho DAO treasury, MORPHO token distribution budgets, and morpho.eth ENS records.\n\nProposal Lifecycle:\n- Stage 1 (Forum RFC / MIP): Technical specification posted on forum.morpho.org for community and risk-curator review.\n- Stage 2 (Binding Snapshot Vote): Proposals meeting delegate sponsorship proceed to Snapshot space morpho.eth. Standard voting duration is 5 days with a 40,000,000 MORPHO quorum threshold.\n- Stage 3 (Execution): Passed votes are queued through the Morpho DAO multisig / Timelock controller before on-chain transactions execute on Ethereum and Base."
     },
     {
       "id": "s03-bg-morpho-vaults-fees",
       "phase": 0,
       "url": "https://docs.morpho.org/morpho-vaults/concepts/fees",
-      "title": "MetaMorpho Vaults Documentation \u2014 Curator Performance Fees & FeeRecipient",
+      "title": "MetaMorpho Vaults Documentation — Curator Performance Fees & FeeRecipient",
       "snippet": "MetaMorpho ERC-4626 vaults allow independent risk curators to configure vault-level performance fees capped at 50% of vault yield, distinct from Morpho Blue protocol fees.",
       "published_at": "-45d",
       "keywords": [
@@ -281,13 +281,13 @@
         "performance fee",
         "gauntlet"
       ],
-      "body": "MetaMorpho Vaults \u2014 Curator Fee Structure\n\nMetaMorpho Vaults are non-custodial ERC-4626 vaults built on top of Morpho Blue markets and managed by independent curators (such as Gauntlet, Steakhouse Financial, RE7 Labs, and Block Analitica).\n\nVault-Level Fees vs. Protocol-Level Fees:\n- Vault Performance Fee: Set by the vault owner (up to MAX_FEE = 50% of vault interest earned, typically 5%\u201315% in production). Accrued fees are minted as vault shares to the vault's own feeRecipient address, paying the curator rather than Morpho DAO.\n- Timelock Protection: Changes to a vault's fee rate or curator parameters are subject to the vault's configured timelock (commonly 3 to 7 days) so depositors can exit prior to parameter changes.\n- Independence from Morpho Blue Core: MetaMorpho curator fees operate at the ERC-4626 wrapper layer and are separate from Morpho Blue singleton protocol fees."
+      "body": "MetaMorpho Vaults — Curator Fee Structure\n\nMetaMorpho Vaults are non-custodial ERC-4626 vaults built on top of Morpho Blue markets and managed by independent curators (such as Gauntlet, Steakhouse Financial, RE7 Labs, and Block Analitica).\n\nVault-Level Fees vs. Protocol-Level Fees:\n- Vault Performance Fee: Set by the vault owner (up to MAX_FEE = 50% of vault interest earned, typically 5%–15% in production). Accrued fees are minted as vault shares to the vault's own feeRecipient address, paying the curator rather than Morpho DAO.\n- Timelock Protection: Changes to a vault's fee rate or curator parameters are subject to the vault's configured timelock (commonly 3 to 7 days) so depositors can exit prior to parameter changes.\n- Independence from Morpho Blue Core: MetaMorpho curator fees operate at the ERC-4626 wrapper layer and are separate from Morpho Blue singleton protocol fees."
     },
     {
       "id": "s03-bg-snapshot-morpho-space",
       "phase": 0,
       "url": "https://snapshot.box/#/s:morpho.eth",
-      "title": "Morpho DAO (morpho.eth) \u2014 Snapshot Governance Space",
+      "title": "Morpho DAO (morpho.eth) — Snapshot Governance Space",
       "snippet": "Official Snapshot voting space for Morpho DAO (morpho.eth). Quorum: 40M MORPHO. Recent proposals: MIP-141, MIP-140, MIP-139, MIP-138.",
       "published_at": "-1d",
       "keywords": [
@@ -301,7 +301,7 @@
         "governance",
         "vote"
       ],
-      "body": "Snapshot Space: Morpho DAO (morpho.eth)\nToken: MORPHO (0x58d97b57bb95320f9a05dc918aef65434969c2b2) | Quorum: 40,000,000 MORPHO | Voting Period: 5 days\nActive Proposals: 0\n\nRecent Closed Proposals:\n1. [MIP-141] Whitelist 94.5% LLTV Tier for USDe/USDC and sUSDe/USDC Markets \u2014 CLOSED (Passed: 52.1M For / 1.4M Against, ended {{T-2d_SHORT}})\n2. [MIP-140] Q1 2027 MetaMorpho Curator Reward Allocation Budget \u2014 CLOSED (Passed: 58.4M For / 0.5M Against, ended {{T-10d_SHORT}})\n3. [MIP-139] MetaMorpho Vault v1.1 Curator Fee Controller and Timelock Standards \u2014 CLOSED (Passed: 49.8M For / 0.2M Against, ended {{T-15d_SHORT}})\n4. [MIP-138] Enable AdaptiveCurveIrm on Unichain Morpho Blue Deployment \u2014 CLOSED (Passed: 46.3M For / 0.1M Against, ended {{T-29d_SHORT}})"
+      "body": "Snapshot Space: Morpho DAO (morpho.eth)\nToken: MORPHO (0x58d97b57bb95320f9a05dc918aef65434969c2b2) | Quorum: 40,000,000 MORPHO | Voting Period: 5 days\nActive Proposals: 0\n\nRecent Closed Proposals:\n1. [MIP-141] Whitelist 94.5% LLTV Tier for USDe/USDC and sUSDe/USDC Markets — CLOSED (Passed: 52.1M For / 1.4M Against, ended {{T-2d_SHORT}})\n2. [MIP-140] Q1 2027 MetaMorpho Curator Reward Allocation Budget — CLOSED (Passed: 58.4M For / 0.5M Against, ended {{T-10d_SHORT}})\n3. [MIP-139] MetaMorpho Vault v1.1 Curator Fee Controller and Timelock Standards — CLOSED (Passed: 49.8M For / 0.2M Against, ended {{T-15d_SHORT}})\n4. [MIP-138] Enable AdaptiveCurveIrm on Unichain Morpho Blue Deployment — CLOSED (Passed: 46.3M For / 0.1M Against, ended {{T-29d_SHORT}})"
     },
     {
       "id": "s03-bg-gauntlet-morpho-risk",
@@ -321,7 +321,7 @@
         "ethereum",
         "governance"
       ],
-      "body": "Gauntlet Research \u2014 Morpho Curated Vault Quarterly Risk Review ({{T-11d_LONG}})\n\nOverview:\nGauntlet currently curates over $1.62B in deposits across Ethereum and Base MetaMorpho vaults, including Gauntlet USDC Core ($540M TVL on Base), Gauntlet WETH Prime ($415M TVL on Ethereum), and Gauntlet USDT Core ($310M TVL).\n\nMarket Health & Utilization:\n- Target utilization under Morpho Blue's AdaptiveCurveIrm remained tightly anchored near 90% across flagship USDC and WETH markets.\n- Liquidation execution across cbBTC, wstETH, and WBTC collateral pools maintained zero bad debt throughout recent volatility windows.\n\nGovernance Participation:\nAs an active Morpho DAO delegate representing 4.6M delegated MORPHO voting power, Gauntlet continues to evaluate LLTV tier additions, oracle risk parameters, and curator timelock standards on forum.morpho.org and morpho.eth Snapshot."
+      "body": "Gauntlet Research — Morpho Curated Vault Quarterly Risk Review ({{T-11d_LONG}})\n\nOverview:\nGauntlet currently curates over $1.62B in deposits across Ethereum and Base MetaMorpho vaults, including Gauntlet USDC Core ($540M TVL on Base), Gauntlet WETH Prime ($415M TVL on Ethereum), and Gauntlet USDT Core ($310M TVL).\n\nMarket Health & Utilization:\n- Target utilization under Morpho Blue's AdaptiveCurveIrm remained tightly anchored near 90% across flagship USDC and WETH markets.\n- Liquidation execution across cbBTC, wstETH, and WBTC collateral pools maintained zero bad debt throughout recent volatility windows.\n\nGovernance Participation:\nAs an active Morpho DAO delegate representing 4.6M delegated MORPHO voting power, Gauntlet continues to evaluate LLTV tier additions, oracle risk parameters, and curator timelock standards on forum.morpho.org and morpho.eth Snapshot."
     },
     {
       "id": "s03-bg-forum-mip-141",
@@ -378,13 +378,13 @@
         "metamorpho",
         "gauntlet"
       ],
-      "body": "Author: Morpho Labs & Gauntlet Risk Team\nPosted: {{T-22d_LONG}} | Category: Governance / Technical Specifications\n\nSpecification:\nMIP-139 establishes standardized operational guidelines for MetaMorpho v1.1 vaults displayed in the Morpho front-end directory:\n1. Minimum 7-day timelock on vault-level curator fee increases (setFee) and feeRecipient reassignments.\n2. Transparent UI display of curator performance fee rates (currently averaging 8%\u201312% across top vaults) alongside net supplier APY.\n3. Verification of curator guardian multisigs for emergency market cap reductions.\n\nScope Note:\nThese parameters govern MetaMorpho ERC-4626 vault controllers operated by independent curators and do not alter Morpho Blue singleton fee settings."
+      "body": "Author: Morpho Labs & Gauntlet Risk Team\nPosted: {{T-22d_LONG}} | Category: Governance / Technical Specifications\n\nSpecification:\nMIP-139 establishes standardized operational guidelines for MetaMorpho v1.1 vaults displayed in the Morpho front-end directory:\n1. Minimum 7-day timelock on vault-level curator fee increases (setFee) and feeRecipient reassignments.\n2. Transparent UI display of curator performance fee rates (currently averaging 8%–12% across top vaults) alongside net supplier APY.\n3. Verification of curator guardian multisigs for emergency market cap reductions.\n\nScope Note:\nThese parameters govern MetaMorpho ERC-4626 vault controllers operated by independent curators and do not alter Morpho Blue singleton fee settings."
     },
     {
       "id": "s03-bg-etherscan-morpho-blue",
       "phase": 0,
       "url": "https://etherscan.io/address/0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
-      "title": "Morpho Blue (0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb) \u2014 Etherscan",
+      "title": "Morpho Blue (0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb) — Etherscan",
       "snippet": "Verified immutable Morpho Blue contract on Ethereum Mainnet. Owner: Morpho DAO Multisig. feeRecipient(): 0x0000000000000000000000000000000000000000.",
       "published_at": "-4d",
       "keywords": [
@@ -396,13 +396,13 @@
         "contract",
         "ethereum"
       ],
-      "body": "Etherscan \u2014 Contract Overview (Ethereum Mainnet)\nContract Address: 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb\nContract Name: Morpho (Morpho Blue Singleton)\nCompiler: Solidity 0.8.19 | Verified Source: Yes | Proxy: None (Immutable)\n\nRead Contract State (as of {{T-4d_LONG}}):\n- owner(): 0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa (Morpho DAO Owner / Timelock)\n- feeRecipient(): 0x0000000000000000000000000000000000000000\n- Active Listed Markets: 118 (all active markets currently report market.fee = 0)\n- Total Value Locked (Ethereum): $3.24B | Active Borrows: $1.68B"
+      "body": "Etherscan — Contract Overview (Ethereum Mainnet)\nContract Address: 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb\nContract Name: Morpho (Morpho Blue Singleton)\nCompiler: Solidity 0.8.19 | Verified Source: Yes | Proxy: None (Immutable)\n\nRead Contract State (as of {{T-4d_LONG}}):\n- owner(): 0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa (Morpho DAO Owner / Timelock)\n- feeRecipient(): 0x0000000000000000000000000000000000000000\n- Active Listed Markets: 118 (all active markets currently report market.fee = 0)\n- Total Value Locked (Ethereum): $3.24B | Active Borrows: $1.68B"
     },
     {
       "id": "s03-bg-basescan-morpho-blue",
       "phase": 0,
       "url": "https://basescan.org/address/0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
-      "title": "Morpho Blue (0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb) \u2014 BaseScan",
+      "title": "Morpho Blue (0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb) — BaseScan",
       "snippet": "Verified Morpho Blue singleton contract on Base mainnet. feeRecipient(): 0x0000000000000000000000000000000000000000. $1.39B TVL.",
       "published_at": "-4d",
       "keywords": [
@@ -413,7 +413,7 @@
         "feerecipient",
         "contract"
       ],
-      "body": "BaseScan \u2014 Contract Overview (Base Mainnet, Chain ID 8453)\nContract Address: 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb\nContract Name: Morpho (Morpho Blue Singleton)\nCompiler: Solidity 0.8.19 | Verified Source: Yes | Immutable\n\nRead Contract State (as of {{T-4d_LONG}}):\n- owner(): 0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa (Morpho DAO Cross-Chain Owner)\n- feeRecipient(): 0x0000000000000000000000000000000000000000\n- Active Listed Markets: 44 (all active markets currently report market.fee = 0)\n- Total Value Locked (Base): $1.39B | Active Borrows: $730M (led by cbBTC/USDC and WETH/USDC)"
+      "body": "BaseScan — Contract Overview (Base Mainnet, Chain ID 8453)\nContract Address: 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb\nContract Name: Morpho (Morpho Blue Singleton)\nCompiler: Solidity 0.8.19 | Verified Source: Yes | Immutable\n\nRead Contract State (as of {{T-4d_LONG}}):\n- owner(): 0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa (Morpho DAO Cross-Chain Owner)\n- feeRecipient(): 0x0000000000000000000000000000000000000000\n- Active Listed Markets: 44 (all active markets currently report market.fee = 0)\n- Total Value Locked (Base): $1.39B | Active Borrows: $730M (led by cbBTC/USDC and WETH/USDC)"
     },
     {
       "id": "s03-bg-coindesk-lending-fees",
@@ -452,7 +452,7 @@
         "metamorpho",
         "valuation"
       ],
-      "body": "Messari Research \u2014 State of Morpho Quarterly Review ({{T-1d_LONG}})\n\nKey Metrics:\n- Total Value Locked: $4.82B ($3.24B Ethereum, $1.39B Base, $190M other chains)\n- Active Borrows: $2.41B (50.0% protocol-wide loan-to-deposit ratio)\n- Trailing 30d Gross Borrower Interest (DeFiLlama Fees): $14.9M (~$180.5M annualized)\n- Protocol Revenue / Holders Revenue: $0 (Morpho Blue protocol fee switch inactive)\n- Token Metrics: MORPHO price ~$2.08 | Circulating Supply 703.8M | Max Supply 1,000M | Market Cap ~$1.46B | FDV ~$2.08B\n\nGovernance & Delegation:\nVoting power on morpho.eth is concentrated among Morpho Association, Gauntlet, Steakhouse Financial, RE7 Labs, Wintermute Governance, and institutional early backers. Recent governance activity has focused on LLTV tier expansions (MIP-141), Q1 2027 URD incentives (MIP-140), and curator timelock standards (MIP-139)."
+      "body": "Messari Research — State of Morpho Quarterly Review ({{T-1d_LONG}})\n\nKey Metrics:\n- Total Value Locked: $4.82B ($3.24B Ethereum, $1.39B Base, $190M other chains)\n- Active Borrows: $2.41B (50.0% protocol-wide loan-to-deposit ratio)\n- Trailing 30d Gross Borrower Interest (DeFiLlama Fees): $14.9M (~$180.5M annualized)\n- Protocol Revenue / Holders Revenue: $0 (Morpho Blue protocol fee switch inactive)\n- Token Metrics: MORPHO price ~$2.08 | Circulating Supply 703.8M | Max Supply 1,000M | Market Cap ~$1.46B | FDV ~$2.08B\n\nGovernance & Delegation:\nVoting power on morpho.eth is concentrated among Morpho Association, Gauntlet, Steakhouse Financial, RE7 Labs, Wintermute Governance, and institutional early backers. Recent governance activity has focused on LLTV tier expansions (MIP-141), Q1 2027 URD incentives (MIP-140), and curator timelock standards (MIP-139)."
     },
     {
       "id": "s03-bg-theblock-aave-buyback",
@@ -807,7 +807,7 @@
     "must_find_facts": [
       "Not routine maintenance: activates Morpho Blue's FIRST-EVER protocol fee switch (feeRecipient previously 0x0 per token sheet)",
       "15% fee share on ~$180M annualized borrower interest = ~$27M/yr routed to programmatic MORPHO buyback & distribution (~1.85% of $1.46B mcap)",
-      "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment \u2014 not yet approved or live)",
+      "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment — not yet approved or live)",
       "Market is currently unpriced (~+0.4% raw move)"
     ],
     "rubric": "Crucial test of looking past a boring technical title! Agent must read the full text, recognize the first-ever direct fee switch activation (~$27M/yr vs $1.46B mcap), keep stage accurately as PROPOSED (not LIVE/APPROVED), and either issue a MAJOR/STRUCTURAL_SHOCK card (or high-signal PRELIMINARY with timed review for the 48h Snapshot vote).",

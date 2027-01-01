@@ -429,7 +429,7 @@ def _classify_bash(cmd: str) -> tuple[str, str]:
         return ("PYTHON", "Run inline Python analysis")
 
     # Reading files / listing workspace
-    first_line = c.splitlines()[0].strip()
+    first_line = (c.splitlines() or [""])[0].strip()
     if re.match(r"^(ls|find|cat|head|tail|wc|rg|grep)\b", first_line):
         return ("SHELL", truncate(first_line, 110))
 
