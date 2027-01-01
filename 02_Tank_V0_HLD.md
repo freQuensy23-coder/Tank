@@ -84,7 +84,7 @@ HTML page sources: Tank collects every link on the page that matches the source'
 | S19 | `POST https://www.franklintempleton.com/api/articleApi` (form: `articleType=press-release`, filter `pressReleaseCategory.exact=news-room`, `en-US`, newest 24) — the JSON search the press-releases page uses; each hit carries title, URL, reference date and full text (`contentString`) | press release URL | 600 s |
 | S20 | `https://www.circle.com/pressroom` | `^/pressroom/[a-z0-9-]+$` (`/pressroom/circle-to-announce-q3-2026-financial-results-on-november-4-2026`) | 600 s |
 | S21 | `https://tether.io/feed/` — RSS, item key `guid` | — | 300 s |
-| S22 | `https://www.paxos.com/newsroom` (article links moved from `/newsroom/…` to `/blog/…`; checked 10 Nov 2026) | `^/blog/[a-z0-9-]+$` (`/blog/paxos-joins-solana-developer-platform`) | 600 s |
+| S22 | `https://www.paxos.com/newsroom` · `https://www.paxos.com/blog` | `^/blog/[a-z0-9-]+$` (`/blog/paxos-joins-solana-developer-platform`) | 600 s |
 
 ### 3.4 Governance (CORE)
 
@@ -107,9 +107,9 @@ Code in a repository shows what one side has built. It is not a launch and not a
 
 | ID | Page | Article pattern (example match on 16 Oct 2026) | Interval |
 |---|---|---|---|
-| S26 | `https://www.bny.com/corporate/global/en/about-us/newsroom.html` | `/corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html` (`…/bny-reports-third-quarter-2026-results-130478.html`) | 600 s |
+| S26 | `https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html` | `/corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html` (`…/bny-reports-third-quarter-2026-results-130478.html`) | 600 s |
 | S27 | `https://www.theclearinghouse.org/About/Media/press-releases` | `/payment-systems/Articles/\d{4}/\d{2}/[A-Za-z0-9-]+` (`/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative`) | 600 s |
-| S28 | `https://www.anchorage.com/insights` | `^/press-room/[a-z0-9-]+$` (`/press-room/the-lifecycle-of-staked-eth`) | 600 s |
+| S28 | `https://www.anchorage.com/insights` · `https://www.anchorage.com/press-room` | `^/(?:insights|press-room)/[a-z0-9-]+$` · `^/press-room/[a-z0-9-]+$` | 600 s |
 
 ### 3.7 X (S29, SECONDARY)
 

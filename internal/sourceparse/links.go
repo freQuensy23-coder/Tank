@@ -1,8 +1,11 @@
 package sourceparse
 
 import (
+	"encoding/json"
+	"html"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/dlclark/regexp2"
 
@@ -87,6 +90,7 @@ type linkFinder struct {
 	whole         bool
 	urls          []string
 	titles        map[string]string
+	dates         map[string]string
 }
 
 func newLinkFinder(feed record.Record) (*linkFinder, error) {
@@ -103,7 +107,7 @@ func newLinkFinder(feed record.Record) (*linkFinder, error) {
 	}
 	f := &linkFinder{
 		feedURL: record.Str(feed, "url"), pattern: compiled, whole: strings.HasPrefix(pattern, "http"),
-		titles: map[string]string{},
+		titles: map[string]string{}, dates: map[string]string{},
 	}
 	parts, err := pyurl.Split(f.feedURL)
 	f.host = parts.Netloc
@@ -167,53 +171,124 @@ func (f *linkFinder) embedded(data any, names []string) error {
 	return a.err
 }
 
+type aemPageListPayload struct {
+	PageList []struct {
+		Path  string `json:"path"`
+		Title string `json:"title"`
+		Date  string `json:"date"`
+	} `json:"pageList"`
+}
+
+func parseCalendarDate(raw string) string {
+	trimmed := strings.TrimSpace(raw)
+	for _, layout := range []string{"January 2, 2006", "Jan 2, 2006", "2006-01-02"} {
+		if parsed, err := time.Parse(layout, trimmed); err == nil {
+			return parsed.Format("2006-01-02")
+		}
+	}
+	return ""
+}
+
+func (f *linkFinder) aemPageList(payload []byte, replace []string) error {
+	if len(replace) != 2 || replace[0] == "" {
+		return fault.Value("aem_pagelist_path_replace needs [from, to]")
+	}
+	decoded := html.UnescapeString(strings.TrimSpace(string(payload)))
+	var parsed aemPageListPayload
+	if err := json.Unmarshal([]byte(decoded), &parsed); err != nil {
+		return fault.Wrap(fault.ValueError, err, "Invalid AEM pageList JSON")
+	}
+	for _, item := range parsed.PageList {
+		rawPath := strings.TrimSpace(item.Path)
+		if rawPath == "" {
+			continue
+		}
+		mapped := strings.Replace(rawPath, replace[0], replace[1], 1)
+		if !strings.HasSuffix(mapped, ".html") {
+			mapped += ".html"
+		}
+		link, ok, err := f.resolve(mapped, false)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			continue
+		}
+		f.add(link, textOf(item.Title))
+		if isoDate := parseCalendarDate(item.Date); isoDate != "" {
+			f.dates[link] = isoDate
+		}
+	}
+	return nil
+}
+
 func (*Parser) ArticleLinks(payload []byte, feed record.Record) ([]record.Record, error) {
 	finder, err := newLinkFinder(feed)
 	if err != nil {
 		return nil, err
 	}
-	doc := htmldoc.Parse(payload)
-	for _, anchor := range doc.CSS("a[href]") {
-		raw, _ := anchor.Attribute("href")
-		link, ok, err := finder.resolve(raw, true)
-		if err != nil {
+	if replace := record.Strings(feed, "aem_pagelist_path_replace"); len(replace) > 0 {
+		if err := finder.aemPageList(payload, replace); err != nil {
 			return nil, err
 		}
-		if !ok {
-			continue
+	} else {
+		doc := htmldoc.Parse(payload)
+		for _, anchor := range doc.CSS("a[href]") {
+			raw, _ := anchor.Attribute("href")
+			link, ok, err := finder.resolve(raw, true)
+			if err != nil {
+				return nil, err
+			}
+			if !ok {
+				continue
+			}
+			title := textOf(anchor.Text("", false))
+			if title == "" {
+				title = finder.titles[link]
+			}
+			finder.add(link, title)
 		}
-		title := textOf(anchor.Text("", false))
-		if title == "" {
-			title = finder.titles[link]
+		names := record.Strings(feed, "embedded_json_fields")
+		var data any
+		if len(names) > 0 {
+			var found bool
+			data, found, err = embeddedData(doc)
+			if err != nil {
+				return nil, err
+			}
+			if !found {
+				return nil, fault.Value("Configured __NEXT_DATA__ article metadata missing")
+			}
+			if err := finder.embedded(data, names); err != nil {
+				return nil, err
+			}
 		}
-		finder.add(link, title)
-	}
-	names := record.Strings(feed, "embedded_json_fields")
-	var data any
-	if len(names) > 0 {
-		var found bool
-		data, found, err = embeddedData(doc)
-		if err != nil {
-			return nil, err
+		if len(finder.urls) == 0 {
+			return nil, fault.Value("No article links matched; possible layout change")
 		}
-		if !found {
-			return nil, fault.Value("Configured __NEXT_DATA__ article metadata missing")
+		rows := make([]record.Record, len(finder.urls))
+		for i, link := range finder.urls {
+			rows[i] = record.Record{
+				"external_id": link, "url": link, "title": finder.titles[link], "text": "", "published_at": nil,
+			}
 		}
-		if err := finder.embedded(data, names); err != nil {
-			return nil, err
+		if len(names) > 0 {
+			return rows, finder.bind(data, rows)
 		}
+		return rows, nil
 	}
 	if len(finder.urls) == 0 {
 		return nil, fault.Value("No article links matched; possible layout change")
 	}
 	rows := make([]record.Record, len(finder.urls))
 	for i, link := range finder.urls {
-		rows[i] = record.Record{
+		row := record.Record{
 			"external_id": link, "url": link, "title": finder.titles[link], "text": "", "published_at": nil,
 		}
-	}
-	if len(names) > 0 {
-		return rows, finder.bind(data, rows)
+		if date := finder.dates[link]; date != "" {
+			merge(row, timestampFields(date, publishedField, true))
+		}
+		rows[i] = row
 	}
 	return rows, nil
 }
