@@ -187,6 +187,7 @@ func TestAnswerOfAStoppedContainerIsNotOutput(t *testing.T) {
 		"FailedPrecondition: container a0 init process is not running: failed precondition",
 		"OCI runtime exec failed: exec failed: cannot exec in a stopped container\r\n",
 		"cannot exec in a stopped state",
+		"cannot exec in a deleted state",
 		"Error response from daemon: no running task found: task a0 not found\n",
 	} {
 		kept := &sink{limit: 1000}
