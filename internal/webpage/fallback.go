@@ -11,7 +11,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -22,6 +21,7 @@ import (
 const (
 	fxTwitterBase       = "https://api.fxtwitter.com"
 	firecrawlScrapeURL  = "https://api.firecrawl.dev/v2/scrape"
+	firecrawlTimeoutMs  = 15000
 	googleBatchExecURL  = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
 	googleConsentCookie = "SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiAo_CmBg"
 	softBlockMaxText    = 4000
@@ -440,18 +440,8 @@ func (f *Fetcher) scrapeFirecrawl(ctx context.Context, originalAddress, targetUR
 	if err != nil || httpx.IsExchangeHost(parsed.Hostname()) {
 		return contracts.Page{}, false, nil
 	}
-	timeoutMs := int64(15000)
-	if deadline, hasDeadline := ctx.Deadline(); hasDeadline {
-		left := time.Until(deadline) - time.Second
-		if left < 3*time.Second {
-			left = 3 * time.Second
-		}
-		if left.Milliseconds() < timeoutMs {
-			timeoutMs = left.Milliseconds()
-		}
-	}
 	payload, err := json.Marshal(map[string]any{
-		"url": targetURL, "formats": []string{"markdown"}, "onlyMainContent": true, "timeout": timeoutMs,
+		"url": targetURL, "formats": []string{"markdown"}, "onlyMainContent": true, "timeout": firecrawlTimeoutMs,
 	})
 	if err != nil {
 		return contracts.Page{}, false, nil
