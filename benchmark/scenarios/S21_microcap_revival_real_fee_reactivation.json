@@ -199,14 +199,14 @@
       "id": "s21-etherscan-tx",
       "phase": 1,
       "url": "https://etherscan.io/tx/0x272b518a25527beb1c438414f4e2e89cdedf2cb6446946be5b54e9e928aee298",
-      "title": "Etherscan Tx 0x8f2c11a4... — SetProtocolFeeShare(5000) & FeeFlow.unpause() SUCCESS",
+      "title": "Etherscan Tx 0x272b518a... — SetProtocolFeeShare(5000) & FeeFlow.unpause() SUCCESS",
       "snippet": "Confirmed on-chain execution on Ethereum ProtocolConfig 0x4cD6BF1D... setting default fee share to 5000 bps and unpausing FeeFlow.",
       "published_at": "-4m",
       "keywords": [
         "etherscan",
         "euler",
         "eul",
-        "0x8f2c11a4",
+        "0x272b518a",
         "setprotocolfeeshare",
         "5000",
         "feeflow"

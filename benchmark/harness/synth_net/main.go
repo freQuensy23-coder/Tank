@@ -24,7 +24,6 @@ import (
 	"path"
 	"regexp"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -348,28 +347,7 @@ func (s *Server) published(phase, offsetMin int, exact string) time.Time {
 }
 
 func (s *Server) resolveDateExpr(expr string, phase int) time.Time {
-	if expr == "" {
-		return s.phaseTime(phase).Add(-2 * time.Minute)
-	}
-	if t, err := time.Parse(time.RFC3339, expr); err == nil {
-		return t.UTC()
-	}
-	base := s.phaseTime(phase)
-	if strings.HasPrefix(expr, "-") && len(expr) >= 3 {
-		unit := expr[len(expr)-1]
-		num, err := strconv.Atoi(expr[1 : len(expr)-1])
-		if err == nil {
-			switch unit {
-			case 'm':
-				return base.Add(-time.Duration(num) * time.Minute)
-			case 'h':
-				return base.Add(-time.Duration(num) * time.Hour)
-			case 'd':
-				return base.Add(-time.Duration(num) * 24 * time.Hour)
-			}
-		}
-	}
-	return base
+	return s.resolvePageTime("", expr, phase)
 }
 
 func (s *Server) visible(phase, maxPhase int) bool {
@@ -1084,7 +1062,7 @@ func (s *Server) collectSearchDocs() []searchDoc {
 			Host:        host,
 			Keywords:    p.Keywords,
 			IsScenario:  isScenario,
-			PublishedAt: s.resolveDateExpr(p.PublishedAt, p.Phase),
+			PublishedAt: s.resolvePageTime(p.URL, p.PublishedAt, p.Phase),
 		})
 	}
 
@@ -1722,7 +1700,7 @@ func (s *Server) serveWebPage(w http.ResponseWriter, host, reqPath string, p Web
 	w.Header().Set("Content-Type", ct)
 	w.WriteHeader(code)
 	if strings.Contains(ct, "html") && !strings.Contains(strings.ToLower(p.Body), "<html") {
-		pub := s.resolveDateExpr(p.PublishedAt, p.Phase)
+		pub := s.resolvePageTime(p.URL, p.PublishedAt, p.Phase)
 		bodyHTML := strings.ReplaceAll(html.EscapeString(p.Body), "\n", "<br/>\n")
 		_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, p.Title, bodyHTML, pub, "", "", ""))
 	} else {
@@ -1737,14 +1715,12 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 	hostClean := strings.ToLower(strings.TrimPrefix(host, "www."))
 	switch {
 	case hostClean == "api.etherscan.io":
-		action := q.Get("action")
+		// Unmocked Etherscan API calls should look like unauthenticated rate limits
+		// rather than fabricating synthetic "0" balances or empty tx lists.
+		setRealisticHeaders(w, host, reqPath)
 		w.Header().Set("Content-Type", "application/json")
-		if action == "tokenbalance" || action == "balance" {
-			_, _ = io.WriteString(w, `{"status":"1","message":"OK","result":"0"}`)
-		} else {
-			_, _ = io.WriteString(w, `{"status":"0","message":"No transactions found","result":[]}`)
-		}
-		return "etherscan_empty:" + action, 200
+		_, _ = io.WriteString(w, `{"status":"0","message":"NOTOK","result":"Max rate limit reached, please use API Key for higher rate limit"}`)
+		return "etherscan_ratelimit:" + q.Get("action"), 200
 
 	case hostClean == "x.com" || hostClean == "twitter.com":
 		// Serve profile page showing any visible posts for this handle

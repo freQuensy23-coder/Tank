@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -210,6 +211,112 @@ func wrapRealisticHTML(host, reqPath, title, bodyHTML string, pub time.Time, ext
 }
 
 var topicIDRe = regexp.MustCompile(`/t/(?:[^/]+/)?(\d+)(?:\.json)?$`)
+var ethBlockMentionRe = regexp.MustCompile(`(?i)\bblock\s*#?\s*(2\d,\d{3},\d{3}|2\d{7})\b`)
+
+func pickDiscourseAuthor(host, reqPath string) (string, string) {
+	h := strings.ToLower(host)
+	sum := sha256.Sum256([]byte(host + "|" + reqPath))
+	var pool [][2]string
+	switch {
+	case strings.Contains(h, "aave"):
+		pool = [][2]string{{"bgd_labs", "BGD Labs"}, {"marczeller", "Marc Zeller"}, {"chaos_labs", "Chaos Labs"}, {"llamaxyz", "LlamaRisk"}}
+	case strings.Contains(h, "morpho"):
+		pool = [][2]string{{"gauntlet_risk", "Gauntlet"}, {"steakhouse_ops", "Steakhouse Financial"}, {"morpho_assoc", "Morpho Association"}}
+	case strings.Contains(h, "curve"):
+		pool = [][2]string{{"llama_risk", "LlamaRisk"}, {"curve_contributors", "Curve Contributors"}, {"swissstake_ops", "SwissStake"}}
+	case strings.Contains(h, "uniswap"):
+		pool = [][2]string{{"erin_koen", "Erin Koen"}, {"gfx_labs", "GFX Labs"}, {"gauntlet_gov", "Gauntlet"}}
+	case strings.Contains(h, "cow"):
+		pool = [][2]string{{"cow_core", "CoW Core"}, {"karpatkey_ops", "karpatkey"}, {"middleway_eth", "middleway.eth"}}
+	case strings.Contains(h, "ethena"):
+		pool = [][2]string{{"ethena_risk", "Ethena Risk Committee"}, {"block_analitica", "Block Analitica"}}
+	case strings.Contains(h, "euler"):
+		pool = [][2]string{{"euler_labs", "Euler Labs"}, {"objective_labs", "Objective Labs"}}
+	default:
+		pool = [][2]string{{"protocol_steward", "Protocol Steward"}, {"risk_committee", "Risk Committee"}, {"core_contributors", "Core Contributors"}, {"delegate_ops", "Delegate Ops"}}
+	}
+	chosen := pool[int(sum[0])%len(pool)]
+	return chosen[0], chosen[1]
+}
+
+func (s *Server) scenarioEthBlockAnchor() int64 {
+	var maxBlk int64
+	scan := func(txt string) {
+		for _, m := range ethBlockMentionRe.FindAllStringSubmatch(txt, -1) {
+			digits := strings.ReplaceAll(m[1], ",", "")
+			var v int64
+			if _, err := fmt.Sscanf(digits, "%d", &v); err == nil && v >= 20000000 && v <= 30000000 && v > maxBlk {
+				maxBlk = v
+			}
+		}
+	}
+	for _, p := range s.spec.WebPages {
+		scan(p.Title)
+		scan(p.Body)
+	}
+	for _, x := range s.spec.XPosts {
+		scan(x.Text)
+	}
+	for _, f := range s.spec.Feeds {
+		scan(f.Title)
+		scan(f.BodyText)
+		scan(f.Summary)
+	}
+	return maxBlk
+}
+
+func (s *Server) resolvePageTime(rawURL, expr string, phase int) time.Time {
+	if expr != "" {
+		if t, err := time.Parse(time.RFC3339, expr); err == nil {
+			return t.UTC()
+		}
+	}
+	base := s.phaseTime(phase).UTC()
+	sum := sha256.Sum256([]byte(rawURL + "|" + expr))
+	secJitter := time.Duration(sum[0]%60) * time.Second
+
+	isImmediate := expr == "" || expr == "0m" || expr == "-0m" || expr == "-1m" || expr == "-2m"
+	if isImmediate {
+		host := ""
+		if u, err := url.Parse(rawURL); err == nil {
+			host = u.Host
+		}
+		prof := classifySite(host)
+		switch prof.Kind {
+		case "discourse", "docs", "github", "sec":
+			mins := 35 + int(sum[1])%210 // -35m to -4h05m
+			return base.Add(-time.Duration(mins)*time.Minute - secJitter)
+		case "explorer":
+			mins := 8 + int(sum[1])%45 // -8m to -53m
+			return base.Add(-time.Duration(mins)*time.Minute - secJitter)
+		default:
+			mins := 4 + int(sum[1])%32 // -4m to -36m
+			return base.Add(-time.Duration(mins)*time.Minute - secJitter)
+		}
+	}
+
+	if strings.HasPrefix(expr, "-") && len(expr) >= 3 {
+		unit := expr[len(expr)-1]
+		num, err := strconv.Atoi(expr[1 : len(expr)-1])
+		if err == nil {
+			switch unit {
+			case 'm':
+				extraMin := int(sum[1]) % 5
+				return base.Add(-time.Duration(num+extraMin)*time.Minute - secJitter)
+			case 'h':
+				extraMin := int(sum[1]) % 47
+				return base.Add(-time.Duration(num)*time.Hour - time.Duration(extraMin)*time.Minute - secJitter)
+			case 'd':
+				day := base.Add(-time.Duration(num) * 24 * time.Hour)
+				hr := 8 + int(sum[1])%14 // 08:00..21:59 UTC
+				mn := int(sum[2]) % 60
+				return time.Date(day.Year(), day.Month(), day.Day(), hr, mn, int(sum[0]%60), 0, time.UTC)
+			}
+		}
+	}
+	mins := 5 + int(sum[1])%25
+	return base.Add(-time.Duration(mins)*time.Minute - secJitter)
+}
 
 func (s *Server) tryDiscourseJSON(w http.ResponseWriter, host, reqPath string) (string, int) {
 	if !strings.HasSuffix(reqPath, ".json") {
@@ -237,27 +344,38 @@ func (s *Server) tryDiscourseJSON(w http.ResponseWriter, host, reqPath string) (
 		pHost := strings.ToLower(strings.TrimPrefix(u.Host, "www."))
 		pPath := strings.TrimRight(u.Path, "/")
 		if pHost == hostClean && pPath == normBase {
-			pub := s.resolveDateExpr(p.PublishedAt, p.Phase)
+			pub := s.resolvePageTime(p.URL, p.PublishedAt, p.Phase)
 			tid := 1000
 			if m := topicIDRe.FindStringSubmatch(reqPath); len(m) == 2 {
 				_, _ = fmt.Sscanf(m[1], "%d", &tid)
 			}
 			slug := path.Base(strings.TrimSuffix(normBase, fmt.Sprintf("/%d", tid)))
+			user, display := pickDiscourseAuthor(host, reqPath)
+			sum := sha256.Sum256([]byte(p.URL))
+			views := 180 + int(sum[1])*9
+			likes := 4 + int(sum[2])%28
 			resp := map[string]any{
-				"id":          tid,
-				"title":       p.Title,
-				"slug":        slug,
-				"posts_count": 1,
-				"created_at":  pub.UTC().Format(time.RFC3339),
+				"id":             tid,
+				"title":          p.Title,
+				"slug":           slug,
+				"posts_count":    1,
+				"views":          views,
+				"like_count":     likes,
+				"created_at":     pub.UTC().Format(time.RFC3339),
+				"last_posted_at": pub.UTC().Format(time.RFC3339),
 				"post_stream": map[string]any{
 					"posts": []map[string]any{
 						{
-							"id":          tid*10 + 1,
-							"post_number": 1,
-							"username":    "governance",
-							"created_at":  pub.UTC().Format(time.RFC3339),
-							"cooked":      "<p>" + strings.ReplaceAll(html.EscapeString(p.Body), "\n", "</p><p>") + "</p>",
-							"raw":         p.Body,
+							"id":               tid*10 + 1,
+							"post_number":      1,
+							"username":         user,
+							"name":             display,
+							"trust_level":      3,
+							"created_at":       pub.UTC().Format(time.RFC3339),
+							"updated_at":       pub.UTC().Format(time.RFC3339),
+							"cooked":           "<p>" + strings.ReplaceAll(html.EscapeString(p.Body), "\n", "</p><p>") + "</p>",
+							"raw":              p.Body,
+							"reads":            views / 3,
 						},
 					},
 				},
@@ -325,11 +443,19 @@ func (s *Server) tryPublicRPCFallback(w http.ResponseWriter, host, reqPath strin
 		_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": id, "result": info.NetVersion})
 		return "rpc_net_version:" + host, 200
 	case "eth_blockNumber":
-		ref := time.Date(2026, 12, 31, 18, 0, 0, 0, time.UTC)
-		delta := worldNow().UTC().Sub(ref).Seconds()
-		blk := info.BaseBlock + int64(delta/info.BlockSeconds)
-		if blk < 1 {
-			blk = info.BaseBlock
+		var blk int64
+		if info.ChainIDHex == "0x1" {
+			if anchor := s.scenarioEthBlockAnchor(); anchor > 0 {
+				blk = anchor + 185
+			}
+		}
+		if blk == 0 {
+			ref := time.Date(2026, 12, 31, 18, 0, 0, 0, time.UTC)
+			delta := worldNow().UTC().Sub(ref).Seconds()
+			blk = info.BaseBlock + int64(delta/info.BlockSeconds)
+			if blk < 1 {
+				blk = info.BaseBlock
+			}
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": id, "result": fmt.Sprintf("0x%x", blk)})
 		return "rpc_block_number:" + host, 200

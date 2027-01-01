@@ -66,7 +66,7 @@
       "item_id": "ITM-HIST-S29-004",
       "source_id": "S24",
       "external_id": "snapshot-aavedao-emode-wsteth-cbeth-s29-004",
-      "url": "https://snapshot.org/#/aavedao.eth/proposal/0x8b41c92a7f0e4b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a5590",
+      "url": "https://snapshot.org/#/aavedao.eth/proposal/0x1125a663b7a5e30d8a03c3af60e603ea3d150b1af9f6d4dd4b7cab4f2b09bb89",
       "title": "Snapshot Closed: [ARFC] Adjust E-Mode LTV and Reserve Factors for wstETH and cbETH on Aave V3 Ethereum Core",
       "body": "Snapshot aavedao.eth ({{T-20d_LONG}}) — Off-chain temperature check closed with 692,400 AAVE (98.4%) voting YAE and 11,250 AAVE voting NAE. The LlamaRisk proposal trims borrow-side reserve factors on correlated liquid staking pairs and aligns liquidation thresholds between Ethereum Core and Ethereum Prime instances.",
       "published_offset_min": -28800,
