@@ -21,13 +21,13 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/redact"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/webpage"
 	"github.com/freQuensy23-coder/Tank/internal/websearch"
@@ -132,8 +132,15 @@ func object(t *testing.T, text string) record.Record {
 
 func stored(t *testing.T, s *store.Store) []rows.Item {
 	t.Helper()
-	found, err := items.Search(testkit.Context(t), s, items.Query{SourceIDs: []string{"WEB"}, Limit: 100})
+	ids, err := store.Collect[string](testkit.Context(t), s,
+		`SELECT item_id FROM tank.items WHERE source_id = 'WEB' ORDER BY observed_at DESC, item_id COLLATE "C"`, nil)
 	must(t, err)
+	found := make([]rows.Item, len(ids))
+	for i, id := range ids {
+		item, err := newsdb.Get(testkit.Context(t), s, id)
+		must(t, err)
+		found[i] = *item
+	}
 	return found
 }
 

@@ -139,11 +139,12 @@ func TestSearchFiltersOrdersAndLimits(t *testing.T) {
 		query items.Query
 		want  string
 	}{
-		{items.Query{Text: "fed"}, "b a web-1 base old"},
-		{items.Query{}, "b a web-1 base old"},
+		{items.Query{Text: "fed"}, "b a base old"},
+		{items.Query{}, "b a base old"},
 		{items.Query{Text: "fed", Limit: 2}, "b a"},
-		{items.Query{Text: "fed", Since: &since}, "b a web-1"},
+		{items.Query{Text: "fed", Since: &since}, "b a"},
 		{items.Query{SourceIDs: []string{"S01", "S77"}}, "a base old"},
+		{items.Query{SourceIDs: []string{"WEB"}}, ""},
 		{items.Query{Text: "a", SourceIDs: []string{"S01"}, Since: &since, Limit: 5}, "a"},
 	} {
 		if got := find(t, s, c.query); got != c.want {

@@ -86,6 +86,7 @@ func TestTheBriefNamesTheProjectItsEventsItsNewsAndItsToken(t *testing.T) {
 			URL: ptr("https://example.org/news"), Body: ptr("SECRET BODY"), ObservedAt: testkit.Now().Add(-time.Duration(n+1) * 24 * time.Hour),
 		})
 	}
+	addItem(t, s, rows.Item{ItemID: "web-1", SourceID: "WEB", Title: ptr("Worldcoin search result"), Status: rows.ItemEvidence})
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		for _, obs := range []rows.SupplyObs{
 			{Kind: rows.SupplyInventory, TS: testkit.Now().Add(-time.Hour), Payload: record.Record{"balances": []any{

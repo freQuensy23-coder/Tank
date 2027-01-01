@@ -100,6 +100,22 @@ func TestSearchFindsTheNewestTwentyItemsOfItsPeriod(t *testing.T) {
 	}
 }
 
+func TestSearchLeavesOutWhatTheAgentReadOnTheWeb(t *testing.T) {
+	s, set := testkit.Postgres(t), tools(t, noMarket{})
+	addItem(t, s, rows.Item{
+		ItemID: "article", SourceID: "S01", Title: ptr("Aave buyback"), Body: ptr("Approved"),
+		ObservedAt: testkit.Now().AddDate(0, 0, -14),
+	})
+	for n := range 20 {
+		addItem(t, s, rows.Item{
+			ItemID: fmt.Sprintf("web-%d", n), SourceID: "WEB", Title: ptr("Aave buyback"), Body: ptr("Approved"),
+			Status: rows.ItemEvidence,
+		})
+	}
+	found := ids(read(t, s, set, "search_tank_items", record.Record{"query": "aave buyback"})["items"], "item_id")
+	expect(t, "hits", found, []string{"article"})
+}
+
 func TestLongHitsAreAllShownWithinTheLimit(t *testing.T) {
 	s := testkit.Postgres(t)
 	reader(t, s)
