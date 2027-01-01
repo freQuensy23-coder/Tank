@@ -65,7 +65,7 @@ func Search(ctx context.Context, q store.Querier, s Query) ([]rows.Item, error) 
 		limit = defaultHits
 	}
 	args := pgx.NamedArgs{"limit": limit}
-	where := []string{"status <> 'DUPLICATE'", "(content_hash IS NOT NULL OR status = 'BASELINE')"}
+	where := []string{"status NOT IN ('DUPLICATE', 'EVIDENCE')", "(content_hash IS NOT NULL OR status = 'BASELINE')"}
 	if terms != "" {
 		where = append(where, "search @@ to_tsquery('simple', @terms)")
 		args["terms"] = terms

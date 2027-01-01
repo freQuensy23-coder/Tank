@@ -192,6 +192,7 @@ Items by words, newest first (`search_tank_items` does the same):
 SELECT item_id, source_id, observed_at, status, title, url
 FROM tank.items
 WHERE search @@ plainto_tsquery('simple', %(words)s) AND observed_at > now() - interval '90 days'
+  AND status NOT IN ('DUPLICATE', 'EVIDENCE')
 ORDER BY observed_at DESC
 LIMIT 50;
 ```
