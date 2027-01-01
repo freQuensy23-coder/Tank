@@ -32,6 +32,7 @@ import (
 const (
 	ProtocolResponses       = config.ProtocolResponses
 	ProtocolChatCompletions = config.ProtocolChatCompletions
+	ProtocolAnthropic       = config.ProtocolAnthropic
 )
 
 type ModelConfig struct {
@@ -334,12 +335,12 @@ func resolveAgent(spec Spec) (*config.AgentSettings, error) {
 		if protocol == "" {
 			protocol = ProtocolResponses
 		}
-		if protocol != ProtocolResponses && protocol != ProtocolChatCompletions {
-			return nil, fault.Config("tank.ModelConfig.Protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+		if protocol != ProtocolResponses && protocol != ProtocolChatCompletions && protocol != ProtocolAnthropic {
+			return nil, fault.Config("tank.ModelConfig.Protocol must be %s, %s, or %s", ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic)
 		}
 		baseURL := strings.TrimRight(strings.TrimSpace(mc.BaseURL), "/")
-		if protocol == ProtocolChatCompletions && baseURL == "" {
-			return nil, fault.Config("tank.ModelConfig.BaseURL is required when Protocol is %s", ProtocolChatCompletions)
+		if (protocol == ProtocolChatCompletions || protocol == ProtocolAnthropic) && baseURL == "" {
+			return nil, fault.Config("tank.ModelConfig.BaseURL is required when Protocol is %s", protocol)
 		}
 		if mc.MaxOutputTokens < 0 {
 			return nil, fault.Config("tank.ModelConfig.MaxOutputTokens must not be negative")

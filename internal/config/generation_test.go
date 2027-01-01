@@ -301,9 +301,16 @@ func TestAgentSettings(t *testing.T) {
 	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nmax_output_tokens: 0\n"}).Agent()
 	expect(t, err, fault.ConfigurationError, "agent.yaml max_output_tokens must be a positive integer")
 	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nprotocol: grpc\n"}).Agent()
-	expect(t, err, fault.ConfigurationError, "agent.yaml protocol must be responses or chat_completions")
+	expect(t, err, fault.ConfigurationError, "agent.yaml protocol must be responses, chat_completions, or anthropic")
 	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nprotocol: chat_completions\n"}).Agent()
 	expect(t, err, fault.ConfigurationError, "agent.yaml base_url is required when protocol is chat_completions")
+	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nprotocol: anthropic\n"}).Agent()
+	expect(t, err, fault.ConfigurationError, "agent.yaml base_url is required when protocol is anthropic")
+	g = generation(t, map[string]string{"agent.yaml": "model_id: claude-sonnet-5-6\nprotocol: anthropic\nbase_url: https://api.anthropic.com\ncache_control: ephemeral\n"})
+	agent, err = g.Agent()
+	if err != nil || agent.Protocol != config.ProtocolAnthropic || agent.CacheControl != "ephemeral" || agent.UsesCodexGateway() {
+		t.Errorf("got %+v, %v", agent, err)
+	}
 }
 
 func TestRepositoryConfigurationResolves(t *testing.T) {

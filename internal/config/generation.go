@@ -18,6 +18,7 @@ import (
 const (
 	ProtocolResponses       = "responses"
 	ProtocolChatCompletions = "chat_completions"
+	ProtocolAnthropic       = "anthropic"
 
 	DefaultMaxRunning       = 2
 	DefaultContextWindow    = 256000
@@ -54,7 +55,7 @@ type AgentSettings struct {
 }
 
 func (a AgentSettings) UsesCodexGateway() bool {
-	return a.Protocol != ProtocolChatCompletions && a.BaseURL == ""
+	return a.Protocol != ProtocolChatCompletions && a.Protocol != ProtocolAnthropic && a.BaseURL == ""
 }
 
 func (a AgentSettings) ResolveAPIKey(env Source) (string, error) {
@@ -384,14 +385,14 @@ func (g *Generation) Agent() (AgentSettings, error) {
 	}
 	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
 		switch protocol {
-		case ProtocolResponses, ProtocolChatCompletions:
+		case ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic:
 			agent.Protocol = protocol
 		default:
-			return AgentSettings{}, fault.Config("agent.yaml protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+			return AgentSettings{}, fault.Config("agent.yaml protocol must be %s, %s, or %s", ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic)
 		}
 	}
-	if agent.Protocol == ProtocolChatCompletions && agent.BaseURL == "" {
-		return AgentSettings{}, fault.Config("agent.yaml base_url is required when protocol is %s", ProtocolChatCompletions)
+	if (agent.Protocol == ProtocolChatCompletions || agent.Protocol == ProtocolAnthropic) && agent.BaseURL == "" {
+		return AgentSettings{}, fault.Config("agent.yaml base_url is required when protocol is %s", agent.Protocol)
 	}
 	if rawHeaders, ok := raw["headers"]; ok && rawHeaders != nil {
 		hdrMap, ok := rawHeaders.(record.Record)

@@ -144,7 +144,7 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 	}
 	messages := convertChatMessages(r.Messages, b.cfg.PreserveReasoning)
 	if cacheMode := resolveAnthropicCacheControl(b.cfg.Model, b.cfg.CacheControl); cacheMode != "" {
-		applyAnthropicCacheControl(messages, tools, cacheMode)
+		applyAnthropicCacheControl(messages, tools, cacheMode, toolPartMarkersSupported(b.cfg.BaseURL))
 	}
 	payload := chatRequest{
 		Model:           b.cfg.Model,
@@ -471,39 +471,58 @@ func resolveAnthropicCacheControl(model, configured string) string {
 	}
 }
 
-func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode string) {
+func toolPartMarkersSupported(baseURL string) bool {
+	lower := strings.ToLower(strings.TrimSpace(baseURL))
+	return strings.Contains(lower, "openrouter.ai") || strings.Contains(lower, "nousresearch.com")
+}
+
+func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode string, toolPartMarkers bool) {
 	cc := &chatCacheControl{Type: mode}
 
-	markTextMessage := func(m *chatMessage) {
+	markTextMessage := func(m *chatMessage) bool {
 		text, ok := m.Content.(string)
 		if !ok || strings.TrimSpace(text) == "" {
-			return
+			return false
 		}
 		m.Content = []chatContentPart{{
 			Type:         "text",
 			Text:         text,
 			CacheControl: cc,
 		}}
+		return true
 	}
 
+	used := 0
 	lastSystem := -1
 	for i := range messages {
 		if messages[i].Role == "system" {
 			lastSystem = i
 		}
 	}
-	if lastSystem >= 0 {
-		markTextMessage(&messages[lastSystem])
+	if lastSystem >= 0 && markTextMessage(&messages[lastSystem]) {
+		used++
 	}
 
 	if len(tools) > 0 {
 		tools[len(tools)-1].CacheControl = cc
+		used++
 	}
 
-	for i := len(messages) - 1; i >= 0; i-- {
-		if messages[i].Role == "user" || messages[i].Role == "tool" {
-			markTextMessage(&messages[i])
-			break
+	remaining := 4 - used
+	if remaining <= 0 {
+		return
+	}
+	marked := 0
+	for i := len(messages) - 1; i >= 0 && marked < remaining; i-- {
+		role := messages[i].Role
+		if role == "system" {
+			continue
+		}
+		if role == "tool" && !toolPartMarkers {
+			continue
+		}
+		if markTextMessage(&messages[i]) {
+			marked++
 		}
 	}
 }

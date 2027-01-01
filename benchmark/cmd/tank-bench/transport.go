@@ -268,6 +268,10 @@ func (r *worldTransport) recordLLMResponse(seq int64, status int, elapsed time.D
 			r.writeSummary(seq, status, elapsed, obj, extractResponsesTools(obj), obj["usage"], obj["status"])
 			return
 		}
+		if obj["type"] == "message" {
+			r.writeSummary(seq, status, elapsed, obj, extractAnthropicTools(obj), normalizeAnthropicUsage(obj["usage"]), obj["stop_reason"])
+			return
+		}
 	}
 	_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response-%d.txt", seq, status)), body, 0o600)
 }
@@ -337,6 +341,49 @@ func extractChatFinish(parsed map[string]any) any {
 	return c0["finish_reason"]
 }
 
+func extractAnthropicTools(parsed map[string]any) []string {
+	var tools []string
+	blocks, _ := parsed["content"].([]any)
+	for _, raw := range blocks {
+		blk, _ := raw.(map[string]any)
+		if blk["type"] == "tool_use" {
+			if name, ok := blk["name"].(string); ok && name != "" {
+				tools = append(tools, name)
+			}
+		}
+	}
+	return tools
+}
+
+func numVal(v any) float64 {
+	if f, ok := v.(float64); ok {
+		return f
+	}
+	return 0
+}
+
+func normalizeAnthropicUsage(raw any) any {
+	u, ok := raw.(map[string]any)
+	if !ok {
+		return raw
+	}
+	baseIn := numVal(u["input_tokens"])
+	cacheCreate := numVal(u["cache_creation_input_tokens"])
+	cacheRead := numVal(u["cache_read_input_tokens"])
+	outTok := numVal(u["output_tokens"])
+	totalIn := baseIn + cacheCreate + cacheRead
+	out := map[string]any{
+		"input_tokens":  totalIn,
+		"output_tokens": outTok,
+		"total_tokens":  totalIn + outTok,
+		"input_tokens_details": map[string]any{
+			"cached_tokens":         cacheRead,
+			"cache_creation_tokens": cacheCreate,
+		},
+	}
+	return out
+}
+
 func normalizeChatUsage(raw any) any {
 	u, ok := raw.(map[string]any)
 	if !ok {
@@ -349,6 +396,11 @@ func normalizeChatUsage(raw any) any {
 	}
 	if ptd, ok := u["prompt_tokens_details"]; ok {
 		out["input_tokens_details"] = ptd
+	} else if u["cache_read_input_tokens"] != nil || u["cache_creation_input_tokens"] != nil {
+		out["input_tokens_details"] = map[string]any{
+			"cached_tokens":         numVal(u["cache_read_input_tokens"]),
+			"cache_creation_tokens": numVal(u["cache_creation_input_tokens"]),
+		}
 	}
 	if ctd, ok := u["completion_tokens_details"]; ok {
 		out["output_tokens_details"] = ctd

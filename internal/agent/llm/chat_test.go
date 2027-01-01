@@ -278,8 +278,8 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 	req := llm.Request{
 		Messages: []llm.Message{
 			{Role: schema.AgenticRoleTypeSystem, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.UserInputText{Text: "system rules"})}},
-			{Role: schema.AgenticRoleTypeUser, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.UserInputText{Text: "news item"})}},
-			{Role: schema.AgenticRoleTypeAssistant, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.FunctionToolCall{CallID: "c1", Name: "search", Arguments: `{}`})}},
+			{Role: schema.AgenticRoleTypeUser, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.UserInputText{Text: "older news"})}},
+			{Role: schema.AgenticRoleTypeAssistant, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.AssistantGenText{Text: "checking"}), schema.NewContentBlock(&schema.FunctionToolCall{CallID: "c1", Name: "search", Arguments: `{}`})}},
 			{Role: schema.AgenticRoleTypeUser, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.FunctionToolResult{CallID: "c1", Content: []*schema.FunctionToolResultContentBlock{{Text: &schema.UserInputText{Text: "search hit"}}}})}},
 		},
 		Tools:    tools,
@@ -301,11 +301,15 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 		t.Fatalf("expected ephemeral cache_control on system message, got %v", msgs[0])
 	}
 	if _, isStr := msgs[1].(map[string]any)["content"].(string); !isStr {
-		t.Fatalf("expected earlier user message to remain plain string, got %T", msgs[1].(map[string]any)["content"])
+		t.Fatalf("expected older user message outside 2-message rolling window to stay plain string, got %T", msgs[1].(map[string]any)["content"])
+	}
+	asstContent, ok := msgs[2].(map[string]any)["content"].([]any)
+	if !ok || len(asstContent) != 1 || asstContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
+		t.Fatalf("expected ephemeral cache_control on second-to-last message, got %v", msgs[2])
 	}
 	toolContent, ok := msgs[3].(map[string]any)["content"].([]any)
 	if !ok || len(toolContent) != 1 || toolContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
-		t.Fatalf("expected ephemeral cache_control on latest tool message, got %v", msgs[3])
+		t.Fatalf("expected ephemeral cache_control on latest tool message for openrouter, got %v", msgs[3])
 	}
 	gotTools := s.bodies[0]["tools"].([]any)
 	if _, has := gotTools[0].(map[string]any)["cache_control"]; has {
@@ -313,6 +317,26 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 	}
 	if gotTools[1].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
 		t.Fatalf("expected ephemeral cache_control on last tool, got %v", gotTools[1])
+	}
+
+	cProxy, sProxy, _ := chatClient(t, llm.Config{
+		Model:    "rmr/anthropic/claude-sonnet-5-6",
+		Protocol: llm.ProtocolChatCompletions,
+		BaseURL:  "https://bifrost.vkusvill.ru/v1",
+		APIKey:   "k",
+	}, reply{status: 200, body: okBody})
+	if _, err := cProxy.Generate(testkit.Context(t), req); err != nil {
+		t.Fatal(err)
+	}
+	pMsgs := sProxy.bodies[0]["messages"].([]any)
+	if _, isStr := pMsgs[3].(map[string]any)["content"].(string); !isStr {
+		t.Fatalf("expected tool message to stay plain string on non-openrouter gateway, got %T", pMsgs[3].(map[string]any)["content"])
+	}
+	if _, ok := pMsgs[2].(map[string]any)["content"].([]any); !ok {
+		t.Fatalf("expected assistant message to receive rolling breakpoint on non-openrouter gateway")
+	}
+	if _, ok := pMsgs[1].(map[string]any)["content"].([]any); !ok {
+		t.Fatalf("expected user message to receive reallocated rolling breakpoint on non-openrouter gateway")
 	}
 
 	cOff, sOff, _ := chatClient(t, llm.Config{

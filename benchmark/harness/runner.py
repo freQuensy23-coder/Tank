@@ -1009,7 +1009,7 @@ def main() -> None:
     ap.add_argument("--pack", choices=(*PACKS, "all"), default="synthetic", help="synthetic: invented news in an invented internet; real: news of the past on the real internet")
     ap.add_argument("--model", default="gpt-6.3-astra", help="Model ID")
     ap.add_argument("--reasoning-effort", default="", help="Override reasoning effort (e.g. low, medium, high, xhigh, max)")
-    ap.add_argument("--llm-protocol", choices=("responses", "responses_direct", "chat_completions"), default="responses", help="LLM wire protocol")
+    ap.add_argument("--llm-protocol", choices=("responses", "responses_direct", "chat_completions", "anthropic"), default="responses", help="LLM wire protocol")
     ap.add_argument("--llm-url", default=DEFAULT_LLM_URL, help="LLM endpoint URL (Codex responses URL or OpenAI-compatible base URL)")
     ap.add_argument("--llm-key-env", default="", help="Environment variable name holding the LLM API key")
     ap.add_argument("--llm-key-file", default="", help="Path to file holding the LLM API key")
