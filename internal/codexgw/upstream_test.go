@@ -90,3 +90,40 @@ func TestAnErrorEventOfABusyServerIsAnOutage(t *testing.T) {
 		}
 	}
 }
+
+func TestUpstreamForwardsPromptCacheKeyAsStickySessionHeaders(t *testing.T) {
+	seen := make(chan *http.Request, 1)
+	transport := testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
+		seen <- req
+		return &http.Response{
+			StatusCode: http.StatusOK,
+			Header: http.Header{
+				"Content-Type":       {"text/event-stream"},
+				"X-Codex-Turn-State": {"sticky-turn-xyz"},
+			},
+			Body: io.NopCloser(strings.NewReader(created)),
+		}, nil
+	})
+	r := newUpstreamRig(t, upstreamURL, upstreamKey, transport)
+	req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://codex.internal/v1/responses",
+		strings.NewReader(`{"model":"gpt-6.1-sol","prompt_cache_key":"SES-CACHE-42","input":"hi","stream":true}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := r.gateway.RoundTripper().RoundTrip(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	_, _ = io.ReadAll(resp.Body)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d", resp.StatusCode)
+	}
+	got := <-seen
+	if got.Header.Get("Session_id") != "SES-CACHE-42" || got.Header.Get("Conversation_id") != "SES-CACHE-42" {
+		t.Fatalf("expected Session_id and Conversation_id derived from prompt_cache_key, got %v", got.Header)
+	}
+	if resp.Header.Get("X-Codex-Turn-State") != "sticky-turn-xyz" {
+		t.Fatalf("expected X-Codex-Turn-State forwarded in response, got %q", resp.Header.Get("X-Codex-Turn-State"))
+	}
+}

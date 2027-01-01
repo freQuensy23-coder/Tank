@@ -18,6 +18,7 @@ import (
 const (
 	ProtocolResponses       = "responses"
 	ProtocolChatCompletions = "chat_completions"
+	ProtocolAnthropic       = "anthropic"
 
 	DefaultMaxRunning       = 2
 	DefaultContextWindow    = 256000
@@ -50,10 +51,11 @@ type AgentSettings struct {
 	Headers           map[string]string
 	MaxOutputTokens   int
 	PreserveReasoning bool
+	CacheControl      string
 }
 
 func (a AgentSettings) UsesCodexGateway() bool {
-	return a.Protocol != ProtocolChatCompletions && a.BaseURL == ""
+	return a.Protocol != ProtocolChatCompletions && a.Protocol != ProtocolAnthropic && a.BaseURL == ""
 }
 
 func (a AgentSettings) ResolveAPIKey(env Source) (string, error) {
@@ -374,17 +376,23 @@ func (g *Generation) Agent() (AgentSettings, error) {
 		SessionHeader:     strings.TrimSpace(record.Str(raw, "session_header")),
 		MaxOutputTokens:   explicitMaxOut,
 		PreserveReasoning: preserveReasoning,
+		CacheControl:      strings.ToLower(strings.TrimSpace(record.Str(raw, "cache_control"))),
+	}
+	switch agent.CacheControl {
+	case "", "auto", "ephemeral", "off", "none":
+	default:
+		return AgentSettings{}, fault.Config("agent.yaml cache_control must be auto, ephemeral, or off")
 	}
 	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
 		switch protocol {
-		case ProtocolResponses, ProtocolChatCompletions:
+		case ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic:
 			agent.Protocol = protocol
 		default:
-			return AgentSettings{}, fault.Config("agent.yaml protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+			return AgentSettings{}, fault.Config("agent.yaml protocol must be %s, %s, or %s", ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic)
 		}
 	}
-	if agent.Protocol == ProtocolChatCompletions && agent.BaseURL == "" {
-		return AgentSettings{}, fault.Config("agent.yaml base_url is required when protocol is %s", ProtocolChatCompletions)
+	if (agent.Protocol == ProtocolChatCompletions || agent.Protocol == ProtocolAnthropic) && agent.BaseURL == "" {
+		return AgentSettings{}, fault.Config("agent.yaml base_url is required when protocol is %s", agent.Protocol)
 	}
 	if rawHeaders, ok := raw["headers"]; ok && rawHeaders != nil {
 		hdrMap, ok := rawHeaders.(record.Record)

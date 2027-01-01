@@ -59,6 +59,17 @@ func main() {
 			SessionHeader:   sessionHeader,
 			Headers:         headers,
 		}
+	case "anthropic":
+		directLLMURL = llmURL
+		modelCfg = &tank.ModelConfig{
+			Model:           modelID,
+			Protocol:        tank.ProtocolAnthropic,
+			BaseURL:         llmURL,
+			APIKey:          llmKey,
+			ReasoningEffort: effort,
+			SessionHeader:   sessionHeader,
+			Headers:         headers,
+		}
 	case "responses_direct":
 		directLLMURL = llmURL
 		modelCfg = &tank.ModelConfig{

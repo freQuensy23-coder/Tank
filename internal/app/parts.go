@@ -207,6 +207,7 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 				Headers:           agentSettings.Headers,
 				MaxOutputTokens:   agentSettings.MaxOutputTokens,
 				PreserveReasoning: agentSettings.PreserveReasoning,
+				CacheControl:      agentSettings.CacheControl,
 				Replay:            w.gen.Settings().Replay,
 			},
 			Transport: rt,

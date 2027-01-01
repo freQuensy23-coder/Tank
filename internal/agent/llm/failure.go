@@ -26,9 +26,9 @@ const (
 var (
 	code = regexp.MustCompile(`^[A-Za-z0-9_.-]{1,64}$`)
 
-	overflowTexts = []string{"context window", "context_length", "maximum context length"}
+	overflowTexts = []string{"context window", "context_length", "maximum context length", "prompt is too long"}
 
-	busy    = []string{"rate_limit_exceeded", "server_error", "server_is_overloaded", "slow_down"}
+	busy    = []string{"rate_limit_exceeded", "server_error", "server_is_overloaded", "overloaded_error", "slow_down"}
 	lasting = []string{
 		"codex_gateway_failed", "codex_redirect_refused", "codex_response_invalid", "codex_stream_failed", "codex_stream_invalid",
 	}

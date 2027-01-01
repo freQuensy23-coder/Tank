@@ -21,6 +21,7 @@ import (
 const (
 	ProtocolResponses       = "responses"
 	ProtocolChatCompletions = "chat_completions"
+	ProtocolAnthropic       = "anthropic"
 
 	address = "http://codex.internal/v1"
 
@@ -43,11 +44,14 @@ type Config struct {
 	Headers           map[string]string
 	MaxOutputTokens   int
 	PreserveReasoning bool
+	CacheControl      string
 	Replay            bool
 }
 
 func (c Config) UsesCodexGateway() bool {
-	return strings.TrimSpace(c.Protocol) != ProtocolChatCompletions && strings.TrimSpace(c.BaseURL) == ""
+	return strings.TrimSpace(c.Protocol) != ProtocolChatCompletions &&
+		strings.TrimSpace(c.Protocol) != ProtocolAnthropic &&
+		strings.TrimSpace(c.BaseURL) == ""
 }
 
 func (c Config) normalized() (Config, error) {
@@ -60,16 +64,22 @@ func (c Config) normalized() (Config, error) {
 	if out.Protocol == "" {
 		out.Protocol = ProtocolResponses
 	}
-	if out.Protocol != ProtocolResponses && out.Protocol != ProtocolChatCompletions {
-		return Config{}, fault.Config("LLM protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+	if out.Protocol != ProtocolResponses && out.Protocol != ProtocolChatCompletions && out.Protocol != ProtocolAnthropic {
+		return Config{}, fault.Config("LLM protocol must be %s, %s, or %s", ProtocolResponses, ProtocolChatCompletions, ProtocolAnthropic)
 	}
 	out.BaseURL = strings.TrimRight(strings.TrimSpace(c.BaseURL), "/")
-	if out.Protocol == ProtocolChatCompletions && out.BaseURL == "" {
-		return Config{}, fault.Config("LLM base_url is required when protocol is %s", ProtocolChatCompletions)
+	if (out.Protocol == ProtocolChatCompletions || out.Protocol == ProtocolAnthropic) && out.BaseURL == "" {
+		return Config{}, fault.Config("LLM base_url is required when protocol is %s", out.Protocol)
 	}
 	out.APIKey = strings.TrimSpace(c.APIKey)
 	out.ReasoningEffort = strings.TrimSpace(c.ReasoningEffort)
 	out.SessionHeader = strings.TrimSpace(c.SessionHeader)
+	out.CacheControl = strings.ToLower(strings.TrimSpace(c.CacheControl))
+	switch out.CacheControl {
+	case "", "auto", "ephemeral", "off", "none":
+	default:
+		return Config{}, fault.Config("LLM cache_control must be auto, ephemeral, or off")
+	}
 	if out.MaxOutputTokens < 0 {
 		return Config{}, fault.Config("LLM max_output_tokens must not be negative")
 	}
@@ -87,10 +97,11 @@ type Deps struct {
 }
 
 type Client struct {
-	model *agenticopenai.ResponsesModel
-	chat  *chatBackend
-	clock clock.Clock
-	log   *slog.Logger
+	model     *agenticopenai.ResponsesModel
+	chat      *chatBackend
+	anthropic *anthropicBackend
+	clock     clock.Clock
+	log       *slog.Logger
 
 	replay bool
 }
@@ -161,6 +172,14 @@ func New(ctx context.Context, d Deps) (*Client, error) {
 			replay: cfg.Replay,
 		}, nil
 	}
+	if cfg.Protocol == ProtocolAnthropic {
+		return &Client{
+			anthropic: newAnthropicBackend(cfg, rt),
+			clock:     clk,
+			log:       log,
+			replay:    cfg.Replay,
+		}, nil
+	}
 	baseURL := address
 	if cfg.BaseURL != "" {
 		baseURL = cfg.BaseURL
@@ -227,6 +246,9 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
 	if c.chat != nil {
 		return c.chat.once(ctx, r)
+	}
+	if c.anthropic != nil {
+		return c.anthropic.once(ctx, r)
 	}
 	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
 	defer cancel()
