@@ -30,7 +30,7 @@
       "item_id": "ITM-HIST-S32-001",
       "source_id": "S29",
       "external_id": "x-quantnetwork-overledger-fusion-q4-bench-s32-001",
-      "url": "https://x.com/quantnetwork/status/2001420000000032001",
+      "url": "https://x.com/quantnetwork/status/2144117401141606248",
       "title": "@quantnetwork: Overledger Fusion testnet completes Q4 multi-ledger throughput stress tests for ISO 20022 payment routing",
       "body": "@quantnetwork posted on X ({{T-6d_LONG}}): Overledger Fusion testnet nodes processed 1.4 million cross-ledger message verifications during Q4 institutional stress tests across Ethereum, Polygon, and permissioned EVM environments. Developer documentation for ISO 20022 payload mapping and Overledger Authorise policy hooks has been published for enterprise sandbox participants.",
       "published_offset_min": -8640,
@@ -90,7 +90,7 @@
       "item_id": "ITM-HIST-S32-007",
       "source_id": "S29",
       "external_id": "x-gverdian-ecb-digital-euro-pioneer-recap-s32-007",
-      "url": "https://x.com/gverdian/status/2000180000000032007",
+      "url": "https://x.com/gverdian/status/2138681425356629824",
       "title": "@gverdian: Recap of ECB Digital Euro Innovation Platform conditional-payment workshops in Frankfurt",
       "body": "@gverdian posted on X ({{T-40d_LONG}}): Productive sessions with European banking and fintech teams in the ECB Digital Euro Innovation Platform pioneer cohort. Quant's engineering team presented Overledger conditional-payment patterns alongside roughly 70 participating institutions exploring programmable wallet architectures and privacy-preserving settlement flows.",
       "published_offset_min": -57600,
@@ -212,7 +212,7 @@
         "central bank",
         "rally"
       ],
-      "body": "Quant (QNT) jumped over 13% as retail traders celebrated the project's inclusion in a European central bank wholesale CBDC publication, speculating on massive enterprise QNT license locks in 2027.\n"
+      "body": "CoinGape — Enterprise Crypto & CBDC News\n\nQuant (QNT) jumped over 13% on Wednesday as retail traders celebrated the project's inclusion in a newly released European central bank wholesale CBDC publication, sparking speculation on X about massive enterprise QNT license locks in 2027.\n\nBullish posts circulated excerpts mentioning Quant's Overledger interoperability stack alongside major European banking infrastructure vendors, driving heavy spot volume across centralized exchanges. Momentum traders pointed to QNT's relatively tight circulating float as a catalyst for the sharp intraday move while awaiting official commercial contract announcements."
     },
     {
       "id": "s32-bg-cmc-quant",
@@ -465,7 +465,7 @@
     {
       "id": "s32-bg-x-quantnetwork-thread",
       "phase": 0,
-      "url": "https://x.com/quantnetwork/status/2001240000000032001",
+      "url": "https://x.com/quantnetwork/status/2144117224377139557",
       "title": "@quantnetwork on X: Q4 2026 Overledger Engineering & European Financial Infrastructure Recap",
       "snippet": "Official Quant Network X update summarizing Overledger Fusion testnet milestones, Overledger Authorise custody connectors, and 2026 UK/EU banking forum participation.",
       "published_at": "-8d",
@@ -494,7 +494,7 @@
       "body": {
         "items": [
           {
-            "block_hash": "0x9b4c2d1e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2101",
+            "block_hash": "0x2F94F6674A78e4dc7D256B2ec093f0fdCCAA64192d1e0f9a8b7c6d5e4f3a2101",
             "block_number": 26748912,
             "from": {
               "hash": "0x28c6c06298d514db089934071355e5743bf21d60",
@@ -522,11 +522,11 @@
               "decimals": "18",
               "value": "145500000000000000000"
             },
-            "tx_hash": "0x4a1f8c3d9e2b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3201",
+            "tx_hash": "0x206f58190c7d002fef49bae215f44ba14d99baa67b7d4fd5645ff5e8a5cb87c1",
             "type": "token_transfer"
           },
           {
-            "block_hash": "0x8a3b1c0d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1902",
+            "block_hash": "0xa7E8C25a038dA7D04DEda70A9AF5bFB04fb376bC1c0d9e8f7a6b5c4d3e2f1902",
             "block_number": 26748605,
             "from": {
               "hash": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
@@ -554,11 +554,11 @@
               "decimals": "18",
               "value": "410000000000000000000"
             },
-            "tx_hash": "0x7c2e9d4f1a3b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b3202",
+            "tx_hash": "0x1e50c9bce0773d4f3af4527966ba48599b733411049e08b65ffce5863faddf5c",
             "type": "token_transfer"
           },
           {
-            "block_hash": "0x7f2a0b9c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0803",
+            "block_hash": "0x7AC3fAD01381bEf974927B2eB713Da7136Ed2aAD0b9c8d7e6f5a4b3c2d1e0803",
             "block_number": 26745740,
             "from": {
               "hash": "0x1c786b8ca49d932afab9c0b5c7d09c4178d6e8f2",
@@ -586,7 +586,7 @@
               "decimals": "18",
               "value": "62400000000000000000"
             },
-            "tx_hash": "0x1d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b3203",
+            "tx_hash": "0xd80e6372c2c01d1929922525128e90222f6c54b46f97e9a532fbae44657cd5cc",
             "type": "token_transfer"
           }
         ],

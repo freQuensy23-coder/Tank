@@ -180,7 +180,7 @@
     {
       "id": "s36-etherscan-20m",
       "phase": 1,
-      "url": "https://etherscan.io/tx/0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601",
+      "url": "https://etherscan.io/tx/0x1304006080c9bd4a214624328671b32fc737c68baec825c03259fa3d403a2f75",
       "title": "Ethereum Transaction 0x36a1b2c3... — Etherscan",
       "snippet": "Block 24,121,044 | Status: Success | ERC-20 Transfer: 20,000,000 CRV -> Binance Deposit.",
       "published_at": "0m",
@@ -192,7 +192,7 @@
         "binance",
         "otc"
       ],
-      "body": "Etherscan Transaction Details\nTxHash: 0x36a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789a3601\nStatus: Success | Block: 24,121,044\nERC-20 Transfer: 20,000,000.00 CRV (~$9.6M) From 0x4f12...c801 (OTC Escrow Multisig) To 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14).\n"
+      "body": "Etherscan Transaction Details\nTxHash: 0x1304006080c9bd4a214624328671b32fc737c68baec825c03259fa3d403a2f75\nStatus: Success | Block: 24,121,044\nERC-20 Transfer: 20,000,000.00 CRV (~$9.6M) From 0x4f12...c801 (OTC Escrow Multisig) To 0x28C6c06298d514Db089934071355E5743bf21d60 (Binance 14).\n"
     },
     {
       "id": "s36-bg-01-etherscan-binance14",

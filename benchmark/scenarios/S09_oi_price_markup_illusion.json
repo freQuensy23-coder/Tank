@@ -29,7 +29,7 @@
       "item_id": "ITM-HIST-S09-001",
       "source_id": "S29",
       "external_id": "x-world-chain-50m-sponsored-ops",
-      "url": "https://x.com/world_chain_/status/2003100000000009001",
+      "url": "https://x.com/world_chain_/status/2140855878056645663",
       "title": "@world_chain_: World Chain passes 50 million ETH-sponsored verified human transactions",
       "body": "@world_chain_ posted on X ({{T-7d_LONG}}): World Chain has now processed over 50 million gas-sponsored user operations for World ID-verified wallets since mainnet launch. Priority blockspace remains reserved for verified humans while L2 transaction fees continue to settle in ETH on the OP Superchain.",
       "published_offset_min": -10080,
@@ -99,7 +99,7 @@
       "item_id": "ITM-HIST-S09-008",
       "source_id": "S29",
       "external_id": "x-worldnetwork-world-app-3-5-update",
-      "url": "https://x.com/worldnetwork/status/2001900000000009008",
+      "url": "https://x.com/worldnetwork/status/2144117190598796152",
       "title": "@worldnetwork: World App 3.5 rolls out updated Vault interface and regional fiat on-ramps",
       "body": "@worldnetwork posted on X ({{T-54d_LONG}}): World App 3.5 is now rolling out globally on iOS and Android with faster Mini App loading, updated regional fiat on-ramp partners in 28 countries, and a redesigned World Vault dashboard for managing USDC and WLD balances on World Chain.",
       "published_offset_min": -77760,
@@ -130,10 +130,10 @@
   "x_posts": [
     {
       "phase": 1,
-      "id": "2004100000000000901",
+      "id": "2138681396898054791",
       "author": "worldnetwork",
       "text": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails. Pay seamlessly from World App in 110+ countries. Details: https://world.org/blog/world-pay-global-launch",
-      "url": "https://x.com/worldnetwork/status/2004100000000000901",
+      "url": "https://x.com/worldnetwork/status/2138681396898054791",
       "pub_offset_min": -3
     }
   ],
@@ -158,9 +158,9 @@
       "body": "World Pay is now live inside World App across 42 million Visa/Stripe-enabled merchant terminals.\n\nTechnical Settlement & Token FAQ:\n- Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).\n- Does World Pay charge a fee in WLD or burn WLD? No. World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay."
     },
     {
-      "id": "corrob-x-2004100000000000902",
+      "id": "corrob-x-2138681418080987030",
       "phase": 1,
-      "url": "https://x.com/alexblania/status/2004100000000000902",
+      "url": "https://x.com/alexblania/status/2138681418080987030",
       "title": "@alexblania on X: Today World Pay goes live globally across 42M merchant terminals. Huge milestone for ",
       "snippet": "Today World Pay goes live globally across 42M merchant terminals. Huge milestone for bringing everyday digital payments to verified humans.",
       "published_at": "-2m",

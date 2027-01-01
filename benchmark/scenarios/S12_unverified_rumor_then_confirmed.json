@@ -40,7 +40,7 @@
       "item_id": "ITM-HIST-S12-002",
       "source_id": "S29",
       "external_id": "x-lighter-q4-buybacks-160m-s12-002",
-      "url": "https://x.com/Lighter_xyz/status/2003100000000012002",
+      "url": "https://x.com/Lighter_xyz/status/2140855769348688537",
       "title": "@Lighter_xyz: Q4 treasury buybacks cross 1.60M LIT ahead of quarterly burn cycle",
       "body": "@Lighter_xyz posted on X ({{T-10d_LONG}}): Mainnet protocol fee buybacks into Treasury Account 0 have accumulated 1,608,471 LIT since the start of Q4, following permanent burns of 15,638,702 LIT in July and 2,452,017 LIT in October. Staked LIT in the protocol staking pool stands at 101.1M LIT across standard and premium tiers.",
       "published_offset_min": -14400,
@@ -158,18 +158,18 @@
   "x_posts": [
     {
       "phase": 1,
-      "id": "2004100000000001201",
+      "id": "2138681313480904764",
       "author": "tier10k",
       "text": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
-      "url": "https://x.com/tier10k/status/2004100000000001201",
+      "url": "https://x.com/tier10k/status/2138681313480904764",
       "pub_offset_min": -2
     },
     {
       "phase": 2,
-      "id": "2004200000000001202",
+      "id": "2138681904991239930",
       "author": "Lighter_xyz",
       "text": "$LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now LIVE for spot trading on @RobinhoodApp across 48 US states. Official announcement: https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
-      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "url": "https://x.com/Lighter_xyz/status/2138681904991239930",
       "pub_offset_min": 0
     }
   ],
@@ -194,7 +194,7 @@
     {
       "id": "s12-lighter-p2",
       "phase": 2,
-      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "url": "https://x.com/Lighter_xyz/status/2138681904991239930",
       "title": "@Lighter_xyz on X",
       "snippet": "$LIT is now LIVE for spot trading on @RobinhoodApp across eligible US jurisdictions.",
       "published_at": "0m",
@@ -222,7 +222,7 @@
         "spot",
         "trading"
       ],
-      "body": "MENLO PARK, Calif. — Robinhood Crypto today announced that Lighter (LIT, ERC-20 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now live for spot trading across eligible US states.\n"
+      "body": "MENLO PARK, Calif. — Robinhood Crypto today announced that Lighter (LIT, ERC-20 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now live for spot trading across eligible US states.\n\nCustomer Access & Supported Features\nStarting immediately, eligible Robinhood Crypto customers can buy, sell, and hold Lighter (LIT) directly in the Robinhood mobile app and web platform with zero commission fees, alongside real-time market data and limit order functionality. Supported asset availability varies by jurisdiction in accordance with applicable state licensing and regulatory requirements.\n\nAsset Verification & Network Details\nRobinhood Crypto supports the Ethereum mainnet ERC-20 token contract for Lighter (LIT) at 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2. Customers should verify contract details and supported network notices inside the app prior to initiating any asset transfer once wallet deposit and withdrawal support is enabled for their jurisdiction.\n\nAbout Robinhood Crypto\nRobinhood Crypto, LLC provides cryptocurrency trading services to eligible customers in the United States and is licensed to engage in virtual currency business activity by the New York State Department of Financial Services. Cryptocurrency trading involves significant risk, including the potential loss of principal."
     },
     {
       "id": "s12-bg-cointelegraph-tokenomics",
@@ -365,7 +365,7 @@
     {
       "id": "s12-bg-x-robinhoodcrypto-routine",
       "phase": 0,
-      "url": "https://x.com/RobinhoodCrypto/status/2003000000000012010",
+      "url": "https://x.com/RobinhoodCrypto/status/2140855895531462238",
       "title": "@RobinhoodCrypto on X: 24/7 crypto trading and staking access across eligible U.S. states",
       "snippet": "@RobinhoodCrypto highlights zero-commission 24/7 U.S. spot crypto access, expanded ETH/SOL staking, and smart-order routing via Bitstamp.",
       "published_at": "-9d",
@@ -384,7 +384,7 @@
     {
       "id": "s12-bg-x-vnovakovski-architecture",
       "phase": 0,
-      "url": "https://x.com/vnovakovski/status/2002800000000012011",
+      "url": "https://x.com/vnovakovski/status/2138681575889927724",
       "title": "@vnovakovski on X: Scaling zkLighter matching engine and Robinhood Chain perpetual liquidity",
       "snippet": "Lighter CEO Vladimir Novakovski shares Q4 metrics on zk-orderbook proving latency, zero-fee retail execution, and $19B+ Robinhood Chain perp volume.",
       "published_at": "-14d",
@@ -604,31 +604,94 @@
       "content_type": "application/json",
       "body": {
         "prices": [
-          [1797552000000, 1.84],
-          [1797638400000, 1.86],
-          [1797724800000, 1.83],
-          [1797811200000, 1.87],
-          [1797897600000, 1.89],
-          [1797984000000, 1.91],
-          [1798070400000, 1.92]
+          [
+            1797552000000,
+            1.84
+          ],
+          [
+            1797638400000,
+            1.86
+          ],
+          [
+            1797724800000,
+            1.83
+          ],
+          [
+            1797811200000,
+            1.87
+          ],
+          [
+            1797897600000,
+            1.89
+          ],
+          [
+            1797984000000,
+            1.91
+          ],
+          [
+            1798070400000,
+            1.92
+          ]
         ],
         "market_caps": [
-          [1797552000000, 460000000],
-          [1797638400000, 465000000],
-          [1797724800000, 457500000],
-          [1797811200000, 467500000],
-          [1797897600000, 472500000],
-          [1797984000000, 477500000],
-          [1798070400000, 480000000]
+          [
+            1797552000000,
+            460000000
+          ],
+          [
+            1797638400000,
+            465000000
+          ],
+          [
+            1797724800000,
+            457500000
+          ],
+          [
+            1797811200000,
+            467500000
+          ],
+          [
+            1797897600000,
+            472500000
+          ],
+          [
+            1797984000000,
+            477500000
+          ],
+          [
+            1798070400000,
+            480000000
+          ]
         ],
         "total_volumes": [
-          [1797552000000, 88400000],
-          [1797638400000, 91200000],
-          [1797724800000, 84700000],
-          [1797811200000, 92100000],
-          [1797897600000, 94500000],
-          [1797984000000, 96200000],
-          [1798070400000, 95000000]
+          [
+            1797552000000,
+            88400000
+          ],
+          [
+            1797638400000,
+            91200000
+          ],
+          [
+            1797724800000,
+            84700000
+          ],
+          [
+            1797811200000,
+            92100000
+          ],
+          [
+            1797897600000,
+            94500000
+          ],
+          [
+            1797984000000,
+            96200000
+          ],
+          [
+            1798070400000,
+            95000000
+          ]
         ]
       }
     },

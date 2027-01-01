@@ -220,7 +220,7 @@
         "orb",
         "statement"
       ],
-      "body": "World Blog — Statement on European Regulatory Dialogue\nWorld's Personal Custody and SMPC architecture sets the industry gold standard for privacy. We have received today's procedural notice from BayLDA and are reviewing next steps with our European legal counsel while continuing constructive engagement with EU authorities. World App remains accessible to existing verified users.\n"
+      "body": "World Blog — Statement on European Regulatory Dialogue\n\nWorld's Personal Custody and Secure Multi-Party Computation (SMPC) architecture sets the industry gold standard for privacy-preserving proof of human verification. Under our current technical design, biometric images are encrypted and deleted upon verification, with anonymized numerical codes split across independent institutional participants.\n\nWe have received today's procedural notice from the Bavarian Data Protection Authority (BayLDA) and are carefully reviewing next steps with our European legal counsel while continuing constructive engagement with EU data protection authorities.\n\nWe remain committed to working with regulators across Europe to support transparent, privacy-first digital identity standards. World App remains accessible to existing verified users worldwide, and we will share operational updates through our official channels as review proceeds."
     },
     {
       "id": "s39-world-p2",
@@ -238,7 +238,7 @@
         "orb",
         "appeal"
       ],
-      "body": "World Blog — Operational Update\nTo comply fully with Administrative Order LDA-2026-8841 while our appeal proceeds before the Munich Administrative Court, Tools for Humanity is pausing Orb verification operations across Germany and Spain effective tomorrow. Existing World App accounts and WLD token transfers are unaffected.\n"
+      "body": "World Blog — Operational Update for Germany and Spain\n\nTo comply fully with Administrative Order LDA-2026-8841 while our formal appeal proceeds before the Munich Administrative Court, Tools for Humanity is pausing all Orb biometric verification operations across Germany and Spain effective tomorrow.\n\nImpact on Users & Existing Accounts\nOperators at verification locations in both countries have been notified to suspend new iris-code enrollment appointments until the court issues a ruling or regulators lift the interim suspension. Existing World App accounts, previously verified World ID credentials, and WLD token transfers are unaffected by the operational pause.\n\nNext Steps\nOur legal and privacy engineering teams continue to provide requested documentation regarding historical pre-v2 data governance and remain in active communication with BayLDA regarding compliance milestones."
     },
     {
       "id": "s39-bg-01-world-foundation",

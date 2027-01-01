@@ -334,7 +334,9 @@ class MarketWorld:
         if not insts:
             return
 
-        rng = random.Random(hash(token_id + regime) & 0xFFFFFFFF)
+        # Seeded deterministic RNG per token+regime for realistic non-linear stochastic candles
+        seed_int = int(hashlib.sha256(f"{token_id}|{regime}|{self.spec.get('scenario_id','')}".encode()).hexdigest()[:8], 16)
+        rng = random.Random(seed_int)
         klines_rows: list[dict[str, Any]] = []
         flow_rows: list[dict[str, Any]] = []
         book_rows: list[dict[str, Any]] = []
@@ -347,121 +349,133 @@ class MarketWorld:
         start_time = cutoff - timedelta(minutes=hist_minutes)
         flow_start = cutoff - timedelta(hours=25)
         event_start = self.anchor_time
+        event_m_idx = int((event_start - start_time).total_seconds() / 60.0)
 
-        # Per-token deterministic phase offset so BTC-adjusted 7d normal ranges are realistic (not 0.00%)
-        tok_phase = (hash(token_id) % 1000) / 150.0
-        tok_freq = 1.0 + ((hash(token_id + "f") % 40) - 20) / 200.0
+        def _stochastic_bridge(n_steps: int, amp: float = 0.22) -> list[float]:
+            """Generate a realistic non-linear 0->1 path with volatility bursts and micro-pullbacks."""
+            if n_steps <= 1:
+                return [1.0]
+            # Cumulative impulsive weights (lognormal bursts mimic real order-flow waves)
+            weights = [math.exp(rng.gauss(0.0, 0.75)) for _ in range(n_steps)]
+            # Add a couple of brief counter-trend pullbacks inside longer moves
+            if n_steps >= 10:
+                for _ in range(min(3, max(1, n_steps // 12))):
+                    pos = rng.randint(2, n_steps - 3)
+                    weights[pos] = -abs(weights[pos]) * rng.uniform(0.35, 0.85)
+            cum = [0.0]
+            s = 0.0
+            for w in weights:
+                s += w
+                cum.append(s)
+            total = cum[-1]
+            if abs(total) < 1e-6:
+                raw = [i / n_steps for i in range(n_steps + 1)]
+            else:
+                raw = [v / total for v in cum]
+            # Superimpose a zero-endpoint Brownian bridge for realistic irregular zig-zags
+            bb = [0.0]
+            acc = 0.0
+            for _ in range(n_steps):
+                acc += rng.gauss(0.0, 1.0 / math.sqrt(n_steps))
+                bb.append(acc)
+            end_bb = bb[-1]
+            out = []
+            for i in range(n_steps + 1):
+                t = i / n_steps
+                bridge_noise = (bb[i] - t * end_bb) * amp
+                val = raw[i] + bridge_noise
+                if i == 0:
+                    val = 0.0
+                elif i == n_steps:
+                    val = 1.0
+                else:
+                    val = max(-0.12, min(1.18, val))
+                out.append(val)
+            return out
 
-        # Precompute minute-by-minute price & regime curves
-        def wave_at(idx: float) -> float:
-            # Realistic crypto altcoin volatility over 8d history:
-            # ~±9-10% 24h Q97.5, ~±4.5-5.5% 4h/event Q97.5, ~±1.6-2.0% Q75
-            return (
-                1.0
-                + 0.036 * math.sin(idx / (420.0 * tok_freq) + tok_phase)
-                + 0.022 * math.cos(idx / (90.0 * tok_freq) + tok_phase * 1.7)
-                + 0.014 * math.sin(idx / 18.0 + tok_phase * 3.1)
-            )
+        # Regime window parameters: (offset_start_min, duration_min, target_ret_pct, spot_bf, perp_bf, vol_mult, oi_delta, fund)
+        regime_cfg: dict[str, tuple[int, int, float, float, float, float, float, float]] = {
+            "spot_led_accumulation": (-10, 15, float(profile.get("event_return_pct", 3.4)), 0.72, 0.52, 2.4, 0.0, 0.0001),
+            "perp_led_chase": (-45, 48, float(profile.get("event_return_pct", 26.5)), 0.46, 0.84, 6.5, 0.38, 0.0014),
+            "oi_price_markup": (-30, 33, float(profile.get("event_return_pct", 11.2)), 0.57, 0.58, 2.4, 0.005, 0.00015),
+            "passive_absorption": (-60, 63, float(profile.get("event_return_pct", 6.5)), 0.24, 0.52, 3.8, 0.02, 0.00011),
+            "panic_dump": (-15, 18, float(profile.get("event_return_pct", -7.5)), 0.22, 0.20, 5.5, -0.14, -0.0004),
+            "insider_frontrun": (-180, 170, float(profile.get("event_return_pct", 21.5)), 0.78, 0.68, 5.0, 0.18, 0.00035),
+            "headline_pump": (-25, 28, float(profile.get("event_return_pct", 14.5)), 0.66, 0.72, 4.2, 0.16, 0.00045),
+            "distribution": (-120, 123, float(profile.get("event_return_pct", -5.2)), 0.28, 0.35, 3.1, 0.04, -0.00015),
+        }
 
-        event_m_idx = (event_start - start_time).total_seconds() / 60.0
-        pre_event_p = base_price * wave_at(event_m_idx - 250.0)
+        # Precompute full 1m stochastic baseline price series (mean-reverting GBM + volatility clustering)
+        # Calibrated to ~±7-10% 24h normal range and ~±4-5.5% 4h normal range, zero smooth sine waves.
+        base_prices: list[float] = [base_price] * hist_minutes
+        log_p = math.log(max(base_price, 1e-8))
+        log_anchor = log_p
+        sigma_state = 0.0019
+        quiet_start = max(0, event_m_idx - 250)
+        for idx in range(hist_minutes):
+            # GARCH-like volatility clustering
+            shock = rng.gauss(0.0, 1.0)
+            sigma_state = max(0.0009, min(0.0065, 0.94 * sigma_state + 0.06 * 0.0019 * (0.6 + 0.9 * abs(shock))))
+            if idx < quiet_start:
+                drift = -0.0022 * (log_p - log_anchor)
+                log_p += drift + sigma_state * shock
+            else:
+                # Quiet consolidation with realistic micro-noise around pre_event_p
+                if idx == quiet_start:
+                    quiet_anchor = log_p
+                drift = -0.06 * (log_p - quiet_anchor)
+                log_p += drift + 0.00075 * shock
+            base_prices[idx] = math.exp(log_p)
+
+        pre_event_p = base_prices[min(quiet_start, hist_minutes - 1)]
+
+        # Precompute stochastic event bridge if this token has an active regime
+        rcfg = regime_cfg.get(regime)
+        event_bridge: list[float] = []
+        oi_bridge: list[float] = []
+        reg_start_idx = hist_minutes
+        reg_dur = 1
+        if rcfg is not None:
+            off_min, dur_min, _, _, _, _, _, _ = rcfg
+            reg_start_idx = max(0, event_m_idx + off_min)
+            reg_dur = max(1, dur_min)
+            pre_event_p = base_prices[min(reg_start_idx, hist_minutes - 1)]
+            event_bridge = _stochastic_bridge(reg_dur, amp=0.20)
+            oi_bridge = _stochastic_bridge(reg_dur, amp=0.14)
 
         def price_and_flow_at(m_idx: int, dt: datetime) -> tuple[float, float, float, float, float, float]:
             """Returns (price, spot_buy_frac, perp_buy_frac, vol_mult, oi_native_mult, funding_8h)."""
             mins_since_event = (dt - event_start).total_seconds() / 60.0
-            # Quiet pre-news consolidation from T-4h onward so BTC/ETH stay calm and event-window
-            # returns match target_ret accurately without wave-phase distortion
-            if mins_since_event >= -250.0:
-                p = pre_event_p * (1.0 + 0.0015 * math.sin(m_idx / 17.0 + tok_phase))
-            else:
-                p = base_price * wave_at(m_idx)
-            spot_bf = 0.50 + 0.03 * math.sin(m_idx / 29.0)
-            perp_bf = 0.50 + 0.03 * math.cos(m_idx / 31.0)
-            vol_m = 1.0 + 0.25 * abs(math.sin(m_idx / 180.0))
-            oi_m = 1.0 + 0.02 * math.sin(m_idx / 600.0)
-            fund = 0.0001  # 0.01% per 8h baseline
+            p = base_prices[m_idx]
+            spot_bf = min(0.85, max(0.15, 0.50 + rng.gauss(0.0, 0.055)))
+            perp_bf = min(0.85, max(0.15, 0.50 + rng.gauss(0.0, 0.06)))
+            vol_m = max(0.35, math.exp(rng.gauss(0.0, 0.36)))
+            oi_m = 1.0 + 0.015 * math.sin(m_idx / 480.0 + (seed_int % 17)) + rng.gauss(0.0, 0.0025)
+            fund = 0.0001 + rng.gauss(0.0, 0.000015)
 
-            if regime == "spot_led_accumulation" and mins_since_event >= -10:
-                prog = min(max((mins_since_event + 10) / 15.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 3.4)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.72
-                perp_bf = 0.52
-                vol_m = 2.4
-                # True spot-led accumulation: native OI stays strictly WITHIN its normal range!
-                fund = 0.0001
+            if rcfg is not None and m_idx >= reg_start_idx:
+                _, _, target_ret_pct, t_sbf, t_pbf, t_vol, t_oi, t_fund = rcfg
+                step = min(m_idx - reg_start_idx, reg_dur)
+                prog = event_bridge[step]
+                oi_prog = oi_bridge[step]
+                target_ret = target_ret_pct / 100.0
+                if m_idx - reg_start_idx > reg_dur:
+                    # Post-impulse realistic churn around target level
+                    p = pre_event_p * (1.0 + target_ret) * math.exp(rng.gauss(0.0, 0.0018))
+                else:
+                    p = pre_event_p * (1.0 + target_ret * prog)
+                if regime == "insider_frontrun" and mins_since_event >= -15:
+                    t_sbf = 0.53
+                    t_vol = 2.8
+                spot_bf = min(0.92, max(0.08, t_sbf + rng.gauss(0.0, 0.055)))
+                perp_bf = min(0.92, max(0.08, t_pbf + rng.gauss(0.0, 0.055)))
+                # Volume correlates strongly with step magnitude + lognormal bursts
+                step_delta = abs(event_bridge[step] - event_bridge[max(0, step - 1)]) * reg_dur
+                vol_m = max(0.6, t_vol * (0.55 + 0.45 * min(step_delta, 3.0)) * math.exp(rng.gauss(0.0, 0.30)))
+                oi_m = 1.0 + t_oi * oi_prog + rng.gauss(0.0, 0.002)
+                fund = t_fund * (0.85 + 0.30 * prog) + rng.gauss(0.0, 0.00002)
 
-            elif regime == "perp_led_chase" and mins_since_event >= -45:
-                prog = min(max((mins_since_event + 45) / 48.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 26.5)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.46  # Spot slightly selling / flat while perps chase!
-                perp_bf = 0.84
-                vol_m = 6.5
-                oi_m = 1.0 + 0.38 * prog
-                fund = 0.0014  # Extreme funding spike!
-
-            elif regime == "oi_price_markup" and mins_since_event >= -30:
-                prog = min(max((mins_since_event + 30) / 33.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 11.2)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.57
-                perp_bf = 0.58
-                vol_m = 2.4
-                oi_m = 1.0 + 0.005 * prog  # Native OI flat (+0.5%), USD OI jumps +12% from price!
-                fund = 0.00015
-
-            elif regime == "passive_absorption" and mins_since_event >= -60:
-                prog = min(max((mins_since_event + 60) / 63.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 6.5)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.24  # Aggressive spot SELLING dominates while price climbs!
-                perp_bf = 0.52
-                vol_m = 3.8
-                oi_m = 1.02
-                fund = 0.00011
-
-            elif regime == "panic_dump" and mins_since_event >= -15:
-                prog = min(max((mins_since_event + 15) / 18.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", -7.5)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.22
-                perp_bf = 0.20
-                vol_m = 5.5
-                oi_m = 1.0 - 0.14 * prog
-                fund = -0.0004
-
-            elif regime == "insider_frontrun" and mins_since_event >= -180:
-                prog = min(max((mins_since_event + 180) / 170.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 21.5)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.78 if mins_since_event < -15 else 0.53
-                perp_bf = 0.68
-                vol_m = 5.0 if mins_since_event < -15 else 2.8
-                oi_m = 1.0 + 0.18 * prog
-                fund = 0.00035
-
-            elif regime == "headline_pump" and mins_since_event >= -25:
-                prog = min(max((mins_since_event + 25) / 28.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", 14.5)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.66
-                perp_bf = 0.72
-                vol_m = 4.2
-                oi_m = 1.0 + 0.16 * prog
-                fund = 0.00045
-
-            elif regime == "distribution" and mins_since_event >= -120:
-                prog = min(max((mins_since_event + 120) / 123.0, 0.0), 1.0)
-                target_ret = float(profile.get("event_return_pct", -5.2)) / 100.0
-                p = pre_event_p * (1.0 + target_ret * prog)
-                spot_bf = 0.28
-                perp_bf = 0.35
-                vol_m = 3.1
-                oi_m = 1.04
-                fund = -0.00015
-
-            return p, spot_bf, perp_bf, vol_m, oi_m, fund
+            return max(p, 1e-8), spot_bf, perp_bf, vol_m, max(oi_m, 0.2), fund
 
         spot_insts = [i for i in insts if i["market_type"] == "SPOT"]
         perp_insts = [i for i in insts if i["market_type"] != "SPOT"]
@@ -474,6 +488,11 @@ class MarketWorld:
         rec_ts = ts_ch(cutoff)
         last_price = base_price
         last_oi_native = base_oi_native
+        prev_venue_close: dict[str, float] = {}
+        venue_trade_cursor: dict[str, int] = {
+            inst["instrument_id"]: 3_100_000_000 + (int(hashlib.sha256(inst["instrument_id"].encode()).hexdigest()[:7], 16) % 900_000_000)
+            for inst in used_insts
+        }
 
         for m_idx in range(hist_minutes):
             dt = start_time + timedelta(minutes=m_idx)
@@ -489,19 +508,28 @@ class MarketWorld:
                 venue = inst["venue"]
                 is_spot = inst["market_type"] == "SPOT"
                 v_share = VENUE_SHARES.get(venue, 0.15)
-                min_vol_usd = (daily_vol_usd / 1440.0) * v_share * vol_m * (0.92 + 0.16 * rng.random())
-                vol_native = max(min_vol_usd / p, 0.0001)
-                spread_jit = p * 0.0004
+                # Tiny per-venue basis jitter (0.5-2 bps) so exchanges aren't bit-identical
+                v_close = max(p * (1.0 + rng.gauss(0.0, 0.00012)), 1e-8)
+                v_open = prev_venue_close.get(iid, v_close * (1.0 + rng.gauss(0.0, 0.0006)))
+                prev_venue_close[iid] = v_close
+                body_hi = max(v_open, v_close)
+                body_lo = min(v_open, v_close)
+                wick_scale = max(0.00025, abs(v_close - v_open) / max(v_open, 1e-8) * 0.65)
+                v_high = body_hi * (1.0 + min(0.015, rng.expovariate(1.0 / wick_scale)))
+                v_low = max(body_lo * (1.0 - min(0.015, rng.expovariate(1.0 / wick_scale))), 1e-8)
+
+                min_vol_usd = (daily_vol_usd / 1440.0) * v_share * vol_m * math.exp(rng.gauss(0.0, 0.22))
+                vol_native = max(min_vol_usd / v_close, 0.0001)
                 klines_rows.append(
                     {
                         "instrument_id": iid,
                         "token_id": token_id,
                         "venue": venue,
                         "open_time": dt_str,
-                        "o": dec_str(p),
-                        "h": dec_str(p + spread_jit),
-                        "l": dec_str(max(p - spread_jit, 1e-8)),
-                        "c": dec_str(p),
+                        "o": dec_str(v_open),
+                        "h": dec_str(v_high),
+                        "l": dec_str(v_low),
+                        "c": dec_str(v_close),
                         "volume_native": dec_str(vol_native),
                         "volume_usd": dec_str(min_vol_usd),
                         "quote_usd_rate": "1.00000000",
@@ -515,14 +543,19 @@ class MarketWorld:
                     bf = spot_bf if is_spot else perp_bf
                     buy_qty = vol_native * bf
                     sell_qty = vol_native * (1.0 - bf)
-                    n_trades = 120
-                    n_buy = max(1, int(n_trades * bf))
+                    n_trades = max(18, min(2400, int((75 + 90 * vol_m) * v_share * 2.5 * math.exp(rng.gauss(0.0, 0.25)))))
+                    n_buy = max(1, min(n_trades - 1, int(round(n_trades * bf))))
                     n_sell = max(1, n_trades - n_buy)
+                    first_tid = venue_trade_cursor[iid]
+                    last_tid = first_tid + n_trades - 1
+                    venue_trade_cursor[iid] = last_tid + 1
                     # Sum of squared trade sizes so |CVD| >= 2 * sqrt(sum_sq) whenever |bf - 0.5| >= 0.12
                     avg_q = vol_native / n_trades
-                    sum_sq = n_trades * (avg_q * avg_q)
-                    last_trade_obj = {"trade_id": str(m_idx * 1000 + 999), "price": dec_str(p, 6), "ts": dt_end_iso}
+                    sum_sq = n_trades * (avg_q * avg_q) * (1.05 + 0.25 * rng.random())
+                    last_trade_obj = {"trade_id": str(last_tid), "price": dec_str(v_close, 6), "ts": dt_end_iso}
                     ref_pts = [{"boundary": dt_boundary_iso, "complete": True, "last_trade": last_trade_obj}]
+                    b2_share = 0.42 + 0.16 * rng.random()
+                    b4_share = 1.0 - b2_share
                     flow_rows.append(
                         {
                             "instrument_id": iid,
@@ -531,25 +564,25 @@ class MarketWorld:
                             "minute_start": dt_str,
                             "buy_qty": dec_str(buy_qty),
                             "sell_qty": dec_str(sell_qty),
-                            "buy_usd": dec_str(buy_qty * p),
-                            "sell_usd": dec_str(sell_qty * p),
+                            "buy_usd": dec_str(buy_qty * v_close),
+                            "sell_usd": dec_str(sell_qty * v_close),
                             "n_buy": n_buy,
                             "n_sell": n_sell,
                             "sum_sq_qty": f"{sum_sq:.18f}",
-                            "h": dec_str(p + spread_jit),
-                            "l": dec_str(max(p - spread_jit, 1e-8)),
-                            "c": dec_str(p),
+                            "h": dec_str(v_high),
+                            "l": dec_str(v_low),
+                            "c": dec_str(v_close),
                             "size_buckets": json.dumps(
                                 {
-                                    "B2": {"buy_qty": dec_str(buy_qty * 0.5), "sell_qty": dec_str(sell_qty * 0.5), "buy_notional": dec_str(buy_qty * p * 0.5), "sell_notional": dec_str(sell_qty * p * 0.5), "n": n_trades // 2},
-                                    "B4": {"buy_qty": dec_str(buy_qty * 0.5), "sell_qty": dec_str(sell_qty * 0.5), "buy_notional": dec_str(buy_qty * p * 0.5), "sell_notional": dec_str(sell_qty * p * 0.5), "n": n_trades // 2},
+                                    "B2": {"buy_qty": dec_str(buy_qty * b2_share), "sell_qty": dec_str(sell_qty * b2_share), "buy_notional": dec_str(buy_qty * v_close * b2_share), "sell_notional": dec_str(sell_qty * v_close * b2_share), "n": max(1, int(n_trades * b2_share))},
+                                    "B4": {"buy_qty": dec_str(buy_qty * b4_share), "sell_qty": dec_str(sell_qty * b4_share), "buy_notional": dec_str(buy_qty * v_close * b4_share), "sell_notional": dec_str(sell_qty * v_close * b4_share), "n": max(1, n_trades - int(n_trades * b2_share))},
                                 }
                             ),
                             "boundary_segments": None,
                             "reference_points": json.dumps(ref_pts),
                             "last_trade": json.dumps(last_trade_obj),
-                            "first_trade_id": str(m_idx * 1000),
-                            "last_trade_id": str(m_idx * 1000 + 999),
+                            "first_trade_id": str(first_tid),
+                            "last_trade_id": str(last_tid),
                             "complete": True,
                             "gap_reason": None,
                             "recorded_at": rec_ts,

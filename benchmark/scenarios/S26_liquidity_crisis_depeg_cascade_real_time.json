@@ -51,7 +51,7 @@
       "item_id": "ITM-HIST-S26-002",
       "source_id": "S29",
       "external_id": "x-ethena-weekly-transparency-s26-002",
-      "url": "https://x.com/ethena_labs/status/2003100000000001842",
+      "url": "https://x.com/ethena_labs/status/2140855677065444090",
       "title": "@ethena_labs Weekly Backing & Reserve Fund Update ({{T-7d_LONG}})",
       "body": "@ethena_labs posted its weekly protocol metrics summary on {{T-7d_LONG}}: circulating USDe supply stood at $6.08B backed by delta-neutral BTC and ETH perpetual hedges plus liquid stablecoins held across Copper ClearLoop and Ceffu off-exchange custody, alongside a $58.4M protocol reserve fund.",
       "published_offset_min": -10080,
@@ -203,7 +203,7 @@
     {
       "id": "s26-ethena-x-p1",
       "phase": 1,
-      "url": "https://x.com/ethena_labs/status/2004100000000002601",
+      "url": "https://x.com/ethena_labs/status/2138681508885313834",
       "title": "@ethena_labs on X",
       "snippet": "We are aware of the CEX API connectivity interruption affecting automated arbitrage bots on secondary DEX pools. Custody balances in Copper ClearLoop remain segregated.",
       "published_at": "0m",

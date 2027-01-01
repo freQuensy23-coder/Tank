@@ -160,9 +160,9 @@
     {
       "item_id": "ITM-HIST-S02-003",
       "source_id": "S29",
-      "external_id": "x-avalanchefdn-2001900000000000114",
+      "external_id": "x-avalanchefdn-2144117289866229419",
       "feed": "x",
-      "url": "https://x.com/AvalancheFDN/status/2001900000000000114",
+      "url": "https://x.com/AvalancheFDN/status/2144117289866229419",
       "title": "@AvalancheFDN on X",
       "body": "@AvalancheFDN posted on X: Retro9000 Season 2 milestone payouts have been distributed to 14 newly launched Avalanche L1 teams across gaming, payments, and institutional RWA verticals. Full cohort metrics and grant criteria are live on the Avalanche Foundation blog.",
       "published_offset_min": -20160,
@@ -297,7 +297,7 @@
     {
       "id": "s02-avax-x",
       "phase": 1,
-      "url": "https://x.com/AvalancheFDN/status/2004100000000000201",
+      "url": "https://x.com/AvalancheFDN/status/2138681541300388117",
       "title": "@AvalancheFDN on X",
       "snippet": "Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment.",
       "published_at": "0m",

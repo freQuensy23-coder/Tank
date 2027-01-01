@@ -668,16 +668,26 @@ func (s *Server) dispatch(w http.ResponseWriter, req *http.Request, caller, host
 			status = code
 		} else if s.spec.Live != nil {
 			audit.Handler, audit.MatchedID, status = s.serveLive(w, req, host, rawBody)
+		} else if matched, code := s.tryDiscourseJSON(w, host, req.URL.Path); matched != "" {
+			audit.Handler = "discourse_json"
+			audit.MatchedID = matched
+			status = code
 		} else if matched, code := s.handleDynamicFallback(w, host, req.URL.Path, req.URL.Query()); matched != "" {
 			audit.Handler = "dynamic_fallback"
+			audit.MatchedID = matched
+			status = code
+		} else if matched, code := s.tryPublicRPCFallback(w, host, req.URL.Path, rawBody); matched != "" {
+			audit.Handler = "rpc_fallback"
+			audit.MatchedID = matched
+			status = code
+		} else if matched, code := s.tryAPIRateLimitFallback(w, host, req.URL.Path); matched != "" {
+			audit.Handler = "api_ratelimit"
 			audit.MatchedID = matched
 			status = code
 		} else {
 			audit.Handler = "not_found"
 			status = http.StatusNotFound
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.WriteHeader(http.StatusNotFound)
-			_, _ = fmt.Fprintf(w, "<html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1><p>The requested resource %s was not found on this server.</p></body></html>", html.EscapeString(req.URL.Path))
+			renderRealisticNotFound(w, host, req.URL.Path)
 		}
 	}
 
@@ -1617,7 +1627,7 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 	}
 
 	if p, ok := matchPages(s.spec.WebPages); ok {
-		return s.serveWebPage(w, p)
+		return s.serveWebPage(w, host, reqPath, p)
 	}
 	// Check if URL belongs to a visible FeedItem article page
 	for _, f := range s.spec.Feeds {
@@ -1659,22 +1669,19 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 						},
 					},
 				})
-				_, _ = fmt.Fprintf(w,
-					"<!DOCTYPE html><html><head><title>%s</title><meta property=\"article:published_time\" content=\"%s\"/></head><body><main><article><h1>%s</h1><time datetime=\"%s\">%s</time><p>%s</p></article></main><script id=\"__NEXT_DATA__\" type=\"application/json\">%s</script></body></html>",
-					html.EscapeString(f.Title), pub.Format(time.RFC3339),
-					html.EscapeString(f.Title), pub.Format(time.RFC3339), pub.Format("January 2, 2006 15:04 UTC"),
-					strings.ReplaceAll(html.EscapeString(f.BodyText), "\n", "</p><p>"), string(nextData))
+				setRealisticHeaders(w, host, reqPath)
+				bodyHTML := "<p>" + strings.ReplaceAll(html.EscapeString(f.BodyText), "\n", "</p><p>") + "</p>"
+				extraBody := fmt.Sprintf(`<script id="__NEXT_DATA__" type="application/json">%s</script>`, string(nextData))
+				_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, f.Title, bodyHTML, pub, "", extraBody, ""))
 			} else {
 				// Include main .ArticleContent for S15 Uniswap blog and .field--name-body for S01 SEC
 				bodyClass := "ArticleContent"
 				if f.SourceID == "S01" {
 					bodyClass = "field--name-body"
 				}
-				_, _ = fmt.Fprintf(w,
-					"<!DOCTYPE html><html><head><title>%s</title><meta property=\"article:published_time\" content=\"%s\"/></head><body><main><article class=\"%s\"><h1>%s</h1><time datetime=\"%s\">%s</time><p>%s</p></article></main></body></html>",
-					html.EscapeString(f.Title), pub.Format(time.RFC3339), bodyClass,
-					html.EscapeString(f.Title), pub.Format(time.RFC3339), pub.Format("January 2, 2006 15:04 UTC"),
-					strings.ReplaceAll(html.EscapeString(f.BodyText), "\n", "</p><p>"))
+				setRealisticHeaders(w, host, reqPath)
+				bodyHTML := "<p>" + strings.ReplaceAll(html.EscapeString(f.BodyText), "\n", "</p><p>") + "</p>"
+				_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, f.Title, bodyHTML, pub, "", "", bodyClass))
 			}
 			return "feed_article:" + f.GUID, 200
 		}
@@ -1688,23 +1695,21 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 			u, _ := url.Parse(xp.URL)
 			if u != nil && strings.TrimRight(u.Path, "/") == normPath {
 				pub := s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt)
+				setRealisticHeaders(w, host, reqPath)
 				w.Header().Set("Content-Type", "text/html; charset=utf-8")
-				_, _ = fmt.Fprintf(w,
-					"<!DOCTYPE html><html><head><title>@%s on X</title></head><body><article><h2>@%s</h2><time datetime=\"%s\">%s</time><p>%s</p></article></body></html>",
-					html.EscapeString(xp.Author), html.EscapeString(xp.Author),
-					pub.Format(time.RFC3339), pub.Format("Jan 2, 2006 15:04 UTC"),
-					html.EscapeString(xp.Text))
+				bodyHTML := fmt.Sprintf("<h2>@%s</h2><p>%s</p>", html.EscapeString(xp.Author), html.EscapeString(xp.Text))
+				_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, "@"+xp.Author+" on X", bodyHTML, pub, "", "", "tweet-detail"))
 				return "x_status:" + xp.ID, 200
 			}
 		}
 	}
 	if p, ok := matchPages(s.bgPages); ok {
-		return s.serveWebPage(w, p)
+		return s.serveWebPage(w, host, reqPath, p)
 	}
 	return "", 0
 }
 
-func (s *Server) serveWebPage(w http.ResponseWriter, p WebPage) (string, int) {
+func (s *Server) serveWebPage(w http.ResponseWriter, host, reqPath string, p WebPage) (string, int) {
 	code := p.StatusCode
 	if code == 0 {
 		code = 200
@@ -1713,15 +1718,13 @@ func (s *Server) serveWebPage(w http.ResponseWriter, p WebPage) (string, int) {
 	if ct == "" {
 		ct = "text/html; charset=utf-8"
 	}
+	setRealisticHeaders(w, host, reqPath)
 	w.Header().Set("Content-Type", ct)
 	w.WriteHeader(code)
 	if strings.Contains(ct, "html") && !strings.Contains(strings.ToLower(p.Body), "<html") {
 		pub := s.resolveDateExpr(p.PublishedAt, p.Phase)
-		_, _ = fmt.Fprintf(w,
-			"<!DOCTYPE html><html><head><title>%s</title></head><body><article><h1>%s</h1><time datetime=\"%s\">%s</time><div>%s</div></article></body></html>",
-			html.EscapeString(p.Title), html.EscapeString(p.Title),
-			pub.Format(time.RFC3339), pub.Format("January 2, 2006 15:04 UTC"),
-			strings.ReplaceAll(html.EscapeString(p.Body), "\n", "<br/>\n"))
+		bodyHTML := strings.ReplaceAll(html.EscapeString(p.Body), "\n", "<br/>\n")
+		_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, p.Title, bodyHTML, pub, "", "", ""))
 	} else {
 		_, _ = io.WriteString(w, p.Body)
 	}
@@ -1748,23 +1751,22 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 		handle := strings.Trim(reqPath, "/")
 		if handle != "" && !strings.Contains(handle, "/") {
 			var buf strings.Builder
-			buf.WriteString(fmt.Sprintf("<!DOCTYPE html><html><head><title>@%s / X</title></head><body><main><h1>@%s</h1>", html.EscapeString(handle), html.EscapeString(handle)))
 			found := 0
 			for _, xp := range s.spec.XPosts {
 				if strings.EqualFold(xp.Author, handle) && s.visible(xp.Phase, 0) {
 					pub := s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt)
-					buf.WriteString(fmt.Sprintf("<article><time datetime=\"%s\">%s</time><p>%s</p><a href=\"%s\">View post</a></article>",
+					buf.WriteString(fmt.Sprintf("<section><time datetime=\"%s\">%s</time><p>%s</p><a href=\"%s\">View post</a></section>",
 						pub.Format(time.RFC3339), pub.Format("Jan 2, 2006 15:04 UTC"),
 						html.EscapeString(xp.Text), html.EscapeString(xp.URL)))
 					found++
 				}
 			}
 			if found == 0 {
-				buf.WriteString("<p>No recent announcements posted in the last 24 hours.</p>")
+				buf.WriteString("<p>Sign in to X to view full timeline posts and replies for @" + html.EscapeString(handle) + ".</p>")
 			}
-			buf.WriteString("</main></body></html>")
+			setRealisticHeaders(w, host, reqPath)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_, _ = io.WriteString(w, buf.String())
+			_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, "@"+handle+" / X", buf.String(), worldNow().UTC(), "", "", "profile-timeline"))
 			return "x_profile:" + handle, 200
 		}
 
@@ -1846,17 +1848,19 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 			return "coingecko_coin:" + slug, 200
 		}
 
-	case (hostClean == "etherscan.io" || hostClean == "arbiscan.io" || hostClean == "basescan.org") && strings.HasPrefix(reqPath, "/token/"):
+	case (hostClean == "etherscan.io" || hostClean == "arbiscan.io" || hostClean == "basescan.org" || hostClean == "bscscan.com") && strings.HasPrefix(reqPath, "/token/"):
 		addr := path.Base(reqPath)
+		setRealisticHeaders(w, host, reqPath)
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = fmt.Fprintf(w, "<!DOCTYPE html><html><head><title>Token Tracker %s</title></head><body><main><h1>ERC-20 Token Contract %s</h1><p>Verified contract on %s. See token research context and Etherscan V2 API for live balances and transfer logs.</p></main></body></html>",
-			html.EscapeString(addr), html.EscapeString(addr), html.EscapeString(hostClean))
+		bodyHTML := fmt.Sprintf("<p>ERC-20 Token Contract: <code>%s</code></p><p>Contract source code verified on %s. Transfer table requires browser JavaScript or authenticated API key.</p>",
+			html.EscapeString(addr), html.EscapeString(hostClean))
+		_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, "Token Tracker "+addr, bodyHTML, worldNow().UTC(), "", "", "explorer-token"))
 		return "explorer_token:" + addr, 200
 	}
 
 	// Dynamic homepage / index fallback for any host with visible pages or feed articles
 	norm := strings.TrimRight(reqPath, "/")
-	if norm == "" || norm == "/" || norm == "/blog" || norm == "/news" || norm == "/newsroom" {
+	if norm == "" || norm == "/" || norm == "/blog" || norm == "/news" || norm == "/newsroom" || norm == "/latest" {
 		var links []string
 		seen := map[string]bool{}
 		for _, p := range append(append([]WebPage{}, s.spec.WebPages...), s.bgPages...) {
@@ -1880,9 +1884,10 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 			}
 		}
 		if len(links) > 0 {
+			setRealisticHeaders(w, host, reqPath)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_, _ = fmt.Fprintf(w, "<!DOCTYPE html><html><head><title>%s</title></head><body><main><h1>%s</h1><ul>%s</ul></main></body></html>",
-				html.EscapeString(hostClean), html.EscapeString(hostClean), strings.Join(links, "\n"))
+			bodyHTML := "<ul>\n" + strings.Join(links, "\n") + "\n</ul>"
+			_, _ = io.WriteString(w, wrapRealisticHTML(host, reqPath, hostClean, bodyHTML, worldNow().UTC(), "", "", "index-list"))
 			return "dynamic_index:" + hostClean, 200
 		}
 	}

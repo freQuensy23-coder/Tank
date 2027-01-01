@@ -937,7 +937,7 @@
               "symbol": "AERO"
             },
             "quoteToken": {
-              "address": "0x4200000000000000000000000000000000000006",
+              "address": "0xE75DD271A658409eE91fe33008a87911c8354441",
               "name": "Wrapped Ether",
               "symbol": "WETH"
             },
