@@ -284,6 +284,26 @@ func TestAgentSettings(t *testing.T) {
 		_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nmax_running_sessions: " + value + "\n"}).Agent()
 		expect(t, err, fault.ConfigurationError, "agent.yaml max_running_sessions must be a positive integer")
 	}
+
+	g = generation(t, map[string]string{"agent.yaml": "model_id: mistral-5-flash\nprotocol: chat_completions\nbase_url: http://127.0.0.1:19005/v1/\nsession_header: X-Session-ID\nreasoning_effort: max\nheaders:\n  User-Agent: tank-test\n"})
+	agent, err = g.Agent()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if agent.Protocol != config.ProtocolChatCompletions || agent.BaseURL != "http://127.0.0.1:19005/v1" || agent.SessionHeader != "X-Session-ID" || agent.ReasoningEffort != "max" || agent.ResearchEffort != "max" || agent.MaxOutputTokens != 0 || agent.Headers["User-Agent"] != "tank-test" || agent.UsesCodexGateway() {
+		t.Errorf("got %+v", agent)
+	}
+	g = generation(t, map[string]string{"agent.yaml": "model_id: m\nmax_output_tokens: 65536\n"})
+	agent, err = g.Agent()
+	if err != nil || agent.MaxOutputTokens != 65536 {
+		t.Errorf("got %+v, %v", agent, err)
+	}
+	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nmax_output_tokens: 0\n"}).Agent()
+	expect(t, err, fault.ConfigurationError, "agent.yaml max_output_tokens must be a positive integer")
+	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nprotocol: grpc\n"}).Agent()
+	expect(t, err, fault.ConfigurationError, "agent.yaml protocol must be responses or chat_completions")
+	_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nprotocol: chat_completions\n"}).Agent()
+	expect(t, err, fault.ConfigurationError, "agent.yaml base_url is required when protocol is chat_completions")
 }
 
 func TestRepositoryConfigurationResolves(t *testing.T) {

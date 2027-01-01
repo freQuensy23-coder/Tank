@@ -15,21 +15,61 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
+const (
+	ProtocolResponses       = "responses"
+	ProtocolChatCompletions = "chat_completions"
+
+	DefaultMaxRunning       = 2
+	DefaultContextWindow    = 256000
+	DefaultMaxOutputReserve = 32768
+	DefaultCompactionBuffer = 4096
+	DefaultCompactionTokens = DefaultContextWindow - DefaultMaxOutputReserve - DefaultCompactionBuffer
+)
+
 type Generation struct {
 	settings      Settings
 	configVersion string
 	codeVersion   string
 	captured      map[string][]byte
 	parsed        map[string]configtree.Mapping
+	agent         *AgentSettings
 }
 
 type AgentSettings struct {
-	ModelID          string
-	ReasoningEffort  string
-	ResearchEffort   string
-	PromptVersion    string
-	MaxRunning       int
-	CompactionTokens int
+	ModelID           string
+	ReasoningEffort   string
+	ResearchEffort    string
+	PromptVersion     string
+	MaxRunning        int
+	CompactionTokens  int
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	APIKeyEnv         string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+}
+
+func (a AgentSettings) UsesCodexGateway() bool {
+	return a.Protocol != ProtocolChatCompletions && a.BaseURL == ""
+}
+
+func (a AgentSettings) ResolveAPIKey(env Source) (string, error) {
+	if key := strings.TrimSpace(a.APIKey); key != "" {
+		return key, nil
+	}
+	if name := strings.TrimSpace(a.APIKeyEnv); name != "" {
+		if env == nil {
+			env = Environ()
+		}
+		if value, ok := env.Lookup(name); ok && strings.TrimSpace(value) != "" {
+			return strings.TrimSpace(value), nil
+		}
+		return "", fault.Config("agent.yaml api_key_env %s is not set", name)
+	}
+	return "", nil
 }
 
 func NewGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
@@ -48,6 +88,22 @@ func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeV
 	return NewGeneration(s, files, configVersion, codeVersion)
 }
 
+func (g *Generation) WithAgent(agent AgentSettings) *Generation {
+	clone := *g
+	if len(agent.Headers) > 0 {
+		agent.Headers = maps.Clone(agent.Headers)
+	}
+	clone.agent = &agent
+	return &clone
+}
+
+func (g *Generation) AgentOverride() (AgentSettings, bool) {
+	if g.agent == nil {
+		return AgentSettings{}, false
+	}
+	return *g.agent, true
+}
+
 func (g *Generation) WithOverrides(s Settings, overrides map[string][]byte) (*Generation, error) {
 	files := make(map[string][]byte, len(g.captured)+len(overrides))
 	for name, content := range g.captured {
@@ -64,7 +120,14 @@ func (g *Generation) WithOverrides(s Settings, overrides map[string][]byte) (*Ge
 			files[clean] = slices.Clone(content)
 		}
 	}
-	return newGeneration(s, files, "", g.codeVersion)
+	next, err := newGeneration(s, files, "", g.codeVersion)
+	if err != nil {
+		return nil, err
+	}
+	if g.agent != nil {
+		return next.WithAgent(*g.agent), nil
+	}
+	return next, nil
 }
 
 func newGeneration(s Settings, captured map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
@@ -276,24 +339,79 @@ func integerOr(values record.Record, name string, fallback int) int {
 }
 
 func (g *Generation) Agent() (AgentSettings, error) {
+	if g.agent != nil {
+		return *g.agent, nil
+	}
 	raw, err := g.YAML("agent")
 	if err != nil {
 		return AgentSettings{}, err
 	}
-	const contextWindow, maxOutput, reserve = 256000, 32768, 4096
+	compactionMaxOut := integerOr(raw, "max_output_tokens", DefaultMaxOutputReserve)
+	var explicitMaxOut int
+	if rawMaxOut, ok := raw["max_output_tokens"]; ok && rawMaxOut != nil {
+		explicitMaxOut = integerOr(raw, "max_output_tokens", -1)
+		if explicitMaxOut < 1 {
+			return AgentSettings{}, fault.Config("agent.yaml max_output_tokens must be a positive integer")
+		}
+	}
+	var preserveReasoning bool
+	if rawPreserve, ok := raw["preserve_reasoning"]; ok && rawPreserve != nil {
+		val, ok := record.Bool(raw, "preserve_reasoning")
+		if !ok {
+			return AgentSettings{}, fault.Config("agent.yaml preserve_reasoning must be a boolean")
+		}
+		preserveReasoning = val
+	}
 	agent := AgentSettings{
-		ModelID:          record.Str(raw, "model_id"),
-		ReasoningEffort:  "medium",
-		PromptVersion:    record.Str(raw, "prompt_version"),
-		MaxRunning:       integerOr(raw, "max_running_sessions", 2),
-		CompactionTokens: integerOr(raw, "context_window", contextWindow) - integerOr(raw, "max_output_tokens", maxOutput) - reserve,
+		ModelID:           record.Str(raw, "model_id"),
+		ReasoningEffort:   "medium",
+		PromptVersion:     record.Str(raw, "prompt_version"),
+		MaxRunning:        integerOr(raw, "max_running_sessions", DefaultMaxRunning),
+		CompactionTokens:  integerOr(raw, "context_window", DefaultContextWindow) - compactionMaxOut - DefaultCompactionBuffer,
+		Protocol:          ProtocolResponses,
+		BaseURL:           strings.TrimRight(strings.TrimSpace(record.Str(raw, "base_url")), "/"),
+		APIKeyEnv:         strings.TrimSpace(record.Str(raw, "api_key_env")),
+		SessionHeader:     strings.TrimSpace(record.Str(raw, "session_header")),
+		MaxOutputTokens:   explicitMaxOut,
+		PreserveReasoning: preserveReasoning,
+	}
+	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
+		switch protocol {
+		case ProtocolResponses, ProtocolChatCompletions:
+			agent.Protocol = protocol
+		default:
+			return AgentSettings{}, fault.Config("agent.yaml protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+		}
+	}
+	if agent.Protocol == ProtocolChatCompletions && agent.BaseURL == "" {
+		return AgentSettings{}, fault.Config("agent.yaml base_url is required when protocol is %s", ProtocolChatCompletions)
+	}
+	if rawHeaders, ok := raw["headers"]; ok && rawHeaders != nil {
+		hdrMap, ok := rawHeaders.(record.Record)
+		if !ok {
+			return AgentSettings{}, fault.Config("agent.yaml headers must be a mapping")
+		}
+		agent.Headers = make(map[string]string, len(hdrMap))
+		for k, v := range hdrMap {
+			if strings.TrimSpace(k) != "" && v != nil {
+				agent.Headers[strings.TrimSpace(k)] = record.PyStr(v)
+			}
+		}
 	}
 	if effort, ok := raw["reasoning_effort"]; ok {
-		agent.ReasoningEffort = record.PyStr(effort)
+		if effort == nil {
+			agent.ReasoningEffort = ""
+		} else {
+			agent.ReasoningEffort = strings.TrimSpace(record.PyStr(effort))
+		}
 	}
 	agent.ResearchEffort = agent.ReasoningEffort
 	if effort, ok := raw["research_reasoning_effort"]; ok {
-		agent.ResearchEffort = record.PyStr(effort)
+		if effort == nil {
+			agent.ResearchEffort = ""
+		} else {
+			agent.ResearchEffort = strings.TrimSpace(record.PyStr(effort))
+		}
 	}
 	if agent.ModelID == "" {
 		return AgentSettings{}, fault.Key("model_id")

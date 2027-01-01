@@ -141,7 +141,7 @@ func (w *firstLine) flush() error {
 }
 
 func stoppedContainer(answer string) bool {
-	for _, sign := range [...]string{"is not running", "exec in a stopped", "no running task"} {
+	for _, sign := range [...]string{"is not running", "exec in a stopped", "exec in a deleted", "no running task"} {
 		if strings.Contains(answer, sign) {
 			return true
 		}

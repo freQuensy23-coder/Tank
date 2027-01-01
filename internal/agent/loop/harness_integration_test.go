@@ -427,7 +427,14 @@ func (w *world) runner() *loop.Runner {
 	if w.transport != nil {
 		transport = w.transport
 	}
-	client, err := llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: transport, Clock: w.clock, Log: log})
+	agent, err := w.gen.Agent()
+	must(w.t, err)
+	client, err := llm.New(context.Background(), llm.Deps{
+		Config:    llm.Config{Model: agent.ModelID, ReasoningEffort: agent.ReasoningEffort, Replay: w.gen.Settings().Replay},
+		Transport: transport,
+		Clock:     w.clock,
+		Log:       log,
+	})
 	must(w.t, err)
 	builtin := func(name string) contracts.BuiltinTool {
 		return contracts.BuiltinTool{
@@ -533,8 +540,10 @@ func same(t *testing.T, what string, got, want any) {
 
 func (w *world) assistant(items ...string) json.RawMessage {
 	w.t.Helper()
+	agent, err := w.gen.Agent()
+	must(w.t, err)
 	client, err := llm.New(context.Background(), llm.Deps{
-		Gen: w.gen, Transport: &wire{think: inOrder(complete(items...))}, Clock: w.clock, Log: slog.New(slog.DiscardHandler),
+		Config: llm.Config{Model: agent.ModelID, ReasoningEffort: agent.ReasoningEffort}, Transport: &wire{think: inOrder(complete(items...))}, Clock: w.clock, Log: slog.New(slog.DiscardHandler),
 	})
 	must(w.t, err)
 	answer, err := client.Generate(testkit.Context(w.t), llm.Request{Messages: []llm.Message{schema.UserAgenticMessage("x")}})

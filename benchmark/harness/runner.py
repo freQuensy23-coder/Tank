@@ -397,6 +397,22 @@ def normalize_synthetic_dates(obj: Any, now_utc: datetime) -> Any:
     return obj
 
 
+def _resolve_llm_key(key_env: str = "", key_file: str = "", protocol: str = "responses") -> str:
+    if key_file:
+        p = Path(key_file).expanduser()
+        if not p.exists():
+            raise SystemExit(f"--llm-key-file not found: {p}")
+        return p.read_text(encoding="utf-8").strip()
+    if key_env:
+        val = os.environ.get(key_env, "").strip()
+        if not val:
+            raise SystemExit(f"--llm-key-env {key_env} is not set in environment")
+        return val
+    if protocol == "responses":
+        return _codex_api_key()
+    return ""
+
+
 def run_scenario(
     scenario_path: Path,
     out_dir: Path,
@@ -404,6 +420,11 @@ def run_scenario(
     enable_browser: bool = False,
     own_login: bool = False,
     llm_url: str = DEFAULT_LLM_URL,
+    reasoning_effort: str = "",
+    llm_protocol: str = "responses",
+    llm_key: str = "",
+    llm_session_header: str = "",
+    llm_headers_json: str = "",
     phase1_timeout_s: float = 3000.0,
     research_timeout_s: float = 3000.0,
     phase2_timeout_s: float = 3000.0,
@@ -581,7 +602,7 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             f"version: baseline-2.3\nalerts_chat_id: {ALERTS_CHAT}\nops_chat_id: {OPS_CHAT}\n",
             encoding="utf-8",
         )
-        # Update model_id in agent.yaml (Tank main baseline-4.0) or legacy openma.yaml
+        # Update model_id in agent.yaml only for legacy overlay Tank builds that do not use pkg/tank LLM constructors
         agent_cfg_path = cfg_dir / "agent.yaml" if (cfg_dir / "agent.yaml").exists() else cfg_dir / "openma.yaml"
         agent_cfg = yaml.safe_load(agent_cfg_path.read_text(encoding="utf-8"))
         agent_cfg["model_id"] = model
@@ -611,7 +632,11 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             "TANK_BENCH_WORLD": gw_host_addr,
             "TANK_BENCH_SANDBOX_NAME": sandbox_prefix,
             "TANK_BENCH_LLM_URL": "codex" if own_login else llm_url,
-            "TANK_BENCH_LLM_KEY": _codex_api_key(),
+            "TANK_BENCH_LLM_KEY": llm_key if llm_key else (_codex_api_key() if llm_protocol == "responses" else ""),
+            "TANK_BENCH_LLM_PROTOCOL": llm_protocol,
+            "TANK_BENCH_LLM_SESSION_HEADER": llm_session_header,
+            "TANK_BENCH_LLM_HEADERS_JSON": llm_headers_json,
+            "TANK_BENCH_REASONING_EFFORT": reasoning_effort,
             "TANK_BENCH_MODEL": model,
             "TANK_BENCH_LLM_LOG_DIR": str(llm_log_dir),
             "TANK_DATA_DIR": str(data_dir),
@@ -897,19 +922,21 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         total_in = sum((c.get("usage") or {}).get("input_tokens", 0) for c in llm_calls)
         total_out = sum((c.get("usage") or {}).get("output_tokens", 0) for c in llm_calls)
 
-        # Detect 429 usage_limit_reached so we never record a 429-interrupted run as clean and stop wasting queue
+        # Detect real upstream quota exhaustion (usage_limit_reached) or unrecovered 429s,
+        # without aborting on transient 429 responses that Tank retried and recovered from.
         run_error: str | None = None
-        if serve_log.exists():
-            log_tail = serve_log.read_text(encoding="utf-8", errors="ignore")
-            if "status=429" in log_tail or "usage_limit_reached" in log_tail:
-                run_error = f"upstream 429 usage_limit_reached (after {len(llm_calls)} LLM calls)"
-                STOP.set()
-
         decisions_rows = db_dumps.get("decisions") or []
         milestones_rows = db_dumps.get("milestones") or []
+        if serve_log.exists():
+            log_tail = serve_log.read_text(encoding="utf-8", errors="ignore")
+            if "usage_limit_reached" in log_tail or ("status=429" in log_tail and not decisions_rows):
+                run_error = f"upstream 429 usage_limit_reached (after {len(llm_calls)} LLM calls)"
+                STOP.set()
         meta = {
             "scenario_id": sid,
             "model": model,
+            "reasoning_effort": reasoning_effort,
+            "llm_protocol": llm_protocol,
             "tank_branch": tank_build.branch if tank_build else "",
             "tank_sha": build_sha[:12],
             "tank_branch_label": tank_build.branch_label if tank_build else "",
@@ -980,8 +1007,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Run Tank LLM Benchmark scenarios")
     ap.add_argument("--scenario", nargs="*", help="Scenario IDs or JSON paths (default: all of the pack)")
     ap.add_argument("--pack", choices=(*PACKS, "all"), default="synthetic", help="synthetic: invented news in an invented internet; real: news of the past on the real internet")
-    ap.add_argument("--model", default="gpt-6.3-astra", help="Model ID on local Codex gateway")
-    ap.add_argument("--llm-url", default=DEFAULT_LLM_URL, help="Local Codex proxy responses URL (default: dek account)")
+    ap.add_argument("--model", default="gpt-6.3-astra", help="Model ID")
+    ap.add_argument("--reasoning-effort", default="", help="Override reasoning effort (e.g. low, medium, high, xhigh, max)")
+    ap.add_argument("--llm-protocol", choices=("responses", "responses_direct", "chat_completions"), default="responses", help="LLM wire protocol")
+    ap.add_argument("--llm-url", default=DEFAULT_LLM_URL, help="LLM endpoint URL (Codex responses URL or OpenAI-compatible base URL)")
+    ap.add_argument("--llm-key-env", default="", help="Environment variable name holding the LLM API key")
+    ap.add_argument("--llm-key-file", default="", help="Path to file holding the LLM API key")
+    ap.add_argument("--llm-session-header", default="", help="Optional sticky session header (e.g. X-Session-ID, x-opencode-session)")
+    ap.add_argument("--llm-headers", default="", help="Optional static HTTP headers as JSON object")
     ap.add_argument("--tank-dir", type=Path, default=None, help="Optional Tank checkout override (default: auto-detect live Tank core from cwd / enclosing repo)")
     ap.add_argument("--force-build", action="store_true", help="Force rebuild of cached tank-bench-child binary")
     ap.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S"), help="Run directory name under runs/")
@@ -1015,6 +1048,7 @@ def main() -> None:
     check_certificate()
     for wanted in (signal.SIGINT, signal.SIGTERM):
         signal.signal(wanted, lambda *_: STOP.set())
+    resolved_llm_key = _resolve_llm_key(args.llm_key_env, args.llm_key_file, args.llm_protocol)
     run_dir = ROOT / "runs" / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "run_info.json").write_text(
@@ -1029,6 +1063,8 @@ def main() -> None:
                 "prompt_version": tank_build.prompt_version,
                 "overlays": tank_build.patches_applied,
                 "model": args.model,
+                "reasoning_effort": args.reasoning_effort,
+                "llm_protocol": args.llm_protocol,
                 "pack": args.pack,
                 "updated_at": datetime.now(timezone.utc).isoformat(),
             },
@@ -1039,19 +1075,31 @@ def main() -> None:
     results = [meta for path in paths if (meta := finished(run_dir / path.stem))]
     paths = [path for path in paths if not finished(run_dir / path.stem)]
     print(f"{len(paths)} cases to run, {len(results)} have a result in {run_dir}", flush=True)
+    run_kwargs = dict(
+        model=args.model,
+        enable_browser=args.enable_browser,
+        own_login=args.own_login,
+        llm_url=args.llm_url,
+        reasoning_effort=args.reasoning_effort,
+        llm_protocol=args.llm_protocol,
+        llm_key=resolved_llm_key,
+        llm_session_header=args.llm_session_header,
+        llm_headers_json=args.llm_headers,
+        tank_build=tank_build,
+    )
     if args.workers <= 1:
         for sp in paths:
             if STOP.is_set():
                 break
             sc = json.loads(sp.read_text(encoding="utf-8"))
-            res = run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login, llm_url=args.llm_url, tank_build=tank_build)
+            res = run_scenario(sp, run_dir / sc["scenario_id"], **run_kwargs)
             results.append(res)
     else:
         def _run_one(sp: Path) -> dict[str, Any]:
             sc = json.loads(sp.read_text(encoding="utf-8"))
             if STOP.is_set():
                 return {"scenario_id": sc["scenario_id"], "error": "Stopped by the tester"}
-            return run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login, llm_url=args.llm_url, tank_build=tank_build)
+            return run_scenario(sp, run_dir / sc["scenario_id"], **run_kwargs)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             futs = [pool.submit(_run_one, sp) for sp in paths]

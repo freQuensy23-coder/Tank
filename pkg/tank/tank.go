@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"maps"
 	"net/http"
 	"path/filepath"
 	"strings"
@@ -17,6 +18,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -25,8 +27,25 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
-	"gopkg.in/yaml.v3"
 )
+
+const (
+	ProtocolResponses       = config.ProtocolResponses
+	ProtocolChatCompletions = config.ProtocolChatCompletions
+)
+
+type ModelConfig struct {
+	Model             string
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	ReasoningEffort   string
+	ResearchEffort    string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+}
 
 type Spec struct {
 	Environment map[string]string
@@ -35,6 +54,7 @@ type Spec struct {
 	Overrides   map[string][]byte
 
 	Model          string
+	ModelConfig    *ModelConfig
 	Prompt         string
 	PromptNote     string
 	Domain         *DomainSpec
@@ -282,7 +302,84 @@ func (e *Engine) Close() {
 	}
 }
 
+func resolveAgent(spec Spec) (*config.AgentSettings, error) {
+	if spec.LLM != nil && spec.ModelConfig != nil {
+		return nil, fault.Config("tank.Spec cannot set both LLM and ModelConfig")
+	}
+	if spec.LLM != nil {
+		modelID := strings.TrimSpace(spec.Model)
+		if modelID == "" {
+			modelID = "custom"
+		}
+		return &config.AgentSettings{
+			ModelID:          modelID,
+			MaxRunning:       config.DefaultMaxRunning,
+			CompactionTokens: config.DefaultCompactionTokens,
+		}, nil
+	}
+	if mc := spec.ModelConfig; mc != nil {
+		modelID := strings.TrimSpace(mc.Model)
+		if legacy := strings.TrimSpace(spec.Model); legacy != "" {
+			if modelID == "" {
+				modelID = legacy
+			} else if modelID != legacy {
+				return nil, fault.Config("tank.Spec.Model (%s) conflicts with ModelConfig.Model (%s)", legacy, modelID)
+			}
+		}
+		if modelID == "" {
+			return nil, fault.Config("tank.ModelConfig.Model is required")
+		}
+		protocol := strings.TrimSpace(mc.Protocol)
+		if protocol == "" {
+			protocol = ProtocolResponses
+		}
+		if protocol != ProtocolResponses && protocol != ProtocolChatCompletions {
+			return nil, fault.Config("tank.ModelConfig.Protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+		}
+		baseURL := strings.TrimRight(strings.TrimSpace(mc.BaseURL), "/")
+		if protocol == ProtocolChatCompletions && baseURL == "" {
+			return nil, fault.Config("tank.ModelConfig.BaseURL is required when Protocol is %s", ProtocolChatCompletions)
+		}
+		if mc.MaxOutputTokens < 0 {
+			return nil, fault.Config("tank.ModelConfig.MaxOutputTokens must not be negative")
+		}
+		effort := strings.TrimSpace(mc.ReasoningEffort)
+		research := strings.TrimSpace(mc.ResearchEffort)
+		if research == "" {
+			research = effort
+		}
+		return &config.AgentSettings{
+			ModelID:           modelID,
+			Protocol:          protocol,
+			BaseURL:           baseURL,
+			APIKey:            strings.TrimSpace(mc.APIKey),
+			ReasoningEffort:   effort,
+			ResearchEffort:    research,
+			SessionHeader:     strings.TrimSpace(mc.SessionHeader),
+			Headers:           maps.Clone(mc.Headers),
+			MaxOutputTokens:   mc.MaxOutputTokens,
+			PreserveReasoning: mc.PreserveReasoning,
+			MaxRunning:        config.DefaultMaxRunning,
+			CompactionTokens:  config.DefaultCompactionTokens,
+		}, nil
+	}
+	if modelID := strings.TrimSpace(spec.Model); modelID != "" {
+		return &config.AgentSettings{
+			ModelID:          modelID,
+			Protocol:         ProtocolResponses,
+			MaxRunning:       config.DefaultMaxRunning,
+			CompactionTokens: config.DefaultCompactionTokens,
+		}, nil
+	}
+	return nil, nil
+}
+
 func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnabled bool) (app.Options, error) {
+	agentOverride, err := resolveAgent(spec)
+	if err != nil {
+		return app.Options{}, err
+	}
+
 	envOverlay := map[string]string{}
 	for k, v := range spec.Environment {
 		envOverlay[k] = v
@@ -324,7 +421,7 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 	}
 
 	var gen *config.Generation
-	if spec.ConfigFiles != nil || len(overrides) > 0 || spec.Model != "" {
+	if spec.ConfigFiles != nil || len(overrides) > 0 || agentOverride != nil {
 		settings, err := config.Load(envSrc, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 		if err != nil {
 			return app.Options{}, err
@@ -346,13 +443,6 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 				return app.Options{}, err
 			}
 		}
-		if spec.Model != "" {
-			patchedAgent, err := patchAgentModelYAML(base, overrides, spec.Model)
-			if err != nil {
-				return app.Options{}, err
-			}
-			overrides["agent.yaml"] = patchedAgent
-		}
 		if len(overrides) > 0 {
 			gen, err = base.WithOverrides(settings, overrides)
 			if err != nil {
@@ -360,6 +450,9 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 			}
 		} else {
 			gen = base
+		}
+		if agentOverride != nil {
+			gen = gen.WithAgent(*agentOverride)
 		}
 	}
 
@@ -418,21 +511,4 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		FixedChats:     chats,
 		Capabilities:   caps,
 	}, nil
-}
-
-func patchAgentModelYAML(base *config.Generation, overrides map[string][]byte, modelID string) ([]byte, error) {
-	raw, ok := overrides["agent.yaml"]
-	if !ok {
-		var err error
-		raw, err = base.Bytes("agent.yaml")
-		if err != nil {
-			raw = []byte("prompt_version: baseline-5.0-one-decision\nmodel_id: " + modelID + "\nreasoning_effort: medium\n")
-		}
-	}
-	doc := map[string]any{}
-	if err := yaml.Unmarshal(raw, &doc); err != nil {
-		return nil, err
-	}
-	doc["model_id"] = strings.TrimSpace(modelID)
-	return yaml.Marshal(doc)
 }

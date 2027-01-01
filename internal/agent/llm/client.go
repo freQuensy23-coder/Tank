@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
+	"maps"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/cloudwego/eino-ext/components/model/agenticopenai"
@@ -13,11 +15,13 @@ import (
 	"github.com/openai/openai-go/v3/shared"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
-	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
 const (
+	ProtocolResponses       = "responses"
+	ProtocolChatCompletions = "chat_completions"
+
 	address = "http://codex.internal/v1"
 
 	attempts       = 3
@@ -29,8 +33,54 @@ const (
 
 type Message = *schema.AgenticMessage
 
+type Config struct {
+	Model             string
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	ReasoningEffort   string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+	Replay            bool
+}
+
+func (c Config) UsesCodexGateway() bool {
+	return strings.TrimSpace(c.Protocol) != ProtocolChatCompletions && strings.TrimSpace(c.BaseURL) == ""
+}
+
+func (c Config) normalized() (Config, error) {
+	out := c
+	out.Model = strings.TrimSpace(c.Model)
+	if out.Model == "" {
+		return Config{}, fault.Config("LLM model is required")
+	}
+	out.Protocol = strings.TrimSpace(c.Protocol)
+	if out.Protocol == "" {
+		out.Protocol = ProtocolResponses
+	}
+	if out.Protocol != ProtocolResponses && out.Protocol != ProtocolChatCompletions {
+		return Config{}, fault.Config("LLM protocol must be %s or %s", ProtocolResponses, ProtocolChatCompletions)
+	}
+	out.BaseURL = strings.TrimRight(strings.TrimSpace(c.BaseURL), "/")
+	if out.Protocol == ProtocolChatCompletions && out.BaseURL == "" {
+		return Config{}, fault.Config("LLM base_url is required when protocol is %s", ProtocolChatCompletions)
+	}
+	out.APIKey = strings.TrimSpace(c.APIKey)
+	out.ReasoningEffort = strings.TrimSpace(c.ReasoningEffort)
+	out.SessionHeader = strings.TrimSpace(c.SessionHeader)
+	if out.MaxOutputTokens < 0 {
+		return Config{}, fault.Config("LLM max_output_tokens must not be negative")
+	}
+	if len(c.Headers) > 0 {
+		out.Headers = maps.Clone(c.Headers)
+	}
+	return out, nil
+}
+
 type Deps struct {
-	Gen       *config.Generation
+	Config    Config
 	Transport http.RoundTripper
 	Clock     clock.Clock
 	Log       *slog.Logger
@@ -38,6 +88,7 @@ type Deps struct {
 
 type Client struct {
 	model *agenticopenai.ResponsesModel
+	chat  *chatBackend
 	clock clock.Clock
 	log   *slog.Logger
 
@@ -57,29 +108,93 @@ type Answer struct {
 	Cut                 bool
 }
 
+type sessionHeaderKey struct{}
+
+type headerTransport struct {
+	next          http.RoundTripper
+	apiKey        string
+	sessionHeader string
+	headers       map[string]string
+}
+
+func (h *headerTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	clone := req.Clone(req.Context())
+	if h.apiKey != "" && clone.Header.Get("Authorization") == "" {
+		clone.Header.Set("Authorization", "Bearer "+h.apiKey)
+	}
+	if h.sessionHeader != "" {
+		if key, _ := req.Context().Value(sessionHeaderKey{}).(string); key != "" {
+			clone.Header.Set(h.sessionHeader, key)
+		}
+	}
+	for k, v := range h.headers {
+		clone.Header.Set(k, v)
+	}
+	return h.next.RoundTrip(clone)
+}
+
 func New(ctx context.Context, d Deps) (*Client, error) {
-	settings, err := d.Gen.Agent()
+	cfg, err := d.Config.normalized()
 	if err != nil {
 		return nil, err
 	}
-	if d.Transport == nil {
-		return nil, fault.Config("The model client needs a transport")
+	rt := d.Transport
+	if rt == nil {
+		if cfg.UsesCodexGateway() {
+			return nil, fault.Config("The model client needs a transport")
+		}
+		rt = http.DefaultTransport
+	}
+	clk := d.Clock
+	if clk == nil {
+		clk = clock.System{}
+	}
+	log := d.Log
+	if log == nil {
+		log = slog.New(slog.DiscardHandler)
+	}
+	if cfg.Protocol == ProtocolChatCompletions {
+		return &Client{
+			chat:   newChatBackend(cfg, rt),
+			clock:  clk,
+			log:    log,
+			replay: cfg.Replay,
+		}, nil
+	}
+	baseURL := address
+	if cfg.BaseURL != "" {
+		baseURL = cfg.BaseURL
+		if cfg.APIKey != "" || cfg.SessionHeader != "" || len(cfg.Headers) > 0 {
+			rt = &headerTransport{
+				next:          rt,
+				apiKey:        cfg.APIKey,
+				sessionHeader: cfg.SessionHeader,
+				headers:       cfg.Headers,
+			}
+		}
 	}
 	store, parallel, retries := false, true, 0
-	model, err := agenticopenai.NewResponsesModel(ctx, &agenticopenai.ResponsesConfig{
-		BaseURL:           address,
-		HTTPClient:        &http.Client{Transport: &transport{next: d.Transport}},
+	rc := &agenticopenai.ResponsesConfig{
+		BaseURL:           baseURL,
+		HTTPClient:        &http.Client{Transport: &transport{next: rt}},
 		MaxRetries:        &retries,
-		Model:             settings.ModelID,
+		Model:             cfg.Model,
 		Store:             &store,
 		ParallelToolCalls: &parallel,
 		Include:           []responses.ResponseIncludable{responses.ResponseIncludableReasoningEncryptedContent},
-		Reasoning:         reasoning(settings.ReasoningEffort),
-	})
+	}
+	if cfg.MaxOutputTokens > 0 {
+		maxTok := cfg.MaxOutputTokens
+		rc.MaxTokens = &maxTok
+	}
+	if cfg.ReasoningEffort != "" {
+		rc.Reasoning = reasoning(cfg.ReasoningEffort)
+	}
+	model, err := agenticopenai.NewResponsesModel(ctx, rc)
 	if err != nil {
 		return nil, err
 	}
-	return &Client{model: model, clock: d.Clock, log: d.Log, replay: d.Gen.Settings().Replay}, nil
+	return &Client{model: model, clock: clk, log: log, replay: cfg.Replay}, nil
 }
 
 func reasoning(effort string) *responses.ReasoningParam {
@@ -110,6 +225,9 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 }
 
 func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
+	if c.chat != nil {
+		return c.chat.once(ctx, r)
+	}
 	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
 	defer cancel()
 	x := newExchange(r.Messages)
@@ -120,7 +238,11 @@ func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
 	if r.Effort != "" {
 		options = append(options, agenticopenai.WithResponsesReasoning(reasoning(r.Effort)))
 	}
-	message, err := c.model.Generate(context.WithValue(ctx, exchangeKey{}, x), r.Messages, options...)
+	callCtx := context.WithValue(ctx, exchangeKey{}, x)
+	if r.CacheKey != "" {
+		callCtx = context.WithValue(callCtx, sessionHeaderKey{}, r.CacheKey)
+	}
+	message, err := c.model.Generate(callCtx, r.Messages, options...)
 	if err != nil {
 		return nil, err
 	}

@@ -83,6 +83,9 @@ func Load(o Options) (*App, error) {
 	if o.Generation != nil {
 		a.Gen = o.Generation
 		a.Secrets.Add(o.Generation.Settings().Secrets()...)
+		if ag, err := a.Gen.Agent(); err == nil && ag.APIKey != "" {
+			a.Secrets.Add(ag.APIKey)
+		}
 		return a, nil
 	}
 	var dotenv config.Source

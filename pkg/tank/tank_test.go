@@ -209,3 +209,81 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		t.Fatalf("ValidateRegistry rejected oil domain config: %v", err)
 	}
 }
+
+func TestModelConfigValidationAndNoProdLeakage(t *testing.T) {
+	eng, err := tank.New(tank.Spec{
+		ConfigDir: repoConfigDir(t),
+		ModelConfig: &tank.ModelConfig{
+			Model:         "mistral-5-flash",
+			Protocol:      tank.ProtocolChatCompletions,
+			BaseURL:       "http://127.0.0.1:19005/v1",
+			APIKey:        "tok_123",
+			SessionHeader: "X-Session-ID",
+			Headers:       map[string]string{"User-Agent": "tank-test"},
+		},
+	})
+	if err != nil {
+		t.Fatalf("tank.New(ModelConfig chat) failed: %v", err)
+	}
+	defer eng.Close()
+
+	if got, err := eng.ModelID(); err != nil || got != "mistral-5-flash" {
+		t.Fatalf("ModelID() = %q, %v; want mistral-5-flash", got, err)
+	}
+	p1, err := eng.PreviewPrompt(context.Background())
+	if err != nil {
+		t.Fatalf("PreviewPrompt failed: %v", err)
+	}
+
+	engMax, err := tank.New(tank.Spec{
+		ConfigDir: repoConfigDir(t),
+		ModelConfig: &tank.ModelConfig{
+			Model:           "mistral-5-flash",
+			Protocol:        tank.ProtocolChatCompletions,
+			BaseURL:         "http://127.0.0.1:19005/v1",
+			ReasoningEffort: "max",
+		},
+	})
+	if err != nil {
+		t.Fatalf("tank.New(ModelConfig max) failed: %v", err)
+	}
+	defer engMax.Close()
+	p2, err := engMax.PreviewPrompt(context.Background())
+	if err != nil {
+		t.Fatalf("PreviewPrompt(max) failed: %v", err)
+	}
+	if p1.Version == p2.Version {
+		t.Fatalf("prompt version should differ between unset and max ReasoningEffort")
+	}
+
+	engCodex, err := tank.New(tank.Spec{
+		ConfigDir: repoConfigDir(t),
+		ModelConfig: &tank.ModelConfig{
+			Model:           "gpt-6.3-astra",
+			ReasoningEffort: "xhigh",
+		},
+	})
+	if err != nil {
+		t.Fatalf("tank.New(ModelConfig codex) failed: %v", err)
+	}
+	defer engCodex.Close()
+	if id, err := engCodex.ModelID(); err != nil || id != "gpt-6.3-astra" {
+		t.Fatalf("ModelID() = %q, %v; want gpt-6.3-astra", id, err)
+	}
+
+	if _, err := tank.New(tank.Spec{
+		ConfigDir:   repoConfigDir(t),
+		LLM:         tank.NewScriptedLLM(),
+		ModelConfig: &tank.ModelConfig{Model: "gpt-6.3-astra"},
+	}); err == nil {
+		t.Fatalf("expected error when both LLM and ModelConfig are set")
+	}
+
+	if _, err := tank.New(tank.Spec{
+		ConfigDir:   repoConfigDir(t),
+		Model:       "gpt-6.1-sol",
+		ModelConfig: &tank.ModelConfig{Model: "gpt-6.3-astra"},
+	}); err == nil {
+		t.Fatalf("expected error when Model conflicts with ModelConfig.Model")
+	}
+}

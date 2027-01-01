@@ -42,7 +42,7 @@ func (a *App) replayServices(ctx context.Context, r *replay.World) (*replay.Serv
 		gen: r.Gen, store: r.Store, clickhouse: r.ClickHouse, clock: r.Clock, ids: r.IDs, log: r.Log, secrets: a.Secrets,
 		chats: Chats{Alerts: fakeAlertsChat, Ops: fakeOpsChat}, capture: r.Capture, classifier: r.Classifier,
 		searcher: r.Searcher, pages: r.PageFetcher, telegram: r.Telegram, opsCards: r.OpsCards, notices: r.Notices,
-		outbox: box, tools: r.Tools,
+		outbox: box, tools: r.Tools, transport: a.Transport, env: a.Environment,
 	}
 	agent := &replayAgent{stop: func() {}}
 	if r.Mode == replay.FreshSession {
@@ -72,13 +72,19 @@ type replayAgent struct {
 }
 
 func (g *replayAgent) start(ctx context.Context, a *App, r *replay.World, w *world) (err error) {
-	gw, err := codexgw.New(codexgw.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport})
+	agentSettings, err := r.Gen.Agent()
 	if err != nil {
 		return err
 	}
-	w.gateway = gw
-	if err := w.gateway.Preflight(ctx); err != nil {
-		return err
+	if agentSettings.UsesCodexGateway() {
+		gw, err := codexgw.New(codexgw.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Transport: a.Transport})
+		if err != nil {
+			return err
+		}
+		w.gateway = gw
+		if err := w.gateway.Preflight(ctx); err != nil {
+			return err
+		}
 	}
 	box, err := sandbox.New(sandbox.Deps{Gen: r.Gen, Clock: a.Clock, Log: a.Log, Name: a.SandboxName})
 	if err != nil {
@@ -89,9 +95,11 @@ func (g *replayAgent) start(ctx context.Context, a *App, r *replay.World, w *wor
 		return err
 	}
 	w.sandbox = g.sandbox
-	serving, stop := context.WithCancel(context.WithoutCancel(ctx))
-	g.stop = stop
-	g.running.Go(func() { g.failure = w.gateway.Run(serving) })
+	if w.gateway != nil {
+		serving, stop := context.WithCancel(context.WithoutCancel(ctx))
+		g.stop = stop
+		g.running.Go(func() { g.failure = w.gateway.Run(serving) })
+	}
 	return nil
 }
 

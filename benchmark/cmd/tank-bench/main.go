@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/pkg/tank"
@@ -29,14 +31,62 @@ func main() {
 	if sandboxName == "" {
 		sandboxName = "tank-sandbox"
 	}
-	modelID := os.Getenv("TANK_BENCH_MODEL")
+	modelID := strings.TrimSpace(os.Getenv("TANK_BENCH_MODEL"))
+	effort := strings.TrimSpace(os.Getenv("TANK_BENCH_REASONING_EFFORT"))
+	protocol := strings.TrimSpace(os.Getenv("TANK_BENCH_LLM_PROTOCOL"))
+	llmURL := strings.TrimSpace(os.Getenv("TANK_BENCH_LLM_URL"))
+	llmKey := strings.TrimSpace(os.Getenv("TANK_BENCH_LLM_KEY"))
+	sessionHeader := strings.TrimSpace(os.Getenv("TANK_BENCH_LLM_SESSION_HEADER"))
+	var headers map[string]string
+	if rawHdr := strings.TrimSpace(os.Getenv("TANK_BENCH_LLM_HEADERS_JSON")); rawHdr != "" {
+		if err := json.Unmarshal([]byte(rawHdr), &headers); err != nil {
+			_, _ = os.Stderr.WriteString("TANK_BENCH_LLM_HEADERS_JSON must be valid JSON object\n")
+			os.Exit(2)
+		}
+	}
+
+	var modelCfg *tank.ModelConfig
+	directLLMURL := ""
+	switch protocol {
+	case "chat_completions":
+		directLLMURL = llmURL
+		modelCfg = &tank.ModelConfig{
+			Model:           modelID,
+			Protocol:        tank.ProtocolChatCompletions,
+			BaseURL:         llmURL,
+			APIKey:          llmKey,
+			ReasoningEffort: effort,
+			SessionHeader:   sessionHeader,
+			Headers:         headers,
+		}
+	case "responses_direct":
+		directLLMURL = llmURL
+		modelCfg = &tank.ModelConfig{
+			Model:           modelID,
+			Protocol:        tank.ProtocolResponses,
+			BaseURL:         llmURL,
+			APIKey:          llmKey,
+			ReasoningEffort: effort,
+			SessionHeader:   sessionHeader,
+			Headers:         headers,
+		}
+	default:
+		if modelID != "" {
+			modelCfg = &tank.ModelConfig{
+				Model:           modelID,
+				ReasoningEffort: effort,
+			}
+		}
+	}
+
 	transport := newWorldTransport(worldTransportConfig{
-		WorldAddr: addr,
-		LLMURL:    os.Getenv("TANK_BENCH_LLM_URL"),
-		LLMKey:    os.Getenv("TANK_BENCH_LLM_KEY"),
-		LLMModel:  modelID,
-		LLMLogDir: os.Getenv("TANK_BENCH_LLM_LOG_DIR"),
-		Clock:     clk,
+		WorldAddr:    addr,
+		LLMURL:       llmURL,
+		LLMKey:       llmKey,
+		LLMModel:     modelID,
+		DirectLLMURL: directLLMURL,
+		LLMLogDir:    os.Getenv("TANK_BENCH_LLM_LOG_DIR"),
+		Clock:        clk,
 	})
 
 	svc := tank.ServiceSpec{
@@ -45,7 +95,7 @@ func main() {
 			Transport:      transport,
 			MarketDatabase: os.Getenv("TANK_BENCH_MARKET"),
 			SandboxName:    sandboxName,
-			Model:          modelID,
+			ModelConfig:    modelCfg,
 			DisableBrowser: os.Getenv("TANK_SANDBOX_NO_BROWSER") == "1",
 		},
 		StubCaptureResolver: true,

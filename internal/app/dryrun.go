@@ -45,21 +45,29 @@ func (a *App) DryRunDecide(ctx context.Context, o DryRunOptions, items []dryrun.
 	if err != nil {
 		return nil, err
 	}
-	gw, err := a.Gateway()
+	agentSettings, err := a.Gen.Agent()
 	if err != nil {
 		return nil, err
 	}
-	r.gateway = gw
-	if err := r.gateway.Preflight(ctx); err != nil {
-		return nil, err
+	if agentSettings.UsesCodexGateway() {
+		gw, err := a.Gateway()
+		if err != nil {
+			return nil, err
+		}
+		r.gateway = gw
+		if err := r.gateway.Preflight(ctx); err != nil {
+			return nil, err
+		}
 	}
 	serving, stop := context.WithCancelCause(ctx)
 	var gateway sync.WaitGroup
-	gateway.Go(func() {
-		if failed := r.gateway.Run(serving); failed != nil {
-			stop(failed)
-		}
-	})
+	if r.gateway != nil {
+		gateway.Go(func() {
+			if failed := r.gateway.Run(serving); failed != nil {
+				stop(failed)
+			}
+		})
+	}
 	defer gateway.Wait()
 	defer stop(nil)
 	outcomes, err := dryrun.Decide(serving, r.deps(o), items)
@@ -92,7 +100,14 @@ func (r *rehearsal) generation(on *dryrun.World) (*config.Generation, error) {
 	settings.TelegramToken, settings.TelegramAlertsChat, settings.TelegramOpsChat = "", "", ""
 	settings.Sandbox.Host, settings.Sandbox.Database = r.sandboxHost, on.Database
 	settings.Sandbox.DatabaseURL = settings.AgentDatabaseURL()
-	return config.Resolve(settings)
+	gen, err := config.Resolve(settings)
+	if err != nil {
+		return nil, err
+	}
+	if ag, ok := r.app.Gen.AgentOverride(); ok {
+		gen = gen.WithAgent(ag)
+	}
+	return gen, nil
 }
 
 func (r *rehearsal) services(ctx context.Context, on *dryrun.World) (_ *dryrun.Services, err error) {
@@ -174,6 +189,6 @@ func (r *rehearsal) world(gen *config.Generation, on *dryrun.World) (*world, err
 		gen: gen, store: on.Store, clickhouse: a.ClickHouse, clock: on.Clock, ids: on.IDs, log: a.Log, secrets: a.Secrets,
 		chats: Chats{Alerts: fakeAlertsChat, Ops: fakeOpsChat}, capture: dryrun.NoCapture{}, classifier: classifier,
 		searcher: on.Searcher(r.searcher), pages: on.Pages(r.pages), telegram: client, opsCards: cards, notices: notices,
-		outbox: box, answers: letters, files: letters, gateway: r.gateway, note: on.Note,
+		outbox: box, answers: letters, files: letters, gateway: r.gateway, transport: a.Transport, env: a.Environment, note: on.Note,
 	}, nil
 }
