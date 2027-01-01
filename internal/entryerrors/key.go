@@ -13,12 +13,14 @@ import (
 )
 
 const (
-	RunFailure = "APIFY_RUN_HTTP_ERROR"
-	KeptDays   = 90
+	RunFailure   = "APIFY_RUN_HTTP_ERROR"
+	XListFailure = "X_LIST_RUN_ERROR"
+	KeptDays     = 90
 
-	runKeyPrefix = "apify:"
-	noticePrefix = "entry-errors:"
-	keyTime      = "20060102T150405"
+	runKeyPrefix  = "apify:"
+	listKeyPrefix = "xlist:"
+	noticePrefix  = "entry-errors:"
+	keyTime       = "20060102T150405"
 )
 
 var digits = regexp.MustCompile(`\p{Nd}+`)
@@ -26,6 +28,9 @@ var digits = regexp.MustCompile(`\p{Nd}+`)
 func Key(sourceID, feedURL string, e contracts.EntryError) (string, error) {
 	if e.Reason == RunFailure {
 		return runKeyPrefix + record.PyStr(record.Path(e.Extra, "response", "status")), nil
+	}
+	if e.Reason == XListFailure {
+		return listKeyPrefix + digits.ReplaceAllString(e.Error, "#"), nil
 	}
 	fields := record.Record{
 		"source_id": sourceID,
@@ -89,7 +94,7 @@ func Remember(
 		next[key] = today
 	}
 	maps.DeleteFunc(next, func(key, last string) bool {
-		return last < oldest || readOK && strings.HasPrefix(key, runKeyPrefix)
+		return last < oldest || readOK && (strings.HasPrefix(key, runKeyPrefix) || strings.HasPrefix(key, listKeyPrefix))
 	})
 	return next, !maps.Equal(next, reported)
 }

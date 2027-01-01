@@ -32,6 +32,7 @@ const (
 
 type Deps struct {
 	Token     string
+	List      ListConfig
 	UserAgent string
 	Accounts  []record.Record
 	Transport http.RoundTripper
@@ -39,6 +40,7 @@ type Deps struct {
 
 type Sensor struct {
 	token    string
+	list     ListConfig
 	accounts []account
 	secrets  *redact.Set
 	actor    *http.Client
@@ -67,11 +69,19 @@ func New(d Deps) (*Sensor, error) {
 			MaxRedirects: redirects, HTTP1Only: true, UseProxyEnv: true, UserAgent: d.UserAgent, Transport: d.Transport,
 		})
 	}
-	escaped := pyrepr.String(d.Token)
+	var secretValues []string
+	for _, value := range []string{d.Token, d.List.AuthToken, d.List.CSRFToken} {
+		if value == "" {
+			continue
+		}
+		escaped := pyrepr.String(value)
+		secretValues = append(secretValues, value, escaped[1:len(escaped)-1])
+	}
 	return &Sensor{
 		token:    d.Token,
+		list:     d.List,
 		accounts: registered(d.Accounts),
-		secrets:  redact.NewSet(d.Token, escaped[1:len(escaped)-1]),
+		secrets:  redact.NewSet(secretValues...),
 		actor:    client(RunTimeout),
 		embed:    client(checkTimeout),
 	}, nil
@@ -94,6 +104,9 @@ func registered(configured []record.Record) []account {
 func (s *Sensor) Posts(
 	ctx context.Context, url string, accounts []string, cursors map[string]string,
 ) (contracts.XScan, error) {
+	if s.list.enabled() {
+		return s.listPosts(ctx, accounts, cursors)
+	}
 	if s.token == "" {
 		return contracts.XScan{}, fault.Value("APIFY_API_TOKEN is not set")
 	}

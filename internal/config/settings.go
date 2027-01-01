@@ -38,6 +38,10 @@ type Settings struct {
 	EtherscanAPIKey       Secret
 	OpenRouterAPIKey      Secret
 	ApifyAPIToken         Secret
+	XListID               string
+	XListQueryID          string
+	XAuthToken            Secret
+	XCSRFToken            Secret
 	FirecrawlAPIKey       Secret
 	UserAgent             string
 	BuildSHA              string
@@ -71,7 +75,7 @@ func (s Settings) Secrets() []string {
 	}
 	for _, secret := range []Secret{
 		s.FoundryAPIKey, s.TelegramToken, s.EtherscanAPIKey, s.GatewayKey, s.CodexUpstreamKey, s.ApifyAPIToken,
-		s.FirecrawlAPIKey, s.OpenRouterAPIKey, s.TankDBPassword, s.AgentDBPassword, s.ReplayAgentDBPassword,
+		s.XAuthToken, s.XCSRFToken, s.FirecrawlAPIKey, s.OpenRouterAPIKey, s.TankDBPassword, s.AgentDBPassword, s.ReplayAgentDBPassword,
 	} {
 		add(secret.Reveal())
 	}

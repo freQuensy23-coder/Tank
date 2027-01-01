@@ -45,6 +45,9 @@ func TestPort_test_secrets_come_from_the_environment_names_of_the_env_file(t *te
 		"CODEX_GATEWAY_KEY":             "FAKE-internal-key",
 		"ETHERSCAN_API_KEY":             "FAKE-etherscan",
 		"APIFY_API_TOKEN":               "FAKE-apify-token",
+		"X_LIST_ID":                     "19001234567890",
+		"X_AUTH_TOKEN":                  "FAKE-x-auth",
+		"X_CT0":                         "FAKE-x-ct0",
 		"FIRECRAWL_API_KEY":             "FAKE-firecrawl",
 		"OPENROUTER_API_KEY":            "FAKE-openrouter",
 		"TANK_FOUNDRY_API_KEY":          "FAKE-foundry",
@@ -58,6 +61,8 @@ func TestPort_test_secrets_come_from_the_environment_names_of_the_env_file(t *te
 		s.GatewayKey:            "FAKE-internal-key",
 		s.EtherscanAPIKey:       "FAKE-etherscan",
 		s.ApifyAPIToken:         "FAKE-apify-token",
+		s.XAuthToken:            "FAKE-x-auth",
+		s.XCSRFToken:            "FAKE-x-ct0",
 		s.FirecrawlAPIKey:       "FAKE-firecrawl",
 		s.OpenRouterAPIKey:      "FAKE-openrouter",
 		s.FoundryAPIKey:         "FAKE-foundry",
@@ -68,6 +73,9 @@ func TestPort_test_secrets_come_from_the_environment_names_of_the_env_file(t *te
 		if got.Reveal() != want {
 			t.Errorf("got %q, want %q", got.Reveal(), want)
 		}
+	}
+	if s.XListID != "19001234567890" {
+		t.Errorf("XListID = %q", s.XListID)
 	}
 	encoded, err := json.Marshal(s)
 	if err != nil {

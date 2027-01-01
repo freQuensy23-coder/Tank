@@ -118,7 +118,13 @@ func (d *diagnosis) settings(a *app.App) {
 		info, err := os.Stat(s.CodexAuthPath)
 		d.add("codex_auth_file_present", err == nil && info.Mode().IsRegular())
 	}
-	d.add("apify_api_token", configured(s.ApifyAPIToken.Reveal()))
+	if strings.TrimSpace(s.XListID) != "" {
+		d.add("x_list_id", configured(s.XListID))
+		d.add("x_auth_token", configured(s.XAuthToken.Reveal()))
+		d.add("x_ct0", configured(s.XCSRFToken.Reveal()))
+	} else {
+		d.add("apify_api_token", configured(s.ApifyAPIToken.Reveal()))
+	}
 	d.add("user_agent_contact", contact.MatchString(s.UserAgent))
 }
 
