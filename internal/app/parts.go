@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"log/slog"
+	"net/http"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/agent/loop"
@@ -56,6 +57,8 @@ type world struct {
 
 	sandbox       contracts.Sandbox
 	gateway       contracts.ModelGateway
+	transport     http.RoundTripper
+	env           config.Source
 	model         loop.Model
 	prompts       contracts.Prompts
 	note          string
@@ -175,8 +178,31 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.
 	}
 	model := w.model
 	if model == nil {
-		var err error
-		model, err = llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: w.gateway.RoundTripper(), Clock: w.clock, Log: w.log})
+		agentSettings, err := w.gen.Agent()
+		if err != nil {
+			return nil, err
+		}
+		var rt http.RoundTripper
+		var apiKey string
+		if w.gateway != nil {
+			rt = w.gateway.RoundTripper()
+		} else {
+			rt = w.transport
+			apiKey, err = agentSettings.ResolveAPIKey(w.env)
+			if err != nil {
+				return nil, err
+			}
+			if apiKey != "" && w.secrets != nil {
+				w.secrets.Add(apiKey)
+			}
+		}
+		model, err = llm.New(context.Background(), llm.Deps{
+			Gen:       w.gen,
+			Transport: rt,
+			APIKey:    apiKey,
+			Clock:     w.clock,
+			Log:       w.log,
+		})
 		if err != nil {
 			return nil, err
 		}

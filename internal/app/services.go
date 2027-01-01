@@ -175,11 +175,17 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 		if caps.ModelGateway != nil {
 			s.Gateway = caps.ModelGateway
 		} else {
-			gw, err := a.Gateway()
+			agentSettings, err := a.Gen.Agent()
 			if err != nil {
 				return nil, err
 			}
-			s.Gateway = gw
+			if agentSettings.UsesCodexGateway() {
+				gw, err := a.Gateway()
+				if err != nil {
+					return nil, err
+				}
+				s.Gateway = gw
+			}
 		}
 	}
 	if caps.Sandbox != nil {
@@ -217,7 +223,7 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 		gen: a.Gen, store: a.Store, clickhouse: a.ClickHouse, clock: a.Clock, ids: a.IDs, log: a.Log, secrets: a.Secrets,
 		lost: lost, chats: chats, capture: capture, classifier: classifier, searcher: search, pages: pages, telegram: client,
 		opsCards: cards, notices: notices, outbox: box, answers: letters, files: letters,
-		sandbox: s.Sandbox, gateway: s.Gateway, model: caps.Model, prompts: caps.Prompts, note: caps.PromptNote,
+		sandbox: s.Sandbox, gateway: s.Gateway, transport: a.Transport, env: a.Environment, model: caps.Model, prompts: caps.Prompts, note: caps.PromptNote,
 		extraToolSets: caps.ExtraToolSets, tools: caps.WrapTools,
 		steps: func(m *market.Service, sessions *session.Service) []workloop.Step {
 			return append(append(m.Steps(), notices.Steps()...), sessions.Steps()...)

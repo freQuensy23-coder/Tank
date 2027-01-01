@@ -104,6 +104,7 @@ type problem struct {
 func diagnose(err error, now time.Time) problem {
 	var known *unfinished
 	var answered *sdk.Error
+	var direct *httpError
 	switch {
 	case errors.As(err, &known):
 		overflow := tooLong(known.code, known.message)
@@ -122,6 +123,18 @@ func diagnose(err error, now time.Time) problem {
 		}
 		if answered.Response != nil {
 			p.retryAfter, _ = httpx.RetryAfter(answered.Response.Header, now)
+		}
+		return p
+	case errors.As(err, &direct):
+		overflow := tooLong(direct.code, direct.message)
+		p := problem{
+			class:  named(overflow, direct.code, "http_"+strconv.Itoa(direct.status), ""),
+			status: direct.status, overflow: overflow,
+			transient:   !overflow && temporary(direct.status),
+			unavailable: !overflow && unavailable(direct.status, direct.code),
+		}
+		if direct.header != nil {
+			p.retryAfter, _ = httpx.RetryAfter(direct.header, now)
 		}
 		return p
 	}

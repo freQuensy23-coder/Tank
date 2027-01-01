@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -27,24 +28,27 @@ const (
 )
 
 type worldTransportConfig struct {
-	WorldAddr string
-	LLMURL    string
-	LLMKey    string
-	LLMModel  string
-	LLMLogDir string
-	Clock     tank.Clock
-	Direct    *http.Transport
+	WorldAddr    string
+	LLMURL       string
+	LLMKey       string
+	LLMModel     string
+	DirectLLMURL string
+	LLMLogDir    string
+	Clock        tank.Clock
+	Direct       *http.Transport
 }
 
 type worldTransport struct {
-	addr     string
-	llmURL   string
-	llmKey   string
-	llmModel string
-	llmLog   string
-	clock    tank.Clock
-	direct   *http.Transport
-	llmSeq   atomic.Int64
+	addr           string
+	llmURL         string
+	llmKey         string
+	llmModel       string
+	directHost     string
+	directPathPref string
+	llmLog         string
+	clock          tank.Clock
+	direct         *http.Transport
+	llmSeq         atomic.Int64
 }
 
 func newWorldTransport(cfg worldTransportConfig) http.RoundTripper {
@@ -55,20 +59,42 @@ func newWorldTransport(cfg worldTransportConfig) http.RoundTripper {
 	if cfg.LLMLogDir != "" {
 		_ = os.MkdirAll(cfg.LLMLogDir, 0o700)
 	}
-	return &worldTransport{
-		addr:     cfg.WorldAddr,
-		llmURL:   cfg.LLMURL,
-		llmKey:   cfg.LLMKey,
-		llmModel: cfg.LLMModel,
-		llmLog:   cfg.LLMLogDir,
-		clock:    cfg.Clock,
-		direct:   direct,
+	var directHost, directPref string
+	if cfg.DirectLLMURL != "" {
+		if u, err := url.Parse(cfg.DirectLLMURL); err == nil && u.Host != "" {
+			directHost = u.Host
+			directPref = strings.TrimRight(u.Path, "/")
+		}
 	}
+	return &worldTransport{
+		addr:           cfg.WorldAddr,
+		llmURL:         cfg.LLMURL,
+		llmKey:         cfg.LLMKey,
+		llmModel:       cfg.LLMModel,
+		directHost:     directHost,
+		directPathPref: directPref,
+		llmLog:         cfg.LLMLogDir,
+		clock:          cfg.Clock,
+		direct:         direct,
+	}
+}
+
+func (r *worldTransport) matchesDirectLLM(req *http.Request) bool {
+	if r.directHost == "" || req.URL.Host != r.directHost {
+		return false
+	}
+	if r.directPathPref == "" {
+		return true
+	}
+	return strings.HasPrefix(req.URL.Path, r.directPathPref)
 }
 
 func (r *worldTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if req.URL.Host == codexHost {
-		return r.forwardLLM(req)
+		return r.forwardCodexLLM(req)
+	}
+	if r.matchesDirectLLM(req) {
+		return r.forwardDirectLLM(req)
 	}
 	if req.URL.Host == loginHost {
 		return nil, errors.New("the bench never renews a Codex login: run codex once and start again")
@@ -87,7 +113,44 @@ func (r *worldTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	return resp, err
 }
 
-func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
+func (r *worldTransport) forwardDirectLLM(req *http.Request) (*http.Response, error) {
+	raw, err := io.ReadAll(req.Body)
+	if err != nil {
+		return nil, err
+	}
+	_ = req.Body.Close()
+
+	seq := r.llmSeq.Add(1)
+	started := r.clock.Now()
+	if r.llmLog != "" {
+		_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-request.json", seq)), raw, 0o600)
+	}
+
+	fwd := req.Clone(req.Context())
+	fwd.Body = io.NopCloser(bytes.NewReader(raw))
+	fwd.ContentLength = int64(len(raw))
+	resp, err := r.direct.RoundTrip(fwd)
+	if err != nil {
+		return nil, err
+	}
+	body, err := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if err != nil {
+		return nil, err
+	}
+
+	elapsed := r.clock.Now().Sub(started)
+	if r.llmLog != "" {
+		r.recordLLMResponse(seq, resp.StatusCode, elapsed, body)
+	}
+
+	resp.Body = io.NopCloser(bytes.NewReader(body))
+	resp.ContentLength = int64(len(body))
+	resp.Request = req
+	return resp, nil
+}
+
+func (r *worldTransport) forwardCodexLLM(req *http.Request) (*http.Response, error) {
 	raw, err := io.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
@@ -192,41 +255,105 @@ func (r *worldTransport) sleep(ctx context.Context, d time.Duration) bool {
 func (r *worldTransport) recordLLMResponse(seq int64, status int, elapsed time.Duration, body []byte) {
 	parsed := extractLastSSEResponse(body)
 	if parsed != nil {
-		if pretty, err := json.MarshalIndent(parsed, "", "  "); err == nil {
-			_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response.json", seq)), pretty, 0o600)
+		r.writeSummary(seq, status, elapsed, parsed, extractResponsesTools(parsed), parsed["usage"], parsed["status"])
+		return
+	}
+	var obj map[string]any
+	if status == http.StatusOK && json.Unmarshal(body, &obj) == nil {
+		if _, isChat := obj["choices"]; isChat {
+			r.writeSummary(seq, status, elapsed, obj, extractChatTools(obj), normalizeChatUsage(obj["usage"]), extractChatFinish(obj))
+			return
 		}
-		summary := map[string]any{
-			"seq":         seq,
-			"ts":          r.clock.Now().UTC().Format(time.RFC3339Nano),
-			"status":      status,
-			"elapsed_ms":  elapsed.Milliseconds(),
-			"model":       parsed["model"],
-			"usage":       parsed["usage"],
-			"resp_status": parsed["status"],
+		if _, isResp := obj["output"]; isResp {
+			r.writeSummary(seq, status, elapsed, obj, extractResponsesTools(obj), obj["usage"], obj["status"])
+			return
 		}
-		var tools []string
-		if outputs, ok := parsed["output"].([]any); ok {
-			for _, o := range outputs {
-				if m, ok := o.(map[string]any); ok {
-					if m["type"] == "function_call" {
-						if name, ok := m["name"].(string); ok {
-							tools = append(tools, name)
-						}
-					}
+	}
+	_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response-%d.txt", seq, status)), body, 0o600)
+}
+
+func (r *worldTransport) writeSummary(seq int64, status int, elapsed time.Duration, parsed map[string]any, tools []string, usage any, respStatus any) {
+	if pretty, err := json.MarshalIndent(parsed, "", "  "); err == nil {
+		_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response.json", seq)), pretty, 0o600)
+	}
+	summary := map[string]any{
+		"seq":         seq,
+		"ts":          r.clock.Now().UTC().Format(time.RFC3339Nano),
+		"status":      status,
+		"elapsed_ms":  elapsed.Milliseconds(),
+		"model":       parsed["model"],
+		"usage":       usage,
+		"resp_status": respStatus,
+		"tool_calls":  tools,
+	}
+	if line, err := json.Marshal(summary); err == nil {
+		f, err := os.OpenFile(filepath.Join(r.llmLog, "llm_calls.jsonl"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+		if err == nil {
+			_, _ = f.Write(append(line, '\n'))
+			_ = f.Close()
+		}
+	}
+}
+
+func extractResponsesTools(parsed map[string]any) []string {
+	var tools []string
+	if outputs, ok := parsed["output"].([]any); ok {
+		for _, o := range outputs {
+			if m, ok := o.(map[string]any); ok && m["type"] == "function_call" {
+				if name, ok := m["name"].(string); ok {
+					tools = append(tools, name)
 				}
 			}
 		}
-		summary["tool_calls"] = tools
-		if line, err := json.Marshal(summary); err == nil {
-			f, err := os.OpenFile(filepath.Join(r.llmLog, "llm_calls.jsonl"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
-			if err == nil {
-				_, _ = f.Write(append(line, '\n'))
-				_ = f.Close()
-			}
-		}
-	} else {
-		_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response-%d.txt", seq, status)), body, 0o600)
 	}
+	return tools
+}
+
+func extractChatTools(parsed map[string]any) []string {
+	var tools []string
+	choices, _ := parsed["choices"].([]any)
+	if len(choices) == 0 {
+		return tools
+	}
+	c0, _ := choices[0].(map[string]any)
+	msg, _ := c0["message"].(map[string]any)
+	tcs, _ := msg["tool_calls"].([]any)
+	for _, raw := range tcs {
+		tc, _ := raw.(map[string]any)
+		fn, _ := tc["function"].(map[string]any)
+		if name, ok := fn["name"].(string); ok && name != "" {
+			tools = append(tools, name)
+		}
+	}
+	return tools
+}
+
+func extractChatFinish(parsed map[string]any) any {
+	choices, _ := parsed["choices"].([]any)
+	if len(choices) == 0 {
+		return nil
+	}
+	c0, _ := choices[0].(map[string]any)
+	return c0["finish_reason"]
+}
+
+func normalizeChatUsage(raw any) any {
+	u, ok := raw.(map[string]any)
+	if !ok {
+		return raw
+	}
+	out := map[string]any{
+		"input_tokens":  u["prompt_tokens"],
+		"output_tokens": u["completion_tokens"],
+		"total_tokens":  u["total_tokens"],
+	}
+	if ptd, ok := u["prompt_tokens_details"]; ok {
+		out["input_tokens_details"] = ptd
+	}
+	if ctd, ok := u["completion_tokens_details"]; ok {
+		out["output_tokens_details"] = ctd
+	}
+	return out
 }
 
 func extractLastSSEResponse(body []byte) map[string]any {

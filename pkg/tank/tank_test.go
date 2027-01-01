@@ -209,3 +209,42 @@ func TestOilCommodityDomain_Brent_FuturesOnly(t *testing.T) {
 		t.Fatalf("ValidateRegistry rejected oil domain config: %v", err)
 	}
 }
+
+func TestSpecModelConfigAndReasoningEffort(t *testing.T) {
+	eng, err := tank.New(tank.Spec{
+		ConfigDir: repoConfigDir(t),
+		ModelConfig: &tank.ModelSpec{
+			ID:              "mistral-5-flash",
+			Protocol:        tank.ProtocolChatCompletions,
+			BaseURL:         "http://127.0.0.1:19005/v1",
+			APIKey:          "tok_123",
+			ReasoningEffort: "max",
+			SessionHeader:   "X-Session-ID",
+			Headers:         map[string]string{"User-Agent": "tank-test"},
+		},
+	})
+	if err != nil {
+		t.Fatalf("tank.New(ModelConfig) failed: %v", err)
+	}
+	defer eng.Close()
+
+	gotModel, err := eng.ModelID()
+	if err != nil || gotModel != "mistral-5-flash" {
+		t.Fatalf("ModelID() = %q, %v; want mistral-5-flash", gotModel, err)
+	}
+
+	eng2, err := tank.New(tank.Spec{
+		ConfigDir:       repoConfigDir(t),
+		Model:           "gpt-6.3-astra",
+		ReasoningEffort: "xhigh",
+	})
+	if err != nil {
+		t.Fatalf("tank.New(ReasoningEffort) failed: %v", err)
+	}
+	defer eng2.Close()
+
+	gotModel2, err := eng2.ModelID()
+	if err != nil || gotModel2 != "gpt-6.3-astra" {
+		t.Fatalf("ModelID() = %q, %v; want gpt-6.3-astra", gotModel2, err)
+	}
+}

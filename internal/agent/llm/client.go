@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/cloudwego/eino-ext/components/model/agenticopenai"
@@ -32,12 +33,14 @@ type Message = *schema.AgenticMessage
 type Deps struct {
 	Gen       *config.Generation
 	Transport http.RoundTripper
+	APIKey    string
 	Clock     clock.Clock
 	Log       *slog.Logger
 }
 
 type Client struct {
 	model *agenticopenai.ResponsesModel
+	chat  *chatBackend
 	clock clock.Clock
 	log   *slog.Logger
 
@@ -57,25 +60,84 @@ type Answer struct {
 	Cut                 bool
 }
 
+type sessionHeaderKey struct{}
+
+type headerTransport struct {
+	next          http.RoundTripper
+	apiKey        string
+	sessionHeader string
+	headers       map[string]string
+}
+
+func (h *headerTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	clone := req.Clone(req.Context())
+	if h.apiKey != "" && clone.Header.Get("Authorization") == "" {
+		clone.Header.Set("Authorization", "Bearer "+h.apiKey)
+	}
+	if h.sessionHeader != "" {
+		if key, _ := req.Context().Value(sessionHeaderKey{}).(string); key != "" {
+			clone.Header.Set(h.sessionHeader, key)
+		}
+	}
+	for k, v := range h.headers {
+		clone.Header.Set(k, v)
+	}
+	return h.next.RoundTrip(clone)
+}
+
 func New(ctx context.Context, d Deps) (*Client, error) {
 	settings, err := d.Gen.Agent()
 	if err != nil {
 		return nil, err
 	}
-	if d.Transport == nil {
-		return nil, fault.Config("The model client needs a transport")
+	rt := d.Transport
+	if rt == nil {
+		if settings.UsesCodexGateway() {
+			return nil, fault.Config("The model client needs a transport")
+		}
+		rt = http.DefaultTransport
+	}
+	apiKey := strings.TrimSpace(d.APIKey)
+	if apiKey == "" {
+		apiKey, err = settings.ResolveAPIKey(nil)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if settings.Protocol == config.ProtocolChatCompletions {
+		return &Client{
+			chat:   newChatBackend(settings, rt, apiKey),
+			clock:  d.Clock,
+			log:    d.Log,
+			replay: d.Gen.Settings().Replay,
+		}, nil
+	}
+	baseURL := address
+	if settings.BaseURL != "" {
+		baseURL = settings.BaseURL
+		if apiKey != "" || settings.SessionHeader != "" || len(settings.Headers) > 0 {
+			rt = &headerTransport{
+				next:          rt,
+				apiKey:        apiKey,
+				sessionHeader: settings.SessionHeader,
+				headers:       settings.Headers,
+			}
+		}
 	}
 	store, parallel, retries := false, true, 0
-	model, err := agenticopenai.NewResponsesModel(ctx, &agenticopenai.ResponsesConfig{
-		BaseURL:           address,
-		HTTPClient:        &http.Client{Transport: &transport{next: d.Transport}},
+	cfg := &agenticopenai.ResponsesConfig{
+		BaseURL:           baseURL,
+		HTTPClient:        &http.Client{Transport: &transport{next: rt}},
 		MaxRetries:        &retries,
 		Model:             settings.ModelID,
 		Store:             &store,
 		ParallelToolCalls: &parallel,
 		Include:           []responses.ResponseIncludable{responses.ResponseIncludableReasoningEncryptedContent},
-		Reasoning:         reasoning(settings.ReasoningEffort),
-	})
+	}
+	if settings.ReasoningEffort != "" {
+		cfg.Reasoning = reasoning(settings.ReasoningEffort)
+	}
+	model, err := agenticopenai.NewResponsesModel(ctx, cfg)
 	if err != nil {
 		return nil, err
 	}
@@ -110,6 +172,9 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 }
 
 func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
+	if c.chat != nil {
+		return c.chat.once(ctx, r)
+	}
 	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
 	defer cancel()
 	x := newExchange(r.Messages)
@@ -120,7 +185,11 @@ func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
 	if r.Effort != "" {
 		options = append(options, agenticopenai.WithResponsesReasoning(reasoning(r.Effort)))
 	}
-	message, err := c.model.Generate(context.WithValue(ctx, exchangeKey{}, x), r.Messages, options...)
+	callCtx := context.WithValue(ctx, exchangeKey{}, x)
+	if r.CacheKey != "" {
+		callCtx = context.WithValue(callCtx, sessionHeaderKey{}, r.CacheKey)
+	}
+	message, err := c.model.Generate(callCtx, r.Messages, options...)
 	if err != nil {
 		return nil, err
 	}

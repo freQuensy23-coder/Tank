@@ -28,21 +28,42 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+const (
+	ProtocolResponses       = config.ProtocolResponses
+	ProtocolChatCompletions = config.ProtocolChatCompletions
+)
+
+type ModelSpec struct {
+	ID              string
+	Protocol        string
+	BaseURL         string
+	APIKey          string
+	APIKeyEnv       string
+	APIKeyFile      string
+	ReasoningEffort string
+	ResearchEffort  string
+	SessionHeader   string
+	Headers         map[string]string
+	MaxOutputTokens int
+}
+
 type Spec struct {
 	Environment map[string]string
 	ConfigDir   string
 	ConfigFiles map[string][]byte
 	Overrides   map[string][]byte
 
-	Model          string
-	Prompt         string
-	PromptNote     string
-	Domain         *DomainSpec
-	DatabaseURL    string
-	ClickHouseURL  string
-	MarketDatabase string
-	DataDir        string
-	SandboxName    string
+	Model           string
+	ReasoningEffort string
+	ModelConfig     *ModelSpec
+	Prompt          string
+	PromptNote      string
+	Domain          *DomainSpec
+	DatabaseURL     string
+	ClickHouseURL   string
+	MarketDatabase  string
+	DataDir         string
+	SandboxName     string
 
 	LLM            LLM
 	WebSearch      Searcher
@@ -323,8 +344,9 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 		overrides[k] = v
 	}
 
+	needsAgentPatch := spec.Model != "" || spec.ReasoningEffort != "" || spec.ModelConfig != nil
 	var gen *config.Generation
-	if spec.ConfigFiles != nil || len(overrides) > 0 || spec.Model != "" {
+	if spec.ConfigFiles != nil || len(overrides) > 0 || needsAgentPatch {
 		settings, err := config.Load(envSrc, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 		if err != nil {
 			return app.Options{}, err
@@ -346,8 +368,8 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 				return app.Options{}, err
 			}
 		}
-		if spec.Model != "" {
-			patchedAgent, err := patchAgentModelYAML(base, overrides, spec.Model)
+		if needsAgentPatch {
+			patchedAgent, err := patchAgentYAML(base, overrides, spec)
 			if err != nil {
 				return app.Options{}, err
 			}
@@ -420,19 +442,63 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 	}, nil
 }
 
-func patchAgentModelYAML(base *config.Generation, overrides map[string][]byte, modelID string) ([]byte, error) {
+func patchAgentYAML(base *config.Generation, overrides map[string][]byte, spec Spec) ([]byte, error) {
 	raw, ok := overrides["agent.yaml"]
 	if !ok {
 		var err error
 		raw, err = base.Bytes("agent.yaml")
 		if err != nil {
-			raw = []byte("prompt_version: baseline-5.0-one-decision\nmodel_id: " + modelID + "\nreasoning_effort: medium\n")
+			raw = []byte("prompt_version: baseline-5.0-one-decision\nmodel_id: gpt-6.1-sol\nreasoning_effort: medium\n")
 		}
 	}
 	doc := map[string]any{}
 	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		return nil, err
 	}
-	doc["model_id"] = strings.TrimSpace(modelID)
+	if m := strings.TrimSpace(spec.Model); m != "" {
+		doc["model_id"] = m
+	}
+	if e := strings.TrimSpace(spec.ReasoningEffort); e != "" {
+		doc["reasoning_effort"] = e
+		doc["research_reasoning_effort"] = e
+	}
+	if mc := spec.ModelConfig; mc != nil {
+		if m := strings.TrimSpace(mc.ID); m != "" {
+			doc["model_id"] = m
+		}
+		if p := strings.TrimSpace(mc.Protocol); p != "" {
+			doc["protocol"] = p
+		}
+		if u := strings.TrimSpace(mc.BaseURL); u != "" {
+			doc["base_url"] = u
+		}
+		if k := strings.TrimSpace(mc.APIKey); k != "" {
+			doc["api_key"] = k
+		}
+		if ke := strings.TrimSpace(mc.APIKeyEnv); ke != "" {
+			doc["api_key_env"] = ke
+		}
+		if kf := strings.TrimSpace(mc.APIKeyFile); kf != "" {
+			doc["api_key_file"] = kf
+		}
+		if sh := strings.TrimSpace(mc.SessionHeader); sh != "" {
+			doc["session_header"] = sh
+		}
+		if len(mc.Headers) > 0 {
+			doc["headers"] = mc.Headers
+		}
+		if mc.MaxOutputTokens > 0 {
+			doc["max_output_tokens"] = mc.MaxOutputTokens
+		}
+		if e := strings.TrimSpace(mc.ReasoningEffort); e != "" {
+			doc["reasoning_effort"] = e
+			if strings.TrimSpace(mc.ResearchEffort) == "" {
+				doc["research_reasoning_effort"] = e
+			}
+		}
+		if re := strings.TrimSpace(mc.ResearchEffort); re != "" {
+			doc["research_reasoning_effort"] = re
+		}
+	}
 	return yaml.Marshal(doc)
 }
