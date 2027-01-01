@@ -17,12 +17,20 @@ import (
 )
 
 const (
-	etherscanURL  = "https://api.etherscan.io/v2/api"
-	decimalsCall  = "0x313ce567"
-	transferPages = 100
-	pageRows      = 100
-	flowReach     = 24 * time.Hour
+	etherscanURL         = "https://api.etherscan.io/v2/api"
+	decimalsCall         = "0x313ce567"
+	transferPages        = 100
+	pageRows             = 100
+	flowReach            = 24 * time.Hour
+	planChainUnsupported = "ETHERSCAN_FREE_PLAN_CHAIN_NOT_SUPPORTED"
 )
+
+func isPlanChainUnsupported(err error) bool {
+	if err == nil {
+		return false
+	}
+	return strings.Contains(strings.ToLower(err.Error()), "free api access is not supported for this chain")
+}
 
 var chainIDs = map[string]string{
 	"Ethereum": "1", "BNB Chain": "56", "Base": "8453", "Arbitrum": "42161", "Optimism": "10", "Polygon": "137", "Avalanche": "43114",
@@ -106,6 +114,13 @@ func (r *Reader) readInventory(ctx context.Context, token record.Record) error {
 		baseline += 2 * len(group.addresses)
 	}
 	for position, c := range ready {
+		chainKey := record.PyStr(c.chainID)
+		if r.unsupportedChains[chainKey] {
+			found.errors = append(found.errors, record.Record{
+				"chain": c.chain, "chainid": c.chainID, "contract": c.address, "reason": planChainUnsupported,
+			})
+			continue
+		}
 		if err := r.budget.reserve(ctx, baseline); err != nil {
 			var later *deferredError
 			if position == 0 || !errors.As(err, &later) {
@@ -119,6 +134,9 @@ func (r *Reader) readInventory(ctx context.Context, token record.Record) error {
 		for _, group := range r.wallets {
 			if err := r.readWallets(ctx, c, group, &found); err != nil {
 				return err
+			}
+			if r.unsupportedChains[chainKey] {
+				break
 			}
 		}
 	}
@@ -144,11 +162,21 @@ func (r *Reader) readyContracts(ctx context.Context, listed []record.Record, fou
 			found.errors = append(found.errors, record.Record{"chain": c.chain, "reason": "CHAIN_NOT_SUPPORTED"})
 			continue
 		}
+		chainKey := record.PyStr(c.chainID)
+		if r.unsupportedChains[chainKey] {
+			found.errors = append(found.errors, record.Record{
+				"chain": c.chain, "chainid": c.chainID, "contract": c.address, "reason": planChainUnsupported,
+			})
+			continue
+		}
 		var err error
 		if c.decimals, err = r.decimalsOf(ctx, row, c); err != nil {
 			var later *deferredError
 			if ctx.Err() != nil || errors.As(err, &later) {
 				return nil, err
+			}
+			if isPlanChainUnsupported(err) {
+				r.unsupportedChains[chainKey] = true
 			}
 			found.errors = append(found.errors, record.Record{
 				"chain": c.chain, "chainid": c.chainID, "contract": c.address, "operation": "decimals", "reason": err.Error(),
@@ -207,6 +235,13 @@ func (r *Reader) readWallets(ctx context.Context, c contract, group walletList, 
 		var later *deferredError
 		if errors.As(err, &later) && later.reason == dailyLimitReached {
 			return err
+		}
+		if isPlanChainUnsupported(err) {
+			r.unsupportedChains[record.PyStr(c.chainID)] = true
+			found.errors = append(found.errors, record.Record{
+				"chain": c.chain, "chainid": c.chainID, "contract": c.address, "reason": planChainUnsupported,
+			})
+			return nil
 		}
 		if err != nil {
 			found.errors = append(found.errors, record.Record{"wallet": wallet, "chainid": c.chainID, "reason": err.Error()})
