@@ -400,18 +400,14 @@ def normalize_synthetic_dates(obj: Any, now_utc: datetime) -> Any:
 def _resolve_llm_key(key_env: str = "", key_file: str = "", protocol: str = "responses") -> str:
     if key_file:
         p = Path(key_file).expanduser()
-        if p.exists():
-            return p.read_text(encoding="utf-8").strip()
+        if not p.exists():
+            raise SystemExit(f"--llm-key-file not found: {p}")
+        return p.read_text(encoding="utf-8").strip()
     if key_env:
         val = os.environ.get(key_env, "").strip()
-        if val:
-            return val
-        for env_path in (Path.home() / ".hermes" / ".env", Path.home() / ".bashrc"):
-            if env_path.exists():
-                for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-                    m = re.match(rf"^\s*(?:export\s+)?{re.escape(key_env)}=(.+)$", line)
-                    if m:
-                        return m.group(1).strip().strip('"').strip("'")
+        if not val:
+            raise SystemExit(f"--llm-key-env {key_env} is not set in environment")
+        return val
     if protocol == "responses":
         return _codex_api_key()
     return ""
@@ -606,21 +602,11 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             f"version: baseline-2.3\nalerts_chat_id: {ALERTS_CHAT}\nops_chat_id: {OPS_CHAT}\n",
             encoding="utf-8",
         )
-        # Update model_id & provider settings in agent.yaml (Tank main baseline-5.0) or legacy openma.yaml
+        # Update model_id in agent.yaml only for legacy overlay Tank builds that do not use pkg/tank LLM constructors
         agent_cfg_path = cfg_dir / "agent.yaml" if (cfg_dir / "agent.yaml").exists() else cfg_dir / "openma.yaml"
         agent_cfg = yaml.safe_load(agent_cfg_path.read_text(encoding="utf-8"))
         agent_cfg["model_id"] = model
         agent_cfg["max_running_sessions"] = 2
-        if reasoning_effort:
-            agent_cfg["reasoning_effort"] = reasoning_effort
-            agent_cfg["research_reasoning_effort"] = reasoning_effort
-        if llm_protocol and llm_protocol != "responses":
-            agent_cfg["protocol"] = llm_protocol
-            agent_cfg["base_url"] = llm_url
-        if llm_session_header:
-            agent_cfg["session_header"] = llm_session_header
-        if llm_headers_json:
-            agent_cfg["headers"] = json.loads(llm_headers_json)
         agent_cfg_path.write_text(yaml.safe_dump(agent_cfg, sort_keys=False), encoding="utf-8")
 
         data_dir = tmp_dir / "data"
@@ -646,7 +632,7 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             "TANK_BENCH_WORLD": gw_host_addr,
             "TANK_BENCH_SANDBOX_NAME": sandbox_prefix,
             "TANK_BENCH_LLM_URL": "codex" if own_login else llm_url,
-            "TANK_BENCH_LLM_KEY": llm_key if llm_key else _codex_api_key(),
+            "TANK_BENCH_LLM_KEY": llm_key if llm_key else (_codex_api_key() if llm_protocol == "responses" else ""),
             "TANK_BENCH_LLM_PROTOCOL": llm_protocol,
             "TANK_BENCH_LLM_SESSION_HEADER": llm_session_header,
             "TANK_BENCH_LLM_HEADERS_JSON": llm_headers_json,

@@ -166,12 +166,22 @@ func TestChatCompletionsMultiTurnAndEffort(t *testing.T) {
 func TestChatCompletionsOmitsUnsetFields(t *testing.T) {
 	const okBody = `{"id":"c1","model":"mistral-5-flash","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"ok"}}],"usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}`
 	c, s, _ := chatClient(t, llm.Config{
-		Model:    "mistral-5-flash",
-		Protocol: llm.ProtocolChatCompletions,
-		BaseURL:  "http://127.0.0.1:19005/v1",
+		Model:             "mistral-5-flash",
+		Protocol:          llm.ProtocolChatCompletions,
+		BaseURL:           "http://127.0.0.1:19005/v1",
+		PreserveReasoning: true,
 	}, reply{status: 200, body: okBody})
 
-	if _, err := c.Generate(testkit.Context(t), hello()); err != nil {
+	prevAssistant := &schema.AgenticMessage{
+		Role: schema.AgenticRoleTypeAssistant,
+		ContentBlocks: []*schema.ContentBlock{
+			schema.NewContentBlock(&schema.Reasoning{Text: "kept thought"}),
+			schema.NewContentBlock(&schema.AssistantGenText{Text: "hi"}),
+		},
+	}
+	if _, err := c.Generate(testkit.Context(t), llm.Request{
+		Messages: []llm.Message{schema.UserAgenticMessage("hello"), prevAssistant, schema.UserAgenticMessage("next")},
+	}); err != nil {
 		t.Fatal(err)
 	}
 	if _, hasMax := s.bodies[0]["max_tokens"]; hasMax {
@@ -179,6 +189,10 @@ func TestChatCompletionsOmitsUnsetFields(t *testing.T) {
 	}
 	if _, hasEffort := s.bodies[0]["reasoning_effort"]; hasEffort {
 		t.Fatalf("reasoning_effort should be omitted when unset, got %v", s.bodies[0]["reasoning_effort"])
+	}
+	msgs, _ := s.bodies[0]["messages"].([]any)
+	if got := msgs[1].(map[string]any)["reasoning_content"]; got != "kept thought" {
+		t.Fatalf("expected reasoning_content preserved when PreserveReasoning=true, got %v", got)
 	}
 }
 

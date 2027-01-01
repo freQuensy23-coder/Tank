@@ -379,14 +379,15 @@ func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnab
 				}
 				nativeClient, err := llm.New(context.Background(), llm.Deps{
 					Config: llm.Config{
-						Model:           ag.ModelID,
-						Protocol:        ag.Protocol,
-						BaseURL:         ag.BaseURL,
-						APIKey:          ag.APIKey,
-						ReasoningEffort: ag.ReasoningEffort,
-						SessionHeader:   ag.SessionHeader,
-						Headers:         ag.Headers,
-						MaxOutputTokens: ag.MaxOutputTokens,
+						Model:             ag.ModelID,
+						Protocol:          ag.Protocol,
+						BaseURL:           ag.BaseURL,
+						APIKey:            ag.APIKey,
+						ReasoningEffort:   ag.ReasoningEffort,
+						SessionHeader:     ag.SessionHeader,
+						Headers:           ag.Headers,
+						MaxOutputTokens:   ag.MaxOutputTokens,
+						PreserveReasoning: ag.PreserveReasoning,
 					},
 					Transport: provider.transport,
 					Clock:     clientClk,

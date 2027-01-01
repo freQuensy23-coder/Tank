@@ -34,15 +34,16 @@ const (
 type Message = *schema.AgenticMessage
 
 type Config struct {
-	Model           string
-	Protocol        string
-	BaseURL         string
-	APIKey          string
-	ReasoningEffort string
-	SessionHeader   string
-	Headers         map[string]string
-	MaxOutputTokens int
-	Replay          bool
+	Model             string
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	ReasoningEffort   string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+	Replay            bool
 }
 
 func (c Config) UsesCodexGateway() bool {

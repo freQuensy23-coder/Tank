@@ -126,7 +126,7 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 	}
 	payload := chatRequest{
 		Model:           b.cfg.Model,
-		Messages:        convertChatMessages(r.Messages, b.cfg.Model),
+		Messages:        convertChatMessages(r.Messages, b.cfg.PreserveReasoning),
 		Stream:          false,
 		MaxTokens:       b.cfg.MaxOutputTokens,
 		ReasoningEffort: effort,
@@ -200,7 +200,7 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 			callID = b.nextCallID()
 		}
 		args := strings.TrimSpace(tc.Function.Arguments)
-		if args == "" || !json.Valid([]byte(args)) {
+		if args == "" {
 			args = "{}"
 		}
 		msg.ContentBlocks = append(msg.ContentBlocks, schema.NewContentBlock(&schema.FunctionToolCall{
@@ -221,8 +221,7 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 	return answer, nil
 }
 
-func convertChatMessages(in []Message, modelID string) []chatMessage {
-	keepReasoning := strings.Contains(strings.ToLower(modelID), "deepseek")
+func convertChatMessages(in []Message, preserveReasoning bool) []chatMessage {
 	out := make([]chatMessage, 0, len(in))
 	for _, m := range in {
 		if m == nil {
@@ -266,7 +265,7 @@ func convertChatMessages(in []Message, modelID string) []chatMessage {
 			if len(textParts) > 0 {
 				cm.Content = strings.Join(textParts, "\n")
 			}
-			if keepReasoning && len(reasonParts) > 0 {
+			if preserveReasoning && len(reasonParts) > 0 {
 				cm.ReasoningContent = strings.Join(reasonParts, "\n")
 			}
 			if cm.Content != nil || len(cm.ToolCalls) > 0 {

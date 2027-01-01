@@ -6,7 +6,6 @@ import (
 	"io/fs"
 	"maps"
 	"math"
-	"os"
 	"slices"
 	"strings"
 
@@ -36,20 +35,20 @@ type Generation struct {
 }
 
 type AgentSettings struct {
-	ModelID          string
-	ReasoningEffort  string
-	ResearchEffort   string
-	PromptVersion    string
-	MaxRunning       int
-	CompactionTokens int
-	Protocol         string
-	BaseURL          string
-	APIKey           string
-	APIKeyEnv        string
-	APIKeyFile       string
-	SessionHeader    string
-	Headers          map[string]string
-	MaxOutputTokens  int
+	ModelID           string
+	ReasoningEffort   string
+	ResearchEffort    string
+	PromptVersion     string
+	MaxRunning        int
+	CompactionTokens  int
+	Protocol          string
+	BaseURL           string
+	APIKey            string
+	APIKeyEnv         string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
 }
 
 func (a AgentSettings) UsesCodexGateway() bool {
@@ -68,16 +67,6 @@ func (a AgentSettings) ResolveAPIKey(env Source) (string, error) {
 			return strings.TrimSpace(value), nil
 		}
 		return "", fault.Config("agent.yaml api_key_env %s is not set", name)
-	}
-	if path := strings.TrimSpace(a.APIKeyFile); path != "" {
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			return "", fault.Config("agent.yaml api_key_file %s: %v", path, err)
-		}
-		if value := strings.TrimSpace(string(raw)); value != "" {
-			return value, nil
-		}
-		return "", fault.Config("agent.yaml api_key_file %s is empty", path)
 	}
 	return "", nil
 }
@@ -338,19 +327,26 @@ func (g *Generation) Agent() (AgentSettings, error) {
 			return AgentSettings{}, fault.Config("agent.yaml max_output_tokens must be a positive integer")
 		}
 	}
+	var preserveReasoning bool
+	if rawPreserve, ok := raw["preserve_reasoning"]; ok && rawPreserve != nil {
+		val, ok := record.Bool(raw, "preserve_reasoning")
+		if !ok {
+			return AgentSettings{}, fault.Config("agent.yaml preserve_reasoning must be a boolean")
+		}
+		preserveReasoning = val
+	}
 	agent := AgentSettings{
-		ModelID:          record.Str(raw, "model_id"),
-		ReasoningEffort:  "medium",
-		PromptVersion:    record.Str(raw, "prompt_version"),
-		MaxRunning:       integerOr(raw, "max_running_sessions", DefaultMaxRunning),
-		CompactionTokens: integerOr(raw, "context_window", DefaultContextWindow) - compactionMaxOut - DefaultCompactionBuffer,
-		Protocol:         ProtocolResponses,
-		BaseURL:          strings.TrimRight(strings.TrimSpace(record.Str(raw, "base_url")), "/"),
-		APIKey:           strings.TrimSpace(record.Str(raw, "api_key")),
-		APIKeyEnv:        strings.TrimSpace(record.Str(raw, "api_key_env")),
-		APIKeyFile:       strings.TrimSpace(record.Str(raw, "api_key_file")),
-		SessionHeader:    strings.TrimSpace(record.Str(raw, "session_header")),
-		MaxOutputTokens:  explicitMaxOut,
+		ModelID:           record.Str(raw, "model_id"),
+		ReasoningEffort:   "medium",
+		PromptVersion:     record.Str(raw, "prompt_version"),
+		MaxRunning:        integerOr(raw, "max_running_sessions", DefaultMaxRunning),
+		CompactionTokens:  integerOr(raw, "context_window", DefaultContextWindow) - compactionMaxOut - DefaultCompactionBuffer,
+		Protocol:          ProtocolResponses,
+		BaseURL:           strings.TrimRight(strings.TrimSpace(record.Str(raw, "base_url")), "/"),
+		APIKeyEnv:         strings.TrimSpace(record.Str(raw, "api_key_env")),
+		SessionHeader:     strings.TrimSpace(record.Str(raw, "session_header")),
+		MaxOutputTokens:   explicitMaxOut,
+		PreserveReasoning: preserveReasoning,
 	}
 	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
 		switch protocol {

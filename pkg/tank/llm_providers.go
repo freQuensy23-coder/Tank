@@ -5,6 +5,7 @@ import (
 	"maps"
 	"net/http"
 	"strings"
+	"sync"
 
 	"github.com/cloudwego/eino/schema"
 
@@ -14,16 +15,17 @@ import (
 )
 
 type ChatLLMConfig struct {
-	Model           string
-	BaseURL         string
-	APIKey          string
-	ReasoningEffort string
-	ResearchEffort  string
-	SessionHeader   string
-	Headers         map[string]string
-	MaxOutputTokens int
-	Transport       http.RoundTripper
-	Clock           Clock
+	Model             string
+	BaseURL           string
+	APIKey            string
+	ReasoningEffort   string
+	ResearchEffort    string
+	SessionHeader     string
+	Headers           map[string]string
+	MaxOutputTokens   int
+	PreserveReasoning bool
+	Transport         http.RoundTripper
+	Clock             Clock
 }
 
 type ResponsesLLMConfig struct {
@@ -50,6 +52,10 @@ type configuredLLM struct {
 	agent     config.AgentSettings
 	transport http.RoundTripper
 	clock     Clock
+
+	once    sync.Once
+	client  *llm.Client
+	initErr error
 }
 
 func NewChatLLM(cfg ChatLLMConfig) (LLM, error) {
@@ -71,17 +77,18 @@ func NewChatLLM(cfg ChatLLMConfig) (LLM, error) {
 	}
 	return &configuredLLM{
 		agent: config.AgentSettings{
-			ModelID:          model,
-			Protocol:         config.ProtocolChatCompletions,
-			BaseURL:          baseURL,
-			APIKey:           strings.TrimSpace(cfg.APIKey),
-			ReasoningEffort:  effort,
-			ResearchEffort:   research,
-			SessionHeader:    strings.TrimSpace(cfg.SessionHeader),
-			Headers:          maps.Clone(cfg.Headers),
-			MaxOutputTokens:  cfg.MaxOutputTokens,
-			MaxRunning:       config.DefaultMaxRunning,
-			CompactionTokens: config.DefaultCompactionTokens,
+			ModelID:           model,
+			Protocol:          config.ProtocolChatCompletions,
+			BaseURL:           baseURL,
+			APIKey:            strings.TrimSpace(cfg.APIKey),
+			ReasoningEffort:   effort,
+			ResearchEffort:    research,
+			SessionHeader:     strings.TrimSpace(cfg.SessionHeader),
+			Headers:           maps.Clone(cfg.Headers),
+			MaxOutputTokens:   cfg.MaxOutputTokens,
+			PreserveReasoning: cfg.PreserveReasoning,
+			MaxRunning:        config.DefaultMaxRunning,
+			CompactionTokens:  config.DefaultCompactionTokens,
 		},
 		transport: cfg.Transport,
 		clock:     cfg.Clock,
@@ -154,23 +161,27 @@ func (c *configuredLLM) Generate(ctx context.Context, req TurnRequest) (TurnResp
 	if c.agent.UsesCodexGateway() {
 		return TurnResponse{}, fault.Config("CodexLLM requires running inside tank.Engine")
 	}
-	client, err := llm.New(ctx, llm.Deps{
-		Config: llm.Config{
-			Model:           c.agent.ModelID,
-			Protocol:        c.agent.Protocol,
-			BaseURL:         c.agent.BaseURL,
-			APIKey:          c.agent.APIKey,
-			ReasoningEffort: c.agent.ReasoningEffort,
-			SessionHeader:   c.agent.SessionHeader,
-			Headers:         c.agent.Headers,
-			MaxOutputTokens: c.agent.MaxOutputTokens,
-		},
-		Transport: c.transport,
-		Clock:     c.clock,
+	c.once.Do(func() {
+		c.client, c.initErr = llm.New(context.Background(), llm.Deps{
+			Config: llm.Config{
+				Model:             c.agent.ModelID,
+				Protocol:          c.agent.Protocol,
+				BaseURL:           c.agent.BaseURL,
+				APIKey:            c.agent.APIKey,
+				ReasoningEffort:   c.agent.ReasoningEffort,
+				SessionHeader:     c.agent.SessionHeader,
+				Headers:           c.agent.Headers,
+				MaxOutputTokens:   c.agent.MaxOutputTokens,
+				PreserveReasoning: c.agent.PreserveReasoning,
+			},
+			Transport: c.transport,
+			Clock:     c.clock,
+		})
 	})
-	if err != nil {
-		return TurnResponse{}, err
+	if c.initErr != nil {
+		return TurnResponse{}, c.initErr
 	}
+	client := c.client
 	msgs := make([]llm.Message, 0, len(req.Messages)+1)
 	if req.System != "" {
 		msgs = append(msgs, schema.SystemAgenticMessage(req.System))
