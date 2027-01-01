@@ -909,7 +909,7 @@ GitHub evidence shows only what the project itself built. It does not prove that
 
 | ID | Page | Article pattern (example match on 16 Oct 2026) | Interval |
 |---|---|---|---|
-| S26 | `https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html` | `/corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html` (`…/bny-reports-third-quarter-2026-results-130478.html`) | 600 s |
+| S26 | `https://www.bny.com/corporate/global/en/about-us/newsroom.html` · `https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html` | `/corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html` (`…/bny-reports-third-quarter-2026-results-130478.html`) | 600 s |
 | S27 | `https://www.theclearinghouse.org/About/Media/press-releases` | `/payment-systems/Articles/\d{4}/\d{2}/[A-Za-z0-9-]+` (`/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative`) | 600 s |
 | S28 | `https://www.anchorage.com/insights` · `https://www.anchorage.com/press-room` | `^/(?:insights|press-room)/[a-z0-9-]+$` · `^/press-room/[a-z0-9-]+$` | 600 s |
 
@@ -1137,6 +1137,7 @@ This manifest is generated from current `sources.yaml` and takes precedence for 
 | S25 | GitHub | 600 | atom | GET https://github.com/PlasmaLaboratories/node-templates/releases.atom |
 | S25 | GitHub | 600 | atom | GET https://github.com/LayerZero-Labs/LayerZero-v2/commits/main.atom |
 | S25 | GitHub | 600 | atom | GET https://github.com/morpho-org/morpho-blue/commits/main.atom |
+| S26 | BNY | 600 | html | GET https://www.bny.com/corporate/global/en/about-us/newsroom.html |
 | S26 | BNY | 600 | html | GET https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html |
 | S27 | The Clearing House | 600 | html | GET https://www.theclearinghouse.org/About/Media/press-releases |
 | S28 | Anchorage Digital | 600 | html | GET https://www.anchorage.com/insights |

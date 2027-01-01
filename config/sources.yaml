@@ -528,7 +528,7 @@ sources:
   - url: https://www.blackrock.com/corporate/newsroom/media/press-releases
     kind: html
     interval_s: 600
-    article_pattern: /corporate/newsroom/media/press-releases/[a-z0-9-]+
+    article_pattern: /corporate/newsroom/(?:media/press-releases|statement|announcement)/[a-z0-9-]+
   priority: CORE
   terms_notes: Read-only public content; honor publisher terms and Retry-After.
   limits:
@@ -797,6 +797,10 @@ sources:
   mode: REST
   interval_s: 600
   feeds:
+  - url: https://www.bny.com/corporate/global/en/about-us/newsroom.html
+    kind: html
+    interval_s: 600
+    article_pattern: /corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html
   - url: https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html
     kind: html
     interval_s: 600

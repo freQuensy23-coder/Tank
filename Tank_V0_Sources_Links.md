@@ -69,7 +69,7 @@ Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Link
 
 | ID | Source | Page | Interval |
 |---|---|---|---|
-| S26 | BNY | [BNY press releases AEM data](https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html) | 600 s |
+| S26 | BNY | [https://www.bny.com/corporate/global/en/about-us/newsroom.html](https://www.bny.com/corporate/global/en/about-us/newsroom.html) · [BNY press releases AEM data](https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html) | 600 s |
 | S27 | The Clearing House | [https://www.theclearinghouse.org/About/Media/press-releases](https://www.theclearinghouse.org/About/Media/press-releases) | 600 s |
 | S28 | Anchorage Digital | [https://www.anchorage.com/insights](https://www.anchorage.com/insights) · [https://www.anchorage.com/press-room](https://www.anchorage.com/press-room) | 600 s |
 
