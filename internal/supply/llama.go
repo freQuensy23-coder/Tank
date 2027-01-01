@@ -21,8 +21,9 @@ const (
 )
 
 var (
-	llamaChains = map[string]string{"BNB Chain": "BSC"}
-	feeMetrics  = []string{"dailyFees", "dailyRevenue", "dailyHoldersRevenue"}
+	llamaChains          = map[string]string{"BNB Chain": "BSC"}
+	noStablecoinDatasets = map[string]bool{"Bitcoin": true}
+	feeMetrics           = []string{"dailyFees", "dailyRevenue", "dailyHoldersRevenue"}
 )
 
 func (r *Reader) readUnlocks(ctx context.Context, token record.Record) error {
@@ -119,6 +120,12 @@ func (r *Reader) readChainLiquidity(ctx context.Context, token record.Record) er
 		return r.record(ctx, token, rows.SupplyChainLiquidity, "", "SETTLEMENT_CHAIN_UNCONFIGURED", nil)
 	}
 	for _, chain := range chains {
+		if noStablecoinDatasets[chain] {
+			if err := r.record(ctx, token, rows.SupplyChainLiquidity, chain, "NO_PUBLISHED_STABLECOIN_DATASET", nil); err != nil {
+				return err
+			}
+			continue
+		}
 		series, err := r.stablecoins(ctx, chain)
 		if stopped := ctx.Err(); stopped != nil {
 			return stopped

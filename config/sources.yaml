@@ -180,7 +180,7 @@ sources:
     kind: html
     interval_s: 300
     article_pattern: ^/news/press-releases/[a-z]{2}\d{4}/?$
-  - url: https://ofac.treasury.gov/rss.xml
+  - url: https://ofac.treasury.gov/recent-actions/index.xml
     author_organization: Office of Foreign Assets Control
     kind: rss
     interval_s: 300

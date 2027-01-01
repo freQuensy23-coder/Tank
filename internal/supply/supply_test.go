@@ -158,6 +158,16 @@ func TestStoredSeriesReachEightDaysBack(t *testing.T) {
 	}
 }
 
+func TestChainsWithoutDefiLlamaStablecoinDatasetRecordExplicitReasonWithoutFetching(t *testing.T) {
+	h := newHarness(t, registry(), "", nil)
+	if err := h.readChainLiquidity(t.Context(), record.Record{"token_id": "bitcoin:BTC", "defillama_chain_name": "Bitcoin"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(h.web.asked) != 0 || len(h.saved) != 1 || h.saved[0].Chain != "Bitcoin" || h.saved[0].Reason == nil || *h.saved[0].Reason != "NO_PUBLISHED_STABLECOIN_DATASET" {
+		t.Fatalf("asked=%v saved=%+v", h.web.asked, h.saved)
+	}
+}
+
 func TestUnlocksKeepTheWholeScheduleWithPastDates(t *testing.T) {
 	h := newHarness(t, registry(), "", map[string][]any{
 		"https://defillama-datasets.llama.fi/emissions/slug": {jsonInt("200"),
