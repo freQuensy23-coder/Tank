@@ -62,9 +62,20 @@ type chatToolFunction struct {
 	Arguments string `json:"arguments"`
 }
 
+type chatCacheControl struct {
+	Type string `json:"type"`
+}
+
+type chatContentPart struct {
+	Type         string            `json:"type"`
+	Text         string            `json:"text"`
+	CacheControl *chatCacheControl `json:"cache_control,omitempty"`
+}
+
 type chatTool struct {
-	Type     string          `json:"type"`
-	Function chatToolDefBody `json:"function"`
+	Type         string            `json:"type"`
+	Function     chatToolDefBody   `json:"function"`
+	CacheControl *chatCacheControl `json:"cache_control,omitempty"`
 }
 
 type chatToolDefBody struct {
@@ -94,10 +105,17 @@ type chatRespMessage struct {
 	ToolCalls        []chatToolCall `json:"tool_calls"`
 }
 
+type chatPromptTokensDetails struct {
+	CachedTokens int32 `json:"cached_tokens"`
+}
+
 type chatUsage struct {
-	PromptTokens     int32 `json:"prompt_tokens"`
-	CompletionTokens int32 `json:"completion_tokens"`
-	TotalTokens      int32 `json:"total_tokens"`
+	PromptTokens             int32                    `json:"prompt_tokens"`
+	CompletionTokens         int32                    `json:"completion_tokens"`
+	TotalTokens              int32                    `json:"total_tokens"`
+	PromptTokensDetails      *chatPromptTokensDetails `json:"prompt_tokens_details,omitempty"`
+	CacheReadInputTokens     int32                    `json:"cache_read_input_tokens,omitempty"`
+	CacheCreationInputTokens int32                    `json:"cache_creation_input_tokens,omitempty"`
 }
 
 func newChatBackend(cfg Config, transport http.RoundTripper) *chatBackend {
@@ -124,9 +142,13 @@ func (b *chatBackend) once(ctx context.Context, r Request) (*Answer, error) {
 	if err != nil {
 		return nil, err
 	}
+	messages := convertChatMessages(r.Messages, b.cfg.PreserveReasoning)
+	if cacheMode := resolveAnthropicCacheControl(b.cfg.Model, b.cfg.CacheControl); cacheMode != "" {
+		applyAnthropicCacheControl(messages, tools, cacheMode)
+	}
 	payload := chatRequest{
 		Model:           b.cfg.Model,
-		Messages:        convertChatMessages(r.Messages, b.cfg.PreserveReasoning),
+		Messages:        messages,
 		Stream:          false,
 		MaxTokens:       b.cfg.MaxOutputTokens,
 		ReasoningEffort: effort,
@@ -430,4 +452,64 @@ func parseHTTPError(status int, header http.Header, body []byte) *httpError {
 
 func (b *chatBackend) nextCallID() string {
 	return fmt.Sprintf("c%08x", b.callSeq.Add(1))
+}
+
+func resolveAnthropicCacheControl(model, configured string) string {
+	switch strings.ToLower(strings.TrimSpace(configured)) {
+	case "off", "none":
+		return ""
+	case "ephemeral":
+		return "ephemeral"
+	case "", "auto":
+		lower := strings.ToLower(strings.TrimSpace(model))
+		if strings.Contains(lower, "claude") || strings.Contains(lower, "anthropic") {
+			return "ephemeral"
+		}
+		return ""
+	default:
+		return ""
+	}
+}
+
+// applyAnthropicCacheControl attaches up to 3 Anthropic ephemeral prompt-cache
+// breakpoints on OpenAI-compatible chat payloads (system prompt, final tool
+// schema, and the latest user/tool history message).
+func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode string) {
+	cc := &chatCacheControl{Type: mode}
+
+	markTextMessage := func(m *chatMessage) {
+		text, ok := m.Content.(string)
+		if !ok || strings.TrimSpace(text) == "" {
+			return
+		}
+		m.Content = []chatContentPart{{
+			Type:         "text",
+			Text:         text,
+			CacheControl: cc,
+		}}
+	}
+
+	// 1. System prompt breakpoint (last system message).
+	lastSystem := -1
+	for i := range messages {
+		if messages[i].Role == "system" {
+			lastSystem = i
+		}
+	}
+	if lastSystem >= 0 {
+		markTextMessage(&messages[lastSystem])
+	}
+
+	// 2. Tools schema breakpoint (last tool covers all preceding tools).
+	if len(tools) > 0 {
+		tools[len(tools)-1].CacheControl = cc
+	}
+
+	// 3. Rolling conversation history breakpoint (latest user or tool message).
+	for i := len(messages) - 1; i >= 0; i-- {
+		if messages[i].Role == "user" || messages[i].Role == "tool" {
+			markTextMessage(&messages[i])
+			break
+		}
+	}
 }

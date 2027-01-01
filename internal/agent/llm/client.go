@@ -43,6 +43,7 @@ type Config struct {
 	Headers           map[string]string
 	MaxOutputTokens   int
 	PreserveReasoning bool
+	CacheControl      string
 	Replay            bool
 }
 
@@ -70,6 +71,12 @@ func (c Config) normalized() (Config, error) {
 	out.APIKey = strings.TrimSpace(c.APIKey)
 	out.ReasoningEffort = strings.TrimSpace(c.ReasoningEffort)
 	out.SessionHeader = strings.TrimSpace(c.SessionHeader)
+	out.CacheControl = strings.ToLower(strings.TrimSpace(c.CacheControl))
+	switch out.CacheControl {
+	case "", "auto", "ephemeral", "off", "none":
+	default:
+		return Config{}, fault.Config("LLM cache_control must be auto, ephemeral, or off")
+	}
 	if out.MaxOutputTokens < 0 {
 		return Config{}, fault.Config("LLM max_output_tokens must not be negative")
 	}

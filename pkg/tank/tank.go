@@ -45,6 +45,7 @@ type ModelConfig struct {
 	Headers           map[string]string
 	MaxOutputTokens   int
 	PreserveReasoning bool
+	CacheControl      string
 }
 
 type Spec struct {
@@ -359,6 +360,7 @@ func resolveAgent(spec Spec) (*config.AgentSettings, error) {
 			Headers:           maps.Clone(mc.Headers),
 			MaxOutputTokens:   mc.MaxOutputTokens,
 			PreserveReasoning: mc.PreserveReasoning,
+			CacheControl:      strings.ToLower(strings.TrimSpace(mc.CacheControl)),
 			MaxRunning:        config.DefaultMaxRunning,
 			CompactionTokens:  config.DefaultCompactionTokens,
 		}, nil

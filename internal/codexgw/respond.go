@@ -35,6 +35,7 @@ var (
 		"retry-after-ms",
 		"x-ms-retry-after-ms",
 		"x-request-id",
+		"x-codex-turn-state",
 		"x-ratelimit-limit-requests",
 		"x-ratelimit-limit-tokens",
 		"x-ratelimit-remaining-requests",
@@ -232,19 +233,41 @@ func readRequest(body io.Reader) (record.Object, error) {
 	return original, nil
 }
 
+func promptCacheSessionHeader(translated record.Object) string {
+	raw, ok := translated.Get("prompt_cache_key")
+	if !ok {
+		return ""
+	}
+	key, ok := raw.(string)
+	if !ok {
+		return ""
+	}
+	key = strings.TrimSpace(key)
+	if key == "" || len(key) > 256 || strings.ContainsAny(key, "\r\n") {
+		return ""
+	}
+	return key
+}
+
 func (g *Gateway) send(ctx context.Context, translated record.Object) (*http.Response, error) {
+	sessionKey := promptCacheSessionHeader(translated)
 	if g.upstreamURL != "" {
 		body, err := record.Dumps(translated, record.Style{Compact: true})
 		if err != nil {
 			return nil, err
 		}
-		started := g.clock.Mono()
-		upstream, err := post(ctx, g.model, g.upstreamURL, http.Header{
+		headers := http.Header{
 			"Authorization": {"Bearer " + g.upstreamKey},
 			"Content-Type":  {"application/json"},
 			"Accept":        {"text/event-stream"},
 			"User-Agent":    {"tank-codex-gateway/0.1"},
-		}, body)
+		}
+		if sessionKey != "" {
+			headers.Set("Session_id", sessionKey)
+			headers.Set("Conversation_id", sessionKey)
+		}
+		started := g.clock.Mono()
+		upstream, err := post(ctx, g.model, g.upstreamURL, headers, body)
 		if err != nil {
 			return nil, err
 		}
@@ -260,15 +283,20 @@ func (g *Gateway) send(ctx context.Context, translated record.Object) (*http.Res
 		return nil, err
 	}
 	for attempt := 1; ; attempt++ {
-		started := g.clock.Mono()
-		upstream, err := post(ctx, g.model, responsesURL, http.Header{
+		headers := http.Header{
 			"Authorization":      {"Bearer " + current.access},
 			"ChatGPT-Account-ID": {current.account},
 			"Content-Type":       {"application/json"},
 			"Accept":             {"text/event-stream"},
 			"User-Agent":         {"tank-codex-gateway/0.1"},
 			"originator":         {"codex_cli_rs"},
-		}, body)
+		}
+		if sessionKey != "" {
+			headers.Set("Session_id", sessionKey)
+			headers.Set("Conversation_id", sessionKey)
+		}
+		started := g.clock.Mono()
+		upstream, err := post(ctx, g.model, responsesURL, headers, body)
 		if err != nil {
 			return nil, err
 		}

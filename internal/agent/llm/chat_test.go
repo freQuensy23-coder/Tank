@@ -268,3 +268,88 @@ func TestDirectResponsesBaseURL(t *testing.T) {
 		t.Fatalf("max_output_tokens = %v", s.bodies[0]["max_output_tokens"])
 	}
 }
+
+func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
+	const okBody = `{"id":"c1","model":"anthropic/claude-sonnet-5-6","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"ok"}}],"usage":{"prompt_tokens":1000,"completion_tokens":20,"total_tokens":1020,"prompt_tokens_details":{"cached_tokens":800}}}`
+	tools := json.RawMessage(`[
+		{"type":"function","name":"search","description":"search web","parameters":{"type":"object","properties":{}}},
+		{"type":"function","name":"fetch","description":"fetch page","parameters":{"type":"object","properties":{}}}
+	]`)
+	req := llm.Request{
+		Messages: []llm.Message{
+			{Role: schema.AgenticRoleTypeSystem, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.UserInputText{Text: "system rules"})}},
+			{Role: schema.AgenticRoleTypeUser, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.UserInputText{Text: "news item"})}},
+			{Role: schema.AgenticRoleTypeAssistant, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.FunctionToolCall{CallID: "c1", Name: "search", Arguments: `{}`})}},
+			{Role: schema.AgenticRoleTypeUser, ContentBlocks: []*schema.ContentBlock{schema.NewContentBlock(&schema.FunctionToolResult{CallID: "c1", Content: []*schema.FunctionToolResultContentBlock{{Text: &schema.UserInputText{Text: "search hit"}}}})}},
+		},
+		Tools:    tools,
+		CacheKey: "SES-CLAUDE-1",
+	}
+
+	// 1. Auto-enabled for Claude models: system + last tool + latest user/tool message.
+	c, s, _ := chatClient(t, llm.Config{
+		Model:    "anthropic/claude-sonnet-5-6",
+		Protocol: llm.ProtocolChatCompletions,
+		BaseURL:  "https://openrouter.ai/api/v1",
+		APIKey:   "k",
+	}, reply{status: 200, body: okBody})
+	if _, err := c.Generate(testkit.Context(t), req); err != nil {
+		t.Fatal(err)
+	}
+	msgs := s.bodies[0]["messages"].([]any)
+	sysContent, ok := msgs[0].(map[string]any)["content"].([]any)
+	if !ok || len(sysContent) != 1 || sysContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
+		t.Fatalf("expected ephemeral cache_control on system message, got %v", msgs[0])
+	}
+	// Earlier user message stays plain string (no extra breakpoint).
+	if _, isStr := msgs[1].(map[string]any)["content"].(string); !isStr {
+		t.Fatalf("expected earlier user message to remain plain string, got %T", msgs[1].(map[string]any)["content"])
+	}
+	// Latest tool message gets rolling ephemeral breakpoint.
+	toolContent, ok := msgs[3].(map[string]any)["content"].([]any)
+	if !ok || len(toolContent) != 1 || toolContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
+		t.Fatalf("expected ephemeral cache_control on latest tool message, got %v", msgs[3])
+	}
+	gotTools := s.bodies[0]["tools"].([]any)
+	if _, has := gotTools[0].(map[string]any)["cache_control"]; has {
+		t.Fatalf("did not expect cache_control on first tool")
+	}
+	if gotTools[1].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
+		t.Fatalf("expected ephemeral cache_control on last tool, got %v", gotTools[1])
+	}
+
+	// 2. Explicitly disabled with CacheControl="off" even on a Claude model.
+	cOff, sOff, _ := chatClient(t, llm.Config{
+		Model:        "claude-sonnet-5-6",
+		Protocol:     llm.ProtocolChatCompletions,
+		BaseURL:      "https://api.anthropic.com/v1",
+		APIKey:       "k",
+		CacheControl: "off",
+	}, reply{status: 200, body: okBody})
+	if _, err := cOff.Generate(testkit.Context(t), req); err != nil {
+		t.Fatal(err)
+	}
+	offMsgs := sOff.bodies[0]["messages"].([]any)
+	if _, isStr := offMsgs[0].(map[string]any)["content"].(string); !isStr {
+		t.Fatalf("expected plain string system content when CacheControl=off, got %T", offMsgs[0].(map[string]any)["content"])
+	}
+	offTools := sOff.bodies[0]["tools"].([]any)
+	if _, has := offTools[1].(map[string]any)["cache_control"]; has {
+		t.Fatalf("did not expect tool cache_control when CacheControl=off")
+	}
+
+	// 3. Non-Claude model gets no cache_control by default, unless explicitly set to "ephemeral".
+	cOther, sOther, _ := chatClient(t, llm.Config{
+		Model:    "mistral-5-flash",
+		Protocol: llm.ProtocolChatCompletions,
+		BaseURL:  "http://127.0.0.1:19005/v1",
+		APIKey:   "k",
+	}, reply{status: 200, body: okBody})
+	if _, err := cOther.Generate(testkit.Context(t), req); err != nil {
+		t.Fatal(err)
+	}
+	otherMsgs := sOther.bodies[0]["messages"].([]any)
+	if _, isStr := otherMsgs[0].(map[string]any)["content"].(string); !isStr {
+		t.Fatalf("did not expect cache_control on non-Claude model by default")
+	}
+}

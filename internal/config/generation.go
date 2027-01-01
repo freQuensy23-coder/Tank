@@ -50,6 +50,7 @@ type AgentSettings struct {
 	Headers           map[string]string
 	MaxOutputTokens   int
 	PreserveReasoning bool
+	CacheControl      string
 }
 
 func (a AgentSettings) UsesCodexGateway() bool {
@@ -374,6 +375,12 @@ func (g *Generation) Agent() (AgentSettings, error) {
 		SessionHeader:     strings.TrimSpace(record.Str(raw, "session_header")),
 		MaxOutputTokens:   explicitMaxOut,
 		PreserveReasoning: preserveReasoning,
+		CacheControl:      strings.ToLower(strings.TrimSpace(record.Str(raw, "cache_control"))),
+	}
+	switch agent.CacheControl {
+	case "", "auto", "ephemeral", "off", "none":
+	default:
+		return AgentSettings{}, fault.Config("agent.yaml cache_control must be auto, ephemeral, or off")
 	}
 	if protocol := strings.TrimSpace(record.Str(raw, "protocol")); protocol != "" {
 		switch protocol {
