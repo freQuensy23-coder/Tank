@@ -286,7 +286,6 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 		CacheKey: "SES-CLAUDE-1",
 	}
 
-	// 1. Auto-enabled for Claude models: system + last tool + latest user/tool message.
 	c, s, _ := chatClient(t, llm.Config{
 		Model:    "anthropic/claude-sonnet-5-6",
 		Protocol: llm.ProtocolChatCompletions,
@@ -301,11 +300,9 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 	if !ok || len(sysContent) != 1 || sysContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
 		t.Fatalf("expected ephemeral cache_control on system message, got %v", msgs[0])
 	}
-	// Earlier user message stays plain string (no extra breakpoint).
 	if _, isStr := msgs[1].(map[string]any)["content"].(string); !isStr {
 		t.Fatalf("expected earlier user message to remain plain string, got %T", msgs[1].(map[string]any)["content"])
 	}
-	// Latest tool message gets rolling ephemeral breakpoint.
 	toolContent, ok := msgs[3].(map[string]any)["content"].([]any)
 	if !ok || len(toolContent) != 1 || toolContent[0].(map[string]any)["cache_control"].(map[string]any)["type"] != "ephemeral" {
 		t.Fatalf("expected ephemeral cache_control on latest tool message, got %v", msgs[3])
@@ -318,7 +315,6 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 		t.Fatalf("expected ephemeral cache_control on last tool, got %v", gotTools[1])
 	}
 
-	// 2. Explicitly disabled with CacheControl="off" even on a Claude model.
 	cOff, sOff, _ := chatClient(t, llm.Config{
 		Model:        "claude-sonnet-5-6",
 		Protocol:     llm.ProtocolChatCompletions,
@@ -338,7 +334,6 @@ func TestChatCompletionsAnthropicCacheControl(t *testing.T) {
 		t.Fatalf("did not expect tool cache_control when CacheControl=off")
 	}
 
-	// 3. Non-Claude model gets no cache_control by default, unless explicitly set to "ephemeral".
 	cOther, sOther, _ := chatClient(t, llm.Config{
 		Model:    "mistral-5-flash",
 		Protocol: llm.ProtocolChatCompletions,

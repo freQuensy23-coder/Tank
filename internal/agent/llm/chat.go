@@ -471,9 +471,6 @@ func resolveAnthropicCacheControl(model, configured string) string {
 	}
 }
 
-// applyAnthropicCacheControl attaches up to 3 Anthropic ephemeral prompt-cache
-// breakpoints on OpenAI-compatible chat payloads (system prompt, final tool
-// schema, and the latest user/tool history message).
 func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode string) {
 	cc := &chatCacheControl{Type: mode}
 
@@ -489,7 +486,6 @@ func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode s
 		}}
 	}
 
-	// 1. System prompt breakpoint (last system message).
 	lastSystem := -1
 	for i := range messages {
 		if messages[i].Role == "system" {
@@ -500,12 +496,10 @@ func applyAnthropicCacheControl(messages []chatMessage, tools []chatTool, mode s
 		markTextMessage(&messages[lastSystem])
 	}
 
-	// 2. Tools schema breakpoint (last tool covers all preceding tools).
 	if len(tools) > 0 {
 		tools[len(tools)-1].CacheControl = cc
 	}
 
-	// 3. Rolling conversation history breakpoint (latest user or tool message).
 	for i := len(messages) - 1; i >= 0; i-- {
 		if messages[i].Role == "user" || messages[i].Role == "tool" {
 			markTextMessage(&messages[i])
