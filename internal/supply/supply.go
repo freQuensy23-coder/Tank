@@ -55,21 +55,22 @@ type step struct {
 }
 
 type Reader struct {
-	store    *store.Store
-	clock    clock.Clock
-	log      *slog.Logger
-	replay   bool
-	key      string
-	secrets  []string
-	tokens   []record.Record
-	wallets  []walletList
-	catalog  record.Record
-	pools    map[string]record.Record
-	web      *web
-	budget   *etherscanBudget
-	steps    []step
-	decimals map[string]int
-	save     func(ctx context.Context, obs rows.SupplyObs) error
+	store             *store.Store
+	clock             clock.Clock
+	log               *slog.Logger
+	replay            bool
+	key               string
+	secrets           []string
+	tokens            []record.Record
+	wallets           []walletList
+	catalog           record.Record
+	pools             map[string]record.Record
+	web               *web
+	budget            *etherscanBudget
+	steps             []step
+	decimals          map[string]int
+	unsupportedChains map[string]bool
+	save              func(ctx context.Context, obs rows.SupplyObs) error
 
 	refreshed   map[due]time.Time
 	resumed     bool
@@ -91,8 +92,10 @@ func New(d Deps) (*Reader, error) {
 		store: d.Store, clock: d.Clock, log: d.Log.With(redact.LoggerKey, loggerName), replay: settings.Replay,
 		key: settings.EtherscanAPIKey.Reveal(), secrets: settings.Secrets(), tokens: records(registry, "tokens"),
 		catalog: record.Map(registry, "lending_pool_catalog"), pools: map[string]record.Record{},
-		web:      newWeb(d.Clock, d.Budgets, settings.UserAgent, d.Transport),
-		decimals: map[string]int{}, refreshed: map[due]time.Time{},
+		web:               newWeb(d.Clock, d.Budgets, settings.UserAgent, d.Transport),
+		decimals:          map[string]int{},
+		unsupportedChains: map[string]bool{},
+		refreshed:         map[due]time.Time{},
 	}
 	for _, pool := range records(r.catalog, "pools") {
 		r.pools[record.Str(pool, "pool_id")] = pool

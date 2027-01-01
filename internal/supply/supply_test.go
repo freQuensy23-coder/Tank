@@ -187,6 +187,39 @@ func TestDecimalsOfAContractAreAskedOnceAndLeaveTheRegistryAlone(t *testing.T) {
 	}
 }
 
+func TestEtherscanFreePlanUnsupportedChainShortCircuitsRemainingWalletsAndPasses(t *testing.T) {
+	docs := record.Record{
+		"registry": record.Record{"tokens": []any{}},
+		"exchange_addresses": record.Record{
+			"wallet_lists": []any{
+				record.Record{"venue": "binance", "commit": "c1", "addresses": []any{"0xaaa", "0xbbb", "0xccc"}},
+				record.Record{"venue": "okx", "commit": "c2", "addresses": []any{"0xddd", "0xeee"}},
+			},
+		},
+	}
+	baseContract := record.Record{"chain": "Base", "chain_id": jsonInt("8453"), "address": "0x1", "decimals": jsonInt("18")}
+	otherBase := record.Record{"chain": "Base", "chain_id": jsonInt("8453"), "address": "0x2", "decimals": jsonInt("18")}
+	denied := `{"status":"0","message":"NOTOK","result":"Free API access is not supported for this chain. Please upgrade your api plan for full chain coverage."}`
+	h := newHarness(t, docs, "KEY", map[string][]any{
+		"https://api.etherscan.io/v2/api?action=tokenbalance&address=0xaaa&chainid=8453&contractaddress=0x1&module=account&tag=latest": {jsonInt("200"), denied},
+	})
+	if err := h.readInventory(t.Context(), record.Record{"token_id": "aerodrome:AERO", "contracts": []any{baseContract}}); err != nil {
+		t.Fatal(err)
+	}
+	if len(h.web.asked) != 1 {
+		t.Fatalf("expected 1 probe call on first pass, got %d: %v", len(h.web.asked), h.web.asked)
+	}
+	if err := h.readInventory(t.Context(), record.Record{"token_id": "layerzero:ZRO", "contracts": []any{otherBase}}); err != nil {
+		t.Fatal(err)
+	}
+	if len(h.web.asked) != 1 {
+		t.Fatalf("expected 0 calls for cached unsupported chain, got %d: %v", len(h.web.asked), h.web.asked)
+	}
+	if !h.unsupportedChains["8453"] {
+		t.Fatalf("expected chain 8453 cached as unsupported")
+	}
+}
+
 func TestPort_test_etherscan_daily_limit_stops_calls_until_utc_midnight(t *testing.T) {
 	c := testkit.Clock()
 	c.Advance(23*time.Hour + 59*time.Minute)
