@@ -565,7 +565,7 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         recording = REAL_DIR / "recording" / sid
         if live:
             recording.mkdir(parents=True, exist_ok=True)
-            helpers = [SearchDesk(recording), TimeGuard(recording, scenario)]
+            helpers = [SearchDesk(recording, own_login), TimeGuard(recording, scenario, own_login)]
             for helper in helpers:
                 helper.start()
             dockerfile = f"FROM {SANDBOX_IMAGE}\n" + "".join(f"ENV {k}={v}\n" for k, v in faked_clock(shift_s).items())

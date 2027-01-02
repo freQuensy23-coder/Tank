@@ -47,6 +47,8 @@ func TestAPageFromTheFutureStaysClosed(t *testing.T) {
 		"a file without a time":            {"https://a.com/release.pdf", "application/pdf", `%PDF`, false},
 		"a profile in a mirror of X":       {"https://nitter.cf/tradexyz?cursor=abc", page, `text`, false},
 		"a price page":                     {"https://www.coingecko.com/en/coins/hyperliquid", page, `text`, false},
+		"a home page of a later day":       {"https://www.ice.com/index", page, `{"publishDate":1798032955996,"pageTitle":"ICE"}`, false},
+		"an episode put out again later":   {"https://www.ice.com/insights/conversations/episode-513", page, `{"publishDate":1797624446805,"pageTitle":"Episode 513"}`, true},
 		"holders in an explorer":           {"https://etherscan.io/token/0x57e1", page, `text`, false},
 		"a transaction in an explorer":     {"https://etherscan.io/tx/0x57e1", page, `text`, true},
 		"an earlier post":                  {"https://x.com/WuBlockchain/status/2115760462856171756", page, ``, true},
@@ -75,7 +77,7 @@ func TestAForumLosesItsLaterReplies(t *testing.T) {
 
 func TestSeriesLoseTheirFuture(t *testing.T) {
 	value, _ := readJSON([]byte(`{"total24h":9,"total7d":9,"change_1d":1,"totalDataChart":[[1796515200,1],[1796601600,2],[1796688000,4],[1796774400,8]],"tvl":[{"date":1796688000,"v":1},{"date":1796774400,"v":2}],"ms":[["1796734800000","a"],["1798000000000","b"]],"plain":[1,2]}`))
-	document := withoutFuture(value, newsDay).(map[string]any)
+	document := withoutFuture(value, newsDay, time.Now()).(map[string]any)
 	totalsAgain(document)
 	got, _ := json.Marshal(document)
 	want := `{"ms":[["1796734800000","a"]],"plain":[1,2],"total24h":4,"total7d":7,"totalDataChart":[[1796515200,1],[1796601600,2],[1796688000,4]],"tvl":[{"date":1796688000,"v":1}]}`
@@ -228,7 +230,7 @@ func TestAFeedEndsAtThePresent(t *testing.T) {
 func TestWordsOfALaterDayLeaveData(t *testing.T) {
 	now := time.Date(2026, 10, 26, 19, 5, 0, 0, time.UTC)
 	value, _ := readJSON([]byte(`{"methodology":"70% before 4 November 2026, 100% since then","plan":"starts on January 5, 2031","name":"NEAR"}`))
-	left := withoutFuture(value, now).(map[string]any)
+	left := withoutFuture(value, now, time.Now()).(map[string]any)
 	if left["methodology"] != "" || left["name"] != "NEAR" || left["plan"] == "" {
 		t.Errorf("left: %v", left)
 	}

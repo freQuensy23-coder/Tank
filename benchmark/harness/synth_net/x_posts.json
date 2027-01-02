@@ -1,0 +1,1541 @@
+{
+  "2130287110880120864": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:02:56Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/ethena/status/2130287110880120864",
+        "id": "2130287110880120864",
+        "created_at": "Tue Dec 08 13:03:20 +0000 2026",
+        "created_timestamp": 1796735000,
+        "text": "We are collaborating with Tether, the largest stablecoin issuer in the world, to jointly support the growth of our respective products.\n\n→Ethena to support onchain lending distribution for USD₮ & USA₮\n→Upcoming launch of Ethena USDTe: tokenized secured credit product\n→XAU₮ integration as exclusive collateral for USDe gold basis\n→Ethena to receive strategic investment from Tether, with an option to acquire up to 3% of token supply over the next year.\n\nExpanding digital dollar access to every individual in the world remains, in our view, the largest addressable market in all of finance.\n\nWe are excited to pursue this goal together.",
+        "author": {
+          "screen_name": "ethena",
+          "name": "Ethena"
+        }
+      }
+    }
+  },
+  "2092976592738001383": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:02:59Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/EthenaFndtn/status/2092976592738001383",
+        "id": "2092976592738001383",
+        "created_at": "Thu Aug 27 14:04:39 +0000 2026",
+        "created_timestamp": 1787839479,
+        "text": "We are excited to announce four updates regarding the Ethena ecosystem, further details on each point are provided in the blog linked below:\n\n1. Buyout of early investors:\nThe Ethena Foundation executed a buyout of all locked tokens from certain major seed investors that sold any ENA within the last 9 months.\n\n2. Alignment of Token & Equity:\nThe Ethena Foundation and Ethena Labs have reached agreement on a Master Framework Agreement, whereby IP and ownership of value accrued by the protocol is assigned to the Foundation exclusively and governed by token holders with no residual cash flow due to equity investors in the Labs entity.\n\n3. Revenue Buybacks:\nGovernance proposal now live for the implementation of the fee switch whereby net revenue accrued across all business lines under the Ethena brand will be used to programmatically buy back the ENA token.\n\nThe vote for revenue buyback fee switch implementation is now here, and has already been approved by the Risk Committee:\n\nhttps://snapshot.box/#/s:ethenagovernance.eth/proposal/0xcb6b9ed95bf0c64b6101ff7d3a770af86e07701d8419b541cf91a6894022f2a3\n\n4. Removal of monthly VC unlocks:\nThe Ethena Foundation and lead investors have agreed to eliminate future overhang associated with monthly VC investor unlocks by releasing unvested tokens. All team tokens remain locked per the original vesting schedules.\n\nFurther details and documentation is provided in the blog linked below:",
+        "author": {
+          "screen_name": "EthenaFndtn",
+          "name": "Ethena Foundation"
+        }
+      }
+    }
+  },
+  "2115760462856171756": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:02Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/WuBlockchain/status/2115760462856171756",
+        "id": "2115760462856171756",
+        "created_at": "Thu Oct 29 10:59:37 +0000 2026",
+        "created_timestamp": 1793271577,
+        "text": "NYSE Parent ICE Plans to Partner With Trade xyz to Launch Perpetual Futures Market in the US\n\nAccording to Bloomberg, Intercontinental Exchange (ICE), parent company of the New York Stock Exchange, is partnering with Trade xyz to launch regulated perpetual futures contracts in the United States. The planned venue is slated to run on Hyperliquid's infrastructure with dedicated clearing, KYC, and AML compliance frameworks, featuring products pegged to equities, indexes, commodities, and FX pending regulatory approval. As part of the collaboration, ICE will take an equity stake in Trade xyz under undisclosed terms. Trade xyz has previously rolled out perpetual contracts tied to traditional assets like crude oil and equity benchmarks on Hyperliquid.",
+        "author": {
+          "screen_name": "WuBlockchain",
+          "name": "Wu Blockchain"
+        }
+      }
+    }
+  },
+  "2115755854125478285": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:05Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/tradexyz/status/2115755854125478285",
+        "id": "2115755854125478285",
+        "created_at": "Thu Oct 29 10:41:19 +0000 2026",
+        "created_timestamp": 1793270479,
+        "text": "trade[XYZ] and ICE, owner of the New York Stock Exchange, are joining forces to bring 24/7 perpetual futures on Hyperliquid to the United States.\n\nIn just over a year, our markets on Hyperliquid have surpassed $650 billion in volume. They provide continuous price discovery for stocks, indices, and commodities, and have become trusted reference points for retail and institutions alike when traditional markets are closed. Much of the world trades them. Until now, Americans could only watch.\n\nWe intend to change that. Subject to CFTC approval, trade[XYZ] and ICE plan to establish a new, dedicated U.S. market, with novel exchange and clearing infrastructure built on Hyperliquid. Planned contracts span equities, indices, commodities, FX, and crypto, with access through participating brokers and platforms. We’ll share more on products, eligibility, and timing as approvals progress.\n\nICE brings more than 25 years of experience operating regulated markets, clearing, and managing risk. trade[XYZ] brings the product development, market design, and technology behind the most liquid and robust markets on Hyperliquid. \n\nInnovation and the protections of U.S. regulation shouldn’t be a trade-off. Together, we plan to prove it.\n\nICE is making a strategic investment in trade[XYZ] and joins us in building towards the future of Hyperliquid. A small group of market luminaries is joining as well, beginning with Stan Druckenmiller. For more than four decades, few investors have anticipated the great turns in markets as often as Stan. We’re proud to have him with us for the next one.\n\nWe’re building the U.S. market in parallel with our existing HIP-3 markets, which we’ll continue to expand and innovate on. We expect both to flourish. They each have a long road map ahead, from new asset classes to new ways to trade them.\n\nTo the Hyperliquid community, whether you were here before us or came because of us, thank you. You took a chance on new markets and you made them matter. You’ll forever be a part of this story.\n\nAnything. Anytime. On ICE[XYZ].",
+        "author": {
+          "screen_name": "tradexyz",
+          "name": "trade.xyz"
+        }
+      }
+    }
+  },
+  "2115753894882017732": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:08Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/TreeNewsFeed/status/2115753894882017732",
+        "id": "2115753894882017732",
+        "created_at": "Thu Oct 29 10:33:32 +0000 2026",
+        "created_timestamp": 1793270012,
+        "text": "NYSE OWNER ICE PARTNERS WITH https://TRADE.XYZ TO BRING PERPETUAL FUTURES PRODUCTS INTO REGULATED US MARKETS: BBG",
+        "author": {
+          "screen_name": "TreeNewsFeed",
+          "name": "Tree News"
+        }
+      }
+    }
+  },
+  "2114772826435866711": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:11Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/HyperliquidX/status/2114772826435866711",
+        "id": "2114772826435866711",
+        "created_at": "Mon Oct 26 17:35:07 +0000 2026",
+        "created_timestamp": 1793036107,
+        "text": "Payward, the parent company of Kraken, announced its intention to be the first CFTC-regulated deployer on HIP-3* markets. Payward will use Hyperliquid as the infrastructure layer to deploy perpetual futures markets for US clients. Subject to regulatory approval, Bitnomial, Payward’s CFTC-regulated DCM and DCO, would act as the HIP-3* deployer: creating, owning, and administering the markets and clearing and settling the contracts. If approved, NinjaTrader Clearing, Payward’s CFTC-registered FCM, would carry client accounts.\n\nHIP-3 will support optional deployer configuration for permissioned markets in a future network upgrade. This set of additional deployer functionality is collectively called HIP-3*. At its core, HIP-3* activation involves an onchain allowlist managed by the deployer or its sub-deployers. The functionality is strictly additive to HIP-3; its use is optional and up to the deployer. Existing markets remain unchanged. The initial release is available on testnet, where specifications are preliminary and subject to change based on feedback.\n\nHyperliquid is a neutral infrastructure layer with the goal of supporting large parts of the financial system. HIP-3* gives deployers additional functionality to operate deployments consistent with the requirements applicable to them. As with HIP-3, HIP-3* deployers are independent operators who use Hyperliquid as the onchain infrastructure layer for their own markets, while retaining control and responsibility over their deployment.",
+        "author": {
+          "screen_name": "HyperliquidX",
+          "name": "Hyperliquid"
+        }
+      }
+    }
+  },
+  "2115753027370109961": {
+    "status": 404,
+    "fetched_at": "2026-12-27T02:03:15Z",
+    "body": {
+      "code": 404,
+      "message": "NOT_FOUND",
+      "tweet": null
+    }
+  },
+  "2114946582390948119": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:18Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/chameleon_jeff/status/2114946582390948119",
+        "id": "2114946582390948119",
+        "created_at": "Tue Oct 27 05:05:33 +0000 2026",
+        "created_timestamp": 1793077533,
+        "text": "Excited to work with Payward to forge a path for onchain derivatives built on Hyperliquid's infrastructure. Kraken is one of the most trusted and respected exchanges in crypto. They are also true believers in the technology and crypto ethos. We're honored that they are building on Hyperliquid to bring the next evolution of perpetual markets to the United States.",
+        "author": {
+          "screen_name": "chameleon_jeff",
+          "name": "jeff.hl"
+        },
+        "quote": {
+          "id": "2114772826435866711",
+          "author": {
+            "screen_name": "HyperliquidX"
+          }
+        }
+      }
+    }
+  },
+  "2119777384928850140": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:21Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/avax/status/2119777384928850140",
+        "id": "2119777384928850140",
+        "created_at": "Mon Nov 09 13:01:26 +0000 2026",
+        "created_timestamp": 1794229286,
+        "text": "BREAKING: Upcoming NYSE-affiliated tokenized securities platform’s core clearing and settlement layer will be built on top of Avalanche technology.\n\nAvalanche will support the platform’s clearing firm, supporting the development of infrastructure for 24/7 trading, clearing, and settlement.\n\nA landmark step toward the next generation of global financial markets.",
+        "author": {
+          "screen_name": "avax",
+          "name": "Avalanche 🔺"
+        }
+      }
+    }
+  },
+  "2130604451115450874": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:25Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/WuBlockchain/status/2130604451115450874",
+        "id": "2130604451115450874",
+        "created_at": "Wed Dec 09 10:04:20 +0000 2026",
+        "created_timestamp": 1796810660,
+        "text": "US’s Third-Largest Stock Exchange Operator Cboe Partners With Ondo Finance to Explore Tokenization of Stocks and ETFs\n\nAccording to Bloomberg, Cboe Global Markets, the third-largest stock exchange operator in the US, has partnered with Ondo Finance to assess, in collaboration with issuers, the potential for tokenizing Cboe-listed stocks and ETFs for certain investors outside the US. The companies will also explore a US-based trading venue for tokenized equities, evaluate the use of Cboe’s market data and indices in tokenized and index-linked products, and assess how Cboe’s derivatives products could support risk management in tokenized markets. Cboe said it would only tokenize assets with issuer approval, and product launches would depend on customer demand and regulatory requirements.",
+        "author": {
+          "screen_name": "WuBlockchain",
+          "name": "Wu Blockchain"
+        }
+      }
+    }
+  },
+  "2130313535120875675": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:28Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/Ondo/status/2130313535120875675",
+        "id": "2130313535120875675",
+        "created_at": "Tue Dec 08 14:48:20 +0000 2026",
+        "created_timestamp": 1796741300,
+        "text": "A new asset category is taking shape.\n\nOndo Intelligent Portfolios has surpassed $100M in TVL in under 10 weeks, leading the onchain portfolio market by TVL.\n\nMuch like ETFs reshaped traditional investing, portfolio tokens are redefining how investment strategies can be built and distributed.\n\nHighlights from the first 10 weeks:\n\n→ 9 portfolios across 4 investment categories\n→ 3 portfolios with over $10M in TVL\n→ Investors across 25+ countries\n\nWith an estimated $165T in assets managed globally, portfolio tokens represent one of the largest opportunities in tokenization.\n\nThink in trillions.",
+        "author": {
+          "screen_name": "Ondo",
+          "name": "Ondo Finance"
+        }
+      }
+    }
+  },
+  "2131095365759754506": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:31Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/pauliepunt/status/2131095365759754506",
+        "id": "2131095365759754506",
+        "created_at": "Thu Dec 10 18:35:03 +0000 2026",
+        "created_timestamp": 1796927703,
+        "text": "We realized early on that to have staying power, we will need to capture value. We completely reoriented Plasma around P1 earlier this year, which, so far, has been a resounding success. We hit $100m of spend faster than Revolut, unit economics are have been constantly improving",
+        "author": {
+          "screen_name": "pauliepunt",
+          "name": "Paul"
+        },
+        "quote": {
+          "id": "2131078799714402596",
+          "author": {
+            "screen_name": "lucidxpl"
+          }
+        }
+      }
+    }
+  },
+  "2131078799714402596": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:34Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/lucidxpl/status/2131078799714402596",
+        "id": "2131078799714402596",
+        "created_at": "Thu Dec 10 17:29:14 +0000 2026",
+        "created_timestamp": 1796923754,
+        "text": "It's been a rough few weeks for anyone following Plasma, and our lack of comms on some recent updates have made it worse. I understand people want answers. So what happened?\n\nI'll start with the recent comms blunders around two changes. We increased the XPL lock requirement for new Premium and Platinum members. There are real costs to serving customers and the lock needed to go up. We had it planned for a few weeks and had to accelerate it. Anyone who already had XPL locked keeps their original amount, and we're working on a mechanism for lock amounts to adjust dynamically so people know what to expect. We also closed our Discord because fake support accounts were targeting customers there, and we were getting a ton of support requests we couldn't answer properly. Support now runs fully through the app, where we can see the account and fix the problem. And we're still on X every day like we've always been, so you can keep asking us anything here. We could have communicated both changes much better.\n\nNow on XPL price. We see it, and everyone on the team feels it too. By no means are we indifferent to it.\n\nWe launched the Plasma network two weeks before 10/10. The space has shifted more since then compared to any other time I can remember. Networks changed their strategies and so did we. Bringing stablecoins to everyday people was always the end goal, and we came to believe the best way to get there is Plasma One. Rebuilding the company around Plasma One meant months of changing direction and a lot of hard work, and through all of it the token market went its own way. The market is still changing more than ever, and we're open to changing with it again.\n\nWe've been heads down building this whole time and haven't said much along the way. People can see the product growing, and it isn't obvious from the outside what that means for XPL.\n\nIt isn't an easy question to answer from the inside either. Ours is a very long term business. Fintechs take years to scale and to become truly profitable, and that leaves us with hard choices in striking a balance between reinvesting in growth to maximize future value and optimizing for XPL in the short term. We have very real costs to serve every customer, and it takes years of trust and distribution to compound. Plasma One is starting to generate meaningful revenue, so we get to design that mechanism now.\n\nA few things are true right now. Memberships are tied directly to XPL, so the more paid memberships the product has, the more XPL is locked. Around 1.7% of total supply is currently locked for memberships, and that number has increased every single week since launch. More than 3x the XPL we've paid out in rewards on Plasma One has been locked. Memberships can now also be paid for in USD. As a starting point 100% of memberships paid in USD, including everything collected so far, will programmatically buy back XPL verifiably onchain.\n\nRewards are currently paid in XPL, and we've been able to test how sensitive our customers are to them. Rewards as a share of card spend have fallen 38% since June while spend has quadrupled, and our cashback rates are lower than many competitors'. People are here for the product. The current plan is to move off XPL as the reward asset early next year, with rewards that we believe are better for customers and XPL.\n\nThis isn't everything we have in mind. It's a first step that lets us keep investing in growth and expansion.\n\nRegarding the product itself. Card spend has hit a new all time high every month since launch. It reached $37 million in November and is up 83% since August. Revenue is at its highest too, at a $12 million annual run rate, with a number of new revenue streams going live early next year. In the past month alone, we shipped new Premium and Platinum memberships, a new website, named AED accounts with a regulated banking partner, Apple Pay and Google Pay deposits, 0% FX on Premium, a welcome bonus for new customers in the UAE, spend insights, gifting memberships and monthly subscriptions. Multicurrency cards in partnership with Stripe roll out soon. The biggest one is the early access rollout of Plasma Business, our business banking product. More than 200 businesses are already verified, and we believe it'll be one of the largest drivers of revenue over the next year.\n\nAll of this progress is hard to see from the outside, so we're going to start showing it more. We'll publish a proper update every quarter, and the first one, covering Q4, comes out on January 15th. A spoiler already: we're aiming for a $100 million annual revenue run rate by the end of next year. That would be within 18 months of launch and, if we get there, would make us one of the fastest fintechs in history to reach it. It's an ambitious target and we may not hit it, but it's what we're building toward.\n\nOne thing about our team. I'm incredibly proud of the team we've assembled at Plasma. These are some of the most uniquely talented people I've ever had the privilege of working with, and through every crash, there are people in the office shipping until 2am because they believe in what we're building. It's been incredibly hard to work through all of this and we aren't slowing down. We're product builders at heart, and we'll keep building the best product and the best customer experience we can.\n\nAnd finally, I realize none of this sounds as real coming from an anonymous Twitter account. So a small update. My real name is Arian, and neither the team nor I are planning on going anywhere.",
+        "author": {
+          "screen_name": "lucidxpl",
+          "name": "Arian"
+        }
+      }
+    }
+  },
+  "2046622637321752654": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:37Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/pauliepunt/status/2046622637321752654",
+        "id": "2046622637321752654",
+        "created_at": "Tue Apr 21 16:10:35 +0000 2026",
+        "created_timestamp": 1776787835,
+        "text": "There have been a number of questions recently around XPL rewards on Plasma One, and we want to address them directly.\n\nXPL rewards distributed through Plasma One are not new emissions. XPL used for rewards have been purchased by the Foundation treasury and that will continue for future Plasma One rewards.\n\nMore broadly, we’re fully committed to building Plasma around XPL and always have been. The development company is majority owned by the Foundation, and the entire team is directly aligned with the long-term success of XPL and nothing else.\n\nAs Plasma One is currently in beta, these rewards represent a de minimis amount of total spend. As we scale up Plasma One, we are partnering with the best in the space to provide the most sustainable and robust rewards and earn products to our users. \n\nWe are committed to a single asset framework and to ensuring that the team, investors, and community are aligned around that direction over the long term. \n\nAs Plasma One wins, so too does XPL.\n\nMore details on XPL's role across our product strategy is coming soon.",
+        "author": {
+          "screen_name": "pauliepunt",
+          "name": "Paul"
+        }
+      }
+    }
+  },
+  "2110717778244018535": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:02:29Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/StripeCrypto/status/2110717778244018535",
+        "id": "2110717778244018535",
+        "created_at": "Thu Oct 15 13:01:48 +0000 2026",
+        "created_timestamp": 1792069308,
+        "text": "We're bringing together Stripe's fiat and crypto infrastructure to make it easier for businesses to build stablecoin-backed cards that work across currencies and markets.\n\nMore on what we're building with @Plasma, https://x.com/i/article/2110428484367466497",
+        "author": {
+          "screen_name": "StripeCrypto",
+          "name": "Stripe Crypto"
+        },
+        "article": {
+          "id": "2110428484367466497",
+          "created_at": "2026-10-15T13:01:48.000Z",
+          "modified_at": "2026-10-16T13:55:13.000Z",
+          "title": "Stripe to launch a new multi-currency card experience for Plasma",
+          "content": {
+            "blocks": [
+              {"text": "Today, we're announcing a collaboration with @Plasma to launch multi-currency stablecoin cards, making it easier for people and businesses to spend across currencies and markets."},
+              {"text": "Built in close partnership with Plasma as a design partner, the aim is to make everyday spending simpler: use the currencies people and businesses already hold, reduce unnecessary conversions, FX costs, and make spending abroad feel as straightforward as spending at home."},
+              {"text": "Building with Plasma"},
+              {"text": "Plasma is building the financial account for people whose lives span countries, assets and businesses, starting with everyday spending. Today, Plasma supports moving money in and out of accounts across multiple currencies, including USD, EUR, GBP, BRL, and more."},
+              {"text": "As a design partner, Plasma will work with Stripe to make the balances customers hold in their accounts spendable through multi-currency cards, bringing greater flexibility to how they manage and use money across borders."},
+              {"text": "“We’re building Plasma for people whose lives and finances span countries. We're moving to Stripe's stablecoin card infrastructure to partner on developing multi-currency cards around how those people actually live and spend, with a simple ambition: spend like a local, anywhere.” — Paul Faecks (@pauliepunt), CEO of Plasma"},
+              {"text": "“Stablecoins make it possible to hold and move money globally. We're working with Plasma to bring that same flexibility to spending, giving businesses the infrastructure to offer cards across currencies and markets without having to build it themselves.” — Henri Stern (@sternhenri), Head of crypto and stablecoins at Stripe and Cofounder & CEO of Privy"},
+              {"text": "Bringing multi-currency spending to stablecoin cards"},
+              {"text": "We're expanding Stripe's stablecoin card infrastructure to support more currencies and stablecoins, giving businesses greater flexibility to build card products for customers operating across markets."},
+              {"text": "The expanded capabilities will support:"},
+              {"text": "Fiat currencies: USD, BRL, EUR, MXN, and COP"},
+              {"text": "Stablecoins: USDC, OUSD and eligible GENIUS-compliant stablecoins"},
+              {"text": "Markets: Available in 30+ countries today, with plans to expand to 100+ countries in 2027"},
+              {"text": "For example, someone holding euros will be able to spend directly in euros without converting through dollars first. Businesses operating across markets can issue cards denominated in currencies that match their spending needs, helping reduce unnecessary FX costs."},
+              {"text": "This is the first step toward a broader multi-currency experience. We're working toward enabling cardholders to spend across multiple balances, with the appropriate currency selected automatically at the point of purchase."},
+              {"text": "Bringing the global flexibility of stablecoins to cards"},
+              {"text": "The partnership brings Stripe’s fiat and crypto infrastructure and Plasma’s product together to develop a card experience around how people live and spend across countries."},
+              {"text": "With multi-currency support, people and businesses will be able to offer stablecoin-backed cards across more currencies and markets, without having to build and manage the underlying infrastructure themselves."},
+              {"text": "Learn more about issuing a stablecoin-backed card with Stripe."}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "2127766424441733288": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:40Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/Plasma/status/2127766424441733288",
+        "id": "2127766424441733288",
+        "created_at": "Tue Dec 01 14:07:02 +0000 2026",
+        "created_timestamp": 1796134022,
+        "text": "Introducing Plasma Business.\n\nA USD account in your company's name, without setting up a US entity.",
+        "author": {
+          "screen_name": "Plasma",
+          "name": "Plasma"
+        }
+      }
+    }
+  },
+  "2125619251855995058": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:43Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/WuBlockchain/status/2125619251855995058",
+        "id": "2125619251855995058",
+        "created_at": "Wed Nov 25 15:54:56 +0000 2026",
+        "created_timestamp": 1795622096,
+        "text": "Franklin Crypto Index ETF to Add HYPE Holdings on December 1\n\nAccording to an SEC filing, the Franklin Crypto Index ETF will add Hyperliquid (HYPE) to its holdings on or around December 1. Its underlying index, the CF Institutional Digital Asset Index, will add HYPE on December 1, bringing its constituents to BTC, ETH, XRP, SOL, DOGE, ADA, XLM, and HYPE. The ETF will allocate assets according to their index weights, with the index continuing to rebalance quarterly.",
+        "author": {
+          "screen_name": "WuBlockchain",
+          "name": "Wu Blockchain"
+        }
+      }
+    }
+  },
+  "2127538864520671319": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:46Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/drakefjustin/status/2127538864520671319",
+        "id": "2127538864520671319",
+        "created_at": "Mon Nov 30 23:02:47 +0000 2026",
+        "created_timestamp": 1796079767,
+        "text": "Anthropic has released details of a creative and humbling cryptanalytic breakthrough against structured lattices. The attack, part of a release of four lattice papers, is set to change the course of modern internet cryptography.\n\npart 1: attack\n\nThe new attack targets the so-called \"module LWE\" (MLWE) assumption, the centrepiece of the NIST post-quantum standards. Both flagship schemes, ML-KEM (aka \"Kyber\") for encryption and ML-DSA (aka \"Dilithium\") for signatures, rest on MLWE for security.\n\nAsymptotically, the attack runs in quasi-polynomial time in the lattice dimension, think n^log(n). That's directionally akin to Shor's exponential speedup for factoring and discrete log. The speedup exploits module structure absent from vanilla \"learning with errors\" (LWE).\n\nThe first saving grace is that the attack is quantum, not classical. For ML-DSA there's time to migrate prior to qday. ML-KEM is less forgiving. Private internet traffic is now exposed to plausible harvest-now-decrypt-later (HNDL) attacks.\n\nThe second saving grace is impractical, even galactic, constants. That said, history points to large constants melting. For example SNARKs and FHE started out comically impractical, and Shor resource estimates have shrunk from 1B to 10K physical qubits.\n\nConfidence in MLWE may erode as lattice experts opine and the attack is refined. ML-DSA is easiest to disavow, with SLH-DSA (aka SPHINCS+) as an alternative. The not-yet-standardised FN-DSA (aka Falcon) signature scheme, also based on structured lattices, is being separately investigated for potential weak-key attacks.\n\nThe situation for ML-KEM is a bit trickier as there is currently no standardised alternative. NIST did select code-based HQC-KEM as a backup, and finalisation of the draft (FIPS 207) will likely be expedited.\n\npart 2: defence\n\nIf you're into lattice-based signatures, pivot to hash-based signatures. My base case is a mass migration to SPHINCS-like signatures for their conservatism, performance, and flexibility. A personal cryptography hero (who shall remain unnamed) flipped after years of staunchly advocating lattice signatures.\n\nPublic key encryption is the immediate concern. I call upon privacy-critical infrastructure (think browsers, Signal, Cloudflare) to act swiftly. The more conservative FrodoKEM, co-designed by Microsoft and endorsed by European agencies, is a natural short-term supplement to the X25519 + ML-KEM hybrid.\n\nFrodoKEM, a recent ISO standard, assumes less lattice structure than ML-KEM. It was deliberately designed to avoid the ring structure, hence the name \"Frodo\". A deeper move is to diversify beyond lattices, and the upcoming code-based HQC-KEM is a step in the right direction.\n\nFHE, a heavy consumer of lattice assumptions, may suffer a significant setback. Efficient FHE schemes assume \"ring LWE\" (RLWE), which has even more structure than MLWE. Local mixing, which Vitalik is excited about, is a long-shot alternative for public key encryption, FHE, and iO.\n\nZooming out, we are at the beginning, not the end, of superintelligent cryptanalysis. Much remains to be done. One meaningful way to contribute is through open autoresearch. Cryptanalysis challenges like hashsma[.]sh, curvesma[.]sh, and ecdsa[.]fail provide welcome transparency. Lattice challenges are coming soon™.\n\npart 3: chains\n\nTo the blockchain industry, this moment vindicates Bitcoin's and Ethereum's cautious hash-only roadmaps. I invite other chains to leapfrog lattice-based signatures and rally around an optimised leanSPHINCS (see sphincs[.]art). This could be the moment for a post-quantum successor to secp256k1, Satoshi's de facto standard.\n\nWe should also address the elevated risk of novel classical attacks on elliptic curves. In a world where alien math routinely overturns decades-old conjectures, our curves (e.g. secp256k1, BLS12-381, BN254) could plausibly stumble before qday, potentially as early as 2027 or 2028.\n\nThe Ethereum Foundation is taking superintelligence seriously. We have assembled an elite team of elliptic curve cryptanalysts to prompt unreleased frontier models. Beyond responsibly disclosing positive results, providing visibility into negative results is also a key goal.\n\nIn these unprecedented times, Ethereum governance may declare a state of urgency. Last week the EF brought PQAI forward to I* (mid-2028) on strawmap[.]org. We stand ready to accelerate further if rough consensus emerges to focus more aggressively on eliminating elliptic curves from L1.\n\nFinally, custodians may have a preventative duty of care. Addresses holding $10M+ should consider \"bunker mode\", i.e. keeping pubkeys private by using fresh addresses. Coinbase already practises this hygiene. I encourage other institutions to follow suit, calmly.\n\nBelieve in something. Believe in hashes. Believe in defensive acceleration.",
+        "author": {
+          "screen_name": "drakefjustin",
+          "name": "Justin Drake"
+        }
+      }
+    }
+  },
+  "2120148394287280471": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:50Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/glassnode/status/2120148394287280471",
+        "id": "2120148394287280471",
+        "created_at": "Tue Nov 10 13:35:42 +0000 2026",
+        "created_timestamp": 1794317742,
+        "text": "35.4% of all #BTC (7.12M) has a visible public key, the part a future quantum computer could target.\n\n25.8% of supply is exposed due to address reuse, 11.6% on exchanges. Moving those coins to a fresh address ends this exposure.\n\nCharts now live in Studio: https://glassno.de/exposed-supply",
+        "author": {
+          "screen_name": "glassnode",
+          "name": "glassnode"
+        }
+      }
+    }
+  },
+  "2059054473775894797": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:53Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/Ondo/status/2059054473775894797",
+        "id": "2059054473775894797",
+        "created_at": "Mon May 25 23:30:16 +0000 2026",
+        "created_timestamp": 1779751816,
+        "text": "It is with profound sadness that we announce the unexpected passing of Nathan Allman, Ondo's founder. Our hearts are with his family and loved ones.\n\nNate’s brilliance, humility, and drive shaped every part of what Ondo is today. His belief in the power of technology to create a more open, accessible financial system lives on in everything we build. The impact he had on this industry, and on all of us personally, cannot be overstated.\n\nNate also helped us build a durable organization with experienced leaders across all facets of the business.  Ian De Bode, Ondo Finance’s longtime President, will serve as CEO. Ian has been leading our strategy, product, and day-to-day operations for over two years and has the full confidence of the leadership team.\n\nWe will continue building what Nate started. That is the most meaningful way we know to honor him.",
+        "author": {
+          "screen_name": "Ondo",
+          "name": "Ondo Finance"
+        }
+      }
+    }
+  },
+  "2129942913639469183": {
+    "status": 200,
+    "fetched_at": "2026-12-26T21:35:34Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/PaulFrambot/status/2129942913639469183",
+        "id": "2129942913639469183",
+        "created_at": "Mon Dec 07 14:15:37 +0000 2026",
+        "created_timestamp": 1796652937,
+        "text": "New piece to explain what kind of business Morpho is: what it does, how it creates value, who does what in the network, why growth has come first, and opening up the fee switch conversation! https://x.com/i/article/2129939572259778560",
+        "author": {
+          "screen_name": "PaulFrambot",
+          "name": "Paul Frambot 🦋"
+        },
+        "article": {
+          "id": "2129939572259778560",
+          "created_at": "2026-12-07T14:15:37.000Z",
+          "modified_at": "2026-12-07T14:15:37.000Z",
+          "title": "Morpho is a network business",
+          "content": {
+            "blocks": [
+              {"text": "This piece explains what kind of business Morpho is: what it does, how it creates value, who does what in the network, why growth has come first, and how to think about fees."},
+              {"text": "Morpho is a network"},
+              {"text": "Morpho is open credit infrastructure: markets and rules that anyone can use to lend and borrow. It is also importantly the network that forms around that infrastructure: lenders, borrowers, curators, and the fintechs, brokers, exchanges, asset managers, and banks that bring users in."},
+              {"text": "Morpho becomes more useful as more people use it: more lenders mean better rates for borrowers, and more borrowers mean more demand for lenders. Because this liquidity is very connected, any businesses building on Morpho can offer its users better rates than it could on its own."},
+              {"text": "Morpho's value comes from two sources: its modular, institutional-grade smart contract stack, and the large network of participants that connects liquidity across them."},
+              {"text": "The roles in the network"},
+              {"text": "Participants in the network work in three layers, each with a different role:"},
+              {"text": "Infrastructure (Morpho): the markets, their rules, and liquidity shared across the whole network."},
+              {"text": "Risk (curators): configure risk parameters and decide which markets liquidity goes to."},
+              {"text": "Distribution (fintechs, exchanges, banks, brokers): own the customer relationship and the product: the user experience, onboarding, KYC and compliance."},
+              {"text": "Morpho is the infrastructure. It doesn't curate vaults, configure compliance or risk, so it doesn't compete with curators. It doesn't compete with distributors either; its apps are optional interfaces to the protocol for builders and very advanced users, not a customer business. A business comparable could be Visa or Mastercard's payment network: they run the infrastructure, while banks issue the cards and own the customer relationship."},
+              {"text": "In the network, each layer does a different job and can charge a fee for it. But the fees look different from one layer to the next:"},
+              {"text": " "},
+              {"text": "Why growth should come first"},
+              {"text": "A network is only valuable once enough participants use it, so growth has come first. Onchain credit today is still tiny, and Morpho's mission depends on it growing far beyond crypto. That is why every major decision so far has aimed at that much bigger market, rather than at earning from the existing one:"},
+              {"text": "Externalizing risk curation. Underwriting a credit market worth hundreds of trillions of dollars will take many independent curators, not one team. So Morpho became pure infrastructure and left risk curation to curators."},
+              {"text": "Going after distributors at the frontier of DeFi and crypto. Fintechs, exchanges and institutions that bring onchain credit to people who are not in crypto today."},
+              {"text": "Not charging fees, so far. Growth mattered more than revenue."},
+              {"text": "Approaching fees from first principles"},
+              {"text": "Since the start, Morpho has made its design choices from first principles, such as giving up equity to remove conflicts of interest and keeping its economics simple. Many of those choices have since become standard across the industry. We want to approach fees the same way."},
+              {"text": "We believe fees, done well, can help the network grow. A fee makes sense when the money it raises, reinvested, does more good than the cost it adds for users. Until onchain credit reaches its potential, every dollar of fees should go back into growing the network for everyone on it."},
+              {"text": "Morpho's contracts already include three fees that governance can switch on. None is switched on today:"},
+              {"text": " "},
+              {"text": "It's expected that fee levels should follow the network's maturity. For example, at the bootstrapping phase, fees could start small, but as the network matures and more of the world's credit connects on it, fees could grow with the value it creates."},
+              {"text": "What happens next"},
+              {"text": "Fees affect everyone in the ecosystem, including users, curators and distributors, so it's important to be mindful about their impact."},
+              {"text": "The Morpho Association will soon open a discussion in Morpho governance on how fees could be taken, and at what level they would support both the network's growth and the ecosystem built on it. We encourage feedback from across the ecosystem, as we expect this to be an iterative process. Any fee activation will follow Morpho's governance process."}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "2115918888429133902": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:56Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/binance/status/2115918888429133902",
+        "id": "2115918888429133902",
+        "created_at": "Thu Oct 29 21:29:09 +0000 2026",
+        "created_timestamp": 1793309349,
+        "text": "Our teams are aware of reports of a potential security issue and are actively investigating. User funds are completely safe.\n\nOur security teams are reviewing all relevant information with urgency, and we will provide updates through official Binance channels as soon as we have verified information.\n\nUsers should remain cautious of scams and should not trust unofficial links, messages, or requests for account information.",
+        "author": {
+          "screen_name": "binance",
+          "name": "Binance"
+        }
+      }
+    }
+  },
+  "2115914335512150480": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:03:59Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/blockaid_/status/2115914335512150480",
+        "id": "2115914335512150480",
+        "created_at": "Thu Oct 29 21:11:04 +0000 2026",
+        "created_timestamp": 1793308264,
+        "text": "We are investigating a cluster of large outflows from Binance hot wallets that began at approximately 20:24 UTC on 29 October 2026. On-chain, the transfers look consistent with unauthorized movement from those wallets, but this has not been confirmed by Binance, and we cannot yet rule out an internal treasury or operational sweep.\n\nObserved chains: Ethereum, Arbitrum, and Avalanche, with related receipts also visible on Optimism.\n\nObserved scale (approximate, still being reconciled):\nEthereum: about $2.5 billion from Binance 14 and Binance 16, plus an additional 780,000,000 USDC from a Binance smart account\n\nArbitrum: about 8,426 ETH (~$19.5 million)\n\nAvalanche: about 1.81 million AVAX and 8.4 million USDT (~$24 million)\n\nAffected Binance wallets include:\nEthereum Binance 14: 0x28C6c06298d514Db089934071355E5743bf21d60\nEthereum Binance 16: 0xDFd5293D8e347dFe59E90eFd55b2956a1343963d\nEthereum smart account: 0xEe7aE85f2Fe2239E27D9c1E23fFFe168D63b4055\n\nArbitrum Binance 56 / Hot Wallet 1 / Binance 89: 0x1b5b4e441f5a22bfd91b7772c780463f66a74b35, 0xf92402bb795fd7cd08fb83839689db79099c8c9c, 0x3931dab967c3e2dbb492fe12460a66d0fe4cc857\n\nAvalanche Binance 49 / 85 / 110 / 118: 0x9f8c163cBA728e99993ABe7495F06c0A3c8Ac8b9, 0x6D8bE5cdf0d7DEE1f04E25FD70B001AE3B907824, 0xABa2D404C5C41da5964453A368aFF2604Ae80A14, 0x3BCE63C6C9ABf7A47f52c9A3a7950867700B0158\n\nPrimary collection address (same across the affected chains): 0x5227f603C1eE34CE3C06eFe6477003BDfCCB2f8c\n\nFurther destination wallets currently holding a large share of the funds include: 0x9749292D74Fd460982d0912eA9515EA24736C762, 0x0Ddf0480016e6bCb2C1F5d190D221FBA1320697e, 0x8532fa14acaf483729c449b8458aeddb900543d4, and 0x8d53903625b8e839b9DF4bd28B0EFb1CD6b8639A.\n\nWe recommend treating this as unconfirmed until Binance issues an official statement. We will update as we verify more.",
+        "author": {
+          "screen_name": "blockaid_",
+          "name": "Blockaid"
+        }
+      }
+    }
+  },
+  "2115917919603306651": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:02Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/blockaid_/status/2115917919603306651",
+        "id": "2115917919603306651",
+        "created_at": "Thu Oct 29 21:25:18 +0000 2026",
+        "created_timestamp": 1793309118,
+        "text": "This EOA was 7702-upgraded to an unverified sweeper contract.\n\nImpl: 0x63e842b054bd624a465454d533c33f573e9c6fae\nOnly hardcoded operator 0x7c8601d4645b93cea45f71e118a729332e6b5ca0 can drain it.\n\nsweep() pulls every ERC-20 + ETH (leaves 1 ETH for gas). Incoming funds stay stealable.",
+        "author": {
+          "screen_name": "blockaid_",
+          "name": "Blockaid"
+        },
+        "quote": {
+          "id": "2115914335512150480",
+          "author": {
+            "screen_name": "blockaid_"
+          }
+        }
+      }
+    }
+  },
+  "2115915423174853077": {
+    "status": 200,
+    "fetched_at": "2026-12-25T19:49:57Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/cz_binance/status/2115915423174853077",
+        "id": "2115915423174853077",
+        "created_at": "Thu Oct 29 21:15:23 +0000 2026",
+        "created_timestamp": 1793308523,
+        "text": "User funds are safe!\n\nIt does look like a hack on Binance. Appreciate the quick freeze from Tether (~$971m) and Circle (~$823m).\n\nI don't manage Binance (.com) anymore, but as a shareholder, I expect all user funds will be fully covered.",
+        "author": {
+          "screen_name": "cz_binance",
+          "name": "CZ 🔶 BNB"
+        },
+        "quote": {
+          "id": "2115912923432227128",
+          "author": {
+            "screen_name": "TreeNewsFeed"
+          }
+        }
+      }
+    }
+  },
+  "2115923267425022429": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:05Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/officer_secret/status/2115923267425022429",
+        "id": "2115923267425022429",
+        "created_at": "Thu Oct 29 21:46:33 +0000 2026",
+        "created_timestamp": 1793310393,
+        "text": "Started with an EIP-7702 delegation, but Binance 16 signed with its own key, so their signing is compromised. Tether & circle froze ~$2.3B, exploiter still borrowed 20k WETH on aave.\n\nIn total:\n\n~$3.5B drained on ethereum, \n~$5,64B counting Bitcoin and Tron. \n~$880M freezable but not frozen.\n\nSo we have approximately $5.643B in outflows from Binance-labeled wallets as Tether and Circle freeze at least $2.316B in stablecoins\n\n• Ethereum: $3.528B\n• Bitcoin: $1.449B\n• Tron: $628M\n• Arbitrum, Optimism and Base: $38M combined.",
+        "author": {
+          "screen_name": "officer_secret",
+          "name": "Officer's Notes"
+        }
+      }
+    }
+  },
+  "2115918000373346709": {
+    "status": 200,
+    "fetched_at": "2026-12-25T19:03:14Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/paoloardoino/status/2115918000373346709",
+        "id": "2115918000373346709",
+        "created_at": "Thu Oct 29 21:25:37 +0000 2026",
+        "created_timestamp": 1793309137,
+        "text": "Tether froze more than 1.567B USDT related to a potential Binance exchange hack. \n\nProtecting the industry and our partners is our main priority.\n\nStay safe everyone.",
+        "author": {
+          "screen_name": "paoloardoino",
+          "name": "Paolo Ardoino 🤖"
+        }
+      }
+    }
+  },
+  "2115897975826252203": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:08Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/whale_alert/status/2115897975826252203",
+        "id": "2115897975826252203",
+        "created_at": "Thu Oct 29 20:06:03 +0000 2026",
+        "created_timestamp": 1793304363,
+        "text": "🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨  185,017,485 $XRP (235,816,974 USD) transferred from #Binance to unknown new wallet\n\nhttps://whale-alert.io/tx/ripple/78E31E7BB06ADABE2322FDD0553533873C1D90664AEDE0C12DE06208F50BFA6A",
+        "author": {
+          "screen_name": "whale_alert",
+          "name": "Whale Alert"
+        }
+      }
+    }
+  },
+  "2115912896106381513": {
+    "status": 200,
+    "fetched_at": "2026-12-25T19:45:45Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/jconorgrogan/status/2115912896106381513",
+        "id": "2115912896106381513",
+        "created_at": "Thu Oct 29 21:05:20 +0000 2026",
+        "created_timestamp": 1793307920,
+        "text": "I think the number is potentially up to $5.8B. Tether has blacklisted a large portion of this.",
+        "author": {
+          "screen_name": "jconorgrogan",
+          "name": "Conor"
+        },
+        "quote": {
+          "id": "2115909012449308877",
+          "author": {
+            "screen_name": "jconorgrogan"
+          }
+        }
+      }
+    }
+  },
+  "2115915841195942020": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:51:03Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/heyibinance/status/2115915841195942020",
+        "id": "2115915841195942020",
+        "created_at": "Thu Oct 29 21:17:03 +0000 2026",
+        "created_timestamp": 1793308623,
+        "text": "We are aware of reports of a potential security issue and we are actively investigating. \nOur security teams are reviewing all relevant information with urgency, and we will provide updates through official Binance channels as soon as we have verified information. Users should remain cautious of scams and should not trust unofficial links, messages, or requests for account information.\nUser Funds SAFU.",
+        "author": {
+          "screen_name": "heyibinance",
+          "name": "Yi He"
+        }
+      }
+    }
+  },
+  "2115922119972491559": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:51:48Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/BinanceUS/status/2115922119972491559",
+        "id": "2115922119972491559",
+        "created_at": "Thu Oct 29 21:41:59 +0000 2026",
+        "created_timestamp": 1793310119,
+        "text": "http://Binance.US is not affected by the reported http://Binance.com security incident. We are a separate, independent platform, and customer funds and services are secure and operating normally.\n\nRest assured, all user funds are safe.",
+        "author": {
+          "screen_name": "BinanceUS",
+          "name": "Binance.US 🇺🇸"
+        }
+      }
+    }
+  },
+  "2115916207463481846": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:51:36Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/jerallaire/status/2115916207463481846",
+        "id": "2115916207463481846",
+        "created_at": "Thu Oct 29 21:18:30 +0000 2026",
+        "created_timestamp": 1793308710,
+        "text": "Circle is closely tracking reports of a potential exploit involving Binance. In coordination with law enforcement, we have frozen more than 800M USDC associated with the incident and will continue supporting the investigation.",
+        "author": {
+          "screen_name": "jerallaire",
+          "name": "Jeremy Allaire"
+        }
+      }
+    }
+  },
+  "2115909676395286530": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:51:45Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/ethena/status/2115909676395286530",
+        "id": "2115909676395286530",
+        "created_at": "Thu Oct 29 20:52:33 +0000 2026",
+        "created_timestamp": 1793307153,
+        "text": "We are of a potential security incident related to Binance.\n\nAs a reminder all collateral with exposure to exchanges resides in off- exchange custodians, not directly with the exchange themselves.\n\nAs we learn more details on the incident we will provide updates here.",
+        "author": {
+          "screen_name": "ethena",
+          "name": "Ethena"
+        }
+      }
+    }
+  },
+  "2115909012449308877": {
+    "status": 200,
+    "fetched_at": "2026-12-25T20:14:20Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/jconorgrogan/status/2115909012449308877",
+        "id": "2115909012449308877",
+        "created_at": "Thu Oct 29 20:49:54 +0000 2026",
+        "created_timestamp": 1793306994,
+        "text": "Hackers have withdrawn $3.5B+ and counting",
+        "author": {
+          "screen_name": "jconorgrogan",
+          "name": "Conor"
+        },
+        "quote": {
+          "id": "2115907093572297178",
+          "author": {
+            "screen_name": "DeItaone"
+          }
+        }
+      }
+    }
+  },
+  "2115905002896081399": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:54:15Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/spreekaway/status/2115905002896081399",
+        "id": "2115905002896081399",
+        "created_at": "Thu Oct 29 20:33:58 +0000 2026",
+        "created_timestamp": 1793306038,
+        "text": "TX hash 0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+        "author": {
+          "screen_name": "spreekaway",
+          "name": "Spreek"
+        }
+      }
+    }
+  },
+  "2115904721856651382": {
+    "status": 200,
+    "fetched_at": "2026-12-25T18:54:15Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/spreekaway/status/2115904721856651382",
+        "id": "2115904721856651382",
+        "created_at": "Thu Oct 29 20:32:51 +0000 2026",
+        "created_timestamp": 1793305971,
+        "text": "Unconfirmed, but possibly massive binance hack. Entire Binance wallet drained into new EOA. Contract call was funded by Tornado Cash",
+        "author": {
+          "screen_name": "spreekaway",
+          "name": "Spreek"
+        }
+      }
+    }
+  },
+  "2115909808973049932": {
+    "status": 200,
+    "fetched_at": "2026-12-25T19:02:55Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/AndrewCurran_/status/2115909808973049932",
+        "id": "2115909808973049932",
+        "created_at": "Thu Oct 29 20:53:04 +0000 2026",
+        "created_timestamp": 1793307184,
+        "text": "There are unconfirmed reports across X right now that Binance has possibly been hacked. No official confirmation. Reporting by Grok:",
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran"
+        }
+      }
+    }
+  },
+  "2129170964240064563": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:11Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/lookonchain/status/2129170964240064563",
+        "id": "2129170964240064563",
+        "created_at": "Sat Dec 05 11:08:10 +0000 2026",
+        "created_timestamp": 1796468890,
+        "text": "A wallet labeled as Satoshi Nakamoto by @arkham woke up after nearly 17 years of dormancy.\n\nOnchain data shows that the wallet mined 50 $BTC in block #30178, but there is no evidence linking it to Satoshi.\n\nAccording to market reports, hackers breached Arkham's system and added fake wallet labels.\n\nArkham has since removed the Satoshi Nakamoto label from the wallet.\n\nhttps://arkm.com/explorer/tx/dc8439aaa56d0b1046ead384c8fb4aed3c601d45c152c13695a5795ceba76051\nhttps://arkm.com/explorer/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140",
+        "author": {
+          "screen_name": "lookonchain",
+          "name": "Lookonchain"
+        }
+      }
+    }
+  },
+  "2128864489235685822": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:14Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/Kairos_Res/status/2128864489235685822",
+        "id": "2128864489235685822",
+        "created_at": "Fri Dec 04 14:50:21 +0000 2026",
+        "created_timestamp": 1796395821,
+        "text": "https://x.com/i/article/2128850174042570752",
+        "author": {
+          "screen_name": "Kairos_Res",
+          "name": "Kairos Research"
+        },
+        "article": {
+          "id": "2128850174042570752",
+          "created_at": "2026-12-04T14:50:21.000Z",
+          "modified_at": "2026-12-04T14:50:21.000Z",
+          "title": "A December 2009 Bitcoin Miner Has Moved 4,650 BTC Worth $241M, Its First Moves in Almost 17 Years",
+          "content": {
+            "blocks": [
+              {"text": "Kairos Research, 12/04/2026. All counts are as of 13:03 UTC on 12/04/2026, block 978,751, at a BTC price of $51,815"},
+              {"text": "What has moved since 12/03/2026"},
+              {"text": "Starting at 04:27 UTC on 12/03/2026, the keys of a solo miner that was most active in December 2009 and January 2010 began spending its 50 BTC block rewards for the first time, and by 13:03 UTC on 12/04/2026 a total of 93 block rewards, 4,650 BTC worth about $241M, had moved, with 90 confirmed and 3 still waiting in the mempool, each in its own transaction and each into its own fresh P2WSH address."},
+              {"text": "All 93 transactions are built from one template, using version 1, locktime 0, and the same sequence number on every input, spending the original pay-to-public-key (P2PK) block reward together with two to six dust payments of 546 to 548 sats that other parties had sent to the legacy address of the same key, and paying fees of only 0.78 to 3.27 sat/vB, about 142,600 sats or roughly $74 in total, which most likely explains why 3 were still unconfirmed at the snapshot, while none of the 93 new outputs has moved and nothing has gone to an exchange. The one exception to the template is the spend of the block 30,393 block reward (tx f35e9c58…), which also swept a dust input of 3,480 sats, so our strict fingerprint check flags it, although it is otherwise identical, and its dust sits on the same key, which makes it almost certainly the same mover."},
+              {"text": " "},
+              {"text": "The moves came in four main waves, six from 04:27 to 06:18 UTC on 12/03/2026, 22 from 07:58 to 11:59, 15 from 18:28 to 23:09, and 50 from 01:13 to 12:51 UTC on 12/04/2026, the last broken only by two pauses of about an hour, and they bear no relation to the order in which the coins were mined. The earliest-mined block reward the miner has moved so far, mined in block 29,778 on 12/15/2009 and spent at 05:52 UTC on 12/04/2026, had sat untouched for 6,198 days, almost 17 years, and on 12/03/2026 the miner's block 29,989 block reward, spent at 07:58 UTC after 6,195 days, had briefly been the longest-dormant bitcoin ever moved, but that record stood for less than a day, because at 01:55 UTC on 12/04/2026 a different spender moved the block reward of block 28,704, mined on 12/04/2009, after 6,208.8 days, which still stood as the record at our snapshot, and all of them stand well ahead of the 12 block rewards from March 2010 that moved on 09/05/2026 after 16.5 years and the five 2009 block rewards that moved on 09/20/2024 after 15.6 years."},
+              {"text": "Who mined these coins"},
+              {"text": "The miner has no public name, but its blocks can be told apart from everyone else's in the 2009 record, because the bitcoin software of the time wrote a counter called the extranonce into every block it mined, and that counter rose by roughly one with each new network block for as long as a machine kept running, so each mining session draws a straight line when the counter is plotted against block height, and the coins moving now sit on the same lines as coins this miner provably swept together in 2010."},
+              {"text": "The clearest example is a session that began at block 33,521, where 162 blocks fit the line exactly, and below block 33,951 that line holds 31 coins swept in 2010, 16 of the recent moves, and 46 coins that are still unspent, while from block 33,951 upward every coin on it was swept, either in 2010 or in the 2016 to 2017 series, which strongly indicates that the mover holds keys from the same mining setup whose other coins the 2010 sweeper controlled."},
+              {"text": " "},
+              {"text": "On that basis the miner found 657 of the network's 4,471 blocks between 12/14/2009 and 01/10/2010, about one in seven, with a trailing seven-day share that peaked at about 17% in late January 2010 if the block rewards swept in 2016 and 2017 are counted as its own, while its 2010 sweeps show that its wallet kept collecting block rewards until at least 11/15/2010, although only three of them date from after 05/28/2010, and also held 16 block rewards from May 2009, which makes it one of the largest miners of that era, even though it mined with the ordinary CPUs of the time, at roughly 2 MH/s in its busiest sessions. It does not appear to be the Patoshi miner that is usually associated with Satoshi, because Patoshi blocks use nonces whose lowest byte falls in a narrow set of values, and only about 19% of this miner's proven blocks do, which is what random nonces would give (19.5%), against about 34% for all blocks mined in the same stretch."},
+              {"text": " "},
+              {"text": "Where the rest of its coins went"},
+              {"text": "We attribute 1,521 block rewards (76,050 BTC) to this miner, each counted once, of which 557 were swept in seven transactions between 03/04/2010 and 12/07/2010, each of which proves that its own inputs belonged to one key-holder, while reused addresses and shared session lines tie the seven together, and a further 560 (28,000 BTC) were swept in a series of 16 transactions from 06/12/2016 to 12/07/2017 that worked steadily through neighboring block ranges, and we attribute that series to the same keys because 46.6% of its inputs below block 39,983 sit on the miner's strongest session lines, close to the 55.6% of the miner's own 2010-swept coins from the same blocks and far above the 4.8% of all blocks there, although some of the 560 may belong to other miners, and the chain cannot tell us whether the 2016 to 2017 sweeper was the miner itself or a later holder of a copy of its wallet. \n\nAnother 15 block rewards, which we attribute only weakly, were spent elsewhere between 2010 and 2018, while we leave out the 599 block rewards swept in three transactions in block 39,413 on 02/10/2010, because that attribution is contested, since most of those coins sit on session lines that hold nothing else, which points to a separate wallet and possibly a separate miner, although one session line from late December 2009 mixes coins from that sweep with coins from the 2010 sweeps we count and from the recent moves, so we cannot rule out that the same operator controlled both."},
+              {"text": " "},
+              {"text": "Public attribution labels show where some of these coins ended up, starting with two of the 2010 sweeps, which sent 1,000 BTC on 03/17/2010 and 2,000 BTC on 03/23/2010 to public keys that are labelled as belonging to dwdollar, the operator of BitcoinMarket.com, which is widely described as the first bitcoin exchange and began trading on 03/17/2010, the very day that the 1,000 BTC payment confirmed, so this miner appears to have been one of the earliest suppliers of coins to the first market for bitcoin, although the labels cannot tell us whether those coins were sold, lent, or held for the miner. \n\nThe 2016 to 2017 sweep series ended at exchanges as well, with five payments totalling 5,610 BTC to addresses labelled Bitstamp between 08/12/2017 and 12/07/2017, and eight payments totalling about 4,648 BTC to an address labelled Kraken between 12/22/2016 and 05/24/2017, and when we follow the other outputs of those sweeps onchain, most of them were forwarded within days or weeks to the same addresses, so that roughly 26,100 of the series' 28,000 BTC, about 93%, appears to have reached them by 02/20/2018, which suggests that whoever held those keys in 2016 and 2017 was selling, although a deposit on its own does not prove a sale."},
+              {"text": "One 2010 sweep also connects, at a distance, to one of the largest transfers of the early era, since a 3,000 BTC output from the sweep in block 87,922, of which 1,550 BTC came from the miner's block rewards, was combined into a 9,000 BTC payment that then became one of 181 inputs to a consolidation of exactly 400,000 BTC into a single address on 01/27/2011, which was split the same day into 150,000 BTC and 250,000 BTC, and the larger 250,000 BTC part went to an address that public attribution labels assign to Jed McCaleb, who founded Mt. Gox in 07/2010 and still ran it then, and part of it can be followed onchain, through a chain of large payments in the spring of 2011, into the 424,242.42424242 BTC transfer that Mt. Gox made on 06/23/2011 to show that it still controlled its coins, which supports that label. The only other input with any link to the early sweeps, a 24,000 BTC input funded in part by one of the contested block 39,413 sweeps, sits in the same unnamed address cluster as our 9,000 BTC input, while the remaining 179 inputs show no connection within three hops, so this shows that coins from this miner were among those consolidated into a payment from which 250,000 BTC went to Mt. Gox's founder, not that the miner was Jed McCaleb or Mt. Gox."},
+              {"text": " "},
+              {"text": "How much it still holds"},
+              {"text": "Our candidate list, built from those session lines, still holds 296 unspent block rewards (14,800 BTC), all mined between 12/14/2009 and 01/10/2010 and all still in P2PK outputs, and the list has held up well, since every one of the 77 block rewards that moved after we built it was already on it, while only one of the roughly 1,000 other untouched block rewards from the same blocks has moved, the block 31,391 block reward, spent in a different format (version 2, a non-zero locktime, one P2WPKH output, and no dust swept), the same format in which three other early block rewards, from blocks 28,704, 61,941, and 62,413, moved the same night, so we attribute all four to a second spender, although we cannot rule out one person using two wallets. \n\nStarting from a stricter version of the list, which holds 276, and allowing for the 5 to 15 coins on it that likely belong to other miners, and for coins the method misses, we estimate that the mover still holds about 278 block rewards, roughly 13,900 BTC worth about $720M, with an 80% range of 238 to 343 block rewards, and since none of the 93 block rewards already moved has left its new address, the same keys most likely control about 18,550 BTC in all, roughly $960M, with a range of about $860M to $1.13B."},
+              {"text": "The 2020 Craig Wright signatures"},
+              {"text": "On 05/25/2020 someone published a message signed with the keys of 145 early bitcoin addresses, all of them unspent block rewards that Craig Wright had claimed in court filings as his own, stating that \"Craig Steven Wright is a liar and a fraud\", and when we checked all 145 signatures against our own node every one of them was valid, while 135 of the 145 addresses are on the list we built for this miner from its mining patterns alone, with 34 of them among the block rewards that have moved since 12/03/2026 and the other 101 among the candidates that have not moved yet. "},
+              {"text": " "},
+              {"text": "That makes it very likely that the keys now moving these coins are the same keys that were used to rebut Craig Wright in 2020, which ties the two events together far more firmly than any pattern in the blocks can, although a signature proves control of a key rather than the identity of the person holding it, so it tells us nothing certain about who the miner is, and the 10 signing addresses that are not on our list are revealing in their own right, because nine of them are still unspent block rewards from blocks 14,083 to 15,012, mined between 05/11/2009 and 05/19/2009 and interleaved with the 16 May 2009 block rewards that this miner's wallet swept in 2010, while the tenth is an unspent block reward from 12/23/2009, which suggests that the miner holds at least 10 more block rewards, 500 BTC, beyond our estimate, most of them from a period that our session-line method does not cover."},
+              {"text": "Why the P2PK format matters"},
+              {"text": "Roughly 1.6 to 1.7 million BTC, worth about $83B to $88B at today's price, still sits in P2PK outputs, almost all of it in early block rewards, and the format matters because it shows the public key onchain from the moment the block is mined, which is exactly what a future quantum computer able to break bitcoin's signatures would need, whereas a P2WSH address shows only a hash of its script until the coins are spent. The cryptography in the new addresses is the same, so these coins are not quantum-proof and their keys will be revealed when they next move, but while they sit still their public keys are no longer visible onchain to a long-range attack, which is consistent with an early holder deliberately migrating out of the most exposed format, although the chain cannot show motive, and it comes while two quantum proposals merged into the bitcoin BIPs repository, BIP-360 (Pay-to-Merkle-Root) and BIP-361 (Post Quantum Migration and Legacy Signature Sunset), remain unactivated drafts, the second of which would eventually restrict spends that rely on today's signature schemes."},
+              {"text": "The things to watch are whether any of the new addresses moves again, especially toward an exchange or OTC desk, which would be the first real sign of selling, and whether the remaining block rewards keep moving, which at the average pace so far of about 69 block rewards a day would take roughly four more days."},
+              {"text": " "},
+              {"text": "Method and sources. Live status comes from our own Bitcoin Core RPC (gettxout including the mempool) across 1,456 early coinbases, with every spending transaction checked against the template and every dust input confirmed to belong to the same key as its block reward. The sweep sets are built from the actual inputs of each spending transaction, and the session lines and the remaining estimate (central 355 before the 77 later moves, from three independent line builds with shifted-band tests for contamination) are inferred rather than proven. The dormancy record check covers every output created at or before block 45,000 that was spent from 01/01/2020 through block 978,751. The P2PK total comes from CoinShares (02/06/2026) and Presidio Bitcoin (04/2026, with data from 2025), and the BIP details from the bitcoin/bips repository as of 12/03/2026, and every transaction and attributed address is listed at the end of this article."},
+              {"text": " "},
+              {"text": "The miner's highest-conviction addresses that have not moved"},
+              {"text": "These are the addresses we are most confident belong to this miner and still hold its coins, 283 untouched block rewards worth 14,150 BTC plus the 98 new addresses that received the moved coins. Every block reward was paid to a bare public key (P2PK), so each is shown in its P2PKH (1...) form, which is how most block explorers display these coins, followed by the block in which it was mined."},
+              {"text": "Signed the 2020 message with keys that have since moved (108)"},
+              {"text": "Unspent block rewards whose keys signed the 05/25/2020 message together with keys whose block rewards the mover has spent since 12/03/2026, which ties them to the same key-holder more firmly than any mining pattern can. 10 of them, mostly from May 2009, sit outside our session-line list."},
+              {"text": "1JaKriNjceGmggKYQkURmatQv6LXyvUiAB (block 14,083)"},
+              {"text": "1CpkvbaAhn81Vc4vbx1yr9jGuETvetutBj (block 14,085)"},
+              {"text": "1MwWRaka2dQySercEFgZDenBvWpHw3kvCz (block 14,203)"},
+              {"text": "16BBCJoyBBuyk2bKM64EGCADgiacdpBsKP (block 14,385)"},
+              {"text": "13jEwgtkahPdHQkPTtbHwFm6mvC4Vq71Tj (block 14,425)"},
+              {"text": "19aXsBvYyGeiFnAbCaGWtmeQwiFFxzH3mZ (block 14,659)"},
+              {"text": "13forcak6Mv1ZYBo9wv3zeWB8UhDwBJr5S (block 14,957)"},
+              {"text": "1F39FW9NU8tuSCVhxVstd7piVSNw4YVGxY (block 14,999)"},
+              {"text": "12isdcKgXGQt1F42tCYHPevErL7rsax4Uc (block 15,012)"},
+              {"text": "1C4Ym7bZZffCCjtRwcwvR6phVzCwQDyEK7 (block 29,711)"},
+              {"text": "1KF7rv8hTcC88MHeYzKwBuACoecWaQJ91m (block 29,733)"},
+              {"text": "1Bn5U322mFuMKyoC9jKayfzbrpe3T3QscR (block 29,893)"},
+              {"text": "1D1Ci72Bhde38avQjP2Gyy6ZGhP2mgvoik (block 29,965)"},
+              {"text": "1LXUhX4tXfWGekjucDASYWSsPzYLhYM282 (block 30,019)"},
+              {"text": "1FDs6tF2wxAPhPKgkT4eCd51WWqYuFdXXR (block 30,083)"},
+              {"text": "1Mfjtt7aJEkwcoocokQxLNE1jDEqh6LFKF (block 30,090)"},
+              {"text": "16TqRUQtrBRv9jnpuyVFEH43SRKZhqrCQ7 (block 30,139)"},
+              {"text": "12Ft7JjoqV6fTzUA3mRnosDYtJekVqnZpT (block 30,151)"},
+              {"text": "12CTHhyJtr49LgoUShbWgebLBviLAFj6nj (block 30,169)"},
+              {"text": "1LpCzHxxWasKBUCqbyXRUsKn1RSvNaRupT (block 30,255)"},
+              {"text": "12MZnJfu7GNrC8bSPuZhgNDr9otmUZnALu (block 30,258)"},
+              {"text": "1BPqcdb4kzgoPyjpyrL9xzhmMsJS5eQqvw (block 30,272)"},
+              {"text": "1Q3HYAZwnooayQZWEkYSThT353KcbpFF3P (block 30,275)"},
+              {"text": "1GgLxr81StVBpRQPNQKnSF25kyEcpHCnz5 (block 30,288)"},
+              {"text": "1B8tBmGzxLynfxop38RpNaJ8SM5wr3oj4W (block 30,317)"},
+              {"text": "15StD6n2ZTygoc7PM2bY13aAkwybNBUwn8 (block 30,356)"},
+              {"text": "18DfVFHfCAVFBhbmBLYxsE3HZqpaSu1Wvw (block 30,374)"},
+              {"text": "1BQqVjRAGndm8tRrwQNwdgJR8yhhDxXzE7 (block 30,384)"},
+              {"text": "19bf2fMfCt1b3MLbHwahJfdUNoZXTxYd5D (block 30,434)"},
+              {"text": "1GwaiUArAF6MfSPV8SwCnp5LKEEbu9qrQ9 (block 30,513)"},
+              {"text": "1BzknixNDGfyesGcTbFuyEiD2nyCgEY6rS (block 30,571)"},
+              {"text": "1HRhFWoCspCQWfnotkHPc7Joi4XHjRBi8Z (block 30,653)"},
+              {"text": "1NVTcGUYSP6s4zH95ex86ctATzv8peV5mR (block 30,656)"},
+              {"text": "12JMQYae1sR4FMupqHYafeGqJUY3kf4A3M (block 30,752)"},
+              {"text": "1DYXvem7TuGT3oLgF2RsWyVc5ec1sJ82tH (block 30,775)"},
+              {"text": "1NChqEan8XUff1YPtgPYC9q2prfR1rXu9L (block 30,837)"},
+              {"text": "1C6BG4rqDdnaC3t3mzapNu46j9yVv1x4Eo (block 30,848)"},
+              {"text": "1H6ou5ZVaKzyoV3ujeiSqQHncJv831RTcz (block 30,852)"},
+              {"text": "1NVou7bbmdsdVLEphqZadmX2gbR3QCDPAz (block 30,870)"},
+              {"text": "1FbPLPR1XoufBQRPGd9JBLPbKLaGjbax5m (block 30,874)"},
+              {"text": "1KC2mZujBHLTD2NPQycfDowSfni895pXL9 (block 30,886)"},
+              {"text": "1EuHqvmmDA6dFRmDyu4rzk8b7VkAmEn7Vq (block 31,093)"},
+              {"text": "18qJJUcMRWyXhMXR3F18vJXaHJRPYrxwYm (block 31,097)"},
+              {"text": "1MUzEx65ycYArLPPhxecjKBj4pzMmmjfsu (block 31,176)"},
+              {"text": "12KFCJLu9D7PzbZgBLuNMj2MpfgzdDJ7kR (block 31,177)"},
+              {"text": "1P5itXj2ET31bwGTwFx4Xb6EMaGaMRgTtP (block 31,299)"},
+              {"text": "1L85SkdcRjMuLYuiKKq5QPywxHUs4GertE (block 31,305)"},
+              {"text": "1yKCpySRz2YQCGoovGSW7wASo9Jp7yhEF (block 31,419)"},
+              {"text": "1MjLPVSZBZ7YWjdMrf4DUus4DVAFkpgAmD (block 31,509)"},
+              {"text": "1NcXJKwGAbsSBCi86zjgFsLCT8HoT9nVTW (block 31,522)"},
+              {"text": "14RdV6JPBrTVeV5MfFqhGgfsZhMhCFotoQ (block 31,726)"},
+              {"text": "1Ba8UQfeUVjSRw8uHNSJ9wZqAZCSqweP19 (block 31,742)"},
+              {"text": "17gzLQ924bNxXBHjgJVBaJEQAKVYTqzaR2 (block 31,747)"},
+              {"text": "1Ey9QHtKgcY6aLDLW2xBoMxPJbaXxZcyAK (block 31,758)"},
+              {"text": "1KnT26DTvstGKW7P6BxMBEz8QbKa1iix9C (block 31,786)"},
+              {"text": "1MN82eH1Eu3hznewHFkfsAajknhj78Uup5 (block 31,895)"},
+              {"text": "1X5NfjvcBzdidakWzw37YQPXkBqXr4e6X (block 31,896)"},
+              {"text": "1FUjNePwqBv2gcGZFTkCM88jTqD2gWL4NA (block 31,901)"},
+              {"text": "1Mc9yttKMqBVWeUUzAHgvq6gzmgLLyELhY (block 31,959)"},
+              {"text": "17KSkVatkQBSRDJukfMtgbYFQ2M3uvBL59 (block 31,987)"},
+              {"text": "15RJkhWxG3PP5AzfR1AHVWovZxFt3nFysN (block 32,003)"},
+              {"text": "1NqxEQi9pgmoCzi5vh43ByT9EgAbQqcW2o (block 32,063)"},
+              {"text": "1HtMsYAjGKqnehgCXpTz8UkAw44ZLGdAJf (block 32,094)"},
+              {"text": "17WSviRk42u6vUbLg1xUixCQfC5t1zgjQX (block 32,133)"},
+              {"text": "14CmMfkbvkfzM1cU68wZMVBwJuSE3iN7Ns (block 32,135)"},
+              {"text": "17u34144cabkgraRhwLuzKUANYzf7UB5Jq (block 32,226)"},
+              {"text": "1EwiVkDkBLVUaoPuFVzW9NA82iaUUPZruU (block 32,260)"},
+              {"text": "1LTXYmotcmkwp65Zv1UtcKaRNRrFQYmduP (block 32,372)"},
+              {"text": "16TGQooBCkfV68AKPEKJ8HG4dUEecmSckv (block 32,392)"},
+              {"text": "1FxyVmPEsnqnVS8baCjyuTDsdFHB7reTam (block 32,487)"},
+              {"text": "1EAGWgwskQB6o3f1GGsbsWShXPr77QiULE (block 32,488)"},
+              {"text": "1DYHUEjrVE5gyKAn7P13wuRhs6x9EeijBX (block 32,521)"},
+              {"text": "1FuF5iWcHnEPMAhpk5cH7bzdZqjvKTdwka (block 32,529)"},
+              {"text": "14ZiwXFoDVKoxVyKjeZjdtSHsYnJxSRFSH (block 32,530)"},
+              {"text": "1HGHEhR1tFjiF895SC2PHgRiZyGjpTV5dg (block 32,537)"},
+              {"text": "1M2iLUvkkm12zE1EjARx46XXA1EZzsfxos (block 32,548)"},
+              {"text": "1LK8dnWdxZWxLcdTCpqHRebGwwVcMAPo6X (block 32,556)"},
+              {"text": "1Q9mvLQSHc4if71KZPG43re568u65ikQo1 (block 32,594)"},
+              {"text": "1CdZDnukUZ4QK3Ynjk5hukupczV2zzrXPh (block 32,676)"},
+              {"text": "12cFuwo1i3FMhkmJoCN8D4SjeCeRsXf96q (block 32,699)"},
+              {"text": "1PwaHB72F5nb7hurX8jmC93MUDtMqHgdCY (block 32,768)"},
+              {"text": "15yfaq9UKSvPFTpP2q3VHwMfW8edwrxV7z (block 32,897)"},
+              {"text": "1NdmEC5HxfLSH6Z5xoxQUC8h3sfFoTSSRD (block 32,913)"},
+              {"text": "12Q8NX5RdYYAf8gA9NM5DALzWWtU5dZHxW (block 32,996)"},
+              {"text": "18pxRfY6BgE4W4gSfog6FFZBwGs1fcEre5 (block 33,010)"},
+              {"text": "1DkxqjACGihnBHhiWGuJUMVRco6LHFpovT (block 33,067)"},
+              {"text": "1LfgsdyXxa59sggxG7iHC2jZdy26fWqBij (block 33,223)"},
+              {"text": "1LBUqhwVyUZ8QZw8UCEbgFQjDFjikL1CSB (block 33,233)"},
+              {"text": "1HCvxY4EW8P7EpXCYpRTLrrNuRfEdb4wuV (block 33,270)"},
+              {"text": "1FTtHk9sc29yJXWcxKJdKz8C6YHyAQMgwU (block 33,276)"},
+              {"text": "1LVWSzpeQyoHYPzDuYVktPuH8qJqBiskUF (block 33,303)"},
+              {"text": "1LWFZazDBRt6bGDb8ukkCo4H9o297S8pma (block 33,335)"},
+              {"text": "1MNaNPHzju2KWAoPshfDBxknSSC5dWkfy (block 33,408)"},
+              {"text": "1K3Qs6bx1wnxCjLcb6jxfjk5kksSJh1WyK (block 33,556)"},
+              {"text": "1PDUuvJfhoiijbqnGeHZZwXRJoBCsaQSr9 (block 33,632)"},
+              {"text": "1MraZtUepR19wk9Nti8dTnfUKDmXZUigT5 (block 33,646)"},
+              {"text": "12KFrqyEEtdvrSvfWvXYtieKoFZgoSgbXi (block 33,659)"},
+              {"text": "12vQPdDVU8KHeXMSXBY7e4rRierNjWETLi (block 33,663)"},
+              {"text": "1MTMH8rnXtfTkPrNt9xpZVy2D95sKf8hYy (block 33,671)"},
+              {"text": "17iZXQzMYjxBxRbThhs36fmgR3cRKuD1yP (block 33,708)"},
+              {"text": "1VaPTvD7fn6dYN9ka9WUi3jN9mBiGnWF1 (block 33,713)"},
+              {"text": "1PLU3ytAptPgHXWujCrcxLzqg4LdFX2bu2 (block 33,753)"},
+              {"text": "1Gd6DBfutYmwr6Z7CtV8pQiRXG3ZGhw8GX (block 33,786)"},
+              {"text": "1DpuecprK8vV6A4FtHU6VLqkUs4D2P59PU (block 33,802)"},
+              {"text": "153w6WiJW1Z2uKYegDVVbbBYYhzps6VmWr (block 33,826)"},
+              {"text": "1HhHqRamECC7y4qfSEeYNvLJKCRUkxBY1u (block 33,901)"},
+              {"text": "1CoFNuTemGzFPHqkuz2Ai5ZaweM7zfPJE6 (block 33,907)"},
+              {"text": "17fH8bs2eBSxYC4fLQgVPWXw2cV5bNrpon (block 33,915)"},
+              {"text": "Strongest session-line candidates (175)"},
+              {"text": "Unspent block rewards on the miner's strongest extranonce session lines, the stricter version of our candidate list, which has held up so far, since every block reward that moved after we built the list was on it."},
+              {"text": "15dLceW5vGn5WPK8Xh5V5UyuMMV6WZfHeR (block 29,718)"},
+              {"text": "1AzGQC6PVU8AoBKkw3tfg1ML2nQQduvYpy (block 29,764)"},
+              {"text": "12QwLpf2rCa8JY1f981vFLmsqcVmaVnpLm (block 29,790)"},
+              {"text": "1j5FUZyXciChGm7RWVFbaGxYuEiony3ND (block 29,817)"},
+              {"text": "15Wv8jovwgPBUSpcVEsVZJZADPknVBJavB (block 29,961)"},
+              {"text": "1MsTFMFoP11crEbctCnDmmZZmnJFKCrSj3 (block 29,964)"},
+              {"text": "1FYnX8M3scjmZum5hiWKnaLCccRdDUadeU (block 30,030)"},
+              {"text": "1NDtrL7cyWuW6iSxnftLQcDcxq8ms6sDuf (block 30,038)"},
+              {"text": "1Q5uN3LhQYMHMuY8R2rmX3CmfinYnXcBkE (block 30,116)"},
+              {"text": "1MkQSchG5BKY3pTXL1AYTg7cXgmUW7cudW (block 30,141)"},
+              {"text": "1DxuzFSmrjbxicNmBY9DqdWBhscabqWKwz (block 30,145)"},
+              {"text": "1PFQLWb6FFGdtGDbWL5fNibFd7qsiZkL7G (block 30,150)"},
+              {"text": "14khCtxN4MgfdeMjbfiQ7rHDZUwJ2TgoPw (block 30,161)"},
+              {"text": "1B1YmprGExHjqVRhPtQAZYwgLizhiZL889 (block 30,172)"},
+              {"text": "17qJCqQJceZJNyTipcy9jNS4VwTt8nqcwu (block 30,176)"},
+              {"text": "16pLdM4yWFkW4XSGJv5RT9HzL7J8bUapjM (block 30,178)"},
+              {"text": "1BjnCqgbBZjZHqugDPHgz5xZ4uc2juUPqu (block 30,179)"},
+              {"text": "1KQVancRN6P2sT862aFXArtPgKAZs7oyda (block 30,191)"},
+              {"text": "19WXQUfhVc9UYpqitXYyHm2p5wD8vNBQ64 (block 30,199)"},
+              {"text": "1PL1jiYp7CydHkPt1QHTPEtNuumhiCxu7u (block 30,231)"},
+              {"text": "1MmEwj7B7PSs8fFMg25Gi4Ey2p4EvzvpGb (block 30,240)"},
+              {"text": "18R7oHyENAn3QTQzJiFmWK33SuXERM5W5C (block 30,241)"},
+              {"text": "1L2Nw3sh87KKXuaiDSpP2PQjWeZTpNQmXS (block 30,247)"},
+              {"text": "14wAP8MvvMZdKz5U77hYL47Hug8oVURJxx (block 30,250)"},
+              {"text": "1DAJXe6LPjksEYh7fLp8zB8Wz9DDX7d66N (block 30,256)"},
+              {"text": "1P9asYUL1HyfRivg8FeuXRZc1Y5ghZ7GTw (block 30,259)"},
+              {"text": "1BDWjwjySoX3QXxk7kTnZjhoJCDxAS49Kn (block 30,331)"},
+              {"text": "1Lhw1y8CRJMnyXShpLAGxgJayDAPBiWyQg (block 30,345)"},
+              {"text": "14LGADEGT4KTbvbBchuqQmCmoB1LXP7HYb (block 30,346)"},
+              {"text": "18AU4LGd8grHWzUVZL5wAGAWYRMQdA4Vmy (block 30,414)"},
+              {"text": "1Ba4jBin4iJaB3V8HFVxG4R4tUcdin2qaC (block 30,493)"},
+              {"text": "1Q9tssFnK4acgKQtE1DdcF1S7xkcbhyX3w (block 30,531)"},
+              {"text": "1J3QzcuJgj1fxRFCQ8ZaG5qzCyQvHxXAAc (block 30,559)"},
+              {"text": "1Le9G9g8A4dS1T3DXsW9S1pyXyNZZFSLVJ (block 30,580)"},
+              {"text": "1K6jpd4Z1ttqvPVvBUPc3wcsH62CZHsEy1 (block 30,582)"},
+              {"text": "1GHMkCn2x2inbrv2KpNWwfCHeA5BNQjNyC (block 30,650)"},
+              {"text": "18wXTA3cPd6ox821XhUYBmNGLASvCQXaFT (block 30,673)"},
+              {"text": "12kPt8wu6RBKQGYKC2XqcZb2o5zLJ1CH1W (block 30,703)"},
+              {"text": "1BpB6T85qma6vUqWvBRgKc6ojuifUb5Jfz (block 30,721)"},
+              {"text": "1PPX925Asq7HZcgKLivqagUwxpyVm4zUG (block 30,731)"},
+              {"text": "1EBM44GEkennFZiRcnAjV98Wk5AaaSq4TE (block 30,747)"},
+              {"text": "1P4Css74YRbXMhNzL2MGk3zH6WypYH4bZo (block 30,764)"},
+              {"text": "14n5wqUaNf3PEMdQcLkXaWQDotMDiDH5To (block 30,765)"},
+              {"text": "14zSLK7qzKH7oHBxEW9v2znhNNurRM6Wex (block 30,774)"},
+              {"text": "15qZq6Ck8TcCaVA4PWnjhn2cAcCLf66shJ (block 30,783)"},
+              {"text": "1MgSxPFk5f7wYUVdn1FwxSVxnmJDDGNrKM (block 30,790)"},
+              {"text": "1NWSAnv355LZG9rv15eVezs8EPRKgK4dU (block 30,808)"},
+              {"text": "1HXWBx2s6NVNn56QwJj3QFhQxUWbLYZR5p (block 30,830)"},
+              {"text": "1PoghLwy5CQn9X28jjGkrnrUwXPY84i5Uq (block 30,838)"},
+              {"text": "1NkG3QhaiFm3X4sxseBKPeCLE3haCmcMri (block 30,865)"},
+              {"text": "1BsyS1DyVLPmMvqYxoqMW8orqXVwD6RREs (block 30,879)"},
+              {"text": "121fzGs36jyQjQ4TBtoGuArgYDCxvMDv8m (block 30,930)"},
+              {"text": "12Bi9Hu6NSffRgnnfDQNA3a77QPgzVYbd3 (block 31,016)"},
+              {"text": "1QE3Suu2wm1UtY2iSLC7ckEfKPsM3cibua (block 31,040)"},
+              {"text": "1BuaHekh4ccxKgDoCdcxfQMbpeUdEUQu9y (block 31,055)"},
+              {"text": "14PY16aeCTV443eQQWXm2AWm2C5LPV3wnE (block 31,114)"},
+              {"text": "1Pidcxye84MTvz53z163mebTJ5Xscq4Cwd (block 31,160)"},
+              {"text": "1QDxuYN2hK5bpHVDWeZQDYoUVHdXbG8cY2 (block 31,198)"},
+              {"text": "1Bp66GSPCd8x3orF4ETuXYKy9bw48nRpgf (block 31,264)"},
+              {"text": "1GUpjd8mpjV9eUGA8LoQujQir89Ffaq65d (block 31,268)"},
+              {"text": "1NSeaNZoAZ7LREjqt56BER5xNZanbFTe8 (block 31,290)"},
+              {"text": "1GnZcxAYcPWqhZFz88Si4ZpEE8irerrZRL (block 31,293)"},
+              {"text": "1Kw9AYX6LCpgfeCJREbaEkd8J8yKWGjcK5 (block 31,358)"},
+              {"text": "1Aifayt7AKz1ZTZVduShe8MzbfDaRL9npP (block 31,370)"},
+              {"text": "19nLLmgggZatWtvVTwtTkEaAF6Gr3tcp1j (block 31,446)"},
+              {"text": "1FiVXGMZVSomZpb4qboMzRFV2Fd1hj5VYk (block 31,447)"},
+              {"text": "1NvtGe18VyYN6fJZTz9BPd5VHqqqdU8CdH (block 31,458)"},
+              {"text": "1CwcSXvk4NxxeN5tNe2ZeQyny34soX2sga (block 31,493)"},
+              {"text": "1ASZgjVtxh4jFDde5TNeyqcfmYyrGCivjJ (block 31,494)"},
+              {"text": "1A7aqUjD3p2j6pGFhQ7jka66qw215ZPVN6 (block 31,505)"},
+              {"text": "1Ajw6fPd5grNkHMK8wpP2F3AQi3RhSeqQ7 (block 31,510)"},
+              {"text": "1Q4ZCgCdts6tLNb79vWWjvvyvPpDZcTjE (block 31,521)"},
+              {"text": "1HC5w7B7nF92rL9YdYfkgqNyQoVtz4NpBh (block 31,526)"},
+              {"text": "1BdT4qDgDGyVS4sSNF8K49TiRmAwyez6n5 (block 31,560)"},
+              {"text": "1JaR4CNCXENM3rYAR2QSYtDKZZT8evgtcc (block 31,593)"},
+              {"text": "1MsAi19m1VUoNkJFwQcVMorSe1GJCDXiD4 (block 31,596)"},
+              {"text": "1HLxHrzKfnFLP5UWZjmefskPoUp7XVmTMw (block 31,599)"},
+              {"text": "1DYBtxn7cXqHJMgP9VGJWEgYrf7Kbpg2S9 (block 31,640)"},
+              {"text": "1GBGaycFDChqzukvG6wFwuLr8Z7YsgEENP (block 31,686)"},
+              {"text": "1EvdNUyP856kfJR5wBfd57HUpDTjcuh1ux (block 31,706)"},
+              {"text": "1MywsMecK4Qw7frhpqNB4LYiPhZf4XEk91 (block 31,723)"},
+              {"text": "1K7NhPjsUbzQiD3BAMjwe22YeJXGpH8AGN (block 31,724)"},
+              {"text": "15FBNq3xRDzxf4G7JFRss42Edst6pi13cW (block 31,749)"},
+              {"text": "1Ejoj2GPWTQfaSuqxusSNYN4JH7oBa1zqY (block 31,751)"},
+              {"text": "1DXHfEYFoNiiuwMFqMpkvvX8VDf4pKjYMP (block 31,828)"},
+              {"text": "163Tdcam5Wje9A5vyct5VxXSJ4Hdwev9ZS (block 31,848)"},
+              {"text": "16Yjhh5xz5EDh2HasdKcGZRDpaipcHA3KG (block 31,850)"},
+              {"text": "1A4fRoB5WSzt3QgE8Jbwz455mGveLYor6Q (block 31,852)"},
+              {"text": "1E3zMpeeEDWqAuCt7hPuyTR63fJBysiRrN (block 31,890)"},
+              {"text": "1ErPeH2NtvC7z9j6C3FucVBaoexmJsxTVM (block 31,918)"},
+              {"text": "1CGq9hth8jRhHHGvFi9XK6kgztn7VhyHXs (block 31,947)"},
+              {"text": "1Mtau3wwzhn4ir4NV9USFgwdv9x9XHBBHU (block 31,954)"},
+              {"text": "1FBhDDs94R8MSGyvEfxggHbEwjZRWEQrFK (block 31,955)"},
+              {"text": "1CF1WUDaxLTTJymEWXKdQXyE5Ap3Cx9V4k (block 31,960)"},
+              {"text": "17ctaFP6YTPfK8eNHJKwRraRDV7Robi7ws (block 31,980)"},
+              {"text": "1GtJJTExdZZeP4jJfFdZvfoiaVQZaa9eNg (block 32,002)"},
+              {"text": "1AQ2mRA31e7oAUd8hY79fSgfJZz6HfbGQq (block 32,009)"},
+              {"text": "1JyaCt2zsd5KrMNEvh2A4tKGSYDajg4xSZ (block 32,014)"},
+              {"text": "1DCXmFP8eUS5Fm9qLDAB6fHPkGqFbiMAZN (block 32,031)"},
+              {"text": "1HvEsePLJX2KHqzz7Cmy1teGRuYTmLeiV3 (block 32,055)"},
+              {"text": "1J8nxfc6HqXSibp2FiXVcwRhcMGpu97noi (block 32,057)"},
+              {"text": "1FuEfBFB5M45bSeaSSGkTYGvPsypum1dQo (block 32,065)"},
+              {"text": "14hbrCc1J8TG9zABJRcHoeKKgcjGAkoSdk (block 32,099)"},
+              {"text": "1Hzh3rHahiYP5PPYJ8pVGPsGUDrX8toHP (block 32,134)"},
+              {"text": "1KFNbwAzUcphbEF1gGN7BMwdRFzRSiQrxH (block 32,159)"},
+              {"text": "1MgnFjR7J3sMyT3uuFbarEoiD7jdtEEFSc (block 32,171)"},
+              {"text": "1H985QssAgzcw7pse67UxYYMj2ZeAkrSuQ (block 32,223)"},
+              {"text": "1ExitVqK4YJjdCWtrKJpWRDXKjuTVBZ4tG (block 32,225)"},
+              {"text": "1KFAVac7wY6hLuCD9ymdgF4kD39sCC5o1W (block 32,229)"},
+              {"text": "1QHb82Hoh4dMe29t9yfA55KTTV5iF3pmZh (block 32,230)"},
+              {"text": "1CPeYnCMSvQcncXj2P1EFNxScqg9dmznv9 (block 32,234)"},
+              {"text": "115WXtVqehZRbhFJthjB8WKKHUwRhwNVV5 (block 32,257)"},
+              {"text": "1ZQtczL8yXUvZ4MyMPtgiZZEc1Bpw8HpJ (block 32,277)"},
+              {"text": "1Q8mgEHbnwsCTmTDRp41kRLet8x5zqJYLf (block 32,293)"},
+              {"text": "15QHuhLBZT3mgFQZiaGGepcUt7fSXM2NSH (block 32,306)"},
+              {"text": "13aUvAXGj11Bef987JTYiWwd3uuoVdrxzX (block 32,362)"},
+              {"text": "1CS9Pc7ygqbZCzsnmrXfYsHMPoFG6qAQG2 (block 32,377)"},
+              {"text": "1pj5WQso5U3MaC1jjfRBb4LTK3F1YYye5 (block 32,423)"},
+              {"text": "17hnVVXAexQHtzLsqMMhhY83gMYqSGKQvK (block 32,432)"},
+              {"text": "1MTZZhPFGV2xKJUZMzEkmeFq259JqpMs7G (block 32,477)"},
+              {"text": "1DfqYe2a7fmDiaVAPaRoHN8kBrSzRC6TTh (block 32,513)"},
+              {"text": "1Q4bgowGepnyzMEHhP9GCg9kV6apAB1LFK (block 32,515)"},
+              {"text": "1M5SKfsChqEYao9YCaGC6EmVyQKXS37Vnk (block 32,575)"},
+              {"text": "18EmcsBKLTPQ4ysm8ArRoYPYVLyhphvQkA (block 32,638)"},
+              {"text": "1Jdd9Ya8htjh5FUk85USs4kwna57JygQ8U (block 32,642)"},
+              {"text": "195q5FwDqzhN1AFqS4zUDMngJQZNd7YRQe (block 32,661)"},
+              {"text": "1FCeWpHeS3UyQG5C34vKuvv9MaJ7mH8xzW (block 32,673)"},
+              {"text": "1E1ponTAeSXWGe5kDnx3wMjPiBbibzEweJ (block 32,674)"},
+              {"text": "1FkCFJhw9tEmN5gA22HbbHG7jZNqFEzS86 (block 32,682)"},
+              {"text": "1L3gtNmjiVhTNR21DbenMeKpEYgMwLcy92 (block 32,888)"},
+              {"text": "1HMJkVXZnhgM2eNk64mgtVvYz1D4cz86qR (block 32,899)"},
+              {"text": "1LEKjyWNRbgCnAD2knZhtdCVCXM2phsAJ8 (block 32,900)"},
+              {"text": "1PALxe9cLS2rEmubfi19sKfXoiDPCFjHdg (block 32,954)"},
+              {"text": "1HN7wkjJQUXmvQwLYAXa1MzNd33gBUTrmL (block 32,994)"},
+              {"text": "19ScjykohukAGqZoabEzzhgUd4TKPa6BFp (block 33,020)"},
+              {"text": "142Cg6VonYNM2jVnZJYPL1cdpRuhizBHrU (block 33,119)"},
+              {"text": "18k6WcKMsbFZJhqKU6t8rNdWHMjLmNi15p (block 33,174)"},
+              {"text": "1DJdQnd5dKDWSusd6puhVpuJ5h3S247HGq (block 33,183)"},
+              {"text": "1ATXnYYKBxmhMjZpHJMM8PMJMcMBxRJvyT (block 33,186)"},
+              {"text": "16tthrKtqW3XAWLDzr3NEZ1fyh9dMy7J2T (block 33,254)"},
+              {"text": "1LxtwqYMKV7PxD8a2jr7qtXuPL5CeEHevt (block 33,280)"},
+              {"text": "17VB51ffsZEzXG5gGfXCdfjg4zEfj7T2TV (block 33,312)"},
+              {"text": "1AaFk56VWuPJYCUsQVkudpNnyFCpinnjRj (block 33,346)"},
+              {"text": "1Lha9KgC2jgGijmNqH7SMG9e63JDkUd7Gp (block 33,351)"},
+              {"text": "14S52F651ZMCinwLjcsAscTLjpWDC7hWvG (block 33,399)"},
+              {"text": "1BA1vQR2MtG8cw6mbey3AeizyK8vWBu8ia (block 33,529)"},
+              {"text": "1PuonhEfae9siZwgqju2Mq6Eaj1pE7RgWs (block 33,548)"},
+              {"text": "18nwR9haWbtAwKaJvaBBAo3REcVG76b5uX (block 33,571)"},
+              {"text": "1B54PEGjS6MW1msgrhH2v3FFDE7Mmahd8A (block 33,581)"},
+              {"text": "14jMGN9VsWfTeoeYqBPCmhJwYu1SCWAXsJ (block 33,582)"},
+              {"text": "1ynuuztXBu6SYZ9i1eKzXP7zepApN74zi (block 33,599)"},
+              {"text": "1LHz1GBuCkUEbfzeHQq74vGv9f5kB3p3uQ (block 33,603)"},
+              {"text": "1T19AcJnHkWVFmepadpJdP8KdMaUHM7TS (block 33,608)"},
+              {"text": "1HGfvY29VMJdM1UDdmSGKkfy5qE5yfaCMo (block 33,625)"},
+              {"text": "1LZNqMGfmvYh6kLA8mdfHDVsTKCHfDvuBi (block 33,669)"},
+              {"text": "1MVvMgNEF161sjuF4snhCQQqhgJQyF2b1A (block 33,672)"},
+              {"text": "1E1zPVobq9T9hB859fK7bfKoGxgdjh8zLw (block 33,676)"},
+              {"text": "12o6PGiBv5nB9X8AQhfHwW5eURfwWPJ7JF (block 33,703)"},
+              {"text": "1B44ewrqDcrUJhNkq1LMHVDBK7H6aYGNY2 (block 33,721)"},
+              {"text": "1HP7egUUKQwJ3a1Lh5JqujhPsjRYKwcFYL (block 33,731)"},
+              {"text": "1AQY6UP35ULSyYpBZgohE3fS9SSFXGCyf1 (block 33,732)"},
+              {"text": "13eDEn4nm48h9tFG3gvKJsHJyxpttVBnhE (block 33,733)"},
+              {"text": "1Ab4onkYiBFEzSqUrYnDW7aGX8JSBmWiVX (block 33,739)"},
+              {"text": "13qjCTPnDwgMgwfNb27dcMwJ8tNH4LvmCo (block 33,754)"},
+              {"text": "1GZdhJM7K2h7vhgT2S5buiD2GiSy8qJygr (block 33,757)"},
+              {"text": "1EK1xoo1hfrjxYCxCwg9RQPGGNUD5e8thM (block 33,783)"},
+              {"text": "1FutUK91y7fBPogKCXZmBqsum16pfkjqkG (block 33,788)"},
+              {"text": "1MKDD9UvweGsmn7XwHUwvEyhTZAQsG4dXS (block 33,819)"},
+              {"text": "12koRRh295P2QaKuG6sULp5xFzGURYaXVu (block 33,821)"},
+              {"text": "1F2bziBD8w2Q79xCWZfmFduQX9GBnetkYU (block 33,910)"},
+              {"text": "12VYCSojgiGgtat3zU3qxB6dZSaUYzjwiq (block 33,911)"},
+              {"text": "1CVeWSZKL1vG5YjPoY8UHktjhYmoMyMEAa (block 33,920)"},
+              {"text": "1J4KQQW8soNnRmNJboJQNtGuQC1R9VMQGR (block 33,924)"},
+              {"text": "1BvqaWbVLdCc561TYJUeD5AvpUuk7ZHgbE (block 33,929)"},
+              {"text": "1PjhnrhC8jqHNP85i5KSkxLJkh9DkqnE9M (block 33,945)"},
+              {"text": "New P2WSH addresses holding the moved coins (98)"},
+              {"text": "One fresh P2WSH address per moved block reward, none of which has moved again."},
+              {"text": "bc1q6uxtxvx7xaclluqalffszq0hz746m72tnsehdvwns85txerj7qqstzq7x0"},
+              {"text": "bc1qdxmaxrvkxm5hgnck65cmgxkxqm9x7m4vf24h5f8za9x2vvpxa2pqqplj82"},
+              {"text": "bc1qyxyps6zgsfk445nvw2fzlh4jcugd8uuwm3d6faekztnz566lulgspljqmc"},
+              {"text": "bc1qhy3za2d43d574yaqcy6820guxmpcl2mjh5mgq86xa8h0lnvthuhsp8wkwj"},
+              {"text": "bc1q85jw6epkvnt75a98z9w9r2wv62c3yxfl4cfl2njgjnfm652tsetqksgth5"},
+              {"text": "bc1qwk3vh2chmvuzehl7cu4ucqg7sv8xs3hpplcr9kgm2agj0425e8wsy08pqy"},
+              {"text": "bc1qsr5tzsggm2d6hnrjt79enhfkevxfcrf8g94w8cpymmgxd22n28ds3wpqa5"},
+              {"text": "bc1qsl0szk7kl7uyxhz45jenam6c6g2fgq6928psh9vrrf4zex4582lq9gu9km"},
+              {"text": "bc1qwa85k8gv3hxdv3dhgxnrqketc47ppz53g6dk3h2d5f8h6nkf2pms0jm968"},
+              {"text": "bc1qq5v3rdlkdnrntdlg248xsekexxh6uazjpmf7cdjzfa6jxmql5ulqs4we9e"},
+              {"text": "bc1qrmxq45ecz5lr663sjyddgr9hf2l6c07pw7yvcufq94hvvukuv29s9ky3zd"},
+              {"text": "bc1qe5k76w6ecpgqmv35y69hms9x6wgdg4922alv7zp3f0wuh7gydquqmha57d"},
+              {"text": "bc1qdcdqwhzckafm6zs8887svj9hdgcywnc2gq8uvq0a3qmhdqs8nx3q0s8g0j"},
+              {"text": "bc1qq8f6m2ud2sfax8rf7whkd7vf5wpqzecrxvejpu72ha2wemr82u9s0f8dwe"},
+              {"text": "bc1qasm82nrz4r25xz5kk6s57an52jmrt45jzqlnsayezaq6ks5z2tksagpdh8"},
+              {"text": "bc1q8frh6mv82nmkcq8yuy5dsvj3x635cvs7h3mjm868qa5qr5mn4q8qrzrrek"},
+              {"text": "bc1qq3pjg0fykmmhqa6ztkshw9uxmn7npgc8hqlau0xmpfswcuxxxxzqkxvvqu"},
+              {"text": "bc1qsrgx5egxhmvsserz2s3t3sey9yt8pmhnw5nncvgj8zh9nzghw7yqkrpe2z"},
+              {"text": "bc1qwshkrzrw02pnw27xvgf6k94pu4pvh3k4vjd6shfpxxxcgv2nxvkqjunxs7"},
+              {"text": "bc1qusyzqjcspjc2az8nq2k90j46p2v20v9lnc3w8twa7ja5d9njwqysykvavs"},
+              {"text": "bc1qh58kqjqynzdzxw526ts3j4ngjzkczazqc4n0vj4z2wr92n5xsxaqvwlstd"},
+              {"text": "bc1qatsju52we43wfw6367d39p0sxzw08p7gsjuezg7p54v4dzaypevq54zyvt"},
+              {"text": "bc1q66ngcshnudm4kzcrvxq4uw8jpw52rghux6v4fty7nd7pd4rr2dgsp37hn8"},
+              {"text": "bc1qz0admaa90360dfkr7mque42yzutgxp06wcls340hagnxjp7nashqf9uqy9"},
+              {"text": "bc1q4j3ecadl6jptkg8jy6wlrmmm3kcfn3hdkalmsfkrn3w63z7nweuqt8jv5p"},
+              {"text": "bc1qne7gynvaf2kl0lyjjvymmpxvd95s44ydf9xcutqn35dxxevsuk2qhpdrkx"},
+              {"text": "bc1qeuv5j9jlchq3d7rc5rg90el4w3ryykyjwtutqu0lylqrmgxqkf9q9nzcd2"},
+              {"text": "bc1q7uahfulzfrnvmp4m2uk4832rdz4qf49aws64qa7njre244zpqtcq366kve"},
+              {"text": "bc1qk8mw98jkfzr3kdpt0kcqpsa8dezrvkn9yv9gekqagyykqp5ntvnqhp9dkg"},
+              {"text": "bc1qxmtqrnq9568wlgf0wkgcecuxxs8xc5qp4gmzdysvadthez2ctxhsz7al9y"},
+              {"text": "bc1qq58ezxvr75jegn6vyy0zs6rj6qh9vk5w7h332hsykxkzfc9y4ucq3mkr4w"},
+              {"text": "bc1qjgzh9val7p0mzklyya3ggg8r9m0pg6yxee09tnqe6uct40a5386swlsphk"},
+              {"text": "bc1q7g7392fk7v9xv43085zkn63zg0sl3nx788wstg4qr3wgs548ggnsp4mrg9"},
+              {"text": "bc1qqdh2dsd5glcvj7kfdw9ywe89czvdednmqumt97xgqyp2dhg93g4q88q3k2"},
+              {"text": "bc1qtmyeyl5qldg78dqafemqran68skwpnucjk9lwvpey3s53gdpl3ksfmhmwf"},
+              {"text": "bc1q0e4hekmkp0y0edmcrluvqpeql4phwvaq76ayhaqaukqh4l0yuxzs3wyk0p"},
+              {"text": "bc1qmxhcngkg083tqn07ewsssjhrd5y5caruykrqjwecjkle6mcjv7fsqlfgld"},
+              {"text": "bc1qpvm0dekmjkssf0vlk3aeu3awqwd8hdfhzpnn3qp7zpzyt9826q2qudx462"},
+              {"text": "bc1qagt8nj4mxghgmkjxtcwh8mvcs0xm04wlvue737j8ns48sc7paa2qtgt4l9"},
+              {"text": "bc1qwck8xuqn948qju3sr3q9n6vp357h883t4gj8k5rq9cf89xyedu0qva6dh6"},
+              {"text": "bc1qt6s7kpvr8su4xq2j9fp73d5537jnyedvyha7lympc9czdvrg32fs7jqcpq"},
+              {"text": "bc1q8delttyuvykl5edyrczz35r5yrz9f8kl447d5enlvwgcu5c24jnq9880j3"},
+              {"text": "bc1q7l82c44z05zuqy49pafxs5je2kvhk5jwfg6jsskgqtgy8twmt8ssahw30j"},
+              {"text": "bc1qmzsykwq55s9648eufgmut2lwghdt9kxhadtd9vykjxmglvrap4lshs3kgw"},
+              {"text": "bc1q403nhywlcrsnkzv4gvpvlrh20x5vq6l87lq2p28kuqm2f953xluq0c4vhk"},
+              {"text": "bc1qrcm27j9gzwgp9yl6haty2wgrqgm2rnlj2jzj7wtkf3s2znvskqvsxkpu6n"},
+              {"text": "bc1qdue9w7aqwkadlv6tjcezgrkj5sm3qpvpaz7pa03luy9xj2yfp7dss8gvz4"},
+              {"text": "bc1qjm93t68f99wl2q03czrueuj23rh7mgcwc8pdsfhjnkfrpl9r05pq0jpsk9"},
+              {"text": "bc1qq99aqucnaqc8tllffa8y2nr5g89dxp2mh7zrxumljehahvy4yhcsf5s2y9"},
+              {"text": "bc1q2zwphuanvp7tvc9eqf7tvytq4jed648kwdvkezqex85l6cm9nxaq4ja496"},
+              {"text": "bc1qlkjkw5kfdz2luxpzd8r06rj260yqna5uatppsld2ug6560y95lzs0wfllh"},
+              {"text": "bc1qvl8jz0rn4x5sxuw0qypu6xx5f88td586vmajevx7ycj96eqgq9squlll3p"},
+              {"text": "bc1qte6qgwp389l3hey529ce00ufk4xyphszkxxn5e8cksd98nkn6gdsr534ms"},
+              {"text": "bc1q7wdpmx2zfmdulceqd0suts7a8spafysrqr9ycvn7fsk0zhz5vens7gr99z"},
+              {"text": "bc1qau4un644jkratzxm3d03qxuqwdx3azvqaaefzfg9zdsx3dtnr9us0ppj7a"},
+              {"text": "bc1qx48lcnxelc3f5phqnpxkqzk0f4f5yaed2lrkk7dk5ngnzzs3fxps0kda27"},
+              {"text": "bc1q03tzz5q93hs22zmxfzs3na4zyvp5rn3pq64wf7tnrjz54nm6h03sxqvw6h"},
+              {"text": "bc1qf7569f36kq68xn5jp04cjh0cxgrm9dg73rz2tntyfrdxwfkgvaqqu5weeg"},
+              {"text": "bc1qlepylgsrnqsr28jtzqqt4an3j5awf4glxct4mpj26e73p3wtnrvqcl6ncy"},
+              {"text": "bc1qpg8et5nhmjxwfv9cu095wv9fmqxc42frh66p6nfegke6y5kezwkq3l2m05"},
+              {"text": "bc1qmsdfrptvdja76wp24gw6ng0jnhk35s78vdmu5uw9q53pjkletezsuda9dl"},
+              {"text": "bc1qg9madnuyn273s6zflcl3qc4dsydf7hgx85u56j5ep7k3a6u4h8kqkqzd37"},
+              {"text": "bc1qj6s4c5gv7mhjs69zkurglgdfgzvxe6p697audn88ne4j6urhqsqs7g02rg"},
+              {"text": "bc1q7yt93htjnch9l5ncrfzmqc70lu2p398k6qyg8dkllrywwr7a8xfs52pu6a"},
+              {"text": "bc1q4kv9tj0gh803zdx8xefd5qut3d52xrany03hqpmhdt27ldgq4k0sxnkqnp"},
+              {"text": "bc1q9kqug9snm9c9c997p7mr875ajg4hymgg2s06wdy7z8vfp0kcrz9q578l63"},
+              {"text": "bc1q5da52lh30pjsd5l086qxvgh0fqeytlujdtxlh6uu8lhfpmuupq5ssw0fzj"},
+              {"text": "bc1q4nkq2zcgpunz0tawq5kxdkhn0xh96jynhwph7xd7zdjswv934kuq5ma99c"},
+              {"text": "bc1qvqnnhdg36dm2srcunkg7x8zjc93wp575y036dkylxskzd64ajmaslmjzxj"},
+              {"text": "bc1qrtwkq30nyk82lgr833qsz7xcs3z5z7qwx6lutxx02ngs3ktypv9srfacr0"},
+              {"text": "bc1qa62cw0knk7rqnr7fgj8a6dlaap3406xsmus3vt70nzr35s3rpf0sgf6yem"},
+              {"text": "bc1qphjrm2qspr88457qhm0atrf9qlp2k6l6ny57wyscvkgu2rcanndsdvehep"},
+              {"text": "bc1qypne07lw3wqxuqhlhaysu3j4tr29sz77tchpaat7u8qnu5f7hthqsqv9hp"},
+              {"text": "bc1qmte6ttc3x4afph9avx68xxul59l6qx32xjrecex6jckev6z4mawsvg39wq"},
+              {"text": "bc1qe0wmyf73hjqlrt9kgf2huqvxep4sr958mztfyjch8aqkdhddr30qjyvxg8"},
+              {"text": "bc1q63c203qd8ts8x7hdf4n4hgul5z47jeec3lhawgaajuyxqakd088qs4qds4"},
+              {"text": "bc1qz0v8t36kylzdmrx6kj3ttv50mfzfthmqqcxka93xfwc5reedseksxm57ww"},
+              {"text": "bc1qk3gj706xyqrl974cvmt0yua5sc42jxm5c330cx9eq8p3t3mn892smcse5j"},
+              {"text": "bc1qkds6lneqxg9kphsekc6fkt84jsnz6tawv6j5u4futx3fk8m5nruqr8pykv"},
+              {"text": "bc1q05ak8lg3sdg889mg9tkvtymznm4ccgxteypz38nla6f3lu87yynq6p4hh0"},
+              {"text": "bc1q8serfv2sdz47nqg0xjj6jecyssd4lfugeayal4u2xacukhk5sgjszc9rya"},
+              {"text": "bc1qu8c30setkku4wwp886j9uqptkgnu4l8st579cq2j26dfuz8m4g0qlffwck"},
+              {"text": "bc1qdndt2gwrrcy7sffjrxz3akznnnvch8va7ykm4tq6xf4v740wv9nqsk4kyw"},
+              {"text": "bc1q98ewdwlu6qk48p5jwdpj359h56d38kdzaguykuc27fyecf2neygqqwjm8w"},
+              {"text": "bc1qy4vv3xxxqss6ppzrvstl08ng9n9sggdrxrhx769k2mpwv07v83ps98affh"},
+              {"text": "bc1qdau5ef3v3a4gk0q9r8s2ramu63qedldny5s84nws8tcgy8y4x79qlkqdf2"},
+              {"text": "bc1qc8dl450yuvjhywpeekunhssq86wz2gwhdqy6dxlrwn4p276z6cjq9z7qam"},
+              {"text": "bc1qkrg64s93ydgxc00gfua5de6cqys5pmt0344ydl2k5hk7mqqqmhjs38apeg"},
+              {"text": "bc1q5c6gw8trd4yy8cp33emd48nzuv5f5athu703nxuj95ut7cmnr3dsecd43f"},
+              {"text": "bc1qqxcfe9mlfq4map87j4mte3s4peegrkcdhajtv3xvua0ghsdkpmwsze2dv8"},
+              {"text": "bc1q40l2kvfvm4s73nrcxm06n094jrscszukdfqef2csj2c38rsz5vpsh0n6n4"},
+              {"text": "bc1qef2ur5kcfme9j67k6ya3nm4d9z04k6anqgfgk74hz8h8kysmpj8qxdqs6z"},
+              {"text": "bc1qrt43akfdm00e3v826wswsq6d27l7qk9q7aww7kwl6sjhjx8ydnpq0wlxu2"},
+              {"text": "bc1qgkt2zj6huu09qj3j0nwechn3h6k0y88plmy33tm0g236vldnuaaq4w79qv"},
+              {"text": "bc1qrne3neszlpv94jejjcsvxjaux5zf82q8px0hdpu0ul2wlgldax8qwjsc7q"},
+              {"text": "bc1qzj3cl48ey3t2vp6mpawf7nes5r9nmtsweugzs4jazden777n4cjscfa9r7"},
+              {"text": "bc1q7jvamxfsglj995xpjncwuf34sv6gnx7hqr08ju8tyud8t8d5q36sh7hd5g"},
+              {"text": "bc1qzauwfuqamj69kfphvsfpv2j9cflkgtn0gvc34pxgkg8y8dlzg99qmqqu25"},
+              {"text": ""}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "2129165854734700623": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:17Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2129165854734700623",
+        "id": "2129165854734700623",
+        "created_at": "Sat Dec 05 10:47:52 +0000 2026",
+        "created_timestamp": 1796467672,
+        "text": "The reward for block 30178 just moved, which is on @lopp's widely circulated list of potential Patoshi blocks.\n\nbut the block & spend both fit the pattern of this other OG miner who's been migrating coins for the last few days, and just coincidentally overlaps with a Patoshi line.\n\ntl;dr: stop panicking, Satoshi isn't back",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2129027697678664020",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2129167259595944055": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:20Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2129167259595944055",
+        "id": "2129167259595944055",
+        "created_at": "Sat Dec 05 10:53:27 +0000 2026",
+        "created_timestamp": 1796468007,
+        "text": "if you look at the original satoshiblocks nonce chart, it's obvious that block 30178 is just mislabeled.\n\nit clearly belongs to a different line that happens to intersect the unclear start of a Patoshi series at a shallow angle.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2129165854734700623",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2129168442192195789": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:04:23Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/solidintel_x/status/2129168442192195789",
+        "id": "2129168442192195789",
+        "created_at": "Sat Dec 05 10:58:09 +0000 2026",
+        "created_timestamp": 1796468289,
+        "text": "Arkham saying “this is not correct & we didn’t say that Arkham was hacked.”  \n\nExpecting further explanation about the labelling.",
+        "author": {
+          "screen_name": "solidintel_x",
+          "name": "Solid Intel 📡"
+        }
+      }
+    }
+  },
+  "2115912923432227128": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:05:44Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/TreeNewsFeed/status/2115912923432227128",
+        "id": "2115912923432227128",
+        "created_at": "Thu Oct 29 21:05:27 +0000 2026",
+        "created_timestamp": 1793307927,
+        "text": "[🌲] TETHER FREEZES $971M USDT IN LIKELY BINANCE HACK, WITH NO UPDATE FROM BINANCE STILL",
+        "author": {
+          "screen_name": "TreeNewsFeed",
+          "name": "Tree News"
+        }
+      }
+    }
+  },
+  "2115907093572297178": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:05:47Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/DeItaone/status/2115907093572297178",
+        "id": "2115907093572297178",
+        "created_at": "Thu Oct 29 20:42:17 +0000 2026",
+        "created_timestamp": 1793306537,
+        "text": "BINANCE WALLETS SEE $2.77 BILLION OUTFLOW ACROSS FIVE BLOCKCHAINS AMID DRAIN SUSPICIONS; HACK UNCONFIRMED",
+        "author": {
+          "screen_name": "DeItaone",
+          "name": "*Walter Bloomberg"
+        }
+      }
+    }
+  },
+  "2129027697678664020": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:05:50Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2129027697678664020",
+        "id": "2129027697678664020",
+        "created_at": "Sat Dec 05 01:38:53 +0000 2026",
+        "created_timestamp": 1796434733,
+        "text": "the miner has now moved up to 137 old bitcoin block rewards, for a total of 6850 BTC.\n\nbased on the mining nonce patterns, I estimate this miner has another 241 rewards left to move, worth another 12050 BTC.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128821950999154836",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128821950999154836": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:06:06Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128821950999154836",
+        "id": "2128821950999154836",
+        "created_at": "Fri Dec 04 12:01:19 +0000 2026",
+        "created_timestamp": 1796385679,
+        "text": "this OG miner is still chugging along at a steady pace with his migration from p2pk to p2wsh.\n\nhe's up to 90 block rewards totaling 4500 BTC so far, and still the only entity moving coins this old in real volume.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128671850679185645",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128671850679185645": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:14:00Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128671850679185645",
+        "id": "2128671850679185645",
+        "created_at": "Fri Dec 04 02:04:52 +0000 2026",
+        "created_timestamp": 1796349892,
+        "text": "after a break, this miner continued moving old coins today, and has now migrated 53 rewards for a total of 2650 BTC.\n\nstill from the same few mining nonce series, still not patoshi.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128455628033347948",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128455628033347948": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:14:03Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128455628033347948",
+        "id": "2128455628033347948",
+        "created_at": "Thu Dec 03 11:45:41 +0000 2026",
+        "created_timestamp": 1796298341,
+        "text": "This OG miner has moved 27 ancient Bitcoin mining rewards over the last several hours.\n\nhere's the picture so far.\n\nyou can see none of the blocks belong to the Patoshi patterns, but this miner probably still has plenty of rewards left to spend.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128386601969496280",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128386601969496280": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:14:19Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128386601969496280",
+        "id": "2128386601969496280",
+        "created_at": "Thu Dec 03 07:11:24 +0000 2026",
+        "created_timestamp": 1796281884,
+        "text": "these are still trickling out, but have widened beyond my initial estimate of ~25 unspent rewards.\n\nit's tricky to estimate which blocks this miner found, since they use unique payout pubkeys, but you can guess based on how the mining nonces are incremented.\n\nthe reward for block 29989 is from a different nonce series, so possibly a different machine or different mining run, but almost certainly the same miner.\n\ndepending how loosely you set the heuristics, there could be up to a few hundred rewards in this pattern left unspent, all of which I'd expect to see move over the next few days.\n\nbut still no overlap with satoshi/patoshi blocks.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128354433306087537",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128354433306087537": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:14:22Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128354433306087537",
+        "id": "2128354433306087537",
+        "created_at": "Thu Dec 03 05:03:34 +0000 2026",
+        "created_timestamp": 1796274214,
+        "text": "and another, from block 30102\n\nmaybe an OG miner spooked by all of the cryptography fud lately?\n\non-chain analysis suggests this miner has another ~24 old block rewards left to move.",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        },
+        "quote": {
+          "id": "2128345199772672428",
+          "author": {
+            "screen_name": "mononautical"
+          }
+        }
+      }
+    }
+  },
+  "2128345199772672428": {
+    "status": 200,
+    "fetched_at": "2026-12-27T02:14:25Z",
+    "body": {
+      "code": 200,
+      "message": "OK",
+      "tweet": {
+        "url": "https://x.com/mononautical/status/2128345199772672428",
+        "id": "2128345199772672428",
+        "created_at": "Thu Dec 03 04:26:53 +0000 2026",
+        "created_timestamp": 1796272013,
+        "text": "A 17 year old P2PK block reward from bitcoin block 30692 (!) is on the move! 👀",
+        "author": {
+          "screen_name": "mononautical",
+          "name": "mononaut"
+        }
+      }
+    }
+  }
+}

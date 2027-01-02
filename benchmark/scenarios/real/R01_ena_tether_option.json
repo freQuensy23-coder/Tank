@@ -20,6 +20,7 @@
    "http://web.archive.org/web/20261118124736/https://blockworks.com/token-transparency/filing/ethena",
    "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1m&startTime=1796734200000&limit=30",
    "https://api.coingecko.com/api/v3/coins/ethena/history?date=08-12-2026&localization=false",
+   "https://blockworks.com/token-transparency/filing/ethena",
    "https://captainaltcoin.com/binance-hack-news-ethena-transfers-24m-in-ena-during-reserve-rebuild/",
    "https://ethena.fi/api/blogs/custodian-attestations-of-assets-backing-usde-october-2",
    "https://ethena.fi/api/blogs/ethena-receives-tether-investment",

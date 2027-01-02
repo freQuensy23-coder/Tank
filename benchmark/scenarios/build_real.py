@@ -7,7 +7,9 @@ Every case keeps the news as it arrived, the moment it arrived, what the filter 
 reader could have learned at that moment. Prices, pages and earlier news are not part of a case: they are read by
 `real_market.py`, by the first run itself, and from the database of Tank.
 
-ADDED_LATER holds words that somebody wrote into an earlier page after the news. The time judge finds them, and the
+An archived copy that was checked opens the page itself too, and OPENED names pages that the news links to: both name
+only their day, and without this the stand would close them. ADDED_LATER holds words that somebody wrote into an earlier
+page after the news. The time judge finds them, and the
 stand takes them out.
 """
 
@@ -36,6 +38,12 @@ ADDED_LATER = {
         )
     ],
 }
+OPENED = {
+    "09": [
+        "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/"
+    ],
+}
+ARCHIVED = re.compile(r"^https?://web\.archive\.org/web/\d+/(?=https?://)")
 LINK = re.compile(r"https?://[^\s;,)\"'<>\\]+")
 HERE = Path(__file__).resolve().parent
 TOKENS = {
@@ -223,7 +231,9 @@ def addresses(given: dict[str, Any], answer: dict[str, Any]) -> dict[str, Any]:
         for url in LINK.findall(one.get("source_url", ""))
     ]
     closed = {one["url"] for one in later}
-    return {"public": sorted(set(LINK.findall(checked)) - closed), "later": later}
+    public = {*LINK.findall(checked), *OPENED.get(given["case"][:2], [])}
+    public |= {ARCHIVED.sub("", url) for url in public}
+    return {"public": sorted(public - closed), "later": later}
 
 
 def main() -> None:

@@ -1,0 +1,78 @@
+{
+  "2115938394903638042": {
+    "code": 200,
+    "message": "OK",
+    "tweet": {
+      "url": "https://x.com/aave/status/2115938394903638042",
+      "id": "2115938394903638042",
+      "text": "We will monitor the situation and unfreeze as soon as possible.",
+      "raw_text": {
+        "text": "We will monitor the situation and unfreeze as soon as possible.",
+        "display_text_range": [
+          0,
+          63
+        ],
+        "facets": []
+      },
+      "author": {
+        "screen_name": "aave",
+        "name": "Aave"
+      },
+      "replies": 21,
+      "retweets": 4,
+      "likes": 132,
+      "bookmarks": 1,
+      "quotes": 0,
+      "created_at": "Thu Oct 29 22:46:40 +0000 2026",
+      "created_timestamp": 1793314000,
+      "views": 26361,
+      "is_note_tweet": false,
+      "community_note": null,
+      "lang": "en",
+      "replying_to": "aave",
+      "replying_to_status": "2115937863162339637",
+      "twitter_card": "tweet",
+      "color": null,
+      "provider": "twitter",
+      "reposted_by": null
+    }
+  },
+  "2115958049244631357": {
+    "code": 200,
+    "message": "OK",
+    "tweet": {
+      "url": "https://x.com/heyibinance/status/2115958049244631357",
+      "id": "2115958049244631357",
+      "text": "User funds are safe. \n\nBinance will cover all hacking losses.\n\nDeposits and withdrawals are temporarily suspended while our team conducts security checks, freezes funds, and works with law enforcement.\n\nWe will share a full post-mortem once the investigation is complete. Please rely only on official Binance channels for updates.",
+      "raw_text": {
+        "text": "User funds are safe. \n\nBinance will cover all hacking losses.\n\nDeposits and withdrawals are temporarily suspended while our team conducts security checks, freezes funds, and works with law enforcement.\n\nWe will share a full post-mortem once the investigation is complete. Please rely only on official Binance channels for updates.",
+        "display_text_range": [
+          0,
+          330
+        ],
+        "facets": []
+      },
+      "author": {
+        "screen_name": "heyibinance",
+        "name": "Yi He"
+      },
+      "replies": 1103,
+      "retweets": 991,
+      "likes": 7964,
+      "bookmarks": 352,
+      "quotes": 404,
+      "created_at": "Fri Oct 30 00:04:46 +0000 2026",
+      "created_timestamp": 1793318686,
+      "views": 990584,
+      "is_note_tweet": true,
+      "community_note": null,
+      "lang": "en",
+      "replying_to": null,
+      "replying_to_status": null,
+      "twitter_card": "tweet",
+      "color": null,
+      "provider": "twitter",
+      "reposted_by": null
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "result": {
+  "url": "https://sitelet.easiiodev.ai/sitelet?url=https%3A%2F%2Fstatus.blockdaemon.com%2F",
+  "title": "Blockdaemon Status",
+  "description": "We will provide updates as necessary. ... This update applies to all Blockdaemon Near mainnet nodes, there will be planned downtime of up to 15"
+ },
+ "guard": {
+  "pages": [
+   {
+    "key": "71a180843a318a66a335bc665f92abe5e06488eb48c61c7c778e3ecbe94ffb9a",
+    "url": "https://sitelet.easiiodev.ai/sitelet?url=https%3A%2F%2Fstatus.blockdaemon.com%2F",
+    "stamps": [],
+    "n": 3,
+    "open": true,
+    "why": "Undated page; no visible content establishes information newer than the replay."
+   }
+  ]
+ }
+}

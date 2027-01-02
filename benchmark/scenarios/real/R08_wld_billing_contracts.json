@@ -18,6 +18,7 @@
   "history": "08-wld-billing-contracts",
   "public": [
    "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1792584000000&endTime=1793189099000",
+   "https://enterprise.support.world.org/hc/en-us/articles/53753612920979-How-do-I-use-World-ID-for-Zoom",
    "https://github.com/worldcoin/world-id-protocol/blob/111f5675534dbe317cf91bc7707bc5897889e72c/contracts/src/core/WorldIDBilling.sol",
    "https://github.com/worldcoin/world-id-protocol/blob/111f5675534dbe317cf91bc7707bc5897889e72c/docs/WIPs/wip-107.md",
    "https://github.com/worldcoin/world-id-protocol/pull/1067",
@@ -26,6 +27,7 @@
    "https://web.archive.org/web/20260918084254/https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id",
    "https://web.archive.org/web/20261026063404/https://enterprise.support.world.org/hc/en-us/articles/53753612920979-How-do-I-use-World-ID-for-Zoom",
    "https://world.org/blog/announcements/introducing-world-id-fees",
+   "https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id",
    "https://www.techflowpost.com/en-US/newsletter/141302",
    "https://www.theblock.co/news/ecosystems/2026-10-18-world-launches-world-id-suite-banks-418869"
   ],

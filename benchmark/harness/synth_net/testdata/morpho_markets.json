@@ -1,0 +1,8 @@
+{
+ "method": "POST",
+ "url": "https://blue-api.morpho.org/graphql",
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "fetched_at": "2026-12-26T21:40:30Z",
+ "body": "{\"data\": {\"markets\": {\"items\": [{\"marketId\": \"0x5eaaebc81e9e27972ab458811d1b60828e8ab51ef6620f9b3918fd7e68eecec1\", \"morphoBlue\": {\"chain\": {\"id\": 1, \"network\": \"Ethereum\"}}, \"state\": {\"supplyAssetsUsd\": 1.31671046441, \"borrowAssetsUsd\": 1.04161700412, \"borrowApy\": 0.001120395036923922, \"fee\": 0}}, {\"marketId\": \"0x5dffffc7d75dc5abfa8dbe6fad9cbdadf6680cbe1428bafe661497520c84a94c\", \"morphoBlue\": {\"chain\": {\"id\": 8453, \"network\": \"Base\"}}, \"state\": {\"supplyAssetsUsd\": 95359.1491295855, \"borrowAssetsUsd\": 86097.95872463599, \"borrowApy\": 0.02085722761001231, \"fee\": 0}}], \"pageInfo\": {\"countTotal\": 761}}}, \"extensions\": {\"complexity\": 67500, \"maximumComplexity\": 1000000, \"warnings\": [{\"type\": \"DEPRECATED_FIELD\", \"field\": \"Query.markets\", \"path\": \"markets\", \"message\": \"GraphQL API retirement\", \"replacement\": \"N/A\", \"deprecatedAt\": \"2026-11-19\", \"removalAt\": \"2027-01-31\"}]}}"
+}

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -17,24 +18,51 @@ const (
 )
 
 var (
-	besideTheText = regexp.MustCompile(`(?i)(?:^|[\s_-])(?:related|sidebar|side-bar|latest|trending|popular|recommend(?:ed|ations)?|read-?next|more-(?:news|stories|articles|from)|newsletter|ticker|marquee|most-read|price-?bar|market-?bar|breaking)(?:$|[\s_-])`)
+	besideTheText = regexp.MustCompile(`(?i)(?:^|[\s_-])(?:related|sidebar|side-bar|latest|trending|popular|recommend(?:ed|ations)?|read-?next|more-(?:news|stories|articles|from)|newsletter|ticker|marquee|most-read|price-?bar|market-?bar|breaking|linkback)(?:$|[\s_-])`)
 	sinceRelease  = regexp.MustCompile(`(?i)^\d+ commits? to .{0,80} since this (?:release|tag)`)
 	blocks        = []string{"li", "article", "a", "tr", "section", "div", "p"}
+	listOfToday   = regexp.MustCompile(`(?i)^(?:you (?:may|might) also like|also from this source|(?:more|latest|related|recent|featured) (?:[\w’'&]+ ){0,3}(?:news|newsflashes|articles|stories|posts|releases)|more (?:releases )?from (?:the|this) (?:author|source)|read next|recommended(?: for you)?)\W*$`)
+	partOfPost    = regexp.MustCompile(`(?:^|\s)(?:quote|onebox)(?:\s|$)`)
+	momentWritten = regexp.MustCompile(`20\d\d-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)?)?`)
 )
 
-// withoutNewer takes out of a page what a site shows beside the text: menus, tickers and lists of the newest stories.
-// An old article comes from the real internet of today, and these parts come with the news and prices of today.
+type sight struct {
+	now, today time.Time
+	whole      int
+	dayFirst   bool
+}
+
+func (s sight) newer(at time.Time) bool { return at.After(s.now) && !at.After(endOfDay(s.today)) }
+
+func (s sight) namesNewer(text string) bool {
+	return s.namesNewerMoment(text) || s.namesYear(text) && slices.ContainsFunc(daysWrittenAs(text, s.dayFirst), func(day time.Time) bool {
+		return day.After(endOfDay(s.now)) && s.newer(day)
+	})
+}
+
+func (s sight) namesNewerMoment(text string) bool {
+	return s.namesYear(text) && slices.ContainsFunc(momentWritten.FindAllString(text, -1), func(found string) bool {
+		at, ok := parseMoment(found)
+		return ok && s.newer(at)
+	})
+}
+
 func withoutNewer(body []byte, now, today time.Time) []byte {
-	root, err := html.Parse(bytes.NewReader(body))
+	root, err := html.ParseWithOptions(bytes.NewReader(body), html.ParseOptionEnableScripting(false))
 	if err != nil {
 		return body
 	}
-	whole := len(textOf(root))
-	var out []*html.Node
+	text := textOf(root)
+	seen := sight{now: now, today: today, whole: len(text), dayFirst: dayThenMonth.MatchString(text)}
+	var out, scripts []*html.Node
 	var walk func(*html.Node)
 	walk = func(node *html.Node) {
 		for child := node.FirstChild; child != nil; child = child.NextSibling {
-			if child.Type == html.ElementNode && beside(child, whole, now, today) {
+			if child.Type == html.ElementNode && child.Data == "script" {
+				scripts = append(scripts, child)
+				continue
+			}
+			if child.Type == html.ElementNode && seen.beside(child) {
 				out = append(out, child)
 				continue
 			}
@@ -42,6 +70,9 @@ func withoutNewer(body []byte, now, today time.Time) []byte {
 		}
 	}
 	walk(root)
+	if slices.ContainsFunc(scripts, seen.tellsLater) {
+		out = append(out, scripts...)
+	}
 	if len(out) == 0 {
 		return body
 	}
@@ -55,39 +86,128 @@ func withoutNewer(body []byte, now, today time.Time) []byte {
 	return kept.Bytes()
 }
 
-func beside(node *html.Node, whole int, now, today time.Time) bool {
-	switch node.Data {
-	case "aside", "nav", "footer":
-		return !holdsTheText(node, whole)
-	case "header":
-		return !holdsTheText(node, whole) && find(node, "h1") == nil
+func (s sight) namesYear(text string) bool {
+	for year := s.now.Year(); year <= s.today.Year(); year++ {
+		if strings.Contains(text, strconv.Itoa(year)) {
+			return true
+		}
 	}
-	if slices.Contains([]string{"body", "main", "html", "head", "script", "style"}, node.Data) {
+	return false
+}
+
+func (s sight) tellsLater(script *html.Node) bool {
+	return script.FirstChild != nil && s.namesNewerMoment(script.FirstChild.Data)
+}
+
+func (s sight) beside(node *html.Node) bool {
+	if node.Data == "aside" && partOfPost.MatchString(attribute(node, "class")) {
 		return false
 	}
-	if besideTheText.MatchString(attribute(node, "class")+" "+attribute(node, "id")+" "+attribute(node, "data-testid")) && !holdsTheText(node, whole) {
+	switch node.Data {
+	case "aside", "nav", "footer":
+		return !holdsTheText(node, s.whole)
+	case "header":
+		return !holdsTheText(node, s.whole) && find(node, "h1") == nil
+	}
+	if slices.Contains([]string{"body", "main", "html", "head", "style"}, node.Data) {
+		return false
+	}
+	if besideTheText.MatchString(attribute(node, "class")+" "+attribute(node, "id")+" "+attribute(node, "data-testid")) && !holdsTheText(node, s.whole) {
+		return true
+	}
+	if underHeadingOfToday(node) && !holdsTheText(node, s.whole) {
 		return true
 	}
 	if !slices.Contains(blocks, node.Data) {
 		return false
 	}
+	at, stamped := time.Time{}, false
+	if stamp := find(node, "time"); stamp != nil {
+		at, stamped = parseMoment(attribute(stamp, "datetime"))
+	}
+	if stamped && s.newer(at) && entryOfList(node) && !s.holdsEarlier(node) {
+		return true
+	}
 	text := textOf(node)
 	if len(text) < smallBlock && sinceRelease.MatchString(text) {
 		return true
 	}
-	if posts := postsLinked(node); len(text) < oneReply && len(posts) > 0 && posts[0].After(now) {
+	if posts := postsLinked(node); len(text) < oneReply && len(posts) > 0 && posts[0].After(s.now) {
 		return true
 	}
-	if len(text) > smallBlock || float64(len(text)) > mainShare*float64(whole) {
+	if len(text) > smallBlock || holdsTheText(node, s.whole) {
 		return false
 	}
-	newer := func(at time.Time) bool { return at.After(now) && !at.After(endOfDay(today)) }
-	if stamp := find(node, "time"); stamp != nil {
-		if at, ok := parseMoment(attribute(stamp, "datetime")); ok && newer(at) {
+	if stamped {
+		return s.newer(at)
+	}
+	return s.namesNewer(text)
+}
+
+func (s sight) holdsEarlier(node *html.Node) bool {
+	if node.Type == html.ElementNode && node.Data == "time" {
+		at, ok := parseMoment(attribute(node, "datetime"))
+		return ok && !s.newer(at)
+	}
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		if s.holdsEarlier(child) {
 			return true
 		}
 	}
-	return slices.ContainsFunc(daysWritten(text), newer)
+	return false
+}
+
+func entryOfList(node *html.Node) bool {
+	like := func(other *html.Node) bool {
+		return other != nil && other.Data == node.Data && attribute(other, "class") == attribute(node, "class") && find(other, "time") != nil
+	}
+	for other := node.PrevSibling; other != nil; other = other.PrevSibling {
+		if like(other) {
+			return true
+		}
+	}
+	for other := node.NextSibling; other != nil; other = other.NextSibling {
+		if like(other) {
+			return true
+		}
+	}
+	return false
+}
+
+func underHeadingOfToday(node *html.Node) bool {
+	if !listOfToday.MatchString(firstWords(node)) {
+		before := node.PrevSibling
+		for before != nil && textOf(before) == "" {
+			before = before.PrevSibling
+		}
+		if before == nil || !listOfToday.MatchString(textOf(before)) {
+			return false
+		}
+	}
+	return links(node) >= 2
+}
+
+func links(node *html.Node) int {
+	count := 0
+	if node.Type == html.ElementNode && node.Data == "a" {
+		count++
+	}
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		count += links(child)
+	}
+	return count
+}
+
+func firstWords(node *html.Node) string {
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		if child.Type == html.TextNode && strings.TrimSpace(child.Data) != "" {
+			return textOf(node)
+		}
+		if child.Type == html.ElementNode && textOf(child) != "" {
+			return firstWords(child)
+		}
+	}
+	return ""
 }
 
 func holdsTheText(node *html.Node, whole int) bool {
@@ -119,7 +239,7 @@ func textOf(node *html.Node) string {
 	var parts []string
 	var walk func(*html.Node)
 	walk = func(node *html.Node) {
-		if node.Type == html.ElementNode && (node.Data == "script" || node.Data == "style" || node.Data == "noscript") {
+		if node.Type == html.ElementNode && (node.Data == "script" || node.Data == "style") {
 			return
 		}
 		if node.Type == html.TextNode {

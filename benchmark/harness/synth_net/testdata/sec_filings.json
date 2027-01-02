@@ -1,0 +1,8 @@
+{
+ "method": "GET",
+ "url": "https://data.sec.gov/submissions/CIK0001571949.json",
+ "status": 200,
+ "content_type": "application/json",
+ "fetched_at": "2026-12-25T19:23:33Z",
+ "body": "{\"cik\": \"0001571949\", \"name\": \"Intercontinental Exchange, Inc.\", \"tickers\": [\"ICE\"], \"filings\": {\"recent\": {\"accessionNumber\": [\"0001571949-26-000015\", \"0001104659-26-119880\", \"0001193125-26-393127\", \"0001965301-26-000138\"], \"filingDate\": [\"2026-10-29\", \"2026-10-29\", \"2026-09-16\", \"2026-09-09\"], \"reportDate\": [\"2026-09-30\", \"2026-10-29\", \"2026-09-14\", \"\"], \"acceptanceDateTime\": [\"2026-10-29T12:26:53.000Z\", \"2026-10-29T11:30:27.000Z\", \"2026-09-16T20:30:09.000Z\", \"2026-09-09T20:52:19.000Z\"], \"act\": [\"34\", \"34\", \"\", \"33\"], \"form\": [\"10-Q\", \"8-K\", \"4\", \"144\"], \"fileNumber\": [\"001-36198\", \"001-36198\", \"\", \"001-36198\"], \"filmNumber\": [\"261497706\", \"261497505\", \"\", \"261368733\"], \"items\": [\"\", \"2.02,9.01\", \"\", \"\"], \"core_type\": [\"XBRL\", \"XBRL\", \"4\", \"144\"], \"size\": [16748193, 518266, 6703, 6346], \"isXBRL\": [1, 1, 0, 0], \"isInlineXBRL\": [1, 1, 0, 0], \"isXBRLNumeric\": [1, 0, 0, 0], \"primaryDocument\": [\"ice-20260930.htm\", \"tm2628301d1_8k.htm\", \"xslF345X06/ownership.xml\", \"xsl144X01/primary_doc.xml\"], \"primaryDocDescription\": [\"10-Q\", \"FORM 8-K\", \"4\", \"\"]}, \"files\": [{\"name\": \"CIK0001571949-submissions-001.json\", \"filingCount\": 827, \"filingFrom\": \"2013-03-20\", \"filingTo\": \"2020-05-19\"}]}}"
+}

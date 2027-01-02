@@ -195,21 +195,24 @@ var (
 		regexp.MustCompile(`(?is)<meta[^>]+(?:property|name)=["'](?:article:modified_time|og:updated_time)["'][^>]+content=["']([^"']+)["']`),
 		regexp.MustCompile(`(?i)\\?"(?:dateModified|updated_at|updatedAt)\\?"\s*:\s*\\?"([^"\\]+)`),
 	}
+	releasedAt    = regexp.MustCompile(`"publishDate":(\d{13})\b`)
 	dateInAddress = regexp.MustCompile(`(20\d\d)[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\d|3[01])`)
 	hourKnown     = regexp.MustCompile(`\d{1,2}:\d\d`)
 	midnight      = regexp.MustCompile(`[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?$`)
-	writtenDays   = regexp.MustCompile(`\b(\d{1,2}) (` + months + `)\.?,? (20\d\d)\b|\b(` + months + `)\.? (\d{1,2}),? (20\d\d)\b|\b(\d{1,2})/(\d{1,2})/(20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b`)
+	writtenDays   = regexp.MustCompile(`\b(\d{1,2}) (` + months + `)\.?,? (20\d\d)\b|\b(` + months + `)\.? (\d{1,2})(?: ?[-–] ?\d{1,2})?,? (20\d\d)\b|\b(\d{1,2})[/.](\d{1,2})[/.](20\d\d)\b|\b(20\d\d)[-.](\d\d)[-.](\d\d)\b`)
+	dayThenMonth  = regexp.MustCompile(`\b(?:1[3-9]|2\d|3[01])\.\d{1,2}\.20\d\d\b`)
 	notText       = regexp.MustCompile(`(?is)<script[^>]*>.*?</script>|<style[^>]*>.*?</style>|<[^>]+>`)
 	timeShapes    = []string{
 		time.RFC3339Nano, "2006-01-02T15:04:05.000Z07:00", "2006-01-02T15:04:05Z0700", "2006-01-02T15:04:05", "2006-01-02 15:04:05",
 		"2006-01-02T15:04Z07:00", "2006-01-02", "January 2, 2006", "Jan 2, 2006", time.RFC1123, time.RFC1123Z,
 	}
-	mirrorsOfX = regexp.MustCompile(`(?i)^(?:www\.|mobile\.)?(?:x|twitter|nitter|xitter|xcancel|teapawt?|twiscan|twstalker|sotwe)\.`)
+	mirrorsOfX = regexp.MustCompile(`(?i)^(?:www\.|mobile\.)?(?:x|twitter|(?:api\.)?fxtwitter|nitter|xitter|xcancel|teapawt?|twiscan|twstalker|sotwe)\.`)
 	ofToday    = []*regexp.Regexp{
 		regexp.MustCompile(`(?i)^(?:www\.)?coingecko\.com/(?:[a-z-]+/)?coins/`),
 		regexp.MustCompile(`(?i)^(?:www\.)?coinmarketcap\.com/(?:[a-z-]+/)?currencies/`),
 		regexp.MustCompile(`(?i)^(?:www\.)?(?:defillama|dexscreener|geckoterminal|tradingview|coinglass|cryptorank|coinlore|holderscan)\.(?:com|io)/`),
 		regexp.MustCompile(`(?i)^[a-z0-9.-]*(?:scan|snowtrace|solana\.fm|blockscout)\.?[a-z.]*/(?:token|address|account|accounts|holders)`),
+		regexp.MustCompile(`(?i)(?:^|https?(?:://|%3A%2F%2F))status\.[a-z0-9.-]+(?:/|%2F)?(?:history)?$`),
 	}
 )
 
@@ -259,6 +262,10 @@ func markedMoment(marks []*regexp.Regexp, head []byte) (time.Time, bool) {
 }
 
 func daysWritten(text string) []time.Time {
+	return daysWrittenAs(text, dayThenMonth.MatchString(text))
+}
+
+func daysWrittenAs(text string, dayFirst bool) []time.Time {
 	var days []time.Time
 	for _, found := range writtenDays.FindAllStringSubmatch(text, -1) {
 		var at time.Time
@@ -268,6 +275,8 @@ func daysWritten(text string) []time.Time {
 			at, err = time.Parse("2 Jan 2006", fmt.Sprintf("%s %s %s", found[1], found[2][:3], found[3]))
 		case found[4] != "":
 			at, err = time.Parse("2 Jan 2006", fmt.Sprintf("%s %s %s", found[5], found[4][:3], found[6]))
+		case found[7] != "" && dayFirst && strings.Contains(found[0], "."):
+			at, err = time.Parse("2/1/2006", fmt.Sprintf("%s/%s/%s", found[7], found[8], found[9]))
 		case found[7] != "":
 			at, err = time.Parse("1/2/2006", fmt.Sprintf("%s/%s/%s", found[7], found[8], found[9]))
 		default:
@@ -346,6 +355,9 @@ func (l *LiveWorld) secret(target, contentType string, body []byte, now, today t
 			return "known to be later"
 		}
 	}
+	if string(body) == xShell {
+		return ""
+	}
 	plain := target
 	if decoded, err := url.QueryUnescape(target); err == nil {
 		plain = decoded
@@ -367,6 +379,11 @@ func (l *LiveWorld) secret(target, contentType string, body []byte, now, today t
 		return "shows only the present"
 	}
 	head := headOf(target, body)
+	if found := releasedAt.FindSubmatch(head); found != nil && living(target) {
+		if at, ok := stamp(string(found[1])); ok && at.After(now) {
+			return "a home page of a later day"
+		}
+	}
 	if at, ok := markedMoment(publishedMarks, head); ok {
 		if at.After(now) {
 			return "published later, or on the same day at an unknown hour"
@@ -500,6 +517,8 @@ func bornLater(value any, now time.Time) bool {
 
 var nameOfTime = regexp.MustCompile(`(?i)time|date|day|stamp|^ts?$|(?:^|_)at$|[a-z]At$|updated|created|published|expir|start|end$|block`)
 
+var besideTheData = []string{"extensions", "warnings", "errors"}
+
 // dated says that a document carries at least one time, so that its future can be recognised. A large sum looks like a
 // number of seconds, so a bare number counts only under the name of a time or as the first one in the rows of a series.
 func dated(value any) bool {
@@ -521,6 +540,9 @@ func dated(value any) bool {
 		return slices.ContainsFunc(given, dated)
 	case map[string]any:
 		for name, one := range given {
+			if slices.Contains(besideTheData, name) {
+				continue
+			}
 			if _, ok := stamp(one); ok && nameOfTime.MatchString(name) || dated(one) {
 				return true
 			}
@@ -534,8 +556,11 @@ var undatedIsFine = []string{
 	"publish.x.com", "defillama-datasets.llama.fi",
 }
 
-// withoutFuture removes the entries of series that lie after a moment.
-func withoutFuture(value any, limit time.Time) any {
+func withoutFuture(value any, limit, today time.Time) any {
+	return asOfMoment(value, limit, today, false)
+}
+
+func asOfMoment(value any, limit, today time.Time, touched bool) any {
 	switch given := value.(type) {
 	case []any:
 		kept := make([]any, 0, len(given))
@@ -543,22 +568,112 @@ func withoutFuture(value any, limit time.Time) any {
 			if at, ok := stampOf(one); ok && at.After(limit) {
 				continue
 			}
-			kept = append(kept, withoutFuture(one, limit))
+			if entry, ok := one.(map[string]any); ok {
+				if earlier, later := timesOf(entry, limit, today); later && !earlier {
+					continue
+				}
+			}
+			kept = append(kept, asOfMoment(one, limit, today, touched))
 		}
 		return kept
 	case map[string]any:
+		cutLaterRows(given, limit, today)
+		earlier, later := timesOf(given, limit, today)
+		touched = later || touched && !earlier
 		for name, one := range given {
-			given[name] = withoutFuture(one, limit)
+			if touched && ofLaterState(name, one, limit, today) {
+				delete(given, name)
+				continue
+			}
+			given[name] = asOfMoment(one, limit, today, touched)
 		}
-		for _, name := range []string{"confirmations", "depth", "unconfirmed_count"} {
+		for _, name := range []string{"confirmations", "depth", "unconfirmed_count", "link_counts"} {
 			delete(given, name)
 		}
 	case string:
-		if len(given) < smallBlock && slices.ContainsFunc(daysWritten(given), func(day time.Time) bool { return day.After(endOfDay(limit)) && !day.After(endOfDay(time.Now())) }) {
+		if len(given) < smallBlock && slices.ContainsFunc(daysWritten(given), func(day time.Time) bool { return day.After(endOfDay(limit)) && !day.After(endOfDay(today)) }) {
 			return ""
 		}
 	}
 	return value
+}
+
+var (
+	planned  = regexp.MustCompile(`(?i:^(?:start|end|expir|deadline|effective|until|matur|unlock|remov|next|period|report_?date)|_(?:start|end)s?(?:_|$))|[a-z](?:Start|End)s?(?:[A-Z]|$)`)
+	nameless = regexp.MustCompile(`(?i:^(?:id|number|decimals|post_number)$|_ids?$)|[a-z]Ids?$`)
+	ofState  = regexp.MustCompile(`(?i)^(?:last_|state$|status$|closed|merged)`)
+)
+
+func timeNamed(name string, value any) (time.Time, bool) {
+	if !nameOfTime.MatchString(name) || planned.MatchString(name) {
+		return time.Time{}, false
+	}
+	return stamp(value)
+}
+
+func timesOf(entry map[string]any, limit, today time.Time) (earlier, later bool) {
+	for name, one := range entry {
+		if at, ok := timeNamed(name, one); ok {
+			earlier = earlier || !at.After(limit)
+			later = later || at.After(limit) && !at.After(endOfDay(today))
+		}
+	}
+	return earlier, later
+}
+
+func ofLaterState(name string, value any, limit, today time.Time) bool {
+	if at, ok := timeNamed(name, value); ok {
+		return at.After(limit) && !at.After(endOfDay(today))
+	}
+	if nameless.MatchString(name) || planned.MatchString(name) {
+		return false
+	}
+	switch given := value.(type) {
+	case json.Number, bool:
+		return true
+	case string:
+		_, err := strconv.ParseFloat(given, 64)
+		return err == nil || ofState.MatchString(name)
+	}
+	return false
+}
+
+func cutLaterRows(table map[string]any, limit, today time.Time) {
+	for name, one := range table {
+		column, _ := one.([]any)
+		later := make([]bool, len(column))
+		for i, cell := range column {
+			at, ok := timeNamed(name, cell)
+			later[i] = ok && at.After(limit) && !at.After(endOfDay(today))
+		}
+		if slices.Contains(later, true) {
+			withoutRows(table, later)
+		}
+	}
+}
+
+func withoutRows(value any, later []bool) {
+	switch given := value.(type) {
+	case []any:
+		for _, one := range given {
+			withoutRows(one, later)
+		}
+	case map[string]any:
+		for name, one := range given {
+			column, ok := one.([]any)
+			if !ok || len(column) != len(later) {
+				withoutRows(one, later)
+				continue
+			}
+			kept := make([]any, 0, len(column))
+			for i, cell := range column {
+				if !later[i] {
+					kept = append(kept, cell)
+				}
+			}
+			given[name] = kept
+		}
+	}
 }
 
 func number(value any) float64 {
@@ -743,16 +858,23 @@ func (s *Server) serveLive(w http.ResponseWriter, req *http.Request, host string
 	if !s.fileOfTheDay(address, now) {
 		return refuse("live_not_yet", http.StatusNotFound, "Not Found")
 	}
-	page, content, kept := s.live.get(req.Method, address.String(), req.Header, body)
+	page, content, kept := xRecording(address, now)
+	if !kept {
+		page, content, kept = s.live.get(req.Method, address.String(), req.Header, body)
+	}
 	if page.Failure != "" {
 		return refuse("live_failed", http.StatusBadGateway, "Bad Gateway")
 	}
 	content = s.spec.Live.withoutWords(address.String(), threadAsOf(content, now))
 	whole := content
-	if strings.Contains(page.ContentType, "html") {
-		content = withoutNewer(content, now, time.Now().UTC())
+	today, ok := parseMoment(page.FetchedAt)
+	if !ok {
+		today = time.Now().UTC()
 	}
-	why := s.spec.Live.secret(address.String(), page.ContentType, whole, now, time.Now().UTC())
+	if strings.Contains(page.ContentType, "html") {
+		content = withoutNewer(content, now, today)
+	}
+	why := s.spec.Live.secret(address.String(), page.ContentType, whole, now, today)
 	if why == "" && s.spec.Live.doubtful(address.String(), page, whole, now) {
 		why = s.live.guard.secrets([]guardPage{digest(address.String(), page.ContentType, whole)}, now, time.Now().Add(guardPatience))[0]
 	}
@@ -760,8 +882,14 @@ func (s *Server) serveLive(w http.ResponseWriter, req *http.Request, host string
 		_, _, code := refuse("live_not_yet", http.StatusNotFound, "Not Found")
 		return "live_not_yet", why, code
 	}
-	if strings.Contains(page.ContentType, "json") && !strings.Contains(address.Path, "emission") && !strings.Contains(address.Path, "unlock") {
-		if value, ok := readJSON(content); ok {
+	schedule := strings.HasSuffix(host, "llama.fi") && (strings.Contains(address.Path, "emission") || strings.Contains(address.Path, "unlock"))
+	reader := xSite(address) == "api.fxtwitter.com" && page.Status == http.StatusOK
+	if reader || strings.Contains(page.ContentType, "json") && !schedule {
+		value, ok := readJSON(content)
+		if reader && !readerPostAsOf(value, address.Path, now) {
+			return refuse("live_not_yet", http.StatusNotFound, "Not Found")
+		}
+		if ok {
 			undated := !dated(value) && !slices.Contains(undatedIsFine, host)
 			if page.Status == http.StatusOK && (undated || describesLater(value, now) || bornLater(value, now)) {
 				return refuse("live_present_only", http.StatusForbidden, "Access denied")
@@ -770,14 +898,14 @@ func (s *Server) serveLive(w http.ResponseWriter, req *http.Request, host string
 			if strings.HasSuffix(host, "llama.fi") {
 				limit = now.Truncate(24 * time.Hour).Add(-time.Second)
 			}
-			value = withoutFuture(value, limit)
+			value = withoutFuture(value, limit, today)
 			document, _ := value.(map[string]any)
 			if strings.HasSuffix(host, "llama.fi") && document != nil {
 				totalsAgain(document)
 				lastLocked(document)
 			}
 			if document["post_stream"] != nil {
-				for _, name := range []string{"details", "suggested_topics", "related_topics"} {
+				for _, name := range []string{"details", "suggested_topics", "related_topics", "timeline_lookup"} {
 					delete(document, name)
 				}
 			}
@@ -810,6 +938,8 @@ type searchResult struct {
 	Title       string `json:"title"`
 	Description string `json:"description"`
 }
+
+var xPhotoSuffix = regexp.MustCompile(`/photo/\d+/?$`)
 
 // searchLive passes a query to the search desk of the runner through a file and leaves out what was published later.
 func (s *Server) searchLive(w http.ResponseWriter, query string, limit int) (status, hits int) {
@@ -858,6 +988,11 @@ func (s *Server) publicAlready(results []searchResult, limit int, deadline time.
 	var group sync.WaitGroup
 	slots := make(chan struct{}, 10)
 	for i, one := range results {
+		if address, err := url.Parse(one.URL); err == nil && xSite(address) != "" {
+			if !xArticle.MatchString(address.Path) && !xStatus.MatchString(xPhotoSuffix.ReplaceAllString(address.Path, "")) {
+				continue
+			}
+		}
 		if _, ok := postedAt(one.URL); ok {
 			open[i] = s.spec.Live.secret(one.URL, "", nil, now, today) == ""
 			continue

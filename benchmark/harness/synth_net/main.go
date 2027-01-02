@@ -1158,6 +1158,10 @@ func (s *Server) handleFirecrawl(w http.ResponseWriter, req *http.Request, raw [
 		limit = 10
 	}
 	if s.spec.Live != nil {
+		if path.Base(req.URL.Path) != "search" {
+			http.Error(w, `{"success":false,"error":"Unauthorized: Invalid token"}`, http.StatusUnauthorized)
+			return http.StatusUnauthorized, "", 0
+		}
 		status, hits := s.searchLive(w, query, limit)
 		return status, query, hits
 	}
@@ -1665,7 +1669,7 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 		}
 	}
 	// Check if URL is a visible X post status page
-	if hostClean == "x.com" || hostClean == "twitter.com" {
+	if s.spec.Live == nil && (hostClean == "x.com" || hostClean == "twitter.com") {
 		for _, xp := range s.spec.XPosts {
 			if !s.visible(xp.Phase, 0) {
 				continue

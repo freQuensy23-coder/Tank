@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -118,11 +119,28 @@ def ask(request: str, model: str = MODEL, effort: str = "low") -> list[dict[str,
     return found
 
 
+def ask_signed_in(request: str, model: str = MODEL, effort: str = "low") -> list[dict[str, Any]]:
+    """Ask the signed-in Codex, without tools and without the internet."""
+    with tempfile.TemporaryDirectory(prefix="time-guard-") as folder:
+        schema, answer = Path(folder) / "schema.json", Path(folder) / "answer.json"
+        schema.write_text(json.dumps(SCHEMA), encoding="utf-8")
+        command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check"]
+        command += ["--sandbox", "read-only", "--color", "never", "--model", model, "--cd", folder]
+        command += ["--output-schema", str(schema), "-o", str(answer)]
+        command += ["-c", f'model_reasoning_effort="{effort}"', "-c", 'web_search="disabled"', "-"]
+        done = subprocess.run(command, input=request, capture_output=True, text=True, timeout=120)
+        if done.returncode or not answer.exists():
+            raise RuntimeError(done.stderr.strip()[-300:] or "codex gave no answer")
+        found: list[dict[str, Any]] = json.loads(answer.read_text(encoding="utf-8"))["pages"]
+        return found
+
+
 class TimeGuard(threading.Thread):
     """Watch a recording for pages the stand is not sure about."""
 
-    def __init__(self, recording: Path, case: dict[str, Any], workers: int = 4) -> None:
+    def __init__(self, recording: Path, case: dict[str, Any], own_login: bool = False, workers: int = 4) -> None:
         super().__init__(daemon=True)
+        self.ask = ask_signed_in if own_login else ask
         self.folder = recording / "guard"
         self.folder.mkdir(parents=True, exist_ok=True)
         self.folder.chmod(0o777)
@@ -136,7 +154,7 @@ class TimeGuard(threading.Thread):
         asked = json.loads(waiting.read_text(encoding="utf-8"))
         started = time.monotonic()
         try:
-            verdicts = ask(question(self.world, asked["present"], asked["pages"]))
+            verdicts = self.ask(question(self.world, asked["present"], asked["pages"]))
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
             print(f"[time guard] {asked['pages'][0]['url'][:80]}: {error}", flush=True)
         else:

@@ -1,4 +1,4 @@
-"""Answer the searches of a replayed case with web_search via local Codex proxy (dima account).
+"""Answer the searches of a replayed case with the web search of Codex: the signed-in one or the local proxy.
 
 The fake internet writes a question to `<recording>/search/<key>.ask`. The desk asks once, keeps the raw list of
 the search engine in `<key>.json`, and never asks the same question again.
@@ -7,6 +7,8 @@ the search engine in `<key>.json`, and never asks the same question again.
 import json
 import os
 import re
+import subprocess
+import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,6 +21,7 @@ TASK = """Run this web search exactly as written:
 Open no pages and run no other search. Then answer with the single word done."""
 GATEWAY = os.environ.get("TANK_BENCH_GATEWAY_URL", "http://127.0.0.1:18899/acc/dek/v1/responses")
 MODEL = "gpt-6.3-astra"
+OWN_LOGIN_MODEL = "gpt-6.1-sol"
 
 
 def _api_key() -> str:
@@ -45,10 +48,32 @@ def clean(address: str) -> str:
     return address + ("?" + "&".join(kept) if kept else "")
 
 
-def search(query: str, before: str) -> list[dict[str, str]]:
+def results_of(events: str) -> list[dict[str, str]]:
+    """Take the list of the search engine itself out of the log of `codex exec`, not the words of the model."""
+    found: dict[str, dict[str, str]] = {}
+    for line in events.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        item: dict[str, Any] = event.get("item") or {}
+        if event.get("type") != "item.completed" or item.get("type") != "web_search":
+            continue
+        if (item.get("action") or {}).get("type") != "search":
+            continue
+        for one in item.get("results") or []:
+            address = clean(one.get("url") or "")
+            if address.startswith("http") and address not in found:
+                words = " ".join((one.get("snippet") or "").split())
+                found[address] = {"url": address, "title": one.get("title") or "", "description": words[:420]}
+    return list(found.values())
+
+
+def search(query: str, before: str, own_login: bool = False) -> list[dict[str, str]]:
     """Search twice side by side, once with the day of the case as the limit, and join both lists."""
     with ThreadPoolExecutor(2) as pool:
-        lists = list(pool.map(search_once, (f"{query} before:{before[:10]}", query)))
+        once = search_signed_in if own_login else search_once
+        lists = list(pool.map(once, (f"{query} before:{before[:10]}", query)))
     return list({one["url"]: one for part in lists for one in part}.values())
 
 
@@ -96,11 +121,22 @@ def search_once(query: str) -> list[dict[str, str]]:
     return list(found.values())
 
 
+def search_signed_in(query: str) -> list[dict[str, str]]:
+    """Ask the search engine one question through the signed-in Codex."""
+    with tempfile.TemporaryDirectory(prefix="search-desk-") as folder:
+        command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check"]
+        command += ["--sandbox", "read-only", "--color", "never", "--model", OWN_LOGIN_MODEL, "--cd", folder, "--json"]
+        command += ["-c", 'model_reasoning_effort="low"', "-c", 'web_search="live"', "-"]
+        done = subprocess.run(command, input=TASK.format(query=query), capture_output=True, text=True, timeout=150)
+    return results_of(done.stdout)
+
+
 class SearchDesk(threading.Thread):
     """Watch a recording for questions and answer them."""
 
-    def __init__(self, recording: Path, workers: int = 3) -> None:
+    def __init__(self, recording: Path, own_login: bool = False, workers: int = 3) -> None:
         super().__init__(daemon=True)
+        self.own_login = own_login
         self.folder = recording / "search"
         self.folder.mkdir(parents=True, exist_ok=True)
         self.folder.chmod(0o777)
@@ -112,7 +148,7 @@ class SearchDesk(threading.Thread):
         """Answer one question; a failed one may be asked again."""
         asked = json.loads(question.read_text(encoding="utf-8"))
         try:
-            found = search(asked["query"], asked["before"])
+            found = search(asked["query"], asked["before"], self.own_login)
         except Exception as error:
             print(f"[search desk] {asked['query'][:80]}: {error}", flush=True)
             found = []
