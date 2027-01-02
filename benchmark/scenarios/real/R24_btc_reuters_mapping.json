@@ -1,0 +1,135 @@
+{
+ "scenario_id": "R24_btc_reuters_mapping",
+ "name": "Mapping the Market: Bitcoin on the verge of bigger losses - Reuters",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A forecast of Reuters, \"on the verge of bigger losses\": an opinion about the price.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "bitcoin"
+ ],
+ "live": {
+  "cutoff": "2026-12-14T11:21:56Z",
+  "relevance": 0.9996200155140813,
+  "history": "24-btc-reuters-mapping",
+  "public": [
+   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkVyTnZobzdPb0FPMmVfbUpRaTA4dTJBaWFOUVlheWR2QUxRN0M3UE5pN2t6UXVySFROYl8tRk50UmtJQ0RSSmhoa0pHbWJOdUhDQXZ2ZnVkVTFmR3RiOV9NbHk5S3NkYXMtWTRXcjc2cGd2YmhEQjF2M0t0RDZUOUNoX015MEpkaF9j?oc=5"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/WuBlockchain/status/2132457160059801936",
+    "at": "2026-12-14T12:46:20.753+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2132461992040599924",
+    "at": "2026-12-14T13:05:32.787+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132",
+    "at": "2026-12-14T13:08:05+00:00"
+   },
+   {
+    "url": "https://x.com/EleanorTerrett/status/2132470160200175743",
+    "at": "2026-12-14T13:38:00.228+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2132470343554216115",
+    "at": "2026-12-14T13:38:43.943+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2132471981274747378",
+    "at": "2026-12-14T13:45:14.406+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/10/bitcoin-has-bounced-from-its-lows-but-history-suggests-the-recovery-could-take-months",
+    "at": "2026-12-14T15:09:46+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241",
+    "at": "2026-12-14T15:16:32+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S32",
+   "feed_host": "news.google.com",
+   "feed_path": "/rss/search",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-news.google.com",
+   "title": "news.google.com",
+   "url": "https://news.google.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S32",
+   "feed_host": "news.google.com",
+   "feed_path": "/rss/search",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkVyTnZobzdPb0FPMmVfbUpRaTA4dTJBaWFOUVlheWR2QUxRN0M3UE5pN2t6UXVySFROYl8tRk50UmtJQ0RSSmhoa0pHbWJOdUhDQXZ2ZnVkVTFmR3RiOV9NbHk5S3NkYXMtWTRXcjc2cGd2YmhEQjF2M0t0RDZUOUNoX015MEpkaF9j?oc=5",
+   "title": "Mapping the Market: Bitcoin on the verge of bigger losses - Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkVyTnZobzdPb0FPMmVfbUpRaTA4dTJBaWFOUVlheWR2QUxRN0M3UE5pN2t6UXVySFROYl8tRk50UmtJQ0RSSmhoa0pHbWJOdUhDQXZ2ZnVkVTFmR3RiOV9NbHk5S3NkYXMtWTRXcjc2cGd2YmhEQjF2M0t0RDZUOUNoX015MEpkaF9j?oc=5",
+   "summary": "Mapping the Market: Bitcoin on the verge of bigger losses Reuters",
+   "body_text": "Mapping the Market: Bitcoin on the verge of bigger losses Reuters",
+   "published_at": "2026-12-14T11:05:49+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "eCash Inventor David Chaum Launches No-Fork Post-Quantum Protection Tool for Bitcoin Cryptographer and eCash inventor David Chaum has released Q-Proof, an open-source wallet-layer tool that lets Bitco",
+    "published_at": "2026-12-14T12:46:20.753+00:00"
+   },
+   {
+    "fact": "Strategy Raises $364.9M From MSTR Sales, Uses $307.2M for STRC Buybacks and $23.8M for Bitcoin Strategy sold 5.55 million MSTR shares for $364.9 million from December 7 to 13, using $307.2 million to ",
+    "published_at": "2026-12-14T13:05:32.787+00:00"
+   },
+   {
+    "fact": "‘Dots don’t panic’: Michael Saylor’s Strategy acquires another 500 bitcoin for $24 million as BTC ends nine-week losing streak",
+    "published_at": "2026-12-14T13:08:05+00:00"
+   },
+   {
+    "fact": "🚨🗞️Week Ahead: From City Hall to Capitol Hill, Prediction Markets Face Mounting Pressure Plus, banking regulators testify before @BankingGOP, three major central banks are poised to hike rates and $BT",
+    "published_at": "2026-12-14T13:38:00.228+00:00"
+   },
+   {
+    "fact": "Dec 14 Update: #Bitcoin ETFs: 1D NetFlow: -5,737 $BTC(-$268.43M)🔴 7D NetFlow: +12,393 $BTC(+$579.9M)🟢 #Ethereum ETFs: 1D NetFlow: -11,150 $ETH(-$16.15M)🔴 7D NetFlow: +29,899 $ETH(+$43.31M)🟢",
+    "published_at": "2026-12-14T13:38:43.943+00:00"
+   },
+   {
+    "fact": "Dec 7–Dec 13, 2026 #LookonchainWeeklyReport 🟢 Overview Stablecoin supply grew by $2.47B last week, DEX spot volume fell and perp volume fell, while public companies added 973.0 BTC. 🟢 Stablecoin Marke",
+    "published_at": "2026-12-14T13:45:14.406+00:00"
+   },
+   {
+    "fact": "Bitcoin has bounced from its lows, but history suggests the recovery could take months",
+    "published_at": "2026-12-14T15:09:46+00:00"
+   },
+   {
+    "fact": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
+    "published_at": "2026-12-14T15:16:32+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. A forecast of Reuters, \"on the verge of bigger losses\": an opinion about the price."
+ }
+}

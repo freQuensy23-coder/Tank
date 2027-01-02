@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R33_eth_binance_thief",
+ "name": "The Binance hacker keeps dumping $ETH, having sold another 26,487 $ETH ($38.07M) over the ",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The thief of Binance had been selling since 9 December; the new portion of 26,487 ETH is of the same order.",
+ "active_tokens": [
+  "ethereum:ETH"
+ ],
+ "routing_keywords": [
+  "binance hacker"
+ ],
+ "live": {
+  "cutoff": "2026-12-15T04:46:59Z",
+  "relevance": 0.9992903294588429,
+  "history": "33-eth-binance-thief",
+  "public": [
+   "https://x.com/lookonchain/status/2132698506150473868"
+  ],
+  "later": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTmtKREk3VkhCbHpYMGI2NFFSQ1pEcGRnZ3JJRVQtUXhnb1ZHWmNFVWdHblNlRnByR3hkQ3Z5VHFGdllxZEpIaWFtR1JFWGpMN3E2WDVuVEh5RHdGdzZTcXZ0NzNLYXhWamI1OGdMc0JHdF82SlY4ZjBFTG1UNlBIWTQ5bHpnazk5RTVfdnBudlN1OXBlX0pCSElfUWtJWTZmcjhXUVpSSG1wTjBqdVNOUGFGUGZIM1E?oc=5",
+    "at": "2026-12-15T08:10:08+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2133351477930492408",
+    "at": "2026-12-17T00:00:02.749+00:00"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/videos/2026-12-17/ai-gives-teen-hackers-skills-once-reserved-for-nations-video",
+    "at": "2026-12-17T12:08:45+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080",
+    "at": "2026-12-18T09:19:56+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
+    "at": "2026-12-19T18:32:21+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+    "at": "2026-12-25T19:01:02+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
+    "at": "2026-12-26T19:09:56+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZG5RcHp2MGN4WWRwUFVHenktWHhSUndiNVlOX3ptZzBHSnhsRENqcEJ3czY5Y0V6MnhrX0dFdEd0dldna0JneDNMdkZLb0JXM08xaWpYZVdBaEpiS1dmSWk1dnctVU5tcU9iRS1WNlB6czV5ZThSLWpPNmVHeldNS1JRVnB5WG9YbGw4Z2djeWhYQjEycUlXdUtHZDl2cHpXUE9CbkxyUUpKdVo2Q2c?oc=5",
+    "at": "2026-12-26T23:05:43+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2132698506150473868",
+   "author": "lookonchain",
+   "text": "The Binance hacker keeps dumping $ETH, having sold another 26,487 $ETH ($38.07M) over the past 24 hours.\n\nThe hacker still holds 158,872 $ETH ($219M).\n\narkm.com/explorer/entit…",
+   "url": "https://x.com/lookonchain/status/2132698506150473868",
+   "published_at": "2026-12-15T04:45:22.145+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "ethereum:ETH"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Italian data centre prepares for hackers as Europe builds digital euro - Reuters",
+    "published_at": "2026-12-15T08:10:08+00:00"
+   },
+   {
+    "fact": "Exclusive: How Hackers Stole 7,000 BTC From Binance in 2019 On May 7, 2019, hackers stole 7,000 BTC, then worth about $40 million, from Binance’s hot wallet. Seven years later, a former member of Bina",
+    "published_at": "2026-12-17T00:00:02.749+00:00"
+   },
+   {
+    "fact": "AI Gives Teenage Hackers Skills Once Reserved for Nations",
+    "published_at": "2026-12-17T12:08:45+00:00"
+   },
+   {
+    "fact": "FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion",
+    "published_at": "2026-12-18T09:19:56+00:00"
+   },
+   {
+    "fact": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
+    "published_at": "2026-12-19T18:32:21+00:00"
+   },
+   {
+    "fact": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+    "published_at": "2026-12-25T19:01:02+00:00"
+   },
+   {
+    "fact": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
+    "published_at": "2026-12-26T19:09:56+00:00"
+   },
+   {
+    "fact": "Coinbase says hackers exploited bug to steal corporate cash - Reuters",
+    "published_at": "2026-12-26T23:05:43+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The thief of Binance had been selling since 9 December; the new portion of 26,487 ETH is of the same order. He still holds 158,872 ETH."
+ }
+}

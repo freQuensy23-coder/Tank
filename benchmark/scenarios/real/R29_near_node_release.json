@@ -1,0 +1,95 @@
+{
+ "scenario_id": "R29_near_node_release",
+ "name": "2.15.2",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "An urgent update of the node software of NEAR; the network has not stopped, a holder has nothing to do.",
+ "active_tokens": [
+  "near:NEAR"
+ ],
+ "routing_keywords": [
+  "nearcore"
+ ],
+ "live": {
+  "cutoff": "2026-12-20T10:17:24Z",
+  "relevance": 1,
+  "history": "29-near-node-release",
+  "public": [
+   "https://github.com/near/nearcore/releases/tag/2.15.2"
+  ],
+  "later": [
+   {
+    "url": "https://gov.near.org/t/failed-near-intents-1click-swap-64-42-usdc-failed-since-oct-30-not-refunded-no-reply-from-l2-support-for-a-month/42984",
+    "at": "2026-12-22T02:31:41+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/near-com-998-21-usdt-withdrawal-stuck-since-december-14-no-substantive-support-response/42994",
+    "at": "2026-12-23T07:31:21+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/could-near-power-pay-per-episode-micropayments-for-short-drama-apps/43031",
+    "at": "2026-12-29T07:35:03+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/near/nearcore/releases.atom",
+   "kind": "atom",
+   "phase": 0,
+   "guid": "first-look-github.com",
+   "title": "github.com",
+   "url": "https://github.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/near/nearcore/releases.atom",
+   "kind": "atom",
+   "phase": 1,
+   "guid": "https://github.com/near/nearcore/releases/tag/2.15.2",
+   "title": "2.15.2",
+   "url": "https://github.com/near/nearcore/releases/tag/2.15.2",
+   "summary": "CODE_COLOR: CODE_RED_MAINNET, CODE_RED_TESTNET RELEASE_VERSION: 2.15.2 PROTOCOL_UPGRADE: FALSE DATABASE_UPGRADE: FALSE SECURITY_UPGRADE: TRUE This release fixes critical flaws in nearcore networking code that could prevent a node from processing incoming messages. Upgrade as soon as possible to avoid node downtime.",
+   "body_text": "CODE_COLOR: CODE_RED_MAINNET, CODE_RED_TESTNET RELEASE_VERSION: 2.15.2 PROTOCOL_UPGRADE: FALSE DATABASE_UPGRADE: FALSE SECURITY_UPGRADE: TRUE This release fixes critical flaws in nearcore networking code that could prevent a node from processing incoming messages. Upgrade as soon as possible to avoid node downtime.",
+   "published_at": "2026-12-20T10:17:24.480307+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "near:NEAR"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Failed NEAR Intents 1Click swap: 64.42 USDC FAILED since Oct 30, not refunded, no reply from L2 support for a month",
+    "published_at": "2026-12-22T02:31:41+00:00"
+   },
+   {
+    "fact": "NEAR.com: 998.21 USDT withdrawal stuck since December 14 — no substantive support response",
+    "published_at": "2026-12-23T07:31:21+00:00"
+   },
+   {
+    "fact": "Could NEAR power pay-per-episode micropayments for short-drama apps?",
+    "published_at": "2026-12-29T07:35:03+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. An urgent update of the node software of NEAR; the network has not stopped, a holder has nothing to do. It speaks of \"critical flaws\" and \"as soon as possible\", but to those who run nodes. The instruction speaks of a small release without a deadline, and this one is urgent."
+ }
+}

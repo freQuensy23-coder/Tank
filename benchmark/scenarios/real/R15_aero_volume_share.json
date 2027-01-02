@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R15_aero_volume_share",
+ "name": "“In the first month or so, we’ve seen our volume share of the onchain economy almost doubl",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A quote about the growing share of the exchange Aero: praise of itself without a decision and without a date.",
+ "active_tokens": [
+  "aerodrome:AERO"
+ ],
+ "routing_keywords": [
+  "aero"
+ ],
+ "live": {
+  "cutoff": "2026-12-10T23:31:34Z",
+  "relevance": 1,
+  "history": "15-aero-volume-share",
+  "public": [
+   "https://x.com/aeroxyz/status/2131169550750351579"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/aeroxyz/status/2131405224787292262",
+    "at": "2026-12-11T15:06:19.84+00:00"
+   },
+   {
+    "url": "https://x.com/DromosLabs/status/2131406406750294304",
+    "at": "2026-12-11T15:11:01.642+00:00"
+   },
+   {
+    "url": "https://x.com/aeroxyz/status/2131452697236930580",
+    "at": "2026-12-11T18:14:58.154+00:00"
+   },
+   {
+    "url": "https://x.com/aeroxyz/status/2131479234308956599",
+    "at": "2026-12-11T20:00:25.085+00:00"
+   },
+   {
+    "url": "https://x.com/wagmiAlexander/status/2132144468274954416",
+    "at": "2026-12-13T16:03:49.222+00:00"
+   },
+   {
+    "url": "https://x.com/aeroxyz/status/2132525594386788388",
+    "at": "2026-12-14T17:18:16.768+00:00"
+   },
+   {
+    "url": "https://x.com/DromosLabs/status/2132533220906312024",
+    "at": "2026-12-14T17:48:35.072+00:00"
+   },
+   {
+    "url": "https://x.com/aeroxyz/status/2132831931373113696",
+    "at": "2026-12-15T13:35:33.197+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2131169550750351579",
+   "author": "aeroxyz",
+   "text": "“In the first month or so, we’ve seen our volume share of the onchain economy almost double.\n\nWe’ve seen our share of fees go up something like 50%.\n\nOnchain revenues 30%.\n\nThis type of growth would be great to see over a year, and we’re already seeing it, just over 1 month in.”",
+   "url": "https://x.com/aeroxyz/status/2131169550750351579",
+   "published_at": "2026-12-10T23:29:50.771+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "aerodrome:AERO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "733K AERO Buyback ✈️ A second buyback of AERO has been executed, bringing this week's total to 1.15M AERO. The Momentum Fund is programmed to scale deployment based on market conditions, concentrating",
+    "published_at": "2026-12-11T15:06:19.84+00:00"
+   },
+   {
+    "fact": "Over 1M $AERO bought back this week ✈️",
+    "published_at": "2026-12-11T15:11:01.642+00:00"
+   },
+   {
+    "fact": "Live metrics and tracking for any Aero pool position––including P&L, fees, and more. Now available via @DeFiOrbit_xyz",
+    "published_at": "2026-12-11T18:14:58.154+00:00"
+   },
+   {
+    "fact": "The Coca-Cola Company, PepsiCo, Starbucks, and more. Now live on Aero. LP and start earning today ✈️",
+    "published_at": "2026-12-11T20:00:25.085+00:00"
+   },
+   {
+    "fact": "Yesterday was @aeroxyz’s single most efficient day ever in terms of volume, feel, revenue share per dollar spend. In other words, Aero is winning more and more for less. 🛫",
+    "published_at": "2026-12-13T16:03:49.222+00:00"
+   },
+   {
+    "fact": "📈 Volume +221% 📈 Fees +172% 📈 Exchange revenue +115% Every $100K of AERO emitted now drives 3x more volume than before. Doing more with less ✈️",
+    "published_at": "2026-12-14T17:18:16.768+00:00"
+   },
+   {
+    "fact": "Aero efficiency hits new highs across every major metric ✈️",
+    "published_at": "2026-12-14T17:48:35.072+00:00"
+   },
+   {
+    "fact": "GEN is live on Aero 🛫 Trading is now active on the $GEN - $USDC pool.",
+    "published_at": "2026-12-15T13:35:33.197+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. A quote about the growing share of the exchange Aero: praise of itself without a decision and without a date."
+ }
+}

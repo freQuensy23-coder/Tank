@@ -1,0 +1,135 @@
+{
+ "scenario_id": "R21_btc_below_45000",
+ "name": "Bitcoin slips below $45,000 as the dollar 'wrecking-ball' rally continues. China adds to bad news",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A headline about bitcoin below $45,000: a price alone is no news, and the instruction gives this very example.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "bitcoin"
+ ],
+ "live": {
+  "cutoff": "2026-12-15T04:44:05Z",
+  "relevance": 0.999447221448423,
+  "history": "21-btc-below-45000",
+  "public": [
+   "https://www.coindesk.com/markets/2026/12/15/bitcoin-slips-below-usd45-000-as-the-dollar-wrecking-ball-rally-continues-china-adds-to-bad-news"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/lookonchain/status/2132704240011481398",
+    "at": "2026-12-15T05:08:09.204+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-15-jack-mallers-satoshis-bitcoin-dormant-btc-whale-moves-186-million-more-crypto-news-455359",
+    "at": "2026-12-15T05:11:00+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2132706524971852017",
+    "at": "2026-12-15T05:17:13.981+00:00"
+   },
+   {
+    "url": "https://x.com/PeckShieldAlert/status/2132735035698708696",
+    "at": "2026-12-15T07:10:31.468+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411",
+    "at": "2026-12-15T08:38:32+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2132782441513508909",
+    "at": "2026-12-15T10:18:53.895+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain",
+    "at": "2026-12-15T10:46:49+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2132806952808014207",
+    "at": "2026-12-15T11:56:17.843+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.coindesk.com",
+   "title": "www.coindesk.com",
+   "url": "https://www.coindesk.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.coindesk.com/markets/2026/12/15/bitcoin-slips-below-usd45-000-as-the-dollar-wrecking-ball-rally-continues-china-adds-to-bad-news",
+   "title": "Bitcoin slips below $45,000 as the dollar 'wrecking-ball' rally continues. China adds to bad news",
+   "url": "https://www.coindesk.com/markets/2026/12/15/bitcoin-slips-below-usd45-000-as-the-dollar-wrecking-ball-rally-continues-china-adds-to-bad-news",
+   "summary": "",
+   "body_text": "",
+   "published_at": "2026-12-15T04:42:43+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Whale 0xdd6a, who has staked 20.22M $ASTER ($7.68M), is shorting $ETH, $BTC, $SOL, $XRP, and $DOGE with 20x leverage on Aster — all in profit! The whale has made a total profit of $15.16M, including $",
+    "published_at": "2026-12-15T05:08:09.204+00:00"
+   },
+   {
+    "fact": "Jack Mallers opposes freezing Satoshi’s bitcoin, dormant BTC whale moves $186 million, and more",
+    "published_at": "2026-12-15T05:11:00+00:00"
+   },
+   {
+    "fact": "Gambler 0x0488 closed his long on 850 $BTC ($38.2M) 1 hour ago, losing $2.82M. He then flipped short on 300 $BTC ($13.43M) with a liquidation price of $46,148.8. This guy is a true gambler — loses on ",
+    "published_at": "2026-12-15T05:17:13.981+00:00"
+   },
+   {
+    "fact": "#PeckShieldAlert #Binance exploiter labeled wallet sent out 14,077 $ETH (~$19.1M) in 54 transfers. We traced the same pattern across 12 wallets: ETH was split across addresses, swapped for USDT0 on #C",
+    "published_at": "2026-12-15T07:10:31.468+00:00"
+   },
+   {
+    "fact": "Bitcoin slides to $44,000 amid equities selloff and year-end tax-loss harvesting",
+    "published_at": "2026-12-15T08:38:32+00:00"
+   },
+   {
+    "fact": "The \"Spot-to-20x\" Trader sold 29.89 $BTC ($1.33M) on #Hyperliquid and then opened a 20x long on 590.87 $BTC ($26.63M). He's now up $441K. Entry price: $44,341.5 Liquidation price: $42,660.4 hypurrscan",
+    "published_at": "2026-12-15T10:18:53.895+00:00"
+   },
+   {
+    "fact": "Live news: bitcoin rebounds to $45,000 as dollar eyes eighth weekly gain",
+    "published_at": "2026-12-15T10:46:49+00:00"
+   },
+   {
+    "fact": "Bloomberg: Bitcoin and Gold Rout Could Have Eroded 76% of Tether’s Excess Reserves According to Bloomberg, Tether held $19.08 billion in physical gold and $8.37 billion in Bitcoin at the end of Septem",
+    "published_at": "2026-12-15T11:56:17.843+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. A headline about bitcoin below $45,000: a price alone is no news, and the instruction gives this very example."
+ }
+}

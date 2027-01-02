@@ -1,0 +1,119 @@
+{
+ "scenario_id": "R31_avax_turkish_case",
+ "name": "Turkish Authorities Crack Down on Prediction Market Promoters; Avalanche Founder’s X Accou",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The account of the founder of Avalanche is only named in a Turkish case; there is no charge and no link to the token.",
+ "active_tokens": [
+  "avalanche:AVAX"
+ ],
+ "routing_keywords": [
+  "avalanche",
+  "turkish"
+ ],
+ "live": {
+  "cutoff": "2026-12-16T02:42:42Z",
+  "relevance": 0.9982992771541251,
+  "history": "31-avax-turkish-case",
+  "public": [
+   "https://x.com/WuBlockchain/status/2133029550934409315"
+  ],
+  "later": [
+   {
+    "url": "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+    "at": "2026-12-16T13:13:29+00:00"
+   },
+   {
+    "url": "https://x.com/AvalancheFDN/status/2133203303895073059",
+    "at": "2026-12-16T14:11:15.306+00:00"
+   },
+   {
+    "url": "https://x.com/avax/status/2133250220763090984",
+    "at": "2026-12-16T17:17:41.159+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUVJQlFMX0E4MGZudnB5UV9WRXY5Yk5YSEF4UFVNOE9CaFVJS3RxU0NOOEVBcGFLbnNuenRlTXNsUFJOMGF1elpXaDc1NjJBRjY4eWVZXzVfSk5RMzAzVmo1b3IwTkhGdndPYjhkU2tYdGtfdDBrU2N6Q3dYZVVGb0NvaHFpSEN1ODZ3ZzJkU0ZaVTVBWHpfQ0RjQmdVd3dTMzJnNWQ4ME1VX256ckZSRERNQ05hUDFaWlk3UE5PUTZxSk1NeW1BdTJoNHdPZlFLTVVkMA?oc=5",
+    "at": "2026-12-16T17:30:51+00:00"
+   },
+   {
+    "url": "https://governance.aave.com/t/risk-stewards-cap-changes-on-aave-v4-2026-12-17/26796",
+    "at": "2026-12-17T10:13:59+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835",
+    "at": "2026-12-17T14:00:00+00:00"
+   },
+   {
+    "url": "https://x.com/avax/status/2133564112319684772",
+    "at": "2026-12-17T14:04:58.738+00:00"
+   },
+   {
+    "url": "https://x.com/AvalancheFDN/status/2133565041903554866",
+    "at": "2026-12-17T14:08:40.368+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2133029550934409315",
+   "author": "WuBlockchain",
+   "text": "Turkish Authorities Crack Down on Prediction Market Promoters; Avalanche Founder’s X Account Named in Investigation\n\nAccording to Turkish news agency IHA, Turkish authorities detained 20 suspects in a crackdown across 12 provinces targeting blockchain-based prediction markets Show more",
+   "url": "https://x.com/WuBlockchain/status/2133029550934409315",
+   "published_at": "2026-12-16T02:40:49.372+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "avalanche:AVAX"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Turkey makes first known arrests over promotion of crypto prediction markets",
+    "published_at": "2026-12-16T13:13:29+00:00"
+   },
+   {
+    "fact": "The framework underpinning the Avalanche Foundation's economic research agenda 🔺 Measuring the value created onchain, capturing it without disrupting activity, and distributing it to support network g",
+    "published_at": "2026-12-16T14:11:15.306+00:00"
+   },
+   {
+    "fact": "Please join us in welcoming Arran as CTO of Ava Labs 🔺 Over the past two years, Arran has been instrumental in advancing Avalanche’s technology behind the scenes. He’s now leading the charge on post-q",
+    "published_at": "2026-12-16T17:17:41.159+00:00"
+   },
+   {
+    "fact": "Erdogan says Turkey talking to Indonesia and Russia about offloading defence systems - Reuters",
+    "published_at": "2026-12-16T17:30:51+00:00"
+   },
+   {
+    "fact": "Risk Stewards: Cap Changes on Aave V4 / 2026.12.17",
+    "published_at": "2026-12-17T10:13:59+00:00"
+   },
+   {
+    "fact": "Avalanche unveils Quill to bring post-quantum security to multisig wallets",
+    "published_at": "2026-12-17T14:00:00+00:00"
+   },
+   {
+    "fact": "Introducing Quill, Avalanche’s post-quantum signing solution. The same @safe accounts securing billions in onchain assets can adopt quantum-resistant cryptography without migrating assets or replacing",
+    "published_at": "2026-12-17T14:04:58.738+00:00"
+   },
+   {
+    "fact": "An important step forward on Avalanche's post-quantum roadmap 🔺",
+    "published_at": "2026-12-17T14:08:40.368+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The account of the founder of Avalanche is only named in a Turkish case; there is no charge and no link to the token. The full text of the post was not seen; with a charge in it the answer would be disputed."
+ }
+}

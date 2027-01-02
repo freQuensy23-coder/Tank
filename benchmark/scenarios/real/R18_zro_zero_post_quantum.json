@@ -1,0 +1,104 @@
+{
+ "scenario_id": "R18_zro_zero_post_quantum",
+ "name": "No more bullshit about what it means to be post-quantum. If you're wrapping a quantum-resi",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A promise to make the chain Zero resistant to new attacks; the plan had been announced on 4 December.",
+ "active_tokens": [
+  "layerzero:ZRO"
+ ],
+ "routing_keywords": [
+  "layerzero",
+  "post-quantum"
+ ],
+ "live": {
+  "cutoff": "2026-12-16T18:10:47Z",
+  "relevance": 0.9525742987435606,
+  "history": "18-zro-zero-post-quantum",
+  "public": [
+   "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
+   "https://x.com/ryanzarick/status/2133262967886012789"
+  ],
+  "later": [
+   {
+    "url": "https://governance.aave.com/t/direct-to-aip-closing-the-weth-deficit-on-aave-v3-ethereum-core/26798",
+    "at": "2026-12-17T13:05:37+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2133619489115881925",
+    "at": "2026-12-17T17:45:01.595+00:00"
+   },
+   {
+    "url": "https://announcements.bybit.com/en-US/article/bybit-to-support-usat-on-celo-with-zero-withdrawal-fees--artc556cf5277a0/",
+    "at": "2026-12-23T10:00:00+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/2582135a0d584e3782ac7e17734ed957",
+    "at": "2026-12-24T08:00:05.425+00:00"
+   },
+   {
+    "url": "https://forum.morpho.org/t/rfc-aegis-sentinel-os-self-hosted-read-only-oracle-circuit-breaker-shield-for-morpho-vaults-10k-pilot/2633",
+    "at": "2026-12-26T07:04:45+00:00"
+   },
+   {
+    "url": "https://gov.ethenafoundation.com/t/proposal-usa-usat-as-a-usde-backing-asset/956",
+    "at": "2026-12-28T13:10:06+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2133262967886012789",
+   "author": "ryanzarick",
+   "text": "No more bullshit about what it means to be post-quantum.\n\nIf you're wrapping a quantum-resistant proof in an elliptic curve-based proof to save on gas, you're not post-quantum. If your consensus is quantum-resistant but accounts aren’t, you're not post-quantum.\n\nTargeting 128 Show more",
+   "url": "https://x.com/ryanzarick/status/2133262967886012789",
+   "published_at": "2026-12-16T18:08:20.31+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "layerzero:ZRO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "[Direct-to-AIP] Closing the WETH Deficit on Aave V3 Ethereum Core",
+    "published_at": "2026-12-17T13:05:37+00:00"
+   },
+   {
+    "fact": "Congratulations to @GTE_XYZ on launching its trading agent Edge. Try it now, live on ATLAS.",
+    "published_at": "2026-12-17T17:45:01.595+00:00"
+   },
+   {
+    "fact": "Bybit To Support USAT On Celo With Zero Withdrawal Fees",
+    "published_at": "2026-12-23T10:00:00+00:00"
+   },
+   {
+    "fact": "Binance Exchange Extends Zero Maker Fee Promotion for bStocks Trading Pairs - 2026-12-24",
+    "published_at": "2026-12-24T08:00:05.425+00:00"
+   },
+   {
+    "fact": "[RFC] Aegis Sentinel OS: Self-Hosted, Read-Only Oracle & Circuit-Breaker Shield for Morpho Vaults ($10k Pilot)",
+    "published_at": "2026-12-26T07:04:45+00:00"
+   },
+   {
+    "fact": "Proposal: USA₮ (USAT) as a USDe Backing Asset",
+    "published_at": "2026-12-28T13:10:06+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. A promise to make the chain Zero resistant to new attacks; the plan had been announced on 4 December. The dated upgrades may be a reason to set a date to check, not a reason to send. The dates until 5 February bind the developers of the chain, not a holder."
+ }
+}

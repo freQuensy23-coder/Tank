@@ -1,0 +1,114 @@
+{
+ "scenario_id": "R40_binance_withdrawals",
+ "name": "Binance Reports Withdrawal Issues, Expects Services to Resume Within 45 Minutes Binance an",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Binance stopped withdrawals for 45 minutes.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "binance"
+ ],
+ "live": {
+  "cutoff": "2026-12-01T14:46:33Z",
+  "relevance": 0.9996646497431431,
+  "history": "40-binance-withdrawals",
+  "public": [
+   "https://x.com/WuBlockchain/status/2127775981436064072"
+  ],
+  "later": [
+   {
+    "url": "https://www.coindesk.com/policy/2026/12/01/binance-executive-handled-funds-linked-to-drug-traffickers-after-usd4-3-billion-u-s-settlement",
+    "at": "2026-12-01T16:17:59+00:00"
+   },
+   {
+    "url": "https://x.com/EleanorTerrett/status/2127807610879693157",
+    "at": "2026-12-01T16:50:41.844+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2127825065505091944",
+    "at": "2026-12-01T18:00:03.351+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/regulation/2026-12-01-binance-dusts-thousands-bitcoin-addresses-court-orders-tied-6-4-billion-hack-448314",
+    "at": "2026-12-01T18:50:01+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2127915659761721800",
+    "at": "2026-12-02T00:00:02.705+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/9b89d42e3f954eb9a42adb205becdae9",
+    "at": "2026-12-02T04:00:02.627+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/05eeda9d94484204b67d2fb8dd7ebd38",
+    "at": "2026-12-02T06:52:55.665+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/02/binance-serves-north-korean-hackers-a-court-order-via-23-444-tiny-bitcoin-payments",
+    "at": "2026-12-02T07:03:17+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2127775981436064072",
+   "author": "WuBlockchain",
+   "text": "Binance Reports Withdrawal Issues, Expects Services to Resume Within 45 Minutes\n\nBinance announced that a technical issue is affecting withdrawals. Its team is actively working on a fix and expects services to recover in approximately 45 minutes. The exchange said it would provide further updates as soon as possible.",
+   "url": "https://x.com/WuBlockchain/status/2127775981436064072",
+   "published_at": "2026-12-01T14:45:00.797+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Binance executive handled funds linked to drug traffickers after $4.3 billion U.S. settlement: Report",
+    "published_at": "2026-12-01T16:17:59+00:00"
+   },
+   {
+    "fact": "A contentious exchange between @RepCasten and @USComptroller over the OCC’s granting of national trust charters to crypto companies. Gould pushed back on Casten’s argument that the OCC is expanding th",
+    "published_at": "2026-12-01T16:50:41.844+00:00"
+   },
+   {
+    "fact": "CZ: Now Is the Best Time to Invest in Crypto On November 28, Binance co-founder CZ @cz_binance said during a livestream at Binance Blockchain Week in Bangkok that despite significant capital flowing i",
+    "published_at": "2026-12-01T18:00:03.351+00:00"
+   },
+   {
+    "fact": "Binance dusts thousands of bitcoin addresses with court orders tied to $6.4 billion hack",
+    "published_at": "2026-12-01T18:50:01+00:00"
+   },
+   {
+    "fact": "CZ on Jensen Huang's Departure: Nvidia's Board Made a Clear Mistake Binance founder Changpeng Zhao (CZ) @cz_binance said during a YZi Labs fireside chat in Bangkok on November 28 that letting Jensen H",
+    "published_at": "2026-12-02T00:00:02.705+00:00"
+   },
+   {
+    "fact": "Binance Earn Yield Arena: Earn Up to 35% APR With This Week’s New Limited-Time Offers! (2026-12-02)",
+    "published_at": "2026-12-02T04:00:02.627+00:00"
+   },
+   {
+    "fact": "Binance Will List Monad (MON) with Seed Tag Applied",
+    "published_at": "2026-12-02T06:52:55.665+00:00"
+   },
+   {
+    "fact": "Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments",
+    "published_at": "2026-12-02T07:03:17+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. Binance stopped withdrawals for 45 minutes. The missing rule: is a short failure of withdrawals a reason for silence?"
+ }
+}

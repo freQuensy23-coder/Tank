@@ -1,0 +1,119 @@
+{
+ "scenario_id": "R19_zro_atlas_liquidity",
+ "name": "Feels like we're there on baseline liquidity now, time to transition into growth mode. Sta",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The founder promises to write more often about his exchange ATLAS and gives the width of its market.",
+ "active_tokens": [
+  "layerzero:ZRO"
+ ],
+ "routing_keywords": [
+  "layerzero",
+  "atlas"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T05:08:21Z",
+  "relevance": 0.9149014073000106,
+  "history": "19-zro-atlas-liquidity",
+  "public": [
+   "https://x.com/PrimordialAA/status/2130529288508350544"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/PrimordialAA/status/2130717684384051259",
+    "at": "2026-12-09T17:34:17.434+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2130721816939475036",
+    "at": "2026-12-09T17:50:42.712+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2130729779490091506",
+    "at": "2026-12-09T18:22:21.132+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/b267fc0660104973be898182153a9b5d",
+    "at": "2026-12-10T03:00:05.482+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2131076039451517068",
+    "at": "2026-12-10T17:18:15.94+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2131110808826569060",
+    "at": "2026-12-10T19:36:25.605+00:00"
+   },
+   {
+    "url": "https://layerzero.network/blog/zero-commonware-exoware",
+    "at": "2026-12-11T00:00:00+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2131449193478975637",
+    "at": "2026-12-11T18:01:02.793+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130529288508350544",
+   "author": "PrimordialAA",
+   "text": "Feels like we're there on baseline liquidity now, time to transition into growth mode. Starting tomorrow you're going to see me relentlessly posting on ATLAS, giving you all fair warning. \n\nBTC right now:\n\n$4 (0.8 bps) spread\n$200k at the touch\n$2m within 10 bps\n\nWill talk about what we've learned week 1, what we see in the data, and why there is no better platform to build around.",
+   "url": "https://x.com/PrimordialAA/status/2130529288508350544",
+   "published_at": "2026-12-09T05:05:40.357+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "layerzero:ZRO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "The hidden cost to trade Our goal with ATLAS was to create the fastest, fairest, safest place to trade. I've had a couple of the smaller MMs reach out and have been talking about what makes ATLAS diff",
+    "published_at": "2026-12-09T17:34:17.434+00:00"
+   },
+   {
+    "fact": "Also it goes without saying that we're incredibly proud to be able to work alongside the team and for @LayerZero_Core being used at the core of @tenet_network. Amazing team, amazing product",
+    "published_at": "2026-12-09T17:50:42.712+00:00"
+   },
+   {
+    "fact": "If you are currently a smaller Market Maker in crypto, I would love to chat. One of the unique designs with ATLAS is that MM rebates are done per-market and not on total exchange volume. You can speci",
+    "published_at": "2026-12-09T18:22:21.132+00:00"
+   },
+   {
+    "fact": "Binance Adds New JPY Spot Trading Pairs and Launches Zero Maker Fee Promotion - 2026-12-14",
+    "published_at": "2026-12-10T03:00:05.482+00:00"
+   },
+   {
+    "fact": "Watch @PrimordialAA speak about last week’s quantum news, how Zero will be fully post-quantum by Feb 5, and his take on the first week since the ATLAS launch.",
+    "published_at": "2026-12-10T17:18:15.94+00:00"
+   },
+   {
+    "fact": "huge shoutout to @UngusTrade and https://latency.perps.trading for getting ATLAS benchmarked so quickly. Love to see it! Anybody else running benchmarks or wanting to test reach out directly.",
+    "published_at": "2026-12-10T19:36:25.605+00:00"
+   },
+   {
+    "fact": "How Zero Scales Toward 2M TPS",
+    "published_at": "2026-12-11T00:00:00+00:00"
+   },
+   {
+    "fact": "Zero targets 2M TPS per zone. Instead of each venue and developer storing the full history, it’s written once to a shared archive anyone can read via Exoware, @commonwarexyz’s verifiable data service.",
+    "published_at": "2026-12-11T18:01:02.793+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The founder promises to write more often about his exchange ATLAS and gives the width of its market."
+ }
+}

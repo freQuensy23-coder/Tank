@@ -1,0 +1,119 @@
+{
+ "scenario_id": "R28_btc_bill_gates",
+ "name": "Bill Gates: AI Has Made It Possible to Break Bitcoin's Cryptographic Algorithm According t",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Words of Bill Gates in an interview, not a break and not a document.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "bitcoin",
+  "cryptograph"
+ ],
+ "live": {
+  "cutoff": "2026-12-12T02:48:41Z",
+  "relevance": 0.9959298637746402,
+  "history": "28-btc-bill-gates",
+  "public": [
+   "https://x.com/WuBlockchain/status/2131581533576429915"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/WuBlockchain/status/2131599928048668698",
+    "at": "2026-12-12T04:00:00.715+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2131622577357435130",
+    "at": "2026-12-12T05:30:00.731+00:00"
+   },
+   {
+    "url": "https://x.com/VitalikButerin/status/2131647161796616313",
+    "at": "2026-12-12T07:07:42.118+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
+    "at": "2026-12-12T21:12:07+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/tech/2026/12/13/rare-bitcoin-collectibles-linked-to-usd30-million-in-transfers-amid-quantum-debate",
+    "at": "2026-12-13T15:31:17+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+    "at": "2026-12-14T05:16:13+00:00"
+   },
+   {
+    "url": "https://x.com/deacix/status/2132366064088670215",
+    "at": "2026-12-14T06:44:21.781+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2132457160059801936",
+    "at": "2026-12-14T12:46:20.753+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2131581533576429915",
+   "author": "WuBlockchain",
+   "text": "Bill Gates: AI Has Made It Possible to Break Bitcoin's Cryptographic Algorithm\n\nAccording to interview excerpts released by CNBC, Microsoft co-founder Bill Gates said AI has made it possible to break the cryptographic algorithm used by Bitcoin when asked about the risks quantum Show more",
+   "url": "https://x.com/WuBlockchain/status/2131581533576429915",
+   "published_at": "2026-12-12T02:46:55.131+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Nic Carter: Bitcoin May Have Only 18 Months to Become Quantum-Resistant in a Worst-Case Scenario Castle Island Ventures founding partner Nic Carter @nic_carter said in a December 7 interview with thre",
+    "published_at": "2026-12-12T04:00:00.715+00:00"
+   },
+   {
+    "fact": "Brian Armstrong: Crypto Will Become AI's Preferred Currency, Offering Mathematical Proofs and Guarantees That Fiat Cannot Coinbase CEO Brian Armstrong said cryptographic upgrades across blockchains ar",
+    "published_at": "2026-12-12T05:30:00.731+00:00"
+   },
+   {
+    "fact": "quantum and AI-safe privacy",
+    "published_at": "2026-12-12T07:07:42.118+00:00"
+   },
+   {
+    "fact": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
+    "published_at": "2026-12-12T21:12:07+00:00"
+   },
+   {
+    "fact": "Rare bitcoin collectibles linked to $30 million in transfers amid quantum debate",
+    "published_at": "2026-12-13T15:31:17+00:00"
+   },
+   {
+    "fact": "Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO warns",
+    "published_at": "2026-12-14T05:16:13+00:00"
+   },
+   {
+    "fact": "DeFi leaders need to be visible now, more than ever. Easy in a bull, essential in a bear. Last week at #ADFW, I sat down with @HenriArslanian (CNBC Arabia), @itsciaranlyons (Cointelegraph), and more t",
+    "published_at": "2026-12-14T06:44:21.781+00:00"
+   },
+   {
+    "fact": "eCash Inventor David Chaum Launches No-Fork Post-Quantum Protection Tool for Bitcoin Cryptographer and eCash inventor David Chaum has released Q-Proof, an open-source wallet-layer tool that lets Bitco",
+    "published_at": "2026-12-14T12:46:20.753+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. Words of Bill Gates in an interview, not a break and not a document. The headline states as a fact that AI has made the break possible, a week after the crash."
+ }
+}

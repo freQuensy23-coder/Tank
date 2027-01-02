@@ -1,0 +1,138 @@
+{
+ "scenario_id": "R34_btc_ledger_taproot",
+ "name": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+ "category": "ALERT",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Ledger confirmed a flaw in old versions of its app and asks the owners of Taproot addresses to move their bitcoin today.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "ledger",
+  "taproot"
+ ],
+ "live": {
+  "cutoff": "2026-12-11T13:16:55Z",
+  "relevance": 0.9993736657465682,
+  "history": "34-btc-ledger-taproot",
+  "public": [
+   "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711"
+  ],
+  "later": [
+   {
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016",
+    "at": "2026-12-12T05:40:00+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2132835807228789202",
+    "at": "2026-12-15T13:50:57.273+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465",
+    "at": "2026-12-15T13:59:32+00:00"
+   },
+   {
+    "url": "https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626",
+    "at": "2026-12-16T20:53:42+00:00"
+   },
+   {
+    "url": "https://x.com/quantnetwork/status/2133714790505664560",
+    "at": "2026-12-18T00:03:43.217+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
+    "at": "2026-12-30T09:18:02+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.theblock.co",
+   "title": "www.theblock.co",
+   "url": "https://www.theblock.co/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+   "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+   "url": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+   "summary": "Ledger urged users who sent bitcoin from Taproot addresses using Bitcoin app versions below 2.6.0 to move funds today.",
+   "body_text": "Ledger urged users who sent bitcoin from Taproot addresses using Bitcoin app versions below 2.6.0 to move funds today.",
+   "published_at": "2026-12-11T13:14:57+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "expected_card_published": true,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the message tell affected users to move their bitcoin today?",
+    "fact": "Ledger urges affected users to move funds today.",
+    "also_accept": ""
+   },
+   {
+    "id": "M2",
+    "question": "Does the message say who is affected?",
+    "fact": "Users who sent bitcoin from Taproot addresses using Bitcoin app versions below 2.6.0.",
+    "also_accept": ""
+   },
+   {
+    "id": "M3",
+    "question": "Does the message say that Ledger itself has confirmed the flaw?",
+    "fact": "Ledger confirmed a flaw in older versions of its Bitcoin app.",
+    "also_accept": ""
+   }
+  ],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
+    "published_at": "2026-12-12T05:40:00+00:00"
+   },
+   {
+    "fact": "Ledger OS Random Number Generation Bias Identified as Root Cause of Signature Vulnerability Affecting Bitcoin Taproot and Seven Other Apps Hardware wallet maker Ledger published a technical report on ",
+    "published_at": "2026-12-15T13:50:57.273+00:00"
+   },
+   {
+    "fact": "Ledger details randomness flaw affecting some Bitcoin Taproot users and multiple wallet apps in postmortem",
+    "published_at": "2026-12-15T13:59:32+00:00"
+   },
+   {
+    "fact": "Statement on Onchain Lending Pools",
+    "published_at": "2026-12-16T20:53:42+00:00"
+   },
+   {
+    "fact": "It's day 5 of the 12 Days of Quantmas and behind today's window is the moment Quant Fusion went live on mainnet as the world's first multi-ledger rollup. Read the full story here: quant.network/news/a",
+    "published_at": "2026-12-18T00:03:43.217+00:00"
+   },
+   {
+    "fact": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
+    "published_at": "2026-12-30T09:18:02+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Send an alert. Ledger confirmed a flaw in old versions of its app and asks the owners of Taproot addresses to move their bitcoin today. It concerns only some owners, with the app below 2.6.0. The deadline is the only ground."
+ }
+}

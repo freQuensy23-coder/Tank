@@ -1,0 +1,114 @@
+{
+ "scenario_id": "R41_coinbase_maintenance",
+ "name": "We've scheduled a system upgrade for Saturday, December 19 around 7AM PT, estimated to las",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Coinbase announced in advance four hours without trading and transfers.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "coinbase"
+ ],
+ "live": {
+  "cutoff": "2026-12-14T21:06:14Z",
+  "relevance": 0.9993736658020802,
+  "history": "41-coinbase-maintenance",
+  "public": [
+   "https://x.com/CoinbaseMarkets/status/2132582604410966492"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/EleanorTerrett/status/2132653471497060373",
+    "at": "2026-12-15T01:46:25.047+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2132664795371581853",
+    "at": "2026-12-15T02:31:24.869+00:00"
+   },
+   {
+    "url": "https://forum.morpho.org/t/rfc-equityguard-grant-request-open-rwa-session-gap-monitor-self-pump-immune-oracle-reference-for-tokenized-stock-markets-on-base/2572",
+    "at": "2026-12-15T13:57:16+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/business/2026-12-15-coinbase-stock-perps-the-us-57-listings-jpmorgan-visa-tesla-455631",
+    "at": "2026-12-15T16:00:00+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObk9IZHhCb3N3alhwa09BNm85YTk3c29ZZUVhNWYzblJVM0o2QVBzeTVrUUJ4LUtJR185Q01nN1JHUjk5dDl3VTZJNGFYV3Z3R1RkbUJMMTg0Q0NTOFZReElrd1Y2cW8ybHFVLXB2bXV5ZDludFBkdkNsRm9KVkJYVTRrWk5iNDBJSFJBTVU1djBscVp0QzZpMDVuVG9WVExuYlIxWDBGLWxTY3RtNUR4M0VZTQ?oc=5",
+    "at": "2026-12-15T16:05:56+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-15-coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chief-says-all-hands-on-deck-455628",
+    "at": "2026-12-15T16:39:55+00:00"
+   },
+   {
+    "url": "https://x.com/EleanorTerrett/status/2132930784080101514",
+    "at": "2026-12-15T20:08:21.519+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2133006255308636617",
+    "at": "2026-12-16T01:08:15.262+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2132582604410966492",
+   "author": "CoinbaseMarkets",
+   "text": "We've scheduled a system upgrade for Saturday, December 19 around 7AM PT, estimated to last ~4 hours.\n\nDuring this time:\n→ All trading will be unavailable\n→ All transfers will be unavailable\n→ Coinbase Exchange will be temporarily offline",
+   "url": "https://x.com/CoinbaseMarkets/status/2132582604410966492",
+   "published_at": "2026-12-14T21:04:49.017+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Prediction markets had a rough Monday. At a @NYCCouncil hearing, representatives from @Kalshi, @Polymarket, @coinbase, @Gemini and @Novig testified under oath about their marketing practices. Council ",
+    "published_at": "2026-12-15T01:46:25.047+00:00"
+   },
+   {
+    "fact": "MetaPlanet deposited another 1,575 $BTC ($73.72M) into #CoinbasePrime 6 hours ago. arkm.com/explorer/addre…",
+    "published_at": "2026-12-15T02:31:24.869+00:00"
+   },
+   {
+    "fact": "[RFC] EquityGuard Grant Request: Open RWA Session-Gap Monitor & Self-Pump-Immune Oracle Reference for Tokenized-Stock Markets on Base",
+    "published_at": "2026-12-15T13:57:16+00:00"
+   },
+   {
+    "fact": "Coinbase brings stock perps to the US with 57 listings, including JPMorgan, Visa and Tesla",
+    "published_at": "2026-12-15T16:00:00+00:00"
+   },
+   {
+    "fact": "Coinbase launches US stock 'perps' as it takes on exchange operators - Reuters",
+    "published_at": "2026-12-15T16:05:56+00:00"
+   },
+   {
+    "fact": "Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it’s ‘all hands on deck’",
+    "published_at": "2026-12-15T16:39:55+00:00"
+   },
+   {
+    "fact": "On the clearinghouse panel at today’s @NodalClear said it’s been clearing Coinbase Derivatives’ crypto contracts around the clock since May 2025. @CMEGroup said it requires funding by Friday afternoon",
+    "published_at": "2026-12-15T20:08:21.519+00:00"
+   },
+   {
+    "fact": "MetaPlanet deposited another 8,410 $BTC($379M) into #CoinbasePrime over the past 18 hours. arkm.com/explorer/addre…",
+    "published_at": "2026-12-16T01:08:15.262+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. Coinbase announced in advance four hours without trading and transfers. The missing rule: planned stops of exchanges."
+ }
+}

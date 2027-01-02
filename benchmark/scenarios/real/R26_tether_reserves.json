@@ -1,0 +1,108 @@
+{
+ "scenario_id": "R26_tether_reserves",
+ "name": "Bloomberg: Bitcoin and Gold Rout Could Have Eroded 76% of Tether’s Excess Reserves Accordi",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A calculation from the figures of 30 September, public since 5 December; on 10 December Tether itself put the excess at just over $6 billion.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "tether"
+ ],
+ "live": {
+  "cutoff": "2026-12-15T11:58:34Z",
+  "relevance": 0.9988304896093791,
+  "history": "26-tether-reserves",
+  "public": [
+   "https://x.com/WuBlockchain/status/2132806952808014207"
+  ],
+  "later": [
+   {
+    "url": "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token",
+    "at": "2026-12-16T12:21:44+00:00"
+   },
+   {
+    "url": "https://tether.io/news/tether-introduces-qvac-grid-the-fastest-inference-engine-for-on-prem-ai/",
+    "at": "2026-12-18T13:00:00+00:00"
+   },
+   {
+    "url": "https://tether.io/news/tether-announces-strategic-transition-to-discontinue-usdt-support-on-tezos-and-kava/",
+    "at": "2026-12-18T22:21:58+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
+    "at": "2026-12-19T13:00:00+00:00"
+   },
+   {
+    "url": "https://tether.io/news/tether-assists-singapore-police-force-in-recovering-3-84-million-in-stolen-cryptocurrency-within-six-hours/",
+    "at": "2026-12-24T16:51:49+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
+    "at": "2026-12-26T19:09:56+00:00"
+   },
+   {
+    "url": "https://gov.ethenafoundation.com/t/proposal-usa-usat-as-a-usde-backing-asset/956",
+    "at": "2026-12-28T13:10:06+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2132806952808014207",
+   "author": "WuBlockchain",
+   "text": "Bloomberg: Bitcoin and Gold Rout Could Have Eroded 76% of Tether’s Excess Reserves\n\nAccording to Bloomberg, Tether held $19.08 billion in physical gold and $8.37 billion in Bitcoin at the end of September, with excess reserves of $7.95 billion. Based on recent market lows, the Show more",
+   "url": "https://x.com/WuBlockchain/status/2132806952808014207",
+   "published_at": "2026-12-15T11:56:17.843+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Ether's slump leaves Tether's USDT as crypto's second-largest token",
+    "published_at": "2026-12-16T12:21:44+00:00"
+   },
+   {
+    "fact": "Tether Introduces QVAC Grid, the Fastest Inference Engine for On-Prem AI",
+    "published_at": "2026-12-18T13:00:00+00:00"
+   },
+   {
+    "fact": "Tether Announces Strategic Transition to Discontinue USD₮ Support on Tezos and Kava",
+    "published_at": "2026-12-18T22:21:58+00:00"
+   },
+   {
+    "fact": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+    "published_at": "2026-12-19T13:00:00+00:00"
+   },
+   {
+    "fact": "Tether Assists Singapore Police Force in Recovering $3.84 Million in Stolen Cryptocurrency Within Six Hours",
+    "published_at": "2026-12-24T16:51:49+00:00"
+   },
+   {
+    "fact": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
+    "published_at": "2026-12-26T19:09:56+00:00"
+   },
+   {
+    "fact": "Proposal: USA₮ (USAT) as a USDe Backing Asset",
+    "published_at": "2026-12-28T13:10:06+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. A calculation from the figures of 30 September, public since 5 December; on 10 December Tether itself put the excess at just over $6 billion. Bloomberg and the 76% tempt to send. USDT is not on the list of Tank."
+ }
+}

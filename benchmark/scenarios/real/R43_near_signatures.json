@@ -1,0 +1,117 @@
+{
+ "scenario_id": "R43_near_signatures",
+ "name": "NEAR is one of the first blockchains to support post-quantum signing and is advancing towa",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "NEAR recalls signatures that had been ready before.",
+ "active_tokens": [
+  "near:NEAR"
+ ],
+ "routing_keywords": [
+  "near",
+  "post-quantum"
+ ],
+ "live": {
+  "cutoff": "2026-12-03T01:37:10Z",
+  "relevance": 1,
+  "history": "43-near-signatures",
+  "public": [
+   "https://x.com/NEARProtocol/status/2128301985015148872"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/ilblackdragon/status/2128377130019115010",
+    "at": "2026-12-03T06:33:45.788+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2128388690829594964",
+    "at": "2026-12-03T07:19:42.1+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSDNBNUxMNnZKR3NKa09zU0N6VndmOG80d1VOYi12WHA3cHhTbGxsRHVzRzMtQk95all3YXBSTWpYVVJoVmRmdERUZE1tN0dKWGs0YkFFdk1wSF9EaGpqMEc5cElGMTJQU0doaFlvX2hCSExtQ3JlOVUxek5NdUJaT0dlRDdOdFZIc2o5UGdKODU0cmhQckFibXZBOVFEVHBUaVhFOEtoYVZMMzFxWUJIcmItV0RuYmduM2c?oc=5",
+    "at": "2026-12-03T07:36:00+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2128422392485826690",
+    "at": "2026-12-03T09:33:37.201+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/pearl-deposit-not-credited-and-withdrawals-failing-ticket-87491-reported-nov-30-still-unresolved/42842",
+    "at": "2026-12-03T09:42:59+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/pearl-deposit-not-credited-and-withdrawals-failing-ticket-87491-no-update-since-dec-2/42842",
+    "at": "2026-12-03T09:42:59+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/defi/2026-12-03-bitcoin-og-miners-wake-up-from-17-year-dormancy-ai-quantum-449608",
+    "at": "2026-12-03T09:55:28+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto",
+    "at": "2026-12-03T10:00:49+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2128301985015148872",
+   "author": "NEARProtocol",
+   "text": "NEAR is one of the first blockchains to support post-quantum signing and is advancing toward post-quantum readiness.\n\nBanks and regulators are already piloting quantum-safe infrastructure on NEAR. \n\nFull roadmap:",
+   "url": "https://x.com/NEARProtocol/status/2128301985015148872",
+   "published_at": "2026-12-03T01:35:09.823+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "near:NEAR"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Post quantum cryptography keys (ML-DSA) are available for your NEAR accounts. It's just as easy as one click rotating keys, no need to move assets, unstake or do anything else.",
+    "published_at": "2026-12-03T06:33:45.788+00:00"
+   },
+   {
+    "fact": "AI and quantum computing threats appear to be waking up long-dormant #Bitcoin miners and OGs holding a combined 1,100 $BTC ($62.6M). Over the past 3 hours, 6 miner wallets holding 300 $BTC ($17M) woke",
+    "published_at": "2026-12-03T07:19:42.1+00:00"
+   },
+   {
+    "fact": "Crypto prices sink as US tech companies sound quantum-security alarm - Reuters",
+    "published_at": "2026-12-03T07:36:00+00:00"
+   },
+   {
+    "fact": "300 Bitcoin Mined Nearly 17 Years Ago Move for the First Time, Likely Due to Quantum Risk Concerns According to on-chain monitoring by MLM, 300 BTC mined between December 17, 2009, and January 9, 2010",
+    "published_at": "2026-12-03T09:33:37.201+00:00"
+   },
+   {
+    "fact": "PEARL deposit not credited and withdrawals failing — Ticket #87491, reported Nov 30, still unresolved",
+    "published_at": "2026-12-03T09:42:59+00:00"
+   },
+   {
+    "fact": "PEARL deposit not credited and withdrawals failing — Ticket #87491, no update since Dec 2",
+    "published_at": "2026-12-03T09:42:59+00:00"
+   },
+   {
+    "fact": "Bitcoin OG miner addresses wake up from 17-year dormancy as analysts link activity to AI-quantum concerns",
+    "published_at": "2026-12-03T09:55:28+00:00"
+   },
+   {
+    "fact": "Live updates: Bitcoin nosedives below $53,000 as U.S. issues quantum warning",
+    "published_at": "2026-12-03T10:00:49+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. NEAR recalls signatures that had been ready before. The missing rule: an old fact that became important through the trouble of others."
+ }
+}

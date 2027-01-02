@@ -1,0 +1,117 @@
+{
+ "scenario_id": "R38_ondo_cboe_again",
+ "name": "US’s Third-Largest Stock Exchange Operator Cboe Partners With Ondo Finance to Explore Toke",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A memorandum of Cboe and Ondo without money and date. It is the same post as in R04.",
+ "active_tokens": [
+  "ondo:ONDO"
+ ],
+ "routing_keywords": [
+  "ondo",
+  "cboe"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T10:05:25Z",
+  "relevance": 0.9996200154071601,
+  "history": "38-ondo-cboe-again",
+  "public": [
+   "https://x.com/WuBlockchain/status/2130604451115450874"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/Ondo/status/2130671636105802111",
+    "at": "2026-12-09T14:31:18.669+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2130675111539949971",
+    "at": "2026-12-09T14:45:07.277+00:00"
+   },
+   {
+    "url": "https://x.com/iandebode/status/2130679441559032050",
+    "at": "2026-12-09T15:02:19.634+00:00"
+   },
+   {
+    "url": "https://x.com/EleanorTerrett/status/2130679653933240723",
+    "at": "2026-12-09T15:03:10.268+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/business/2026-12-09-cboe-ondo-finance-tokenized-equities-etfs-mou-452638",
+    "at": "2026-12-09T16:34:20+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2130708060335136933",
+    "at": "2026-12-09T16:56:02.882+00:00"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2130722030035300460",
+    "at": "2026-12-09T17:51:33.518+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2130752487330070802",
+    "at": "2026-12-09T19:52:35.103+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130604451115450874",
+   "author": "WuBlockchain",
+   "text": "US’s Third-Largest Stock Exchange Operator Cboe Partners With Ondo Finance to Explore Tokenization of Stocks and ETFs\n\nAccording to Bloomberg, Cboe Global Markets, the third-largest stock exchange operator in the US, has partnered with Ondo Finance to assess, in collaboration with issuers, the potential for tokenizing Cboe-listed stocks and ETFs for certain investors outside the US. The companies will also explore a US-based trading venue for tokenized equities, evaluate the use of Cboe’s market data and indices in tokenized and index-linked products, and assess how Cboe’s derivatives products could support risk management in tokenized markets. Cboe said it would only tokenize assets with issuer approval, and product launches would depend on customer demand and regulatory requirements.",
+   "url": "https://x.com/WuBlockchain/status/2130604451115450874",
+   "published_at": "2026-12-09T10:04:20.519+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ondo:ONDO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Ondo and Cboe Global Markets will work together to expand global access to financial markets. @Cboe is a leading global exchange operator, home to the VIX Index and SPX options, with over 50 years of ",
+    "published_at": "2026-12-09T14:31:18.669+00:00"
+   },
+   {
+    "fact": "All eyes are on the last FOMC meeting of the year. Last Friday's jobs report showed US payrolls fell by 6,000 in November. Most are split on what the Fed does next. Perps on the biggest names trade 24",
+    "published_at": "2026-12-09T14:45:07.277+00:00"
+   },
+   {
+    "fact": "Today we announced an MOU with Cboe Global Markets, the exchange operator behind SPX options and the VIX Index, to explore opportunities in tokenized financial markets. While sentiment on CT is down, ",
+    "published_at": "2026-12-09T15:02:19.634+00:00"
+   },
+   {
+    "fact": "🚨NEW: @VolShares is set to launch six new 3x leveraged ETPs tomorrow on @Cboe BZX. The products will offer 3x daily exposure to: Bitcoin ($BITH) Ether ($ETHK) Gold ($GLDU) Silver ($SLVK) Oil ($OILY) N",
+    "published_at": "2026-12-09T15:03:10.268+00:00"
+   },
+   {
+    "fact": "Cboe and Ondo Finance sign MOU to explore tokenized equities and ETFs",
+    "published_at": "2026-12-09T16:34:20+00:00"
+   },
+   {
+    "fact": "What NEAR shipped last month: ✦ @near_intents crossed 41B+ in all time volume and 40M+ total swaps ✦ @near_intents TVL crossed 190M+ ✦ Builders submitted over 2,400 projects to the NEAR Hackathon acro",
+    "published_at": "2026-12-09T16:56:02.882+00:00"
+   },
+   {
+    "fact": "One of Wall Street's leading exchanges is exploring tokenization with Ondo. A new Bloomberg article highlights Ondo's work with Cboe as major U.S. exchanges accelerate their push into tokenization. Th",
+    "published_at": "2026-12-09T17:51:33.518+00:00"
+   },
+   {
+    "fact": "https://near.com doesn’t just let you hold BTC and NEAR in the same account. It lets you hold tokenized Anthropic stock there too. Brought to you by @Ondo.",
+    "published_at": "2026-12-09T19:52:35.103+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. A memorandum of Cboe and Ondo without money and date. It is the same post as in R04. The missing rule: partnerships."
+ }
+}

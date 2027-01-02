@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R14_near_based",
+ "name": "Based",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The single word \"Based\" under the post of somebody else: no fact, nothing to do.",
+ "active_tokens": [
+  "near:NEAR"
+ ],
+ "routing_keywords": [
+  "near"
+ ],
+ "live": {
+  "cutoff": "2026-12-05T00:04:01Z",
+  "relevance": 0.9890130619704908,
+  "history": "14-near-based",
+  "public": [
+   "https://x.com/ilblackdragon/status/2129003638907646290"
+  ],
+  "later": [
+   {
+    "url": "https://gov.near.org/t/pearl-prl-deposit-not-credited-to-near-intents/42858",
+    "at": "2026-12-05T13:59:55+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2129243187617165360",
+    "at": "2026-12-05T15:55:10.01+00:00"
+   },
+   {
+    "url": "https://x.com/ilblackdragon/status/2129269171259383974",
+    "at": "2026-12-05T17:38:24.993+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/hsp-xxx-apex-g12-meteor-canary-title/42879",
+    "at": "2026-12-06T07:39:16+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2129510153707982920",
+    "at": "2026-12-06T09:35:59.686+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2129614381184888976",
+    "at": "2026-12-06T16:30:09.453+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2129664087990902793",
+    "at": "2026-12-06T19:47:40.479+00:00"
+   },
+   {
+    "url": "https://gov.near.org/t/introducing-uprail-pay-anyone-by-their-x-on-near-intents/42906",
+    "at": "2026-12-07T11:48:52+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2129003638907646290",
+   "author": "ilblackdragon",
+   "text": "Based",
+   "url": "https://x.com/ilblackdragon/status/2129003638907646290",
+   "published_at": "2026-12-05T00:03:17.147+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "near:NEAR"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "PEARL (PRL) deposit not credited to NEAR Intents",
+    "published_at": "2026-12-05T13:59:55+00:00"
+   },
+   {
+    "fact": "Post-quantum cryptography keys (ML-DSA) are available for NEAR accounts. Rotate your keys in one click. Your assets stay where they are.",
+    "published_at": "2026-12-05T15:55:10.01+00:00"
+   },
+   {
+    "fact": "These days are Intents Simple trick - if you use confidential on https://near.com - your public keys are not public",
+    "published_at": "2026-12-05T17:38:24.993+00:00"
+   },
+   {
+    "fact": "HSP-XXX: apex_g12_meteor_canary_title",
+    "published_at": "2026-12-06T07:39:16+00:00"
+   },
+   {
+    "fact": "100+ of the world’s most in-demand markets are now live: ✅ IBM ✅ Intel ✅ XRP ✅ Nike ✅ Gold ✅ AMD ✅ Pearl ✅ Meta ✅ Tesla ✅ Ondo ✅ Silver ✅ Circle ✅ NEAR ✅ Apple ✅ ASML ✅ AAVE ✅ Zcash ✅ Netflix ✅ CXMT ✅",
+    "published_at": "2026-12-06T09:35:59.686+00:00"
+   },
+   {
+    "fact": "Biggest day ever on https://near.com. $136M traded in 24 hours. Every trade confidential.",
+    "published_at": "2026-12-06T16:30:09.453+00:00"
+   },
+   {
+    "fact": "NEW ATH: $500M+ in volume across NEAR Intents in 24 hours. $1.2B+ across the last three days. The market of markets.",
+    "published_at": "2026-12-06T19:47:40.479+00:00"
+   },
+   {
+    "fact": "Introducing Uprail - pay anyone by their X @ on NEAR Intents",
+    "published_at": "2026-12-07T11:48:52+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The single word \"Based\" under the post of somebody else: no fact, nothing to do."
+ }
+}

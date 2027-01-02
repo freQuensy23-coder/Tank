@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R32_aave_aavenomics",
+ "name": "There is only $AAVE. Aavenomics 3.0 will upgrade Aave’s tokenomics and strengthen its flyw",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The founder of Aave promises a buyback without size and date; the promise had been known since 25 June.",
+ "active_tokens": [
+  "aave:AAVE"
+ ],
+ "routing_keywords": [
+  "aave"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T17:02:26Z",
+  "relevance": 0.9998601778889699,
+  "history": "32-aave-aavenomics",
+  "public": [
+   "https://x.com/StaniKulechov/status/2130709156365775140"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/aave/status/2130711322291753323",
+    "at": "2026-12-09T17:09:00.593+00:00"
+   },
+   {
+    "url": "https://x.com/StaniKulechov/status/2130714398646030423",
+    "at": "2026-12-09T17:21:14.053+00:00"
+   },
+   {
+    "url": "https://governance.aave.com/t/arfc-onboard-usat-to-the-aave-app-and-update-stable-vault-allocation/26715",
+    "at": "2026-12-09T18:30:33+00:00"
+   },
+   {
+    "url": "https://governance.aave.com/t/direct-to-aip-onboard-usat-to-the-aave-app-and-update-stable-vault-allocation/26715",
+    "at": "2026-12-09T18:30:33+00:00"
+   },
+   {
+    "url": "https://x.com/aave/status/2130746883245007069",
+    "at": "2026-12-09T19:30:18.985+00:00"
+   },
+   {
+    "url": "https://x.com/aave/status/2130747898375877060",
+    "at": "2026-12-09T19:34:21.011+00:00"
+   },
+   {
+    "url": "https://governance.aave.com/t/risk-stewards-cap-and-irm-changes-on-aave-v4-2026-12-10/26718",
+    "at": "2026-12-10T12:39:23+00:00"
+   },
+   {
+    "url": "https://governance.aave.com/t/risk-stewards-supply-and-borrow-cap-changes-on-aave-v3-2026-12-10/26719",
+    "at": "2026-12-10T12:41:03+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130709156365775140",
+   "author": "StaniKulechov",
+   "text": "There is only $AAVE.\n\nAavenomics 3.0 will upgrade Aave’s tokenomics and strengthen its flywheel with buybacks and beyond.\n\nNow in the final rounds of review.",
+   "url": "https://x.com/StaniKulechov/status/2130709156365775140",
+   "published_at": "2026-12-09T17:00:24.196+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "aave:AAVE"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "USAT by Tether is now live on Aave V4 on @avax. Users can supply @usat to earn incentives.",
+    "published_at": "2026-12-09T17:09:00.593+00:00"
+   },
+   {
+    "fact": "USAT is now live on Aave V4 @avax.",
+    "published_at": "2026-12-09T17:21:14.053+00:00"
+   },
+   {
+    "fact": "[ARFC] Onboard USAT to the Aave App and Update Stable Vault Allocation",
+    "published_at": "2026-12-09T18:30:33+00:00"
+   },
+   {
+    "fact": "[Direct to AIP] Onboard USAT to the Aave App and Update Stable Vault Allocation",
+    "published_at": "2026-12-09T18:30:33+00:00"
+   },
+   {
+    "fact": "Good savings habits are worth sharing. Invite friends to Aave App and unlock up to a 1% APY boost.",
+    "published_at": "2026-12-09T19:30:18.985+00:00"
+   },
+   {
+    "fact": "Good saving habits are worth sharing. Invite friends to Aave App and unlock up to a 1% APY boost.",
+    "published_at": "2026-12-09T19:34:21.011+00:00"
+   },
+   {
+    "fact": "Risk Stewards: Cap and IRM Changes on Aave V4 / 2026.12.10",
+    "published_at": "2026-12-10T12:39:23+00:00"
+   },
+   {
+    "fact": "Risk Stewards: Supply and Borrow Cap Changes on Aave V3 / 2026.12.10",
+    "published_at": "2026-12-10T12:41:03+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The founder of Aave promises a buyback without size and date; the promise had been known since 25 June."
+ }
+}

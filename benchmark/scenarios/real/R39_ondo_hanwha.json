@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R39_ondo_hanwha",
+ "name": "Hanwha Asset Management, one of South Korea’s largest ETF managers, has signed an MOU with",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "A memorandum of Ondo with Hanwha of South Korea without money and date.",
+ "active_tokens": [
+  "ondo:ONDO"
+ ],
+ "routing_keywords": [
+  "ondo",
+  "hanwha"
+ ],
+ "live": {
+  "cutoff": "2026-12-14T14:45:00Z",
+  "relevance": 1,
+  "history": "39-ondo-hanwha",
+  "public": [
+   "https://ondo.finance/blog/ondo-finance-partners-with-hanwha-asset-management",
+   "https://x.com/Ondo/status/2132486549140819991"
+  ],
+  "later": [
+   {
+    "url": "https://ondo.finance/blog/saturn-credit-case-study",
+    "at": "2026-12-14T16:43:00+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2132539869452984384",
+    "at": "2026-12-14T18:15:00.209+00:00"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2132546035327127770",
+    "at": "2026-12-14T18:39:30.268+00:00"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2132596612379869490",
+    "at": "2026-12-14T22:00:28.777+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2132747489845387432",
+    "at": "2026-12-15T08:00:00.768+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2132845636156583938",
+    "at": "2026-12-15T14:30:00.672+00:00"
+   },
+   {
+    "url": "https://x.com/OndoPerps/status/2132888389384880571",
+    "at": "2026-12-15T17:19:53.836+00:00"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2133227786605048008",
+    "at": "2026-12-16T15:48:32.439+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2132486549140819991",
+   "author": "Ondo",
+   "text": "Hanwha Asset Management, one of South Korea’s largest ETF managers, has signed an MOU with Ondo.\n\nTogether, Ondo and Hanwha will work to bring select Hanwha products onchain and expand access to Ondo Stocks through Hanwha’s global network.\n\nWith approximately $6.5B in net assets Show more",
+   "url": "https://x.com/Ondo/status/2132486549140819991",
+   "published_at": "2026-12-14T14:43:07.656+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ondo:ONDO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Saturn Credit Moves $63M Onchain With Ondo, Cutting Daily Operations From Three Hours to Two Minutes",
+    "published_at": "2026-12-14T16:43:00+00:00"
+   },
+   {
+    "fact": "Two weeks left to claim Season 1 rewards. Claim now through the official Ondo Foundation portal ↓ ondo.foundation/points/campaig…",
+    "published_at": "2026-12-14T18:15:00.209+00:00"
+   },
+   {
+    "fact": "Tokenization is making finance more efficient. A new case study explores how Saturn Credit streamlined its operations by moving its $63M STRC position onchain with Ondo. The operational improvements: ",
+    "published_at": "2026-12-14T18:39:30.268+00:00"
+   },
+   {
+    "fact": "2026 was the year of tokenization. Just this year, Ondo announced initiatives with some of the biggest names in global finance: → Cboe → DTCC → Alpaca → Ripple → Assetera → SBI Group → BlackRock → Bro",
+    "published_at": "2026-12-14T22:00:28.777+00:00"
+   },
+   {
+    "fact": "New crypto & equity perps now live. Leveraged ETFs, a dividend stock, privacy-first AI, and a retail staple join the list: ▸ $VVV - Venice ▸ $COST - Costco ▸ $STRC - Strategy Stretch ▸ $TQQQ - ProShar",
+    "published_at": "2026-12-15T08:00:00.768+00:00"
+   },
+   {
+    "fact": "One market, $10 billion traded. Gold (XAU) perps have surpassed $10B in cumulative trading volume, doubling from $5 to $10B in under two months. Growth continues to accelerate: ▸ $0–1B: 2 months ▸ $1–",
+    "published_at": "2026-12-15T14:30:00.672+00:00"
+   },
+   {
+    "fact": "Perps are just getting started. Traders can fund their Ondo Perps trades with USDC directly from @arbitrum.",
+    "published_at": "2026-12-15T17:19:53.836+00:00"
+   },
+   {
+    "fact": "The world is waking up to tokenization. A new Atlantic Council report, with input from Ondo Finance, recommends putting tokenization on the G20 agenda. The G20 is the world’s leading forum for interna",
+    "published_at": "2026-12-16T15:48:32.439+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. A memorandum of Ondo with Hanwha of South Korea without money and date. The missing rule: partnerships."
+ }
+}

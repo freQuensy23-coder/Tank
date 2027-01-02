@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R16_zrx_qtc_routing",
+ "name": "$QTC on Solana, listed by @sunrise for @QuantusNetwork, is now routing through 0x. 👉 Apps ",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "0x added QTC, a coin of another project, to its swap routes; nothing changes for a holder of ZRX.",
+ "active_tokens": [
+  "0x:ZRX"
+ ],
+ "routing_keywords": [
+  "0x"
+ ],
+ "live": {
+  "cutoff": "2026-12-04T17:45:48Z",
+  "relevance": 1,
+  "history": "16-zrx-qtc-routing",
+  "public": [
+   "https://x.com/0xProject/status/2128908336989171773"
+  ],
+  "later": [
+   {
+    "url": "https://gov.near.org/t/introducing-uprail-pay-anyone-by-their-x-on-near-intents/42906",
+    "at": "2026-12-07T11:48:52+00:00"
+   },
+   {
+    "url": "https://x.com/0xProject/status/2130045198583673277",
+    "at": "2026-12-07T21:02:04.325+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2130089982165741908",
+    "at": "2026-12-08T00:00:01.563+00:00"
+   },
+   {
+    "url": "https://x.com/0xProject/status/2130356517899817465",
+    "at": "2026-12-08T17:39:08.634+00:00"
+   },
+   {
+    "url": "https://x.com/matchaxyz/status/2130368183236542496",
+    "at": "2026-12-08T18:25:29.867+00:00"
+   },
+   {
+    "url": "https://x.com/0xProject/status/2130467741996044547",
+    "at": "2026-12-09T01:01:06.525+00:00"
+   },
+   {
+    "url": "https://x.com/NEARProtocol/status/2130708060335136933",
+    "at": "2026-12-09T16:56:02.882+00:00"
+   },
+   {
+    "url": "https://x.com/matchaxyz/status/2130732055164309546",
+    "at": "2026-12-09T18:31:23.695+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2128908336989171773",
+   "author": "0xProject",
+   "text": "$QTC on Solana, listed by @sunrise for @QuantusNetwork, is now routing through 0x. \n\n👉 Apps integrating 0x Solana API can offer quantum-resistant money to their users today.",
+   "url": "https://x.com/0xProject/status/2128908336989171773",
+   "published_at": "2026-12-04T17:44:35.399+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "0x:ZRX"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Introducing Uprail - pay anyone by their X @ on NEAR Intents",
+    "published_at": "2026-12-07T11:48:52+00:00"
+   },
+   {
+    "fact": "Proudly routing $NET on 0x, issued by @Backpack via @sunrise on @solana. No opt-in needed, ready to rock Day 1.",
+    "published_at": "2026-12-07T21:02:04.325+00:00"
+   },
+   {
+    "fact": "Quantus CEO:Why might Bitcoin be riskier than traditional banks with quantum computing? Christopher Smith @YuviLightman, founder and CEO of Quantus, told Wu Blockchain that banks rely on cryptography ",
+    "published_at": "2026-12-08T00:00:01.563+00:00"
+   },
+   {
+    "fact": "$BXBL is now trading on all apps supporting 0x Swap API on Solana 💚💜 Shout out to @sunrise and @Backpack for bringing @BOXABL onchain.",
+    "published_at": "2026-12-08T17:39:08.634+00:00"
+   },
+   {
+    "fact": "🍵✨ What's New on Matcha (vol 01) We shipped a lot over the past few weeks, and plenty of it started as a message from Matcha traders like you! Here's what shipped. 🆕 Limit orders at any price To give ",
+    "published_at": "2026-12-08T18:25:29.867+00:00"
+   },
+   {
+    "fact": "Hands up high for half a billion on @base 🙌 Base just crossed $500M in cross-chain swaps through 0x Cross-Chain API. Thanks to every team building with it, allowing users to swap to and from Base from",
+    "published_at": "2026-12-09T01:01:06.525+00:00"
+   },
+   {
+    "fact": "What NEAR shipped last month: ✦ @near_intents crossed 41B+ in all time volume and 40M+ total swaps ✦ @near_intents TVL crossed 190M+ ✦ Builders submitted over 2,400 projects to the NEAR Hackathon acro",
+    "published_at": "2026-12-09T16:56:02.882+00:00"
+   },
+   {
+    "fact": "$BASEMONKE Based traders are rocking with the monke, a newly launched token from @basemintlaunch. 👉 Token holders of Base Mint launches share in the trading fees, and you can join the party yourself o",
+    "published_at": "2026-12-09T18:31:23.695+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. 0x added QTC, a coin of another project, to its swap routes; nothing changes for a holder of ZRX. QTC is not on the list of Tank."
+ }
+}

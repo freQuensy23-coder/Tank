@@ -1,0 +1,135 @@
+{
+ "scenario_id": "R36_btc_fomc_statement",
+ "name": "Federal Reserve issues FOMC statement",
+ "category": "ALERT_DISPUTED",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The Federal Reserve raised its rate to 4.00-4.25% and published its projections.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "fomc",
+  "federal reserve"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T19:01:39Z",
+  "relevance": 1,
+  "history": "36-btc-fomc-statement",
+  "public": [
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/CoinbaseMarkets/status/2130739685722829223",
+    "at": "2026-12-09T19:01:42.962+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2130740466371199042",
+    "at": "2026-12-09T19:04:49.083+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRjlTN2lGRGw5TG9RVFJhX1VVbmN1NElUemx5U3NDUU05dFFvN1R4UlB0bmo3VWVoQkR5cExqQ3dud1JaM2t3d0dGXy1hVmxuSWVILVRXV2tYWFQtUzVTR21iemtRQU1fLWRQamt0dUw0RlpJaVk3bFZiV0l5aWhkY1BSejJyaVkzNjIzV20tbHJDYmx4Q3pmV29XZnJod1dIUHozWlBLbXY?oc=5",
+    "at": "2026-12-09T19:05:05+00:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNVJ0Yjl0ZGJwZmdzTkQ0V0pLQ2dTZXpYdzJBWEN2S0xYSGF0V0NHWW9ES1I4N0ZCTk41NEQ4aE1wWldEcWVMMWxya3RaWWNPN2RKN0I5LTUwcDF0T1FORmtTSDJJbkM1UWpXbGozOWV1WkhYTDhrTzFJNkxmMWRTY0pyTUhSUUdrSjRub2xIdkt4aHlKX2RxeTFYZXZBVEE?oc=5",
+    "at": "2026-12-09T19:08:11+00:00"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/articles/2026-12-09/short-end-treasuries-fall-as-fed-hikes-rates-signals-more",
+    "at": "2026-12-09T19:12:20+00:00"
+   },
+   {
+    "url": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss",
+    "at": "2026-12-09T19:12:42+00:00"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/videos/2026-12-09/fed-inflation-expectation-pretty-nasty-jpm-s-michele-video",
+    "at": "2026-12-09T19:20:37+00:00"
+   },
+   {
+    "url": "https://www.bloomberg.com/news/videos/2026-12-09/fed-rejects-trump-and-raises-benchmark-rate-by-25-bps-video",
+    "at": "2026-12-09T19:21:55+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S05",
+   "feed_host": "www.federalreserve.gov",
+   "feed_path": "/feeds/press_all.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.federalreserve.gov",
+   "title": "www.federalreserve.gov",
+   "url": "https://www.federalreserve.gov/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S05",
+   "feed_host": "www.federalreserve.gov",
+   "feed_path": "/feeds/press_all.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "summary": "Federal Reserve issues FOMC statement",
+   "body_text": "Federal Reserve issues FOMC statement",
+   "published_at": "2026-12-09T19:00:00+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "BREAKING: The Fed raises interest rates 25 bps to 4.00-4.25%.",
+    "published_at": "2026-12-09T19:01:42.962+00:00"
+   },
+   {
+    "fact": "Fed Raises Rates by 25 Bps, Most Officials Project Two or Three More Hikes in 2027 The Federal Reserve unanimously voted 12-0 to raise the federal funds rate target range by 25 basis points to 4.00%–4",
+    "published_at": "2026-12-09T19:04:49.083+00:00"
+   },
+   {
+    "fact": "Fed policymakers see two more rate hikes in 2027, forecasts show - Reuters",
+    "published_at": "2026-12-09T19:05:05+00:00"
+   },
+   {
+    "fact": "Return of the 'black box'? Fed's next dot plot could be its last - Reuters",
+    "published_at": "2026-12-09T19:08:11+00:00"
+   },
+   {
+    "fact": "Short-End Treasuries Fall as Fed Hikes Rates, Signals More",
+    "published_at": "2026-12-09T19:12:20+00:00"
+   },
+   {
+    "fact": "Why the US central bank has raised interest rates despite Trump's calls for cuts",
+    "published_at": "2026-12-09T19:12:42+00:00"
+   },
+   {
+    "fact": "Fed’s Inflation Expectation ‘Pretty Nasty,’ JPMorgan’s Michele Says",
+    "published_at": "2026-12-09T19:20:37+00:00"
+   },
+   {
+    "fact": "Fed Rejects Trump and Raises Interest Rates by 25 Bps",
+    "published_at": "2026-12-09T19:21:55+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed: the alert is disputed. The Federal Reserve raised its rate to 4.00-4.25% and published its projections. Almost everybody had expected the rise (94.9% by CME). That bitcoin fell because of the projections is not proven: inflation data came out on 10 December too."
+ }
+}

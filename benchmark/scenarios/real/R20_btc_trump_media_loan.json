@@ -1,0 +1,135 @@
+{
+ "scenario_id": "R20_btc_trump_media_loan",
+ "name": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Trump Media refinanced a debt against its bitcoin; nothing is sold, and a holder of bitcoin has nothing to do.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "trump media"
+ ],
+ "live": {
+  "cutoff": "2026-12-01T04:26:19Z",
+  "relevance": 0.9964063975981596,
+  "history": "20-btc-trump-media-loan",
+  "public": [
+   "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc"
+  ],
+  "later": [
+   {
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-11-30-bitcoin-ethereum-anthropic-democrats-world-liberty-more-crypto-news-448147",
+    "at": "2026-12-01T04:30:00+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656",
+    "at": "2026-12-01T05:08:21+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2127637548373864829",
+    "at": "2026-12-01T05:34:55.783+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/tech/2026/12/01/bitcoin-reclaims-usd60-000-zcash-jumps-10-as-anthropic-s-encryption-scare-proves-theoretical",
+    "at": "2026-12-01T06:35:42+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2127708045178438060",
+    "at": "2026-12-01T10:15:03.531+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2127726929671528675",
+    "at": "2026-12-01T11:30:05.945+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/markets/2026/12/01/bitcoin-bounces-above-usd61-000-after-worst-month-since-2022-as-etf-outflows-hit-ninth-day",
+    "at": "2026-12-01T11:43:15+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/daybook-us/2026/12/01/bitcoin-rebound-on-thin-ice-as-corporate-accumulation-stalls-etfs-bleed",
+    "at": "2026-12-01T12:22:36+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.coindesk.com",
+   "title": "www.coindesk.com",
+   "url": "https://www.coindesk.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
+   "title": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+   "url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
+   "summary": "",
+   "body_text": "",
+   "published_at": "2026-12-01T04:24:06+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Bitcoin, Ethereum appear safe from Anthropic result, TD Cowen sees Democrats probing World Liberty, and more",
+    "published_at": "2026-12-01T04:30:00+00:00"
+   },
+   {
+    "fact": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows",
+    "published_at": "2026-12-01T05:08:21+00:00"
+   },
+   {
+    "fact": "U.S. Bitcoin ETFs Shed $423 Million, Extending Outflow Streak to Nine Straight Trading Days According to SoSoValue, U.S. spot Bitcoin ETFs recorded $423 million in net outflows on November 30, marking",
+    "published_at": "2026-12-01T05:34:55.783+00:00"
+   },
+   {
+    "fact": "Bitcoin reclaims $60,000, Zcash jumps 10% as Anthropic's encryption scare proves theoretical",
+    "published_at": "2026-12-01T06:35:42+00:00"
+   },
+   {
+    "fact": "Wintermute: We expect chop around $60k with room to gap down Crypto market maker Wintermute said in its November 30 weekly report that Bitcoin is likely to trade choppily around $60,000, with room for",
+    "published_at": "2026-12-01T10:15:03.531+00:00"
+   },
+   {
+    "fact": "Binance Reportedly Sends $6.5B Asset Freezing Order to 23,500 Addresses via Bitcoin Transactions According to Criptovaluta it, Gibson Dunn, the law firm representing Binance, reportedly sent small BTC",
+    "published_at": "2026-12-01T11:30:05.945+00:00"
+   },
+   {
+    "fact": "Bitcoin bounces above $61,000 after worst month since 2022 as ETF outflows hit ninth day",
+    "published_at": "2026-12-01T11:43:15+00:00"
+   },
+   {
+    "fact": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
+    "published_at": "2026-12-01T12:22:36+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. Trump Media refinanced a debt against its bitcoin; nothing is sold, and a holder of bitcoin has nothing to do. The collateral of $450 million can become a sale in a fall: on 4 December a margin call was reported."
+ }
+}

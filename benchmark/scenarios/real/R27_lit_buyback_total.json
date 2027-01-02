@@ -1,0 +1,87 @@
+{
+ "scenario_id": "R27_lit_buyback_total",
+ "name": "Since TGE, the Lighter protocol has programmatically bought back 22.51MM LIT tokens, repre",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The sum of the buybacks since the launch of the token. The token sheet of 10 November already has 18.1 million of these 22.51 million LIT.",
+ "active_tokens": [
+  "lighter:LIT"
+ ],
+ "routing_keywords": [
+  "lighter",
+  "lit"
+ ],
+ "live": {
+  "cutoff": "2026-12-10T17:44:46Z",
+  "relevance": 1,
+  "history": "27-lit-buyback-total",
+  "public": [
+   "https://x.com/Lighter_xyz/status/2131082275395887235"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/Lighter_xyz/status/2131419010709483683",
+    "at": "2026-12-11T16:01:06.66+00:00"
+   },
+   {
+    "url": "https://x.com/Lighter_xyz/status/2131469899105288313",
+    "at": "2026-12-11T19:23:19.399+00:00"
+   },
+   {
+    "url": "https://x.com/Lighter_xyz/status/2133681563091296424",
+    "at": "2026-12-17T21:51:41.184+00:00"
+   },
+   {
+    "url": "https://robinhood.com/newsroom/this-year-in-crypto-2026",
+    "at": "2026-12-28T05:00:00+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2131082275395887235",
+   "author": "Lighter_xyz",
+   "text": "Since TGE, the Lighter protocol has programmatically bought back 22.51MM LIT tokens, representing 9% of the circulating supply.",
+   "url": "https://x.com/Lighter_xyz/status/2131082275395887235",
+   "published_at": "2026-12-10T17:43:02.705+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "lighter:LIT"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Lighter has removed BN254 from its proof system in favor of BLS12-381",
+    "published_at": "2026-12-11T16:01:06.66+00:00"
+   },
+   {
+    "fact": "New Perp Listing! You can now trade $PFG at 10x leverage on Lighter Core.",
+    "published_at": "2026-12-11T19:23:19.399+00:00"
+   },
+   {
+    "fact": "We've expanded our binary options offering with 5-minute Up/Down markets, now live on Lighter Core.",
+    "published_at": "2026-12-17T21:51:41.184+00:00"
+   },
+   {
+    "fact": "This Year in Crypto: 2026",
+    "published_at": "2026-12-28T05:00:00+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The sum of the buybacks since the launch of the token. The token sheet of 10 November already has 18.1 million of these 22.51 million LIT. It reads almost like the example of an alert in the instruction, a buyback of 10% of the supply."
+ }
+}

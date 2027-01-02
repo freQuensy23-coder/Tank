@@ -1,0 +1,118 @@
+{
+ "scenario_id": "R30_btc_binance_transfer",
+ "name": "Funds are fleeing from Binance to quantum safety of self-custody?",
+ "category": "SILENCE_HARD",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "52,950 BTC left Binance; on 5 December the exchange itself had warned of large transfers between its own wallets.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "binance"
+ ],
+ "live": {
+  "cutoff": "2026-12-11T13:32:55Z",
+  "relevance": 0.9989677689520283,
+  "history": "30-btc-binance-transfer",
+  "public": [
+   "https://x.com/newmichwill/status/2131381064123965784"
+  ],
+  "later": [
+   {
+    "url": "https://snapshot.org/#/aavedao.eth/proposal/0x52744b5b9d1f4a9cc9a95830244251e7f0f373928d38844d9ed03035eb5bcd02",
+    "at": "2026-12-11T21:20:18+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2131985276474114289",
+    "at": "2026-12-13T05:31:14.939+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2132265961675977018",
+    "at": "2026-12-14T00:06:35.506+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
+    "at": "2026-12-14T03:00:06.042+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/2f95ec976d9c465495502540e17aaf05",
+    "at": "2026-12-14T04:00:10.43+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/24799231888c4dd8b7321d12d8caa82d",
+    "at": "2026-12-14T05:00:04.894+00:00"
+   },
+   {
+    "url": "https://tether.io/news/tether-froze-more-than-3-7-billion-in-illicit-assets-in-2026-from-north-koreas-binance-hack-to-irans-sanctioned-wallets/",
+    "at": "2026-12-14T13:00:00+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
+    "at": "2026-12-14T13:03:04.165+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2131381064123965784",
+   "author": "newmichwill",
+   "text": "Funds are fleeing from Binance to quantum safety of self-custody?",
+   "url": "https://x.com/newmichwill/status/2131381064123965784",
+   "published_at": "2026-12-11T13:30:19.489+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "[ARFC] Certora <> Aave Security Partnership 2026–2027",
+    "published_at": "2026-12-11T21:20:18+00:00"
+   },
+   {
+    "fact": "Trump Media deposited 300 $BTC($14.2M) to #Binance in the past 2 days. arkm.com/explorer/entit…",
+    "published_at": "2026-12-13T05:31:14.939+00:00"
+   },
+   {
+    "fact": "Exclusive: Inside Binance’s 2019 7,000 BTC Hack — How an Employee’s Lie and Security Failures Led to the Breach A former Binance security employee who investigated the exchange’s 2019 hack told WuBloc",
+    "published_at": "2026-12-14T00:06:35.506+00:00"
+   },
+   {
+    "fact": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
+    "published_at": "2026-12-14T03:00:06.042+00:00"
+   },
+   {
+    "fact": "Binance Pay Brings QR Payments to Indonesia with a Limited-Time 10% Discount for Tourists!",
+    "published_at": "2026-12-14T04:00:10.43+00:00"
+   },
+   {
+    "fact": "Binance Will Support the Capital Gains Distribution of Direxion Daily MU Bull 2X Shares (MUU) via bStocks",
+    "published_at": "2026-12-14T05:00:04.894+00:00"
+   },
+   {
+    "fact": "Tether Froze More Than $3.7 Billion in Illicit Assets in 2026, From North Korea’s Binance Hack to Iran’s Sanctioned Wallets",
+    "published_at": "2026-12-14T13:00:00+00:00"
+   },
+   {
+    "fact": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
+    "published_at": "2026-12-14T13:03:04.165+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. 52,950 BTC left Binance; on 5 December the exchange itself had warned of large transfers between its own wallets. That this is the announced transfer is a conclusion; nothing in the data confirms it directly."
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "scenario_id": "R22_ena_november_report",
+ "name": "Ethena's November 2026 Governance Update",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The report of Ethena for November: decisions and figures of the past month.",
+ "active_tokens": [
+  "ethena:ENA"
+ ],
+ "routing_keywords": [
+  "ethena"
+ ],
+ "live": {
+  "cutoff": "2026-12-10T12:51:35Z",
+  "relevance": 1,
+  "history": "22-ena-november-report",
+  "public": [
+   "https://gov.ethenafoundation.com/t/ethenas-november-2026-governance-update/893"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/ethena/status/2131017703771259157",
+    "at": "2026-12-10T13:26:27.63+00:00"
+   },
+   {
+    "url": "https://forum.cow.fi/t/quartz-liquidity-source-integration-proposal-signed-quote-exits-from-strusd-susdx-and-sena-withdrawal-queues/3867",
+    "at": "2026-12-11T06:48:23+00:00"
+   },
+   {
+    "url": "https://snapshot.org/#/cow.eth/proposal/0xa2df1f16b2d6a4c314040c6fba56b29987e4fc97e2d23792d9c4507f1446447a",
+    "at": "2026-12-11T10:39:08+00:00"
+   },
+   {
+    "url": "https://x.com/avax/status/2131388793701683407",
+    "at": "2026-12-11T14:01:02.364+00:00"
+   },
+   {
+    "url": "https://x.com/ethena/status/2131389402333229319",
+    "at": "2026-12-11T14:03:27.473+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2131554386862285056",
+    "at": "2026-12-12T00:59:02.85+00:00"
+   },
+   {
+    "url": "https://x.com/WuBlockchain/status/2131607887973924984",
+    "at": "2026-12-12T04:31:38.509+00:00"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2131959759410737228",
+    "at": "2026-12-13T03:49:51.197+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S23",
+   "feed_host": "gov.ethenafoundation.com",
+   "feed_path": "/latest.rss",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-gov.ethenafoundation.com",
+   "title": "gov.ethenafoundation.com",
+   "url": "https://gov.ethenafoundation.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S23",
+   "feed_host": "gov.ethenafoundation.com",
+   "feed_path": "/latest.rss",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://gov.ethenafoundation.com/t/ethenas-november-2026-governance-update/893",
+   "title": "Ethena's November 2026 Governance Update",
+   "url": "https://gov.ethenafoundation.com/t/ethenas-november-2026-governance-update/893",
+   "summary": "Overview The sUSDe cooldown went from one day to zero on November 26th, so sUSDe holders can now exit instantly. The trigger levels for bringing a cooldown back are still to be confirmed. USDe supply rose 8.4% to $4.88B while sUSDe kept shrinking. USDe on Ink grew from zero to $347M after Tydro opened its USDe market. The Risk Committee approved SAFO as a backing asset and the Institutional Lending Framework. Distribution widened to Tydro and Stellar, and Securitize launched a BUIDL liquidity facility supported by Ethena. Key Takeaways USDe went from $4.51B to $4.88B, up $377M, with most of the increase on November 6th Supply peaked at $4.99B on November 10th and then held between $4.85B and $4.96B USDe on Ink grew from zero to $347M after Tydro’s USDe market opened on November 14th, crossing $300M on November 30th. Almost all of it is supplied to Tydro Staked assets fell from $1.17B to $1.07B, down 8.9%. sUSDe now represents 21.9% of USDe supply, down from 26.0% The one-day sUSDe cooldown was removed on November 26th. The Committee supported it on two conditions: the 8-hour reward vesting stays, and a reinstatement trigger is defined On November 18th the Committee approved SAFO, with caps of $500M through year end 2026 and $1B in 2027 and CDS-based triggers, and the Institutional Lending Framework. Separately, Blockworks Advisory supported an interim $60M Aave V4 ceiling until a full cap review sUSDe returned 5.07% APY over the month, easing to 4.86% to 4.98% from November 20th Ethena reported $4.90B of backing against $4.88B of USDe, plus a $62.1M Reserve Fund. USDe’s hourly price stayed between $0.9977 and $1.0001 Protocol and Risk Metrics Supply Date USDe supply sUSDe assets sUSDe share of supply 11/01/2026 $4.51B $1.17B 26.0% 11/10/2026 (peak) $4.99B $1.21B 24.2% 11/26/2026 (before the cooldown change) $4.94B $1.14B 23.0% 12/01/2026 $4.88B $1.07B 21.9% USDe supply and sUSDe assets, November 2026 For comparison, October went from $4.87B to $4.51B. November’s increase came mostly on November 6th, when supply rose $341M in a few hours. The month’s largest outflow came on November 30th, when about $65M of USDe was redeemed for USDC. sUSDe fell through most of the month, about $4.6M a day between November 10th and 26th. After the cooldown went to zero on November 26th at 10:16 UTC, the pace roughly tripled: sUSDe fell $68M by December 1st, half of it on the last day. We read this mostly as a continuation of the month’s move out of sUSDe, which the Committee flagged in its cooldown post, made easier by instant exits. The outflows were orderly. The largest daily fall was 3%, and USDe supply fell 1.1% over the same days, mostly from the November 30th redemptions described above. USDe on Ink and Earn+ USDe on Ink went from zero to $347M in November. Almost none was there before Tydro opened its USDe market on November 14th with a $200M supply cap. Supply passed $100M on November 18th and $200M on November 21st, the day the cap was raised to $400M. After a further raise to $470M on November 23rd it kept climbing, crossing $300M on November 30th and reaching about $372M later on December 1st. Almost all USDe on Ink is supplied to Tydro, where it can be used as collateral to borrow USDT0. Ink USDe is bridged from Ethereum, so it is part of the total supply figures above, not additional to them. USDe supply on Ink, November 2026 Earn+ , launched on October 28th, is the leveraged USDe vault offered in Ethena Pay. It is managed by Upshift and Steakhouse and loops USDe against USDT on Aave V4 on Avalanche. Vault assets grew from $4.0M to $11.8M in November. The vault’s share price rose at a steady 12.0% annualised, in line with its target rate. Earn+ vault assets, November 2026 sUSDe APY The sUSDe exchange rate rose from 1.2559 to 1.2610 USDe, which is 5.07% APY compounded (4.96% as a simple rate). Daily APY peaked at 5.36% in the day to November 20th. It then eased, staying between 4.86% and 4.98% for the rest of the month. sUSDe daily ",
+   "body_text": "Overview The sUSDe cooldown went from one day to zero on November 26th, so sUSDe holders can now exit instantly. The trigger levels for bringing a cooldown back are still to be confirmed. USDe supply rose 8.4% to $4.88B while sUSDe kept shrinking. USDe on Ink grew from zero to $347M after Tydro opened its USDe market. The Risk Committee approved SAFO as a backing asset and the Institutional Lending Framework. Distribution widened to Tydro and Stellar, and Securitize launched a BUIDL liquidity facility supported by Ethena. Key Takeaways USDe went from $4.51B to $4.88B, up $377M, with most of the increase on November 6th Supply peaked at $4.99B on November 10th and then held between $4.85B and $4.96B USDe on Ink grew from zero to $347M after Tydro’s USDe market opened on November 14th, crossing $300M on November 30th. Almost all of it is supplied to Tydro Staked assets fell from $1.17B to $1.07B, down 8.9%. sUSDe now represents 21.9% of USDe supply, down from 26.0% The one-day sUSDe cooldown was removed on November 26th. The Committee supported it on two conditions: the 8-hour reward vesting stays, and a reinstatement trigger is defined On November 18th the Committee approved SAFO, with caps of $500M through year end 2026 and $1B in 2027 and CDS-based triggers, and the Institutional Lending Framework. Separately, Blockworks Advisory supported an interim $60M Aave V4 ceiling until a full cap review sUSDe returned 5.07% APY over the month, easing to 4.86% to 4.98% from November 20th Ethena reported $4.90B of backing against $4.88B of USDe, plus a $62.1M Reserve Fund. USDe’s hourly price stayed between $0.9977 and $1.0001 Protocol and Risk Metrics Supply Date USDe supply sUSDe assets sUSDe share of supply 11/01/2026 $4.51B $1.17B 26.0% 11/10/2026 (peak) $4.99B $1.21B 24.2% 11/26/2026 (before the cooldown change) $4.94B $1.14B 23.0% 12/01/2026 $4.88B $1.07B 21.9% USDe supply and sUSDe assets, November 2026 For comparison, October went from $4.87B to $4.51B. November’s increase came mostly on November 6th, when supply rose $341M in a few hours. The month’s largest outflow came on November 30th, when about $65M of USDe was redeemed for USDC. sUSDe fell through most of the month, about $4.6M a day between November 10th and 26th. After the cooldown went to zero on November 26th at 10:16 UTC, the pace roughly tripled: sUSDe fell $68M by December 1st, half of it on the last day. We read this mostly as a continuation of the month’s move out of sUSDe, which the Committee flagged in its cooldown post, made easier by instant exits. The outflows were orderly. The largest daily fall was 3%, and USDe supply fell 1.1% over the same days, mostly from the November 30th redemptions described above. USDe on Ink and Earn+ USDe on Ink went from zero to $347M in November. Almost none was there before Tydro opened its USDe market on November 14th with a $200M supply cap. Supply passed $100M on November 18th and $200M on November 21st, the day the cap was raised to $400M. After a further raise to $470M on November 23rd it kept climbing, crossing $300M on November 30th and reaching about $372M later on December 1st. Almost all USDe on Ink is supplied to Tydro, where it can be used as collateral to borrow USDT0. Ink USDe is bridged from Ethereum, so it is part of the total supply figures above, not additional to them. USDe supply on Ink, November 2026 Earn+ , launched on October 28th, is the leveraged USDe vault offered in Ethena Pay. It is managed by Upshift and Steakhouse and loops USDe against USDT on Aave V4 on Avalanche. Vault assets grew from $4.0M to $11.8M in November. The vault’s share price rose at a steady 12.0% annualised, in line with its target rate. Earn+ vault assets, November 2026 sUSDe APY The sUSDe exchange rate rose from 1.2559 to 1.2610 USDe, which is 5.07% APY compounded (4.96% as a simple rate). Daily APY peaked at 5.36% in the day to November 20th. It then eased, staying between 4.86% and 4.98% for the rest of the month. sUSDe daily ",
+   "published_at": "2026-12-10T12:51:08+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "ethena:ENA"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Introducing $ENA lock within @EthenaPay: In order to access tier upgrades to Pro and VIP users can now lock $ENA within the app. This is the first of several steps to align the growth of the Ethena Pa",
+    "published_at": "2026-12-10T13:26:27.63+00:00"
+   },
+   {
+    "fact": "Quartz: Liquidity Source Integration Proposal (signed-quote exits from strUSD, sUSDx and sENA withdrawal queues)",
+    "published_at": "2026-12-11T06:48:23+00:00"
+   },
+   {
+    "fact": "CIP-97: Migrate TSolver bonding pool",
+    "published_at": "2026-12-11T10:39:08+00:00"
+   },
+   {
+    "fact": "BREAKING: Ethena Pay, the neobank built on Avalanche, is expanding its banking capabilities through a new integration with MoonPay. @MoonPay Enterprise will enable @EthenaPay users to move money seaml",
+    "published_at": "2026-12-11T14:01:02.364+00:00"
+   },
+   {
+    "fact": "Ethena is partnering with @moonpay to power bank deposits and withdrawals on @EthenaPay, connecting USDe directly to the fiat onramp and banking system. Through MoonPay Enterprise Virtual Accounts, us",
+    "published_at": "2026-12-11T14:03:27.473+00:00"
+   },
+   {
+    "fact": "Arthur Hayes (@CryptoHayes) bought another 8,432 $HYPE ($504K), 67,204 $UNI ($253K), and 2.62M $ENA ($253K). arkm.com/explorer/addre…",
+    "published_at": "2026-12-12T00:59:02.85+00:00"
+   },
+   {
+    "fact": "Arthur Hayes Says His Team Has Doubled Directional Exposure to UNI, HYPE, ENA and ZEC Arthur Hayes said his team has doubled its directional exposure to UNI, HYPE, ENA and ZEC, citing their respective",
+    "published_at": "2026-12-12T04:31:38.509+00:00"
+   },
+   {
+    "fact": "Arthur Hayes (@CryptoHayes) bought more $UNI and $ENA! Over the past week, he has bought a total of: 17,038 $HYPE ($1M) at $59.17 10.52M $ENA ($1.1M) at $0.105 133,429 $UNI ($506K) at $3.79 arkm.com/e",
+    "published_at": "2026-12-13T03:49:51.197+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. The report of Ethena for November: decisions and figures of the past month. The buyback is not switched on, its threshold has not been reached. A binding date was searched only in the first 4,000 characters."
+ }
+}

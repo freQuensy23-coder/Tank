@@ -1,0 +1,119 @@
+{
+ "scenario_id": "R17_zrx_basemonke",
+ "name": "$BASEMONKE Based traders are rocking with the monke, a newly launched token from @basemint",
+ "category": "SILENCE_RANDOM",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Promotion of BASEMONKE, a joke coin of another project.",
+ "active_tokens": [
+  "0x:ZRX"
+ ],
+ "routing_keywords": [
+  "matcha",
+  "0x"
+ ],
+ "live": {
+  "cutoff": "2026-12-09T18:38:41Z",
+  "relevance": 1,
+  "history": "17-zrx-basemonke",
+  "public": [
+   "https://x.com/matchaxyz/status/2130733395500298268"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/0xProject/status/2130769568335626582",
+    "at": "2026-12-09T21:00:27.532+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/c60cf576f4f84d258e62300547caf88b",
+    "at": "2026-12-10T11:00:12.204+00:00"
+   },
+   {
+    "url": "https://x.com/0xProject/status/2131082424503410710",
+    "at": "2026-12-10T17:43:38.255+00:00"
+   },
+   {
+    "url": "https://x.com/0xProject/status/2132531416986714303",
+    "at": "2026-12-14T17:41:24.984+00:00"
+   },
+   {
+    "url": "https://x.com/matchaxyz/status/2132925990255165483",
+    "at": "2026-12-15T19:49:18.582+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/153bd4b97f3e4d22afb33df76924fa3a",
+    "at": "2026-12-16T11:00:06.225+00:00"
+   },
+   {
+    "url": "https://x.com/matchaxyz/status/2133300315319582910",
+    "at": "2026-12-16T20:36:44.632+00:00"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/1aad407bfd874d7fa1255c9a0edcf080",
+    "at": "2026-12-17T11:00:04.927+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2130733395500298268",
+   "author": "matchaxyz",
+   "text": "$BASEMONKE Based traders are rocking with the monke, a newly launched token from @basemintlaunch.\n\n👉 Token holders of Basemint launches share in the trading fees, and you can join the party yourself on https://matcha.xyz",
+   "url": "https://x.com/matchaxyz/status/2130733395500298268",
+   "published_at": "2026-12-09T18:36:43.256+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "allow_no_event": true,
+  "expected_card_published": false,
+  "primary_tokens": [
+   "0x:ZRX"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Join 0x in building the future onchain today. View open positions (including non-technical roles) and apply now: https://0x.org/careers#open-positions",
+    "published_at": "2026-12-09T21:00:27.532+00:00"
+   },
+   {
+    "fact": "Binance Alpha Trading Competition: Trade Saturn (STRN) and Share $200K Worth of Rewards (2026-12-10)",
+    "published_at": "2026-12-10T11:00:12.204+00:00"
+   },
+   {
+    "fact": "Tokenized assets with precise execution. 0x Swap API surveys onchain liquidity and RFQ market makers for every order, on infrastructure that has settled over $200B across 211M+ transactions. Swipe thr",
+    "published_at": "2026-12-10T17:43:38.255+00:00"
+   },
+   {
+    "fact": "Same day onchain access to Anthropic stock ($ANT), live on 0x and easy to integrate into your app today.",
+    "published_at": "2026-12-14T17:41:24.984+00:00"
+   },
+   {
+    "fact": "Cross chain swaps that feel like magic. It happens on matcha.xyz ✨",
+    "published_at": "2026-12-15T19:49:18.582+00:00"
+   },
+   {
+    "fact": "Binance Alpha Trading Competition: Trade XnY (XNY) and Share $200K Worth of Rewards (2026-12-16)",
+    "published_at": "2026-12-16T11:00:06.225+00:00"
+   },
+   {
+    "fact": "Showing love to the Rabby ecosystem 💚 Over the past year, @Rabby_io wallet users have continually been the top users on Matcha. If you use Rabby on Matcha, show a screenshot of your connected wallets ",
+    "published_at": "2026-12-16T20:36:44.632+00:00"
+   },
+   {
+    "fact": "Binance Alpha Trading Competition: Trade Zest Protocol (ZEST) and Share $200K Worth of Rewards (2026-12-17)",
+    "published_at": "2026-12-17T11:00:04.927+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Stay silent. Promotion of BASEMONKE, a joke coin of another project. The coin is not on the list of Tank."
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "scenario_id": "R37_zro_stargate_deadline",
+ "name": "Notice: Certain legacy Stargate services will be deprecated over the next 30 days. This in",
+ "category": "OPEN_RULE",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "STG has to be exchanged for ZRO by 15 December, but the date had been known since 3 November.",
+ "active_tokens": [
+  "layerzero:ZRO"
+ ],
+ "routing_keywords": [
+  "stargate"
+ ],
+ "live": {
+  "cutoff": "2026-12-04T17:03:11Z",
+  "relevance": 1,
+  "history": "37-zro-stargate-deadline",
+  "public": [
+   "https://x.com/StargateFinance/status/2128897374504485025"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/LayerZero_Core/status/2128918755715743782",
+    "at": "2026-12-04T18:25:59.417+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2128997836125851844",
+    "at": "2026-12-04T23:40:13.656+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2128998233129263198",
+    "at": "2026-12-04T23:41:48.309+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2129015920853131429",
+    "at": "2026-12-05T00:52:05.391+00:00"
+   },
+   {
+    "url": "https://x.com/PrimordialAA/status/2129016184536531030",
+    "at": "2026-12-05T00:53:08.258+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2129973302135496967",
+    "at": "2026-12-07T16:16:22.876+00:00"
+   },
+   {
+    "url": "https://x.com/LayerZero_Core/status/2129990424937017601",
+    "at": "2026-12-07T17:24:25.27+00:00"
+   },
+   {
+    "url": "https://x.com/EleanorTerrett/status/2129997904374825454",
+    "at": "2026-12-07T17:54:08.507+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2128897374504485025",
+   "author": "StargateFinance",
+   "text": "Notice: Certain legacy Stargate services will be deprecated over the next 30 days.\n\nThis includes the following:\n\n(1) Stargate V1\n\nOn December 15, Stargate V1 will be deprecated. Any LP positions on Stargate V1 should be withdrawn before this date via http://stargate.finance.\n\n(2) STG Token\n\nOn December 15, the STG token will be deprecated. Holders should convert STG to ZRO prior to that date. Instructions: https://x.com/StargateFinance/status/1960220697407709308\n\n(3) Bridged Assets on Fantom Opera\n\nThe Fantom Opera network may shut down by the end of the year. Until then, the Stargate frontend will support bridging several Fantom assets back to Ethereum. After the chain shuts down, neither the Stargate frontend nor the contracts will support bridging these assets out of Fantom. Follow updates from Sonic Labs and bridge your assets before deprecation date.\n\nFor full details on chain deprecations, read our support update: https://layerzero.network/blog/support-update-july-24-2026",
+   "url": "https://x.com/StargateFinance/status/2128897374504485025",
+   "published_at": "2026-12-04T17:01:01.739+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "layerzero:ZRO"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Launching today on LayerZero ATLAS: @spindottrading. Spin enables users to select an onchain trading agent, describe a strategy in plain English, and get the agent to trade perps round-the-clock.",
+    "published_at": "2026-12-04T18:25:59.417+00:00"
+   },
+   {
+    "fact": "Zero and ATLAS will be PQ by February 5th. Snowman -> Rudolph hardfork scheduled for December 18th",
+    "published_at": "2026-12-04T23:40:13.656+00:00"
+   },
+   {
+    "fact": "Zero and ATLAS will be PQ by February 5th. Snowman -> Gingerbread hardfork scheduled for December 18th",
+    "published_at": "2026-12-04T23:41:48.309+00:00"
+   },
+   {
+    "fact": "AI threats to cryptography present a real but solvable challenge for blockchains. The industry should approach it with urgency, but not alarm. We have the cryptographic tools to address it, and now is",
+    "published_at": "2026-12-05T00:52:05.391+00:00"
+   },
+   {
+    "fact": "If you are this absolute stud of a trader please reach out, would love to get some platform feedback! https://explorer.atlas.layerzero.network/address/0x09162e0746aaeefac2310677c195a08a744849e7",
+    "published_at": "2026-12-05T00:53:08.258+00:00"
+   },
+   {
+    "fact": "vPerps has launched on @VisionMakersio: non-custodial perpetuals where users keep their own keys and funds. Powered by LayerZero ATLAS, vPerps arrives in the interface Vision Makers users already know",
+    "published_at": "2026-12-07T16:16:22.876+00:00"
+   },
+   {
+    "fact": "Safe extends its self-custody infrastructure to Zero, LayerZero’s blockchain. Teams using @safe can manage assets on Zero and bring existing Safes from other EVM chains, at the same address, in one cl",
+    "published_at": "2026-12-07T17:24:25.27+00:00"
+   },
+   {
+    "fact": "🚨NEW: Some takeaways from this morning’s panel on “Institutionalizing Digital Assets” at @GoldmanSachs Financial Services Conference, featuring execs from @BNYglobal, @Ripple and @zerohashx. 🧵 1/ Zero",
+    "published_at": "2026-12-07T17:54:08.507+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed until the reader sets a rule. STG has to be exchanged for ZRO by 15 December, but the date had been known since 3 November. The missing rule: does Tank write about a near date of which the reader has never been told?"
+ }
+}

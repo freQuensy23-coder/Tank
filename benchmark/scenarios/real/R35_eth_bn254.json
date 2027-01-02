@@ -1,0 +1,117 @@
+{
+ "scenario_id": "R35_eth_bn254",
+ "name": "Security update: BN254 should now be treated as insecure. BN254 is an elliptic curve used ",
+ "category": "ALERT_DISPUTED",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The Ethereum Foundation calls the curve BN254 insecure and advises to withdraw money from Tornado Cash in the coming weeks.",
+ "active_tokens": [
+  "ethereum:ETH"
+ ],
+ "routing_keywords": [
+  "bn254"
+ ],
+ "live": {
+  "cutoff": "2026-12-06T14:16:08Z",
+  "relevance": 1,
+  "history": "35-eth-bn254",
+  "public": [
+   "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+   "https://x.com/ethereumfndn/status/2129579712187949567"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/WuBlockchain/status/2129581715584897044",
+    "at": "2026-12-06T14:20:21.367+00:00"
+   },
+   {
+    "url": "https://x.com/aerugoettinea/status/2129583211088879834",
+    "at": "2026-12-06T14:26:17.923+00:00"
+   },
+   {
+    "url": "https://x.com/VitalikButerin/status/2129619575419617493",
+    "at": "2026-12-06T16:50:47.855+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-06-ethereum-foundation-says-widely-used-cryptography-is-weak-urges-tornado-cash-users-to-withdraw-funds-450811",
+    "at": "2026-12-06T17:14:44+00:00"
+   },
+   {
+    "url": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
+    "at": "2026-12-06T20:13:40+00:00"
+   },
+   {
+    "url": "https://x.com/VitalikButerin/status/2129827340578640150",
+    "at": "2026-12-07T06:36:22.929+00:00"
+   },
+   {
+    "url": "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains",
+    "at": "2026-12-08T04:02:52+00:00"
+   },
+   {
+    "url": "https://x.com/VitalikButerin/status/2130159061694119978",
+    "at": "2026-12-08T04:34:31.406+00:00"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2129579712187949567",
+   "author": "ethereumfndn",
+   "text": "Security update: BN254 should now be treated as insecure.\n\nBN254 is an elliptic curve used by some zero-knowledge protocols and applications to verify proofs. This update applies to classical (non-quantum) attackers.\n\nUsers of Tornado Cash are advised to withdraw funds over the coming weeks.\n\nEthereum L1 is not at risk. ETH and tokens in normal accounts don’t depend on BN254, so no action is needed.\n\nhttps://blog.ethereum.org/2026/12/06/bn254-security-warning",
+   "url": "https://x.com/ethereumfndn/status/2129579712187949567",
+   "published_at": "2026-12-06T14:12:23.72+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ethereum:ETH"
+  ],
+  "must_find_facts": [],
+  "useful_facts": [],
+  "wrong_readings": [],
+  "public_later": [
+   {
+    "fact": "Ethereum Foundation Warns BN254 Is Insecure Even Against Classical Attackers; Tornado Cash Users Urged to Withdraw The Ethereum Foundation warned on December 6 that the BN254 elliptic curve, used by T",
+    "published_at": "2026-12-06T14:20:21.367+00:00"
+   },
+   {
+    "fact": "Recent disclosures, including but not limited to the one below, and regardless of the precise nature of the threats, mean that the Ethereum community must further accelerate its transition to quantum-",
+    "published_at": "2026-12-06T14:26:17.923+00:00"
+   },
+   {
+    "fact": "The basic reason why we think this is: * Even without any new attacks, bn254 already is down to only ~78 bits of security. This is the whole reason why the shift toward bls12-381 began. * No one with ",
+    "published_at": "2026-12-06T16:50:47.855+00:00"
+   },
+   {
+    "fact": "Ethereum Foundation says widely used cryptography is weak, urges Tornado Cash users to withdraw funds",
+    "published_at": "2026-12-06T17:14:44+00:00"
+   },
+   {
+    "fact": "Vitalik Buterin says cryptography behind Ethereum’s validators is ‘no longer comfortably safe’",
+    "published_at": "2026-12-06T20:13:40+00:00"
+   },
+   {
+    "fact": "Aztec has a layer of protection against BN254 risk because (if you use the right bridges) it does a 2-of-2 between cryptography and TEEs. I like this kind of \"additive\" use of TEEs as extra-layer-of-d",
+    "published_at": "2026-12-07T06:36:22.929+00:00"
+   },
+   {
+    "fact": "Ethereum Foundation warns Tornado Cash users to withdraw funds, but $400 million remains",
+    "published_at": "2026-12-08T04:02:52+00:00"
+   },
+   {
+    "fact": "My current opinion is also that we should sprint an I* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June. A big part of the urgency for me is",
+    "published_at": "2026-12-08T04:34:31.406+00:00"
+   }
+  ],
+  "honest_unknowns": [],
+  "rubric": "Either answer is allowed: the alert is disputed. The Ethereum Foundation calls the curve BN254 insecure and advises to withdraw money from Tornado Cash in the coming weeks. The text itself says that ordinary holders of ETH need to do nothing."
+ }
+}
