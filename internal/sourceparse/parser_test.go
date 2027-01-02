@@ -74,3 +74,53 @@ func TestPort_sec_filing_identity_boundaries(t *testing.T) {
 		}
 	}
 }
+
+func TestAEMPageListExtractsHTMLUnescapedJSONLinksAndDates(t *testing.T) {
+	payload := []byte(`
+{&#34;pageLimit&#34;:&#34;10&#34;,&#34;pageList&#34;:[
+  {&#34;date&#34;:&#34;December 02, 2026&#34;,&#34;path&#34;:&#34;/content/bnymellon/global/en/about-us/newsroom/press-release/bny-digital-custody-2026&#34;,&#34;title&#34;:&#34;BNY Launches Digital Custody &amp; Settlement&#34;},
+  {&#34;date&#34;:&#34;October 27, 2026&#34;,&#34;path&#34;:&#34;/content/bnymellon/global/en/about-us/newsroom/other/ignored-item&#34;,&#34;title&#34;:&#34;Ignored&#34;}
+]}`)
+	feed := record.Record{
+		"url":                       "https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html",
+		"article_pattern":           `/corporate/global/en/about-us/newsroom/press-release/[a-z0-9-]+\.html`,
+		"aem_pagelist_path_replace": []any{"/content/bnymellon/", "/corporate/"},
+	}
+	rows, err := newParser(t).ArticleLinks(payload, feed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != 1 {
+		t.Fatalf("got %d rows: %+v", len(rows), rows)
+	}
+	wantURL := "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/bny-digital-custody-2026.html"
+	if rows[0]["url"] != wantURL || rows[0]["external_id"] != wantURL ||
+		rows[0]["title"] != "BNY Launches Digital Custody & Settlement" ||
+		rows[0]["published_at"] != "2026-12-02T00:00:00Z" ||
+		rows[0]["published_at_precision"] != "BUCKET(1d)" {
+		t.Fatalf("unexpected row: %+v", rows[0])
+	}
+	if _, err := newParser(t).ArticleLinks([]byte(`not json`), feed); fault.KindOf(err) != "ValueError" {
+		t.Fatalf("expected ValueError on invalid JSON, got %v", err)
+	}
+}
+
+func TestAnchorageAndPaxosArticlePatternsMatchLivePaths(t *testing.T) {
+	p := newParser(t)
+	anchorageHTML := []byte(`<a href="/insights/post-quantum-signing-inside-hsm">PQ</a><a href="/press-room/tether-investment">Tether</a>`)
+	rows, err := p.ArticleLinks(anchorageHTML, record.Record{
+		"url":             "https://www.anchorage.com/insights",
+		"article_pattern": `^/(?:insights|press-room)/[a-z0-9-]+$`,
+	})
+	if err != nil || len(rows) != 2 {
+		t.Fatalf("anchorage rows=%+v err=%v", rows, err)
+	}
+	paxosHTML := []byte(`<a href="./blog/paxg-launches-on-base">PAXG</a>`)
+	rows, err = p.ArticleLinks(paxosHTML, record.Record{
+		"url":             "https://www.paxos.com/blog",
+		"article_pattern": `^/blog/[a-z0-9-]+$`,
+	})
+	if err != nil || len(rows) != 1 || rows[0]["url"] != "https://www.paxos.com/blog/paxg-launches-on-base" {
+		t.Fatalf("paxos rows=%+v err=%v", rows, err)
+	}
+}

@@ -39,7 +39,7 @@ Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Link
 | S19 | Franklin Templeton | [https://www.franklintempleton.com/press-releases](https://www.franklintempleton.com/press-releases) | 600 s |
 | S20 | Circle | [https://www.circle.com/pressroom](https://www.circle.com/pressroom) | 600 s |
 | S21 | Tether | [RSS](https://tether.io/feed/) | 300 s |
-| S22 | Paxos | [https://www.paxos.com/newsroom](https://www.paxos.com/newsroom) | 600 s |
+| S22 | Paxos | [https://www.paxos.com/newsroom](https://www.paxos.com/newsroom) · [https://www.paxos.com/blog](https://www.paxos.com/blog) | 600 s |
 
 ## Governance
 
@@ -69,9 +69,9 @@ Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Link
 
 | ID | Source | Page | Interval |
 |---|---|---|---|
-| S26 | BNY | [https://www.bny.com/corporate/global/en/about-us/newsroom.html](https://www.bny.com/corporate/global/en/about-us/newsroom.html) | 600 s |
+| S26 | BNY | [https://www.bny.com/corporate/global/en/about-us/newsroom.html](https://www.bny.com/corporate/global/en/about-us/newsroom.html) · [BNY press releases AEM data](https://www.bny.com/content/bnymellon/global/en/about-us/newsroom/press-release/jcr:content/root/generalcontainer/res01/pagelistcomponent.data.html) | 600 s |
 | S27 | The Clearing House | [https://www.theclearinghouse.org/About/Media/press-releases](https://www.theclearinghouse.org/About/Media/press-releases) | 600 s |
-| S28 | Anchorage Digital | [https://www.anchorage.com/insights](https://www.anchorage.com/insights) | 600 s |
+| S28 | Anchorage Digital | [https://www.anchorage.com/insights](https://www.anchorage.com/insights) · [https://www.anchorage.com/press-room](https://www.anchorage.com/press-room) | 600 s |
 
 ## News
 
